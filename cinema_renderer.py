@@ -163,3 +163,110 @@ def render_vertical_reel(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
+
+def render_horizontal_documentary(
+    video_clips: List[Path],
+    audio_path: Path,
+    hook_badge: str,
+    scenes: List[Dict[str, Any]],
+    out_mp4: Path,
+    work_dir: Path
+) -> bool:
+    """يدمج الكليبات ويقصها لـ 16:9 سينمائي عريض (1920x1080) للفيلم الوثائقي الطويل."""
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    total_dur = get_audio_duration(audio_path)
+
+    if not video_clips:
+        return False
+
+    clip_dur = total_dur / len(video_clips)
+    seg_paths = []
+
+    # 1. Scale/crop to 16:9
+    for i, vp in enumerate(video_clips):
+        seg = work_dir / f"hseg_{i}.mp4"
+        vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,unsharp=5:5:0.8:5:5:0.0"
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+            "-an", str(seg)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        seg_paths.append(seg)
+
+    # 2. Concat
+    concat_txt = work_dir / "hconcat.txt"
+    with open(concat_txt, "w") as f:
+        for sf in seg_paths:
+            f.write(f"file '{sf}'\n")
+
+    merged_v = work_dir / "hmerged.mp4"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+        "-c", "copy", str(merged_v)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 3. Subtitles for 16:9
+    ass_p = work_dir / "hsubs.ass"
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cairo,42,&H00FFFFFF,&H000000FF,&H001210C5,&HD80E0C98,-1,0,0,0,100,100,0,0,3,10,0,8,40,40,45,1
+Style: SubYellow,Cairo,48,&H0000E5FF,&H00FFFFFF,&H00080812,&HB4000000,-1,0,0,0,100,100,0,0,1,4.5,2.0,2,80,80,120,1
+Style: SubWhite,Cairo,48,&H00FFFFFF,&H0000D7FF,&H00080812,&HB4000000,-1,0,0,0,100,100,0,0,1,4.5,2.0,2,80,80,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{hook_badge}
+"""
+    lines = [header]
+    num_scenes = max(1, len(scenes))
+    step = total_dur / num_scenes
+    for i, sc in enumerate(scenes):
+        st = i * step
+        et = min(total_dur, (i + 1) * step)
+        txt = sc.get("narration_part", "").strip()
+        if txt:
+            style = "SubYellow" if (i % 2 == 0) else "SubWhite"
+            lines.append(f"Dialogue: 2,{_fmt_ts(st)},{_fmt_ts(et)},{style},,0,0,0,,{txt}")
+    ass_p.write_text("\n".join(lines), encoding="utf-8")
+
+    # 4. Drone mix
+    drone_wav = work_dir / "hdrone.wav"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "lavfi",
+        "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
+        str(drone_wav)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    mixed_a = work_dir / "hmixed_a.mp3"
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(audio_path),
+        "-i", str(drone_wav),
+        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+        "-map", "[aout]",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        str(mixed_a)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 5. Burn & encode
+    vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(merged_v),
+        "-i", str(mixed_a),
+        "-vf", vf_final,
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest",
+        str(out_mp4)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    return out_mp4.exists() and out_mp4.stat().st_size > 50000

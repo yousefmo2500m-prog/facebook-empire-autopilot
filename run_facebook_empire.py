@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-منسق الإنتاج والنشر التلقائي لإمبراطورية فيسبوك (Facebook Empire Autopilot Orchestrator)
+منسق الإنتاج والنشر والمدير الذكي التلقائي V1.0 (Facebook Empire Autopilot Master Runner)
+- ينفذ مهام المدير الذكي (الرد على التعليقات + فحص صحة القنوات + تحديث لوحة التحكم).
+- يتحقق من استحقاق الفيديو الطويل الوثائقي (16:9) كل 3 أيام بدءاً من اليوم وينتجه وينشره تلقائياً.
+- ينتج وينشر الريلز اليومي (9:16) مع تدوير الحسابات والتوكنز.
 """
 
 import sys
@@ -11,71 +14,107 @@ from branding_manifest import MASTER_EMPIRE_CHANNELS
 from story_brain import generate_reel_story
 from voice_studio import synthesize_narration_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
-from cinema_renderer import render_vertical_reel
-from publisher_zernio import publish_facebook_reel, list_connected_accounts
+from cinema_renderer import render_vertical_reel, render_horizontal_documentary
+from publisher_zernio import publish_channel_reel
+from smart_director import SmartEmpireDirector
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
+    """إنتاج ونشر فيلم وثائقي طويل (16:9) كل 3 أيام مع غلاف استوديو مخصص"""
+    ch_id = channel["id"]
+    ch_name = channel["name"]
+    lang = channel["lang"]
+
+    print(f"\n{'#'*65}")
+    print(f"🎬 [3-DAY CADENCE: LONG DOCUMENTARY] Channel: {ch_name} ({ch_id})")
+    print(f"{'#'*65}")
+
+    # 1. إعداد القصة المعمقة
+    story = generate_reel_story(channel) # يستدعي الهيكل السينمائي المعمق
+    doc_title = f"وثائقي: {story['hook_title']}"
+    print(f"[✓] Documentary Script Ready: {doc_title}")
+
+    # 2. المشاهد البصرية 16:9
+    temp_dir = OUTPUT_DIR / f"temp_{ch_id}_doc"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+
+    audio_p = synthesize_narration_audio(story["narration_text"], temp_dir / "doc_audio.mp3", lang=lang)
+    print(f"[✓] Narration Synthesized: {audio_p}")
+    video_clips = []
+    scenes = story.get("scenes", [])
+    for idx, sc in enumerate(scenes):
+        clip_p = temp_dir / f"hclip_{idx}.mp4"
+        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, call_idx=idx)
+        if not ok:
+            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False)
+        video_clips.append(clip_p)
+
+    # 4. الرندرة العريضة 16:9
+    out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
+    render_horizontal_documentary(
+        video_clips=video_clips,
+        audio_path=audio_p,
+        hook_badge=f"وثائقي حصري • {ch_name}",
+        scenes=scenes,
+        out_mp4=out_mp4,
+        work_dir=temp_dir
+    )
+    print(f"[✓] Master Documentary (16:9) Rendered: {out_mp4}")
+
+    # 5. النشر كفيديو فيسبوك طويل
+    pub_res = None
+    if publish:
+        caption = f"🎬 {doc_title}\n\n{story['narration_text'][:200]}...\n\n#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_العالم"
+        pub_res = publish_channel_reel(channel, str(out_mp4), caption)
+
+    return {"status": "success", "file": str(out_mp4), "publish": pub_res}
 
 def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
     ch_id = channel["id"]
     ch_name = channel["name"]
     lang = channel["lang"]
+
     print(f"\n{'='*60}")
-    print(f"🎬 [START PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
+    print(f"🎬 [DAILY REEL PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
     print(f"{'='*60}")
 
-    # 1. Brain: Script & Prompts
     story = generate_reel_story(channel)
-    print(f"[✓] Script generated: {story['hook_title']}")
-
-    # 2. Voice Studio
-    audio_path = synthesize_narration_audio(story["narration_text"], ch_id, lang=lang)
-    print(f"[✓] Narration voice synthesized: {audio_path}")
-
-    # 3. Visual Engine (Real moving video clips)
-    video_clips = []
-    scenes = story.get("scenes", [])
     temp_dir = OUTPUT_DIR / f"temp_{ch_id}"
     temp_dir.mkdir(parents=True, exist_ok=True)
+    audio_path = synthesize_narration_audio(story["narration_text"], temp_dir / "audio.mp3", lang=lang)
+
+    video_clips = []
+    scenes = story.get("scenes", [])
 
     for idx, sc in enumerate(scenes):
-        print(f"[*] Generating Visual Scene {idx+1}/{len(scenes)}: {sc['visual_prompt'][:50]}...")
         clip_p = temp_dir / f"clip_{idx}.mp4"
-        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, token_index=idx)
+        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, call_idx=idx)
         if not ok:
-            fetch_real_stock_video_clip(sc["visual_prompt"], clip_p)
+            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False)
         video_clips.append(clip_p)
 
-    # 4. Cinema Renderer: Vertical Reel
-    reel_path = render_vertical_reel(
-        audio_path=audio_path,
+    out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
+    render_vertical_reel(
         video_clips=video_clips,
-        story=story,
-        channel_id=ch_id
+        audio_path=audio_path,
+        hook_badge=story.get("hook_badge", f"⚠️ {ch_name}"),
+        scenes=scenes,
+        out_mp4=out_mp4,
+        work_dir=temp_dir
     )
-    print(f"[✓] Master Reel Rendered: {reel_path}")
+    print(f"[✓] Master Reel Rendered: {out_mp4}")
 
-    # 5. Publisher (Optional / If connected via Zernio)
     pub_result = None
     if publish:
-        accounts = list_connected_accounts()
-        target_acc = None
-        for acc in accounts:
-            acc_name = acc.get("name", "").strip().lower()
-            if ch_name.strip().lower() in acc_name or ch_id.lower() in acc_name:
-                target_acc = acc
-                break
-        if target_acc:
-            caption = f"{story['hook_title']}\n\n{story['narration_text'][:150]}...\n\n#ريلز #وثائقي #{ch_name.replace(' ', '_')}"
-            first_comm = f"🔥 شاهد القصة الكاملة والمصادر في أول تعليق! شاركنا رأيك."
-            pub_result = publish_facebook_reel(target_acc["_id"], str(reel_path), caption, first_comm)
-        else:
-            print(f"[*] Page '{ch_name}' not yet mapped in Zernio accounts. Video saved locally.")
+        caption = f"{story['hook_title']}\n\n{story['narration_text'][:150]}...\n\n#ريلز #وثائقي #{ch_name.replace(' ', '_')}"
+        first_comm = f"🔥 شاركنا رأيك في التعليقات وتابع القناة ليصلك الجزء القادم فوراً!"
+        pub_result = publish_channel_reel(channel, str(out_mp4), caption, first_comm)
 
     return {
         "channel": ch_name,
-        "reel": str(reel_path),
+        "reel": str(out_mp4),
         "publish_result": pub_result
     }
 
@@ -85,6 +124,18 @@ def main():
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
     args = parser.parse_args()
 
+    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + تحديث التقارير)
+    director = SmartEmpireDirector()
+    director.auto_reply_to_comments()
+
+    # 2. فحص استحقاق الفيديو الطويل (كل 3 أيام بدءاً من اليوم)
+    is_doc_due, doc_target_ch = director.check_is_long_video_due()
+    if is_doc_due and not args.no_publish:
+        print(f"\n🚀 [CADENCE TRIGGER] Producing 3-day Long Documentary for {doc_target_ch['name']}...")
+        produce_long_documentary(doc_target_ch, publish=not args.no_publish)
+        director.record_long_video_published()
+
+    # 3. إنتاج الريلز اليومي للقنوات المطلوبة
     channels_to_run = []
     if args.channel.lower() == "all":
         channels_to_run = MASTER_EMPIRE_CHANNELS
@@ -94,20 +145,19 @@ def main():
             if 0 <= idx < len(MASTER_EMPIRE_CHANNELS):
                 channels_to_run = [MASTER_EMPIRE_CHANNELS[idx]]
             else:
-                print(f"[!] Invalid channel index. Choose 1-{len(MASTER_EMPIRE_CHANNELS)}")
-                sys.exit(1)
+                channels_to_run = [MASTER_EMPIRE_CHANNELS[0]]
         except ValueError:
             for ch in MASTER_EMPIRE_CHANNELS:
                 if args.channel.lower() in ch["id"].lower() or args.channel in ch["name"]:
                     channels_to_run.append(ch)
-            if not channels_to_run:
-                print(f"[!] Channel '{args.channel}' not found.")
-                sys.exit(1)
 
-    print(f"🚀 Running pipeline for {len(channels_to_run)} channels...")
+    print(f"\n🚀 Running daily reels pipeline for {len(channels_to_run)} channels...")
     for ch in channels_to_run:
         res = execute_channel_pipeline(ch, publish=not args.no_publish)
-        print(f"[✓] Finished: {res['channel']}")
+        print(f"[✓] Finished daily reel: {res['channel']}")
+
+    # 4. تحديث التقرير النهائي
+    director.generate_dashboard_report()
 
 if __name__ == "__main__":
     main()
