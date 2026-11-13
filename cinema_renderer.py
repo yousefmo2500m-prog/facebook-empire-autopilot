@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""
+محرك المونتاج والإخراج السينمائي V1.0 (Cinema Renderer)
+- يجمع لقطات الفيديو الـ AI والفيديوهات الحقيقية بسلاسة بدون أي صور ثابتة.
+- يقص ويعدل الأبعاد إلى 9:16 (1080x1920) لريلز فيسبوك، أو 16:9 (1920x1080) للأفلام الكاملة.
+- يركب شريط العنوان الخاطف (HookTop) والترجمة الحركية الملونة بالخط العربي العريض (Cairo-Variable.ttf).
+- يدمج الموسيقى التصويرية التوترية في الخلفية.
+"""
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+FONTS_DIR = Path(__file__).resolve().parent / "fonts"
+FONT_AR = FONTS_DIR / "Cairo-Variable.ttf"
+
+def get_ffmpeg_bin() -> str:
+    which_ff = shutil.which("ffmpeg")
+    if which_ff:
+        return which_ff
+    user_ff = Path("/home/user/ffmpeg")
+    if user_ff.exists() and os.access(user_ff, os.X_OK):
+        return str(user_ff)
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
+FFMPEG_BIN = get_ffmpeg_bin()
+
+def get_audio_duration(audio_path: Path) -> float:
+    proc = subprocess.run([FFMPEG_BIN, "-i", str(audio_path)], capture_output=True, text=True)
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr)
+    if not m:
+        return 15.0
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+def build_ass_subtitles(
+    scenes: List[Dict[str, Any]],
+    hook_badge: str,
+    total_dur: float,
+    out_ass: Path
+) -> Path:
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cairo,52,&H00FFFFFF,&H000000FF,&H001210C5,&HD80E0C98,-1,0,0,0,100,100,0,0,3,14,0,8,40,40,65,1
+Style: SubYellow,Cairo,58,&H0000E5FF,&H00FFFFFF,&H00080812,&HB4000000,-1,0,0,0,100,100,0,0,1,5.5,2.0,2,60,60,260,1
+Style: SubWhite,Cairo,58,&H00FFFFFF,&H0000D7FF,&H00080812,&HB4000000,-1,0,0,0,100,100,0,0,1,5.5,2.0,2,60,60,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{hook_badge}
+"""
+    lines = [header]
+    num_scenes = max(1, len(scenes))
+    step = total_dur / num_scenes
+
+    for i, sc in enumerate(scenes):
+        st = i * step
+        et = min(total_dur, (i + 1) * step)
+        txt = sc.get("narration_part", "").strip()
+        if txt:
+            style = "SubYellow" if (i % 2 == 0) else "SubWhite"
+            lines.append(f"Dialogue: 2,{_fmt_ts(st)},{_fmt_ts(et)},{style},,0,0,0,,{txt}")
+
+    out_ass.write_text("\n".join(lines), encoding="utf-8")
+    return out_ass
+
+def _fmt_ts(sec: float) -> str:
+    sec = max(0.0, sec)
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+def render_vertical_reel(
+    video_clips: List[Path],
+    audio_path: Path,
+    hook_badge: str,
+    scenes: List[Dict[str, Any]],
+    out_mp4: Path,
+    work_dir: Path
+) -> bool:
+    """يدمج الكليبات ويقصها لـ 9:16 عمودي ويركب الصوت والترجمة الملونة."""
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    total_dur = get_audio_duration(audio_path)
+
+    if not video_clips:
+        return False
+
+    clip_dur = total_dur / len(video_clips)
+    seg_paths = []
+
+    # 1. Scale/crop each video segment
+    for i, vp in enumerate(video_clips):
+        seg = work_dir / f"seg_{i}.mp4"
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,unsharp=5:5:0.8:5:5:0.0"
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+            "-an", str(seg)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        seg_paths.append(seg)
+
+    # 2. Concat video
+    concat_txt = work_dir / "concat.txt"
+    with open(concat_txt, "w") as f:
+        for sf in seg_paths:
+            f.write(f"file '{sf}'\n")
+
+    merged_v = work_dir / "merged.mp4"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+        "-c", "copy", str(merged_v)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 3. Build Subtitles
+    ass_p = work_dir / "subs.ass"
+    build_ass_subtitles(scenes, hook_badge, total_dur, ass_p)
+
+    # 4. Tension drone sound
+    drone_wav = work_dir / "drone.wav"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "lavfi",
+        "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
+        str(drone_wav)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    mixed_a = work_dir / "mixed_a.mp3"
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(audio_path),
+        "-i", str(drone_wav),
+        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+        "-map", "[aout]",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        str(mixed_a)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 5. Burn subtitles & finalize
+    vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(merged_v),
+        "-i", str(mixed_a),
+        "-vf", vf_final,
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest",
+        str(out_mp4)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    return out_mp4.exists() and out_mp4.stat().st_size > 50000

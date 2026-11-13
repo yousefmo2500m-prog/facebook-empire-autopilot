@@ -1,0 +1,81 @@
+name: 10-Channel Facebook Empire Autopilot (100% Moving Video + Cloned Voice + Zero-Touch)
+
+on:
+  schedule:
+    # 3 دورات إنتاج يومياً في أوقات الذروة بتوقيت القاهرة (12:00 ظهراً، 06:00 مساءً، 10:00 مساءً)
+    - cron: '0 10 * * *'
+    - cron: '0 16 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: 'رقم القناة (01-10) أو all لتشغيل كل القنوات'
+        required: true
+        default: 'all'
+
+concurrency:
+  group: facebook-empire-global-production
+  cancel-in-progress: false
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 & FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri
+          pip install -q --upgrade requests pillow numpy gradio_client kaggle python-dotenv imageio-ffmpeg
+
+      - name: Run Facebook Empire Production Engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          FISH_KEY_1: ${{ secrets.FISH_KEY_1 }}
+          FISH_KEY_2: ${{ secrets.FISH_KEY_2 }}
+          FISH_KEY_3: ${{ secrets.FISH_KEY_3 }}
+          FISH_KEY_4: ${{ secrets.FISH_KEY_4 }}
+          FISH_KEY_5: ${{ secrets.FISH_KEY_5 }}
+          FISH_KEY_6: ${{ secrets.FISH_KEY_6 }}
+          FISH_KEY_7: ${{ secrets.FISH_KEY_7 }}
+          FISH_KEY_8: ${{ secrets.FISH_KEY_8 }}
+          FISH_KEY_9: ${{ secrets.FISH_KEY_9 }}
+          FISH_KEY_10: ${{ secrets.FISH_KEY_10 }}
+          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
+          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
+          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
+          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
+          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
+          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
+          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
+          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
+          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
+          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
+          KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
+          KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
+          KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
+          KAGGLE_KEY_4: ${{ secrets.KAGGLE_KEY_4 }}
+          KAGGLE_KEY_5: ${{ secrets.KAGGLE_KEY_5 }}
+          KAGGLE_KEY_6: ${{ secrets.KAGGLE_KEY_6 }}
+          KAGGLE_KEY_7: ${{ secrets.KAGGLE_KEY_7 }}
+          KAGGLE_KEY_8: ${{ secrets.KAGGLE_KEY_8 }}
+          KAGGLE_KEY_9: ${{ secrets.KAGGLE_KEY_9 }}
+          KAGGLE_KEY_10: ${{ secrets.KAGGLE_KEY_10 }}
+          ZERNIO_KEY_1: ${{ secrets.ZERNIO_KEY_1 }}
+          ZERNIO_KEY_2: ${{ secrets.ZERNIO_KEY_2 }}
+          ZERNIO_KEY_3: ${{ secrets.ZERNIO_KEY_3 }}
+          ZERNIO_KEY_4: ${{ secrets.ZERNIO_KEY_4 }}
+          ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
+        run: |
+          python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}"
