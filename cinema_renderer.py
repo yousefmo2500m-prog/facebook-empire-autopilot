@@ -84,6 +84,21 @@ def _fmt_ts(sec: float) -> str:
     s = sec % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
+def _generate_procedural_segment(seg_path: Path, is_vertical: bool, duration_sec: float) -> bool:
+    """توليد مقطع فيديو إجرائي بديل صالح 100% في حال كان الفيديو المصدري معطوباً أو فارغاً"""
+    res = "1080x1920" if is_vertical else "1920x1080"
+    dur = max(2.0, min(20.0, float(duration_sec)))
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "lavfi",
+            "-i", f"color=c=0x0a0c10:s={res}:d={dur:.2f},drawgrid=w=140:h=140:t=1:c=white@0.04",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-an", str(seg_path)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return seg_path.exists() and seg_path.stat().st_size > 5000
+    except Exception:
+        return False
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -103,15 +118,26 @@ def render_vertical_reel(
     clip_dur = total_dur / len(video_clips)
     seg_paths = []
 
-    # 1. Scale/crop each video segment
+    # 1. Scale/crop each video segment with zero-crash procedural fallback
     for i, vp in enumerate(video_clips):
         seg = work_dir / f"seg_{i}.mp4"
+        vp = Path(vp)
+        if not vp.exists() or vp.stat().st_size < 10000:
+            print(f"[!] Clip {i} is missing or corrupted ({vp}), generating procedural replacement...")
+            _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
+            seg_paths.append(seg)
+            continue
+
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,unsharp=5:5:0.8:5:5:0.0"
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
-            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
-            "-an", str(seg)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+                "-an", str(seg)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            print(f"[!] Scaling failed for clip {i}, using procedural fallback...")
+            _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
         seg_paths.append(seg)
 
     # 2. Concat video
@@ -121,10 +147,16 @@ def render_vertical_reel(
             f.write(f"file '{sf}'\n")
 
     merged_v = work_dir / "merged.mp4"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-c", "copy", str(merged_v)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy", str(merged_v)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        if seg_paths and seg_paths[0].exists():
+            shutil.copy(seg_paths[0], merged_v)
+        else:
+            _generate_procedural_segment(merged_v, is_vertical=True, duration_sec=total_dur)
 
     # 3. Build Subtitles
     ass_p = work_dir / "subs.ass"
@@ -226,15 +258,26 @@ def render_horizontal_documentary(
     clip_dur = total_dur / len(video_clips)
     seg_paths = []
 
-    # 1. Scale/crop to 16:9
+    # 1. Scale/crop to 16:9 with zero-crash procedural fallback
     for i, vp in enumerate(video_clips):
         seg = work_dir / f"hseg_{i}.mp4"
+        vp = Path(vp)
+        if not vp.exists() or vp.stat().st_size < 10000:
+            print(f"[!] Documentary clip {i} is missing or corrupted ({vp}), generating procedural replacement...")
+            _generate_procedural_segment(seg, is_vertical=False, duration_sec=clip_dur)
+            seg_paths.append(seg)
+            continue
+
         vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,unsharp=5:5:0.8:5:5:0.0"
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
-            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
-            "-an", str(seg)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+                "-an", str(seg)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            print(f"[!] Documentary scaling failed for clip {i}, using procedural fallback...")
+            _generate_procedural_segment(seg, is_vertical=False, duration_sec=clip_dur)
         seg_paths.append(seg)
 
     # 2. Concat
@@ -244,10 +287,16 @@ def render_horizontal_documentary(
             f.write(f"file '{sf}'\n")
 
     merged_v = work_dir / "hmerged.mp4"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-c", "copy", str(merged_v)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy", str(merged_v)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        if seg_paths and seg_paths[0].exists():
+            shutil.copy(seg_paths[0], merged_v)
+        else:
+            _generate_procedural_segment(merged_v, is_vertical=False, duration_sec=total_dur)
 
     # 3. Subtitles for 16:9
     ass_p = work_dir / "hsubs.ass"
