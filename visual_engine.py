@@ -148,6 +148,16 @@ def fetch_real_stock_video_clip(
         except Exception as e:
             print(f"[!] Stock fetch error: {e}")
 
-    # Fallback to Procedural Video Generation
+    # Fallback 1: Pollinations AI FLUX 2.5D Motion Generation (Zero-Auth, 100% Free)
+    try:
+        from permanent_api_hub import PermanentVisualHub
+        print(f"[*] Attempting Pollinations FLUX 2.5D motion generation for: '{query[:30]}'")
+        ok = PermanentVisualHub.generate_pollinations_motion_clip(query, out_mp4, is_vertical=is_vertical, duration_sec=4.0)
+        if ok and out_mp4.exists() and out_mp4.stat().st_size > 50000:
+            return True
+    except Exception as exc:
+        print(f"[!] Pollinations motion fallback error: {exc}")
+
+    # Fallback 2: Procedural Video Generation
     print(f"[!] Generating procedural cinematic fallback clip for: '{query[:30]}'")
     return generate_procedural_fallback_clip(out_mp4, is_vertical=is_vertical, duration_sec=4.0)
