@@ -15,7 +15,7 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_style": "egyptian_deep_storyteller",
         "theme": "ancient_myths_and_legends",
         "zernio_key_var": "ZERNIO_KEY_1",
-        "account_id": "6af64b14c24ff46885c55569",
+        "account_id": "6afdcf28c567c48b0ad52b99",
         "page_id": "1416926874837108"
     },
     {
@@ -82,7 +82,7 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_style": "english_deep_epic_narrator",
         "theme": "ancient_myths_and_legends",
         "zernio_key_var": "ZERNIO_KEY_1",
-        "account_id": "6af64b14c24ff46885c5556a",
+        "account_id": "6afdcf28c567c48b0ad52b98",
         "page_id": "1371591049378764"
     },
     {
