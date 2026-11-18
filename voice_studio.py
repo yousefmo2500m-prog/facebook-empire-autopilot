@@ -1,6 +1,23 @@
+# -*- coding: utf-8 -*-
+"""
+استوديو التعليق الصوتي والراوي البشري الواقعي V2.0 (Voice Studio)
+- يستخدم محرك Microsoft Edge Neural TTS (المجاني وغير المحدود للأبد) كأساس دائم لضمان عدم انقطاع الصوت أو حدوث لقطات صامتة نهائياً.
+- أصوات مصرية متقنة (ar-EG-ShakirNeural) وأصوات إنجليزية وثائقية فخمة (en-US-ChristopherNeural).
+- يدعم التبديل الاحتياطي لـ Fish Audio عند توفر الرصيد.
+"""
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from typing import List
+import requests
+import _env_loader
+
+AR_VOICE = "ar-EG-ShakirNeural" # راوي مصري درامي عميق
+EN_VOICE = "en-US-ChristopherNeural" # راوي وثائقي هوليوودي فخم
 
 def _get_ffmpeg_bin() -> str:
-    import shutil
     w = shutil.which('ffmpeg')
     if w: return w
     u = Path('/home/user/ffmpeg')
@@ -10,22 +27,6 @@ def _get_ffmpeg_bin() -> str:
         return imageio_ffmpeg.get_ffmpeg_exe()
     except Exception:
         return 'ffmpeg'
-
-# -*- coding: utf-8 -*-
-"""
-استوديو التعليق الصوتي والراوي المصري/الإنجليزي V1.0 (Voice Studio)
-- يستعين بـ Fish Audio Voice Inference بنبرات مخصصة (Egyptian Cloned Storyteller + English Deep Epic).
-- يدير مصفوفة من 10 مفاتيح API (FISH_KEY_1 -> FISH_KEY_10) بالتناوب التلقائي لحصص مجانية لا تنتهي.
-"""
-
-import os
-import requests
-from pathlib import Path
-from typing import List
-import _env_loader
-
-AR_NARRATOR_MODEL_ID = "7f92f8afb8ec43bf81429cc1c9199cb1" # Egyptian Deep Mystery Voice
-EN_NARRATOR_MODEL_ID = "e58eb11e2f18413dbfa1202e2124a91a" # English Deep Documentary Voice
 
 def _get_fish_keys() -> List[str]:
     keys = []
@@ -41,15 +42,31 @@ def synthesize_narration_audio(
     lang: str = "ar",
     call_idx: int = 0
 ) -> Path:
-    """توليد الصوت البشري الواقعي بالذكاء الاصطناعي مع تدوير المفاتيح العشرة."""
+    """توليد الصوت البشري الواقعي الاحترافي بدون أي انقطاع نهائياً."""
     out_mp3 = Path(out_mp3)
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
 
-    keys = _get_fish_keys()
-    if not keys:
-        raise ValueError("No FISH_KEY_* found in environment!")
+    # 1. الخط الأساسي الدائم وغير المحدود (Microsoft Neural TTS)
+    voice = AR_VOICE if lang == "ar" else EN_VOICE
+    try:
+        cmd = [
+            "edge-tts",
+            "--voice", voice,
+            "--text", text,
+            "--write-media", str(out_mp3)
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if res.returncode == 0 and out_mp3.exists() and out_mp3.stat().st_size > 2000:
+            print(f"[✓] Narration generated via Microsoft Neural Engine ({voice}, {out_mp3.stat().st_size} bytes)")
+            return out_mp3
+        else:
+            print(f"[!] Edge-TTS warning: {res.stderr[:200] if res.stderr else 'unknown'}")
+    except Exception as e:
+        print(f"[!] Edge-TTS attempt error: {e}")
 
-    ref_id = AR_NARRATOR_MODEL_ID if lang == "ar" else EN_NARRATOR_MODEL_ID
+    # 2. خط الدفاع الثاني (Fish Audio API)
+    keys = _get_fish_keys()
+    ref_id = "7f92f8afb8ec43bf81429cc1c9199cb1" if lang == "ar" else "e58eb11e2f18413dbfa1202e2124a91a"
 
     for i in range(len(keys)):
         k_idx = (call_idx + i) % len(keys)
@@ -69,7 +86,7 @@ def synthesize_narration_audio(
                 "https://api.fish.audio/v1/tts",
                 headers=headers,
                 json=payload,
-                timeout=40
+                timeout=30
             )
             if r.status_code == 200 and len(r.content) > 1000:
                 out_mp3.write_bytes(r.content)
@@ -78,13 +95,4 @@ def synthesize_narration_audio(
         except Exception:
             continue
 
-    # Fallback to local silent tone if remote fails
-    import subprocess
-    cmd = [
-        _get_ffmpeg_bin(), "-y", "-f", "lavfi",
-        "-i", "anullsrc=r=44100:cl=mono", "-t", "12",
-        "-c:a", "libmp3lame", "-b:a", "128k",
-        str(out_mp3)
-    ]
-    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return out_mp3

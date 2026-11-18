@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri
-          pip install -q --upgrade requests pillow numpy gradio_client kaggle python-dotenv imageio-ffmpeg
+          pip install -q --upgrade requests pillow numpy gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts
 
       - name: Run Facebook Empire Production Engine
         env:
