@@ -139,28 +139,42 @@ def render_vertical_reel(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     mixed_a = work_dir / "mixed_a.mp3"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(audio_path),
-        "-i", str(drone_wav),
-        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
-        "-map", "[aout]",
-        "-c:a", "libmp3lame", "-b:a", "192k",
-        str(mixed_a)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(audio_path),
+            "-i", str(drone_wav),
+            "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+            "-map", "[aout]",
+            "-c:a", "libmp3lame", "-b:a", "192k",
+            str(mixed_a)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        mixed_a = audio_path
 
     # 5. Burn subtitles & finalize
     vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(merged_v),
-        "-i", str(mixed_a),
-        "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(out_mp4)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v),
+            "-i", str(mixed_a),
+            "-vf", vf_final,
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v),
+            "-i", str(mixed_a),
+            "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
 
@@ -246,27 +260,41 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{hook_badge}
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     mixed_a = work_dir / "hmixed_a.mp3"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(audio_path),
-        "-i", str(drone_wav),
-        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
-        "-map", "[aout]",
-        "-c:a", "libmp3lame", "-b:a", "192k",
-        str(mixed_a)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(audio_path),
+            "-i", str(drone_wav),
+            "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+            "-map", "[aout]",
+            "-c:a", "libmp3lame", "-b:a", "192k",
+            str(mixed_a)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        mixed_a = audio_path
 
     # 5. Burn & encode
     vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(merged_v),
-        "-i", str(mixed_a),
-        "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(out_mp4)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v),
+            "-i", str(mixed_a),
+            "-vf", vf_final,
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        subprocess.run([
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v),
+            "-i", str(mixed_a),
+            "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
