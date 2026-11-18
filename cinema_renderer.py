@@ -84,6 +84,21 @@ def _fmt_ts(sec: float) -> str:
     s = sec % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
+def _generate_procedural_segment(seg_path: Path, is_vertical: bool, duration_sec: float) -> bool:
+    """توليد مقطع فيديو إجرائي بديل صالح 100% في حال كان الفيديو المصدري معطوباً أو فارغاً"""
+    res = "1080x1920" if is_vertical else "1920x1080"
+    dur = max(2.0, min(20.0, float(duration_sec)))
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "lavfi",
+            "-i", f"color=c=0x0a0c10:s={res}:d={dur:.2f},drawgrid=w=140:h=140:t=1:c=white@0.04",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-an", str(seg_path)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return seg_path.exists() and seg_path.stat().st_size > 5000
+    except Exception:
+        return False
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -103,15 +118,26 @@ def render_vertical_reel(
     clip_dur = total_dur / len(video_clips)
     seg_paths = []
 
-    # 1. Scale/crop each video segment
+    # 1. Scale/crop each video segment with zero-crash procedural fallback
     for i, vp in enumerate(video_clips):
         seg = work_dir / f"seg_{i}.mp4"
+        vp = Path(vp)
+        if not vp.exists() or vp.stat().st_size < 10000:
+            print(f"[!] Clip {i} is missing or corrupted ({vp}), generating procedural replacement...")
+            _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
+            seg_paths.append(seg)
+            continue
+
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,unsharp=5:5:0.8:5:5:0.0"
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
-            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
-            "-an", str(seg)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+                "-an", str(seg)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            print(f"[!] Scaling failed for clip {i}, using procedural fallback...")
+            _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
         seg_paths.append(seg)
 
     # 2. Concat video
@@ -121,46 +147,95 @@ def render_vertical_reel(
             f.write(f"file '{sf}'\n")
 
     merged_v = work_dir / "merged.mp4"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-c", "copy", str(merged_v)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy", str(merged_v)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        if seg_paths and seg_paths[0].exists():
+            shutil.copy(seg_paths[0], merged_v)
+        else:
+            _generate_procedural_segment(merged_v, is_vertical=True, duration_sec=total_dur)
 
     # 3. Build Subtitles
     ass_p = work_dir / "subs.ass"
     build_ass_subtitles(scenes, hook_badge, total_dur, ass_p)
 
     # 4. Tension drone sound
+    audio_path = Path(audio_path)
+    if not audio_path.exists() or audio_path.stat().st_size < 1000:
+        print("[!] Audio path invalid or missing, generating synthetic audio...")
+        emergency_a = work_dir / "emergency_audio.mp3"
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "lavfi",
+                "-i", f"sine=frequency=75:duration={int(total_dur)+2},volume=0.25",
+                "-c:a", "libmp3lame", str(emergency_a)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            audio_path = emergency_a
+        except Exception:
+            pass
+
     drone_wav = work_dir / "drone.wav"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "lavfi",
-        "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
-        str(drone_wav)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "lavfi",
+            "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
+            str(drone_wav)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        drone_wav = None
 
     mixed_a = work_dir / "mixed_a.mp3"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(audio_path),
-        "-i", str(drone_wav),
-        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
-        "-map", "[aout]",
-        "-c:a", "libmp3lame", "-b:a", "192k",
-        str(mixed_a)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if drone_wav and drone_wav.exists() and audio_path.exists():
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y",
+                "-i", str(audio_path),
+                "-i", str(drone_wav),
+                "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+                "-map", "[aout]",
+                "-c:a", "libmp3lame", "-b:a", "192k",
+                str(mixed_a)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            mixed_a = audio_path
+    else:
+        mixed_a = audio_path
 
     # 5. Burn subtitles & finalize
     vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(merged_v),
-        "-i", str(mixed_a),
-        "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(out_mp4)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    has_audio = mixed_a.exists() and mixed_a.stat().st_size > 1000
+    try:
+        cmd = [
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v)
+        ]
+        if has_audio:
+            cmd.extend(["-i", str(mixed_a)])
+        cmd.extend([
+            "-vf", vf_final,
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20"
+        ])
+        if has_audio:
+            cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+        cmd.append(str(out_mp4))
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as e:
+        print(f"[!] Subtitle burn failed ({e}), attempting fallback encode...")
+        try:
+            cmd = [FFMPEG_BIN, "-y", "-i", str(merged_v)]
+            if has_audio:
+                cmd.extend(["-i", str(mixed_a)])
+            cmd.extend(["-c:v", "libx264", "-preset", "ultrafast"])
+            if has_audio:
+                cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+            cmd.append(str(out_mp4))
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e2:
+            print(f"[!] Direct encode failed ({e2}), falling back to direct video stream...")
+            shutil.copy(merged_v, out_mp4)
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
 
@@ -183,15 +258,26 @@ def render_horizontal_documentary(
     clip_dur = total_dur / len(video_clips)
     seg_paths = []
 
-    # 1. Scale/crop to 16:9
+    # 1. Scale/crop to 16:9 with zero-crash procedural fallback
     for i, vp in enumerate(video_clips):
         seg = work_dir / f"hseg_{i}.mp4"
+        vp = Path(vp)
+        if not vp.exists() or vp.stat().st_size < 10000:
+            print(f"[!] Documentary clip {i} is missing or corrupted ({vp}), generating procedural replacement...")
+            _generate_procedural_segment(seg, is_vertical=False, duration_sec=clip_dur)
+            seg_paths.append(seg)
+            continue
+
         vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,unsharp=5:5:0.8:5:5:0.0"
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
-            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
-            "-an", str(seg)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-i", str(vp), "-t", f"{clip_dur:.2f}",
+                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+                "-an", str(seg)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            print(f"[!] Documentary scaling failed for clip {i}, using procedural fallback...")
+            _generate_procedural_segment(seg, is_vertical=False, duration_sec=clip_dur)
         seg_paths.append(seg)
 
     # 2. Concat
@@ -201,10 +287,16 @@ def render_horizontal_documentary(
             f.write(f"file '{sf}'\n")
 
     merged_v = work_dir / "hmerged.mp4"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-c", "copy", str(merged_v)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-c", "copy", str(merged_v)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        if seg_paths and seg_paths[0].exists():
+            shutil.copy(seg_paths[0], merged_v)
+        else:
+            _generate_procedural_segment(merged_v, is_vertical=False, duration_sec=total_dur)
 
     # 3. Subtitles for 16:9
     ass_p = work_dir / "hsubs.ass"
@@ -238,35 +330,78 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{hook_badge}
     ass_p.write_text("\n".join(lines), encoding="utf-8")
 
     # 4. Drone mix
+    audio_path = Path(audio_path)
+    if not audio_path.exists() or audio_path.stat().st_size < 1000:
+        print("[!] Documentary audio path invalid or missing, generating synthetic audio...")
+        emergency_a = work_dir / "emergency_haudio.mp3"
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "lavfi",
+                "-i", f"sine=frequency=75:duration={int(total_dur)+2},volume=0.25",
+                "-c:a", "libmp3lame", str(emergency_a)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            audio_path = emergency_a
+        except Exception:
+            pass
+
     drone_wav = work_dir / "hdrone.wav"
-    subprocess.run([
-        FFMPEG_BIN, "-y", "-f", "lavfi",
-        "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
-        str(drone_wav)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "lavfi",
+            "-i", f"sine=frequency=55:duration={total_dur+2},volume=0.20[a1];sine=frequency=82:duration={total_dur+2},volume=0.12[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
+            str(drone_wav)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        drone_wav = None
 
     mixed_a = work_dir / "hmixed_a.mp3"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(audio_path),
-        "-i", str(drone_wav),
-        "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
-        "-map", "[aout]",
-        "-c:a", "libmp3lame", "-b:a", "192k",
-        str(mixed_a)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if drone_wav and drone_wav.exists() and audio_path.exists():
+        try:
+            subprocess.run([
+                FFMPEG_BIN, "-y",
+                "-i", str(audio_path),
+                "-i", str(drone_wav),
+                "-filter_complex", "[0:a]volume=1.35[v];[1:a]volume=0.25[d];[v][d]amix=inputs=2:duration=first[aout]",
+                "-map", "[aout]",
+                "-c:a", "libmp3lame", "-b:a", "192k",
+                str(mixed_a)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            mixed_a = audio_path
+    else:
+        mixed_a = audio_path
 
     # 5. Burn & encode
     vf_final = f"subtitles='{ass_p}':fontsdir='{FONTS_DIR}'"
-    subprocess.run([
-        FFMPEG_BIN, "-y",
-        "-i", str(merged_v),
-        "-i", str(mixed_a),
-        "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(out_mp4)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    has_audio = mixed_a.exists() and mixed_a.stat().st_size > 1000
+    try:
+        cmd = [
+            FFMPEG_BIN, "-y",
+            "-i", str(merged_v)
+        ]
+        if has_audio:
+            cmd.extend(["-i", str(mixed_a)])
+        cmd.extend([
+            "-vf", vf_final,
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20"
+        ])
+        if has_audio:
+            cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+        cmd.append(str(out_mp4))
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as e:
+        print(f"[!] Documentary subtitle burn failed ({e}), attempting fallback encode...")
+        try:
+            cmd = [FFMPEG_BIN, "-y", "-i", str(merged_v)]
+            if has_audio:
+                cmd.extend(["-i", str(mixed_a)])
+            cmd.extend(["-c:v", "libx264", "-preset", "ultrafast"])
+            if has_audio:
+                cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+            cmd.append(str(out_mp4))
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e2:
+            print(f"[!] Direct encode failed ({e2}), copying raw video...")
+            shutil.copy(merged_v, out_mp4)
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000

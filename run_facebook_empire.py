@@ -108,8 +108,10 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
 
     pub_result = None
     if publish:
-        caption = f"{story['hook_title']}\n\n{story['narration_text'][:150]}...\n\n#ريلز #وثائقي #{ch_name.replace(' ', '_')}"
-        first_comm = f"🔥 شاركنا رأيك في التعليقات وتابع القناة ليصلك الجزء القادم فوراً!"
+        cliff = story.get("cliffhanger_hook", "تابع القناة ليصلك الجزء القادم فوراً!")
+        pinned = story.get("pinned_comment", f"🔥 برأيك لو كنت في الموقف ده.. كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
+        caption = f"⚠️ {story['hook_title']}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
+        first_comm = pinned
         pub_result = publish_channel_reel(channel, str(out_mp4), caption, first_comm)
 
     return {
