@@ -50,7 +50,11 @@ def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
         if start_idx != -1 and end_idx != -1 and end_idx > start_idx:
             clean = clean[start_idx:end_idx + 1]
         data = json.loads(clean)
-        if isinstance(data, dict) and "narration_text" in data and "scenes" in data:
+        if isinstance(data, dict) and ("scenes" in data or "narration_text" in data):
+            if "narration_text" not in data and "scenes" in data:
+                data["narration_text"] = " ".join(
+                    sc.get("dialogue", sc.get("narration_part", "")) for sc in data["scenes"]
+                ).strip()
             return data
     except Exception:
         pass
@@ -84,11 +88,17 @@ def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
 
 def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
     """محاولة التوليد عبر Groq Cloud API الفائق السرعة"""
-    keys = _collect_keys(["GROQ_API_KEY", "GROQ_API_KEY_1", "GROQ_API_KEY_2"])
+    groq_keys = [f"GROQ_API_KEY_{i}" for i in range(1, 11)] + ["GROQ_API_KEY", "GROQ_KEY"]
+    keys = _collect_keys(groq_keys)
     if not keys:
         return None
 
-    models = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+    models = [
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "allam-2-7b"
+    ]
     for key in keys:
         for model in models:
             try:
@@ -282,13 +292,13 @@ Output strict JSON only:
   ]
 }}"""
 
-    # 1. Gemini Flash Multi-Key / Multi-Model
-    res = _try_gemini(system_prompt)
+    # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
+    res = _try_groq(system_prompt)
     if res:
         return res
 
-    # 2. Groq Cloud (Llama 3.3 70B)
-    res = _try_groq(system_prompt)
+    # 2. Gemini Flash Multi-Key / Multi-Model
+    res = _try_gemini(system_prompt)
     if res:
         return res
 
