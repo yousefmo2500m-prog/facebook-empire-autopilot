@@ -16,6 +16,7 @@ from voice_studio import synthesize_narration_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
 from cinema_renderer import render_vertical_reel, render_horizontal_documentary
 from publisher_zernio import publish_channel_reel
+from facebook_direct_publisher import publish_channel_reel_direct, get_fb_token_for_channel
 from smart_director import SmartEmpireDirector
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
@@ -112,7 +113,14 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         pinned = story.get("pinned_comment", f"🔥 برأيك لو كنت في الموقف ده.. كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
         caption = f"⚠️ {story['hook_title']}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
         first_comm = pinned
-        pub_result = publish_channel_reel(channel, str(out_mp4), caption, first_comm)
+        
+        # الأولوية الأولى: النشر المباشر عبر Meta Graph API بدون أي وسيط
+        if get_fb_token_for_channel(channel):
+            print(f"[*] Publishing via Direct Meta Graph API (Official Zero-Intermediary)...")
+            pub_result = publish_channel_reel_direct(channel, str(out_mp4), caption, first_comm)
+        else:
+            print(f"[*] Fallback to Zernio API Publisher...")
+            pub_result = publish_channel_reel(channel, str(out_mp4), caption, first_comm)
 
     return {
         "channel": ch_name,
