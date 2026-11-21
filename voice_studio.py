@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import requests
+import edge_tts
 import _env_loader
 
 # أصوات Fish Audio المستنسخة للشخصيات الدرامية
