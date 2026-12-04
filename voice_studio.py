@@ -111,6 +111,9 @@ def synthesize_character_speech(
                     out_mp3.write_bytes(r.content)
                     print(f"[✓] Cloned Speech generated ({role}) via Fish Key #{k_idx+1} ({len(r.content)} bytes)")
                     
+                    # تطبيق الماسترينج الإذاعي لإزالة الروبوتية ورفع الدفء البشري
+                    _apply_studio_mastering(out_mp3)
+
                     # في حالة شخصية الكيان/الكاهن، نطبق فلتر صدى المقابر والتردد السفلي
                     if role == "entity":
                         _apply_tomb_reverb_fx(out_mp3)
@@ -126,6 +129,31 @@ def synthesize_character_speech(
     _generate_emergency_speech_fallback(clean_text, out_mp3, lang)
     return out_mp3
 
+def _apply_studio_mastering(mp3_path: Path):
+    """تطبيق ماسترينج إذاعي احترافي: إزالة الذبذبات المعدنية ورفع دفء ووضوح الصوت البشري"""
+    ffmpeg_bin = _get_ffmpeg_bin()
+    tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
+    filter_chain = (
+        "highpass=f=75,"
+        "equalizer=f=240:width_type=o:width=1.2:g=3.2,"
+        "equalizer=f=3400:width_type=o:width=1.0:g=1.8,"
+        "lowpass=f=11000,"
+        "compand=attacks=0.02:decays=0.2:points=-80/-80|-45/-30|-20/-12|0/-2:gain=2.0,"
+        "alimiter=limit=0.96"
+    )
+    try:
+        subprocess.run([
+            ffmpeg_bin, "-y", "-i", str(mp3_path),
+            "-af", filter_chain,
+            "-c:a", "libmp3lame", "-b:a", "192k",
+            str(tmp_fx)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if tmp_fx.exists() and tmp_fx.stat().st_size > 1000:
+            shutil.move(str(tmp_fx), str(mp3_path))
+    except Exception as e:
+        print(f"[!] Studio mastering error: {e}")
+        if tmp_fx.exists(): tmp_fx.unlink()
+
 def _apply_tomb_reverb_fx(mp3_path: Path):
     """تطبيق فلتر صدى المقابر والتردد الصوتي السفلي للشخصيات الكهنوتية أو الغامضة"""
     ffmpeg_bin = _get_ffmpeg_bin()
@@ -133,7 +161,7 @@ def _apply_tomb_reverb_fx(mp3_path: Path):
     try:
         subprocess.run([
             ffmpeg_bin, "-y", "-i", str(mp3_path),
-            "-filter_complex", "asetrate=44100*0.92,atempo=1.08,aecho=0.8:0.88:60:0.4|0.8:0.88:120:0.3,equalizer=f=120:width_type=h:width=50:g=6",
+            "-af", "asetrate=44100*0.92,atempo=1.08,aecho=0.8:0.88:60|120:0.4|0.3,equalizer=f=120:width_type=h:width=50:g=6",
             "-c:a", "libmp3lame", "-b:a", "192k",
             str(tmp_fx)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
