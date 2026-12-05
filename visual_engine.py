@@ -256,11 +256,10 @@ def animate_image_to_hd_video(
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع حركة Ping-Pong لتغطية كامل مدة المشهد بدون تجميد
     target_dur = max(2.5, float(duration_sec))
+    pts_ratio = max(0.85, target_dur / 3.75)
     vf_chain = (
-        f"[0:v]scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.6:5:5:0.0,"
-        f"eq=contrast=1.04:saturation=1.08,fps=30,format=yuv420p,split=2[vf][vr];"
-        f"[vr]reverse[vrev];"
-        f"[vf][vrev]concat=n=2:v=1:a=0,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS[vout]"
+        f"[0:v]setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.6:5:5:0.0,"
+        f"eq=contrast=1.04:saturation=1.08,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
     )
     try:
         subprocess.run([
