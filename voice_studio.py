@@ -26,9 +26,9 @@ CHARACTER_VOICE_MODELS = {
     "atef_narrator": "6bbe84ec2319482b967dc793c4a771f1",
     
     # 2. طاقم التمثيل الكامل للزوج الثاني: «بَـيـن الـعَـوالِـم» (مدرسة محيي أبو زيد / وعد برياس):
-    "mohy_narrator": "3e499bb8443f4740a1a7febe46e9c63b",           # 1. محيي بسيوني (الراوي الحكواتي الأساسي)
-    "young_hero": "a4142b353e7241c5ab453d30bd111f96",              # 2. ماجد (الشاب المغامر الحماسي)
-    "hero": "a4142b353e7241c5ab453d30bd111f96",
+    "mohy_narrator": "6d4fb244195f4f81b43d057f0ee39ca7",           # 1. محيي أبو زيد Gold V3 (الراوي الحكواتي الأساسي)
+    "young_hero": "afa3c3a6f58146f5945d85d90fa2fab6",              # 2. ماجد (الشاب المغامر الحماسي - Studio V2 Pure)
+    "hero": "afa3c3a6f58146f5945d85d90fa2fab6",
     "mohsen_investigator": "5f68b4dc79d34ad3b355f8e7b726e9ac",     # 3. محسن (الصديق المحقق المتشكك)
     "berya_entity": "d2b86a1cf2d94cb697f914f875f58781",            # 4. برياس (الجنية الخارقة صاحبة الوعد)
     "female_lead": "d2b86a1cf2d94cb697f914f875f58781",
@@ -53,6 +53,27 @@ CHARACTER_VOICE_MODELS = {
     
     # أصوات إنجليزية وثائقية
     "narrator_en": "e58eb11e2f18413dbfa1202e2124a91a"
+}
+
+# خريطة ربط كل موديل صوتي مستنسخ بالمفتاح المالك له مباشرةً لضمان نجاح فوري HTTP 200 من أول محاولة
+MODEL_OWNER_KEY_ENV = {
+    "c65b34b16cbb4aaba7ad306aebbff3a2": "FISH_KEY_1",
+    "afa3c3a6f58146f5945d85d90fa2fab6": "FISH_KEY_1",
+    "a3db8e2ef96748f7908ed0fd1219263a": "FISH_KEY_1",
+    "6bbe84ec2319482b967dc793c4a771f1": "FISH_KEY_1",
+    "3e499bb8443f4740a1a7febe46e9c63b": "FISH_KEY_1",
+    "13f4b9f9d71d4779b25e5c5bf2793888": "FISH_KEY_1",
+    "e2220b5870024b729ffedc626891cf47": "FISH_KEY_2",
+    "d2b86a1cf2d94cb697f914f875f58781": "FISH_KEY_2",
+    "188f933ef23f43208d085351e2e8f4ad": "FISH_KEY_2",
+    "bd2f5485854f495688f65bcabb15b9b5": "FISH_KEY_3",
+    "88058f42a5794418b7d1c9d26f60cdde": "FISH_KEY_3",
+    "5f68b4dc79d34ad3b355f8e7b726e9ac": "FISH_KEY_3",
+    "2241075e4dc643dd86f6a65bbc3b430f": "FISH_KEY_3",
+    "90a7eb81be364eefb55eb840cb49c477": "FISH_KEY_4",
+    "5d97bfa772364271bedb95cce52f71f7": "FISH_KEY_4",
+    "f643b797ecc748929541542e05c0b4f5": "FISH_KEY_5",
+    "6d4fb244195f4f81b43d057f0ee39ca7": "FISH_KEY_5",
 }
 
 def _get_ffmpeg_bin() -> str:
@@ -105,44 +126,48 @@ def synthesize_character_speech(
         ref_id = CHARACTER_VOICE_MODELS["narrator"] if lang == "ar" else CHARACTER_VOICE_MODELS["narrator_en"]
 
     keys = _get_fish_keys()
-    if keys:
-        for i in range(len(keys)):
-            k_idx = (call_idx + i) % len(keys)
-            active_key = keys[k_idx]
-            headers = {
-                "Authorization": f"Bearer {active_key}",
-                "Content-Type": "application/json",
-                "model": "s3-pro-free"
-            }
-            payload = {
-                "text": clean_text,
-                "reference_id": ref_id,
-                "format": "mp3",
-                "latency": "normal"
-            }
-            try:
-                r = requests.post(
-                    "https://api.fish.audio/v1/tts",
-                    headers=headers,
-                    json=payload,
-                    timeout=25
-                )
-                if r.status_code == 200 and len(r.content) > 3000:
-                    out_mp3.write_bytes(r.content)
-                    print(f"[✓] Cloned Speech generated ({role}) via Fish Key #{k_idx+1} ({len(r.content)} bytes)")
-                    
-                    # تطبيق الماسترينج الإذاعي لإزالة الروبوتية ورفع الدفء البشري
-                    _apply_studio_mastering(out_mp3)
+    owner_env = MODEL_OWNER_KEY_ENV.get(ref_id)
+    owner_key = os.environ.get(owner_env, "").strip() if owner_env else ""
+    ordered_keys = []
+    if owner_key:
+        ordered_keys.append(owner_key)
+    for k in keys:
+        if k not in ordered_keys:
+            ordered_keys.append(k)
 
-                    # في حالة شخصية الكيان/الكاهن، نطبق فلتر صدى المقابر والتردد السفلي
-                    if role == "entity":
-                        _apply_tomb_reverb_fx(out_mp3)
-                    return out_mp3
-                else:
-                    print(f"[!] Fish key #{k_idx+1} returned code {r.status_code}, rotating...")
-            except Exception as e:
-                print(f"[!] Fish key #{k_idx+1} network error: {e}")
-                continue
+    if ordered_keys:
+        for k_idx, active_key in enumerate(ordered_keys):
+            for fish_model in ("s3-pro-free", "s2.1-pro-free"):
+                headers = {
+                    "Authorization": f"Bearer {active_key}",
+                    "Content-Type": "application/json",
+                    "model": fish_model
+                }
+                payload = {
+                    "text": clean_text,
+                    "reference_id": ref_id,
+                    "format": "mp3",
+                    "latency": "normal"
+                }
+                try:
+                    r = requests.post(
+                        "https://api.fish.audio/v1/tts",
+                        headers=headers,
+                        json=payload,
+                        timeout=25
+                    )
+                    if r.status_code == 200 and len(r.content) > 3000:
+                        out_mp3.write_bytes(r.content)
+                        print(f"[✓] Cloned Speech generated ({role} / {fish_model}) via Fish Key ({len(r.content)} bytes)")
+                        _apply_studio_mastering(out_mp3)
+                        if role == "entity":
+                            _apply_tomb_reverb_fx(out_mp3)
+                        return out_mp3
+                    elif r.status_code == 400 and "Reference not found" in r.text:
+                        break  # Try next key that owns this reference_id
+                except Exception as e:
+                    print(f"[!] Fish key network error: {e}")
+                    break
 
     # في حالة الطوارئ القصوى فقط، محرك بديل مع التحذير
     print(f"[⚠️ WARNING] Fish Audio keys exhausted. Synthesizing emergency audio.")
@@ -150,16 +175,14 @@ def synthesize_character_speech(
     return out_mp3
 
 def _apply_studio_mastering(mp3_path: Path):
-    """تطبيق ماسترينج إذاعي احترافي: إزالة الذبذبات المعدنية ورفع دفء ووضوح الصوت البشري"""
+    """تطبيق ماسترينج إذاعي احترافي نقي: الحفاظ على ترددات الوضوح البشري (3.2kHz) وإزالة الكتمة"""
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
     filter_chain = (
         "highpass=f=75,"
-        "lowpass=f=10500,"
-        "equalizer=f=220:width_type=o:width=1.0:g=2.5,"
-        "equalizer=f=3800:width_type=o:width=1.0:g=-3.0,"
-        "equalizer=f=7500:width_type=o:width=1.0:g=-3.0,"
-        "acompressor=threshold=-18dB:ratio=2.5:attack=20:release=150,"
+        "equalizer=f=180:width_type=o:width=1.0:g=1.5,"
+        "equalizer=f=3200:width_type=o:width=1.0:g=2.0,"
+        "acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,"
         "loudnorm=I=-16:TP=-1.5:LRA=8"
     )
     try:

@@ -156,13 +156,13 @@ def build_ass_subtitles(
     font_family = _ensure_cairo_black_font()
     res_x = 1080 if is_vertical else 1920
     res_y = 1920 if is_vertical else 1080
-    sub_size = 86 if is_vertical else 64
-    hook_size = 52 if is_vertical else 42
-    spk_size = 46 if is_vertical else 38
-    margin_v = 330 if is_vertical else 135
-    spk_margin_v = 475 if is_vertical else 225
+    sub_size = 62 if is_vertical else 54
+    hook_size = 42 if is_vertical else 36
+    spk_size = 40 if is_vertical else 34
+    margin_v = 135 if is_vertical else 95
+    spk_margin_v = 235 if is_vertical else 165
 
-    clean_hook = re.sub(r"[^\w\s\u0600-\u06FF\-\—\:\!\؟\?]", "", str(hook_badge)).strip() or "تحقيق غامض"
+    clean_hook = re.sub(r"[^\w\s\u0600-\u06FF\-\—\:\!\؟\?]", "", str(hook_badge)).strip() or "بين العوالم"
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -173,9 +173,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: HookTop,{font_family},{hook_size},&H0000E5FF,&H000000FF,&H00080812,&HE0080814,-1,0,0,0,100,100,0,0,3,16,0,8,40,40,85,1
-Style: SpeakerBadge,{font_family},{spk_size},&H0000D7FF,&H000000FF,&H00000000,&HC0000000,-1,0,0,0,100,100,0,0,3,12,0,2,60,60,{spk_margin_v},1
-Style: KineticLead,{font_family},{sub_size},&H00FFFFFF,&H000000FF,&H00000000,&HE0000000,-1,0,0,0,100,100,0,0,1,7.5,4.0,2,50,50,{margin_v},1
+Style: HookTop,{font_family},{hook_size},&H0066D9FF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3.5,2.0,9,45,45,45,1
+Style: SpeakerBadge,{font_family},{spk_size},&H0066D9FF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3.5,2.0,2,60,60,{spk_margin_v},1
+Style: KineticLead,{font_family},{sub_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4.5,2.5,2,65,65,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
