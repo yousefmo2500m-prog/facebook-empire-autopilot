@@ -1,0 +1,65 @@
+{
+  "hook_title": "السر المدفون تحت المقبرة: اللي فتحوا الباب ده.. مين اللي رجع منهم؟",
+  "hook_badge": "⚠️ تحقيق غامض",
+  "pinned_comment": "قولولي بصراحة.. هل كنتم هتدخلوا مع يوسف ومريم لو عرفتوا إن الشيخ حكيم كان بيحذرهم من الأول؟ ولا الكراهية بتخليك تتعثر في نفس الفخ؟ اكتبوا رأيكم في الكومنتات قبل ما ينزل الجزء الثاني!",
+  "cliffhanger_hook": "والأدهى من كده إن الصوت اللي سمعناه من ورا الباب.. كان صوت يوسف نفسه وهو بيصرخ! تابعوا الجزء الثاني الآن!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "في ليلة كانت فيها ريح الشمال بتصرخ زي الشياطين.. وقفنا قدام مدخل سرداب 'الملك المنسي' اللي كل أهل القرية بيقولوا إن اللي بيدخله مش بيرجع بنفسه!",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide establishing shot of an ominous ancient sandstone tomb entrance at midnight, violent desert dust storm swirling, dramatic volumetric amber torchlight, photorealistic 8k, 35mm film grain"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "يوسف",
+      "voice_role": "hero",
+      "dialogue": "يا مريم.. خدي بالك، الشيخ حكيم قالي إن النقش ده مش كلام عادي، ده تحذير من إله الموت نفسه. لو هنقرب خطوة واحدة من ده، هنعيش في الندم لآخر نفس!",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Cinematic medium two-shot of a young terrified Egyptian adventurer holding a flickering torch looking nervously at his companion, ancient stone corridors, detailed expressive eyes, dramatic shadows, 8k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "مريم",
+      "voice_role": "female_lead",
+      "dialogue": "اسكتي دقيقة وسمعي كويس.. ده مش صوت الريح، سيمي الزلازل الصغيرة دي.. في حاجة ضخمة بتتحرك ورا الجدار ده بتزحزح الحجر ناحيتنا!",
+      "foley_sfx": "stone_friction",
+      "visual_prompt": "Over-the-shoulder POV shot inspecting a massive sealed granite door with ancient glowing cracks, dust crumbling between stone seams, extreme depth of field, hyperrealistic texture"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "الكائن الأثري",
+      "voice_role": "entity",
+      "dialogue": "من تجرأ على كسر ختم الصمت بعد ثلاثة آلاف عام؟ لن تغادروا هذا السرداب أبداً!",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Cinematic extreme close-up of a terrifying shadowy ancient silhouette with glowing cyan eyes emerging from deep darkness, volumetric smoke, cinematic horror lighting, 8k masterpiece"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "climax_cliffhanger",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "وفجأة.. انطفأت كل المشاعل، وانقفل الباب الصخري ورانا تماماً! انتظروا الجزء الثاني لمعرفة ما حدث!",
+      "foley_sfx": "sub_bass_drop",
+      "visual_prompt": "Cinematic shock cut to complete darkness with a single glowing ancient hieroglyphic seal violently slamming shut, dust shockwave, dramatic film still"
+    }
+  ],
+  "narration_text": "في ليلة كانت فيها ريح الشمال بتصرخ زي الشياطين.. وقفنا قدام مدخل سرداب 'الملك المنسي' اللي كل أهل القرية بيقولوا إن اللي بيدخله مش بيرجع بنفسه! يا مريم.. خدي بالك، الشيخ حكيم قالي إن النقش ده مش كلام عادي، ده تحذير من إله الموت نفسه. لو هنقرب خطوة واحدة من ده، هنعيش في الندم لآخر نفس! اسكتي دقيقة وسمعي كويس.. ده مش صوت الريح، سيمي الزلازل الصغيرة دي.. في حاجة ضخمة بتتحرك ورا الجدار ده بتزحزح الحجر ناحيتنا! من تجرأ على كسر ختم الصمت بعد ثلاثة آلاف عام؟ لن تغادروا هذا السرداب أبداً! وفجأة.. انطفأت كل المشاعل، وانقفل الباب الصخري ورانا تماماً! انتظروا الجزء الثاني لمعرفة ما حدث!",
+  "title_audit": {
+    "title": "السر المدفون تحت المقبرة: اللي فتحوا الباب ده.. مين اللي رجع منهم؟",
+    "thumb_text": "⚠️ تحقيق غامض",
+    "raw_output": "\"السر المدفون تحت المقبرة: اللي فتحوا الباب ده.. مين اللي رجع منهم؟\"\n  66 chars   score 48/100\n    x  length       66 characters - desktop search cuts near 60\n    x  mobile       a mobile feed shows about \"السر المدفون تحت المقبرة: اللي فتحوا...\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "في ليلة كانت فيها ريح الشمال بتصرخ زي الشياطين.. وقفنا قدام مدخل سرداب 'الملك المنسي' اللي كل أهل القرية بيقولوا إن اللي بيدخله مش بيرجع بنفسه!",
+    "raw_output": "في ليلة كانت فيها ريح الشمال بتصرخ زي الشياطين.. وقفنا قدام مدخل سرداب 'الملك المنسي' اللي كل أهل القرية بيقولوا إن اللي بيدخله مش بيرجع بنفسه!\n  ------------------------------------------------------------------------\n    SPECIFICITY   34  ######\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY       34  ######\n    VERDICT       26  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

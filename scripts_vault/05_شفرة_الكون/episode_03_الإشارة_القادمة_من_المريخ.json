@@ -1,0 +1,65 @@
+{
+  "hook_title": "الإشارة القادمة من المريخ لم تكن خطأً.. بل دعوة رسمية للانضمام!",
+  "hook_badge": "⚠️ تسريب فضائي",
+  "pinned_comment": "لو كنت مكان 'كريم' وقعدت في المحطة الفضائية لوحدك وأنت عايز ترجع الأرض بعد سنة كاملة.. هل كنت هتفتح الصندوق الأسود اللي بيوصلك من مكان ما في عمق الفضاء؟ اكتب رأيك في الكومنتات: 'أفتح' ولا 'أقفل'؟",
+  "cliffhanger_hook": "وأنا كنت بكتب 'نحبك' في آخر سطر.. لقيت الرد اتكتب قدامي: 'أنت مش لوحدك.. احنا كمان بنحبك.. وبنستني عند بوابة الشمس'!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "في العام 2147، كانت محطة 'أوراكل-7' عائمة في الفراغ الصامت، لأني كنت أنا الوحيد اللي بيشوف النجوم من ورا الزجاج، ولأني كنت الوحيد اللي بيستنى إشارة من مكان مش موجود على أي خريطة فلكية!",
+      "foley_sfx": "low_frequency_hum",
+      "visual_prompt": "Cinematic ultra-wide establishing shot of a massive, sleek sci-fi space station drifting in deep space, Earth is a tiny blue dot far away, dramatic lens flare from a distant star, cold blue and cyan color grading, photorealistic 8k, volumetric lighting"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "كريم (المهندس)",
+      "voice_role": "hero",
+      "dialogue": "يا دكتورة ليلى، أنا مش بقولك إني مجنون، بس المنطق مش معانا.. النظام ده مش قايمن على الخوارزميات اللي بنعرفها، ده بيتصرف زي كائن حي! شوفي الشاشات.. هو بيتغير كل ثانية!",
+      "foley_sfx": "digital_glitch_stutter",
+      "visual_prompt": "Cinematic medium two-shot inside a dimly lit control room, a stressed Egyptian male engineer pointing frantically at holographic screens showing chaotic data streams, a calm female scientist looking skeptical, neon reflections on their faces, cyberpunk aesthetic, 8k detail"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "ليلى (العالم)",
+      "voice_role": "female_lead",
+      "dialogue": "اسكت وشوف.. الإشارات دي مش عشوائية! لو رتبت الترددات زي ما طلبت مني الـAI، هتلاقيها بتشكل مكتبة كاملة.. هي مش بتبعت بيانات، هي بتبعت تاريخ! تاريخ مش مالنا.. تاريخ مالنا قبل ما نولد!",
+      "foley_sfx": "sonar_ping_rising",
+      "visual_prompt": "Over-the-shoulder POV shot focusing on a complex hologram of ancient-looking geometric patterns floating in mid-air, glowing amber and gold, intricate details resembling hieroglyphs mixed with binary code, shallow depth of field, hyperrealistic"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "الكيان الفضائي",
+      "voice_role": "entity",
+      "dialogue": "لقد استيقظتُ من سباتي الطويل.. الأرض لم تعد صامتة.. سأرسل لك مفتاح البوابة.. لا تدع الخوف يعميك عن حقيقة وجودك",
+      "foley_sfx": "braam_hit_deep",
+      "visual_prompt": "Cinematic extreme close-up of a sleek, obsidian-black drone emerging from a swirling nebula, its core pulsing with intense white light, terrifyingly beautiful, cinematic horror lighting, 8k masterpiece, sharp focus"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "climax_cliffhanger",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "وفي اللحظة اللي ضغطت فيها على زر الاستقبال.. كل الأنوار في المحطة انطفأت، وبقينا نسمع صوت تنفسنا.. وصوت آخر.. قريب جداً.. من ورا الباب المعدني!",
+      "foley_sfx": "heartbeat_ramp_to_silence",
+      "visual_prompt": "Cinematic shock cut to complete darkness inside the control room, only a single red emergency light blinking slowly, a silhouette of a tall, humanoid figure standing silently in the doorway, dust particles floating in the light beam, dramatic tension, 8k"
+    }
+  ],
+  "narration_text": "في العام 2147، كانت محطة 'أوراكل-7' عائمة في الفراغ الصامت، لأني كنت أنا الوحيد اللي بيشوف النجوم من ورا الزجاج، ولأني كنت الوحيد اللي بيستنى إشارة من مكان مش موجود على أي خريطة فلكية! يا دكتورة ليلى، أنا مش بقولك إني مجنون، بس المنطق مش معانا.. النظام ده مش قايمن على الخوارزميات اللي بنعرفها، ده بيتصرف زي كائن حي! شوفي الشاشات.. هو بيتغير كل ثانية! اسكت وشوف.. الإشارات دي مش عشوائية! لو رتبت الترددات زي ما طلبت مني الـAI، هتلاقيها بتشكل مكتبة كاملة.. هي مش بتبعت بيانات، هي بتبعت تاريخ! تاريخ مش مالنا.. تاريخ مالنا قبل ما نولد! لقد استيقظتُ من سباتي الطويل.. الأرض لم تعد صامتة.. سأرسل لك مفتاح البوابة.. لا تدع الخوف يعميك عن حقيقة وجودك وفي اللحظة اللي ضغطت فيها على زر الاستقبال.. كل الأنوار في المحطة انطفأت، وبقينا نسمع صوت تنفسنا.. وصوت آخر.. قريب جداً.. من ورا الباب المعدني!",
+  "title_audit": {
+    "title": "الإشارة القادمة من المريخ لم تكن خطأً.. بل دعوة رسمية للانضمام!",
+    "thumb_text": "⚠️ تسريب فضائي",
+    "raw_output": "\"الإشارة القادمة من المريخ لم تكن خطأً.. بل دعوة رسمية للانضمام!\"\n  63 chars   score 48/100\n    x  length       63 characters - desktop search cuts near 60\n    x  mobile       a mobile feed shows about \"الإشارة القادمة من المريخ لم تكن خطأً.....\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "في العام 2147، كانت محطة 'أوراكل-7' عائمة في الفراغ الصامت، لأني كنت أنا الوحيد اللي بيشوف النجوم من ورا الزجاج، ولأني كنت الوحيد اللي بيستنى إشارة من مكان مش موجود على أي خريطة فلكية!",
+    "raw_output": "في العام 2147، كانت محطة 'أوراكل-7' عائمة في الفراغ الصامت، لأني كنت أنا الوحيد اللي بيشوف النجوم من ورا الزجاج، ولأني كنت الوحيد اللي بيستنى إشارة من مكان مش موجود على أي خريطة فلكية!\n  ------------------------------------------------------------------------\n    SPECIFICITY   78  ###############\n    ADDRESS       26  #####\n    STAKES        36  #######\n    CURIOSITY     24  ####\n    BREVITY       34  ######\n    VERDICT       33  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      CURIOSITY - cut the half of the sentence that answers itself",
+    "success": true
+  }
+}

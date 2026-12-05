@@ -1,17 +1,19 @@
-name: 10-Channel Facebook Empire Autopilot (100% Moving Video + Cloned Voice + Zero-Touch)
+name: 10-Channel Facebook Empire Autopilot V4.0 (100 HF Tokens + Cloned Cast + Pro Foley + Kinetic Karaoke)
 
 on:
   schedule:
-    # 3 دورات إنتاج يومياً في أوقات الذروة بتوقيت القاهرة (12:00 ظهراً، 06:00 مساءً، 10:00 مساءً)
-    - cron: '0 10 * * *'
-    - cron: '0 16 * * *'
-    - cron: '0 20 * * *'
+    # دورة نشر يومية في وقت الذروة بتوقيت القاهرة (07:00 مساءً = 17:00 UTC)
+    - cron: '0 17 * * *'
   workflow_dispatch:
     inputs:
       channel_id:
         description: 'رقم القناة (01-10) أو all لتشغيل كل القنوات'
         required: true
         default: 'all'
+      no_publish:
+        description: 'إنتاج ورندرة فقط بدون نشر (true/false)'
+        required: false
+        default: 'false'
 
 concurrency:
   group: facebook-empire-global-production
@@ -20,7 +22,9 @@ concurrency:
 jobs:
   produce-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -35,14 +39,44 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri
-          pip install -q --upgrade requests pillow numpy gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts
 
-      - name: Run Facebook Empire Production Engine
+      - name: Run Facebook Empire Production Engine V4.0
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+          GEMINI_API_KEY_15: ${{ secrets.GEMINI_API_KEY_15 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          BIGMODEL_API_KEY: ${{ secrets.BIGMODEL_API_KEY }}
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY }}
+          XKIRO_KEY_1: ${{ secrets.XKIRO_KEY_1 }}
+          XKIRO_KEY_2: ${{ secrets.XKIRO_KEY_2 }}
+          XKIRO_KEY_3: ${{ secrets.XKIRO_KEY_3 }}
+          XKIRO_KEY_4: ${{ secrets.XKIRO_KEY_4 }}
+          XKIRO_KEY_5: ${{ secrets.XKIRO_KEY_5 }}
+          XKIRO_KEY_6: ${{ secrets.XKIRO_KEY_6 }}
+          XKIRO_KEY_7: ${{ secrets.XKIRO_KEY_7 }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_R2_ACCESS_KEY: ${{ secrets.CF_R2_ACCESS_KEY }}
+          CF_R2_SECRET_KEY: ${{ secrets.CF_R2_SECRET_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FISH_KEY_1: ${{ secrets.FISH_KEY_1 }}
           FISH_KEY_2: ${{ secrets.FISH_KEY_2 }}
@@ -54,6 +88,7 @@ jobs:
           FISH_KEY_8: ${{ secrets.FISH_KEY_8 }}
           FISH_KEY_9: ${{ secrets.FISH_KEY_9 }}
           FISH_KEY_10: ${{ secrets.FISH_KEY_10 }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
           HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
           HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
@@ -64,6 +99,96 @@ jobs:
           HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
           HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
           HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
+          HF_TOKEN_11: ${{ secrets.HF_TOKEN_11 }}
+          HF_TOKEN_12: ${{ secrets.HF_TOKEN_12 }}
+          HF_TOKEN_13: ${{ secrets.HF_TOKEN_13 }}
+          HF_TOKEN_14: ${{ secrets.HF_TOKEN_14 }}
+          HF_TOKEN_15: ${{ secrets.HF_TOKEN_15 }}
+          HF_TOKEN_16: ${{ secrets.HF_TOKEN_16 }}
+          HF_TOKEN_17: ${{ secrets.HF_TOKEN_17 }}
+          HF_TOKEN_18: ${{ secrets.HF_TOKEN_18 }}
+          HF_TOKEN_19: ${{ secrets.HF_TOKEN_19 }}
+          HF_TOKEN_20: ${{ secrets.HF_TOKEN_20 }}
+          HF_TOKEN_21: ${{ secrets.HF_TOKEN_21 }}
+          HF_TOKEN_22: ${{ secrets.HF_TOKEN_22 }}
+          HF_TOKEN_23: ${{ secrets.HF_TOKEN_23 }}
+          HF_TOKEN_24: ${{ secrets.HF_TOKEN_24 }}
+          HF_TOKEN_25: ${{ secrets.HF_TOKEN_25 }}
+          HF_TOKEN_26: ${{ secrets.HF_TOKEN_26 }}
+          HF_TOKEN_27: ${{ secrets.HF_TOKEN_27 }}
+          HF_TOKEN_28: ${{ secrets.HF_TOKEN_28 }}
+          HF_TOKEN_29: ${{ secrets.HF_TOKEN_29 }}
+          HF_TOKEN_30: ${{ secrets.HF_TOKEN_30 }}
+          HF_TOKEN_31: ${{ secrets.HF_TOKEN_31 }}
+          HF_TOKEN_32: ${{ secrets.HF_TOKEN_32 }}
+          HF_TOKEN_33: ${{ secrets.HF_TOKEN_33 }}
+          HF_TOKEN_34: ${{ secrets.HF_TOKEN_34 }}
+          HF_TOKEN_35: ${{ secrets.HF_TOKEN_35 }}
+          HF_TOKEN_36: ${{ secrets.HF_TOKEN_36 }}
+          HF_TOKEN_37: ${{ secrets.HF_TOKEN_37 }}
+          HF_TOKEN_38: ${{ secrets.HF_TOKEN_38 }}
+          HF_TOKEN_39: ${{ secrets.HF_TOKEN_39 }}
+          HF_TOKEN_40: ${{ secrets.HF_TOKEN_40 }}
+          HF_TOKEN_41: ${{ secrets.HF_TOKEN_41 }}
+          HF_TOKEN_42: ${{ secrets.HF_TOKEN_42 }}
+          HF_TOKEN_43: ${{ secrets.HF_TOKEN_43 }}
+          HF_TOKEN_44: ${{ secrets.HF_TOKEN_44 }}
+          HF_TOKEN_45: ${{ secrets.HF_TOKEN_45 }}
+          HF_TOKEN_46: ${{ secrets.HF_TOKEN_46 }}
+          HF_TOKEN_47: ${{ secrets.HF_TOKEN_47 }}
+          HF_TOKEN_48: ${{ secrets.HF_TOKEN_48 }}
+          HF_TOKEN_49: ${{ secrets.HF_TOKEN_49 }}
+          HF_TOKEN_50: ${{ secrets.HF_TOKEN_50 }}
+          HF_TOKEN_51: ${{ secrets.HF_TOKEN_51 }}
+          HF_TOKEN_52: ${{ secrets.HF_TOKEN_52 }}
+          HF_TOKEN_53: ${{ secrets.HF_TOKEN_53 }}
+          HF_TOKEN_54: ${{ secrets.HF_TOKEN_54 }}
+          HF_TOKEN_55: ${{ secrets.HF_TOKEN_55 }}
+          HF_TOKEN_56: ${{ secrets.HF_TOKEN_56 }}
+          HF_TOKEN_57: ${{ secrets.HF_TOKEN_57 }}
+          HF_TOKEN_58: ${{ secrets.HF_TOKEN_58 }}
+          HF_TOKEN_59: ${{ secrets.HF_TOKEN_59 }}
+          HF_TOKEN_60: ${{ secrets.HF_TOKEN_60 }}
+          HF_TOKEN_61: ${{ secrets.HF_TOKEN_61 }}
+          HF_TOKEN_62: ${{ secrets.HF_TOKEN_62 }}
+          HF_TOKEN_63: ${{ secrets.HF_TOKEN_63 }}
+          HF_TOKEN_64: ${{ secrets.HF_TOKEN_64 }}
+          HF_TOKEN_65: ${{ secrets.HF_TOKEN_65 }}
+          HF_TOKEN_66: ${{ secrets.HF_TOKEN_66 }}
+          HF_TOKEN_67: ${{ secrets.HF_TOKEN_67 }}
+          HF_TOKEN_68: ${{ secrets.HF_TOKEN_68 }}
+          HF_TOKEN_69: ${{ secrets.HF_TOKEN_69 }}
+          HF_TOKEN_70: ${{ secrets.HF_TOKEN_70 }}
+          HF_TOKEN_71: ${{ secrets.HF_TOKEN_71 }}
+          HF_TOKEN_72: ${{ secrets.HF_TOKEN_72 }}
+          HF_TOKEN_73: ${{ secrets.HF_TOKEN_73 }}
+          HF_TOKEN_74: ${{ secrets.HF_TOKEN_74 }}
+          HF_TOKEN_75: ${{ secrets.HF_TOKEN_75 }}
+          HF_TOKEN_76: ${{ secrets.HF_TOKEN_76 }}
+          HF_TOKEN_77: ${{ secrets.HF_TOKEN_77 }}
+          HF_TOKEN_78: ${{ secrets.HF_TOKEN_78 }}
+          HF_TOKEN_79: ${{ secrets.HF_TOKEN_79 }}
+          HF_TOKEN_80: ${{ secrets.HF_TOKEN_80 }}
+          HF_TOKEN_81: ${{ secrets.HF_TOKEN_81 }}
+          HF_TOKEN_82: ${{ secrets.HF_TOKEN_82 }}
+          HF_TOKEN_83: ${{ secrets.HF_TOKEN_83 }}
+          HF_TOKEN_84: ${{ secrets.HF_TOKEN_84 }}
+          HF_TOKEN_85: ${{ secrets.HF_TOKEN_85 }}
+          HF_TOKEN_86: ${{ secrets.HF_TOKEN_86 }}
+          HF_TOKEN_87: ${{ secrets.HF_TOKEN_87 }}
+          HF_TOKEN_88: ${{ secrets.HF_TOKEN_88 }}
+          HF_TOKEN_89: ${{ secrets.HF_TOKEN_89 }}
+          HF_TOKEN_90: ${{ secrets.HF_TOKEN_90 }}
+          HF_TOKEN_91: ${{ secrets.HF_TOKEN_91 }}
+          HF_TOKEN_92: ${{ secrets.HF_TOKEN_92 }}
+          HF_TOKEN_93: ${{ secrets.HF_TOKEN_93 }}
+          HF_TOKEN_94: ${{ secrets.HF_TOKEN_94 }}
+          HF_TOKEN_95: ${{ secrets.HF_TOKEN_95 }}
+          HF_TOKEN_96: ${{ secrets.HF_TOKEN_96 }}
+          HF_TOKEN_97: ${{ secrets.HF_TOKEN_97 }}
+          HF_TOKEN_98: ${{ secrets.HF_TOKEN_98 }}
+          HF_TOKEN_99: ${{ secrets.HF_TOKEN_99 }}
+          HF_TOKEN_100: ${{ secrets.HF_TOKEN_100 }}
           KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
           KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
           KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
@@ -74,10 +199,51 @@ jobs:
           KAGGLE_KEY_8: ${{ secrets.KAGGLE_KEY_8 }}
           KAGGLE_KEY_9: ${{ secrets.KAGGLE_KEY_9 }}
           KAGGLE_KEY_10: ${{ secrets.KAGGLE_KEY_10 }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN_1: ${{ secrets.FB_PAGE_TOKEN_1 }}
+          FB_PAGE_TOKEN_2: ${{ secrets.FB_PAGE_TOKEN_2 }}
+          FB_PAGE_TOKEN_3: ${{ secrets.FB_PAGE_TOKEN_3 }}
+          FB_PAGE_TOKEN_4: ${{ secrets.FB_PAGE_TOKEN_4 }}
+          FB_PAGE_TOKEN_5: ${{ secrets.FB_PAGE_TOKEN_5 }}
+          FB_PAGE_TOKEN_6: ${{ secrets.FB_PAGE_TOKEN_6 }}
+          FB_PAGE_TOKEN_7: ${{ secrets.FB_PAGE_TOKEN_7 }}
+          FB_PAGE_TOKEN_8: ${{ secrets.FB_PAGE_TOKEN_8 }}
+          FB_PAGE_TOKEN_9: ${{ secrets.FB_PAGE_TOKEN_9 }}
+          FB_PAGE_TOKEN_10: ${{ secrets.FB_PAGE_TOKEN_10 }}
+          FB_PAGE_TOKEN_11: ${{ secrets.FB_PAGE_TOKEN_11 }}
+          FB_PAGE_TOKEN_12: ${{ secrets.FB_PAGE_TOKEN_12 }}
+          FB_PAGE_TOKEN_13: ${{ secrets.FB_PAGE_TOKEN_13 }}
+          FB_PAGE_TOKEN_14: ${{ secrets.FB_PAGE_TOKEN_14 }}
+          FB_PAGE_TOKEN_15: ${{ secrets.FB_PAGE_TOKEN_15 }}
+          FB_PAGE_TOKEN_1502696702921917: ${{ secrets.FB_PAGE_TOKEN_1502696702921917 }}
+          FB_PAGE_TOKEN_1566173123242332: ${{ secrets.FB_PAGE_TOKEN_1566173123242332 }}
+          FB_PAGE_TOKEN_1399731836565751: ${{ secrets.FB_PAGE_TOKEN_1399731836565751 }}
+          FB_PAGE_TOKEN_1484436684754611: ${{ secrets.FB_PAGE_TOKEN_1484436684754611 }}
+          FB_PAGE_TOKEN_1528905610296230: ${{ secrets.FB_PAGE_TOKEN_1528905610296230 }}
+          FB_PAGE_TOKEN_1439823825882075: ${{ secrets.FB_PAGE_TOKEN_1439823825882075 }}
+          FB_PAGE_TOKEN_1490712510790092: ${{ secrets.FB_PAGE_TOKEN_1490712510790092 }}
+          FB_PAGE_TOKEN_1371258942748210: ${{ secrets.FB_PAGE_TOKEN_1371258942748210 }}
+          FB_PAGE_TOKEN_1365949939944203: ${{ secrets.FB_PAGE_TOKEN_1365949939944203 }}
+          FB_PAGE_TOKEN_1552746411247223: ${{ secrets.FB_PAGE_TOKEN_1552746411247223 }}
           ZERNIO_KEY_1: ${{ secrets.ZERNIO_KEY_1 }}
           ZERNIO_KEY_2: ${{ secrets.ZERNIO_KEY_2 }}
           ZERNIO_KEY_3: ${{ secrets.ZERNIO_KEY_3 }}
           ZERNIO_KEY_4: ${{ secrets.ZERNIO_KEY_4 }}
           ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
         run: |
-          python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}"
+          if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
+            python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}" --no-publish
+          else
+            python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}"
+          fi
+
+      - name: Sync Smart Director State & Dashboard
+        if: always()
+        run: |
+          git config user.name "empire-autopilot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync smart director state & executive dashboard"
+            git pull --rebase -X theirs origin main && git push origin main || true
+          fi

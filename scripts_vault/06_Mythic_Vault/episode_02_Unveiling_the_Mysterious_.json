@@ -1,0 +1,107 @@
+{
+  "hook_title": "Unveiling the Mysterious Vault",
+  "hook_badge": "⚠️ TOP SECRET",
+  "pinned_comment": "The unexplained breach at the ancient Siberian vault raises questions about forbidden knowledge inside.",
+  "cliffhanger_hook": "Part 2: As the story unfolds, will the truth unveil the ancient's curse?",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "In the heart of Siberia, nestled within the frozen wasteland, lies a reclusive fortress of secrets.",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a hidden entrance surrounded by snow-covered mountains, focused on the mysterious Siberian fortress.",
+      "foley_sfx_instruction": "Use wind to add a sense of isolation and suspense."
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "establishing_medium",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Adapting to the eerie silence, a lone figure ventures inside.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Cinematic medium shot of the protagonist entering the vault, accompanied by the sound of stone scraping against stone.",
+      "foley_sfx_instruction": "Use stone scraping to emphasize the protagonist's solitude and the hidden fortress's old architecture."
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "narrator_introduction",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "In the heart of the vault, a cursed relic awaits, guarded by the unseen.",
+      "foley_sfx": "wood_creak",
+      "visual_prompt": "Cinematic close-up of the protagonist's determined face, accompanied by the sound of creaking wood.",
+      "foley_sfx_instruction": "Use creaking wood to emphasize the protagonist's resolve as they uncover the cursed relic."
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "mysterious_ambient_sound",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Ancient curses whisper in the shadows.",
+      "visual_prompt": "Close-up of the protagonist's face as they step cautiously forward, accompanied by ominous ambient sound effects",
+      "foley_sfx_instruction": "Use ambient sounds like footsteps, creaking floorboards, and mysterious ambience to build suspense and guide the protagonist's journey."
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "protagonist_discover_relic",
+      "character_name": "Protagonist",
+      "voice_role": "protagonist",
+      "dialogue": "The cursed relic in hand, the protagonist's face displays fear as they realize the truth.",
+      "visual_prompt": "Medium shot of the protagonist holding the cursed relic, emphasizing their concern and tension.",
+      "foley_sfx_instruction": "Use sounds like heartbeat, stone_creak, and parchment_rustle to heighten the protagonist's internal conflict."
+    },
+    {
+      "shot_number": 6,
+      "shot_type": "protagonist_entering_hidden_chamber",
+      "character_name": "Protagonist",
+      "voice_role": "protagonist",
+      "dialogue": "Determined, the protagonist enters the unknown chamber.",
+      "visual_prompt": "Close-up of the protagonist cautiously entering the concealed room",
+      "foley_sfx_instruction": "Add parchment_rustle, candle_snap, and cave_echo to create an eerie atmosphere."
+    },
+    {
+      "shot_number": 7,
+      "shot_type": "protoagonist_discover_cursed_artifact",
+      "character_name": "Protagonist",
+      "voice_role": "protagonist",
+      "dialogue": "The protagonist stumbles upon the cursed artifact.",
+      "visual_prompt": "Medium shot of the protagonist discovering the cursed artifact, emphasizing its ancient craftsmanship",
+      "foley_sfx_instruction": "Use heartbeat_pulse, stone_creak, and parchment_snap to create tension in the moment.",
+      "visual_prompt_alt": "Close-up on the protagonist's face as they examine the artifact, accompanied by sounds of stone_creak and parchment_rustle"
+    },
+    {
+      "shot_number": 8,
+      "shot_type": "protagonist_confront_ancient_treasure",
+      "character_name": "Protagonist",
+      "voice_role": "protagonist",
+      "dialogue": "Unveiling the hidden chamber, the protagonist uncovers a forgotten treasure.",
+      "visual_prompt": "Wide shot of the protagonist standing in the illuminated chamber, showcasing the ancient treasure.",
+      "foley_sfx_instruction": "Use wooden_creak, braam_hit, and stone_rustle to increase tension and suspense",
+      "visual_prompt_alt": "Close-up on the protagonist's face as they examine the treasure, accompanied by sounds of wooden_creak and stone_rustle"
+    },
+    {
+      "shot_number": 9,
+      "shot_type": "protagonist_discover_curse",
+      "character_name": "Protagonist",
+      "voice_role": "protagonist",
+      "dialogue": "As the protagonist uncovers the curse...",
+      "visual_prompt": "Medium shot of the protagonist revealing the curse, emphasizing the mysterious artifact.",
+      "foley_sfx_instruction": "Use braam_hit, heartbeat_ramp, and parchment_snap to intensify the suspense.",
+      "visual_prompt_alt": "Close-up on the cursed artifact, accompanied by sounds of braam_hit and parchment_snap"
+    }
+  ],
+  "narration_text": "In the heart of Siberia, nestled within the frozen wasteland, lies a reclusive fortress of secrets. Adapting to the eerie silence, a lone figure ventures inside. In the heart of the vault, a cursed relic awaits, guarded by the unseen. Ancient curses whisper in the shadows. The cursed relic in hand, the protagonist's face displays fear as they realize the truth. Determined, the protagonist enters the unknown chamber. The protagonist stumbles upon the cursed artifact. Unveiling the hidden chamber, the protagonist uncovers a forgotten treasure. As the protagonist uncovers the curse...",
+  "title_audit": {
+    "title": "Unveiling the Mysterious Vault",
+    "thumb_text": "⚠️ TOP SECRET",
+    "raw_output": "\"Unveiling the Mysterious Vault\"\n  30 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              30 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "In the heart of Siberia, nestled within the frozen wasteland, lies a reclusive fortress of secrets.",
+    "raw_output": "In the heart of Siberia, nestled within the frozen wasteland, lies a reclusive fortress of secrets.\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

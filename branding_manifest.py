@@ -16,20 +16,20 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "ancient_myths_and_legends",
         "zernio_key_var": "ZERNIO_KEY_1",
         "account_id": "6afdcf28c567c48b0ad52b99",
-        "page_id": "1416926874837108"
+        "page_id": "1502696702921917"
     },
     {
         "id": "fb_ch2_between_worlds",
         "folder": "02_بين_العوالم",
         "name": "بَـيـن الـعَـوالِـم",
         "lang": "ar",
-        "tagline": "عوالم ما وراء الطبيعة • الأبعاد الموازية • أساطير العالم الآخر",
-        "bio": "أبعاد موازية، عوالم الجن والخوارق، ورعب كوني ملحمي يأخذك لما وراء الواقع.",
-        "voice_style": "egyptian_mystic_whisper",
-        "theme": "parallel_dimensions_and_cosmic_horror",
+        "tagline": "أغرب من الخيال • مفارقات صادمة • وثائقيات دقيقة واحدة",
+        "bio": "قصص حقيقية مدهشة، مفارقات صادمة، وأغرب ما حدث في التاريخ والواقع بأسلوب وثائقي سريع ومكثف.",
+        "voice_style": "mohy_documentary_fast_pacing",
+        "theme": "stranger_than_fiction_and_shocking_paradoxes",
         "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1092",
-        "page_id": "1464459850091513"
+        "page_id": "1566173123242332"
     },
     {
         "id": "fb_ch3_lost_epochs",
@@ -42,7 +42,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "journey_into_the_past_and_civilizations",
         "zernio_key_var": "ZERNIO_KEY_3",
         "account_id": "6af64cad70aaae20bcd6cf27",
-        "page_id": "1430879206779017"
+        "page_id": "1399731836565751"
     },
     {
         "id": "fb_ch4_classified_files",
@@ -55,7 +55,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "declassified_mysteries_and_anomalies",
         "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d29efd2b6c0405a4142",
-        "page_id": "1359793613894246"
+        "page_id": "1484436684754611"
     },
     {
         "id": "fb_ch5_cosmic_code",
@@ -68,7 +68,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "deep_space_cosmic_scifi",
         "zernio_key_var": "ZERNIO_KEY_5",
         "account_id": "6af65549147a9f6777bc6b74",
-        "page_id": "1404921386043455"
+        "page_id": "1528905610296230"
     },
 
     # ---------- القنوات الإنجليزية (5 قنوات High-RPM Tier-1) ----------
@@ -83,20 +83,20 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "ancient_myths_and_legends",
         "zernio_key_var": "ZERNIO_KEY_1",
         "account_id": "6afdcf28c567c48b0ad52b98",
-        "page_id": "1371591049378764"
+        "page_id": "1439823825882075"
     },
     {
         "id": "fb_ch7_between_worlds_en",
         "folder": "07_Between_Worlds",
         "name": "Between Worlds",
         "lang": "en",
-        "tagline": "Parallel Dimensions • Cosmic Horror • Unseen Realms",
-        "bio": "Journeys into parallel dimensions, supernatural phenomena, and eerie cosmic mysteries.",
-        "voice_style": "english_dark_ambient_narrator",
-        "theme": "parallel_dimensions_and_cosmic_horror",
+        "tagline": "Stranger Than Fiction • Shocking Paradoxes • 60-Second Documentaries",
+        "bio": "Astonishing true stories, bizarre anomalies, and mind-bending paradoxes in 60 seconds.",
+        "voice_style": "english_fast_curious_narrator",
+        "theme": "stranger_than_fiction_and_shocking_paradoxes",
         "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1091",
-        "page_id": "1419519967914689"
+        "page_id": "1490712510790092"
     },
     {
         "id": "fb_ch8_lost_epochs_en",
@@ -109,7 +109,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "journey_into_the_past_and_civilizations",
         "zernio_key_var": "ZERNIO_KEY_3",
         "account_id": "6af64cac70aaae20bcd6cf26",
-        "page_id": "1358729090667216"
+        "page_id": "1371258942748210"
     },
     {
         "id": "fb_ch9_classified_files_en",
@@ -122,7 +122,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "declassified_mysteries_and_anomalies",
         "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d28efd2b6c0405a4141",
-        "page_id": "1452094601319979"
+        "page_id": "1365949939944203"
     },
     {
         "id": "fb_ch10_cosmic_code_en",
@@ -135,6 +135,6 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "deep_space_cosmic_scifi",
         "zernio_key_var": "ZERNIO_KEY_5",
         "account_id": "6af65548147a9f6777bc6b73",
-        "page_id": "1337293246144684"
+        "page_id": "1552746411247223"
     }
 ]

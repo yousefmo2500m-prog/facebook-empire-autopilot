@@ -1,0 +1,65 @@
+{
+  "hook_title": "The Siberian Vault: What They Buried For 5,000 Years",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "If the myths are literal records of history, are we just the next chapter in a cycle we can't escape? Drop a 🔥 if you believe the ancients saw us coming, or a ❄️ if you think this is just cold war paranoia.",
+  "cliffhanger_hook": "The door was open from the INSIDE. Part 2 reveals the entity that walked out at dawn... 📩",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the frozen Siberian perimeter, an undocumented vault breached yesterday. But it wasn't a bomb that opened it.",
+      "foley_sfx": "wind_howl, sub_bass_drop",
+      "visual_prompt": "Cinematic wide shot of a massive, rusted steel door set into a glacial cliff face, blizzard raging, harsh cold blue lighting, 35mm anamorphic lens, 8k, hyper-realistic"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_two_shot",
+      "character_name": "Colonel Volkov & Dr. Aris",
+      "voice_role": "tension_dialogue",
+      "dialogue": "Volkov: 'The perimeter sensors were dead for six hours. Who let them in?' Aris: 'Colonel, look at the seal. It's not melted. It was... carved out.'",
+      "foley_sfx": "stone_scrape, wooden_creak",
+      "visual_prompt": "Medium shot inside the bunker, flickering emergency red lights, two characters in tactical gear and lab coats, sweat and fear on their faces, shallow depth of field, 8k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Dr. Aris",
+      "voice_role": "narrator_discovery",
+      "dialogue": "Inside the primary chamber, the air is still. Too still. And there, on the central plinth, lies the object the myths warned us about.",
+      "foley_sfx": "heartbeat_ramp, parchment_turn",
+      "visual_prompt": "POV shot moving slowly forward through a dark corridor into a vast, empty circular stone chamber, dust particles floating in a single beam of light, 8k, mysterious atmosphere"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "The Artifact",
+      "voice_role": "narrator",
+      "dialogue": "It’s not stone. It’s not metal. It’s obsidian, carved with coordinates to a place that doesn't exist on any map.",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Extreme close-up of a black obsidian tablet, intricate glowing blue runes pulsing rhythmically like a heartbeat, macro lens, high contrast, 8k"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Colonel Volkov",
+      "voice_role": "shock_climax",
+      "dialogue": "Volkov: 'Aris... the coordinates. They point to here. We are the destination.'",
+      "foley_sfx": "sub_bass_drop, wind_howl",
+      "visual_prompt": "Rapid zoom out to reveal the entire room shaking, dust falling from the ceiling, the artifact shattering into light, characters thrown back, chaotic lighting, 8k, intense action"
+    }
+  ],
+  "narration_text": "Deep in the frozen Siberian perimeter, an undocumented vault breached yesterday. But it wasn't a bomb that opened it. Volkov: 'The perimeter sensors were dead for six hours. Who let them in?' Aris: 'Colonel, look at the seal. It's not melted. It was... carved out.' Inside the primary chamber, the air is still. Too still. And there, on the central plinth, lies the object the myths warned us about. It’s not stone. It’s not metal. It’s obsidian, carved with coordinates to a place that doesn't exist on any map. Volkov: 'Aris... the coordinates. They point to here. We are the destination.'",
+  "title_audit": {
+    "title": "The Siberian Vault: What They Buried For 5,000 Years",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"The Siberian Vault: What They Buried For 5,000 Years\"\n  52 chars   score 98/100\n    x  mobile       a mobile feed shows about \"The Siberian Vault: What They Buried...\" - check the subject survives\n    ok              52 characters, inside the 60-character desktop cut\n    ok              carries a concrete figure (5,000)\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the frozen Siberian perimeter, an undocumented vault breached yesterday. But it wasn't a bomb that opened it.",
+    "raw_output": "Deep in the frozen Siberian perimeter, an undocumented vault breached yesterday. But it wasn't a bomb that opened it.\n  ------------------------------------------------------------------------\n    SPECIFICITY   46  #########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     41  ########\n    BREVITY      100  ####################\n    VERDICT       37  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

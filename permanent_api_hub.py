@@ -455,7 +455,7 @@ class PermanentAudioHub:
         # 1. الخط الأساسي الأول: حوض أصوات Fish Audio المستنسخة الحقيقية (s2.1-pro-free) عبر 10 مفاتيح
         fish_keys = collect_provider_keys("FISH")
         char_models = {
-            "narrator": "73a2e2d3bfa848d9979518415064ed00",
+            "narrator": "a3db8e2ef96748f7908ed0fd1219263a", # عاطف إبراهيم - حورس المستنسخ من المرجع الأصلي
             "hero": "a4142b353e7241c5ab453d30bd111f96",
             "female_lead": "fcdbdf6429f44b358543ba07a8f1fdbf",
             "elder": "8e4bd1c97dd2435f8b4c00c038c3b07c",

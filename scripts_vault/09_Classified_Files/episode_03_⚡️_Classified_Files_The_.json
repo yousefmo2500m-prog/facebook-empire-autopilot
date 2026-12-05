@@ -1,0 +1,65 @@
+{
+  "hook_title": "⚡️ Classified Files: The Siberian Vault Enigma",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Did the vault contain a lost Cold War weapon or something far stranger? Share your theory and evidence below!",
+  "cliffhanger_hook": "The vault door sealed itself again—what lies behind the final lock? Stay tuned for Part 2.",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, spilling whispers into the polar night...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Agent Kova",
+      "voice_role": "dialogue",
+      "dialogue": "We were sent in to catalog the artifacts, but the temperature dropped fifteen degrees the moment we crossed the threshold.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot inside the dim corridor, dust motes floating, handheld camera sway, muted color grading"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Historian Lira",
+      "voice_role": "dialogue",
+      "dialogue": "Look at this—etched symbols that predate any known Soviet cipher. They're pulsing, like they're alive.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV from Lira's perspective, focusing on an ancient metallic slab with glowing runes, shallow depth of field"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "A low hum resonated, syncing with every beat of their racing hearts.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of a trembling hand turning a rusted gear, iris blur, high‑contrast lighting"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Agent Kova",
+      "voice_role": "dialogue",
+      "dialogue": "The wall just… opened on its own. Something… moved inside.",
+      "foley_sfx": "braam_hit, sub_bass_drop",
+      "visual_prompt": "Rapid cut to a massive stone slab sliding, revealing a dark, swirling vortex, cinematic lens flare, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, spilling whispers into the polar night... We were sent in to catalog the artifacts, but the temperature dropped fifteen degrees the moment we crossed the threshold. Look at this—etched symbols that predate any known Soviet cipher. They're pulsing, like they're alive. A low hum resonated, syncing with every beat of their racing hearts. The wall just… opened on its own. Something… moved inside.",
+  "title_audit": {
+    "title": "⚡️ Classified Files: The Siberian Vault Enigma",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"⚡️ Classified Files: The Siberian Vault Enigma\"\n  46 chars   score 62/100\n    x  mobile       a mobile feed shows about \"⚡️ Classified Files: The Siberian Vault...\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    x  duplicate    thumbnail repeats the title on classified - the thumbnail should say what the title does not\n    ok              46 characters, inside the 60-character desktop cut",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, spilling whispers into the polar night...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, spilling whispers into the polar night...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

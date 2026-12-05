@@ -1,0 +1,38 @@
+{
+  "hook_title": "قفل الأحجار: حكاية نسيان الألف سنة",
+  "hook_badge": "⚠️ تحقيق غامض",
+  "pinned_comment": "هل يحق للإنسان أن يفتح أسرار قديمة؟",
+  "cliffhanger_hook": "في اللحظة الأخيرة، انقلبت القصة... هل ستستمر؟",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "في الليلة اللي هتسح فيها الرياح على المقبرة، دخلنا المكان اللي حذرنا منه أهل القرية",
+      "foley_sfx": "wind",
+      "visual_prompt": "Wide establishing shot of an ancient sandstone tomb entrance at midnight, violent desert dust storm swirling, torchlight, photorealistic 8k, 35mm film grain"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "يوسف",
+      "voice_role": "hero",
+      "dialogue": "يا مريم، لا تقترب من الباب، هيرجى الهرم...",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Medium two-shot of a young Egyptian adventurer holding a torch looking nervously at his companion, ancient stone corridors, expressive eyes, dramatic shadows, 8k"
+    }
+  ],
+  "narration_text": "في الليلة اللي هتسح فيها الرياح على المقبرة، دخلنا المكان اللي حذرنا منه أهل القرية يا مريم، لا تقترب من الباب، هيرجى الهرم...",
+  "title_audit": {
+    "title": "قفل الأحجار: حكاية نسيان الألف سنة",
+    "thumb_text": "⚠️ تحقيق غامض",
+    "raw_output": "\"قفل الأحجار: حكاية نسيان الألف سنة\"\n  34 chars   score 80/100\n    x  no-number    no number, date or name - the most reliable single fix\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              34 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "في الليلة اللي هتسح فيها الرياح على المقبرة، دخلنا المكان اللي حذرنا منه أهل القرية",
+    "raw_output": "في الليلة اللي هتسح فيها الرياح على المقبرة، دخلنا المكان اللي حذرنا منه أهل القرية\n  ------------------------------------------------------------------------\n    SPECIFICITY    0  \n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY        0  \n    VERDICT        9  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      SPECIFICITY - swap one adjective for a number, a name or a date",
+    "success": true
+  }
+}

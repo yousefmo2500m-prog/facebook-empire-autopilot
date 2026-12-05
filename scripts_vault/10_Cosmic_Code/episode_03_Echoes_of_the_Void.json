@@ -1,0 +1,65 @@
+{
+  "hook_title": "Echoes of the Void",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Did the vault's artifact truly rewrite physics, or was it a cosmic prank? Share your theory below!",
+  "cliffhanger_hook": "What lies beyond the last frame? Hit follow and watch Part 2 for the truth!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, its metallic bones humming with alien energy.",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Commander Lyra",
+      "voice_role": "dialogue",
+      "dialogue": "We thought it was a data core, but the readings—",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Medium shot of Commander Lyra in tactical gear, eyes wide, the bunker interior dimly lit by emergency lights"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "POV_discovery",
+      "character_name": "Technician Jax",
+      "voice_role": "dialogue",
+      "dialogue": "—it’s not data. It’s a map, a star chart that shifts with our heartbeat.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "POV shot from Jax’s perspective, revealing a floating hologram of constellations swirling in the air"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "The artifact pulsed, aligning the stars to the bunker’s core, and the ground trembled.",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Extreme close-up of the artifact’s surface, showing bioluminescent veins pulsing in sync with a deep bass drop"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Commander Lyra",
+      "voice_role": "dialogue",
+      "dialogue": "We’re not in Siberia anymore—this is a gateway.",
+      "foley_sfx": "sub_bass_drop",
+      "visual_prompt": "Wide shot as the bunker walls warp, a vortex opening above, light pouring in, cinematic lighting, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, its metallic bones humming with alien energy. We thought it was a data core, but the readings— —it’s not data. It’s a map, a star chart that shifts with our heartbeat. The artifact pulsed, aligning the stars to the bunker’s core, and the ground trembled. We’re not in Siberia anymore—this is a gateway.",
+  "title_audit": {
+    "title": "Echoes of the Void",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"Echoes of the Void\"\n  18 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              18 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, its metallic bones humming with alien energy.",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, its metallic bones humming with alien energy.\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

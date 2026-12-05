@@ -12,11 +12,10 @@ from pathlib import Path
 
 from branding_manifest import MASTER_EMPIRE_CHANNELS
 from story_brain import generate_reel_story
-from voice_studio import synthesize_narration_audio
+from voice_studio import synthesize_narration_audio, synthesize_story_scenes_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
 from cinema_renderer import render_vertical_reel, render_horizontal_documentary
-from publisher_zernio import publish_channel_reel
-from facebook_direct_publisher import publish_channel_reel_direct, get_fb_token_for_channel
+from direct_empire_publisher import publish_empire_content_direct
 from smart_director import SmartEmpireDirector
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
@@ -37,19 +36,20 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
     doc_title = f"وثائقي: {story['hook_title']}"
     print(f"[✓] Documentary Script Ready: {doc_title}")
 
-    # 2. المشاهد البصرية 16:9
+    # 2. التمثيل الصوتي المتعدد الشخصيات والمشاهد البصرية 16:9
     temp_dir = OUTPUT_DIR / f"temp_{ch_id}_doc"
     temp_dir.mkdir(parents=True, exist_ok=True)
-
-    audio_p = synthesize_narration_audio(story["narration_text"], temp_dir / "doc_audio.mp3", lang=lang)
-    print(f"[✓] Narration Synthesized: {audio_p}")
-    video_clips = []
     scenes = story.get("scenes", [])
+
+    audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
+    print(f"[✓] Multi-Character Narration Synthesized: {audio_p}")
+    video_clips = []
     for idx, sc in enumerate(scenes):
         clip_p = temp_dir / f"hclip_{idx}.mp4"
-        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, call_idx=idx)
+        sc_dur = float(sc.get("audio_duration", 4.5))
+        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
         if not ok:
-            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False)
+            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
         video_clips.append(clip_p)
 
     # 4. الرندرة العريضة 16:9
@@ -64,11 +64,20 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
     )
     print(f"[✓] Master Documentary (16:9) Rendered: {out_mp4}")
 
-    # 5. النشر كفيديو فيسبوك طويل
+    # 5. النشر المباشر الموحد للوثائقي الطويل (16:9) بدون وسيط خارجي
     pub_res = None
     if publish:
-        caption = f"🎬 {doc_title}\n\n{story['narration_text'][:200]}...\n\n#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_العالم"
-        pub_res = publish_channel_reel(channel, str(out_mp4), caption)
+        desc = f"{story['narration_text'][:300]}...\n\n#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_العالم"
+        tags = ["documentary", "history", "mystery", ch_name.replace(' ', '_')]
+        pub_res = publish_empire_content_direct(
+            channel_info=channel,
+            video_path=out_mp4,
+            title=doc_title,
+            description=desc,
+            tags=tags,
+            is_long_video=True,
+            first_comment=f"🔥 اكتب رأيك في التعليقات واشترك بالقناة لمتابعة السلسلة الوثائقية القادمة!"
+        )
 
     return {"status": "success", "file": str(out_mp4), "publish": pub_res}
 
@@ -84,16 +93,17 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
     story = generate_reel_story(channel)
     temp_dir = OUTPUT_DIR / f"temp_{ch_id}"
     temp_dir.mkdir(parents=True, exist_ok=True)
-    audio_path = synthesize_narration_audio(story["narration_text"], temp_dir / "audio.mp3", lang=lang)
+    scenes = story.get("scenes", [])
+    audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
 
     video_clips = []
-    scenes = story.get("scenes", [])
 
     for idx, sc in enumerate(scenes):
         clip_p = temp_dir / f"clip_{idx}.mp4"
-        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, call_idx=idx)
+        sc_dur = float(sc.get("audio_duration", 4.5))
+        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
         if not ok:
-            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False)
+            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
         video_clips.append(clip_p)
 
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
@@ -113,14 +123,18 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         pinned = story.get("pinned_comment", f"🔥 برأيك لو كنت في الموقف ده.. كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
         caption = f"⚠️ {story['hook_title']}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
         first_comm = pinned
-        
-        # الأولوية الأولى: النشر المباشر عبر Meta Graph API بدون أي وسيط
-        if get_fb_token_for_channel(channel):
-            print(f"[*] Publishing via Direct Meta Graph API (Official Zero-Intermediary)...")
-            pub_result = publish_channel_reel_direct(channel, str(out_mp4), caption, first_comm)
-        else:
-            print(f"[*] Fallback to Zernio API Publisher...")
-            pub_result = publish_channel_reel(channel, str(out_mp4), caption, first_comm)
+        tags = ["shorts", "reels", "mystery", ch_name.replace(' ', '_')]
+
+        # النشر المباشر الموحد لفيسبوك، يوتيوب، وتيك توك بدون أي وسيط خارجي
+        pub_result = publish_empire_content_direct(
+            channel_info=channel,
+            video_path=out_mp4,
+            title=story['hook_title'],
+            description=f"{cliff}\n\n#ريلز #شورتس #{ch_name.replace(' ', '_')}",
+            tags=tags,
+            is_long_video=False,
+            first_comment=first_comm
+        )
 
     return {
         "channel": ch_name,

@@ -98,3 +98,6 @@ CHANNELS = {
         "tags": ["#معابد_مفقودة", "#اكتشافات_أثرية", "#أسرار_ممنوعة", "#فراعنة", "#تاريخ"]
     }
 }
+
+# STRICT FREEZE ON AUTO PUBLISHING UNTIL USER REVIEW
+PUBLISHING_FROZEN = True

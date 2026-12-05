@@ -1,0 +1,65 @@
+{
+  "hook_title": "❗️The Frozen Vault: Secrets Unsealed",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "What do you think was really inside the Soviet vault – alien tech, lost nuclear codes, or a cover‑up of a supernatural event? Drop your theories!",
+  "cliffhanger_hook": "The final lock clicks… but the darkness inside whispers a name. Stay tuned for Part 2 – the truth that the world isn’t ready for.",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday…",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Agent Orlov",
+      "voice_role": "agent",
+      "dialogue": "We breached the inner chamber, but the air… it's like stepping into a tomb.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot of Agent Orlov in a dimly lit bunker corridor, amber floodlights flicker, dust motes swirl, handheld camera movement"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "POV_discovery",
+      "character_name": "Dr. Selene",
+      "voice_role": "historian",
+      "dialogue": "Look at this—hand‑drawn schematics, symbols that predate known civilizations.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV of Dr. Selene's gloved hands flipping an ancient parchment on a rusted metal table, low-key key lighting, shallow depth of field"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "The Artifact",
+      "voice_role": "artifact",
+      "dialogue": "…you cannot comprehend the power you awaken.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of a pulsating crystal emitting faint blue veins, macro lens, rim lighting highlighting its facets"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "The vault sealed itself, and a deafening braam echoed as the ground split.",
+      "foley_sfx": "braam_hit, sub_bass_drop",
+      "visual_prompt": "Extreme shot of the bunker floor cracking open, red phosphorescent glow seeping through, slow‑motion debris, cinematic lens flare"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday… We breached the inner chamber, but the air… it's like stepping into a tomb. Look at this—hand‑drawn schematics, symbols that predate known civilizations. …you cannot comprehend the power you awaken. The vault sealed itself, and a deafening braam echoed as the ground split.",
+  "title_audit": {
+    "title": "❗️The Frozen Vault: Secrets Unsealed",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"❗️The Frozen Vault: Secrets Unsealed\"\n  36 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              36 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday…",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday…\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

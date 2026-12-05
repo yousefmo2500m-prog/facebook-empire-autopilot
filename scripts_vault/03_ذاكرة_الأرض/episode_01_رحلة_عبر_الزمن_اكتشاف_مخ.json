@@ -1,0 +1,65 @@
+{
+  "hook_title": "رحلة عبر الزمن: اكتشاف مخلوق مفقود في دلوعة النيل",
+  "hook_badge": "⚠️ تحقيق غامض",
+  "pinned_comment": "هل أظن أن الحضارة القديمة كانت تخفي أسرار أكثر من مجرد هرم؟ شاركونا رأيكم!",
+  "cliffhanger_hook": "وفي اللحظة الأخيرة، انقلبت الأرض تحت أقدامنا—هل ستستمر الرحلة؟",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "في ليلة مظلمة، اندلعت عاصفة رملية فوق أطلال الأهرامات، ونحن على وشك دخول ممرٍ لا يُرى إلا في الأساطير.",
+      "foley_sfx": "wind",
+      "visual_prompt": "Cinematic wide establishing shot of the desert at night, ancient pyramids, swirling sand, torchlight, photorealistic 8k, 35mm film grain"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "يوسف",
+      "voice_role": "hero",
+      "dialogue": "مريم، ما فيش حاجة تحاول تقرب من البوابة اللي حاطه الحجر، هتخليك تلاقي نفسك في جحيم.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Cinematic medium two-shot of a young adventurer and companion in a dimly lit stone corridor, dramatic shadows, 8k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "مريم",
+      "voice_role": "female_lead",
+      "dialogue": "سمعت صوت الغرغرة؟ ده ماشي من تحت الجدار، يلا نفتح الحجر.",
+      "foley_sfx": "stone_friction",
+      "visual_prompt": "Over-the-shoulder POV of a woman inspecting a massive sealed granite door with glowing hieroglyphs, dust swirling, hyperrealistic texture, 8k"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "الكاهن الأثري",
+      "voice_role": "entity",
+      "dialogue": "من يجرؤ على كسر طوق السكون بعد ألفين سنة؟ لا تتخيلوا ما في انتظاركم.",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Cinematic extreme close-up of a shadowy ancient silhouette with glowing cyan eyes emerging from darkness, volumetric smoke, cinematic horror lighting, 8k"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "climax_cliffhanger",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "وبينما نركض، انطفأت الأضواء، وانقلبت الأرض، وما كان يبقى سوى صمتٍ قاتم. استعدوا للجزء الثاني.",
+      "foley_sfx": "explosion",
+      "visual_prompt": "Cut to complete darkness with a single glowing ancient hieroglyphic seal slamming shut, dust shockwave, dramatic film still"
+    }
+  ],
+  "narration_text": "في ليلة مظلمة، اندلعت عاصفة رملية فوق أطلال الأهرامات، ونحن على وشك دخول ممرٍ لا يُرى إلا في الأساطير. مريم، ما فيش حاجة تحاول تقرب من البوابة اللي حاطه الحجر، هتخليك تلاقي نفسك في جحيم. سمعت صوت الغرغرة؟ ده ماشي من تحت الجدار، يلا نفتح الحجر. من يجرؤ على كسر طوق السكون بعد ألفين سنة؟ لا تتخيلوا ما في انتظاركم. وبينما نركض، انطفأت الأضواء، وانقلبت الأرض، وما كان يبقى سوى صمتٍ قاتم. استعدوا للجزء الثاني.",
+  "title_audit": {
+    "title": "رحلة عبر الزمن: اكتشاف مخلوق مفقود في دلوعة النيل",
+    "thumb_text": "⚠️ تحقيق غامض",
+    "raw_output": "\"رحلة عبر الزمن: اكتشاف مخلوق مفقود في دلوعة النيل\"\n  49 chars   score 66/100\n    x  mobile       a mobile feed shows about \"رحلة عبر الزمن: اكتشاف مخلوق مفقود في...\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              49 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "في ليلة مظلمة، اندلعت عاصفة رملية فوق أطلال الأهرامات، ونحن على وشك دخول ممرٍ لا يُرى إلا في الأساطير.",
+    "raw_output": "في ليلة مظلمة، اندلعت عاصفة رملية فوق أطلال الأهرامات، ونحن على وشك دخول ممرٍ لا يُرى إلا في الأساطير.\n  ------------------------------------------------------------------------\n    SPECIFICITY   34  ######\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY       30  ######\n    VERDICT       25  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

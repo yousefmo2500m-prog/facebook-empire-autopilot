@@ -1,0 +1,47 @@
+{
+  "hook_title": "The Lost Vault of Siberia",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Was the vault ever truly empty, or did the artifacts hold a secret that could rewrite history? Share your theories!",
+  "cliffhanger_hook": "What if the vault's final secret isn't an object but a warning? Find out in Part 2!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_tension",
+      "character_name": "Historian & Soldier",
+      "voice_role": "dialogue",
+      "dialogue": "Historian: \"The coordinates match the legend of the Kurgan Gate.\"\nSoldier: \"If this is real, we might have stumbled onto the lost empire's heart.\"",
+      "foley_sfx": "wooden_creak",
+      "visual_prompt": "Medium shot of two figures in the dim interior of the bunker, tension in their eyes, cinematic lighting, 50mm lens, 4k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Soldier",
+      "voice_role": "dialogue",
+      "dialogue": "Soldier: \"What is this?\"",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "POV shot from the soldier's perspective, revealing a hidden stone door etched with ancient runes, cinematic lighting, 35mm lens, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... Historian: \"The coordinates match the legend of the Kurgan Gate.\"\nSoldier: \"If this is real, we might have stumbled onto the lost empire's heart.\" Soldier: \"What is this?\"",
+  "title_audit": {
+    "title": "The Lost Vault of Siberia",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"The Lost Vault of Siberia\"\n  25 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              25 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

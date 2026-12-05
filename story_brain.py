@@ -36,8 +36,9 @@ def _collect_keys(prefix_or_names: List[str]) -> List[str]:
     return keys
 
 def _get_gemini_keys() -> List[str]:
-    """دالة التوافقية مع smart_director"""
-    return _collect_keys(["GEMINI_API_KEY_2", "GEMINI_API_KEY", "GEMINI_API_KEY_3"])
+    """دالة التوافقية مع smart_director - تدوير كافة الـ 15 مفتاح Gemini"""
+    names = ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(1, 16)]
+    return _collect_keys(names)
 
 def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
     """استخراج كائن JSON من النص الخام حتى لو احتوى على كتل ماركداون أو نصوص جانبية"""
@@ -61,8 +62,8 @@ def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
     return None
 
 def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
-    """محاولة التوليد عبر مزود Google Gemini مع تدوير المفاتيح والموديلات"""
-    keys = _collect_keys(["GEMINI_API_KEY_2", "GEMINI_API_KEY", "GEMINI_API_KEY_3"])
+    """محاولة التوليد عبر مزود Google Gemini مع تدوير كافة الـ 15 مفتاح والموديلات"""
+    keys = _get_gemini_keys()
     if not keys:
         return None
 
@@ -94,6 +95,8 @@ def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
         return None
 
     models = [
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
         "qwen/qwen3.8-27b",
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
@@ -194,8 +197,8 @@ def _try_bigmodel(prompt: str) -> Optional[Dict[str, Any]]:
     return None
 
 def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
-    """محاولة التوليد عبر Hugging Face Serverless Router"""
-    hf_keys = [f"HF_TOKEN_{i}" for i in range(1, 11)] + ["HF_TOKEN", "HUGGINGFACE_API_KEY"]
+    """محاولة التوليد عبر Hugging Face Serverless Router (100 توكن)"""
+    hf_keys = [f"HF_TOKEN_{i}" for i in range(1, 101)] + ["HF_TOKEN", "HUGGINGFACE_API_KEY"]
     keys = _collect_keys(hf_keys)
     if not keys:
         return None
@@ -223,6 +226,23 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
             except Exception:
                 continue
     return None
+
+def _finalize_story(res: Dict[str, Any]) -> Dict[str, Any]:
+    """فحص العنوان والهوك الافتتاحي وتنسيقهما تلقائياً عبر محرك youtube_intelligence"""
+    if not res:
+        return res
+    try:
+        from youtube_intelligence import lint_title_and_thumbnail, score_hook
+        title = res.get("hook_title", "")
+        badge = res.get("hook_badge", "")
+        res["title_audit"] = lint_title_and_thumbnail(title, badge)
+        if "scenes" in res and res["scenes"]:
+            first_line = res["scenes"][0].get("dialogue", "")
+            if first_line:
+                res["hook_audit"] = score_hook(first_line)
+    except Exception as e:
+        pass
+    return res
 
 def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0) -> Dict[str, Any]:
     """يولد اسكريبت ريلز خاطف (45-55 ثانية) بالعامية المصرية أو الإنجليزية عبر المحركات المتتالية مع حماية كاملة."""
@@ -331,27 +351,27 @@ Output strict JSON only:
     # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
     res = _try_groq(system_prompt)
     if res:
-        return res
+        return _finalize_story(res)
 
     # 2. XKiro API Pool (7 keys - Millions of daily reset tokens)
     res = _try_xkiro(system_prompt)
     if res:
-        return res
+        return _finalize_story(res)
 
     # 3. Gemini Flash Multi-Key / Multi-Model
     res = _try_gemini(system_prompt)
     if res:
-        return res
+        return _finalize_story(res)
 
     # 3. BigModel GLM-4-Flash
     res = _try_bigmodel(system_prompt)
     if res:
-        return res
+        return _finalize_story(res)
 
     # 4. Hugging Face Serverless
     res = _try_huggingface(system_prompt)
     if res:
-        return res
+        return _finalize_story(res)
 
     # 5. Resilient Dynamic Fallback (Never Fails)
     print("   [StoryBrain] Activating dynamic narrative fallback engine")

@@ -1,0 +1,65 @@
+{
+  "hook_title": "THE SIGNAL FROM SECTOR 7G",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "If the coordinates in the log were real, do you think humanity is ready to know what's out there? Or is it better we stay blind? 👇",
+  "cliffhanger_hook": "The door opens... and the darkness answers. Part 2 drops in 24 hours. Subscribe or miss the truth.",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep space, Sector 7G. The silence has lasted for 400 years. Until now.",
+      "foley_sfx": "sub_bass_drop",
+      "visual_prompt": "Cinematic wide shot of a derelict, ice-encrusted space station drifting in the void, faint blue emergency lights pulsing, starfield background, high contrast, 8k, unreal engine 5 render"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_two_shot",
+      "character_name": "Commander Vane & Dr. Aris",
+      "voice_role": "tense_dialogue",
+      "dialogue": "Vane: 'Cut the power. It’s a trap.' Aris: 'It’s not a trap, Commander. It’s a distress beacon. And it’s using our encryption key.'",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Medium close-up of two astronauts in futuristic suits, faces illuminated by harsh red alert lighting, sweat and tension visible, background is a chaotic bridge with flickering holograms, shallow depth of field"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Dr. Aris",
+      "voice_role": "whispered_discovery",
+      "dialogue": "Look at the timestamp... it’s not from yesterday. It’s dated tomorrow.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV shot looking down at a cracked, dusty console screen displaying a binary code that glitches into a human face, extreme detail on the dust particles floating in the air, cold blue color grading"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "Commander Vane",
+      "voice_role": "shock",
+      "dialogue": "Who is... speaking to me?",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Extreme close-up on Commander Vane's eyes reflecting the glitching screen, pupil dilation, micro-expressions of terror, cinematic lighting with sharp shadows, 8k resolution"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Unknown Entity",
+      "voice_role": "distorted_ai",
+      "dialogue": "We knew you would come. Keep the door closed.",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Wide shot pulling back rapidly as the station's main airlock begins to violently depressurize, sparks flying, red alarms strobing, characters thrown back by the pressure wave, chaotic motion blur, cinematic action shot"
+    }
+  ],
+  "narration_text": "Deep space, Sector 7G. The silence has lasted for 400 years. Until now. Vane: 'Cut the power. It’s a trap.' Aris: 'It’s not a trap, Commander. It’s a distress beacon. And it’s using our encryption key.' Look at the timestamp... it’s not from yesterday. It’s dated tomorrow. Who is... speaking to me? We knew you would come. Keep the door closed.",
+  "title_audit": {
+    "title": "THE SIGNAL FROM SECTOR 7G",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"THE SIGNAL FROM SECTOR 7G\"\n  25 chars   score 98/100\n    x  shouting     4 all-caps words - two is the ceiling before it reads as spam\n    ok              25 characters, inside the 60-character desktop cut\n    ok              carries a concrete figure (7)\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep space, Sector 7G. The silence has lasted for 400 years. Until now.",
+    "raw_output": "Deep space, Sector 7G. The silence has lasted for 400 years. Until now.\n  -----------------------------------------------------------------------\n    SPECIFICITY   74  ##############\n    ADDRESS       26  #####\n    STAKES        36  #######\n    CURIOSITY     41  ########\n    BREVITY      100  ####################\n    VERDICT       44  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      ADDRESS - say 'you' in the first six words",
+    "success": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "hook_title": "Between Worlds: The Paradox Vault",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "If the vault's secret could rewrite history, would you open it? Why or why not?",
+  "cliffhanger_hook": "What lies beyond the sealed door? Tap for Part 2 to uncover the impossible truth.",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Mira",
+      "voice_role": "lead",
+      "dialogue": "The seals are broken, but the symbols... they shouldn't exist here.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot inside the dim corridor, flickering lanterns reveal ancient glyphs, shallow depth of field"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Mira",
+      "voice_role": "lead",
+      "dialogue": "(breathless) I found a journal... its pages rewrite themselves as I read.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV handheld view of a weathered journal on a metal table, ink shifting, camera trembles"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "A paradox: the future recorded before it happened.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of a single rune glowing red, droplets of condensation forming a halo"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Commander Voss",
+      "voice_role": "antagonist",
+      "dialogue": "You’ve unleashed the Chrono‑Echo. There’s no turning back!",
+      "foley_sfx": "braam_hit sub_bass_drop",
+      "visual_prompt": "Rapid cut to a massive door cracking open, blinding white light, camera pulls back to reveal a collapsing timeline"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... The seals are broken, but the symbols... they shouldn't exist here. (breathless) I found a journal... its pages rewrite themselves as I read. A paradox: the future recorded before it happened. You’ve unleashed the Chrono‑Echo. There’s no turning back!",
+  "title_audit": {
+    "title": "Between Worlds: The Paradox Vault",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"Between Worlds: The Paradox Vault\"\n  33 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              33 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

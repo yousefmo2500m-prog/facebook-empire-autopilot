@@ -26,7 +26,16 @@ def extract_word_timestamps(audio_path: Path) -> List[Dict[str, Any]]:
     """استخراج مصفوفة الكلمات وتوقيتاتها بالمللي ثانية عبر Groq Whisper API"""
     groq_key = os.environ.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY_1")
     if not groq_key:
-        # Fallback to local regex chunking if no API key
+        for env_f in [Path("/home/user/media-empire-autopilot/.env"), Path("/home/user/facebook-empire-autopilot/.env")]:
+            if env_f.exists():
+                for l in env_f.read_text(encoding="utf-8").splitlines():
+                    if l.startswith("GROQ_API_KEY=") or l.startswith("GROQ_API_KEY_1="):
+                        groq_key = l.split("=", 1)[1].strip().strip("'\"")
+                        break
+            if groq_key: break
+
+    if not groq_key:
+        print("[!] No Groq API key found for Whisper transcription.")
         return []
 
     url = "https://api.groq.com/openai/v1/audio/transcriptions"

@@ -1,0 +1,47 @@
+{
+  "hook_title": "Echoes of the Forgotten Vault",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Do you think the artifacts found in the Siberian vault could rewrite our history? Drop your theories!",
+  "cliffhanger_hook": "The vault door creaks open... and a chilling whisper says: 'They are coming.' Watch Part 2 to see what unfolds!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep within the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue_tension",
+      "character_name": "Dr. Elena Vasiliev",
+      "voice_role": "archaeologist",
+      "dialogue": "The ice around us is not just a barrier; it's a witness to centuries of silence.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot of Dr. Vasiliev standing beside the vault, frost dripping, camera close to her face, 50mm lens, moody lighting"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "I lower the heavy steel door, revealing a chamber lined with ancient tablets, their glyphs flickering like dying embers.",
+      "foley_sfx": "wooden_creak",
+      "visual_prompt": "POV shot from inside the vault, focusing on the door's hinges, 24mm lens, dim interior light"
+    }
+  ],
+  "narration_text": "Deep within the forgotten Siberian perimeter, an undocumented vault breached yesterday... The ice around us is not just a barrier; it's a witness to centuries of silence. I lower the heavy steel door, revealing a chamber lined with ancient tablets, their glyphs flickering like dying embers.",
+  "title_audit": {
+    "title": "Echoes of the Forgotten Vault",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"Echoes of the Forgotten Vault\"\n  29 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              29 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep within the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep within the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

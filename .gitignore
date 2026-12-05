@@ -5,3 +5,7 @@ __pycache__/
 temp_*
 *.mp4
 *.mp3
+!sound_fx_vault/**
+!sound_fx_vault/**/*.mp3
+!sound_fx_vault/**/*.wav
+

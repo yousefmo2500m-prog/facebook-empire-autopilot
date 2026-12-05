@@ -1,0 +1,65 @@
+{
+  "hook_title": "The Forgotten Vault of the Ice Gods",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Do the ancient myths warn us of hidden vaults, or are they merely allegories? Share your theory!",
+  "cliffhanger_hook": "What lies beyond the sealed door? Find out in Part 2 – the secret that could rewrite history!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Astra",
+      "voice_role": "character",
+      "dialogue": "We shouldn't have come... the seals are trembling.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot inside the dim bunker corridor, torchlight flickering on frost‑covered steel, tension in the air"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "point_of_view",
+      "character_name": "Kirov",
+      "voice_role": "character",
+      "dialogue": "My hand brushes the ancient glyph—it pulses like a heartbeat.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV of a gloved hand tracing a glowing rune etched in ice, shallow depth of field"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "The glyph reveals a map to the heart of the vault, ink bleeding like fresh blood.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of the rune, ink flowing, veins of light spreading across the stone"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Unknown",
+      "voice_role": "voice",
+      "dialogue": "—the vault awakens—",
+      "foley_sfx": "braam_hit, sub_bass_drop",
+      "visual_prompt": "Sudden burst of ancient machinery, stone doors grinding open, a blinding white light erupts, cinematic slow‑motion"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... We shouldn't have come... the seals are trembling. My hand brushes the ancient glyph—it pulses like a heartbeat. The glyph reveals a map to the heart of the vault, ink bleeding like fresh blood. —the vault awakens—",
+  "title_audit": {
+    "title": "The Forgotten Vault of the Ice Gods",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"The Forgotten Vault of the Ice Gods\"\n  35 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              35 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

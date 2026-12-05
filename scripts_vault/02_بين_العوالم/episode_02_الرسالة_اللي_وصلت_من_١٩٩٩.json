@@ -1,0 +1,65 @@
+{
+  "hook_title": "الرسالة اللي وصلت من ١٩٩٩.. بس هيكتشفوا إنها كُتبت عام ٢٠٢٥!",
+  "hook_badge": "⚠️ تحقيق غامض",
+  "pinned_comment": "لو كنت مكان 'كريم' وحصلت على رسالة من نفسك بعد ٢٦ سنة، هتصدق إنك هتموت ولا هتحاول تغيّر مصيرك؟ اكتب إجابتك في التعليقات قبل ما يمسحوا الفيديو! 👇",
+  "cliffhanger_hook": "ومع أول ما كريم شاف التاريخ على العنوان.. شعر إن الأرض بتدور حوالينه، والجزء الثاني هيكشف مين اللي بيبعت الرسائل فعلاً.. احجزوا ميعادكم مع الصدمة!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "اللي حصل ليوم كريم ده مش ممكن يبقى صدفة.. لأن الرسالة اللي وصلته بالأمس، كانت مكتوبة بخط يده هو بالظبط، بس التاريخ اللي فوقها بيصدم أي عاقل!",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide establishing shot of a lonely, rain-slicked street in Cairo at night, neon lights reflecting on wet asphalt, a single glowing envelope sitting on a bench, atmospheric fog, moody blue and orange lighting, 8k cinematic"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "كريم",
+      "voice_role": "hero",
+      "dialogue": "بس يا دكتور سامي، أنا مش مجنون! أنت شايف التاريخ ده؟ ١٥ أكتوبر ٢٠٢٥! يعني بعد ٢٦ سنة! ورسالة مني لنفسي بتقولّي: 'لا تفتح الصندوق الأحمر ولا تثق في مريم'.. إزاي حد يكتب رسالة من المستقبل؟",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Medium two-shot in a dimly lit detective office, a young anxious Egyptian man (Karim) holding a yellowed envelope with trembling hands, speaking to an older wise man (Dr. Sami) behind a desk, rain hitting the window, dramatic chiaroscuro lighting, intense facial expressions, 8k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "د. سامي",
+      "voice_role": "mentor",
+      "dialogue": "اسمعني كويس يا كريم، الزمن مش خط مستقيم زي ما تتصور.. ده مش مجرد خدعة نفسية، المخبأ اللي في الرسالة بيوصف مكاناً أنت مشفتوش في حياتك، بس فيه تفصيلة غريبة: الورق ده مبلل بماء البحر، وأنت من لم يزر الساحل الغربي منذ ٢٠ سنة!",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "Over-the-shoulder POV shot focusing on the envelope being held up to a magnifying glass, revealing microscopic water damage and a faint, glowing blue ink signature that seems to move, shallow depth of field, hyperrealistic texture of paper and ink, 8k"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "الكيان الغامض (صوت مريم)",
+      "voice_role": "entity",
+      "dialogue": "لأن مريم ماتت يا كريم، ماتت قبل ما تقرأ الرسالة دي بثلاث ثواني.. وأنا مش من المستقبل، أنا من المكان اللي بين الثواني!",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Extreme close-up of a shadowy female silhouette emerging from the reflection of the magnifying glass, her face distorted by static interference, glowing cyan eyes, surreal horror aesthetic, digital glitch effects, 8k masterpiece"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "climax_cliffhanger",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "كريم حاول يمسك الهاتف ليصوب اللقطة، بس الشاشة انطفأت فجأة، وصوت مريم اتقطع في منتصف الجملة.. والأدهى من كده إن الرسالة اللي في إيده بدأت تتحول لرماد قدام عينيه! شوهد التالي؟ هتحكوا في الجزء الثاني!",
+      "foley_sfx": "sub_bass_drop",
+      "visual_prompt": "Cinematic shock cut to the envelope dissolving into ash in Karim's hand, the office lights flickering and dying, leaving only the glowing blue eyes in the dark, dramatic slow-motion ash particles, high contrast, 8k cinematic"
+    }
+  ],
+  "narration_text": "اللي حصل ليوم كريم ده مش ممكن يبقى صدفة.. لأن الرسالة اللي وصلته بالأمس، كانت مكتوبة بخط يده هو بالظبط، بس التاريخ اللي فوقها بيصدم أي عاقل! بس يا دكتور سامي، أنا مش مجنون! أنت شايف التاريخ ده؟ ١٥ أكتوبر ٢٠٢٥! يعني بعد ٢٦ سنة! ورسالة مني لنفسي بتقولّي: 'لا تفتح الصندوق الأحمر ولا تثق في مريم'.. إزاي حد يكتب رسالة من المستقبل؟ اسمعني كويس يا كريم، الزمن مش خط مستقيم زي ما تتصور.. ده مش مجرد خدعة نفسية، المخبأ اللي في الرسالة بيوصف مكاناً أنت مشفتوش في حياتك، بس فيه تفصيلة غريبة: الورق ده مبلل بماء البحر، وأنت من لم يزر الساحل الغربي منذ ٢٠ سنة! لأن مريم ماتت يا كريم، ماتت قبل ما تقرأ الرسالة دي بثلاث ثواني.. وأنا مش من المستقبل، أنا من المكان اللي بين الثواني! كريم حاول يمسك الهاتف ليصوب اللقطة، بس الشاشة انطفأت فجأة، وصوت مريم اتقطع في منتصف الجملة.. والأدهى من كده إن الرسالة اللي في إيده بدأت تتحول لرماد قدام عينيه! شوهد التالي؟ هتحكوا في الجزء الثاني!",
+  "title_audit": {
+    "title": "الرسالة اللي وصلت من ١٩٩٩.. بس هيكتشفوا إنها كُتبت عام ٢٠٢٥!",
+    "thumb_text": "⚠️ تحقيق غامض",
+    "raw_output": "\"الرسالة اللي وصلت من ١٩٩٩.. بس هيكتشفوا إنها كُتبت عام ٢٠٢٥!\"\n  60 chars   score 84/100\n    x  mobile       a mobile feed shows about \"الرسالة اللي وصلت من ١٩٩٩.. بس هيكتشفوا...\" - check the subject survives\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              60 characters, inside the 60-character desktop cut\n    ok              carries a concrete figure (١٩٩٩.., ٢٠٢٥)\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "اللي حصل ليوم كريم ده مش ممكن يبقى صدفة.. لأن الرسالة اللي وصلته بالأمس، كانت مكتوبة بخط يده هو بالظبط، بس التاريخ اللي فوقها بيصدم أي عاقل!",
+    "raw_output": "اللي حصل ليوم كريم ده مش ممكن يبقى صدفة.. لأن الرسالة اللي وصلته بالأمس، كانت مكتوبة بخط يده هو بالظبط، بس التاريخ اللي فوقها بيصدم أي عاقل!\n  ------------------------------------------------------------------------\n    SPECIFICITY   34  ######\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY       30  ######\n    VERDICT       25  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

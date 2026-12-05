@@ -1,0 +1,65 @@
+{
+  "hook_title": "⚡️ Cosmic Code: The Vault of Echoes",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Which hidden truth would you trade your memory for: the origin of the signal or the fate of the lost crew?",
+  "cliffhanger_hook": "The signal spikes—what lies beyond the vault's door? Find out in Part 2…",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Dr. Selene",
+      "voice_role": "female_scientist",
+      "dialogue": "The coordinates point to a dead star, but the energy reading is off the charts.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "Medium shot inside a dimly lit command tent, holographic star map flickering, shallow depth of field, 4k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Commander Rios",
+      "voice_role": "male_leader",
+      "dialogue": "My boots hit something metallic—it's a sealed door etched with unknown glyphs.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "POV from boots stepping onto icy concrete, focus pulling to a massive glyph-covered door, handheld camera feel, 6k"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "AI Core",
+      "voice_role": "ai",
+      "dialogue": "Access granted. Decoding…",
+      "foley_sfx": "wooden_creak,heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of a glowing alien interface, circuits pulsing, macro lens, bokeh background, 8k"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Dr. Selene",
+      "voice_role": "female_scientist",
+      "dialogue": "The vault opens to… a living constellation, pulsing with consciousness.",
+      "foley_sfx": "braam_hit,sub_bass_drop",
+      "visual_prompt": "Rapid cut to the vault bursting open, stars swirling into a nebular brain, lens flare, high‑contrast color grading, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... The coordinates point to a dead star, but the energy reading is off the charts. My boots hit something metallic—it's a sealed door etched with unknown glyphs. Access granted. Decoding… The vault opens to… a living constellation, pulsing with consciousness.",
+  "title_audit": {
+    "title": "⚡️ Cosmic Code: The Vault of Echoes",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"⚡️ Cosmic Code: The Vault of Echoes\"\n  35 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              35 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "hook_title": "⚡️ Between Worlds: The Paradox Vault",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "If a secret vault can rewrite reality, should humanity ever unlock it? Share your theory—are we doomed or destined?",
+  "cliffhanger_hook": "What lies beyond the sealed chamber? Tap for Part 2 to witness the impossible truth…",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, echoing through time…",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Dr. Elara Voss",
+      "voice_role": "dialogue",
+      "dialogue": "The seals were never meant to open. We've been monitoring the anomaly for months—its pulse matches no known physics.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot inside the bunker corridor, fluorescent flicker, dust motes, handheld steadicam, 4k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Agent Kade",
+      "voice_role": "dialogue",
+      "dialogue": "I found the glyph—it's a map to a room that shouldn't exist. Look, the walls are breathing.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV from Agent Kade's helmet cam, focusing on a pulsing sigil etched in ice, depth of field shallow, 6k"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "A single droplet of blood fell, freezing mid‑air, revealing a hidden cipher…",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of a crystalized blood drop reflecting a shifting code, macro lens, 8k"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Dr. Elara Voss",
+      "voice_role": "dialogue",
+      "dialogue": "The vault isn't a room—it's a doorway. And it's already open.",
+      "foley_sfx": "braam_hit sub_bass_drop",
+      "visual_prompt": "Rapid cut to the vault door bursting, blinding white light, particles swirling, cinematic anamorphic lens, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, echoing through time… The seals were never meant to open. We've been monitoring the anomaly for months—its pulse matches no known physics. I found the glyph—it's a map to a room that shouldn't exist. Look, the walls are breathing. A single droplet of blood fell, freezing mid‑air, revealing a hidden cipher… The vault isn't a room—it's a doorway. And it's already open.",
+  "title_audit": {
+    "title": "⚡️ Between Worlds: The Paradox Vault",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"⚡️ Between Worlds: The Paradox Vault\"\n  36 chars   score 94/100\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              36 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, echoing through time…",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday, echoing through time…\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

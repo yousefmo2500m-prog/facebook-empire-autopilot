@@ -1,0 +1,74 @@
+{
+  "hook_title": "The Siberian Vault: Echoes of the Unknown",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "Was the vault opened by a rogue agent or a secret society? Tell us your theory!",
+  "cliffhanger_hook": "What happens when the vault opens? Watch Part 2 to find out!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "Agent Ivan",
+      "voice_role": "detective",
+      "dialogue": "Karpov, the seals are broken. What do you see?",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot of interior, dim torchlight, snow outside, agents in tactical gear"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "medium_dialogue",
+      "character_name": "Dr. Karpov",
+      "voice_role": "archaeologist",
+      "dialogue": "The vault's interior is not what we expected.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot of agents examining ancient walls, dust motes in light"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "pov_shot",
+      "character_name": "Agent Ivan",
+      "voice_role": "detective",
+      "dialogue": "The air tastes metallic, the floor is covered in dust.",
+      "foley_sfx": "wooden_creak",
+      "visual_prompt": "POV shot of floor with dust, faint glow from a hidden panel"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "extreme_closeup",
+      "character_name": "Dr. Karpov",
+      "voice_role": "archaeologist",
+      "dialogue": "Look at that symbol—it's not Cyrillic, it's a glyph older than the empire.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "Extreme close-up of hand tracing symbol on a stone slab, fingers trembling"
+    },
+    {
+      "shot_number": 6,
+      "shot_type": "shock_climax",
+      "character_name": "All",
+      "voice_role": "ensemble",
+      "dialogue": "Ivan: The vault has awakened. Karpov: We should seal it!",
+      "foley_sfx": "heartbeat_ramp,braam_hit,sub_bass_drop",
+      "visual_prompt": "Wide shot of vault door opening, light flooding, agents in shock, snow swirling"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... Karpov, the seals are broken. What do you see? The vault's interior is not what we expected. The air tastes metallic, the floor is covered in dust. Look at that symbol—it's not Cyrillic, it's a glyph older than the empire. Ivan: The vault has awakened. Karpov: We should seal it!",
+  "title_audit": {
+    "title": "The Siberian Vault: Echoes of the Unknown",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"The Siberian Vault: Echoes of the Unknown\"\n  41 chars   score 80/100\n    x  mobile       a mobile feed shows about \"The Siberian Vault: Echoes of the...\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              41 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""
+محرك النشر الموحد المباشر للإمبراطورية (Unified Direct Empire Publisher - Zero Third-Party)
+- ينشر مباشرة إلى:
+  1) فيسبوك (Meta Graph API v21.0 - Reels & Long Videos)
+  2) يوتيوب (YouTube Data API v3 - Shorts & Long Videos + Custom Thumbnails)
+  3) تيك توك (TikTok Content Posting API v2 - Direct Resumable Upload)
+- استغناء تام عن وسطاء الطرف الثالث (Zero Make.com / Zero Zapier / Zero Zernio).
+- محكوم بضابط الأمان الدستوري (PUBLISHING_FROZEN):
+  * عند تفعيل التجميد: يفحص سلامة البيانات والملفات والمفاتيح بدون بث حي (Dry-Run Audit).
+  * عند إلغاء التجميد: يبث الفيديوهات مباشرة للمنصات الثلاث في أوقات الجدولة.
+"""
+
+import os
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from channels_config import PUBLISHING_FROZEN
+from facebook_direct_publisher import (
+    publish_reel_meta_direct,
+    publish_long_video_meta_direct,
+    get_fb_token_for_channel
+)
+from youtube_direct_publisher import (
+    upload_video_direct_to_youtube,
+    get_youtube_access_token
+)
+from tiktok_direct_publisher import (
+    publish_video_direct_to_tiktok,
+    refresh_tiktok_token
+)
+
+def publish_empire_content_direct(
+    channel_info: Dict[str, Any],
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    is_long_video: bool = False,
+    thumbnail_path: Optional[Path] = None,
+    first_comment: str = ""
+) -> Dict[str, Any]:
+    """
+    نشر موحد بدون وسيط خارجي إلى فيسبوك ويوتيوب وتيك توك
+    """
+    video_path = Path(video_path)
+    if not video_path.exists():
+        return {"status": "error", "message": f"Video file not found: {video_path}"}
+
+    results = {
+        "channel": channel_info.get("name"),
+        "channel_id": channel_info.get("id"),
+        "video_file": video_path.name,
+        "is_long_video": is_long_video,
+        "publishing_frozen": PUBLISHING_FROZEN,
+        "platforms": {}
+    }
+
+    print(f"\n=======================================================")
+    print(f"🚀 [DIRECT EMPIRE PUBLISHER] Channel: {channel_info.get('name')} | Type: {'Long (16:9)' if is_long_video else 'Short/Reel (9:16)'}")
+    print(f"📁 Video: {video_path.name} ({video_path.stat().st_size / 1024 / 1024:.2f} MB)")
+    print(f"🔒 Publishing Frozen Status: {PUBLISHING_FROZEN}")
+    print(f"=======================================================")
+
+    # إذا كان التجميد مفعلاً، نقوم بفحص وتجهيز الحزم فقط دون بث حي
+    if PUBLISHING_FROZEN:
+        print("[!] PUBLISHING IS CURRENTLY FROZEN BY OWNER CONSTITUTION.")
+        print("[*] Validating readiness and packaging for all 3 platforms (Dry-Run Mode)...")
+        
+        # 1. فحص فيسبوك
+        fb_token = get_fb_token_for_channel(channel_info)
+        fb_page_id = channel_info.get("page_id")
+        results["platforms"]["facebook"] = {
+            "status": "ready_frozen",
+            "page_id": fb_page_id,
+            "has_token": bool(fb_token),
+            "endpoint": "video_reels" if not is_long_video else "videos"
+        }
+
+        # 2. فحص يوتيوب
+        yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
+        results["platforms"]["youtube"] = {
+            "status": "ready_frozen",
+            "has_credentials": bool(yt_client_id),
+            "target": "YouTube Shorts" if not is_long_video else "YouTube Long Video"
+        }
+
+        # 3. فحص تيك توك
+        tiktok_token = os.getenv("TIKTOK_ACCESS_TOKEN")
+        results["platforms"]["tiktok"] = {
+            "status": "ready_frozen",
+            "has_token": bool(tiktok_token),
+            "target": "TikTok Video"
+        }
+
+        print("[✓] All 3 Direct Platforms audited and packaged. Waiting for owner unfreeze signal.")
+        return results
+
+    # =========================================================
+    # النشر الحي المباشر (عند إلغاء التجميد)
+    # =========================================================
+    
+    # 1. فيسبوك المباشر (Meta Graph API)
+    try:
+        fb_token = get_fb_token_for_channel(channel_info)
+        page_id = str(channel_info.get("page_id", "")).strip()
+        if fb_token and page_id:
+            if is_long_video:
+                res_fb = publish_long_video_meta_direct(
+                    page_id=page_id,
+                    video_path=video_path,
+                    title=title,
+                    description=description,
+                    access_token=fb_token,
+                    first_comment=first_comment
+                )
+            else:
+                res_fb = publish_reel_meta_direct(
+                    page_id=page_id,
+                    video_path=video_path,
+                    caption=f"{title}\n\n{description}",
+                    access_token=fb_token,
+                    first_comment=first_comment
+                )
+            results["platforms"]["facebook"] = res_fb
+        else:
+            results["platforms"]["facebook"] = {"status": "skipped", "reason": "Missing FB page_id or token"}
+    except Exception as e:
+        results["platforms"]["facebook"] = {"status": "error", "error": str(e)}
+
+    # 2. يوتيوب المباشر (YouTube Data API v3)
+    try:
+        yt_access_token = os.getenv("YOUTUBE_ACCESS_TOKEN")
+        yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
+        yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET")
+        yt_refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN")
+
+        if not yt_access_token and yt_client_id and yt_client_secret and yt_refresh_token:
+            yt_access_token = get_youtube_access_token(yt_client_id, yt_client_secret, yt_refresh_token)
+
+        if yt_access_token:
+            res_yt = upload_video_direct_to_youtube(
+                video_path=video_path,
+                title=title if is_long_video else f"{title} #Shorts",
+                description=description,
+                tags=tags,
+                access_token=yt_access_token,
+                thumbnail_path=thumbnail_path
+            )
+            results["platforms"]["youtube"] = res_yt or {"status": "failed"}
+        else:
+            results["platforms"]["youtube"] = {"status": "skipped", "reason": "Missing YouTube OAuth token"}
+    except Exception as e:
+        results["platforms"]["youtube"] = {"status": "error", "error": str(e)}
+
+    # 3. تيك توك المباشر (TikTok Content Posting API v2)
+    if not is_long_video: # تيك توك مخصص للشورتس والريلز
+        try:
+            tt_token = os.getenv("TIKTOK_ACCESS_TOKEN")
+            if tt_token:
+                res_tt = publish_video_direct_to_tiktok(
+                    video_path=video_path,
+                    title=f"{title}\n{' '.join(['#' + t.strip('#') for t in tags[:5]])}",
+                    access_token=tt_token
+                )
+                results["platforms"]["tiktok"] = res_tt
+            else:
+                results["platforms"]["tiktok"] = {"status": "skipped", "reason": "Missing TikTok Access Token"}
+        except Exception as e:
+            results["platforms"]["tiktok"] = {"status": "error", "error": str(e)}
+
+    return results
+
+if __name__ == "__main__":
+    print("Unified Direct Empire Publisher (Facebook + YouTube + TikTok) Ready!")

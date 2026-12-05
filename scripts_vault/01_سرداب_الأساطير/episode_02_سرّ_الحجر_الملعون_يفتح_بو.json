@@ -1,0 +1,65 @@
+{
+  "hook_title": "سرّ الحجر الملعون يفتح بوابة الظلال",
+  "hook_badge": "⚠️ تحقيق غامض",
+  "pinned_comment": "هل تعتقدوا إن الأساطير القديمة بتتحقق فعلاً ولا مجرد خرافات؟ شاركونا رأيكم!",
+  "cliffhanger_hook": "ما السر وراء الصمت الذي يصرخ من داخل السرداب؟ تابعوا الجزء الثاني!",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "في ليلة كانت الرياح فيها بتهب على المقبرة المهجورة زي صفير تحذيري.. دخلنا المكان اللي كل أهالي القرية حذرونا من عتبته!",
+      "foley_sfx": "wind",
+      "visual_prompt": "Cinematic wide establishing shot of an ominous ancient sandstone tomb entrance at midnight, violent desert dust storm swirling, dramatic volumetric amber torchlight, photorealistic 8k, 35mm film grain"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_dialogue",
+      "character_name": "يوسف",
+      "voice_role": "hero",
+      "dialogue": "يا مريم بلاش نقرب من الباب ده.. النقش الهيروغليفي المكتوب على الجدار ده بيقول إن اللي هيزيح الحجر مش هيطلع سليم!",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Cinematic medium two-shot of a young terrified Egyptian adventurer holding a flickering torch looking nervously at his companion, ancient stone corridors, detailed expressive eyes, dramatic shadows, 8k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "مريم",
+      "voice_role": "female_lead",
+      "dialogue": "اسمع الصوت ده كويس.. ده مش صوت صدى، في حاجة بتتحرك ورا الجدار الصخري ده وبتزيح الحجر ناحيتنا!",
+      "foley_sfx": "stone_friction",
+      "visual_prompt": "Over-the-shoulder POV shot inspecting a massive sealed granite door with ancient glowing cracks, dust crumbling between stone seams, extreme depth of field, hyperrealistic texture"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_close_up",
+      "character_name": "الكاهن الأثري",
+      "voice_role": "entity",
+      "dialogue": "من تجرأ على كسر ختم الصمت بعد ثلاثة آلاف عام؟ لن تغادروا هذا السرداب!",
+      "foley_sfx": "braam_hit",
+      "visual_prompt": "Cinematic extreme close-up of a terrifying shadowy ancient silhouette with glowing cyan eyes emerging from deep darkness, volumetric smoke, cinematic horror lighting, 8k masterpiece"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "climax_cliffhanger",
+      "character_name": "الراوي",
+      "voice_role": "narrator",
+      "dialogue": "وهنا وفجأة.. انطفأت كل المشاعل، وانقفل الباب الصخري ورانا تماماً! انتظروا الجزء الثاني لمعرفة ما حدث!",
+      "foley_sfx": "explosion",
+      "visual_prompt": "Cinematic shock cut to complete darkness with a single glowing ancient hieroglyphic seal violently slamming shut, dust shockwave, dramatic film still"
+    }
+  ],
+  "narration_text": "في ليلة كانت الرياح فيها بتهب على المقبرة المهجورة زي صفير تحذيري.. دخلنا المكان اللي كل أهالي القرية حذرونا من عتبته! يا مريم بلاش نقرب من الباب ده.. النقش الهيروغليفي المكتوب على الجدار ده بيقول إن اللي هيزيح الحجر مش هيطلع سليم! اسمع الصوت ده كويس.. ده مش صوت صدى، في حاجة بتتحرك ورا الجدار الصخري ده وبتزيح الحجر ناحيتنا! من تجرأ على كسر ختم الصمت بعد ثلاثة آلاف عام؟ لن تغادروا هذا السرداب! وهنا وفجأة.. انطفأت كل المشاعل، وانقفل الباب الصخري ورانا تماماً! انتظروا الجزء الثاني لمعرفة ما حدث!",
+  "title_audit": {
+    "title": "سرّ الحجر الملعون يفتح بوابة الظلال",
+    "thumb_text": "⚠️ تحقيق غامض",
+    "raw_output": "\"سرّ الحجر الملعون يفتح بوابة الظلال\"\n  35 chars   score 80/100\n    x  no-number    no number, date or name - the most reliable single fix\n    x  front-load   the first three words are all filler - move the subject forward\n    ok              35 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "في ليلة كانت الرياح فيها بتهب على المقبرة المهجورة زي صفير تحذيري.. دخلنا المكان اللي كل أهالي القرية حذرونا من عتبته!",
+    "raw_output": "في ليلة كانت الرياح فيها بتهب على المقبرة المهجورة زي صفير تحذيري.. دخلنا المكان اللي كل أهالي القرية حذرونا من عتبته!\n  ------------------------------------------------------------------------\n    SPECIFICITY   34  ######\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY       30  ######\n    VERDICT       25  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}

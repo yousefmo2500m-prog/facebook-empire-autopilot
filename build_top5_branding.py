@@ -12,7 +12,7 @@ FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 FONT_AR = FONTS_DIR / "Cairo-Variable.ttf"
 BRANDING_DIR = Path(__file__).resolve().parent / "branding"
 
-PIXABAY_KEY = "58562427-888666fb1b6895d44dd719aa6"
+PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "")
 
 TOP_5_CHANNELS = [
     {

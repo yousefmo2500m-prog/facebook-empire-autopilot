@@ -1,0 +1,65 @@
+{
+  "hook_title": "The Siberian Paradox: Vault of Unwritten Truths",
+  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
+  "pinned_comment": "If a secret can rewrite history, should humanity be allowed to know it? Debate below!",
+  "cliffhanger_hook": "What if the vault's key was already inside you? Stay tuned for Part 2...",
+  "scenes": [
+    {
+      "shot_number": 1,
+      "shot_type": "establishing_wide",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+      "foley_sfx": "wind_howl",
+      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
+    },
+    {
+      "shot_number": 2,
+      "shot_type": "medium_two_shot",
+      "character_name": "Dr. Voss",
+      "voice_role": "character",
+      "dialogue": "Kira, the symbols on the door aren't just glyphs—they're a map to a reality we never imagined.",
+      "foley_sfx": "stone_scrape",
+      "visual_prompt": "Medium shot inside the dim bunker corridor, flickering lanterns reveal dust‑laden walls, shallow depth of field, 4k"
+    },
+    {
+      "shot_number": 3,
+      "shot_type": "pov_discovery",
+      "character_name": "Archivist",
+      "voice_role": "character",
+      "dialogue": "I turned the last parchment... the ink rewrote itself as I read.",
+      "foley_sfx": "parchment_turn",
+      "visual_prompt": "POV of hands unfolding an ancient scroll that glows faintly, handheld camera jitter, 6k"
+    },
+    {
+      "shot_number": 4,
+      "shot_type": "extreme_closeup",
+      "character_name": "Dr. Voss",
+      "voice_role": "character",
+      "dialogue": "Listen... the heartbeat… it's syncing with the vault's pulse.",
+      "foley_sfx": "heartbeat_ramp",
+      "visual_prompt": "Extreme close‑up of Dr. Voss's eye reflecting a pulsing red light, macro lens, 8k"
+    },
+    {
+      "shot_number": 5,
+      "shot_type": "shock_climax",
+      "character_name": "Narrator",
+      "voice_role": "narrator",
+      "dialogue": "The vault shattered, not outward, but inward—splintering the very fabric of time.",
+      "foley_sfx": "braam_hit sub_bass_drop",
+      "visual_prompt": "Rapid cut to a vortex of fragmented chronologies collapsing, CGI overlay, ultra‑wide angle, 8k"
+    }
+  ],
+  "narration_text": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday... Kira, the symbols on the door aren't just glyphs—they're a map to a reality we never imagined. I turned the last parchment... the ink rewrote itself as I read. Listen... the heartbeat… it's syncing with the vault's pulse. The vault shattered, not outward, but inward—splintering the very fabric of time.",
+  "title_audit": {
+    "title": "The Siberian Paradox: Vault of Unwritten Truths",
+    "thumb_text": "⚠️ CLASSIFIED DOSSIER",
+    "raw_output": "\"The Siberian Paradox: Vault of Unwritten Truths\"\n  47 chars   score 80/100\n    x  mobile       a mobile feed shows about \"The Siberian Paradox: Vault of...\" - check the subject survives\n    x  no-number    no number, date or name - the most reliable single fix\n    ok              47 characters, inside the 60-character desktop cut\n    ok              thumbnail and title carry different words",
+    "success": true
+  },
+  "hook_audit": {
+    "hook": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
+    "raw_output": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...\n  ------------------------------------------------------------------------\n    SPECIFICITY   40  ########\n    ADDRESS       26  #####\n    STAKES        22  ####\n    CURIOSITY     24  ####\n    BREVITY      100  ####################\n    VERDICT       34  WEAK\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way",
+    "success": true
+  }
+}
