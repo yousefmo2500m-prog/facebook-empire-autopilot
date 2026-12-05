@@ -228,19 +228,16 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
     return None
 
 def _finalize_story(res: Dict[str, Any]) -> Dict[str, Any]:
-    """فحص العنوان والهوك الافتتاحي وتنسيقهما تلقائياً عبر محرك youtube_intelligence"""
+    """فحص العنوان والهوك الافتتاحي وترقيتهما تلقائياً عبر محرك youtube_intelligence V2.0"""
     if not res:
         return res
     try:
-        from youtube_intelligence import lint_title_and_thumbnail, score_hook
-        title = res.get("hook_title", "")
-        badge = res.get("hook_badge", "")
-        res["title_audit"] = lint_title_and_thumbnail(title, badge)
+        from youtube_intelligence import enforce_viral_hook_and_title, generate_video_chapters
+        is_ar = any("\u0600" <= c <= "\u06FF" for c in str(res.get("hook_title", "")))
+        res = enforce_viral_hook_and_title(res, lang="ar" if is_ar else "en")
         if "scenes" in res and res["scenes"]:
-            first_line = res["scenes"][0].get("dialogue", "")
-            if first_line:
-                res["hook_audit"] = score_hook(first_line)
-    except Exception as e:
+            res["chapters"] = generate_video_chapters(res["scenes"], is_ar=is_ar)
+    except Exception:
         pass
     return res
 
