@@ -22,7 +22,7 @@ FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 FONT_AR_VAR = FONTS_DIR / "Cairo-Variable.ttf"
 FONT_AR_BLACK = FONTS_DIR / "Cairo-Black.ttf"
 SFX_DIR = Path(__file__).resolve().parent / "sound_fx_vault"
-PRO_SFX_DIR = SFX_DIR / "pro_sfx"
+PRO_SFX_DIR = SFX_DIR / "literal_sfx" if (SFX_DIR / "literal_sfx").exists() else (SFX_DIR / "pro_sfx")
 
 try:
     import imageio_ffmpeg
@@ -54,55 +54,126 @@ def _ensure_cairo_black_font() -> str:
 
 
 PRO_SFX_POOL = [
-    ("wind", "thunder_rumble.mp3"),
-    ("thunder", "thunder_rumble.mp3"),
-    ("storm", "thunder_rumble.mp3"),
-    ("radar", "radar_sonar.mp3"),
-    ("sonar", "radar_sonar.mp3"),
-    ("signal", "radar_sonar.mp3"),
-    ("diesel", "heavy_diesel.mp3"),
-    ("machine", "heavy_diesel.mp3"),
-    ("step", "echo_steps.mp3"),
-    ("foot", "echo_steps.mp3"),
-    ("walk", "echo_steps.mp3"),
-    ("bronze", "bronze_reveal.mp3"),
-    ("door", "bronze_reveal.mp3"),
-    ("creak", "bronze_reveal.mp3"),
+    ("ocean", "ocean_waves.mp3"),
+    ("sea", "ocean_waves.mp3"),
+    ("wave", "ocean_waves.mp3"),
+    ("بحر", "ocean_waves.mp3"),
+    ("موج", "ocean_waves.mp3"),
+    ("محيط", "ocean_waves.mp3"),
+    ("underwater", "underwater_dive.mp3"),
+    ("dive", "underwater_dive.mp3"),
+    ("submerge", "underwater_dive.mp3"),
+    ("أعماق", "underwater_dive.mp3"),
+    ("غوص", "underwater_dive.mp3"),
+    ("thunder", "thunder_crack.mp3"),
+    ("storm", "thunder_crack.mp3"),
+    ("lightning", "thunder_crack.mp3"),
+    ("رعد", "thunder_crack.mp3"),
+    ("برق", "thunder_crack.mp3"),
+    ("عاصفة", "thunder_crack.mp3"),
+    ("wind", "desert_wind.mp3"),
+    ("desert", "desert_wind.mp3"),
+    ("رياح", "desert_wind.mp3"),
+    ("صحراء", "desert_wind.mp3"),
+    ("siren", "police_siren.mp3"),
+    ("police", "police_siren.mp3"),
+    ("ambulance", "police_siren.mp3"),
+    ("شرطة", "police_siren.mp3"),
+    ("إسعاف", "police_siren.mp3"),
+    ("مباحث", "police_siren.mp3"),
+    ("hospital", "hospital_flatline.mp3"),
+    ("monitor", "hospital_flatline.mp3"),
+    ("doctor", "hospital_flatline.mp3"),
+    ("مستشفى", "hospital_flatline.mp3"),
+    ("طوارئ", "hospital_flatline.mp3"),
+    ("طبيب", "hospital_flatline.mp3"),
+    ("clock", "clock_ticking.mp3"),
+    ("tick", "clock_ticking.mp3"),
+    ("time", "clock_ticking.mp3"),
+    ("ساعة", "clock_ticking.mp3"),
+    ("ثانية", "clock_ticking.mp3"),
+    ("توقيت", "clock_ticking.mp3"),
+    ("page", "page_turn.mp3"),
+    ("book", "page_turn.mp3"),
+    ("paper", "page_turn.mp3"),
+    ("ملف", "page_turn.mp3"),
+    ("ورق", "page_turn.mp3"),
+    ("مخطوطة", "page_turn.mp3"),
+    ("دفتر", "page_turn.mp3"),
+    ("glass", "glass_shatter.mp3"),
+    ("cup", "glass_shatter.mp3"),
+    ("shatter", "glass_shatter.mp3"),
+    ("كوباية", "glass_shatter.mp3"),
+    ("زجاج", "glass_shatter.mp3"),
+    ("lock", "door_padlock.mp3"),
+    ("padlock", "door_padlock.mp3"),
+    ("door", "door_padlock.mp3"),
+    ("key", "door_padlock.mp3"),
+    ("قفل", "door_padlock.mp3"),
+    ("باب", "door_padlock.mp3"),
+    ("مفتاح", "door_padlock.mp3"),
+    ("بوابة", "door_padlock.mp3"),
+    ("step", "footsteps_stone.mp3"),
+    ("foot", "footsteps_stone.mp3"),
+    ("walk", "footsteps_stone.mp3"),
+    ("خطوات", "footsteps_stone.mp3"),
+    ("سلالم", "footsteps_stone.mp3"),
     ("stone", "stone_slide.mp3"),
-    ("friction", "stone_slide.mp3"),
-    ("slide", "stone_slide.mp3"),
-    ("reverb", "ancient_reverb.mp3"),
-    ("braam", "ancient_reverb.mp3"),
-    ("tomb", "ancient_reverb.mp3"),
-    ("treasure", "chimes_treasure.mp3"),
-    ("gold", "chimes_treasure.mp3"),
-    ("glow", "chimes_treasure.mp3"),
-    ("zap", "electric_zap.mp3"),
-    ("electric", "electric_zap.mp3"),
-    ("light", "electric_zap.mp3"),
-    ("heart", "panic_heartbeat.mp3"),
-    ("panic", "panic_heartbeat.mp3"),
+    ("slab", "stone_slide.mp3"),
+    ("حجر", "stone_slide.mp3"),
+    ("بلاطة", "stone_slide.mp3"),
     ("rock", "rock_collapse.mp3"),
     ("collapse", "rock_collapse.mp3"),
-    ("explosion", "rock_collapse.mp3"),
+    ("earthquake", "rock_collapse.mp3"),
+    ("انهيار", "rock_collapse.mp3"),
+    ("صخور", "rock_collapse.mp3"),
+    ("gear", "mechanical_gears.mp3"),
+    ("machine", "mechanical_gears.mp3"),
+    ("engine", "mechanical_gears.mp3"),
+    ("تروس", "mechanical_gears.mp3"),
+    ("ماكينة", "mechanical_gears.mp3"),
+    ("تكييف", "mechanical_gears.mp3"),
+    ("space", "spacecraft_thruster.mp3"),
+    ("cosmic", "spacecraft_thruster.mp3"),
+    ("radar", "spacecraft_thruster.mp3"),
+    ("فضاء", "spacecraft_thruster.mp3"),
+    ("مركبة", "spacecraft_thruster.mp3"),
+    ("كوكب", "spacecraft_thruster.mp3"),
+    ("electric", "electric_spark.mp3"),
+    ("spark", "electric_spark.mp3"),
+    ("wire", "electric_spark.mp3"),
+    ("كهربا", "electric_spark.mp3"),
+    ("ماس", "electric_spark.mp3"),
+    ("سلك", "electric_spark.mp3"),
+    ("heart", "heartbeat_pounding.mp3"),
+    ("panic", "heartbeat_pounding.mp3"),
+    ("قلب", "heartbeat_pounding.mp3"),
+    ("نبض", "heartbeat_pounding.mp3"),
+    ("رعب", "heartbeat_pounding.mp3"),
     ("slam", "portal_slam.mp3"),
-    ("drop", "portal_slam.mp3"),
-    ("hit", "portal_slam.mp3"),
+    ("portal", "portal_slam.mp3"),
+    ("صدمة", "portal_slam.mp3"),
 ]
 
 ORDERED_PRO_SFX_FILES = [
-    "thunder_rumble.mp3",
-    "radar_sonar.mp3",
-    "echo_steps.mp3",
-    "stone_slide.mp3",
-    "bronze_reveal.mp3",
-    "ancient_reverb.mp3",
-    "chimes_treasure.mp3",
-    "panic_heartbeat.mp3",
-    "electric_zap.mp3",
+    "thunder_crack.mp3",
+    "ocean_waves.mp3",
+    "footsteps_stone.mp3",
+    "door_padlock.mp3",
+    "clock_ticking.mp3",
+    "heartbeat_pounding.mp3",
+    "page_turn.mp3",
+    "electric_spark.mp3",
     "rock_collapse.mp3",
+    "police_siren.mp3",
+    "mechanical_gears.mp3",
+    "spacecraft_thruster.mp3",
+    "underwater_dive.mp3",
+    "stone_slide.mp3",
+    "glass_shatter.mp3",
+    "hospital_flatline.mp3",
+    "desert_wind.mp3",
     "portal_slam.mp3",
-    "heavy_diesel.mp3",
 ]
 
 
@@ -294,16 +365,25 @@ def build_cinema_audio_mix(
     timings = _resolve_scene_timings(scenes, total_dur)
     used_sfx = set()
     for s_idx, sc in enumerate(scenes):
-        cue = f"{sc.get('foley_sfx', '')} {sc.get('visual_prompt', '')}"
-        sfx_p = _select_unique_pro_sfx(cue, used_sfx, s_idx)
+        explicit_sfx = (sc.get("foley_sfx") or "").strip()
+        sfx_p = None
+        if explicit_sfx.endswith(".mp3") and (PRO_SFX_DIR / explicit_sfx).exists():
+            sfx_p = PRO_SFX_DIR / explicit_sfx
+        else:
+            cue = f"{explicit_sfx} {sc.get('dialogue', '')} {sc.get('visual_prompt', '')}"
+            sfx_p = _select_unique_pro_sfx(cue, used_sfx, s_idx)
         if sfx_p and sfx_p.exists():
             start_sec = timings[s_idx]["start"]
-            delay_ms = max(50, int(start_sec * 1000))
-            vol = min(0.55, 0.32 + (s_idx * 0.04))
+            sc_dur = timings[s_idx]["dur"]
+            sfx_len = min(4.2, max(2.2, sc_dur * 0.78))
+            fade_out_st = max(0.4, sfx_len - 0.85)
+            delay_ms = max(40, int((start_sec + 0.06) * 1000))
+            vol = float(sc.get("sfx_vol", 0.82))
             inputs.extend(["-i", str(sfx_p)])
             lbl = f"sfx_{curr_idx}"
             filter_complex.append(
-                f"[{curr_idx}:a]atrim=0:4.0,afade=t=in:st=0:d=0.08,afade=t=out:st=3.2:d=0.8,"
+                f"[{curr_idx}:a]atrim=0:{sfx_len:.2f},asetpts=PTS-STARTPTS,"
+                f"afade=t=in:st=0:d=0.10,afade=t=out:st={fade_out_st:.2f}:d=0.80,"
                 f"adelay={delay_ms}|{delay_ms},volume={vol:.2f}[{lbl}]"
             )
             mix_sources.append(f"[{lbl}]")
@@ -311,8 +391,8 @@ def build_cinema_audio_mix(
 
     num_inputs = len(mix_sources)
     filter_complex.append(
-        f"{''.join(mix_sources)}amix=inputs={num_inputs}:duration=first:dropout_transition=2,"
-        f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+        f"{''.join(mix_sources)}amix=inputs={num_inputs}:duration=first:dropout_transition=0:normalize=0,"
+        f"alimiter=limit=0.95:attack=5:release=50[aout]"
     )
 
     cmd = [

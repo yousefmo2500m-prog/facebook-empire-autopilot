@@ -39,6 +39,7 @@ import requests
 
 import _env_loader
 import youtube_agent_skills_ar as yt_skills
+from company_owner_agent import AutonomousCompanyOwnerAgent
 
 # ══════════════════════════════════════════════════════════════════════════════
 # سجل القنوات الـ 7 الرسمي المعتمد دستورياً (Official Constitutional Registry)
@@ -71,32 +72,32 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
         "channel_slug": "ch2_bayn_alawalim",
         "legacy_id": "fb_ch2_between_worlds",
         "our_channel_name": "بَـيـن الـعَـوالِـم - وعد برياس",
-        "inspiration_channel_name": "قصص محى أبوزيد / محيي بسيوني",
+        "inspiration_channel_name": "محيي بسيوني (https://www.facebook.com/lina.basyouni.3)",
         "inspiration_urls": [
-            "https://www.youtube.com/@mohyabozaid",
-            "https://www.youtube.com/results?search_query=قصص+محى+أبوزيد"
+            "https://www.facebook.com/lina.basyouni.3"
         ],
         "genre_dna": (
-            "دراما الغموض والماورائيات والحوار التمثيلي المتعدد الشخصيات (8 شخصيات مستقلة مدربة S3) "
-            "في الريف المصري والبيوت القديمة والعهود الخفية، بإضاءة الفانوس الدافئة ومقاس 4:5 بدون قص."
+            "دراما الغموض والماورائيات الريفية المصرية (الأرض الملبوسة، وعد برياس، ناير في النجع) "
+            "والحوار التمثيلي المتعدد الشخصيات (8 شخصيات مستقلة مدربة S3) في الريف المصري والبيوت الحقيقية."
         ),
         "strict_anti_copy_rule": (
-            "تلتزم القناة بطاقم التمثيل الرسمي المعتمد لـ «وعد برياس» (8 أصوات S3 مستقلة) ومقاس 4:5 (1080x1350)."
+            "التزام قاطع بأن تكون أشكال الأشخاص والأماكن حقيقية وواقعية 100% (Live-Action Photorealistic Humans & Real Places) "
+            "وممنوع منعاً باتاً أي مظهر كرتوني أو أنمي أو CGI."
         ),
-        "aspect_ratio": "4:5",
+        "aspect_ratio": "9:16",
         "voice_engine": "fish_s3_multi_cast",
         "voice_role": "mohy_narrator",
-        "voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
+        "voice_id": "d2b86a1cf2d94cb697f914f875f58781",
         "secondary_voice_id": "3e499bb8443f4740a1a7febe46e9c63b",
-        "fish_key_env": "FISH_KEY_5",
+        "fish_key_env": "FISH_KEY_2",
     },
     3: {
         "channel_slug": "ch3_zakirat_alard",
         "legacy_id": "fb_ch3_lost_epochs",
         "our_channel_name": "ذَاكِـرَة الأَرض - رحلة في الماضي",
-        "inspiration_channel_name": "رحلة في الماضي / Historical of World",
+        "inspiration_channel_name": "رحلة في الماضي (https://www.facebook.com/historicalofworld4)",
         "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=رحلة+في+الماضي+حضارات+مفقودة"
+            "https://www.facebook.com/historicalofworld4"
         ],
         "genre_dna": (
             "رحلة وثائقية ملحمية في أعماق التاريخ والحضارات المفقودة، عصر بطليموس والإسكندر الأكبر، "
@@ -115,16 +116,16 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
         "channel_slug": "ch4_malafat_serriya",
         "legacy_id": "fb_ch4_classified_files",
         "our_channel_name": "مَـلَـفّـات سِـرِّيَّـة",
-        "inspiration_channel_name": "صفحة ملفات الأسرار والغموض (Classified Files)",
+        "inspiration_channel_name": "أذكى ملفات البحث الجنائي (https://www.facebook.com/profile.php?id=61571810680923&sk=reels_tab)",
         "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=ملفات+الأسرار+والغموض+تحقيقات"
+            "https://www.facebook.com/profile.php?id=61571810680923&sk=reels_tab"
         ],
         "genre_dna": (
-            "وثائق محظورة رُفعت عنها السرية، تحقيقات جنائية واستخباراتية في مسرح الجريمة بليالي الشتاء الممطرة، "
-            "وحقائب دبلوماسية وألغاز اختفاء غامضة تُحل بالأدلة المادية."
+            "أذكى ملفات البحث الجنائي والقضايا الجنائية الغامضة في مصر والعالم، حيث يكشف ضابط المباحث والطبيب الشرعي "
+            "تناقضاً علمياً أو جنائياً واحداً في مسرح الجريمة يقلب القضية من حادث عادي إلى جريمة مدبرة."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع أي خرافات أو سحر؛ التزم بأجواء التحقيقات الجنائية والوثائق السرية بصوت ملفات سرية الرسمي."
+            "التزم بقضايا البحث الجنائي الحقيقية والطب الشرعي الواقعي 100% بصوت ملفات سرية الرسمي."
         ),
         "aspect_ratio": "9:16",
         "voice_engine": "fish_s3",
@@ -136,16 +137,16 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
         "channel_slug": "ch5_shifrat_alkawn",
         "legacy_id": "fb_ch5_cosmic_code",
         "our_channel_name": "شَـفـرَة الـكَـون",
-        "inspiration_channel_name": "Cosmic Code / فيزياء الفضاء السحيق والثقوب السوداء",
+        "inspiration_channel_name": "Cosmic Code / الخيال العلمي بكل أنواعه",
         "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=فيزياء+الثقوب+السوداء+تلسكوب+أفق+الحدث"
+            "https://www.facebook.com/1528905610296230"
         ],
         "genre_dna": (
-            "فيزياء الثقوب السوداء العملاقة، تلسكوب أفق الحدث ومجرة M87، انحناء الزمكان وتمدد الزمن، "
-            "والثقوب الدودية وأسرار الفضاء السحيق بمشاهد سينمائية كونية مهيبة."
+            "الخيال العلمي بكل أنواعه: الفضاء السحيق، مفارقات السفر عبر الزمن وتمدد الزمن، الأكوان الموازية، "
+            "الذكاء الاصطناعي المستقبلي، والكواكب الغريبة بمشاهد سينمائية كونية مهيبة."
         ),
         "strict_anti_copy_rule": (
-            "التزم بالخيال العلمي العميق والفيزياء الفلكية الحقيقية (أفق الحدث، الثقوب السوداء، المجرات) بصوت شفرة الكون الرسمي."
+            "التزم بالخيال العلمي بكل أنواعه (الفضاء، الزمن، المستقبل، التكنولوجيا الفائقة) بصوت شفرة الكون الرسمي."
         ),
         "aspect_ratio": "9:16",
         "voice_engine": "fish_s3",
@@ -157,20 +158,19 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
         "channel_slug": "ch6_daftar_rawi",
         "legacy_id": "ch1_eg_thriller",
         "our_channel_name": "دَفـتَـر رَاوي (@daftarrawi)",
-        "inspiration_channel_name": "دفتر راوي — إثارة نفسية وتشويق واقعي بشري 100% بالعامية القاهرية الدافئة",
+        "inspiration_channel_name": "دفتر راوي — روايات وقصص بكل أنواعها واقعية وخيالية",
         "inspiration_urls": [
             "https://www.youtube.com/@daftarrawi"
         ],
         "genre_dna": (
-            "قصص إثارة نفسية وتشويق واقعي بشري 100% من قلب البيوت والشوارع المصرية (المعادي، الزمالك، مصر الجديدة) "
-            "بالعامية القاهرية الدافئة السلسة — مثل ركيزة «فخ العقد والمفتاح القديم» و«رسالة الفجر 3 الفجر» و«سر الشقة والجيرة»، "
-            "بالإضافة إلى روائع القصص الحقيقية والنجاة المستحيلة. ممنوع منعاً باتاً أي خرافات أو أشباح أو جن أو حبر بدم!"
+            "روايات وقصص مشوقة بكل أنواعها، واقعية وخيالية، بالعامية المصرية السلسة "
+            "مع نبرة انفعال صوتية حية تتفاعل مع الذروة الدرامية والأحداث المفاجئة."
         ),
         "strict_anti_copy_rule": (
-            "حظر دستوري قاطع لأي خوارق أو سحر أو طلاسم أو أشباح! القصة بشرية واقعية 100% بصوت الاستوديو الرسمي Kore (ar-EG)."
+            "يؤدى بصوت Google Gemini Studio Kore (ar-EG) مع نبرة انفعال درامية متغيرة حسب أحداث المشهد."
         ),
         "aspect_ratio": "9:16",
-        "voice_engine": "gemini_kore",
+        "voice_engine": "gemini_kore_emotional",
         "voice_role": "kore_daftar_rawi",
         "voice_id": "Kore",
         "lang_code": "ar-EG",
@@ -179,20 +179,19 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
         "channel_slug": "ch7_aldalil_alakhir",
         "legacy_id": "ch2_eg_mystery",
         "our_channel_name": "الـدَّلِـيـل الأَخِـيـر (@eldalilelakhir)",
-        "inspiration_channel_name": "الدليل الأخير — ألغاز غرفة مغلقة وتحقيق بوليسي ذكي على طريقة المحقق كونان",
+        "inspiration_channel_name": "الدليل الأخير — ألغاز بوليسية تفاعلية على طريقة المحقق كونان",
         "inspiration_urls": [
             "https://www.youtube.com/@eldalilelakhir"
         ],
         "genre_dna": (
-            "قضايا تحقيق بوليسي ذكي وألغاز غرفة مغلقة من الداخل وحجج غياب مستحيلة (بث مباشر مخادع، انعكاس نظارة، خدعة ميكانيكية) "
-            "على طريقة المحقق كونان بالعامية المصرية القاهرية المشوقة — منطق جنائي عادل 100% وأدلة مادية ذكية، "
-            "بالإضافة إلى ألغاز الأماكن المحرمة والبعثات العلمية الغامضة. ممنوع منعاً باتاً أي خرافات أو جثث لا تتحلل!"
+            "ألغاز بوليسية تفاعلية وقضايا غرفة مغلقة على طريقة المحقق كونان (Detective Conan): "
+            "ثلاثة مشتبه بهم، ثلاثة أدلة مادية، وخدعة فيزيائية ذكية يتحدى فيها المحقق المشاهد لكشف القاتل قبل نهاية الفيديو."
         ),
         "strict_anti_copy_rule": (
-            "حظر دستوري قاطع لأي خرافات أو ظواهر ماورائية! اللغز بوليسي ذكي يُحل بدليل مادي عبقري وبصوت الاستوديو الرسمي Kore (ar-EG)."
+            "كادرات أنمي بوليسي سينمائي على طريقة المحقق كونان وبصوت Google Gemini Studio Kore (ar-EG) مع نبرة انفعال حماسية."
         ),
         "aspect_ratio": "9:16",
-        "voice_engine": "gemini_kore",
+        "voice_engine": "gemini_kore_emotional",
         "voice_role": "kore_eldalil_elakhir",
         "voice_id": "Kore",
         "lang_code": "ar-EG",

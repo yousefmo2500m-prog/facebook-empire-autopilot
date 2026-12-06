@@ -176,14 +176,34 @@ def _get_fish_keys() -> List[str]:
 
 
 def _get_gemini_tts_keys() -> List[str]:
-    """ترتيب مفاتيح Gemini الـ 16 بدءاً من المفاتيح الأسرع استجابة لموديلات الصوت (Key 2..15 ثم 1)"""
+    """ترتيب مفاتيح Gemini بدءاً من المفاتيح الـ 5 الأسرع استجابة لموديلات الصوت (9.5s - 12.8s)"""
     keys = []
-    order = [f"GEMINI_API_KEY_{i}" for i in range(2, 16)] + ["GEMINI_API_KEY_1", "GEMINI_API_KEY"]
-    for env_name in order:
+    fast_first = [
+        "GEMINI_API_KEY_6", "GEMINI_API_KEY_11", "GEMINI_API_KEY_7",
+        "GEMINI_API_KEY_4", "GEMINI_API_KEY_9", "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_3", "GEMINI_API_KEY_5", "GEMINI_API_KEY_8",
+        "GEMINI_API_KEY_10", "GEMINI_API_KEY_12", "GEMINI_API_KEY_13",
+        "GEMINI_API_KEY_14", "GEMINI_API_KEY_15", "GEMINI_API_KEY_1", "GEMINI_API_KEY"
+    ]
+    for env_name in fast_first:
         val = os.environ.get(env_name, "").strip()
         if val and val not in keys:
             keys.append(val)
     return keys
+
+
+def _infer_scene_emotion_cue(text: str, role: str = "") -> str:
+    """استنتاج نبرة الانفعال الدرامي المناسبة لأحداث المشهد تلقائياً لصوت Kore البشري."""
+    t = text.strip()
+    if any(w in t for w in ("صرخ", "مستحيل", "كارثة", "فجأة", "القاتل", "الجريمة", "مات", "دم", "صدمة", "المفاجأة")):
+        return "shocked dramatic intensity, rising suspense, and urgent emotional inflection"
+    if any(w in t for w in ("؟", "ازاي", "مين", "لغز", "تفتكر", "ركز", "الخدعة", "الدليل")):
+        return "sharp investigative Detective Conan deduction tone, keen curiosity, and dramatic emphasis"
+    if any(w in t for w in ("همس", "خوف", "رعب", "الليل", "الفجر", "ضلمة", "اختفى")):
+        return "tense hushed suspense, eerie emotional depth, and gripping storytelling pacing"
+    if "eldalil" in role:
+        return "energetic interactive mystery detective tone with vivid emotional inflection"
+    return "expressive dramatic storytelling tone with natural emotional inflection on key events"
 
 
 def synthesize_gemini_kore_speech(
@@ -191,11 +211,12 @@ def synthesize_gemini_kore_speech(
     out_mp3: Path,
     voice_name: str = "Kore",
     lang_code: str = "ar-EG",
-    call_idx: int = 0
+    call_idx: int = 0,
+    emotion_cue: str = ""
 ) -> bool:
     """
     توليد الصوت البشري الرسمي المعتمد لقناتي «دفتر راوي» و«الدليل الأخير»
-    عبر Google Gemini Studio TTS (`Kore` / `ar-EG`) مع تدوير ذكي على 16 مفتاحاً.
+    عبر Google Gemini Studio TTS (`Kore` / `ar-EG`) مع نبرة انفعال درامية متغيرة حسب أحداث المشهد.
     """
     out_mp3 = Path(out_mp3)
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
@@ -203,6 +224,9 @@ def synthesize_gemini_kore_speech(
     gkeys = _get_gemini_tts_keys()
     if not gkeys:
         return False
+
+    cue = emotion_cue.strip() or _infer_scene_emotion_cue(clean_text, voice_name)
+    directed_prompt = f"Say briskly in natural Egyptian colloquial Arabic with {cue}: {clean_text}"
 
     models = ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts")
     ffmpeg_bin = _get_ffmpeg_bin()
@@ -215,7 +239,7 @@ def synthesize_gemini_kore_speech(
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={active_key}",
                     json={
-                        "contents": [{"parts": [{"text": clean_text}]}],
+                        "contents": [{"parts": [{"text": directed_prompt}]}],
                         "generationConfig": {
                             "responseModalities": ["AUDIO"],
                             "speechConfig": {
@@ -224,7 +248,7 @@ def synthesize_gemini_kore_speech(
                             },
                         },
                     },
-                    timeout=45,
+                    timeout=18,
                 )
                 if r.status_code == 200 and "inlineData" in r.text:
                     part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -242,7 +266,7 @@ def synthesize_gemini_kore_speech(
                     tmp_in.unlink(missing_ok=True)
                     if out_mp3.exists() and out_mp3.stat().st_size > 1500:
                         _apply_studio_mastering(out_mp3)
-                        print(f"[✓] Gemini Studio Voice ({voice_name} / {lang_code} / {model_id}) generated ({out_mp3.stat().st_size // 1024} KB)")
+                        print(f"[✓] Gemini Studio Voice ({voice_name} / {lang_code} / {model_id} / emotional) generated ({out_mp3.stat().st_size // 1024} KB)")
                         return True
                 elif r.status_code == 429:
                     break
