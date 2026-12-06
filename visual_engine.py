@@ -61,24 +61,35 @@ def _next_hf_token(offset: int = 0) -> Optional[str]:
 
 def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_variant: str = "main") -> str:
     """
-    تحويل الوصف البصري إلى لقطة تصوير سينمائي حي واقعي 100% (RAW 35mm Live-Action Egyptian Film Still)
-    مطابقة لمدرسة «قصص محى أبوزيد» و«دفتر ومفكرة - عاطف إبراهيم».
+    تحويل الوصف البصري إلى لقطة تصوير سينمائي حي واقعي 100% (RAW 35mm / IMAX 70mm Live-Action Film Still)
+    مع تخصيص العدسة والإضاءة حسب نوع المشهد (فضاء كوني / تاريخ وحضارات / تحقيق جنائي / دراما مصرية).
     """
     base = raw_prompt.strip()
     for bad in _FORBIDDEN_STYLE_TERMS:
         base = re.sub(re.escape(bad), "", base, flags=re.IGNORECASE)
 
-    if angle_variant == "closeup":
+    low = base.lower()
+    if any(k in low for k in ("black hole", "galaxy", "event horizon", "cosmos", "nebula", "wormhole", "spacecraft", "astrophysics", "m87")):
+        prefix = (
+            "IMAX 70mm photorealistic sci-fi documentary cinema shot, Interstellar movie visual fidelity, "
+            "deep cosmic scale, ultra-realistic relativistic light bending and accretion disk plasma glow, "
+        )
+    elif any(k in low for k in ("alexandria", "ptolemy", "papyrus", "scrolls", "ancient library", "sarcophagus", "saqqara", "hieroglyphs", "pharaonic", "temple")):
+        prefix = (
+            "RAW 65mm ARRI Alexa epic historical live-action film still, authentic ancient architecture and carved stone textures, "
+            "dramatic torchlight and volumetric dust motes in subterranean chamber, real actors in historically accurate attire, "
+        )
+    elif angle_variant == "closeup":
         prefix = (
             "RAW 35mm live-action film still, close-up portrait shot on 85mm f/1.4 lens, "
-            "real Egyptian actors with natural skin pores and expressive eyes reflecting warm amber kerosene lantern light, "
+            "real Egyptian actors with natural skin pores and expressive eyes reflecting warm cinematic tungsten light, "
         )
     else:
         prefix = (
             "RAW 35mm live-action film still, medium cinematic shot on ARRI Alexa 35mm lens, "
-            "real Egyptian actors in authentic setting, warm amber lantern and tungsten lighting with rich visibility, "
+            "real Egyptian setting, atmospheric cinematic lighting with rich shadow detail and high visibility, "
         )
-    suffix = ", Kodak Vision3 500T film grain, photorealistic live-action photography, zero CGI, no illustration, no text, no watermark"
+    suffix = ", Kodak Vision3 500T film grain, photorealistic live-action photography, zero CGI, no illustration, no cartoon, no text, no watermark"
     return f"{prefix}{base}{suffix}"
 
 
@@ -251,22 +262,41 @@ def animate_image_to_hd_video(
                 time.sleep(1.2)
 
     prep_img.unlink(missing_ok=True)
-    if not animated_ok or not raw_i2v.exists():
-        return False
-
-    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع حركة Ping-Pong لتغطية كامل مدة المشهد بدون تجميد
     target_dur = max(2.5, float(duration_sec))
+
+    if not animated_ok or not raw_i2v.exists():
+        # صمام أمان سينمائي من الكادر الفوتوغرافي الأصلي 35mm (يمنع ظهور أي شاشة إجرائية أو سوداء نهائياً)
+        d_safe = max(2.0, target_dur)
+        mode = call_idx % 4
+        if mode == 0:
+            mv = f"scale=1240:2204:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})/2 + ((ih-{final_h})*0.18)*(t/{d_safe:.2f})'"
+        elif mode == 1:
+            mv = f"scale=1240:2204:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})/2 + ((ih-{final_h})*0.18)*(1-t/{d_safe:.2f})'"
+        elif mode == 2:
+            mv = f"scale=1220:2168:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})*(t/{d_safe:.2f})':'(ih-{final_h})/2'"
+        else:
+            mv = f"scale=1220:2168:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})*(1-t/{d_safe:.2f})':'(ih-{final_h})*(t/{d_safe:.2f})'"
+        vf_dolly = f"{mv},cas=0.55,eq=contrast=1.08:saturation=1.12,format=yuv420p"
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-loop", "1", "-framerate", "30", "-t", f"{target_dur:.2f}",
+            "-i", str(img_path), "-vf", vf_dolly, "-r", "30",
+            "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "18", "-an",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return out_mp4.exists() and out_mp4.stat().st_size > 20000
+
+    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع مطابقة زمن المشهد بدقة
     pts_ratio = max(0.85, target_dur / 3.75)
     vf_chain = (
         f"[0:v]setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.6:5:5:0.0,"
-        f"eq=contrast=1.04:saturation=1.08,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
+        f"eq=contrast=1.06:saturation=1.10,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
     )
     try:
         subprocess.run([
             FFMPEG_BIN, "-y", "-i", str(raw_i2v),
             "-filter_complex", vf_chain,
             "-map", "[vout]",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-an",
+            "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "18", "-an",
             str(out_mp4)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         raw_i2v.unlink(missing_ok=True)

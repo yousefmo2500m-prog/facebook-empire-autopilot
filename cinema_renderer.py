@@ -173,9 +173,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: HookTop,{font_family},{hook_size},&H0066D9FF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3.5,2.0,9,45,45,45,1
+Style: HookTop,{font_family},{hook_size},&H0028DFFF,&H000000FF,&HB8080A14,&HB8080A14,-1,0,0,0,100,100,0,0,3,11,0,8,45,45,58,1
 Style: SpeakerBadge,{font_family},{spk_size},&H0066D9FF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3.5,2.0,2,60,60,{spk_margin_v},1
-Style: KineticLead,{font_family},{sub_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4.5,2.5,2,65,65,{margin_v},1
+Style: KineticLead,{font_family},{sub_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,5.0,2.8,2,65,65,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -363,12 +363,12 @@ def render_vertical_reel(
         vf = (
             "scale=1080:1920:force_original_aspect_ratio=increase,"
             "crop=1080:1920,"
-            "eq=contrast=1.06:brightness=-0.01:saturation=1.10"
+            "eq=contrast=1.10:brightness=-0.01:saturation=1.16"
         )
         try:
             subprocess.run([
                 FFMPEG_BIN, "-y", "-stream_loop", "-1", "-i", str(vp), "-t", f"{clip_dur:.2f}",
-                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "20",
                 "-pix_fmt", "yuv420p", "-an", str(seg)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
@@ -406,10 +406,12 @@ def render_vertical_reel(
         cmd.extend(["-i", str(mixed_a)])
     cmd.extend([
         "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart"
+        "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "24",
+        "-maxrate", "2500k", "-bufsize", "5000k",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart"
     ])
     if has_audio:
-        cmd.extend(["-c:a", "aac", "-b:a", "256k", "-shortest"])
+        cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
     cmd.append(str(out_mp4))
 
     try:

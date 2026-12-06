@@ -461,75 +461,35 @@ class PermanentVisualHub:
             return False
 
 # ==============================================================================
-# 3. مجمع محركات الصوتيات والراوي البشري (Multi-Key Voice Load Balancer)
+# 3. مجمع محركات الصوتيات والراوي البشري (Constitutional Official Voice Hub)
 # ==============================================================================
 class PermanentAudioHub:
-    AR_VOICES = ["ar-EG-ShakirNeural", "ar-EG-SalmaNeural"]
-    EN_VOICES = ["en-US-ChristopherNeural", "en-US-JennyNeural"]
+    # الموديلات الصوتية الرسمية المعتمدة دستورياً لكل قناة (صفر أصوات قديمة ملغاة)
+    OFFICIAL_CHANNEL_VOICES = {
+        "ch1_serdab_alasateer": {"engine": "fish_s3", "voice_id": "6bbe84ec2319482b967dc793c4a771f1", "key_env": "FISH_KEY_1", "role": "atef_narrator"},
+        "fb_ch1_mythic_lore":   {"engine": "fish_s3", "voice_id": "6bbe84ec2319482b967dc793c4a771f1", "key_env": "FISH_KEY_1", "role": "atef_narrator"},
+        "ch2_bayn_alawalim":    {"engine": "fish_s3_cast", "voice_id": "6d4fb244195f4f81b43d057f0ee39ca7", "key_env": "FISH_KEY_5", "role": "mohy_narrator"},
+        "fb_ch2_between_worlds":{"engine": "fish_s3_cast", "voice_id": "6d4fb244195f4f81b43d057f0ee39ca7", "key_env": "FISH_KEY_5", "role": "mohy_narrator"},
+        "ch3_zakirat_alard":    {"engine": "fish_s3", "voice_id": "bd2f5485854f495688f65bcabb15b9b5", "key_env": "FISH_KEY_3", "role": "lost_epochs_narrator"},
+        "fb_ch3_lost_epochs":   {"engine": "fish_s3", "voice_id": "bd2f5485854f495688f65bcabb15b9b5", "key_env": "FISH_KEY_3", "role": "lost_epochs_narrator"},
+        "ch4_malafat_serriya":  {"engine": "fish_s3", "voice_id": "5d97bfa772364271bedb95cce52f71f7", "key_env": "FISH_KEY_4", "role": "classified_narrator"},
+        "fb_ch4_classified_files":{"engine": "fish_s3", "voice_id": "5d97bfa772364271bedb95cce52f71f7", "key_env": "FISH_KEY_4", "role": "classified_narrator"},
+        "ch5_shifrat_alkawn":   {"engine": "fish_s3", "voice_id": "f643b797ecc748929541542e05c0b4f5", "key_env": "FISH_KEY_5", "role": "cosmic_narrator"},
+        "fb_ch5_cosmic_code":   {"engine": "fish_s3", "voice_id": "f643b797ecc748929541542e05c0b4f5", "key_env": "FISH_KEY_5", "role": "cosmic_narrator"},
+        "ch6_daftar_rawi":      {"engine": "gemini_kore", "voice_id": "Kore", "lang_code": "ar-EG", "role": "kore_daftar_rawi"},
+        "ch1_eg_thriller":      {"engine": "gemini_kore", "voice_id": "Kore", "lang_code": "ar-EG", "role": "kore_daftar_rawi"},
+        "ch7_aldalil_alakhir":  {"engine": "gemini_kore", "voice_id": "Kore", "lang_code": "ar-EG", "role": "kore_eldalil_elakhir"},
+        "ch2_eg_mystery":       {"engine": "gemini_kore", "voice_id": "Kore", "lang_code": "ar-EG", "role": "kore_eldalil_elakhir"},
+    }
 
     @classmethod
-    def synthesize_speech(cls, text: str, out_mp3: Path, lang: str = "ar") -> Path:
-        """توليد الصوت البشري الواقعي الاحترافي عبر مايكروسوفت مع تنظيف وضمان عدم السكون"""
-        out_mp3 = Path(out_mp3)
-        out_mp3.parent.mkdir(parents=True, exist_ok=True)
-
-        clean = text.replace("\u202f", " ").replace("\u00a0", " ")
-        for ch in ("«", "»", "“", "”", '"', "<", ">", "&", "*", "#", "$", "@", "_"):
-            clean = clean.replace(ch, " ")
-        clean = re.sub(r"[\U00010000-\U0010ffff]", "", clean)
-        clean = re.sub(r"\.{3,}", "..", clean)
-        clean = re.sub(r"\s+", " ", clean).strip()
-        if not clean:
-            clean = "في هذه اللحظة الغامضة تتكشف أسرار جديدة."
-
-        # 1. الخط الأساسي الأول: حوض أصوات Fish Audio المستنسخة الحقيقية (s3-pro-free) عبر 10 مفاتيح مع مطابقة المالك
-        fish_keys = collect_provider_keys("FISH")
-        owner_map = {
-            "a3db8e2ef96748f7908ed0fd1219263a": os.environ.get("FISH_KEY_1", ""),
-            "a4142b353e7241c5ab453d30bd111f96": os.environ.get("FISH_KEY_2", ""),
-            "fcdbdf6429f44b358543ba07a8f1fdbf": os.environ.get("FISH_KEY_3", ""),
-            "8e4bd1c97dd2435f8b4c00c038c3b07c": os.environ.get("FISH_KEY_4", ""),
-            "2045822adf36477584cde71a51fa250e": os.environ.get("FISH_KEY_5", ""),
-        }
-        ref_id = "a3db8e2ef96748f7908ed0fd1219263a" if lang == "ar" else "e58eb11e2f18413dbfa1202e2124a91a"
-        ordered_keys = ([owner_map[ref_id]] if owner_map.get(ref_id) else []) + [k for k in fish_keys if k != owner_map.get(ref_id)]
-        for fi, fkey in enumerate(ordered_keys):
-            try:
-                r = requests.post(
-                    "https://api.fish.audio/v1/tts",
-                    headers={"Authorization": f"Bearer {fkey}", "Content-Type": "application/json", "model": "s3-pro-free"},
-                    json={"text": clean, "reference_id": ref_id, "format": "mp3", "latency": "normal"},
-                    timeout=20
-                )
-                if r.status_code == 200 and len(r.content) > 3000:
-                    out_mp3.write_bytes(r.content)
-                    print(f"[✓] Narration generated via Cloned Fish Audio Account #{fi+1} ({len(r.content)} bytes)")
-                    return out_mp3
-            except Exception:
-                continue
-
-        # 2. خط الدفاع الثاني (في حالة انقطاع الاتصال الخارجي فقط): Microsoft Edge Neural
-        voices = cls.AR_VOICES if lang == "ar" else cls.EN_VOICES
-        for voice in voices:
-            for attempt in range(2):
-                try:
-                    communicate = edge_tts.Communicate(clean, voice)
-                    asyncio.run(communicate.save(str(out_mp3)))
-                    if out_mp3.exists() and out_mp3.stat().st_size > 3000:
-                        return out_mp3
-                except Exception:
-                    time.sleep(0.8)
-
-        # 3. توليد تراك طوارئ محيطي
-        ffmpeg_bin = get_ffmpeg_bin()
-        try:
-            subprocess.run([
-                ffmpeg_bin, "-y", "-f", "lavfi",
-                "-i", "sine=frequency=65:duration=45,volume=0.25[a1];sine=frequency=95:duration=45,volume=0.18[a2];[a1][a2]amix=inputs=2,aecho=0.8:0.88:1000:0.4",
-                "-c:a", "libmp3lame", "-b:a", "192k",
-                str(out_mp3)
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except Exception:
-            pass
-
-        return out_mp3
+    def synthesize_speech(cls, text: str, out_mp3: Path, lang: str = "ar", channel_id: Optional[str] = None, role: Optional[str] = None) -> Path:
+        """توليد الصوت البشري الرسمي المعتمد دستورياً لكل قناة عبر استوديو الصوت الموحد voice_studio.py"""
+        from voice_studio import synthesize_narration_audio
+        return synthesize_narration_audio(
+            text=text,
+            out_mp3=Path(out_mp3),
+            lang=lang,
+            channel_id=channel_id,
+            role=role
+        )

@@ -1,13 +1,37 @@
 # -*- coding: utf-8 -*-
 """
-استوديو الصوت البشري والدراما متعدد الشخصيات V4.0 (Multi-Character Cinematic Audio Studio)
-- محرك استنساخ الأصوات البشرية الحقيقية المعتمد على Fish Audio (s2.1-pro-free) مجاناً وبلا حدود عبر 10 مفاتيح.
-- يدعم جميع شخصيات القنوات الخمس (الراوي الحكواتي، الشاب المغامر، الفتاة، الشيخ الحكيم، الكيان/الكاهن الأثري).
-- حظر كامل للأصوات الآلية المتلعثمة (No robotic TTS stutter).
-- محرك فولي متكامل (Foley Engine): رياح، احتكاك صخور، صرير أبواب، انفجارات، ضربات Braam، نبضات قلب (75->110 BPM).
+استوديو الصوت البشري والدراما متعدد الشخصيات V5.0 (Constitutional Voice Studio — S3 Cloned Cast + Gemini Kore Studio + Dead-Air Trim)
+========================================================================================================================================
+يلتزم حرفياً بـ «المراجع الرسمية المعتمدة» و«دستور الإنتاج السينمائي الإلزامي» و«دستور القنوات (channels_config.py)»:
+1. القناة 1 (سِـرداب الأسـاطـيـر / حورس - عاطف إبراهيم):
+   - الموديل المدرب الرسمي S3: `6bbe84ec2319482b967dc793c4a771f1` على `FISH_KEY_1` (`s3-pro-free`)
+2. القناة 2 (بَـيـن الـعَـوالِـم / محيي أبو زيد - وعد برياس):
+   - طاقم التمثيل الكامل (8 شخصيات مستقلة مدربة S3):
+     * الراوي (محيي): `6d4fb244195f4f81b43d057f0ee39ca7` (`FISH_KEY_5`) / `3e499bb8443f4740a1a7febe46e9c63b` (`FISH_KEY_1`)
+     * الشاب المغامر (ماجد): `afa3c3a6f58146f5945d85d90fa2fab6` (`FISH_KEY_1`)
+     * الصديق المحقق (محسن): `5f68b4dc79d34ad3b355f8e7b726e9ac` (`FISH_KEY_3`)
+     * الجنية الخارقة (برياس): `d2b86a1cf2d94cb697f914f875f58781` (`FISH_KEY_2`)
+     * الساحر القديم (نيمور): `13f4b9f9d71d4779b25e5c5bf2793888` (`FISH_KEY_1`)
+     * الشيخ عبد الصمد: `188f933ef23f43208d085351e2e8f4ad` (`FISH_KEY_2`)
+     * الحاجة / الجدة: `90a7eb81be364eefb55eb840cb49c477` (`FISH_KEY_4`)
+     * الكاهن الأثري (حارس الرصد): `2241075e4dc643dd86f6a65bbc3b430f` (`FISH_KEY_3`)
+3. القناة 3 (ذَاكِـرَة الأَرض - رحلة في الماضي):
+   - الموديل المدرب الرسمي S3: `bd2f5485854f495688f65bcabb15b9b5` على `FISH_KEY_3` (`s3-pro-free`)
+4. القناة 4 (مَـلَـفّـات سِـرِّيَّـة - ملفات الأسرار والغموض):
+   - الموديل المدرب الرسمي S3: `5d97bfa772364271bedb95cce52f71f7` على `FISH_KEY_4` (`s3-pro-free`)
+5. القناة 5 (شَـفـرَة الـكَـون - الفضاء السحيق والفيزياء الكونية):
+   - الموديل المدرب الرسمي S3: `f643b797ecc748929541542e05c0b4f5` على `FISH_KEY_5` (`s3-pro-free`)
+6. القناة 6 (دَفـتَـر رَاوي @daftarrawi):
+   - صوت الاستوديو البشري الرسمي بالعامية المصرية الدافئة: Google Gemini Studio Voice `Kore` (`ar-EG`)
+7. القناة 7 (الـدَّلِـيـل الأَخِـيـر @eldalilelakhir):
+   - صوت الاستوديو البشري الرسمي للتحقيقات والألغاز: Google Gemini Studio Voice `Kore` (`ar-EG`)
+
+* حظر دستوري صارم للأصوات القديمة الملغاة (`a3db8e2e...`, `fcdbdf64...`, `8e4bd1c9...`, `2045822a...`).
+* دمج مهارة `/edit` (قص الصمت الميت من البداية والنهاية + ماسترينج أنالوج دافئ `-16 LUFS`).
 """
 
 import asyncio
+import base64
 import os
 import re
 import shutil
@@ -16,58 +40,67 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import requests
-import edge_tts
 import _env_loader
+
+# الأصوات الملغاة المحظورة دستورياً (يُمنع استخدامها نهائياً)
+BANNED_STALE_VOICE_IDS = frozenset({
+    "a3db8e2ef96748f7908ed0fd1219263a",
+    "fcdbdf6429f44b358543ba07a8f1fdbf",
+    "8e4bd1c97dd2435f8b4c00c038c3b07c",
+    "2045822adf36477584cde71a51fa250e",
+})
 
 # أصوات Fish Audio المستنسخة للشخصيات الدرامية المعتمدة (معمارية S3 فائقة الواقعية)
 CHARACTER_VOICE_MODELS = {
     # 1. الراوي الحكواتي - الزوج الأول: عاطف إبراهيم (سرداب الأساطير / حورس)
     "narrator": "6bbe84ec2319482b967dc793c4a771f1",
     "atef_narrator": "6bbe84ec2319482b967dc793c4a771f1",
-    
+
     # 2. طاقم التمثيل الكامل للزوج الثاني: «بَـيـن الـعَـوالِـم» (مدرسة محيي أبو زيد / وعد برياس):
     "mohy_narrator": "6d4fb244195f4f81b43d057f0ee39ca7",           # 1. محيي أبو زيد Gold V3 (الراوي الحكواتي الأساسي)
-    "young_hero": "afa3c3a6f58146f5945d85d90fa2fab6",              # 2. ماجد (الشاب المغامر الحماسي - Studio V2 Pure)
+    "mohy_basyouni": "3e499bb8443f4740a1a7febe46e9c63b",           # 1b. محيي بسيوني S3 Master
+    "young_hero": "afa3c3a6f58146f5945d85d90fa2fab6",              # 2. ماجد (الشاب المغامر الحماسي)
     "hero": "afa3c3a6f58146f5945d85d90fa2fab6",
     "mohsen_investigator": "5f68b4dc79d34ad3b355f8e7b726e9ac",     # 3. محسن (الصديق المحقق المتشكك)
     "berya_entity": "d2b86a1cf2d94cb697f914f875f58781",            # 4. برياس (الجنية الخارقة صاحبة الوعد)
     "female_lead": "d2b86a1cf2d94cb697f914f875f58781",
-    "nemour_wizard": "13f4b9f9d71d4779b25e5c5bf2793888",           # 5. نيمور / الساحر ناير (الجن العاشق والساحر القديم)
-    "sheikh_abdel_samad": "188f933ef23f43208d085351e2e8f4ad",      # 6. الشيخ عبد الصمد (الشيخ الروحاني الصعيدي)
+    "nemour_wizard": "13f4b9f9d71d4779b25e5c5bf2793888",           # 5. نيمور / الساحر ناير
+    "sheikh_abdel_samad": "188f933ef23f43208d085351e2e8f4ad",      # 6. الشيخ عبد الصمد
     "elder": "188f933ef23f43208d085351e2e8f4ad",
-    "el_hagga_mother": "90a7eb81be364eefb55eb840cb49c477",         # 7. الحاجة / الجدة (الأم الكبيرة الخائفة)
+    "el_hagga_mother": "90a7eb81be364eefb55eb840cb49c477",         # 7. الحاجة / الجدة
     "ancient_priest": "2241075e4dc643dd86f6a65bbc3b430f",          # 8. الكاهن الأثري (حارس الرصد والأبعاد)
     "entity": "2241075e4dc643dd86f6a65bbc3b430f",
-    
-    # 3. الراوي التاريخي الوثائقي للزوج الثالث: «ذاكِـرة الأرض» / «Lost Epochs» (رحلة في الماضي / Historical of World):
+
+    # 3. الراوي التاريخي الوثائقي للزوج الثالث: «ذاكِـرة الأرض» / «Lost Epochs»:
     "lost_epochs_narrator": "bd2f5485854f495688f65bcabb15b9b5",
     "historical_narrator": "bd2f5485854f495688f65bcabb15b9b5",
-    
-    # 4. راوي التحقيقات والملفات السرية للزوج الرابع: «مَـلَـفّـات سِـرّيّـة» / «Classified Files» (ملفات الأسرار والغموض):
+
+    # 4. راوي التحقيقات والملفات السرية للزوج الرابع: «مَـلَـفّـات سِـرّيّـة» / «Classified Files»:
     "classified_narrator": "5d97bfa772364271bedb95cce52f71f7",
     "investigative_narrator": "5d97bfa772364271bedb95cce52f71f7",
-    
-    # 5. راوي الخيال العلمي والكون للزوج الخامس: «شـفـرة الـكـون» / «Cosmic Code» (الفضاء السحيق والفيزياء الكونية):
+
+    # 5. راوي الخيال العلمي والكون للزوج الخامس: «شـفـرة الـكـون» / «Cosmic Code»:
     "cosmic_narrator": "f643b797ecc748929541542e05c0b4f5",
     "sci_fi_narrator": "f643b797ecc748929541542e05c0b4f5",
-    
+
+    # 6 & 7. صوت الاستوديو البشري الرسمي لـ «دفتر راوي» و«الدليل الأخير» (Gemini Studio Kore ar-EG):
+    "kore_daftar_rawi": "GEMINI_STUDIO_KORE_AR_EG",
+    "kore_eldalil_elakhir": "GEMINI_STUDIO_KORE_AR_EG",
+    "gemini_kore": "GEMINI_STUDIO_KORE_AR_EG",
+
     # أصوات إنجليزية وثائقية
-    "narrator_en": "e58eb11e2f18413dbfa1202e2124a91a"
+    "narrator_en": "e58eb11e2f18413dbfa1202e2124a91a",
 }
 
 # خريطة ربط كل موديل صوتي مستنسخ بالمفتاح المالك له مباشرةً لضمان نجاح فوري HTTP 200 من أول محاولة
 MODEL_OWNER_KEY_ENV = {
-    "c65b34b16cbb4aaba7ad306aebbff3a2": "FISH_KEY_1",
-    "afa3c3a6f58146f5945d85d90fa2fab6": "FISH_KEY_1",
-    "a3db8e2ef96748f7908ed0fd1219263a": "FISH_KEY_1",
     "6bbe84ec2319482b967dc793c4a771f1": "FISH_KEY_1",
     "3e499bb8443f4740a1a7febe46e9c63b": "FISH_KEY_1",
+    "afa3c3a6f58146f5945d85d90fa2fab6": "FISH_KEY_1",
     "13f4b9f9d71d4779b25e5c5bf2793888": "FISH_KEY_1",
-    "e2220b5870024b729ffedc626891cf47": "FISH_KEY_2",
     "d2b86a1cf2d94cb697f914f875f58781": "FISH_KEY_2",
     "188f933ef23f43208d085351e2e8f4ad": "FISH_KEY_2",
     "bd2f5485854f495688f65bcabb15b9b5": "FISH_KEY_3",
-    "88058f42a5794418b7d1c9d26f60cdde": "FISH_KEY_3",
     "5f68b4dc79d34ad3b355f8e7b726e9ac": "FISH_KEY_3",
     "2241075e4dc643dd86f6a65bbc3b430f": "FISH_KEY_3",
     "90a7eb81be364eefb55eb840cb49c477": "FISH_KEY_4",
@@ -76,25 +109,62 @@ MODEL_OWNER_KEY_ENV = {
     "6d4fb244195f4f81b43d057f0ee39ca7": "FISH_KEY_5",
 }
 
+# ربط جميع معرفات القنوات بالموديل الصوتي الرسمي المعتمد دستورياً
+CHANNEL_TO_VOICE_ROLE = {
+    # القنوات العربية الـ 7
+    "fb_ch1_mythic_lore": "atef_narrator",
+    "ch1_serdab_alasateer": "atef_narrator",
+
+    "fb_ch2_between_worlds": "mohy_narrator",
+    "ch2_bayn_alawalim": "mohy_narrator",
+
+    "fb_ch3_lost_epochs": "lost_epochs_narrator",
+    "ch3_zakirat_alard": "lost_epochs_narrator",
+
+    "fb_ch4_classified_files": "classified_narrator",
+    "ch4_malafat_serriya": "classified_narrator",
+
+    "fb_ch5_cosmic_code": "cosmic_narrator",
+    "ch5_shifrat_alkawn": "cosmic_narrator",
+
+    "ch6_daftar_rawi": "kore_daftar_rawi",
+    "ch1_eg_thriller": "kore_daftar_rawi",
+    "daftar_rawi": "kore_daftar_rawi",
+
+    "ch7_aldalil_alakhir": "kore_eldalil_elakhir",
+    "ch2_eg_mystery": "kore_eldalil_elakhir",
+    "eldalil_elakhir": "kore_eldalil_elakhir",
+
+    # القنوات الإنجليزية
+    "fb_ch6_mythic_vault_en": "narrator_en",
+    "fb_ch7_between_worlds_en": "narrator_en",
+    "fb_ch8_lost_epochs_en": "narrator_en",
+    "fb_ch9_classified_files_en": "narrator_en",
+    "fb_ch10_cosmic_code_en": "narrator_en",
+}
+
+
 def _get_ffmpeg_bin() -> str:
-    for candidate in ['/home/user/ffmpeg', '/home/user/.local/bin/ffmpeg', 'ffmpeg']:
+    for candidate in ["/home/user/ffmpeg", "/home/user/.local/bin/ffmpeg", "ffmpeg"]:
         w = shutil.which(candidate)
-        if w: return w
+        if w:
+            return w
     try:
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
     except Exception:
-        return 'ffmpeg'
+        return "ffmpeg"
+
 
 def _clean_tts_text(text: str) -> str:
-    """تنظيف النص مع الحفاظ على علامات الترقيم الدرامية (علامات الاستفهام والتعجب)"""
     t = text.replace("\u202f", " ").replace("\u00a0", " ")
     for ch in ("«", "»", "“", "”", '"', "<", ">", "&", "*", "#", "$", "@", "_"):
         t = t.replace(ch, " ")
-    t = re.sub(r"[\U00010000-\U0010ffff]", "", t) # إزالة الإيموجي
+    t = re.sub(r"[\U00010000-\U0010ffff]", "", t)
     t = re.sub(r"\.{3,}", "..", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
 
 def _get_fish_keys() -> List[str]:
     keys = []
@@ -104,6 +174,83 @@ def _get_fish_keys() -> List[str]:
             keys.append(v)
     return keys
 
+
+def _get_gemini_tts_keys() -> List[str]:
+    """ترتيب مفاتيح Gemini الـ 16 بدءاً من المفاتيح الأسرع استجابة لموديلات الصوت (Key 2..15 ثم 1)"""
+    keys = []
+    order = [f"GEMINI_API_KEY_{i}" for i in range(2, 16)] + ["GEMINI_API_KEY_1", "GEMINI_API_KEY"]
+    for env_name in order:
+        val = os.environ.get(env_name, "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    return keys
+
+
+def synthesize_gemini_kore_speech(
+    text: str,
+    out_mp3: Path,
+    voice_name: str = "Kore",
+    lang_code: str = "ar-EG",
+    call_idx: int = 0
+) -> bool:
+    """
+    توليد الصوت البشري الرسمي المعتمد لقناتي «دفتر راوي» و«الدليل الأخير»
+    عبر Google Gemini Studio TTS (`Kore` / `ar-EG`) مع تدوير ذكي على 16 مفتاحاً.
+    """
+    out_mp3 = Path(out_mp3)
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    clean_text = _clean_tts_text(text)
+    gkeys = _get_gemini_tts_keys()
+    if not gkeys:
+        return False
+
+    models = ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts")
+    ffmpeg_bin = _get_ffmpeg_bin()
+
+    for offset in range(len(gkeys)):
+        k_idx = (call_idx + offset) % len(gkeys)
+        active_key = gkeys[k_idx]
+        for model_id in models:
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={active_key}",
+                    json={
+                        "contents": [{"parts": [{"text": clean_text}]}],
+                        "generationConfig": {
+                            "responseModalities": ["AUDIO"],
+                            "speechConfig": {
+                                "languageCode": lang_code,
+                                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}},
+                            },
+                        },
+                    },
+                    timeout=45,
+                )
+                if r.status_code == 200 and "inlineData" in r.text:
+                    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                    audio_bytes = base64.b64decode(part["data"])
+                    mime = str(part.get("mimeType", "")).lower()
+                    is_wav = ("wav" in mime) or (audio_bytes[:4] == b"RIFF")
+                    tmp_in = out_mp3.with_suffix(".wav" if is_wav else ".pcm")
+                    tmp_in.write_bytes(audio_bytes)
+                    cmd = (
+                        [ffmpeg_bin, "-y", "-i", str(tmp_in), "-c:a", "libmp3lame", "-b:a", "192k", "-loglevel", "error", str(out_mp3)]
+                        if is_wav
+                        else [ffmpeg_bin, "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(tmp_in), "-c:a", "libmp3lame", "-b:a", "192k", "-loglevel", "error", str(out_mp3)]
+                    )
+                    subprocess.run(cmd, check=True)
+                    tmp_in.unlink(missing_ok=True)
+                    if out_mp3.exists() and out_mp3.stat().st_size > 1500:
+                        _apply_studio_mastering(out_mp3)
+                        print(f"[✓] Gemini Studio Voice ({voice_name} / {lang_code} / {model_id}) generated ({out_mp3.stat().st_size // 1024} KB)")
+                        return True
+                elif r.status_code == 429:
+                    break
+            except Exception:
+                continue
+    return False
+
+
 def synthesize_character_speech(
     text: str,
     out_mp3: Path,
@@ -112,8 +259,9 @@ def synthesize_character_speech(
     call_idx: int = 0
 ) -> Path:
     """
-    توليد صوت بشري واقعي مستنسخ للشخصية المحددة عبر مصفوفة الـ 10 مفاتيح.
-    الأولوية الأولى والأساسية هي Fish Audio عبر موديل s2.1-pro-free المجاني الدائم.
+    توليد صوت بشري واقعي مستنسخ للشخصية أو القناة المحددة وفق الدستور الرسمي:
+    - إذا كان الدور `kore_daftar_rawi` أو `kore_eldalil_elakhir`: يستخدم Gemini Studio Voice `Kore` (`ar-EG`).
+    - لباقي القنوات والشخصيات الدرامية: يستخدم الموديل المدرب الرسمي S3 على المفتاح المالك له مباشرةً (`MODEL_OWNER_KEY_ENV`).
     """
     out_mp3 = Path(out_mp3)
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
@@ -122,6 +270,17 @@ def synthesize_character_speech(
         clean_text = "في تلك اللحظة بالذات، توقف كل شيء وحدث ما لم يكن في الحسبان."
 
     ref_id = CHARACTER_VOICE_MODELS.get(role)
+    if ref_id in BANNED_STALE_VOICE_IDS:
+        raise ValueError(f"CONSTITUTION VIOLATION: Banned stale voice ID {ref_id} detected!")
+
+    # مسار Gemini Studio Kore الرسمي لقناتي دفتر راوي والدليل الأخير
+    if ref_id == "GEMINI_STUDIO_KORE_AR_EG" or role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "gemini_kore"):
+        if synthesize_gemini_kore_speech(clean_text, out_mp3, voice_name="Kore", lang_code="ar-EG", call_idx=call_idx):
+            return out_mp3
+        # في حال استنفاد جميع مفاتيح Gemini الـ 16 مؤقتاً، ننتقل لصوت عاطف المدرب الرسمي مع تنبيه صريح
+        print("[!] Gemini TTS keys temporarily rate-limited; falling back to S3 trained narrator.")
+        ref_id = CHARACTER_VOICE_MODELS["atef_narrator"]
+
     if not ref_id:
         ref_id = CHARACTER_VOICE_MODELS["narrator"] if lang == "ar" else CHARACTER_VOICE_MODELS["narrator_en"]
 
@@ -136,7 +295,7 @@ def synthesize_character_speech(
             ordered_keys.append(k)
 
     if ordered_keys:
-        for k_idx, active_key in enumerate(ordered_keys):
+        for active_key in ordered_keys:
             for fish_model in ("s3-pro-free", "s2.1-pro-free"):
                 headers = {
                     "Authorization": f"Bearer {active_key}",
@@ -158,32 +317,38 @@ def synthesize_character_speech(
                     )
                     if r.status_code == 200 and len(r.content) > 3000:
                         out_mp3.write_bytes(r.content)
-                        print(f"[✓] Cloned Speech generated ({role} / {fish_model}) via Fish Key ({len(r.content)} bytes)")
+                        print(f"[✓] Official S3 Voice ({role} -> {ref_id[:8]}.. / {fish_model}) generated ({len(r.content) // 1024} KB)")
                         _apply_studio_mastering(out_mp3)
-                        if role == "entity":
+                        if role in ("entity", "ancient_priest"):
                             _apply_tomb_reverb_fx(out_mp3)
                         return out_mp3
                     elif r.status_code == 400 and "Reference not found" in r.text:
-                        break  # Try next key that owns this reference_id
+                        break
                 except Exception as e:
                     print(f"[!] Fish key network error: {e}")
                     break
 
-    # في حالة الطوارئ القصوى فقط، محرك بديل مع التحذير
-    print(f"[⚠️ WARNING] Fish Audio keys exhausted. Synthesizing emergency audio.")
-    _generate_emergency_speech_fallback(clean_text, out_mp3, lang)
-    return out_mp3
+    raise RuntimeError(f"تعذر توليد الصوت الرسمي للدور {role} ({ref_id})")
+
 
 def _apply_studio_mastering(mp3_path: Path):
-    """تطبيق ماسترينج إذاعي احترافي نقي: الحفاظ على ترددات الوضوح البشري (3.2kHz) وإزالة الكتمة"""
+    """
+    تطبيق الماسترينج الإذاعي الدافئ المعتمد في الدستور + مهارة `/edit` لقص الصمت الميت من الأطراف:
+    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`) لضمان إيقاع سريع بدون نفس ضائع.
+    - تعزيز الدفء الرخيم (220Hz +2.4dB) والحضور البشري (3200Hz +1.8dB) وتنعيم الحدة (5500Hz -2.2dB).
+    - موازنة Loudness قياسية (`-16 LUFS`).
+    """
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
     filter_chain = (
+        "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
+        "areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-46dB,areverse,"
         "highpass=f=75,"
-        "equalizer=f=180:width_type=o:width=1.0:g=1.5,"
-        "equalizer=f=3200:width_type=o:width=1.0:g=2.0,"
-        "acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,"
-        "loudnorm=I=-16:TP=-1.5:LRA=8"
+        "equalizer=f=220:t=q:w=1.0:g=2.4,"
+        "equalizer=f=3200:t=q:w=1.0:g=1.8,"
+        "equalizer=f=5500:t=q:w=1.5:g=-2.2,"
+        "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
+        "loudnorm=I=-16:TP=-1.5:LRA=9"
     )
     try:
         subprocess.run([
@@ -196,7 +361,9 @@ def _apply_studio_mastering(mp3_path: Path):
             shutil.move(str(tmp_fx), str(mp3_path))
     except Exception as e:
         print(f"[!] Studio mastering error: {e}")
-        if tmp_fx.exists(): tmp_fx.unlink()
+        if tmp_fx.exists():
+            tmp_fx.unlink()
+
 
 def _apply_tomb_reverb_fx(mp3_path: Path):
     """تطبيق فلتر صدى المقابر والتردد الصوتي السفلي للشخصيات الكهنوتية أو الغامضة"""
@@ -205,84 +372,16 @@ def _apply_tomb_reverb_fx(mp3_path: Path):
     try:
         subprocess.run([
             ffmpeg_bin, "-y", "-i", str(mp3_path),
-            "-af", "asetrate=44100*0.92,atempo=1.08,aecho=0.8:0.88:60|120:0.4|0.3,equalizer=f=120:width_type=h:width=50:g=6",
+            "-af", "asetrate=44100*0.93,atempo=1.075,aecho=0.8:0.88:55|110:0.35|0.25,equalizer=f=120:width_type=h:width=50:g=5",
             "-c:a", "libmp3lame", "-b:a", "192k",
             str(tmp_fx)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if tmp_fx.exists() and tmp_fx.stat().st_size > 1000:
             shutil.move(str(tmp_fx), str(mp3_path))
-    except Exception as e:
-        print(f"[!] FX processing error: {e}")
-        if tmp_fx.exists(): tmp_fx.unlink()
-
-def _generate_emergency_speech_fallback(text: str, out_mp3: Path, lang: str):
-    """محرك طوارئ لتفادي توقف الرندرة"""
-    try:
-        import edge_tts
-        voice = "ar-EG-SalmaNeural" if lang == "ar" else "en-US-ChristopherNeural"
-        asyncio.run(edge_tts.Communicate(text, voice).save(str(out_mp3)))
     except Exception:
-        _generate_ambient_emergency_audio(out_mp3, 10)
+        if tmp_fx.exists():
+            tmp_fx.unlink()
 
-def _generate_ambient_emergency_audio(out_mp3: Path, duration_sec: int = 15) -> Path:
-    ffmpeg_bin = _get_ffmpeg_bin()
-    try:
-        subprocess.run([
-            ffmpeg_bin, "-y", "-f", "lavfi",
-            "-i", f"sine=frequency=55:duration={duration_sec},volume=0.3[a1];anoisesrc=d={duration_sec}:c=pink,lowpass=f=300,volume=0.2[a2];[a1][a2]amix=inputs=2",
-            "-c:a", "libmp3lame", "-b:a", "192k",
-            str(out_mp3)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except Exception:
-        pass
-    return out_mp3
-
-def generate_foley_sfx(cue: str, out_wav: Path, duration: float = 3.0) -> Path:
-    """
-    توليد مؤثرات فولي صوتية سينمائية هوليوودية (رياح، احتكاك صخور، صرير أبواب، انفجارات، نبضات قلب)
-    """
-    out_wav = Path(out_wav)
-    out_wav.parent.mkdir(parents=True, exist_ok=True)
-    ffmpeg_bin = _get_ffmpeg_bin()
-    cue = cue.lower()
-
-    if "wind" in cue or "رياح" in cue:
-        filt = f"anoisesrc=d={duration}:c=pink:r=44100,lowpass=f=400,volume=0.45,afade=t=in:st=0:d=0.5,afade=t=out:st={duration-0.5}:d=0.5"
-    elif "stone" in cue or "حجر" in cue or "صخر" in cue or "احتكاك" in cue:
-        filt = f"anoisesrc=d={duration}:c=brown:r=44100,bandpass=f=260:width_type=h:w=140,volume=0.85,afade=t=in:st=0:d=0.2,afade=t=out:st={duration-0.3}:d=0.3"
-    elif "wood" in cue or "creak" in cue or "باب" in cue:
-        filt = f"sine=f=120:d={duration},volume=0.6,aecho=0.8:0.7:40:0.5,afade=t=in:st=0:d=0.1,afade=t=out:st={duration-0.4}:d=0.4"
-    elif "heart" in cue or "نبض" in cue:
-        filt = f"sine=f=65:d={duration},volume=1.0,aecho=0.8:0.9:500:0.6"
-    elif "braam" in cue or "hit" in cue or "صدمة" in cue:
-        filt = f"sine=f=55:d={duration},volume=1.3,afade=t=out:st=0.8:d={duration-0.8}"
-    elif "explosion" in cue or "انفجار" in cue:
-        filt = f"anoisesrc=d={duration}:c=brown:r=44100,lowpass=f=200,volume=1.5,afade=t=out:st=0.4:d={duration-0.4}"
-    else:
-        filt = f"anoisesrc=d={duration}:c=pink:r=44100,lowpass=f=350,volume=0.3"
-
-    try:
-        subprocess.run([
-            ffmpeg_bin, "-y", "-f", "lavfi", "-i", filt,
-            "-c:a", "pcm_s16le", str(out_wav)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except Exception as e:
-        print(f"[!] Foley generation failed ({cue}): {e}")
-    return out_wav
-
-# ربط القنوات العشر بالموديل الصوتي المستنسخ المعتمد الخاص بكل قناة
-CHANNEL_TO_VOICE_ROLE = {
-    "fb_ch1_mythic_lore": "atef_narrator",
-    "fb_ch2_between_worlds": "mohy_narrator",
-    "fb_ch3_lost_epochs": "lost_epochs_narrator",
-    "fb_ch4_classified_files": "classified_narrator",
-    "fb_ch5_cosmic_code": "cosmic_narrator",
-    "fb_ch6_mythic_vault_en": "narrator_en",
-    "fb_ch7_between_worlds_en": "narrator_en",
-    "fb_ch8_lost_epochs_en": "narrator_en",
-    "fb_ch9_classified_files_en": "narrator_en",
-    "fb_ch10_cosmic_code_en": "narrator_en",
-}
 
 def synthesize_narration_audio(
     text: str,
@@ -292,7 +391,6 @@ def synthesize_narration_audio(
     role: Optional[str] = None,
     call_idx: int = 0
 ) -> Path:
-    """دالة التوافق العامة لتوليد صوت الراوي البشري المستنسخ بدقة للقناة المحددة"""
     selected_role = role
     if not selected_role and channel_id:
         selected_role = CHANNEL_TO_VOICE_ROLE.get(channel_id)
@@ -307,6 +405,7 @@ def synthesize_narration_audio(
         call_idx=call_idx
     )
 
+
 def _get_mp3_duration(mp3_path: Path) -> float:
     ffmpeg_bin = _get_ffmpeg_bin()
     proc = subprocess.run([ffmpeg_bin, "-i", str(mp3_path)], capture_output=True, text=True)
@@ -314,6 +413,7 @@ def _get_mp3_duration(mp3_path: Path) -> float:
     if not m:
         return 4.5
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
 
 def synthesize_story_scenes_audio(
     scenes: List[dict],
@@ -323,8 +423,8 @@ def synthesize_story_scenes_audio(
     channel_id: Optional[str] = None
 ) -> Path:
     """
-    توليد التمثيل الصوتي المتعدد الشخصيات مشهداً بمشهد (Multi-Character Radio Cinema)
-    مع حساب التوقيت الدقيق بالمللي ثانية لكل مشهد ودمجها في ملف صوتي ماستر موحد.
+    توليد التمثيل الصوتي مشهداً بمشهد (سواء راوٍ منفرد معتمد لكل قناة أو طاقم متعدد الشخصيات)
+    مع حساب التوقيت الدقيق بالمللي ثانية لكل مشهد ودمجها بوقفات محكمة (0.16 ثانية وفق مهارة `/edit`).
     """
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -334,16 +434,16 @@ def synthesize_story_scenes_audio(
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
     scene_mp3s = []
     curr_time = 0.0
-    pause_sec = 0.20
+    pause_sec = 0.16  # وقفة محكمة 160ms وفق مهارة /edit لمنع الترهل السمعي
 
-    silence_p = work_dir / "_pause_200ms.mp3"
+    silence_p = work_dir / "_pause_160ms.mp3"
     subprocess.run([
         ffmpeg_bin, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
         "-t", f"{pause_sec}", "-c:a", "libmp3lame", "-b:a", "192k", str(silence_p)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     for idx, sc in enumerate(scenes):
-        line_text = sc.get("dialogue") or sc.get("narration_part") or ""
+        line_text = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
         raw_role = (sc.get("voice_role") or "narrator").strip().lower()
         if lang != "ar":
             role = "narrator_en"
@@ -366,6 +466,7 @@ def synthesize_story_scenes_audio(
         sc["start_sec"] = round(curr_time, 3)
         sc["end_sec"] = round(curr_time + dur + extra_pause, 3)
         sc["resolved_voice_role"] = role
+        sc["resolved_voice_id"] = CHARACTER_VOICE_MODELS.get(role, "")
         curr_time += dur + extra_pause
         scene_mp3s.append(line_mp3)
 

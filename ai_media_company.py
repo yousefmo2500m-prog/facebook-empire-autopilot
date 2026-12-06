@@ -41,136 +41,161 @@ import _env_loader
 import youtube_agent_skills_ar as yt_skills
 
 # ══════════════════════════════════════════════════════════════════════════════
-# سجل القنوات الملهمة الـ 5 (Inspiration Channels Registry) + القانون الصارم لعدم النسخ
+# سجل القنوات الـ 7 الرسمي المعتمد دستورياً (Official Constitutional Registry)
 # ══════════════════════════════════════════════════════════════════════════════
 INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
     1: {
+        "channel_slug": "ch1_serdab_alasateer",
+        "legacy_id": "fb_ch1_mythic_lore",
         "our_channel_name": "سِـرداب الأسـاطـيـر",
-        "inspiration_channel_name": "دفتر ومفكرة - عاطف إبراهيم",
+        "inspiration_channel_name": "حورس / دفتر ومفكرة - عاطف إبراهيم (horus007atef)",
         "inspiration_urls": [
             "https://www.youtube.com/@atefibrahim",
             "https://www.youtube.com/results?search_query=دفتر+ومفكرة+عاطف+ابراهيم"
         ],
         "genre_dna": (
-            "أسرار الحضارة المصرية القديمة والبرديات المفقودة والأسلحة الكونية والكهنة، بأسلوب سردي ملحمي "
-            "سريع الإيقاع بالعامية المصرية الفخمة، يبدأ بلقطة جوية أو أثر فرعوني غامض في أول 3 ثوانٍ."
+            "أساطير الشعوب، الأسرار الفرعونية السفلية تحت الأهرامات وسقارة، ملاحم الآلهة المصرية القديمة "
+            "والبرديات والآلات الفلكية المفقودة، بأسلوب سردي ملحمي سريع الإيقاع بالعامية المصرية الفخمة."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع منعاً باتاً نسخ أي قصة من قصص عاطف إبراهيم أو أخذ نفس القصة وتغيير أسماء الملوك أو الكهنة! "
-            "المطلوب ابتكار لغز أثري/فرعوني جديد وأصلي 100% من نفس النوع ونفس الروح والتشويق والإيقاع البصري."
+            "ممنوع نسخ أي قصة حرفية؛ استلهم البنية الإيقاعية والهيكلية فقط (Influencer-Clone Structural DNA) "
+            "وابتكر لغزاً أثرياً/فرعونياً أصلياً 100%."
         ),
         "aspect_ratio": "9:16",
-        "voice_id": "a3db8e2ef96748f7908ed0fd1219263a",
+        "voice_engine": "fish_s3",
+        "voice_role": "atef_narrator",
+        "voice_id": "6bbe84ec2319482b967dc793c4a771f1",
         "fish_key_env": "FISH_KEY_1",
     },
     2: {
+        "channel_slug": "ch2_bayn_alawalim",
+        "legacy_id": "fb_ch2_between_worlds",
         "our_channel_name": "بَـيـن الـعَـوالِـم - وعد برياس",
-        "inspiration_channel_name": "قصص محى أبوزيد",
+        "inspiration_channel_name": "قصص محى أبوزيد / محيي بسيوني",
         "inspiration_urls": [
             "https://www.youtube.com/@mohyabozaid",
             "https://www.youtube.com/results?search_query=قصص+محى+أبوزيد"
         ],
         "genre_dna": (
-            "دراما الغموض والماورائيات في الريف المصري والبيوت القديمة والعهود الخفية، شخصيات مصرية حقيقية "
-            "بملامح واقعية جداً وإضاءة الفانوس الدافئة، حوار متلاحق بين البطل وصديقه والكيان الغامض بدون أي لحظة ملل."
+            "دراما الغموض والماورائيات والحوار التمثيلي المتعدد الشخصيات (8 شخصيات مستقلة مدربة S3) "
+            "في الريف المصري والبيوت القديمة والعهود الخفية، بإضاءة الفانوس الدافئة ومقاس 4:5 بدون قص."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع منعاً باتاً نسخ قصة «وعد برياس» أو غيرها من قصص محى أبوزيد، وممنوع أخذ نفس القصة وتغيير اسم "
-            "برياس أو محسن أو ماجد! المطلوب تأليف قصة ماورائية ريفية مصرية جديدة وأصلية 100% بشخصيات جديدة تماماً "
-            "وأحداث مبتكرة، ولكن بنفس الجودة الواقعية الحقيقية ونفس الإيقاع والحوار المشوق عند محى أبوزيد."
+            "تلتزم القناة بطاقم التمثيل الرسمي المعتمد لـ «وعد برياس» (8 أصوات S3 مستقلة) ومقاس 4:5 (1080x1350)."
         ),
         "aspect_ratio": "4:5",
-        "voice_id": "a4142b353e7241c5ab453d30bd111f96",
-        "fish_key_env": "FISH_KEY_2",
+        "voice_engine": "fish_s3_multi_cast",
+        "voice_role": "mohy_narrator",
+        "voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
+        "secondary_voice_id": "3e499bb8443f4740a1a7febe46e9c63b",
+        "fish_key_env": "FISH_KEY_5",
     },
     3: {
-        "our_channel_name": "مَـلَـفّات سِـرِّيَّـة",
-        "inspiration_channel_name": "المواطن س / تحقيقات الغموض",
-        "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=المواطن+س+غموض+تحقيقات"
-        ],
-        "genre_dna": (
-            "تحقيقات استقصائية في قضايا اختفاء غامضة وملفات سرية مغلقة وأحداث حقيقية محيرة، بأسلوب وثائقي "
-            "مثير يبدأ بدليل مادي أو تسجيل غامض في أول 3 ثوانٍ."
-        ),
-        "strict_anti_copy_rule": (
-            "ممنوع نسخ نص أي حلقة سابقة أو تغيير أسماء الضحايا في قصة خيالية مسروقة؛ ابنِ تحقيقاً أصلياً بزوايا "
-            "وتفاصيل جديدة تماماً بنفس روح التشويق البوليسي."
-        ),
-        "aspect_ratio": "9:16",
-        "voice_id": "8e4bd1c97dd2435f8b4c00c038c3b07c",
-        "fish_key_env": "FISH_KEY_4",
-    },
-    4: {
+        "channel_slug": "ch3_zakirat_alard",
+        "legacy_id": "fb_ch3_lost_epochs",
         "our_channel_name": "ذَاكِـرَة الأَرض - رحلة في الماضي",
-        "inspiration_channel_name": "البلاتفورم / تاريخ الحضارات الغامضة",
+        "inspiration_channel_name": "رحلة في الماضي / Historical of World",
         "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=البلاتفورم+حضارات+مفقودة"
+            "https://www.youtube.com/results?search_query=رحلة+في+الماضي+حضارات+مفقودة"
         ],
         "genre_dna": (
-            "رحلة بصرية مذهلة في أعماق المدن الغارقة والمخطوطات المفقودة والحضارات القديمة التي اختفت فجأة، "
-            "تبدأ باكتشاف أثري صادم في أول 3 ثوانٍ مع سرد درامي عميق."
+            "رحلة وثائقية ملحمية في أعماق التاريخ والحضارات المفقودة، عصر بطليموس والإسكندر الأكبر، "
+            "أسرار مكتبة الإسكندرية القديمة والمدن الغارقة والعجائب الهندسية القديمة."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع نسخ نص أي حلقة سابقة أو تغيير أسماء المدن؛ ابتكر زاوية تاريخية/أثرية أصلية 100% ومليئة بالتشويق."
+            "ممنوع أي خوارق أو خزعبلات؛ التزم بالتاريخ الملحمي الموثق والحضارات الغابرة بصوت ذاكرة الأرض الرسمي."
         ),
         "aspect_ratio": "9:16",
-        "voice_id": "fcdbdf6429f44b358543ba07a8f1fdbf",
+        "voice_engine": "fish_s3",
+        "voice_role": "lost_epochs_narrator",
+        "voice_id": "bd2f5485854f495688f65bcabb15b9b5",
         "fish_key_env": "FISH_KEY_3",
     },
-    5: {
-        "our_channel_name": "شَـفـرَة الـكَـون",
-        "inspiration_channel_name": "عشوائيات - الكود الكوني والفضاء",
+    4: {
+        "channel_slug": "ch4_malafat_serriya",
+        "legacy_id": "fb_ch4_classified_files",
+        "our_channel_name": "مَـلَـفّـات سِـرِّيَّـة",
+        "inspiration_channel_name": "صفحة ملفات الأسرار والغموض (Classified Files)",
         "inspiration_urls": [
-            "https://www.youtube.com/@Ashwaqiat",
-            "https://www.youtube.com/results?search_query=عشوائيات+الفضاء+والكون"
+            "https://www.youtube.com/results?search_query=ملفات+الأسرار+والغموض+تحقيقات"
         ],
         "genre_dna": (
-            "أسرار الفضاء العميق والثقوب السوداء والفيزياء الكونية المذهلة، تبدأ بسؤال كوني أو رقم فلكي يصدم "
-            "العقل في أول 3 ثوانٍ مع مشاهد بصرية سينمائية للكون."
+            "وثائق محظورة رُفعت عنها السرية، تحقيقات جنائية واستخباراتية في مسرح الجريمة بليالي الشتاء الممطرة، "
+            "وحقائب دبلوماسية وألغاز اختفاء غامضة تُحل بالأدلة المادية."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع نسخ سكريبت أي حلقة من عشوائيات؛ قدم زاوية علمية/كونية جديدة بأسلوب بصري وسردي مبتكر."
+            "ممنوع أي خرافات أو سحر؛ التزم بأجواء التحقيقات الجنائية والوثائق السرية بصوت ملفات سرية الرسمي."
         ),
         "aspect_ratio": "9:16",
-        "voice_id": "2045822adf36477584cde71a51fa250e",
+        "voice_engine": "fish_s3",
+        "voice_role": "classified_narrator",
+        "voice_id": "5d97bfa772364271bedb95cce52f71f7",
+        "fish_key_env": "FISH_KEY_4",
+    },
+    5: {
+        "channel_slug": "ch5_shifrat_alkawn",
+        "legacy_id": "fb_ch5_cosmic_code",
+        "our_channel_name": "شَـفـرَة الـكَـون",
+        "inspiration_channel_name": "Cosmic Code / فيزياء الفضاء السحيق والثقوب السوداء",
+        "inspiration_urls": [
+            "https://www.youtube.com/results?search_query=فيزياء+الثقوب+السوداء+تلسكوب+أفق+الحدث"
+        ],
+        "genre_dna": (
+            "فيزياء الثقوب السوداء العملاقة، تلسكوب أفق الحدث ومجرة M87، انحناء الزمكان وتمدد الزمن، "
+            "والثقوب الدودية وأسرار الفضاء السحيق بمشاهد سينمائية كونية مهيبة."
+        ),
+        "strict_anti_copy_rule": (
+            "التزم بالخيال العلمي العميق والفيزياء الفلكية الحقيقية (أفق الحدث، الثقوب السوداء، المجرات) بصوت شفرة الكون الرسمي."
+        ),
+        "aspect_ratio": "9:16",
+        "voice_engine": "fish_s3",
+        "voice_role": "cosmic_narrator",
+        "voice_id": "f643b797ecc748929541542e05c0b4f5",
         "fish_key_env": "FISH_KEY_5",
     },
     6: {
+        "channel_slug": "ch6_daftar_rawi",
+        "legacy_id": "ch1_eg_thriller",
         "our_channel_name": "دَفـتَـر رَاوي (@daftarrawi)",
-        "inspiration_channel_name": "دفتر ومفكرة - السرد النفسي المظلم",
+        "inspiration_channel_name": "دفتر راوي — إثارة نفسية وتشويق واقعي بشري 100% بالعامية القاهرية الدافئة",
         "inspiration_urls": [
-            "https://www.youtube.com/@daftarrawi",
-            "https://www.youtube.com/results?search_query=قصص+غموض+نفسي+دفتر+راوي"
+            "https://www.youtube.com/@daftarrawi"
         ],
         "genre_dna": (
-            "قصص الغموض النفسي المظلم والمذكرات السرية المفقودة التي تكشف أسراراً مرعبة عن النفس البشرية، "
-            "تبدأ بجملة اعتراف صادمة من دفتر قديم في أول 3 ثوانٍ."
+            "قصص إثارة نفسية وتشويق واقعي بشري 100% من قلب البيوت والشوارع المصرية (المعادي، الزمالك، مصر الجديدة) "
+            "بالعامية القاهرية الدافئة السلسة — مثل ركيزة «فخ العقد والمفتاح القديم» و«رسالة الفجر 3 الفجر» و«سر الشقة والجيرة»، "
+            "بالإضافة إلى روائع القصص الحقيقية والنجاة المستحيلة. ممنوع منعاً باتاً أي خرافات أو أشباح أو جن أو حبر بدم!"
         ),
         "strict_anti_copy_rule": (
-            "ممنوع نسخ أي قصة سابقة أو تغيير أسماء أبطالها؛ ابتكر اعترافاً أو مذكرة أصلية 100% مشحونة بالتوتر النفسي."
+            "حظر دستوري قاطع لأي خوارق أو سحر أو طلاسم أو أشباح! القصة بشرية واقعية 100% بصوت الاستوديو الرسمي Kore (ar-EG)."
         ),
         "aspect_ratio": "9:16",
-        "voice_id": "a3db8e2ef96748f7908ed0fd1219263a",
-        "fish_key_env": "FISH_KEY_1",
+        "voice_engine": "gemini_kore",
+        "voice_role": "kore_daftar_rawi",
+        "voice_id": "Kore",
+        "lang_code": "ar-EG",
     },
     7: {
+        "channel_slug": "ch7_aldalil_alakhir",
+        "legacy_id": "ch2_eg_mystery",
         "our_channel_name": "الـدَّلِـيـل الأَخِـيـر (@eldalilelakhir)",
-        "inspiration_channel_name": "القصة وما فيها / الألغاز الجنائية المحيرة",
+        "inspiration_channel_name": "الدليل الأخير — ألغاز غرفة مغلقة وتحقيق بوليسي ذكي على طريقة المحقق كونان",
         "inspiration_urls": [
-            "https://www.youtube.com/@eldalilelakhir",
-            "https://www.youtube.com/results?search_query=الدليل+الأخير+ألغاز+غامضة"
+            "https://www.youtube.com/@eldalilelakhir"
         ],
         "genre_dna": (
-            "تفكيك الألغاز الجنائية والتاريخية المستحيلة عبر تتبع الخيط الأخير الذي غفل عنه الجميع، "
-            "يبدأ بعرض الدليل المادي الصادم في أول 3 ثوانٍ وبناء استنتاج عبقري متسارع."
+            "قضايا تحقيق بوليسي ذكي وألغاز غرفة مغلقة من الداخل وحجج غياب مستحيلة (بث مباشر مخادع، انعكاس نظارة، خدعة ميكانيكية) "
+            "على طريقة المحقق كونان بالعامية المصرية القاهرية المشوقة — منطق جنائي عادل 100% وأدلة مادية ذكية، "
+            "بالإضافة إلى ألغاز الأماكن المحرمة والبعثات العلمية الغامضة. ممنوع منعاً باتاً أي خرافات أو جثث لا تتحلل!"
         ),
         "strict_anti_copy_rule": (
-            "ممنوع نسخ أي حلقة أو قضية مستهلكة؛ ابنِ لغزاً استقصائياً أصيلاً يعتمد على دليل ذكي ومفاجأة غير متوقعة."
+            "حظر دستوري قاطع لأي خرافات أو ظواهر ماورائية! اللغز بوليسي ذكي يُحل بدليل مادي عبقري وبصوت الاستوديو الرسمي Kore (ar-EG)."
         ),
         "aspect_ratio": "9:16",
-        "voice_id": "8e4bd1c97dd2435f8b4c00c038c3b07c",
-        "fish_key_env": "FISH_KEY_4",
+        "voice_engine": "gemini_kore",
+        "voice_role": "kore_eldalil_elakhir",
+        "voice_id": "Kore",
+        "lang_code": "ar-EG",
     },
 }
 
@@ -573,12 +598,99 @@ def run_corporate_production_board(channel_id: int = 2, owner_custom_orders: str
     return {
         "channel_id": channel_id,
         "channel_info": INSPIRATION_CHANNELS_REGISTRY.get(channel_id),
+        "state": yt_skills.ContentJobState.SCRIPT_APPROVED.value,
+        "allowed_platforms": list(yt_skills.ALLOWED_PLATFORMS),
         "concept": concept,
         "hook_package": hook_pkg,
         "script": script_data,
         "director_of_managers_report": coo_report,
         "company_owner_decision": owner_decision,
     }
+
+
+def produce_constitutional_channel_short(
+    channel_id: int,
+    scenes: List[Dict[str, Any]],
+    hook_badge: str,
+    out_mp4: Path,
+    work_dir: Path,
+    use_existing_clips: Optional[List[Path]] = None,
+) -> Dict[str, Any]:
+    """
+    خط الإنتاج السينمائي الدستوري الموحد للشركة (Constitutional Production Pipeline V9.0):
+    يمر عبر دورة الحياة الموحدة:
+      IDEA -> SCRIPT_DRAFT -> SCRIPT_APPROVED -> MEDIA_RENDERED -> MEDIA_QA -> POST_DRAFT
+    ويطبق:
+      1) فحص الدستور والنيش والكلمات المحظورة (`ArabicConstitutionalSlopFilter`).
+      2) توليد الصوت البشري الرسمي المعتمد لكل قناة (`voice_studio.synthesize_story_scenes_audio`).
+      3) توليد وتحريك المشاهد السينمائية الحقيقية (`visual_engine.generate_flux_motion_clip` عبر `LTX-Video HD` و`Wan 2.2 14B`).
+      4) المونتاج السينمائي والهندسة الصوتية العضوية (`cinema_renderer.render_vertical_reel` + `Cairo Black` RTL Karaoke `.ass` + `pro_sfx` + `-16 LUFS`).
+      5) بوابة الفحص الدستوري النهائي (`ConstitutionalComplianceGate.verify_deliverable`).
+    """
+    from voice_studio import synthesize_story_scenes_audio
+    from visual_engine import generate_flux_motion_clip
+    from cinema_renderer import render_vertical_reel, get_audio_duration
+
+    ch_info = INSPIRATION_CHANNELS_REGISTRY[channel_id]
+    ch_slug = ch_info["channel_slug"]
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    # Gate 1: Constitutional Script & Slop Audit
+    full_txt = " ".join((s.get("dialogue") or s.get("narration_part") or "") for s in scenes)
+    script_audit = yt_skills.ArabicConstitutionalSlopFilter.audit_script(ch_slug, full_txt)
+    if not script_audit["passed"]:
+        raise ValueError(f"[CONSTITUTION VIOLATION in {ch_slug}]: {script_audit}")
+
+    # Step 2: Official Voice Synthesis (Scene-by-Scene with exact timing & dead-air trim)
+    master_audio = work_dir / f"{ch_slug}_master_voice.mp3"
+    synthesize_story_scenes_audio(
+        scenes=scenes,
+        work_dir=work_dir / "voice_stems",
+        out_mp3=master_audio,
+        lang="ar",
+        channel_id=ch_slug,
+    )
+    total_dur = get_audio_duration(master_audio)
+
+    # Step 3: Real Moving Video Scenes (Wan 2.2 14B I2V / LTX-Video HD 576x1024 from 35mm Live-Action FLUX)
+    video_clips: List[Path] = []
+    for idx, sc in enumerate(scenes):
+        if use_existing_clips and idx < len(use_existing_clips) and use_existing_clips[idx].exists():
+            video_clips.append(use_existing_clips[idx])
+            continue
+        clip_p = work_dir / f"motion_scene_{idx:02d}.mp4"
+        sc_dur = max(3.0, float(sc.get("audio_duration", 4.2)))
+        generate_flux_motion_clip(
+            prompt=sc["visual_prompt"],
+            out_mp4=clip_p,
+            is_vertical=True,
+            duration_sec=sc_dur,
+            call_idx=channel_id * 10 + idx,
+        )
+        video_clips.append(clip_p)
+
+    # Step 4: Constitutional Cinema Renderer (RTL Cairo Black Karaoke .ass + Organic Pro SFX + -16 LUFS)
+    render_vertical_reel(
+        video_clips=video_clips,
+        audio_path=master_audio,
+        hook_badge=hook_badge,
+        scenes=scenes,
+        out_mp4=out_mp4,
+        work_dir=work_dir / "render_stage",
+    )
+
+    # Gate 2: Constitutional QA Gate
+    qa_report = yt_skills.ConstitutionalComplianceGate.verify_deliverable(
+        channel_id=ch_slug,
+        scenes=scenes,
+        video_path=out_mp4,
+        used_voice_id=ch_info["voice_id"],
+        total_dur=total_dur,
+    )
+    return qa_report
 
 
 if __name__ == "__main__":
