@@ -79,7 +79,7 @@ def collect_provider_keys(provider_tag: str) -> List[str]:
         f"{tag}_API_KEY", f"{tag}_KEY", f"{tag}_TOKEN",
         f"{tag}_SECRET", f"{tag}"
     ]
-    for i in range(1, 21):
+    for i in range(1, 101):
         candidate_patterns.extend([
             f"{tag}_KEY_{i}",
             f"{tag}_API_KEY_{i}",
@@ -114,18 +114,24 @@ def clean_json_output(raw_text: str) -> Optional[Dict[str, Any]]:
 # ==============================================================================
 class PermanentLLMHub:
     GEMINI_MODELS = [
-        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3-flash-preview",
         "gemini-flash-latest",
-        "gemini-3.5-flash-lite",
-        "gemini-2.5-flash-lite",
-        "gemini-3-flash-preview"
+        "gemini-flash-lite-latest"
     ]
 
     GROQ_MODELS = [
         "openai/gpt-oss-120b",
         "qwen/qwen3.8-27b",
-        "openai/gpt-oss-20b",
-        "allam-2-7b"
+        "allam-2-7b",
+        "openai/gpt-oss-20b"
+    ]
+
+    XKIRO_MODELS = [
+        "cohere/command-a-plus",
+        "sensenova/sensenova-6.8-flash-lite",
+        "cohere/aya-vision-32b"
     ]
 
     @classmethod
@@ -194,11 +200,10 @@ class PermanentLLMHub:
                 except Exception:
                     continue
 
-        # 3. حوض مفاتيح XKiro API (كل حساب 10 مليون توكن تتجدد يومياً عبر 7 مفاتيح)
+        # 3. حوض مفاتيح XKiro API (كل حساب 10 مليون توكن تتجدد يومياً عبر 8 مفاتيح)
         xkiro_keys = collect_provider_keys("XKIRO")
-        xkiro_models = ["mistralai/ministral-14b", "sensenova/sensenova-6.8-flash-lite", "cohere/aya-vision-32b", "mistralai/ministral-3b"]
         for xk in xkiro_keys:
-            for xm in xkiro_models:
+            for xm in cls.XKIRO_MODELS:
                 try:
                     r = requests.post(
                         "https://api.xkiro.com/v1/chat/completions",
@@ -211,7 +216,7 @@ class PermanentLLMHub:
                             ],
                             "temperature": temperature
                         },
-                        timeout=18
+                        timeout=14
                     )
                     if r.status_code == 200:
                         txt = r.json()["choices"][0]["message"]["content"].strip()
@@ -221,7 +226,7 @@ class PermanentLLMHub:
                 except Exception:
                     continue
 
-        # 4. حوض مفاتيح Google Gemini Flash (حسابات متعددة)
+        # 4. حوض مفاتيح Google Gemini 3.1 Flash (16 مفتاح AI Studio)
         gem_keys = collect_provider_keys("GEMINI")
         for k in gem_keys:
             for m in cls.GEMINI_MODELS:
@@ -231,7 +236,7 @@ class PermanentLLMHub:
                         url,
                         headers={"Content-Type": "application/json"},
                         json={"contents": [{"parts": [{"text": full_p}]}]},
-                        timeout=18
+                        timeout=12
                     )
                     if r.status_code == 200:
                         txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -240,6 +245,31 @@ class PermanentLLMHub:
                             return txt
                 except Exception:
                     continue
+
+        # 4b. Cloudflare Workers AI (Llama 3.1 8B Instruct)
+        cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+        cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
+        if cf_acc and cf_tok:
+            try:
+                r = requests.post(
+                    f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/meta/llama-3.1-8b-instruct",
+                    headers={"Authorization": f"Bearer {cf_tok}"},
+                    json={
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt}
+                        ]
+                    },
+                    timeout=12
+                )
+                if r.status_code == 200:
+                    res = r.json().get("result", {})
+                    txt = (res.get("response") or (res.get("choices", [{}])[0].get("message", {}).get("content", ""))).strip()
+                    if txt:
+                        print("   [PermanentLLMHub] Success via Cloudflare Workers AI (Llama-3.1-8B)")
+                        return txt
+            except Exception:
+                pass
 
         # 5. حوض مفاتيح NVIDIA NIM API (1000 طلب/يوم لكل حساب)
         nv_keys = collect_provider_keys("NVIDIA") + collect_provider_keys("NIM")
@@ -452,21 +482,22 @@ class PermanentAudioHub:
         if not clean:
             clean = "في هذه اللحظة الغامضة تتكشف أسرار جديدة."
 
-        # 1. الخط الأساسي الأول: حوض أصوات Fish Audio المستنسخة الحقيقية (s2.1-pro-free) عبر 10 مفاتيح
+        # 1. الخط الأساسي الأول: حوض أصوات Fish Audio المستنسخة الحقيقية (s3-pro-free) عبر 10 مفاتيح مع مطابقة المالك
         fish_keys = collect_provider_keys("FISH")
-        char_models = {
-            "narrator": "a3db8e2ef96748f7908ed0fd1219263a", # عاطف إبراهيم - حورس المستنسخ من المرجع الأصلي
-            "hero": "a4142b353e7241c5ab453d30bd111f96",
-            "female_lead": "fcdbdf6429f44b358543ba07a8f1fdbf",
-            "elder": "8e4bd1c97dd2435f8b4c00c038c3b07c",
-            "entity": "2045822adf36477584cde71a51fa250e"
+        owner_map = {
+            "a3db8e2ef96748f7908ed0fd1219263a": os.environ.get("FISH_KEY_1", ""),
+            "a4142b353e7241c5ab453d30bd111f96": os.environ.get("FISH_KEY_2", ""),
+            "fcdbdf6429f44b358543ba07a8f1fdbf": os.environ.get("FISH_KEY_3", ""),
+            "8e4bd1c97dd2435f8b4c00c038c3b07c": os.environ.get("FISH_KEY_4", ""),
+            "2045822adf36477584cde71a51fa250e": os.environ.get("FISH_KEY_5", ""),
         }
-        ref_id = char_models.get("narrator") if lang == "ar" else "e58eb11e2f18413dbfa1202e2124a91a"
-        for fi, fkey in enumerate(fish_keys):
+        ref_id = "a3db8e2ef96748f7908ed0fd1219263a" if lang == "ar" else "e58eb11e2f18413dbfa1202e2124a91a"
+        ordered_keys = ([owner_map[ref_id]] if owner_map.get(ref_id) else []) + [k for k in fish_keys if k != owner_map.get(ref_id)]
+        for fi, fkey in enumerate(ordered_keys):
             try:
                 r = requests.post(
                     "https://api.fish.audio/v1/tts",
-                    headers={"Authorization": f"Bearer {fkey}", "Content-Type": "application/json", "model": "s2.1-pro-free"},
+                    headers={"Authorization": f"Bearer {fkey}", "Content-Type": "application/json", "model": "s3-pro-free"},
                     json={"text": clean, "reference_id": ref_id, "format": "mp3", "latency": "normal"},
                     timeout=20
                 )
