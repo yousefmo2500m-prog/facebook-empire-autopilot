@@ -263,7 +263,7 @@ def render_single_channel(ch: dict) -> str:
         sc_dur = float(sc["audio_duration"])
         dialogue = sc["dialogue"].strip()
         words = [w for w in dialogue.split() if w.strip()]
-        speaker_label = SPEAKER_AR_NAMES.get(sc.get("voice_role", ""), "") if is_multi_actor else ""
+        speaker_label = ""  # V12 Constitutional rule: never write speaker name in subtitles
 
         # Group into chunks of max 4 words
         chunk_size = 4

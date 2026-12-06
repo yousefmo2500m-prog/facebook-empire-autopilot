@@ -255,12 +255,7 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
     lines = [header]
     timings = _resolve_scene_timings(scenes, total_dur)
 
-    for i, sc in enumerate(scenes):
-        st = timings[i]["start"]
-        et = min(total_dur, timings[i]["end"])
-        char_name = (sc.get("character_name") or "").strip()
-        if char_name and char_name not in ("Narrator", "الراوي"):
-            lines.append(f"Dialogue: 1,{_fmt_ts(st)},{_fmt_ts(et)},SpeakerBadge,,0,0,0,,[ {char_name} ]")
+    # Constitutional V12 rule: Do NOT write speaker/character names in subtitles (متكتبش في الترجمة اسم الشخص اللي بيتكلم)
 
     # تقسيم الكلمات حركياً بدقة 100% من النص الأصلي (صفر أخطاء إملائية + صفر تداخل زمني + تزامن موزون بطول الكلمة)
     for i, sc in enumerate(scenes):
@@ -352,13 +347,16 @@ def build_cinema_audio_mix(
     drone_p = SFX_DIR / "tension_drone.wav"
 
     inputs = ["-i", str(speech_path)]
-    filter_complex = ["[0:a]volume=1.35[speech]"]
+    filter_complex = [
+        "[0:a]highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,"
+        "acompressor=threshold=-16dB:ratio=2.6:attack=6:release=100:makeup=3.0dB,volume=1.68[speech]"
+    ]
     mix_sources = ["[speech]"]
     curr_idx = 1
 
     if drone_p.exists():
         inputs.extend(["-stream_loop", "-1", "-i", str(drone_p)])
-        filter_complex.append(f"[{curr_idx}:a]volume=0.18,lowpass=f=2400[{curr_idx}_d]")
+        filter_complex.append(f"[{curr_idx}:a]volume=0.05,lowpass=f=2400[{curr_idx}_d]")
         mix_sources.append(f"[{curr_idx}_d]")
         curr_idx += 1
 
@@ -378,11 +376,12 @@ def build_cinema_audio_mix(
             sfx_len = min(4.2, max(2.2, sc_dur * 0.78))
             fade_out_st = max(0.4, sfx_len - 0.85)
             delay_ms = max(40, int((start_sec + 0.06) * 1000))
-            vol = float(sc.get("sfx_vol", 0.82))
+            vol = min(0.28, float(sc.get("sfx_vol", 0.24)))
             inputs.extend(["-i", str(sfx_p)])
             lbl = f"sfx_{curr_idx}"
             filter_complex.append(
                 f"[{curr_idx}:a]atrim=0:{sfx_len:.2f},asetpts=PTS-STARTPTS,"
+                "equalizer=f=2200:t=q:w=1.0:g=-6.0,"
                 f"afade=t=in:st=0:d=0.10,afade=t=out:st={fade_out_st:.2f}:d=0.80,"
                 f"adelay={delay_ms}|{delay_ms},volume={vol:.2f}[{lbl}]"
             )

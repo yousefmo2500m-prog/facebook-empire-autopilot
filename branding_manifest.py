@@ -92,22 +92,22 @@ MASTER_EMPIRE_CHANNELS = [
         "name": "مَـلَـفّـات سِـرِّيَّـة",
         "lang": "ar",
         "reference_url": "https://www.facebook.com/profile.php?id=61571810680923&sk=reels_tab",
-        "tagline": "أذكى ملفات البحث الجنائي • القضايا الجنائية الغامضة • الدليل الجنائي",
-        "bio": "أذكى ملفات البحث الجنائي والطب الشرعي في مصر والعالم، وكيف يكشف تناقض علمي واحد أخطر الجرائم المدبرة.",
+        "tagline": "ألغاز التاريخ الغامضة • الجيوش والمخطوطات المفقودة • أسرار عجز عنها العلم",
+        "bio": "أعظم ألغاز التاريخ المحيرة، الجيوش المفقودة، المخطوطات السرية، والوقائع التاريخية التي عجز العلماء عن تفسيرها لقرون.",
         "voice_style": "classified_narrator",
         "voice_model_id": "5d97bfa772364271bedb95cce52f71f7",
         "voice_key_env": "FISH_KEY_4",
-        "visual_style": "100_percent_photorealistic_live_action_egyptian_forensic_crime_investigation",
-        "theme": "smart_criminal_investigation_and_forensic_dossiers",
+        "visual_style": "100_percent_photorealistic_live_action_historical_mysteries_35mm",
+        "theme": "baffling_historical_mysteries_and_lost_history_enigmas",
         "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d29efd2b6c0405a4142",
         "page_id": "1484436684754611",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: أذكى ملفات البحث الجنائي في مصر", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: الجريمة الكاملة وتقرير الطب الشرعي", "episodes_count": 30}
+            {"season_id": "S01", "title": "الموسم الأول: أعظم ألغاز التاريخ والجيوش المفقودة", "episodes_count": 30},
+            {"season_id": "S02", "title": "الموسم الثاني: المخطوطات المحظورة والأسرار التاريخية", "episodes_count": 30}
         ],
-        "partitions": ["ملفات المباحث الجنائية المصرية", "ألغاز الطب الشرعي ومسرح الجريمة", "جرائم كشفتها تفصيلة واحدة"],
-        "playlists": ["سلسلة أذكى قضايا المباحث الجنائية (ملفات 1-30)", "سلسلة أسرار الطب الشرعي المصري", "سلسلة القضايا المغلقة"]
+        "partitions": ["ألغاز التاريخ القديم والجيوش المفقودة", "المخطوطات السرية والآثار المحيرة", "وقائع تاريخية غامضة بلا تفسير"],
+        "playlists": ["سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)", "سلسلة الجيوش والكنوز المفقودة عبر التاريخ", "سلسلة أسرار المخطوطات القديمة"]
     },
     {
         "id": "fb_ch5_cosmic_code",
@@ -167,22 +167,22 @@ MASTER_EMPIRE_CHANNELS = [
         "name": "الـدَّلِـيـل الأَخِـيـر",
         "lang": "ar",
         "reference_url": "https://www.facebook.com/aldalil.alakhir",
-        "tagline": "ألغاز المحقق كونان • قضايا الغرفة المغلقة • اكتشف القاتل بنفسك",
-        "bio": "ألغاز بوليسية تفاعلية وقضايا غامضة على طريقة المحقق كونان: ثلاثة مشتبه بهم، ثلاثة أدلة، وتحدي لكشف القاتل قبل نهاية الفيديو!",
+        "tagline": "ألغاز بوليسية بأسلوب المحقق كونان • تصوير واقعي حي 100% • اكتشف القاتل بنفسك",
+        "bio": "ألغاز بوليسية تفاعلية ذكية بأسلوب المحقق كونان ولكن بتصوير سينمائي واقعي حي 100% لأشخاص وأماكن حقيقية (ممنوع الكرتون نهائياً): ثلاثة مشتبه بهم، ثلاثة أدلة، وتحدي لكشف القاتل قبل نهاية الفيديو!",
         "voice_style": "kore_eldalil_elakhir",
         "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
         "voice_key_env": "GEMINI_API_KEY_11",
-        "visual_style": "detective_conan_mystery_anime_cinematography",
-        "theme": "detective_conan_interactive_riddles_and_mysteries",
+        "visual_style": "100_percent_photorealistic_live_action_detective_conan_mystery_no_cartoon",
+        "theme": "live_action_detective_conan_style_interactive_riddles_and_mysteries",
         "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "aldalil_alakhir_account",
         "page_id": "aldalil_alakhir_page",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: ألغاز الغرفة المغلقة على طريقة المحقق كونان", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: تحدي الـ 50 ثانية لكشف الجاني", "episodes_count": 30}
+            {"season_id": "S01", "title": "الموسم الأول: ألغاز الغرفة المغلقة بأسلوب المحقق كونان (تصوير واقعي حي 100%)", "episodes_count": 30},
+            {"season_id": "S02", "title": "الموسم الثاني: تحدي الـ 50 ثانية لكشف الجاني بالمنطق الجنائي", "episodes_count": 30}
         ],
-        "partitions": ["جرائم الغرفة المغلقة", "تحدي الـ 3 مشتبه بهم", "ألغاز الخدع الفيزيائية والسموم"],
-        "playlists": ["سلسلة ألغاز المحقق كونان التفاعلية (حلقات 1-30)", "سلسلة اكتشف القاتل في 60 ثانية", "سلسلة أذكى الخدع البوليسية"]
+        "partitions": ["جرائم الغرفة المغلقة الواقعية", "تحدي الـ 3 مشتبه بهم", "ألغاز الخدع الفيزيائية والسموم"],
+        "playlists": ["سلسلة ألغاز المحقق التفاعلية بتصوير واقعي (حلقات 1-30)", "سلسلة اكتشف القاتل في 60 ثانية", "سلسلة أذكى الخدع البوليسية"]
     },
 
     # ==================== القنوات الإنجليزية (5 قنوات High-RPM Tier-1) ====================
