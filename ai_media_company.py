@@ -60,9 +60,11 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
             "المطلوب ابتكار لغز أثري/فرعوني جديد وأصلي 100% من نفس النوع ونفس الروح والتشويق والإيقاع البصري."
         ),
         "aspect_ratio": "9:16",
+        "voice_id": "a3db8e2ef96748f7908ed0fd1219263a",
+        "fish_key_env": "FISH_KEY_1",
     },
     2: {
-        "our_channel_name": "بَـيـن الـعَـوالِـم",
+        "our_channel_name": "بَـيـن الـعَـوالِـم - وعد برياس",
         "inspiration_channel_name": "قصص محى أبوزيد",
         "inspiration_urls": [
             "https://www.youtube.com/@mohyabozaid",
@@ -78,6 +80,8 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
             "وأحداث مبتكرة، ولكن بنفس الجودة الواقعية الحقيقية ونفس الإيقاع والحوار المشوق عند محى أبوزيد."
         ),
         "aspect_ratio": "4:5",
+        "voice_id": "a4142b353e7241c5ab453d30bd111f96",
+        "fish_key_env": "FISH_KEY_2",
     },
     3: {
         "our_channel_name": "مَـلَـفّات سِـرِّيَّـة",
@@ -94,24 +98,28 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
             "وتفاصيل جديدة تماماً بنفس روح التشويق البوليسي."
         ),
         "aspect_ratio": "9:16",
+        "voice_id": "8e4bd1c97dd2435f8b4c00c038c3b07c",
+        "fish_key_env": "FISH_KEY_4",
     },
     4: {
-        "our_channel_name": "نُـور الـحِـكـمَـة",
-        "inspiration_channel_name": "في دقيقة - قصص الشيوخ والحكمة",
+        "our_channel_name": "ذَاكِـرَة الأَرض - رحلة في الماضي",
+        "inspiration_channel_name": "البلاتفورم / تاريخ الحضارات الغامضة",
         "inspiration_urls": [
-            "https://www.youtube.com/results?search_query=قصص+وعبر+مؤثرة+في+دقيقة"
+            "https://www.youtube.com/results?search_query=البلاتفورم+حضارات+مفقودة"
         ],
         "genre_dna": (
-            "مواقف إنسانية وروحانية مؤثرة جداً في الريف أو المساجد العتيقة، تبدأ بموقف صادم يختبر الضمير في "
-            "أول 3 ثوانٍ وتنتهي بحكمة عميقة تلمس القلب."
+            "رحلة بصرية مذهلة في أعماق المدن الغارقة والمخطوطات المفقودة والحضارات القديمة التي اختفت فجأة، "
+            "تبدأ باكتشاف أثري صادم في أول 3 ثوانٍ مع سرد درامي عميق."
         ),
         "strict_anti_copy_rule": (
-            "ممنوع نسخ قصة مكررة أو تغيير أسماء أبطالها؛ ابتكر موقفاً إنسانياً أصيلاً يحمل عبرة حقيقية ومؤثرة."
+            "ممنوع نسخ نص أي حلقة سابقة أو تغيير أسماء المدن؛ ابتكر زاوية تاريخية/أثرية أصلية 100% ومليئة بالتشويق."
         ),
         "aspect_ratio": "9:16",
+        "voice_id": "fcdbdf6429f44b358543ba07a8f1fdbf",
+        "fish_key_env": "FISH_KEY_3",
     },
     5: {
-        "our_channel_name": "الـكَـون الـخَـفـي",
+        "our_channel_name": "شَـفـرَة الـكَـون",
         "inspiration_channel_name": "عشوائيات - الكود الكوني والفضاء",
         "inspiration_urls": [
             "https://www.youtube.com/@Ashwaqiat",
@@ -125,6 +133,44 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
             "ممنوع نسخ سكريبت أي حلقة من عشوائيات؛ قدم زاوية علمية/كونية جديدة بأسلوب بصري وسردي مبتكر."
         ),
         "aspect_ratio": "9:16",
+        "voice_id": "2045822adf36477584cde71a51fa250e",
+        "fish_key_env": "FISH_KEY_5",
+    },
+    6: {
+        "our_channel_name": "دَفـتَـر رَاوي (@daftarrawi)",
+        "inspiration_channel_name": "دفتر ومفكرة - السرد النفسي المظلم",
+        "inspiration_urls": [
+            "https://www.youtube.com/@daftarrawi",
+            "https://www.youtube.com/results?search_query=قصص+غموض+نفسي+دفتر+راوي"
+        ],
+        "genre_dna": (
+            "قصص الغموض النفسي المظلم والمذكرات السرية المفقودة التي تكشف أسراراً مرعبة عن النفس البشرية، "
+            "تبدأ بجملة اعتراف صادمة من دفتر قديم في أول 3 ثوانٍ."
+        ),
+        "strict_anti_copy_rule": (
+            "ممنوع نسخ أي قصة سابقة أو تغيير أسماء أبطالها؛ ابتكر اعترافاً أو مذكرة أصلية 100% مشحونة بالتوتر النفسي."
+        ),
+        "aspect_ratio": "9:16",
+        "voice_id": "a3db8e2ef96748f7908ed0fd1219263a",
+        "fish_key_env": "FISH_KEY_1",
+    },
+    7: {
+        "our_channel_name": "الـدَّلِـيـل الأَخِـيـر (@eldalilelakhir)",
+        "inspiration_channel_name": "القصة وما فيها / الألغاز الجنائية المحيرة",
+        "inspiration_urls": [
+            "https://www.youtube.com/@eldalilelakhir",
+            "https://www.youtube.com/results?search_query=الدليل+الأخير+ألغاز+غامضة"
+        ],
+        "genre_dna": (
+            "تفكيك الألغاز الجنائية والتاريخية المستحيلة عبر تتبع الخيط الأخير الذي غفل عنه الجميع، "
+            "يبدأ بعرض الدليل المادي الصادم في أول 3 ثوانٍ وبناء استنتاج عبقري متسارع."
+        ),
+        "strict_anti_copy_rule": (
+            "ممنوع نسخ أي حلقة أو قضية مستهلكة؛ ابنِ لغزاً استقصائياً أصيلاً يعتمد على دليل ذكي ومفاجأة غير متوقعة."
+        ),
+        "aspect_ratio": "9:16",
+        "voice_id": "8e4bd1c97dd2435f8b4c00c038c3b07c",
+        "fish_key_env": "FISH_KEY_4",
     },
 }
 
@@ -134,21 +180,19 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
 # ══════════════════════════════════════════════════════════════════════════════
 class AIStaffRouter:
     """
-    يدير استدعاء موظفي الشركة من 6 عائلات نماذج حية ومختلفة:
-    1. Gemini 3 Flash Preview / Gemini Flash Latest (GEMINI_API_KEY_1..9)
-    2. Gemma 4 31B IT (GEMINI_API_KEY_1..9)
-    3. GPT-OSS-120B (GROQ_API_KEY_1..5)
-    4. Qwen 3.8 27B (GROQ_API_KEY_1..5)
-    5. ALLaM-2 7B Arabic Specialist (GROQ_API_KEY_1..5)
-    6. Cloudflare Workers AI Llama-3.3-70B (CLOUDFLARE_API_TOKEN)
+    يدير استدعاء موظفي الشركة من جميع أحواض المفاتيح الـ 207 المكتشفة:
+    1. Google AI Studio (16 مفتاح: GEMINI_API_KEY + GEMINI_API_KEY_1..15) -> gemini-3.1-flash-lite & gemini-3-flash-preview
+    2. XKiro Multi-Model Pool (8 مفاتيح: XKIRO_API_KEY + XKIRO_KEY_1..7) -> cohere/command-a-plus, sensenova/sensenova-6.8-flash-lite, cohere/aya-vision-32b
+    3. Groq Ultra-Fast Pool (6 مفاتيح: GROQ_API_KEY + GROQ_API_KEY_1..5) -> openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+    4. Cloudflare Workers AI (CF_ACCOUNT_ID + CF_API_TOKEN) -> @cf/meta/llama-3.1-8b-instruct
     """
 
     @staticmethod
-    def call_gemini(prompt: str, key_slot: int = 1, model: str = "gemini-2.5-flash-lite", temperature: float = 0.7) -> str:
-        keys = [os.environ.get(f"GEMINI_API_KEY_{i}", "") for i in range(1, 16)]
+    def call_gemini(prompt: str, key_slot: int = 1, model: str = "gemini-3.1-flash-lite", temperature: float = 0.7) -> str:
+        keys = [os.environ.get("GEMINI_API_KEY", "")] + [os.environ.get(f"GEMINI_API_KEY_{i}", "") for i in range(1, 16)]
         keys = [k for k in keys if k]
-        for m in [model, "gemini-flash-lite-latest"]:
-            for idx in range(min(2, len(keys))):
+        for m in [model, "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"]:
+            for idx in range(min(3, len(keys))):
                 k = keys[(key_slot - 1 + idx) % len(keys)]
                 try:
                     url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}"
@@ -164,8 +208,50 @@ class AIStaffRouter:
         return AIStaffRouter.call_groq(prompt, key_slot=key_slot, model="openai/gpt-oss-120b", temperature=temperature)
 
     @staticmethod
+    def call_xkiro(prompt: str, key_slot: int = 1, model: str = "cohere/command-a-plus", temperature: float = 0.65) -> str:
+        keys = [os.environ.get("XKIRO_API_KEY", "")] + [os.environ.get(f"XKIRO_KEY_{i}", "") for i in range(1, 8)]
+        keys = [k for k in keys if k]
+        models = [model, "cohere/command-a-plus", "sensenova/sensenova-6.8-flash-lite", "cohere/aya-vision-32b"]
+        for m in models:
+            for idx in range(min(2, len(keys))):
+                k = keys[(key_slot - 1 + idx) % len(keys)]
+                try:
+                    r = requests.post(
+                        "https://api.xkiro.com/v1/chat/completions",
+                        headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"},
+                        json={"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": temperature},
+                        timeout=14,
+                    )
+                    if r.status_code == 200:
+                        return r.json()["choices"][0]["message"]["content"]
+                except Exception:
+                    continue
+        return AIStaffRouter.call_gemini(prompt, key_slot=key_slot, temperature=temperature)
+
+    @staticmethod
+    def call_cloudflare(prompt: str, key_slot: int = 1, temperature: float = 0.65) -> str:
+        cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+        cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
+        if cf_acc and cf_tok:
+            try:
+                r = requests.post(
+                    f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/meta/llama-3.1-8b-instruct",
+                    headers={"Authorization": f"Bearer {cf_tok}"},
+                    json={"messages": [{"role": "user", "content": prompt}]},
+                    timeout=12,
+                )
+                if r.status_code == 200:
+                    res = r.json().get("result", {})
+                    txt = (res.get("response") or (res.get("choices", [{}])[0].get("message", {}).get("content", ""))).strip()
+                    if txt:
+                        return txt
+            except Exception:
+                pass
+        return AIStaffRouter.call_groq(prompt, key_slot=key_slot, model="qwen/qwen3.8-27b", temperature=temperature)
+
+    @staticmethod
     def call_groq(prompt: str, key_slot: int = 1, model: str = "openai/gpt-oss-120b", temperature: float = 0.65) -> str:
-        keys = [os.environ.get(f"GROQ_API_KEY_{i}", "") for i in range(1, 11)]
+        keys = [os.environ.get("GROQ_API_KEY", "")] + [os.environ.get(f"GROQ_API_KEY_{i}", "") for i in range(1, 11)]
         keys = [k for k in keys if k]
         models = [model, "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "allam-2-7b"]
         for m in models:
@@ -176,7 +262,7 @@ class AIStaffRouter:
                         "https://api.groq.com/openai/v1/chat/completions",
                         headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"},
                         json={"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": temperature},
-                        timeout=25,
+                        timeout=20,
                     )
                     if r.status_code == 200:
                         return r.json()["choices"][0]["message"]["content"]
@@ -190,15 +276,15 @@ class AIStaffRouter:
 
     @staticmethod
     def call_mistral(prompt: str, key_slot: int = 1, temperature: float = 0.65) -> str:
-        return AIStaffRouter.call_gemini(prompt, key_slot=key_slot, model="gemma-4-31b-it", temperature=temperature)
+        return AIStaffRouter.call_xkiro(prompt, key_slot=key_slot, model="sensenova/sensenova-6.8-flash-lite", temperature=temperature)
 
     @staticmethod
     def call_cohere(prompt: str, key_slot: int = 1, temperature: float = 0.65) -> str:
-        return AIStaffRouter.call_groq(prompt, key_slot=key_slot, model="allam-2-7b", temperature=temperature)
+        return AIStaffRouter.call_xkiro(prompt, key_slot=key_slot, model="cohere/command-a-plus", temperature=temperature)
 
     @classmethod
     def safe_call(cls, family: str, prompt: str, slot: int = 1) -> str:
-        order = [family, "groq", "gemini", "cerebras", "mistral", "cohere"]
+        order = [family, "gemini", "xkiro", "groq", "cloudflare", "cerebras", "mistral", "cohere"]
         seen = set()
         for fam in order:
             if fam in seen:
