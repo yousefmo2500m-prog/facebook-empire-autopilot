@@ -357,20 +357,20 @@ def synthesize_character_speech(
 
 # خريطة تغيير البصمة الصوتية وطبقات الرنين (Vocal Timbre & Formant Shift) لضمان استقلال الهوية الصوتية 100%
 VOCAL_TIMBRE_IDENTITY_PROFILES = {
-    "atef_narrator": (0.918, 1.15, "equalizer=f=155:t=q:w=1.1:g=3.8,equalizer=f=980:t=q:w=1.3:g=-3.6,equalizer=f=2950:t=q:w=1.1:g=2.6"),
-    "narrator": (0.918, 1.15, "equalizer=f=155:t=q:w=1.1:g=3.8,equalizer=f=980:t=q:w=1.3:g=-3.6,equalizer=f=2950:t=q:w=1.1:g=2.6"),
-    "mohy_narrator": (1.078, 1.03, "equalizer=f=195:t=q:w=1.2:g=-2.8,equalizer=f=740:t=q:w=1.2:g=3.2,equalizer=f=3150:t=q:w=1.1:g=2.8"),
-    "mohy_basyouni": (1.078, 1.03, "equalizer=f=195:t=q:w=1.2:g=-2.8,equalizer=f=740:t=q:w=1.2:g=3.2,equalizer=f=3150:t=q:w=1.1:g=2.8"),
-    "mohsen_investigator": (0.912, 1.18, "equalizer=f=145:t=q:w=1.0:g=4.2,equalizer=f=1150:t=q:w=1.4:g=-3.8,equalizer=f=2750:t=q:w=1.1:g=2.4"),
-    "berya_entity": (0.938, 1.15, "equalizer=f=225:t=q:w=1.1:g=3.4,equalizer=f=1350:t=q:w=1.3:g=-3.2,equalizer=f=3500:t=q:w=1.2:g=2.8"),
-    "female_lead": (0.938, 1.15, "equalizer=f=225:t=q:w=1.1:g=3.4,equalizer=f=1350:t=q:w=1.3:g=-3.2,equalizer=f=3500:t=q:w=1.2:g=2.8"),
-    "young_hero": (1.085, 1.02, "equalizer=f=210:t=q:w=1.2:g=-2.4,equalizer=f=820:t=q:w=1.2:g=3.0,equalizer=f=3300:t=q:w=1.1:g=2.6"),
-    "hero": (1.085, 1.02, "equalizer=f=210:t=q:w=1.2:g=-2.4,equalizer=f=820:t=q:w=1.2:g=3.0,equalizer=f=3300:t=q:w=1.1:g=2.6"),
-    "sheikh_abdel_samad": (0.902, 1.18, "equalizer=f=135:t=q:w=1.0:g=4.5,equalizer=f=1050:t=q:w=1.3:g=-3.5,equalizer=f=2600:t=q:w=1.2:g=2.2"),
-    "elder": (0.902, 1.18, "equalizer=f=135:t=q:w=1.0:g=4.5,equalizer=f=1050:t=q:w=1.3:g=-3.5,equalizer=f=2600:t=q:w=1.2:g=2.2"),
-    "lost_epochs_narrator": (0.928, 1.14, "equalizer=f=175:t=q:w=1.1:g=3.5,equalizer=f=920:t=q:w=1.3:g=-3.2,equalizer=f=3100:t=q:w=1.1:g=2.5"),
-    "classified_narrator": (0.914, 1.16, "equalizer=f=150:t=q:w=1.0:g=4.0,equalizer=f=1080:t=q:w=1.3:g=-3.6,equalizer=f=2850:t=q:w=1.1:g=2.7"),
-    "cosmic_narrator": (1.068, 1.03, "equalizer=f=200:t=q:w=1.1:g=-2.0,equalizer=f=780:t=q:w=1.2:g=2.8,equalizer=f=3450:t=q:w=1.1:g=3.0"),
+    "atef_narrator": (1.158, 0.94, "equalizer=f=135:t=q:w=1.0:g=-4.8,equalizer=f=780:t=q:w=1.1:g=4.5,equalizer=f=3150:t=q:w=1.1:g=3.4"),
+    "narrator": (1.158, 0.94, "equalizer=f=135:t=q:w=1.0:g=-4.8,equalizer=f=780:t=q:w=1.1:g=4.5,equalizer=f=3150:t=q:w=1.1:g=3.4"),
+    "mohy_narrator": (0.835, 1.25, "equalizer=f=145:t=q:w=1.0:g=4.8,equalizer=f=980:t=q:w=1.2:g=-4.5,equalizer=f=2800:t=q:w=1.1:g=3.2"),
+    "mohy_basyouni": (0.835, 1.25, "equalizer=f=145:t=q:w=1.0:g=4.8,equalizer=f=980:t=q:w=1.2:g=-4.5,equalizer=f=2800:t=q:w=1.1:g=3.2"),
+    "mohsen_investigator": (0.845, 1.24, "equalizer=f=140:t=q:w=1.0:g=5.0,equalizer=f=1100:t=q:w=1.3:g=-4.5,equalizer=f=2700:t=q:w=1.1:g=3.0"),
+    "berya_entity": (1.095, 0.96, "equalizer=f=220:t=q:w=1.1:g=-3.2,equalizer=f=1250:t=q:w=1.2:g=3.4,equalizer=f=3850:t=q:w=1.1:g=3.6"),
+    "female_lead": (1.095, 0.96, "equalizer=f=220:t=q:w=1.1:g=-3.2,equalizer=f=1250:t=q:w=1.2:g=3.4,equalizer=f=3850:t=q:w=1.1:g=3.6"),
+    "young_hero": (1.155, 0.93, "equalizer=f=200:t=q:w=1.1:g=-3.8,equalizer=f=820:t=q:w=1.1:g=4.0,equalizer=f=3350:t=q:w=1.1:g=3.4"),
+    "hero": (1.155, 0.93, "equalizer=f=200:t=q:w=1.1:g=-3.8,equalizer=f=820:t=q:w=1.1:g=4.0,equalizer=f=3350:t=q:w=1.1:g=3.4"),
+    "sheikh_abdel_samad": (0.838, 1.24, "equalizer=f=130:t=q:w=1.0:g=5.2,equalizer=f=1020:t=q:w=1.3:g=-4.4,equalizer=f=2550:t=q:w=1.1:g=2.8"),
+    "elder": (0.838, 1.24, "equalizer=f=130:t=q:w=1.0:g=5.2,equalizer=f=1020:t=q:w=1.3:g=-4.4,equalizer=f=2550:t=q:w=1.1:g=2.8"),
+    "lost_epochs_narrator": (0.845, 1.22, "equalizer=f=155:t=q:w=1.0:g=4.8,equalizer=f=920:t=q:w=1.2:g=-4.2,equalizer=f=3000:t=q:w=1.1:g=3.0"),
+    "classified_narrator": (1.155, 0.94, "equalizer=f=140:t=q:w=1.0:g=-4.5,equalizer=f=820:t=q:w=1.1:g=4.2,equalizer=f=3100:t=q:w=1.1:g=3.5"),
+    "cosmic_narrator": (1.152, 0.94, "equalizer=f=185:t=q:w=1.1:g=-3.8,equalizer=f=790:t=q:w=1.1:g=4.0,equalizer=f=3450:t=q:w=1.1:g=3.6"),
 }
 
 
@@ -378,7 +378,7 @@ def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
     تطبيق الماسترينج الإذاعي الدافئ + تغيير البصمة الصوتية (Vocal Timbre & Formant Shift) للأصوات المستنسخة:
     - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
-    - تغيير طول الأحبال الصوتية والرنين (`asetrate` + `atempo` + `3-band Formant EQ`) لإنتاج هوية صوتية مستقلة 100%.
+    - توحيد التردد الأساسي (`aresample=44100`) قبل تغيير طول الأحبال الصوتية والرنين (`asetrate` + `atempo` + `3-band Formant EQ`) لإنتاج هوية صوتية مستقلة 100%.
     - موازنة Loudness قياسية (`-15.5 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
@@ -386,7 +386,7 @@ def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
     if prof:
         p_ratio, t_ratio, eq_chain = prof
-        timbre_stage = f"asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=75,afftdn=nf=-26,{eq_chain},"
+        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=75,afftdn=nf=-26,{eq_chain},"
     else:
         timbre_stage = "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=2.4,equalizer=f=3200:t=q:w=1.0:g=1.8,"
 
