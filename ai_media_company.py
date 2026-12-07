@@ -71,13 +71,13 @@ INSPIRATION_CHANNELS_REGISTRY: Dict[int, Dict[str, Any]] = {
     2: {
         "channel_slug": "ch2_bayn_alawalim",
         "legacy_id": "fb_ch2_between_worlds",
-        "our_channel_name": "بَـيـن الـعَـوالِـم - وعد برياس",
+        "our_channel_name": "بَـيـن الـعَـوالِـم",
         "inspiration_channel_name": "محيي بسيوني (https://www.facebook.com/lina.basyouni.3)",
         "inspiration_urls": [
             "https://www.facebook.com/lina.basyouni.3"
         ],
         "genre_dna": (
-            "دراما الغموض والماورائيات الريفية المصرية (الأرض الملبوسة، وعد برياس، ناير في النجع) "
+            "دراما الغموض والماورائيات الريفية المصرية (الأرض الملبوسة، عهد السرداب، ناير في النجع) "
             "والحوار التمثيلي المتعدد الشخصيات (8 شخصيات مستقلة مدربة S3) في الريف المصري والبيوت الحقيقية."
         ),
         "strict_anti_copy_rule": (

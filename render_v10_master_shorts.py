@@ -181,7 +181,7 @@ SPEAKER_AR_NAMES = {
     "el_hagga_mother": "الحاجة",
     "mohsen_investigator": "محسن",
     "entity": "حارس المرآة",
-    "sheikh_abdel_samad": "الشيخ عبد الصمد",
+    "sheikh_abdel_samad": "الحاج منصور",
 }
 
 
