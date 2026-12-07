@@ -1,261 +1,496 @@
-[
-  {
-    "num": 1,
-    "id": "fb_ch1_mythic_lore",
-    "slug": "ch1_serdab_alasateer",
-    "name": "سِـرْدَاب الأَسَـاطِـيـر",
-    "handle": "@serdabalasateer",
-    "tagline": "قصص الأولين • ملاحم الحضارات المفقودة • أساطير ما وراء الخيال",
-    "bio": "نفتح أبواب السراديب المنسية لنروي ملاحم الحضارات المفقودة، أسرار الفراعنة، وخوارق الأولين بالعامية المصرية الدرامية.",
-    "bg_dark": [
-      14,
-      11,
-      24
-    ],
-    "accent": [
-      245,
-      185,
-      66
-    ],
-    "season_1": "الموسم الأول: ممالك ما قبل الطوفان ولعنات المعابد",
-    "partitions": [
-      "أساطير الحضارات المفقودة",
-      "ملاحم الآلهة والملوك",
-      "أسرار البرديات المحظورة"
-    ],
-    "playlists": [
-      "سلسلة إرم ذات العماد وأطلانتس",
-      "سلسلة أسرار الفراعنة والكهنة",
-      "سلسلة كائنات الأساطير القديمة"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch1_serdab_alasateer_pilot.mp4",
-    "pilot_title": "لغز اختفاء جيش قمبيز الـ 50 ألف جندي في بحر الرمال الأعظم!",
-    "pilot_caption": "50 ألف مقاتل دخلوا صحراء سيوة ولم يخرج منهم رجل واحد.. ماذا وجدوا في قلب العاصفة الرملية؟ 🏜️📜",
-    "pilot_hashtags": "#سرداب_الأساطير #أسرار_التاريخ #الفراعنة #حضارات_مفقودة #غموض",
-    "pinned_comment": "📜 الحلقة الأولى من «الموسم الأول: ممالك ما قبل الطوفان».. تفتكروا الجيش اختفى بسبب عاصفة طبيعية ولا سر مدفون في صحراء سيوة؟ اكتب رأيك تحت 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch1_ch1_serdab_alasateer.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch1_ch1_serdab_alasateer.jpg"
-  },
-  {
-    "num": 2,
-    "id": "fb_ch2_between_worlds",
-    "slug": "ch2_bayn_alawalim",
-    "name": "بَـيـن الـعَـوالِـم",
-    "handle": "@baynalawalim",
-    "tagline": "دراما الغموض والماورائيات المصرية • شخصيات حية وحوارات متفاعلة",
-    "bio": "أفلام درامية مصرية قصيرة وطويلة بتصوير واقعي حي وشخصيات حقيقية تتفاعل داخل المشهد في قلب البيوت القديمة والقرى الغامضة.",
-    "bg_dark": [
-      8,
-      22,
-      20
-    ],
-    "accent": [
-      16,
-      215,
-      160
-    ],
-    "season_1": "الموسم الأول: عهد السرداب ولغز البيوت القديمة (دراما تمثيلية)",
-    "partitions": [
-      "سلسلة عهد السرداب الدرامية",
-      "حكايات النجع والبيوت القديمة",
-      "مواجهات الحاج منصور ويحيى وسلطان"
-    ],
-    "playlists": [
-      "ملحمة عهد السرداب الكاملة (الأجزاء 1-15)",
-      "سلسلة أفلام بين العوالم الواقعية",
-      "سلسلة ليالي الرعب الدرامي الحي"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch2_bayn_alawalim_waad_beryas_pilot.mp4",
-    "pilot_title": "عهد السرداب (الجزء الأول): لما حفروا تحت القاعة القديمة وظهر طائر الرصد الأسود!",
-    "pilot_caption": "اشتروا البيت القديم في القرية ونزلوا يحفروا تحت القاعة البلدي.. لكن اللي طلع من الشباك كان أخطر مما تخيلوا! 🕯️🔥",
-    "pilot_hashtags": "#بين_العوالم #عهد_السرداب #دراما_مصرية #قصص_رعب #غموض",
-    "pinned_comment": "🕯️ الجزء الأول من سلسلة «عهد السرداب».. تفتكروا إيه اللي هيطلع ليهم بعد ما الحجر الفرعوني انشق في آخر الفيديو؟ اكتب (كمّل الجزء التاني) في التعليقات 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch2_ch2_bayn_alawalim.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch2_ch2_bayn_alawalim.jpg"
-  },
-  {
-    "num": 3,
-    "id": "fb_ch3_lost_epochs",
-    "slug": "ch3_zakirat_alard",
-    "name": "ذَاكِـرَة الأَرْض",
-    "handle": "@zakiratalard",
-    "tagline": "رحلة في أعماق الماضي • المدن الغارقة • أسرار الحضارات الإنسانية",
-    "bio": "وثائقيات تاريخية وأثرية سينمائية تأخذك في رحلة عبر الزمن إلى المدن الغارقة والاكتشافات الهندسية المستحيلة.",
-    "bg_dark": [
-      20,
-      14,
-      10
-    ],
-    "accent": [
-      235,
-      145,
-      55
-    ],
-    "season_1": "الموسم الأول: المدن الغارقة وآثار ما تحت البحر",
-    "partitions": [
-      "مدن غارقة تحت البحر",
-      "ألغاز الهندسة القديمة",
-      "سجلات التاريخ المنسي"
-    ],
-    "playlists": [
-      "سلسلة مدينة هيراكليون وأسرار أبي قير",
-      "سلسلة عجائب العالم القديم",
-      "سلسلة الاكتشافات الأثرية المذهلة"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch3_zakirat_alard_pilot.mp4",
-    "pilot_title": "مدينة هيراكليون المصرية الغارقة تحت مياه أبو قير بعد 1200 سنة!",
-    "pilot_caption": "مدينة فرعونية كاملة بتماثيلها العملاقة وذهبها ابتلعها البحر في ليلة واحدة.. كيف اكتشفها الغواصون تحت مياه الإسكندرية؟ 🏛️🌊",
-    "pilot_hashtags": "#ذاكرة_الأرض #هيراكليون #آثار_مصر #مدن_غارقة #تاريخ",
-    "pinned_comment": "🏛️ الحلقة دي من «الموسم الأول: المدن الغارقة وآثار ما تحت البحر».. إيه أكتر مدينة تاريخية مفقودة نفسك نعمل عنها الحلقة الجاية؟ 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch3_ch3_zakirat_alard.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch3_ch3_zakirat_alard.jpg"
-  },
-  {
-    "num": 4,
-    "id": "fb_ch4_classified_files",
-    "slug": "ch4_malafat_serriya",
-    "name": "مَـلَـفّـات سِـرِّيَّـة",
-    "handle": "@malafatserriya",
-    "tagline": "ألغاز التاريخ الغامضة • المخطوطات المحظورة • أسرار عجز عنها العلم",
-    "bio": "نكشف أعظم ألغاز التاريخ المحيرة، المخطوطات المشفرة، والوقائع التاريخية الغامضة التي عجز العلماء عن فك شفرتها لقرون.",
-    "bg_dark": [
-      22,
-      10,
-      12
-    ],
-    "accent": [
-      230,
-      65,
-      65
-    ],
-    "season_1": "الموسم الأول: أعظم ألغاز التاريخ والمخطوطات السرية",
-    "partitions": [
-      "ألغاز التاريخ القديم",
-      "المخطوطات السرية والآثار المحيرة",
-      "وقائع تاريخية غامضة بلا تفسير"
-    ],
-    "playlists": [
-      "سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)",
-      "سلسلة الكنوز والمخطوطات المفقودة",
-      "سلسلة أسرار لم يحلها العلم"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch4_malafat_serriya_pilot.mp4",
-    "pilot_title": "سر اختفاء 9000 جندي من الفيلق الروماني التاسع في ضباب اسكتلندا!",
-    "pilot_caption": "أقوى فيلق في الإمبراطورية الرومانية دخل جبال كاليدونيا في الضباب ولم يظهر له أثر في السجلات بعدها أبداً! ⚔️📜",
-    "pilot_hashtags": "#ملفات_سرية #ألغاز_التاريخ #تاريخ_غامض #مخطوطات #أسرار",
-    "pinned_comment": "🏺 هذا الملف ضمن «الموسم الأول: أعظم ألغاز التاريخ».. برأيك هل هُزم الفيلق التاسع في كمين سري أم طمست روما سجلاته عمداً؟ شاركنا تحليلك 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch4_ch4_malafat_serriya.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch4_ch4_malafat_serriya.jpg"
-  },
-  {
-    "num": 5,
-    "id": "fb_ch5_cosmic_code",
-    "slug": "ch5_shifrat_alkawn",
-    "name": "شِـفْـرَة الكَـوْن",
-    "handle": "@shifratalkawn",
-    "tagline": "الفضاء السحيق • مفارقات الزمن • أسرار الكون والفيزياء الكونية",
-    "bio": "رحلات بصرية وعلمية مذهلة في أعماق الفضاء السحيق، الثقوب السوداء، الكواكب الشاردة، ومفارقات السفر عبر الزمن.",
-    "bg_dark": [
-      8,
-      12,
-      26
-    ],
-    "accent": [
-      56,
-      189,
-      248
-    ],
-    "season_1": "الموسم الأول: مفارقات الزمن وأسرار الفضاء السحيق",
-    "partitions": [
-      "أسرار الفضاء السحيق والثقوب السوداء",
-      "مفارقات الزمن والفيزياء الكونية",
-      "إشارات وكواكب غامضة"
-    ],
-    "playlists": [
-      "سلسلة إشارات الفضاء الغامضة",
-      "سلسلة الثقوب السوداء والزمن",
-      "سلسلة الكواكب الشاردة والمجرات"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch5_shifrat_alkawn_pilot.mp4",
-    "pilot_title": "الكوكب الزجاجي الأزرق HD 189733b حيث تمطر السماء زجاجاً منصهراً بسرعة 8700 كم/س!",
-    "pilot_caption": "من بعيد يبدو هادئاً مثل كوكب الأرض.. لكن بمجرد دخول غلافه الجوي ستمزقك عواصف الزجاج المنصهر! 🌌🪐",
-    "pilot_hashtags": "#شفرة_الكون #الفضاء #علم_الفلك #كواكب #الكون",
-    "pinned_comment": "🚀 هذه الرحلة ضمن «الموسم الأول: أسرار الفضاء السحيق».. لو عندك مركبة فضائية لا تتأثر بالحرارة، أي كوكب في الكون تحب تزوره أولاً؟ 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch5_ch5_shifrat_alkawn.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch5_ch5_shifrat_alkawn.jpg"
-  },
-  {
-    "num": 6,
-    "id": "ch6_daftar_rawi",
-    "slug": "ch6_daftar_rawi",
-    "name": "دَفـتَـر رَاوي",
-    "handle": "@daftarrawi",
-    "tagline": "حكايات من دفاتر الحياة • قصص إنسانية ودرامية تلمس القلب",
-    "bio": "حكايات وروايات مصرية دافئة بصوت راوٍ واحد يأخذك في تفاصيل القلوب، الأسرار العائلية، والمواقف الإنسانية المؤثرة.",
-    "bg_dark": [
-      20,
-      16,
-      14
-    ],
-    "accent": [
-      251,
-      191,
-      36
-    ],
-    "season_1": "الموسم الأول: دفاتر منتصف الليل والحكايات الإنسانية",
-    "partitions": [
-      "حكايات مصرية واقعية",
-      "دفاتر الأسرار العائلية",
-      "روايات منتصف الليل"
-    ],
-    "playlists": [
-      "سلسلة جوابات ودفاتر قديمة",
-      "سلسلة حكايات القطار والليل",
-      "سلسلة قصص تلمس القلب"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch6_daftar_rawi_pilot.mp4",
-    "pilot_title": "الدفتر الجلد الأسود تحت بلاطة الفرن القديم.. وصية الجد اللي غيرت مصير العيلة!",
-    "pilot_caption": "بعد أربعين سنة من قفل البيت القديم، لقينا الدفتر الجلد مربوط بخيط كتان.. وأول ما فتحنا أول صفحة عرفنا الحقيقة كاملة! 📖🕯️",
-    "pilot_hashtags": "#دفتر_راوي #حكايات_مصرية #قصص_واقعية #روايات #حكاية",
-    "pinned_comment": "📖 حكاية النهاردة من «الموسم الأول: دفاتر منتصف الليل».. لو لقيت دفتر قديم يخص عيلتك من 40 سنة، هتفتحه وتقرأ اللي فيه ولا هتخاف من السر؟ 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch6_ch6_daftar_rawi.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch6_ch6_daftar_rawi.jpg"
-  },
-  {
-    "num": 7,
-    "id": "ch7_aldalil_alakhir",
-    "slug": "ch7_aldalil_alakhir",
-    "name": "الـدَّلِـيـل الأَخِـيـر",
-    "handle": "@eldalilelakhir",
-    "tagline": "ملفات الـ FBI السرية • القضايا المستحيلة • ألغاز الجرائم والسرقات الكبرى",
-    "bio": "وثائقيات تحقيقية داكنة تفتح ملفات الـ FBI السرية، السرقات الكبرى، والقضايا المعقدة التي حيّرت المحققين لعقود.",
-    "bg_dark": [
-      12,
-      14,
-      18
-    ],
-    "accent": [
-      239,
-      68,
-      68
-    ],
-    "season_1": "الموسم الأول: القضايا المستحيلة وملفات الـ FBI السرية",
-    "partitions": [
-      "ملفات الـ FBI السرية",
-      "أعظم السرقات والخطط الجنائية",
-      "قضايا اختفاء غامضة لم تُحل"
-    ],
-    "playlists": [
-      "سلسلة القضايا المستحيلة (ملفات الـ FBI)",
-      "سلسلة سرقات العصر الكبرى",
-      "سلسلة الدليل الجنائي الأخير"
-    ],
-    "pilot_video": "/home/user/pilot_shorts_7_arabic_channels/ch7_aldalil_alakhir_pilot.mp4",
-    "pilot_title": "القضية الوحيدة التي هزمت الـ FBI: كيف قفز دي بي كوبر بـ 200 ألف دولار من طائرة بوينغ واختفى للأبد؟",
-    "pilot_caption": "على ارتفاع 10 آلاف قدم وفي قلب عاصفة رعدية مميتة، فتح السلم الخلفي لطائرة البوينغ 727 وقفز بالمظلة.. وإلى اليوم لم يعثر الـ FBI له على أثر! 🕵️‍♂️💼",
-    "pilot_hashtags": "#الدليل_الأخير #تحقيقات #FBI #ألغاز_بوليسية #دي_بي_كوبر",
-    "pinned_comment": "🕵️‍♂️ هذا الملف ضمن «الموسم الأول: القضايا المستحيلة وملفات الـ FBI السرية».. تفتكر دي بي كوبر نجا من القفزة وعاش بالفلوس ولا غرق في النهر؟ شاركنا تحليلك 👇",
-    "avatar_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/avatar_ch7_ch7_aldalil_alakhir.jpg",
-    "cover_path": "/home/user/facebook-empire-autopilot/channel_branding_kit/cover_ch7_ch7_aldalil_alakhir.jpg"
-  }
-]
+{
+  "total_channels": 14,
+  "total_pairs": 7,
+  "channels": [
+    {
+      "channel_num": 1,
+      "pair_id": 1,
+      "twin_slug": "ch8_mythic_vault_en",
+      "id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "name": "سِـرداب الأسـاطـيـر",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch1_ch1_serdab_alasateer.jpg",
+      "cover_path": "channel_branding_kit/cover_ch1_ch1_serdab_alasateer.jpg",
+      "tagline": "قصص الأولين • ملاحم الحضارات المفقودة • أساطير ما وراء الخيال",
+      "bio": "قصص وملاحم أسطورية، خوارق الشعوب القديمة، وأسرار ما قبل الطوفان بالعامية المصرية الدرامية.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: ممالك ما قبل الطوفان",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: لعنات المعابد القديمة",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "أساطير الحضارات المفقودة",
+        "ملاحم الآلهة والملوك",
+        "أسرار البرديات المحظورة"
+      ],
+      "playlists": [
+        "سلسلة إرم ذات العماد وأطلانتس",
+        "سلسلة أسرار الفراعنة والكهنة",
+        "سلسلة كائنات الأساطير القديمة"
+      ]
+    },
+    {
+      "channel_num": 2,
+      "pair_id": 2,
+      "twin_slug": "ch9_between_worlds_en",
+      "id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "name": "بَـيـن الـعَـوالِـم",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch2_ch2_bayn_alawalim.jpg",
+      "cover_path": "channel_branding_kit/cover_ch2_ch2_bayn_alawalim.jpg",
+      "tagline": "دراما الواقع الغامض • شخصيات حية وحوارات متفاعلة • تشويق يتفوق على المرجع",
+      "bio": "فيلم درامي واقعي حي (Character-Driven Live-Action Dramatic Film) بشخصيات حاضرة تتكلم وتتفاعل وتتحرك داخل المشهد وحوارات مصرية طبيعية مشحونة بالمشاعر والتوتر (للشورتس والفيديوهات الطويلة) — ممنوع أسلوب اللقطات العشوائية (B-Roll) أو الكرتون نهائياً.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: عهد السرداب وأسرار الفيلا (دراما حوارية عصرية)",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: شفرات القصور القديمة والغرف المغلقة (أفلام قصيرة وطويلة)",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "دراما الأبواب المغلقة وعهد السرداب",
+        "حكايات الفيلات والقصور الأثرية التمثيلية",
+        "تحقيقات الدكتور منصور ويحيى الحوارية"
+      ],
+      "playlists": [
+        "ملحمة عهد السرداب الدرامية الكاملة (الأجزاء 1-15)",
+        "سلسلة أفلام بين العوالم الواقعية",
+        "سلسلة ليالي الغموض الدرامي الحي"
+      ]
+    },
+    {
+      "channel_num": 3,
+      "pair_id": 3,
+      "twin_slug": "ch10_lost_epochs_en",
+      "id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "name": "ذَاكِـرَة الأَرض",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch3_ch3_zakirat_alard.jpg",
+      "cover_path": "channel_branding_kit/cover_ch3_ch3_zakirat_alard.jpg",
+      "tagline": "رحلة في أعماق الماضي • حكايات التاريخ المنسية • أسرار الحضارات",
+      "bio": "رحلة وثائقية سينمائية في أعماق الماضي، المدن الغارقة، والاكتشافات التاريخية المذهلة بالعامية المصرية.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: المدن الغارقة وآثار ما تحت البحر",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: ألغاز الهندسة القديمة",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "مدن غارقة تحت البحر",
+        "ألغاز الهندسة والآثار",
+        "سجلات التاريخ المنسي"
+      ],
+      "playlists": [
+        "سلسلة مدينة هيراكليون وأسرار أبي قير",
+        "سلسلة عجائب العالم القديم",
+        "سلسلة الاكتشافات الأثرية المحظورة"
+      ]
+    },
+    {
+      "channel_num": 4,
+      "pair_id": 4,
+      "twin_slug": "ch11_classified_files_en",
+      "id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "name": "مَـلَـفّـات سِـرِّيَّـة",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch4_ch4_malafat_serriya.jpg",
+      "cover_path": "channel_branding_kit/cover_ch4_ch4_malafat_serriya.jpg",
+      "tagline": "ألغاز التاريخ الغامضة • الجيوش والمخطوطات المفقودة • أسرار عجز عنها العلم",
+      "bio": "أعظم ألغاز التاريخ المحيرة، الجيوش المفقودة، المخطوطات السرية، والوقائع التاريخية التي عجز العلماء عن تفسيرها لقرون.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: أعظم ألغاز التاريخ والجيوش المفقودة",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: المخطوطات المحظورة والأسرار التاريخية",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "ألغاز التاريخ القديم والجيوش المفقودة",
+        "المخطوطات السرية والآثار المحيرة",
+        "وقائع تاريخية غامضة بلا تفسير"
+      ],
+      "playlists": [
+        "سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)",
+        "سلسلة الجيوش والكنوز المفقودة عبر التاريخ",
+        "سلسلة أسرار المخطوطات القديمة"
+      ]
+    },
+    {
+      "channel_num": 5,
+      "pair_id": 5,
+      "twin_slug": "ch12_cosmic_code_en",
+      "id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "name": "شَـفـرَة الـكَـون",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch5_ch5_shifrat_alkawn.jpg",
+      "cover_path": "channel_branding_kit/cover_ch5_ch5_shifrat_alkawn.jpg",
+      "tagline": "الخيال العلمي بكل أنواعه • السفر عبر الزمن • أسرار الفضاء والمستقبل",
+      "bio": "الخيال العلمي بكل أنواعه: الفضاء السحيق، السفر عبر الزمن، الأكوان الموازية، الذكاء الاصطناعي، والحضارات الفضائية.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: مفارقات الزمن والفضاء السحيق",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: مستقبل البشرية والأكوان الموازية",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "الفضاء السحيق والكواكب الغريبة",
+        "مفارقات السفر عبر الزمن",
+        "الذكاء الاصطناعي والمستقبل البعيد"
+      ],
+      "playlists": [
+        "سلسلة كوكب المحيط وتمدد الزمن",
+        "سلسلة إشارات الفضاء الغامضة",
+        "سلسلة الخيال العلمي الملحمي"
+      ]
+    },
+    {
+      "channel_num": 6,
+      "pair_id": 6,
+      "twin_slug": "ch13_storytellers_ledger_en",
+      "id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "name": "دَفـتَـر رَاوي",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch6_ch6_daftar_rawi.jpg",
+      "cover_path": "channel_branding_kit/cover_ch6_ch6_daftar_rawi.jpg",
+      "tagline": "روايات وقصص بكل أنواعها • واقعية وخيالية • دراما وتشويق",
+      "bio": "روايات وقصص مشوقة بكل أنواعها، واقعية وخيالية، بصوت راوٍ واحد ثابت الهوية 100% طوال الفيديو مع ارتفاع وتغير نبرة الصوت والانفعال الدرامي طبيعياً حسب الموقف (بدون تغيير الصوت نفسه).",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: روايات منتصف الليل والقصص الواقعية",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: روائع القصص الخيالية والنفسية",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "روايات واقعية مؤثرة",
+        "قصص تشويق وغموض نفسي",
+        "روايات خيالية ودرامية"
+      ],
+      "playlists": [
+        "سلسلة نبطشية الفجر والقصص الواقعية",
+        "سلسلة روايات دفتر راوي القصيرة",
+        "سلسلة النهايات الصادمة"
+      ]
+    },
+    {
+      "channel_num": 7,
+      "pair_id": 7,
+      "twin_slug": "ch14_the_final_clue_en",
+      "id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "name": "الـدَّلِـيـل الأَخِـيـر",
+      "lang": "ar",
+      "avatar_path": "channel_branding_kit/avatar_ch7_ch7_aldalil_alakhir.jpg",
+      "cover_path": "channel_branding_kit/cover_ch7_ch7_aldalil_alakhir.jpg",
+      "tagline": "وثائقي تحقيقي مشوق • تحقيقات FBI وسرقات ضخمة • ألغاز تاريخية وجرائم غامضة",
+      "bio": "وثائقي تحقيقي مشوق وسينمائي داكن وواقعي (Dark Realistic Investigative Documentary): ألغاز تاريخية، جرائم معقدة، تحقيقات FBI، وسرقات ضخمة، بهوك صادم في أول 3 ثوانٍ للشورتس أو فصول تحقيقية مشوقة للفيديوهات الطويلة، مع مشاهد ملفات وأدلة وخرائط وإضاءة خافتة وواقعية تحقيقية 100% (ممنوع الكرتون أو الأنمي أو الرسومات الطفولية نهائياً).",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "الموسم الأول: تحقيقات الـ FBI السرية وأكبر السرقات في التاريخ",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "الموسم الثاني: ملفات الجرائم المستحيلة والألغاز التاريخية المحظورة",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "تحقيقات FBI والسرقات الكبرى",
+        "ملفات الجرائم والأدلة الجنائية",
+        "ألغاز تاريخية ووثائق سرية"
+      ],
+      "playlists": [
+        "سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)",
+        "سلسلة ملفات الـ FBI المفتوحة",
+        "سلسلة الدليل الأخير الوثائقية"
+      ]
+    },
+    {
+      "channel_num": 8,
+      "pair_id": 1,
+      "twin_slug": "ch1_serdab_alasateer",
+      "id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "name": "Mythic Vault",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch8_ch8_mythic_vault_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch8_ch8_mythic_vault_en.jpg",
+      "tagline": "Ancient Gods • Legendary Sagas • Forgotten Lore",
+      "bio": "Unraveling the deepest myths, ancient deities, and legendary sagas of forgotten civilizations.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Kingdoms Before the Flood",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Curses of the Ancient Temples",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Myths of Lost Civilizations",
+        "Epics of Gods & Kings",
+        "Forbidden Ancient Scrolls"
+      ],
+      "playlists": [
+        "Atlantis & The Pillars of Iram Series",
+        "Secrets of the Pharaohs & High Priests",
+        "Mythological Creatures Anthology"
+      ]
+    },
+    {
+      "channel_num": 9,
+      "pair_id": 2,
+      "twin_slug": "ch2_bayn_alawalim",
+      "id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "name": "Between Worlds",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch9_ch9_between_worlds_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch9_ch9_between_worlds_en.jpg",
+      "tagline": "Stranger Than Fiction • Shocking Paradoxes • 60-Second Documentaries",
+      "bio": "Astonishing true stories, bizarre anomalies, and mind-bending paradoxes in 60 seconds.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: The Vault Covenant & Villa Mysteries (Live-Action Drama)",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Ciphers of the Old Mansions (Dramatic Series)",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "The Vault Covenant Drama Series",
+        "Mansion & Underground Mystery Films",
+        "Interactive Character Investigations"
+      ],
+      "playlists": [
+        "The Vault Covenant Full Drama Saga (Parts 1-15)",
+        "Between Worlds Live-Action Short Films",
+        "Midnight Paranormal Drama Series"
+      ]
+    },
+    {
+      "channel_num": 10,
+      "pair_id": 3,
+      "twin_slug": "ch3_zakirat_alard",
+      "id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "name": "Lost Epochs",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch10_ch10_lost_epochs_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch10_ch10_lost_epochs_en.jpg",
+      "tagline": "Ancient Civilizations • Journey Into The Past • Earth Chronicles",
+      "bio": "A cinematic journey into human history, forgotten megalithic empires, and lost ancient civilizations.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Sunken Cities & Underwater Relics",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Enigmas of Ancient Megalithic Engineering",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Sunken Underwater Cities",
+        "Ancient Engineering Enigmas",
+        "Chronicles of Forgotten History"
+      ],
+      "playlists": [
+        "Heracleion & Sunken Metropolises Series",
+        "Wonders of the Ancient World",
+        "Forbidden Archaeological Discoveries"
+      ]
+    },
+    {
+      "channel_num": 11,
+      "pair_id": 4,
+      "twin_slug": "ch4_malafat_serriya",
+      "id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "name": "Classified Files",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch11_ch11_classified_files_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch11_ch11_classified_files_en.jpg",
+      "tagline": "Forensic Dossiers • True Crime Investigations • Unexplained Cases",
+      "bio": "Smart forensic criminal investigations, baffling crime scenes, and decisive scientific clues.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Greatest Historical Enigmas & Vanished Armies",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Forbidden Manuscripts & Secret Dossiers",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Vanished Armies & Ancient Enigmas",
+        "Classified Manuscripts & Baffling Relics",
+        "Unexplained Historical Events"
+      ],
+      "playlists": [
+        "Baffling Historical Mysteries (Files 1-30)",
+        "Vanished Armies & Lost Treasures",
+        "Secrets of Ancient Manuscripts"
+      ]
+    },
+    {
+      "channel_num": 12,
+      "pair_id": 5,
+      "twin_slug": "ch5_shifrat_alkawn",
+      "id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "name": "Cosmic Code",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch12_ch12_cosmic_code_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch12_ch12_cosmic_code_en.jpg",
+      "tagline": "All Sci-Fi Subgenres • Time Paradoxes • Deep Space Enigmas",
+      "bio": "Exploring all realms of science fiction, time dilation, extraterrestrial megastructures, and cosmic enigmas.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Time Paradoxes & Deep Space Anomalies",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Parallel Universes & The Future of Humanity",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Deep Space & Exoplanets",
+        "Time Dilation & Paradoxes",
+        "AI & Far-Future Civilizations"
+      ],
+      "playlists": [
+        "Ocean Planets & Time Dilation Series",
+        "Mysterious Deep Space Signals",
+        "Epic Sci-Fi Anthology"
+      ]
+    },
+    {
+      "channel_num": 13,
+      "pair_id": 6,
+      "twin_slug": "ch6_daftar_rawi",
+      "id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "name": "Storyteller's Ledger",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch13_ch13_storytellers_ledger_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch13_ch13_storytellers_ledger_en.jpg",
+      "tagline": "Gripping Stories • Real & Fictional • Single-Narrator Dramatic Arc",
+      "bio": "Captivating real and fictional stories across all genres told by a single consistent human narrator with dynamic emotional intensity.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Midnight Chronicles & True Stories",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Psychological Twists & Dramatic Tales",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "True Emotional Chronicles",
+        "Psychological Suspense Tales",
+        "Dramatic Short Fiction"
+      ],
+      "playlists": [
+        "The Dawn Shift & True Chronicles",
+        "Storyteller's Ledger Short Films",
+        "Shocking Endings Anthology"
+      ]
+    },
+    {
+      "channel_num": 14,
+      "pair_id": 7,
+      "twin_slug": "ch7_aldalil_alakhir",
+      "id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "name": "The Final Clue",
+      "lang": "en",
+      "avatar_path": "channel_branding_kit/avatar_ch14_ch14_the_final_clue_en.jpg",
+      "cover_path": "channel_branding_kit/cover_ch14_ch14_the_final_clue_en.jpg",
+      "tagline": "Dark Investigative Documentary • FBI Dossiers & Massive Heists • Unsolved Mysteries",
+      "bio": "Dark realistic investigative documentaries covering FBI cold cases, impossible museum heists, forensic breakthroughs, and historical mysteries.",
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Classified FBI Dossiers & The Greatest Heists in History",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Impossible Forensic Cases & Locked Room Mysteries",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "FBI Files & Mastermind Heists",
+        "Forensic Evidence & Crime Scenes",
+        "Historical Enigmas & Classified Documents"
+      ],
+      "playlists": [
+        "The Boston Museum Heist & Iconic Robberies (Ep 1-30)",
+        "Declassified FBI Cold Cases",
+        "The Final Clue Documentary Series"
+      ]
+    }
+  ]
+}

@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-خريطة البراندينج والربط المباشر المعتمدة رسمياً لإمبراطورية القنوات (7 قنوات عربية + 5 قنوات إنجليزية)
-تشمل:
-- الهوية البصرية والمحتوى المعتمد لكل قناة وفق المراجع الرسمية الـ 4 + قنوات 5 و6 و7.
-- الموديل الصوتي المعتمد لكل قناة (Fish S3 Cloned Voices + Google Gemini Studio Kore ar-EG مع نبرة الانفعال).
-- هيكلة المواسم (Seasons)، الأقسام التصنيفية (Partitions)، وقوائم التشغيل المتسلسلة (Playlists).
+خريطة البراندينج والربط المباشر المعتمدة رسمياً لإمبراطورية الـ 14 قناة (7 أزواج متطابقة: 7 قنوات عربية + 7 قنوات إنجليزية)
+كل زوج (Pair 1..7) يتكون من قناة عربية وتوأمها الإنجليزي ويتم إنتاجهما ونشرهما معاً:
+- الزوج 1: سِـرداب الأسـاطـيـر <-> Mythic Vault
+- الزوج 2: بَـيـن الـعَـوالِـم <-> Between Worlds
+- الزوج 3: ذَاكِـرَة الأَرض <-> Lost Epochs
+- الزوج 4: مَـلَـفّـات سِـرِّيَّـة <-> Classified Files
+- الزوج 5: شَـفـرَة الـكَـون <-> Cosmic Code
+- الزوج 6: دَفـتَـر رَاوي <-> Storyteller's Ledger
+- الزوج 7: الـدَّلِـيـل الأَخِـيـر <-> The Final Clue
 """
 
 MASTER_EMPIRE_CHANNELS = [
-    # ==================== القنوات العربية الـ 7 المعتمدة ====================
     {
         "id": "fb_ch1_mythic_lore",
         "channel_num": 1,
@@ -28,11 +31,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6afdcf28c567c48b0ad52b99",
         "page_id": "1502696702921917",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: ممالك ما قبل الطوفان", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: لعنات المعابد القديمة", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: ممالك ما قبل الطوفان",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: لعنات المعابد القديمة",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["أساطير الحضارات المفقودة", "ملاحم الآلهة والملوك", "أسرار البرديات المحظورة"],
-        "playlists": ["سلسلة إرم ذات العماد وأطلانتس", "سلسلة أسرار الفراعنة والكهنة", "سلسلة كائنات الأساطير القديمة"]
+        "partitions": [
+            "أساطير الحضارات المفقودة",
+            "ملاحم الآلهة والملوك",
+            "أسرار البرديات المحظورة"
+        ],
+        "playlists": [
+            "سلسلة إرم ذات العماد وأطلانتس",
+            "سلسلة أسرار الفراعنة والكهنة",
+            "سلسلة كائنات الأساطير القديمة"
+        ],
+        "pair_id": 1,
+        "twin_slug": "ch8_mythic_vault_en",
+        "twin_channel_id": "fb_ch6_mythic_vault_en"
     },
     {
         "id": "fb_ch2_between_worlds",
@@ -48,7 +70,10 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_model_id": "d2b86a1cf2d94cb697f914f875f58781",
         "voice_key_env": "FISH_KEY_2",
         "directing_mode": "CHARACTER_DRIVEN_LIVE_ACTION_DRAMA_FILM",
-        "supported_formats": ["shorts_vertical_9_16", "longform_horizontal_16_9"],
+        "supported_formats": [
+            "shorts_vertical_9_16",
+            "longform_horizontal_16_9"
+        ],
         "camera_blocking_rules": [
             "Two-Shot dialogue framing showing speaking and reacting characters together",
             "Over-The-Shoulder (OTS) and Shot-Reverse-Shot cuts during heated exchanges",
@@ -61,11 +86,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6af64c1267d70b3f5a7f1092",
         "page_id": "1566173123242332",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: عهد السرداب وأسرار الفيلا (دراما حوارية عصرية)", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: شفرات القصور القديمة والغرف المغلقة (أفلام قصيرة وطويلة)", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: عهد السرداب وأسرار الفيلا (دراما حوارية عصرية)",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: شفرات القصور القديمة والغرف المغلقة (أفلام قصيرة وطويلة)",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["دراما الأبواب المغلقة وعهد السرداب", "حكايات الفيلات والقصور الأثرية التمثيلية", "تحقيقات الدكتور منصور ويحيى الحوارية"],
-        "playlists": ["ملحمة عهد السرداب الدرامية الكاملة (الأجزاء 1-15)", "سلسلة أفلام بين العوالم الواقعية", "سلسلة ليالي الغموض الدرامي الحي"]
+        "partitions": [
+            "دراما الأبواب المغلقة وعهد السرداب",
+            "حكايات الفيلات والقصور الأثرية التمثيلية",
+            "تحقيقات الدكتور منصور ويحيى الحوارية"
+        ],
+        "playlists": [
+            "ملحمة عهد السرداب الدرامية الكاملة (الأجزاء 1-15)",
+            "سلسلة أفلام بين العوالم الواقعية",
+            "سلسلة ليالي الغموض الدرامي الحي"
+        ],
+        "pair_id": 2,
+        "twin_slug": "ch9_between_worlds_en",
+        "twin_channel_id": "fb_ch7_between_worlds_en"
     },
     {
         "id": "fb_ch3_lost_epochs",
@@ -86,11 +130,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6af64cad70aaae20bcd6cf27",
         "page_id": "1399731836565751",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: المدن الغارقة وآثار ما تحت البحر", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: ألغاز الهندسة القديمة", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: المدن الغارقة وآثار ما تحت البحر",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: ألغاز الهندسة القديمة",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["مدن غارقة تحت البحر", "ألغاز الهندسة والآثار", "سجلات التاريخ المنسي"],
-        "playlists": ["سلسلة مدينة هيراكليون وأسرار أبي قير", "سلسلة عجائب العالم القديم", "سلسلة الاكتشافات الأثرية المحظورة"]
+        "partitions": [
+            "مدن غارقة تحت البحر",
+            "ألغاز الهندسة والآثار",
+            "سجلات التاريخ المنسي"
+        ],
+        "playlists": [
+            "سلسلة مدينة هيراكليون وأسرار أبي قير",
+            "سلسلة عجائب العالم القديم",
+            "سلسلة الاكتشافات الأثرية المحظورة"
+        ],
+        "pair_id": 3,
+        "twin_slug": "ch10_lost_epochs_en",
+        "twin_channel_id": "fb_ch8_lost_epochs_en"
     },
     {
         "id": "fb_ch4_classified_files",
@@ -111,11 +174,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6af64d29efd2b6c0405a4142",
         "page_id": "1484436684754611",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: أعظم ألغاز التاريخ والجيوش المفقودة", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: المخطوطات المحظورة والأسرار التاريخية", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: أعظم ألغاز التاريخ والجيوش المفقودة",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: المخطوطات المحظورة والأسرار التاريخية",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["ألغاز التاريخ القديم والجيوش المفقودة", "المخطوطات السرية والآثار المحيرة", "وقائع تاريخية غامضة بلا تفسير"],
-        "playlists": ["سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)", "سلسلة الجيوش والكنوز المفقودة عبر التاريخ", "سلسلة أسرار المخطوطات القديمة"]
+        "partitions": [
+            "ألغاز التاريخ القديم والجيوش المفقودة",
+            "المخطوطات السرية والآثار المحيرة",
+            "وقائع تاريخية غامضة بلا تفسير"
+        ],
+        "playlists": [
+            "سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)",
+            "سلسلة الجيوش والكنوز المفقودة عبر التاريخ",
+            "سلسلة أسرار المخطوطات القديمة"
+        ],
+        "pair_id": 4,
+        "twin_slug": "ch11_classified_files_en",
+        "twin_channel_id": "fb_ch9_classified_files_en"
     },
     {
         "id": "fb_ch5_cosmic_code",
@@ -136,11 +218,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6af65549147a9f6777bc6b74",
         "page_id": "1528905610296230",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: مفارقات الزمن والفضاء السحيق", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: مستقبل البشرية والأكوان الموازية", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: مفارقات الزمن والفضاء السحيق",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: مستقبل البشرية والأكوان الموازية",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["الفضاء السحيق والكواكب الغريبة", "مفارقات السفر عبر الزمن", "الذكاء الاصطناعي والمستقبل البعيد"],
-        "playlists": ["سلسلة كوكب المحيط وتمدد الزمن", "سلسلة إشارات الفضاء الغامضة", "سلسلة الخيال العلمي الملحمي"]
+        "partitions": [
+            "الفضاء السحيق والكواكب الغريبة",
+            "مفارقات السفر عبر الزمن",
+            "الذكاء الاصطناعي والمستقبل البعيد"
+        ],
+        "playlists": [
+            "سلسلة كوكب المحيط وتمدد الزمن",
+            "سلسلة إشارات الفضاء الغامضة",
+            "سلسلة الخيال العلمي الملحمي"
+        ],
+        "pair_id": 5,
+        "twin_slug": "ch12_cosmic_code_en",
+        "twin_channel_id": "fb_ch10_cosmic_code_en"
     },
     {
         "id": "ch6_daftar_rawi",
@@ -163,11 +264,30 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "daftar_rawi_account",
         "page_id": "daftar_rawi_page",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: روايات منتصف الليل والقصص الواقعية", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: روائع القصص الخيالية والنفسية", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: روايات منتصف الليل والقصص الواقعية",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: روائع القصص الخيالية والنفسية",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["روايات واقعية مؤثرة", "قصص تشويق وغموض نفسي", "روايات خيالية ودرامية"],
-        "playlists": ["سلسلة نبطشية الفجر والقصص الواقعية", "سلسلة روايات دفتر راوي القصيرة", "سلسلة النهايات الصادمة"]
+        "partitions": [
+            "روايات واقعية مؤثرة",
+            "قصص تشويق وغموض نفسي",
+            "روايات خيالية ودرامية"
+        ],
+        "playlists": [
+            "سلسلة نبطشية الفجر والقصص الواقعية",
+            "سلسلة روايات دفتر راوي القصيرة",
+            "سلسلة النهايات الصادمة"
+        ],
+        "pair_id": 6,
+        "twin_slug": "ch13_storytellers_ledger_en",
+        "twin_channel_id": "fb_ch11_storytellers_ledger_en"
     },
     {
         "id": "ch7_aldalil_alakhir",
@@ -183,21 +303,41 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
         "voice_key_env": "GEMINI_API_KEY_11",
         "directing_mode": "DARK_REALISTIC_INVESTIGATIVE_DOCUMENTARY",
-        "supported_formats": ["shorts_vertical_9_16", "longform_horizontal_16_9"],
+        "supported_formats": [
+            "shorts_vertical_9_16",
+            "longform_horizontal_16_9"
+        ],
         "visual_style": "100_percent_dark_realistic_investigative_documentary_fbi_files_forensic_evidence_maps_low_key_no_cartoon",
         "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
         "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "aldalil_alakhir_account",
         "page_id": "aldalil_alakhir_page",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: تحقيقات الـ FBI السرية وأكبر السرقات في التاريخ", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: ملفات الجرائم المستحيلة والألغاز التاريخية المحظورة", "episodes_count": 30}
+            {
+                "season_id": "S01",
+                "title": "الموسم الأول: تحقيقات الـ FBI السرية وأكبر السرقات في التاريخ",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "الموسم الثاني: ملفات الجرائم المستحيلة والألغاز التاريخية المحظورة",
+                "episodes_count": 30
+            }
         ],
-        "partitions": ["تحقيقات FBI والسرقات الكبرى", "ملفات الجرائم والأدلة الجنائية", "ألغاز تاريخية ووثائق سرية"],
-        "playlists": ["سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)", "سلسلة ملفات الـ FBI المفتوحة", "سلسلة الدليل الأخير الوثائقية"]
+        "partitions": [
+            "تحقيقات FBI والسرقات الكبرى",
+            "ملفات الجرائم والأدلة الجنائية",
+            "ألغاز تاريخية ووثائق سرية"
+        ],
+        "playlists": [
+            "سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)",
+            "سلسلة ملفات الـ FBI المفتوحة",
+            "سلسلة الدليل الأخير الوثائقية"
+        ],
+        "pair_id": 7,
+        "twin_slug": "ch14_the_final_clue_en",
+        "twin_channel_id": "fb_ch12_the_final_clue_en"
     },
-
-    # ==================== القنوات الإنجليزية (5 قنوات High-RPM Tier-1) ====================
     {
         "id": "fb_ch6_mythic_vault_en",
         "channel_num": 8,
@@ -211,7 +351,32 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "ancient_myths_and_legends",
         "zernio_key_var": "ZERNIO_KEY_1",
         "account_id": "6afdcf28c567c48b0ad52b98",
-        "page_id": "1439823825882075"
+        "page_id": "1439823825882075",
+        "pair_id": 1,
+        "twin_slug": "ch1_serdab_alasateer",
+        "twin_channel_id": "fb_ch1_mythic_lore",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Kingdoms Before the Flood",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Curses of the Ancient Temples",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "Myths of Lost Civilizations",
+            "Epics of Gods & Kings",
+            "Forbidden Ancient Scrolls"
+        ],
+        "playlists": [
+            "Atlantis & The Pillars of Iram Series",
+            "Secrets of the Pharaohs & High Priests",
+            "Mythological Creatures Anthology"
+        ]
     },
     {
         "id": "fb_ch7_between_worlds_en",
@@ -226,7 +391,32 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "stranger_than_fiction_and_shocking_paradoxes",
         "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1091",
-        "page_id": "1490712510790092"
+        "page_id": "1490712510790092",
+        "pair_id": 2,
+        "twin_slug": "ch2_bayn_alawalim",
+        "twin_channel_id": "fb_ch2_between_worlds",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: The Vault Covenant & Villa Mysteries (Live-Action Drama)",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Ciphers of the Old Mansions (Dramatic Series)",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "The Vault Covenant Drama Series",
+            "Mansion & Underground Mystery Films",
+            "Interactive Character Investigations"
+        ],
+        "playlists": [
+            "The Vault Covenant Full Drama Saga (Parts 1-15)",
+            "Between Worlds Live-Action Short Films",
+            "Midnight Paranormal Drama Series"
+        ]
     },
     {
         "id": "fb_ch8_lost_epochs_en",
@@ -241,7 +431,32 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "journey_into_the_past_and_civilizations",
         "zernio_key_var": "ZERNIO_KEY_3",
         "account_id": "6af64cac70aaae20bcd6cf26",
-        "page_id": "1371258942748210"
+        "page_id": "1371258942748210",
+        "pair_id": 3,
+        "twin_slug": "ch3_zakirat_alard",
+        "twin_channel_id": "fb_ch3_lost_epochs",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Sunken Cities & Underwater Relics",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Enigmas of Ancient Megalithic Engineering",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "Sunken Underwater Cities",
+            "Ancient Engineering Enigmas",
+            "Chronicles of Forgotten History"
+        ],
+        "playlists": [
+            "Heracleion & Sunken Metropolises Series",
+            "Wonders of the Ancient World",
+            "Forbidden Archaeological Discoveries"
+        ]
     },
     {
         "id": "fb_ch9_classified_files_en",
@@ -256,7 +471,32 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "smart_criminal_investigation_and_forensic_dossiers",
         "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d28efd2b6c0405a4141",
-        "page_id": "1365949939944203"
+        "page_id": "1365949939944203",
+        "pair_id": 4,
+        "twin_slug": "ch4_malafat_serriya",
+        "twin_channel_id": "fb_ch4_classified_files",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Greatest Historical Enigmas & Vanished Armies",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Forbidden Manuscripts & Secret Dossiers",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "Vanished Armies & Ancient Enigmas",
+            "Classified Manuscripts & Baffling Relics",
+            "Unexplained Historical Events"
+        ],
+        "playlists": [
+            "Baffling Historical Mysteries (Files 1-30)",
+            "Vanished Armies & Lost Treasures",
+            "Secrets of Ancient Manuscripts"
+        ]
     },
     {
         "id": "fb_ch10_cosmic_code_en",
@@ -271,6 +511,122 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "all_types_of_science_fiction_and_cosmic_mysteries",
         "zernio_key_var": "ZERNIO_KEY_5",
         "account_id": "6af65548147a9f6777bc6b73",
-        "page_id": "1552746411247223"
+        "page_id": "1552746411247223",
+        "pair_id": 5,
+        "twin_slug": "ch5_shifrat_alkawn",
+        "twin_channel_id": "fb_ch5_cosmic_code",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Time Paradoxes & Deep Space Anomalies",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Parallel Universes & The Future of Humanity",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "Deep Space & Exoplanets",
+            "Time Dilation & Paradoxes",
+            "AI & Far-Future Civilizations"
+        ],
+        "playlists": [
+            "Ocean Planets & Time Dilation Series",
+            "Mysterious Deep Space Signals",
+            "Epic Sci-Fi Anthology"
+        ]
+    },
+    {
+        "id": "fb_ch11_storytellers_ledger_en",
+        "channel_num": 13,
+        "pair_id": 6,
+        "twin_channel_id": "ch6_daftar_rawi",
+        "slug": "ch13_storytellers_ledger_en",
+        "folder": "13_Storytellers_Ledger",
+        "name": "Storyteller's Ledger",
+        "lang": "en",
+        "tagline": "Gripping Stories • Real & Fictional • Single-Narrator Dramatic Arc",
+        "bio": "Captivating real and fictional stories across all genres told by a single consistent human narrator with dynamic emotional intensity.",
+        "voice_style": "english_storyteller_dynamic_arc",
+        "voice_model_id": "GEMINI_STUDIO_KORE_EN_US",
+        "single_speaker_lock": True,
+        "dynamic_emotion_envelope": True,
+        "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
+        "theme": "novels_and_stories_real_and_fictional_all_genres",
+        "zernio_key_var": "ZERNIO_KEY_6",
+        "account_id": "storytellers_ledger_account",
+        "page_id": "storytellers_ledger_page",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Midnight Chronicles & True Stories",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Psychological Twists & Dramatic Tales",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "True Emotional Chronicles",
+            "Psychological Suspense Tales",
+            "Dramatic Short Fiction"
+        ],
+        "playlists": [
+            "The Dawn Shift & True Chronicles",
+            "Storyteller's Ledger Short Films",
+            "Shocking Endings Anthology"
+        ],
+        "twin_slug": "ch6_daftar_rawi"
+    },
+    {
+        "id": "fb_ch12_the_final_clue_en",
+        "channel_num": 14,
+        "pair_id": 7,
+        "twin_channel_id": "ch7_aldalil_alakhir",
+        "slug": "ch14_the_final_clue_en",
+        "folder": "14_The_Final_Clue",
+        "name": "The Final Clue",
+        "lang": "en",
+        "tagline": "Dark Investigative Documentary • FBI Dossiers & Massive Heists • Unsolved Mysteries",
+        "bio": "Dark realistic investigative documentaries covering FBI cold cases, impossible museum heists, forensic breakthroughs, and historical mysteries.",
+        "voice_style": "english_investigative_detective_doc",
+        "voice_model_id": "GEMINI_STUDIO_KORE_EN_US",
+        "directing_mode": "DARK_REALISTIC_INVESTIGATIVE_DOCUMENTARY",
+        "supported_formats": [
+            "shorts_vertical_9_16",
+            "longform_horizontal_16_9"
+        ],
+        "visual_style": "100_percent_dark_realistic_investigative_documentary_fbi_files_forensic_evidence_maps_low_key_no_cartoon",
+        "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
+        "zernio_key_var": "ZERNIO_KEY_7",
+        "account_id": "the_final_clue_account",
+        "page_id": "the_final_clue_page",
+        "seasons": [
+            {
+                "season_id": "S01",
+                "title": "Season 1: Classified FBI Dossiers & The Greatest Heists in History",
+                "episodes_count": 30
+            },
+            {
+                "season_id": "S02",
+                "title": "Season 2: Impossible Forensic Cases & Locked Room Mysteries",
+                "episodes_count": 30
+            }
+        ],
+        "partitions": [
+            "FBI Files & Mastermind Heists",
+            "Forensic Evidence & Crime Scenes",
+            "Historical Enigmas & Classified Documents"
+        ],
+        "playlists": [
+            "The Boston Museum Heist & Iconic Robberies (Ep 1-30)",
+            "Declassified FBI Cold Cases",
+            "The Final Clue Documentary Series"
+        ],
+        "twin_slug": "ch7_aldalil_alakhir"
     }
 ]

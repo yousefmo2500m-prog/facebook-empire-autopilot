@@ -135,12 +135,21 @@ CHANNEL_TO_VOICE_ROLE = {
     "ch2_eg_mystery": "kore_eldalil_elakhir",
     "eldalil_elakhir": "kore_eldalil_elakhir",
 
-    # القنوات الإنجليزية
+    # القنوات الإنجليزية الـ 7 (التوائم المقابلة للقنوات العربية الـ 7)
     "fb_ch6_mythic_vault_en": "narrator_en",
+    "ch8_mythic_vault_en": "narrator_en",
     "fb_ch7_between_worlds_en": "narrator_en",
+    "ch9_between_worlds_en": "narrator_en",
     "fb_ch8_lost_epochs_en": "narrator_en",
+    "ch10_lost_epochs_en": "narrator_en",
     "fb_ch9_classified_files_en": "narrator_en",
+    "ch11_classified_files_en": "narrator_en",
     "fb_ch10_cosmic_code_en": "narrator_en",
+    "ch12_cosmic_code_en": "narrator_en",
+    "fb_ch11_storytellers_ledger_en": "kore_storytellers_ledger_en",
+    "ch13_storytellers_ledger_en": "kore_storytellers_ledger_en",
+    "fb_ch12_the_final_clue_en": "kore_the_final_clue_en",
+    "ch14_the_final_clue_en": "kore_the_final_clue_en",
 }
 
 
@@ -297,9 +306,10 @@ def synthesize_character_speech(
     if ref_id in BANNED_STALE_VOICE_IDS:
         raise ValueError(f"CONSTITUTION VIOLATION: Banned stale voice ID {ref_id} detected!")
 
-    # مسار Gemini Studio Kore الرسمي لقناتي دفتر راوي والدليل الأخير
-    if ref_id == "GEMINI_STUDIO_KORE_AR_EG" or role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "gemini_kore"):
-        if synthesize_gemini_kore_speech(clean_text, out_mp3, voice_name="Kore", lang_code="ar-EG", call_idx=call_idx):
+    # مسار Gemini Studio Kore الرسمي لقناتي دفتر راوي والدليل الأخير (والزوج الإنجليزي المقابل لهما)
+    if ref_id in ("GEMINI_STUDIO_KORE_AR_EG", "GEMINI_STUDIO_KORE_EN_US") or role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "kore_storytellers_ledger_en", "kore_the_final_clue_en", "gemini_kore"):
+        target_lang = "en-US" if (lang == "en" or "_en" in role) else "ar-EG"
+        if synthesize_gemini_kore_speech(clean_text, out_mp3, voice_name="Kore", lang_code=target_lang, call_idx=call_idx):
             return out_mp3
         # في حال استنفاد جميع مفاتيح Gemini الـ 16 مؤقتاً، ننتقل لصوت عاطف المدرب الرسمي مع تنبيه صريح
         print("[!] Gemini TTS keys temporarily rate-limited; falling back to S3 trained narrator.")
@@ -372,6 +382,7 @@ VOCAL_TIMBRE_IDENTITY_PROFILES = {
     "lost_epochs_narrator": (1.118, 0.96, "equalizer=f=210:t=q:w=1.1:g=-4.4,equalizer=f=660:t=q:w=1.3:g=-2.6,equalizer=f=1750:t=q:w=1.1:g=3.6,equalizer=f=4400:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
     "classified_narrator": (1.168, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
     "cosmic_narrator": (1.158, 0.94, "equalizer=f=205:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=4.0,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "narrator_en": (1.142, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=650:t=q:w=1.3:g=-2.6,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
 }
 
 

@@ -1,16 +1,17 @@
 {
-  "updated_at": "2026-12-07T12:14:29.170164+00:00",
-  "company_name": "Autonomous AI Media Empire (7 Arabic Channels)",
+  "total_channels": 14,
+  "total_twin_pairs": 7,
+  "pilot_videos_published": false,
   "channels": {
-    "fb_ch1_mythic_lore": {
+    "ch1_serdab_alasateer": {
+      "channel_id": "fb_ch1_mythic_lore",
       "channel_num": 1,
-      "channel_name": "سِـرداب الأسـاطـيـر",
-      "slug": "ch1_serdab_alasateer",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: ممالك ما قبل الطوفان",
-        "episodes_count": 30
-      },
+      "pair_id": 1,
+      "twin_slug": "ch8_mythic_vault_en",
+      "name": "سِـرداب الأسـاطـيـر",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -30,79 +31,55 @@
         "أسرار البرديات المحظورة"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch1_serdab_alasateer_pl_01",
-          "title": "سلسلة إرم ذات العماد وأطلانتس",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch1_serdab_alasateer_pl_02",
-          "title": "سلسلة أسرار الفراعنة والكهنة",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch1_serdab_alasateer_pl_03",
-          "title": "سلسلة كائنات الأساطير القديمة",
-          "episodes": []
-        }
+        "سلسلة إرم ذات العماد وأطلانتس",
+        "سلسلة أسرار الفراعنة والكهنة",
+        "سلسلة كائنات الأساطير القديمة"
       ],
       "published_episodes": []
     },
-    "fb_ch2_between_worlds": {
+    "ch2_bayn_alawalim": {
+      "channel_id": "fb_ch2_between_worlds",
       "channel_num": 2,
-      "channel_name": "بَـيـن الـعَـوالِـم",
-      "slug": "ch2_bayn_alawalim",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: سر الأرض الملبوسة وعهد السرداب (دراما حوارية واقعية)",
-        "episodes_count": 30
-      },
+      "pair_id": 2,
+      "twin_slug": "ch9_between_worlds_en",
+      "name": "بَـيـن الـعَـوالِـم",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
           "season_id": "S01",
-          "title": "الموسم الأول: سر الأرض الملبوسة وعهد السرداب (دراما حوارية واقعية)",
+          "title": "الموسم الأول: عهد السرداب وأسرار الفيلا (دراما حوارية عصرية)",
           "episodes_count": 30
         },
         {
           "season_id": "S02",
-          "title": "الموسم الثاني: سر السرايا المهجورة وبيوت الصعيد (أفلام قصيرة وطويلة)",
+          "title": "الموسم الثاني: شفرات القصور القديمة والغرف المغلقة (أفلام قصيرة وطويلة)",
           "episodes_count": 30
         }
       ],
       "partitions": [
         "دراما الأبواب المغلقة وعهد السرداب",
-        "حكايات النجع والبيوت القديمة التمثيلية",
-        "مواجهات الحاج منصور الحوارية"
+        "حكايات الفيلات والقصور الأثرية التمثيلية",
+        "تحقيقات الدكتور منصور ويحيى الحوارية"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch2_bayn_alawalim_pl_01",
-          "title": "ملحمة عهد السرداب الدرامية الكاملة (الأجزاء 1-15)",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch2_bayn_alawalim_pl_02",
-          "title": "سلسلة أفلام بين العوالم الواقعية",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch2_bayn_alawalim_pl_03",
-          "title": "سلسلة ليالي الرعب الدرامي الحي",
-          "episodes": []
-        }
+        "ملحمة عهد السرداب الدرامية الكاملة (الأجزاء 1-15)",
+        "سلسلة أفلام بين العوالم الواقعية",
+        "سلسلة ليالي الغموض الدرامي الحي"
       ],
       "published_episodes": []
     },
-    "fb_ch3_lost_epochs": {
+    "ch3_zakirat_alard": {
+      "channel_id": "fb_ch3_lost_epochs",
       "channel_num": 3,
-      "channel_name": "ذَاكِـرَة الأَرض",
-      "slug": "ch3_zakirat_alard",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: المدن الغارقة وآثار ما تحت البحر",
-        "episodes_count": 30
-      },
+      "pair_id": 3,
+      "twin_slug": "ch10_lost_epochs_en",
+      "name": "ذَاكِـرَة الأَرض",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -122,33 +99,21 @@
         "سجلات التاريخ المنسي"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch3_zakirat_alard_pl_01",
-          "title": "سلسلة مدينة هيراكليون وأسرار أبي قير",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch3_zakirat_alard_pl_02",
-          "title": "سلسلة عجائب العالم القديم",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch3_zakirat_alard_pl_03",
-          "title": "سلسلة الاكتشافات الأثرية المحظورة",
-          "episodes": []
-        }
+        "سلسلة مدينة هيراكليون وأسرار أبي قير",
+        "سلسلة عجائب العالم القديم",
+        "سلسلة الاكتشافات الأثرية المحظورة"
       ],
       "published_episodes": []
     },
-    "fb_ch4_classified_files": {
+    "ch4_malafat_serriya": {
+      "channel_id": "fb_ch4_classified_files",
       "channel_num": 4,
-      "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
-      "slug": "ch4_malafat_serriya",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: أعظم ألغاز التاريخ والجيوش المفقودة",
-        "episodes_count": 30
-      },
+      "pair_id": 4,
+      "twin_slug": "ch11_classified_files_en",
+      "name": "مَـلَـفّـات سِـرِّيَّـة",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -168,33 +133,21 @@
         "وقائع تاريخية غامضة بلا تفسير"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch4_malafat_serriya_pl_01",
-          "title": "سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch4_malafat_serriya_pl_02",
-          "title": "سلسلة الجيوش والكنوز المفقودة عبر التاريخ",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch4_malafat_serriya_pl_03",
-          "title": "سلسلة أسرار المخطوطات القديمة",
-          "episodes": []
-        }
+        "سلسلة ألغاز التاريخ المحيرة (ملفات 1-30)",
+        "سلسلة الجيوش والكنوز المفقودة عبر التاريخ",
+        "سلسلة أسرار المخطوطات القديمة"
       ],
       "published_episodes": []
     },
-    "fb_ch5_cosmic_code": {
+    "ch5_shifrat_alkawn": {
+      "channel_id": "fb_ch5_cosmic_code",
       "channel_num": 5,
-      "channel_name": "شَـفـرَة الـكَـون",
-      "slug": "ch5_shifrat_alkawn",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: مفارقات الزمن والفضاء السحيق",
-        "episodes_count": 30
-      },
+      "pair_id": 5,
+      "twin_slug": "ch12_cosmic_code_en",
+      "name": "شَـفـرَة الـكَـون",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -214,33 +167,21 @@
         "الذكاء الاصطناعي والمستقبل البعيد"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch5_shifrat_alkawn_pl_01",
-          "title": "سلسلة كوكب المحيط وتمدد الزمن",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch5_shifrat_alkawn_pl_02",
-          "title": "سلسلة إشارات الفضاء الغامضة",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch5_shifrat_alkawn_pl_03",
-          "title": "سلسلة الخيال العلمي الملحمي",
-          "episodes": []
-        }
+        "سلسلة كوكب المحيط وتمدد الزمن",
+        "سلسلة إشارات الفضاء الغامضة",
+        "سلسلة الخيال العلمي الملحمي"
       ],
       "published_episodes": []
     },
     "ch6_daftar_rawi": {
+      "channel_id": "ch6_daftar_rawi",
       "channel_num": 6,
-      "channel_name": "دَفـتَـر رَاوي",
-      "slug": "ch6_daftar_rawi",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: روايات منتصف الليل والقصص الواقعية",
-        "episodes_count": 30
-      },
+      "pair_id": 6,
+      "twin_slug": "ch13_storytellers_ledger_en",
+      "name": "دَفـتَـر رَاوي",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -260,33 +201,21 @@
         "روايات خيالية ودرامية"
       ],
       "playlists": [
-        {
-          "playlist_id": "ch6_daftar_rawi_pl_01",
-          "title": "سلسلة نبطشية الفجر والقصص الواقعية",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch6_daftar_rawi_pl_02",
-          "title": "سلسلة روايات دفتر راوي القصيرة",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch6_daftar_rawi_pl_03",
-          "title": "سلسلة النهايات الصادمة",
-          "episodes": []
-        }
+        "سلسلة نبطشية الفجر والقصص الواقعية",
+        "سلسلة روايات دفتر راوي القصيرة",
+        "سلسلة النهايات الصادمة"
       ],
       "published_episodes": []
     },
     "ch7_aldalil_alakhir": {
+      "channel_id": "ch7_aldalil_alakhir",
       "channel_num": 7,
-      "channel_name": "الـدَّلِـيـل الأَخِـيـر",
-      "slug": "ch7_aldalil_alakhir",
-      "active_season": {
-        "season_id": "S01",
-        "title": "الموسم الأول: تحقيقات الـ FBI السرية وأكبر السرقات في التاريخ",
-        "episodes_count": 30
-      },
+      "pair_id": 7,
+      "twin_slug": "ch14_the_final_clue_en",
+      "name": "الـدَّلِـيـل الأَخِـيـر",
+      "lang": "ar",
+      "current_season": "S01",
+      "current_season_number": 1,
       "current_episode_number": 1,
       "seasons": [
         {
@@ -306,21 +235,247 @@
         "ألغاز تاريخية ووثائق سرية"
       ],
       "playlists": [
+        "سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)",
+        "سلسلة ملفات الـ FBI المفتوحة",
+        "سلسلة الدليل الأخير الوثائقية"
+      ],
+      "published_episodes": []
+    },
+    "ch8_mythic_vault_en": {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "channel_num": 8,
+      "pair_id": 1,
+      "twin_slug": "ch1_serdab_alasateer",
+      "name": "Mythic Vault",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
         {
-          "playlist_id": "ch7_aldalil_alakhir_pl_01",
-          "title": "سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)",
-          "episodes": []
+          "season_id": "S01",
+          "title": "Season 1: Kingdoms Before the Flood",
+          "episodes_count": 30
         },
         {
-          "playlist_id": "ch7_aldalil_alakhir_pl_02",
-          "title": "سلسلة ملفات الـ FBI المفتوحة",
-          "episodes": []
-        },
-        {
-          "playlist_id": "ch7_aldalil_alakhir_pl_03",
-          "title": "سلسلة الدليل الأخير الوثائقية",
-          "episodes": []
+          "season_id": "S02",
+          "title": "Season 2: Curses of the Ancient Temples",
+          "episodes_count": 30
         }
+      ],
+      "partitions": [
+        "Myths of Lost Civilizations",
+        "Epics of Gods & Kings",
+        "Forbidden Ancient Scrolls"
+      ],
+      "playlists": [
+        "Atlantis & The Pillars of Iram Series",
+        "Secrets of the Pharaohs & High Priests",
+        "Mythological Creatures Anthology"
+      ],
+      "published_episodes": []
+    },
+    "ch9_between_worlds_en": {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "channel_num": 9,
+      "pair_id": 2,
+      "twin_slug": "ch2_bayn_alawalim",
+      "name": "Between Worlds",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: The Vault Covenant & Villa Mysteries (Live-Action Drama)",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Ciphers of the Old Mansions (Dramatic Series)",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "The Vault Covenant Drama Series",
+        "Mansion & Underground Mystery Films",
+        "Interactive Character Investigations"
+      ],
+      "playlists": [
+        "The Vault Covenant Full Drama Saga (Parts 1-15)",
+        "Between Worlds Live-Action Short Films",
+        "Midnight Paranormal Drama Series"
+      ],
+      "published_episodes": []
+    },
+    "ch10_lost_epochs_en": {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "channel_num": 10,
+      "pair_id": 3,
+      "twin_slug": "ch3_zakirat_alard",
+      "name": "Lost Epochs",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Sunken Cities & Underwater Relics",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Enigmas of Ancient Megalithic Engineering",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Sunken Underwater Cities",
+        "Ancient Engineering Enigmas",
+        "Chronicles of Forgotten History"
+      ],
+      "playlists": [
+        "Heracleion & Sunken Metropolises Series",
+        "Wonders of the Ancient World",
+        "Forbidden Archaeological Discoveries"
+      ],
+      "published_episodes": []
+    },
+    "ch11_classified_files_en": {
+      "channel_id": "fb_ch9_classified_files_en",
+      "channel_num": 11,
+      "pair_id": 4,
+      "twin_slug": "ch4_malafat_serriya",
+      "name": "Classified Files",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Greatest Historical Enigmas & Vanished Armies",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Forbidden Manuscripts & Secret Dossiers",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Vanished Armies & Ancient Enigmas",
+        "Classified Manuscripts & Baffling Relics",
+        "Unexplained Historical Events"
+      ],
+      "playlists": [
+        "Baffling Historical Mysteries (Files 1-30)",
+        "Vanished Armies & Lost Treasures",
+        "Secrets of Ancient Manuscripts"
+      ],
+      "published_episodes": []
+    },
+    "ch12_cosmic_code_en": {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "channel_num": 12,
+      "pair_id": 5,
+      "twin_slug": "ch5_shifrat_alkawn",
+      "name": "Cosmic Code",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Time Paradoxes & Deep Space Anomalies",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Parallel Universes & The Future of Humanity",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "Deep Space & Exoplanets",
+        "Time Dilation & Paradoxes",
+        "AI & Far-Future Civilizations"
+      ],
+      "playlists": [
+        "Ocean Planets & Time Dilation Series",
+        "Mysterious Deep Space Signals",
+        "Epic Sci-Fi Anthology"
+      ],
+      "published_episodes": []
+    },
+    "ch13_storytellers_ledger_en": {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "channel_num": 13,
+      "pair_id": 6,
+      "twin_slug": "ch6_daftar_rawi",
+      "name": "Storyteller's Ledger",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Midnight Chronicles & True Stories",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Psychological Twists & Dramatic Tales",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "True Emotional Chronicles",
+        "Psychological Suspense Tales",
+        "Dramatic Short Fiction"
+      ],
+      "playlists": [
+        "The Dawn Shift & True Chronicles",
+        "Storyteller's Ledger Short Films",
+        "Shocking Endings Anthology"
+      ],
+      "published_episodes": []
+    },
+    "ch14_the_final_clue_en": {
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "channel_num": 14,
+      "pair_id": 7,
+      "twin_slug": "ch7_aldalil_alakhir",
+      "name": "The Final Clue",
+      "lang": "en",
+      "current_season": "S01",
+      "current_season_number": 1,
+      "current_episode_number": 1,
+      "seasons": [
+        {
+          "season_id": "S01",
+          "title": "Season 1: Classified FBI Dossiers & The Greatest Heists in History",
+          "episodes_count": 30
+        },
+        {
+          "season_id": "S02",
+          "title": "Season 2: Impossible Forensic Cases & Locked Room Mysteries",
+          "episodes_count": 30
+        }
+      ],
+      "partitions": [
+        "FBI Files & Mastermind Heists",
+        "Forensic Evidence & Crime Scenes",
+        "Historical Enigmas & Classified Documents"
+      ],
+      "playlists": [
+        "The Boston Museum Heist & Iconic Robberies (Ep 1-30)",
+        "Declassified FBI Cold Cases",
+        "The Final Clue Documentary Series"
       ],
       "published_episodes": []
     }

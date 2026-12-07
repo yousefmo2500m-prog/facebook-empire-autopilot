@@ -128,9 +128,10 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         # قراءة وتحديث عداد المواسم والحلقات التلقائي (S01E01 -> S01E02)
         import json
         reg_path = Path(__file__).resolve().parent / "corporate_reports" / "seasons_partitions_playlists_registry.json"
-        ep_badge = "【الموسم 1 • الحلقة 1】"
-        playlist_name = (channel.get("playlists") or ["السلسلة الرسمية"])[0]
-        partition_name = (channel.get("partitions") or ["القسم الرئيسي"])[0]
+        is_en = (lang.lower() == "en")
+        ep_badge = "【Season 1 • Episode 1】" if is_en else "【الموسم 1 • الحلقة 1】"
+        playlist_name = (channel.get("playlists") or (["Official Series"] if is_en else ["السلسلة الرسمية"]))[0]
+        partition_name = (channel.get("partitions") or (["Main Vault"] if is_en else ["القسم الرئيسي"]))[0]
         if reg_path.exists():
             try:
                 reg_data = json.loads(reg_path.read_text(encoding="utf-8"))
@@ -138,16 +139,21 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
                 ch_reg = reg_data.get("channels", {}).get(ch_slug, {})
                 s_num = int(ch_reg.get("current_season_number", 1))
                 e_num = int(ch_reg.get("current_episode_number", 1))
-                ep_badge = f"【الموسم {s_num} • الحلقة {e_num}】"
+                ep_badge = f"【Season {s_num} • Episode {e_num}】" if is_en else f"【الموسم {s_num} • الحلقة {e_num}】"
                 ch_reg["current_episode_number"] = e_num + 1
                 reg_data.setdefault("channels", {})[ch_slug] = ch_reg
                 reg_path.write_text(json.dumps(reg_data, ensure_ascii=False, indent=2), encoding="utf-8")
             except Exception as e:
                 print(f"[!] Season registry update warning: {e}")
 
-        cliff = story.get("cliffhanger_hook", "تابع القناة ليصلك الجزء القادم فوراً!")
-        pinned = story.get("pinned_comment", f"🔥 {ep_badge} من «{playlist_name}» — برأيك لو كنت في الموقف ده كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
-        caption = f"{ep_badge} ⚠️ {story['hook_title']}\n📂 القسم: {partition_name} | 🎬 القائمة: {playlist_name}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
+        if is_en:
+            cliff = story.get("cliffhanger_hook", "Follow the channel so you don't miss the next part!")
+            pinned = story.get("pinned_comment", f"🔥 {ep_badge} from «{playlist_name}» — What would you do in this situation? Drop your theory below 👇")
+            caption = f"{ep_badge} ⚠️ {story['hook_title']}\n📂 Section: {partition_name} | 🎬 Playlist: {playlist_name}\n\n{cliff}\n\n#Reels #Shorts #Mystery #{ch_name.replace(' ', '_')}"
+        else:
+            cliff = story.get("cliffhanger_hook", "تابع القناة ليصلك الجزء القادم فوراً!")
+            pinned = story.get("pinned_comment", f"🔥 {ep_badge} من «{playlist_name}» — برأيك لو كنت في الموقف ده كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
+            caption = f"{ep_badge} ⚠️ {story['hook_title']}\n📂 القسم: {partition_name} | 🎬 القائمة: {playlist_name}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
         first_comm = pinned
         tags = ["shorts", "reels", "mystery", ch_name.replace(' ', '_')]
 
@@ -185,28 +191,44 @@ def main():
         produce_long_documentary(doc_target_ch, publish=not args.no_publish)
         director.record_long_video_published()
 
-    # 3. إنتاج الريلز اليومي للقنوات المطلوبة (الافتراضي: القنوات العربية الـ 7 المعتمدة)
-    channels_to_run = []
-    if args.channel.lower() == "all":
-        channels_to_run = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
-    elif args.channel.lower() == "all_12":
-        channels_to_run = MASTER_EMPIRE_CHANNELS
+    # 3. إنتاج الريلز اليومي للـ 14 قناة بالكامل بنظام الأزواج المتزامنة (7 أزواج = كل جوز عربي + إنجليزي مع بعض)
+    ar_channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
+    en_by_pair = {c.get("pair_id"): c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "en"}
+
+    pairs_to_run = []
+    if args.channel.lower() in ("all", "all_14", "pairs"):
+        for ar_ch in ar_channels:
+            pid = ar_ch.get("pair_id")
+            en_ch = en_by_pair.get(pid)
+            pairs_to_run.append((pid, ar_ch, en_ch))
     else:
+        # إذا تم تحديد رقم قناة أو زوج معين، يتم تشغيل الزوج الكامل (العربي + الإنجليزي معاً)
+        target_ch = None
         try:
             idx = int(args.channel) - 1
             if 0 <= idx < len(MASTER_EMPIRE_CHANNELS):
-                channels_to_run = [MASTER_EMPIRE_CHANNELS[idx]]
-            else:
-                channels_to_run = [MASTER_EMPIRE_CHANNELS[0]]
+                target_ch = MASTER_EMPIRE_CHANNELS[idx]
         except ValueError:
             for ch in MASTER_EMPIRE_CHANNELS:
-                if args.channel.lower() in ch["id"].lower() or args.channel in ch["name"]:
-                    channels_to_run.append(ch)
+                if args.channel.lower() in ch["id"].lower() or args.channel.lower() in ch.get("slug", "").lower() or args.channel in ch["name"]:
+                    target_ch = ch
+                    break
+        if target_ch:
+            pid = target_ch.get("pair_id", 1)
+            ar_ch = next((c for c in ar_channels if c.get("pair_id") == pid), target_ch)
+            en_ch = en_by_pair.get(pid)
+            pairs_to_run.append((pid, ar_ch, en_ch))
 
-    print(f"\n🚀 Running daily reels pipeline for {len(channels_to_run)} channels...")
-    for ch in channels_to_run:
-        res = execute_channel_pipeline(ch, publish=not args.no_publish)
-        print(f"[✓] Finished daily reel: {res['channel']}")
+    print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs = {len(pairs_to_run)*2} Channels)...")
+    for pid, ar_ch, en_ch in pairs_to_run:
+        print(f"\n{'*'*70}")
+        print(f"🔗 [TWIN PAIR #{pid}] {ar_ch['name']} (AR)  <===>  {en_ch['name'] if en_ch else 'N/A'} (EN)")
+        print(f"{'*'*70}")
+        res_ar = execute_channel_pipeline(ar_ch, publish=not args.no_publish)
+        print(f"[✓] Finished Pair #{pid} (Arabic): {res_ar['channel']}")
+        if en_ch:
+            res_en = execute_channel_pipeline(en_ch, publish=not args.no_publish)
+            print(f"[✓] Finished Pair #{pid} (English): {res_en['channel']}")
 
     # 4. تحديث التقرير النهائي
     director.generate_dashboard_report()
