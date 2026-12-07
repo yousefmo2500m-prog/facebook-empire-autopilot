@@ -60,7 +60,8 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
         hook_badge=f"وثائقي حصري • {ch_name}",
         scenes=scenes,
         out_mp4=out_mp4,
-        work_dir=temp_dir
+        work_dir=temp_dir,
+        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir')
     )
     print(f"[✓] Master Documentary (16:9) Rendered: {out_mp4}")
 
@@ -113,7 +114,8 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         hook_badge=story.get("hook_badge", f"⚠️ {ch_name}"),
         scenes=scenes,
         out_mp4=out_mp4,
-        work_dir=temp_dir
+        work_dir=temp_dir,
+        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir')
     )
     print(f"[✓] Master Reel Rendered: {out_mp4}")
 

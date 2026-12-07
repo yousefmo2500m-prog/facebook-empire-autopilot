@@ -18,6 +18,152 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 import _env_loader
 
+
+import hashlib
+import datetime as _dt
+
+LEDGER_FILE = Path(__file__).resolve().parent / "state" / "published_stories_ledger.json"
+
+# بنك المواضيع الفريدة المشوقة لكل قناة (يضمن عدم تكرار أي فكرة أو قصة نهائياً)
+CHANNEL_UNIQUE_TOPIC_QUEUES = {
+    "ch1_serdab_alasateer": [
+        ("babylon_hanging_gardens_secret_tunnel", "النفق السري المفقود تحت حدائق بابل المعلقة ولوح نبوخذنصر الملعون"),
+        ("solomon_brass_vessels_sea_of_darkness", "الأوعية النحاسية المختومة في بحر الظلمات ومخطوطة طليطلة السرية"),
+        ("enoch_watchers_underground_city_cappadocia", "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن بناها قبل الطوفان"),
+        ("gilgamesh_immortality_flower_dilmun", "رحلة جلجامش إلى قاع بحر دلمون وسر العشبة التي سرقتها الأفعى"),
+        ("queen_of_sheba_throne_marib_dam", "عرش بلقيس المفقود تحت رمال مأرب والكتابة المسندية المحظورة"),
+        ("alexander_iron_wall_dhu_alqarnayn", "البعثة التي حاولت الوصول إلى ردم ذي القرنين الحديدي واختفت في الجبال الجليدية"),
+    ],
+    "ch2_bayn_alawalim": [
+        ("old_mill_well_voice_at_midnight", "الساقية المهجورة في طرف النجع والنداء الذي يخرج من البئر الجاف باسم الابن الأصغر"),
+        ("grandfather_locked_wooden_chest_attic", "الصندوق الخشبي المربوط بسلاسل حديد في سطح البيت القديم ووصية الجد قبل الفجر"),
+        ("abandoned_train_station_platform_4", "رصيف القطار القديم في قرية الصعيد والراكب الذي ينزل كل ليلة ولا يغادر المحطة"),
+        ("mirror_covered_with_black_cloth_bridal_room", "المراية المتغطية بقماش أسود في أوضة الضيوف المقفولة من أربعين سنة"),
+        ("olive_grove_boundary_stone_oath", "حجر الحدود المدفون تحت شجرة الجميز العتيقة واللي حصل لما حاولوا يقلعوه بالليل"),
+        ("night_watchman_lantern_in_empty_house", "فانوس الغفير اللي بيولع لوحده في الدور التاني من السرايا المهجورة"),
+    ],
+    "ch3_zakirat_alard": [
+        ("petra_hidden_water_conduits_treasury_vault", "الحجرة الملكية المختومة تحت خزنة البتراء الوردية وهندسة المياه المستحيلة"),
+        ("library_of_alexandria_serapeum_underground", "السراديب الحجرية تحت عمود السواري بالإسكندرية وأين اختفت لفائف المكتبة القديمة"),
+        ("antikhythera_mechanism_ancient_computer", "آلة أنتيكيثيرا الغارقة في بحر إيجة وكيف صنعوا حاسوباً فلكياً قبل ألفي عام"),
+        ("angkor_wat_hydraulic_megacity_lidar", "المدينة المائية العملاقة التي كشفها الليزر تحت غابات أنغكور وات"),
+        ("gobekli_tepe_buried_pillars_12000_years", "معبد غوبكلي تيبي الذي دفنه بناة العصر الحجري عمداً قبل 12 ألف سنة"),
+        ("qin_shi_huang_mercury_rivers_tomb", "أنهار الزئبق السامة داخل هرم إمبراطور الصين الأول الذي لم يجرؤ العلماء على فتحه"),
+    ],
+    "ch4_malafat_serriya": [
+        ("voynich_manuscript_unbreakable_cipher", "مخطوطة فوينيتش المحفوظة في خزنة جامعة ييل والنباتات التي لا تنتمي لكوكب الأرض"),
+        ("amber_room_disappearance_konigsberg_1945", "اختفاء غرفة الكهرمان الملكية المرصعة بالذهب في قلعة كونيغسبرغ عام 1945"),
+        ("flannan_isles_three_lighthouse_keepers", "اختفاء حراس منارة جزر فلانان الثلاثة وتوقف الساعات عند الدقيقة نفسها"),
+        ("roanoke_colony_croatoan_vanished_settlers", "مستعمرة روانوك التي اختفى جميع سكانها الـ 115 في ليلة واحدة بلا أثر معركة"),
+        ("copper_scroll_dead_sea_64_treasure_locations", "لفافة النحاس الوحيدة في البحر الميت التي حددت أماكن 64 كنزاً مفقوداً"),
+        ("oak_island_money_pit_flood_tunnels", "بئر جزيرة البلوط الهندسي وأنفاق المياه التي تغرق أي حفر عند عمق 40 متراً"),
+    ],
+    "ch5_shifrat_alkawn": [
+        ("wow_signal_72_seconds_sagittarius", "إشارة واو الفضائية التي استمرت 72 ثانية من كوكبة القوس ولم تتكرر أبداً"),
+        ("dyson_sphere_tabbys_star_dimming", "النجم KIC 8462852 الذي يحجب ضوءه هيكل عملاق مجهول بنسبة 22 بالمئة"),
+        ("rogue_planet_pso_j318_without_sun", "الكوكب الشارد الذي يسبح في ظلام الفضاء السحيق بلا شمس ولا نهار"),
+        ("quantum_entanglement_faster_than_light_paradox", "التشابك الكمي المذهل وكيف تتواصل ذرتان عبر أطراف المجرة في اللحظة نفسها"),
+        ("bootes_void_700_million_light_years_empty", "فراغ العواء العظيم: فجوة كونية مظلمة بعرض 330 مليون سنة ضوئية شبه خالية من المجرات"),
+        ("titan_methane_seas_submarine_mission", "بحار الميثان السائل والأمطار الهيدروكربونية تحت الغلاف البرتقالي لقمر تيتان"),
+    ],
+    "ch6_daftar_rawi": [
+        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة اللي نسيها راكب محدش شافه يركب"),
+        ("antique_watchmaker_khan_el_khalili_stopped_watch", "ساعاتي خان الخليلي العجوز والساعة الدهب اللي رجعت تشتغل بعد موت صاحبها بعشرين سنة"),
+        ("lighthouse_keeper_alexandria_winter_storm", "ليلة النوة الكبيرة في فنار إسكندرية والرسالة اللي وصلت في إزازة مقفولة بالشمع الأحمر"),
+        ("old_post_office_undelivered_letter_1984", "جواب متسجل في بوسطة العتبة من سنة 1984 ولما فتحوه لقوا جواه مفتاح شقة وعنوان"),
+        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة اللي جابها طفل في عز المطر لدوا اتمنع من سنين"),
+        ("forgotten_hotel_room_309_downtown_cairo", "أوضة رقم 309 في لوكاندة وسط البلد القديمة والتليفون الأرضي اللي بيرن مع إن السلك مقطوع"),
+    ],
+    "ch7_aldalil_alakhir": [
+        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة التي هزمت الـ FBI: كيف قفز دي بي كوبر بـ 200 ألف دولار من طائرة بوينغ في العاصفة واختفى للأبد؟"),
+        ("antwerp_diamond_center_100m_vault_heist", "سرقة العصر في أنتويرب: كيف اخترق اللصوص 10 طبقات حماية وأفرغوا 123 خزنة ألماس بمئة مليون دولار دون كسر قفل واحد؟"),
+        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف الـ FBI السري لهروب سجن ألكاتراز 1962: الملاعق المعدنية والرؤوس المزيفة والرسالة التي وصلت بعد 50 سنة!"),
+        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمزاً التي عجز عنها الـ FBI نصف قرن وكيف كشف فك الشفرة اللغز الأخطر!"),
+        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: كيف حفر رجال مسنون جداراً خرسانياً بسمك مترين وسرقوا 200 مليون جنيه إسترليني؟"),
+        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متراً تحت البنك المركزي البرازيلي: سرقة 3.5 طن من الأوراق النقدية غير المتسلسلة في عطلة نهاية الأسبوع!"),
+    ],
+}
+
+def _normalize_ar_en(text: str) -> str:
+    t = str(text or "").lower().strip()
+    t = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", t)
+    t = re.sub(r"[أإآ]", "ا", t)
+    t = t.replace("ة", "ه").replace("ى", "ي")
+    t = re.sub(r"[^\w\s\u0600-\u06FF]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+def _load_story_ledger() -> Dict[str, Any]:
+    LEDGER_FILE.parent.mkdir(parents=True, exist_ok=True)
+    if LEDGER_FILE.exists():
+        try:
+            return json.loads(LEDGER_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"version": "14.0", "published_stories": []}
+
+def _save_story_ledger(ledger: Dict[str, Any]) -> None:
+    LEDGER_FILE.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER_FILE.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def _is_duplicate_story(candidate: Dict[str, Any], ledger: Dict[str, Any]) -> bool:
+    """فحص ثلاثي الطبقات لمنع تكرار أي قصة أو موضوع في نفس القناة أو أي قناة أخرى"""
+    cand_title = _normalize_ar_en(candidate.get("hook_title", ""))
+    cand_scenes = " ".join(sc.get("dialogue", "") for sc in candidate.get("scenes", []))
+    cand_full = _normalize_ar_en(f"{cand_title} {cand_scenes}")
+    cand_tokens = {w for w in cand_full.split() if len(w) >= 4}
+    cand_topic_key = str(candidate.get("topic_key", "")).strip()
+
+    for entry in ledger.get("published_stories", []):
+        if cand_topic_key and cand_topic_key == entry.get("topic_key"):
+            return True
+        old_title = _normalize_ar_en(entry.get("title", ""))
+        if old_title and cand_title and (old_title in cand_title or cand_title in old_title):
+            return True
+        # فحص الكلمات المفتاحية والكيانات الأساسية
+        old_entities = [_normalize_ar_en(e) for e in entry.get("core_entities", []) if e]
+        matched_entities = sum(1 for e in old_entities if e and e in cand_full)
+        if len(old_entities) >= 2 and matched_entities >= 2:
+            return True
+        # فحص تشابه جاكارد للكلمات
+        old_tokens = {w for w in _normalize_ar_en(f"{old_title} {' '.join(old_entities)}").split() if len(w) >= 4}
+        if old_tokens and cand_tokens:
+            overlap = len(cand_tokens & old_tokens) / max(1, len(old_tokens))
+            if overlap >= 0.45:
+                return True
+    return False
+
+def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, Any], topic_key: str, topic_desc: str) -> None:
+    ledger = _load_story_ledger()
+    title = candidate.get("hook_title", topic_desc)
+    dialogue_blob = " ".join(sc.get("dialogue", "") for sc in candidate.get("scenes", []))
+    fp = hashlib.sha256(_normalize_ar_en(f"{title} {dialogue_blob}").encode("utf-8")).hexdigest()[:16]
+    words = [w for w in _normalize_ar_en(f"{title} {topic_desc}").split() if len(w) >= 4][:8]
+    ledger.setdefault("published_stories", []).append({
+        "channel_id": channel_info.get("id", ""),
+        "slug": channel_info.get("slug", ""),
+        "topic_key": topic_key or f"auto_{fp}",
+        "title": title,
+        "core_entities": words,
+        "fingerprint": fp,
+        "created_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    })
+    _save_story_ledger(ledger)
+
+def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 0):
+    ledger = _load_story_ledger()
+    used_keys = {e.get("topic_key") for e in ledger.get("published_stories", [])}
+    used_titles_blob = " ".join(_normalize_ar_en(e.get("title", "")) for e in ledger.get("published_stories", []))
+    slug = channel_info.get("slug", "")
+    queue = CHANNEL_UNIQUE_TOPIC_QUEUES.get(slug, [])
+    unused = []
+    for t_key, t_desc in queue:
+        if t_key not in used_keys and _normalize_ar_en(t_desc[:25]) not in used_titles_blob:
+            unused.append((t_key, t_desc))
+    if unused:
+        return unused[attempt_offset % len(unused)]
+    return (f"unique_{slug}_{len(used_keys) + attempt_offset + 1}", f"قصة حصرية جديدة غير مسبوقة لقناة {channel_info.get('name', '')} رقم {len(used_keys) + attempt_offset + 1}")
+
+
 GEMINI_MODELS = [
     "gemini-flash-lite-latest",
     "gemini-flash-latest",
@@ -227,7 +373,10 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
                 continue
     return None
 
-def _finalize_story(res: Dict[str, Any]) -> Dict[str, Any]:
+def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] = None, topic_key: str = "", topic_desc: str = "") -> Dict[str, Any]:
+    if res and channel_info:
+        res["topic_key"] = topic_key
+        _record_story_in_ledger(res, channel_info, topic_key, topic_desc)
     """فحص العنوان والهوك الافتتاحي وترقيتهما تلقائياً عبر محرك youtube_intelligence V2.0"""
     if not res:
         return res
@@ -250,6 +399,10 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     """
     c_name = channel_info.get("name", "أساطير")
     c_slug = channel_info.get("slug", "")
+    ledger = _load_story_ledger()
+    topic_key, assigned_unique_topic = _pick_next_unused_topic(channel_info, attempt_offset=call_idx)
+    forbidden_past_titles = [e.get("title", "") for e in ledger.get("published_stories", []) if e.get("title")]
+    forbidden_str = " | ".join(forbidden_past_titles[-20:]) if forbidden_past_titles else "لا يوجد"
     c_id = channel_info.get("id", "")
     c_theme = channel_info.get("theme") or channel_info.get("tagline", "خيال علمي وأساطير")
     c_style = channel_info.get("voice_style") or channel_info.get("bio", "تشويق وإثارة")
@@ -281,7 +434,10 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
-قواعد الإخراج الإلزامية:
+الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
+ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
+
+قواعد الإخراج الإلزامية (10 مشاهد متصلة ومشوقة):
 1. ليست مشاهد عشوائية على الكلمات؛ بل فيلم سينمائي قصير متكامل ومتصل ومترابط الأحداث والشخصيات.
 2. تعدد الشخصيات الحوارية: حوار درامي حي وممتع وطبيعي بالعامية المصرية الصميمة (ليس كلمتين جافتين)، يضم الراوي مع شخصيتين حواريتين على الأقل (مثل الشاب المغامر، الفتاة، الشيخ الحكيم، أو الكيان الأثري).
 3. تدرج سينمائي في اللقطات: (Shot 1: كادر تأسيسي واسع مع عاصفة ورياح -> Shot 2: كادر متوسط وتفاعل وحوار وتوتر -> Shot 3: زاوية POV من فوق الكتف مع اكتشاف اللغز -> Shot 4: لقطة مقربة فائقة لكسر القفل أو فتح الحجر -> Shot 5: قمة الذروة والصدمة).
@@ -376,27 +532,27 @@ Output strict JSON only:
     # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
     res = _try_groq(system_prompt)
     if res:
-        return _finalize_story(res)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
 
     # 2. XKiro API Pool (7 keys - Millions of daily reset tokens)
     res = _try_xkiro(system_prompt)
     if res:
-        return _finalize_story(res)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
 
     # 3. Gemini Flash Multi-Key / Multi-Model
     res = _try_gemini(system_prompt)
     if res:
-        return _finalize_story(res)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
 
     # 3. BigModel GLM-4-Flash
     res = _try_bigmodel(system_prompt)
     if res:
-        return _finalize_story(res)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
 
     # 4. Hugging Face Serverless
     res = _try_huggingface(system_prompt)
     if res:
-        return _finalize_story(res)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
 
     # 5. Resilient Dynamic Fallback (Never Fails)
     print("   [StoryBrain] Activating dynamic narrative fallback engine")

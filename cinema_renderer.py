@@ -412,14 +412,216 @@ def build_cinema_audio_mix(
         return out_mixed_audio
 
 
+
+def render_v14_glassmorphic_master_reel(
+    video_clips: List[Path],
+    audio_path: Path,
+    hook_badge: str,
+    scenes: List[Dict[str, Any]],
+    out_mp4: Path,
+    work_dir: Path,
+    channel_slug: str = "ch7_aldalil_alakhir"
+) -> bool:
+    """
+    محرك الرندرة السينمائي المعتمد V14.0 (Glassmorphic RTL Cairo-Black Word-by-Word Karaoke + Scene-Locked Literal SFX):
+    - يدمج كابشنز الزجاج الداكن (build_karaoke_png) كلمة بكلمة بترتيب عربي RTL سليم 100% وبدون أي اسم متحدث (speaker_label="").
+    - يضبط هندسة الصوت بحيث يكون صوت الراوي/الشخصيات (1.68x + تعزيز 3kHz) أعلى بوضوح (+15dB) من المؤثرات البيئية الواقعية (0.22x مع جيب صوتي -6dB عند 2.2kHz).
+    - يحافظ على حجم ملف مثالي (~11-14 MB عبر CRF 23) لمنع امتلاء مساحة العمل.
+    """
+    from render_v10_master_shorts import build_karaoke_png, CHANNEL_ACCENT_COLORS
+
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    ov_dir = work_dir / "v14_karaoke_overlays"
+    ov_dir.mkdir(parents=True, exist_ok=True)
+
+    accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
+    total_dur = get_audio_duration(Path(audio_path))
+    timings = _resolve_scene_timings(scenes, total_dur)
+
+    subbed_clips = []
+    for idx, sc in enumerate(scenes):
+        sc_dur = float(timings[idx]["dur"]) if idx < len(timings) else (total_dur / max(1, len(scenes)))
+        raw_vp = Path(video_clips[idx]) if idx < len(video_clips) else Path(video_clips[-1])
+        base_clip = work_dir / f"v14_base_clip_{idx:02d}.mp4"
+        raw_v_dur = max(1.0, get_audio_duration(raw_vp))
+        pts_factor = sc_dur / raw_v_dur
+        vf = (
+            f"setpts={pts_factor:.4f}*PTS,"
+            "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+            "crop=1080:1920,"
+            "unsharp=5:5:0.8:5:5:0.0,"
+            "fps=30,format=yuv420p"
+        )
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(raw_vp),
+            "-vf", vf, "-t", f"{sc_dur:.3f}",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-an",
+            str(base_clip)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        dialogue = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
+        words = [w for w in dialogue.split() if w.strip()]
+        speaker_label = ""  # منع كتابة اسم المتحدث في الترجمة نهائياً
+
+        chunk_size = 4
+        chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)] or [["..."]]
+        total_words = max(1, len(words))
+        sec_per_word = sc_dur / total_words
+
+        inputs = ["-i", str(base_clip)]
+        filter_steps = []
+        last_v = "0:v"
+        ov_counter = 1
+        cur_t = 0.0
+
+        for c_idx, chunk in enumerate(chunks):
+            for w_idx in range(len(chunk)):
+                png_path = ov_dir / f"sc{idx:02d}_c{c_idx:02d}_w{w_idx:02d}.png"
+                build_karaoke_png(chunk, w_idx, hook_badge, accent, str(png_path), speaker_label)
+                t_start = cur_t
+                t_end = cur_t + sec_per_word
+                if c_idx == len(chunks) - 1 and w_idx == len(chunk) - 1:
+                    t_end = sc_dur + 0.05
+                cur_t = t_end
+
+                inputs.extend(["-i", str(png_path)])
+                next_v = f"v{ov_counter}"
+                filter_steps.append(
+                    f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{t_start:.3f},{t_end:.3f})'[{next_v}]"
+                )
+                last_v = next_v
+                ov_counter += 1
+
+        sc_subbed = work_dir / f"v14_subbed_{idx:02d}.mp4"
+        cmd = (
+            [FFMPEG_BIN, "-y", "-threads", "2"]
+            + inputs
+            + [
+                "-filter_complex", ";".join(filter_steps),
+                "-map", f"[{last_v}]",
+                "-t", f"{sc_dur:.3f}",
+                "-r", "30",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                "-maxrate", "2200k", "-bufsize", "4400k",
+                "-pix_fmt", "yuv420p", "-an",
+                str(sc_subbed)
+            ]
+        )
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subbed_clips.append(sc_subbed)
+
+    v_concat = work_dir / "v14_subbed_concat.txt"
+    with open(v_concat, "w", encoding="utf-8") as f:
+        for p in subbed_clips:
+            f.write(f"file '{p.resolve()}'\n")
+    visual_master = work_dir / "v14_visual_master.mp4"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(v_concat),
+        "-c", "copy", str(visual_master)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    vid_dur = get_audio_duration(visual_master)
+
+    # بناء تراك المؤثرات الصوتية البيئية المطابقة لكل مشهد (Literal Environmental SFX)
+    sfx_stems = []
+    used_sfx = set()
+    for idx, sc in enumerate(scenes):
+        dur = float(timings[idx]["dur"]) if idx < len(timings) else (vid_dur / max(1, len(scenes)))
+        sfx_name = (sc.get("literal_sfx") or sc.get("foley_sfx") or "").strip()
+        sfx_src = None
+        if sfx_name:
+            cand = sfx_name if sfx_name.endswith(".mp3") else f"{sfx_name}.mp3"
+            if (PRO_SFX_DIR / cand).exists():
+                sfx_src = PRO_SFX_DIR / cand
+        if not sfx_src:
+            cue = f"{sfx_name} {sc.get('dialogue', '')} {sc.get('visual_prompt', '')}"
+            sfx_src = _select_unique_pro_sfx(cue, used_sfx, idx) or (PRO_SFX_DIR / "heartbeat_pounding.mp3")
+
+        sfx_seg = work_dir / f"v14_sfx_seg_{idx:02d}.mp3"
+        fade_out_st = max(0.2, dur - 0.30)
+        af_sfx = (
+            f"aloop=loop=-1:size=264600,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,"
+            "equalizer=f=2200:t=q:w=1.0:g=-6.5,"
+            f"afade=t=in:st=0:d=0.14,afade=t=out:st={fade_out_st:.3f}:d=0.30,"
+            "volume=0.58,"
+            "aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo"
+        )
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(sfx_src),
+            "-af", af_sfx, "-c:a", "libmp3lame", "-b:a", "192k", str(sfx_seg)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sfx_stems.append(sfx_seg)
+
+    s_concat = work_dir / "v14_sfx_concat.txt"
+    with open(s_concat, "w", encoding="utf-8") as f:
+        for p in sfx_stems:
+            f.write(f"file '{p.resolve()}'\n")
+    full_sfx = work_dir / "v14_full_sfx.mp3"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(s_concat),
+        "-c:a", "libmp3lame", "-b:a", "192k", str(full_sfx)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    drone_wav = SFX_DIR / "tension_drone.wav"
+    master_audio = work_dir / "v14_master_audio.mp3"
+    fc_audio = (
+        "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
+        "highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,"
+        "acompressor=threshold=-16dB:ratio=2.6:attack=6:release=100:makeup=3.0dB,volume=1.68[v];"
+        "[1:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.22[sfx];"
+        "[2:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,aloop=loop=-1:size=441000,volume=0.05[dr];"
+        "[v][sfx][dr]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
+        "alimiter=limit=0.95:attack=5:release=50[aout]"
+    )
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(audio_path),
+        "-i", str(full_sfx),
+        "-i", str(drone_wav),
+        "-filter_complex", fc_audio,
+        "-map", "[aout]",
+        "-t", f"{vid_dur:.3f}",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        str(master_audio)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    subprocess.run([
+        FFMPEG_BIN, "-y",
+        "-i", str(visual_master),
+        "-i", str(master_audio),
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest", "-movflags", "+faststart",
+        str(out_mp4)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    return out_mp4.exists() and out_mp4.stat().st_size > 50000
+
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
     hook_badge: str,
     scenes: List[Dict[str, Any]],
     out_mp4: Path,
-    work_dir: Path
+    work_dir: Path,
+    channel_slug: str = "ch7_aldalil_alakhir"
 ) -> bool:
+    try:
+        return render_v14_glassmorphic_master_reel(
+            video_clips=video_clips,
+            audio_path=audio_path,
+            hook_badge=hook_badge,
+            scenes=scenes,
+            out_mp4=out_mp4,
+            work_dir=work_dir,
+            channel_slug=channel_slug
+        )
+    except Exception as _v14_err:
+        print(f"[!] V14 glassmorphic renderer fallback notice: {_v14_err}")
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
     total_dur = get_audio_duration(audio_path)

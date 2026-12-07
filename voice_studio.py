@@ -179,8 +179,8 @@ def _get_gemini_tts_keys() -> List[str]:
     """ترتيب مفاتيح Gemini بدءاً من المفاتيح الـ 5 الأسرع استجابة لموديلات الصوت (9.5s - 12.8s)"""
     keys = []
     fast_first = [
-        "GEMINI_API_KEY_6", "GEMINI_API_KEY_11", "GEMINI_API_KEY_7",
-        "GEMINI_API_KEY_4", "GEMINI_API_KEY_9", "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_4", "GEMINI_API_KEY_9", "GEMINI_API_KEY_5",
+        "GEMINI_API_KEY_2", "GEMINI_API_KEY_7", "GEMINI_API_KEY_6", "GEMINI_API_KEY_11",
         "GEMINI_API_KEY_3", "GEMINI_API_KEY_5", "GEMINI_API_KEY_8",
         "GEMINI_API_KEY_10", "GEMINI_API_KEY_12", "GEMINI_API_KEY_13",
         "GEMINI_API_KEY_14", "GEMINI_API_KEY_15", "GEMINI_API_KEY_1", "GEMINI_API_KEY"
@@ -439,6 +439,175 @@ def _get_mp3_duration(mp3_path: Path) -> float:
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
+
+def synthesize_one_take_kore_story(
+    scenes: List[dict],
+    work_dir: Path,
+    out_mp3: Path,
+    lang_code: str = "ar-EG",
+    target_total_sec: float = 55.0
+) -> Path:
+    """
+    توليد القصة الكاملة لقناتي «دفتر راوي» (CH6) و«الدليل الأخير» (CH7) في طلب واحد متصل (Single Continuous One-Take)
+    بنص عربي خالص بدون أي أوصاف إنجليزية، لضمان ثبات هوية وبصمة صوت الراوي 100% من أول ثانية لآخر ثانية (صفر تغير في الصوت)،
+    مع تطبيق منحنى الانفعال الدرامي الديناميكي (Dynamic Emotional Intensity Envelope) حسب أحداث كل مشهد.
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    out_mp3 = Path(out_mp3)
+    ffmpeg_bin = _get_ffmpeg_bin()
+
+    # 1. دمج نصوص المشاهد العشرة في نص عربي واحد متصل بوقفات تنفس درامية طبيعية
+    cleaned_lines = []
+    for sc in scenes:
+        raw_line = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
+        cl = _clean_tts_text(raw_line)
+        if not cl.endswith(("!", "؟", ".", "…")):
+            cl += "."
+        cleaned_lines.append(cl)
+
+    full_arabic_script = " ... ".join(cleaned_lines)
+    raw_one_take_mp3 = work_dir / "_kore_one_take_raw.mp3"
+
+    gkeys = _get_gemini_tts_keys()
+    if not gkeys:
+        raise RuntimeError("No Gemini API keys available for One-Take Kore synthesis")
+
+    def _try_one_key(k_idx: int, key: str):
+        r = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={key}",
+            json={
+                "contents": [{"parts": [{"text": full_arabic_script}]}],
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"],
+                    "speechConfig": {
+                        "languageCode": lang_code,
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}},
+                    },
+                },
+            },
+            timeout=55,
+        )
+        if r.status_code == 200 and "inlineData" in r.text:
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            return k_idx, base64.b64decode(part["data"]), str(part.get("mimeType", "")).lower()
+        raise RuntimeError(f"HTTP {r.status_code}")
+
+    audio_bytes = None
+    mime = ""
+    # سباق متوازٍ عبر أسرع مفاتيح Gemini لضمان استجابة فورية وثابتة
+    batch_keys = gkeys[:6]
+    with ThreadPoolExecutor(max_workers=len(batch_keys)) as ex:
+        futs = [ex.submit(_try_one_key, i, k) for i, k in enumerate(batch_keys)]
+        for f in as_completed(futs):
+            try:
+                k_idx, ab, mm = f.result()
+                if len(ab) > 20000:
+                    audio_bytes = ab
+                    mime = mm
+                    print(f"[✓] One-Take Continuous Kore ({lang_code}) synthesized via key#{k_idx} ({len(ab)//1024} KB)")
+                    break
+            except Exception:
+                continue
+
+    if not audio_bytes:
+        # محاولة احتياطية على باقي المفاتيح
+        for i, key in enumerate(gkeys[6:], start=6):
+            try:
+                _, ab, mm = _try_one_key(i, key)
+                if len(ab) > 20000:
+                    audio_bytes = ab
+                    mime = mm
+                    break
+            except Exception:
+                continue
+
+    if not audio_bytes:
+        raise RuntimeError("Failed to synthesize One-Take Kore audio across all Gemini keys")
+
+    is_wav = ("wav" in mime) or (audio_bytes[:4] == b"RIFF")
+    tmp_in = work_dir / ("_one_take.wav" if is_wav else "_one_take.pcm")
+    tmp_in.write_bytes(audio_bytes)
+    cmd_conv = (
+        [ffmpeg_bin, "-y", "-i", str(tmp_in), "-c:a", "libmp3lame", "-b:a", "192k", "-loglevel", "error", str(raw_one_take_mp3)]
+        if is_wav
+        else [ffmpeg_bin, "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(tmp_in), "-c:a", "libmp3lame", "-b:a", "192k", "-loglevel", "error", str(raw_one_take_mp3)]
+    )
+    subprocess.run(cmd_conv, check=True)
+    tmp_in.unlink(missing_ok=True)
+
+    # 2. إزالة الصمت الزائد وضبط سرعة السرد الوثائقي المشوق بشكل موحد (بدون تغيير طبقة الصوت)
+    trimmed_mp3 = work_dir / "_kore_one_take_trimmed.mp3"
+    subprocess.run([
+        ffmpeg_bin, "-y", "-i", str(raw_one_take_mp3),
+        "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-45dB",
+        "-c:a", "libmp3lame", "-b:a", "192k", str(trimmed_mp3)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    raw_dur = _get_mp3_duration(trimmed_mp3)
+    tempo = max(1.08, min(1.32, raw_dur / max(48.0, target_total_sec)))
+
+    paced_mp3 = work_dir / "_kore_one_take_paced.mp3"
+    subprocess.run([
+        ffmpeg_bin, "-y", "-i", str(trimmed_mp3),
+        "-af", f"atempo={tempo:.4f}",
+        "-c:a", "libmp3lame", "-b:a", "192k", str(paced_mp3)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    total_dur = _get_mp3_duration(paced_mp3)
+
+    # 3. توزيع الزمن النسبي بدقة على المشاهد العشرة حسب وزن الحروف والكلمات + بناء منحنى الانفعال الدرامي
+    weights = [max(10, len(cl)) for cl in cleaned_lines]
+    total_w = sum(weights)
+    curr_t = 0.0
+    vol_expr_parts = []
+    for idx, (sc, w) in enumerate(zip(scenes, weights)):
+        sc_dur = round(total_dur * (w / total_w), 3) if idx < len(scenes) - 1 else round(max(2.5, total_dur - curr_t), 3)
+        st = round(curr_t, 3)
+        et = round(curr_t + sc_dur, 3)
+        sc["audio_duration"] = sc_dur
+        sc["duration_sec"] = sc_dur
+        sc["start_sec"] = st
+        sc["end_sec"] = et
+        sc["resolved_voice_role"] = "kore_one_take_locked"
+        sc["resolved_voice_id"] = "GEMINI_STUDIO_KORE_AR_EG_ONE_TAKE"
+        curr_t = et
+
+        # رفع نبرة الحضور الصوتي والانفعال تلقائياً في مشاهد الهوك والذروة والصدمة
+        txt = cleaned_lines[idx]
+        if idx == 0 or idx >= len(scenes) - 2 or any(k in txt for k in ("!", "؟", "مليار", "مليون", "مستحيل", "فجأة", "الصدمة", "الجثة", "السر", "الوحيد")):
+            vol_expr_parts.append(f"between(t,{st:.2f},{et:.2f})*0.24")
+
+    vol_boost = "+".join(vol_expr_parts) if vol_expr_parts else "0"
+    af_master = (
+        "highpass=f=75,"
+        "equalizer=f=210:t=q:w=1.0:g=2.2,"
+        "equalizer=f=3200:t=q:w=1.1:g=2.4,"
+        "equalizer=f=5600:t=q:w=1.5:g=-2.0,"
+        f"volume='1.0+{vol_boost}':eval=frame,"
+        "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=140:makeup=2.5dB,"
+        "loudnorm=I=-15.5:TP=-1.2:LRA=8,"
+        "aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo"
+    )
+    subprocess.run([
+        ffmpeg_bin, "-y", "-i", str(paced_mp3),
+        "-af", af_master,
+        "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # تقطيع نسخ مرجعية لكل مشهد متطابقة مع التوقيت للتحقق أو الاستخدام الفردي
+    for idx, sc in enumerate(scenes):
+        seg_p = work_dir / f"scene_voice_{idx:02d}_kore.mp3"
+        subprocess.run([
+            ffmpeg_bin, "-y", "-i", str(out_mp3),
+            "-ss", f"{sc['start_sec']:.3f}", "-to", f"{sc['end_sec']:.3f}",
+            "-c:a", "libmp3lame", "-b:a", "192k", str(seg_p)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    return out_mp3
+
+
 def synthesize_story_scenes_audio(
     scenes: List[dict],
     work_dir: Path,
@@ -456,6 +625,12 @@ def synthesize_story_scenes_audio(
     ffmpeg_bin = _get_ffmpeg_bin()
 
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
+    # للقنوات ذات الراوي الواحد بصوت Kore (دفتر راوي CH6 والدليل الأخير CH7): توليد القصة كاملة في تسجيل متصل واحد لمنع أي تغير في الصوت!
+    if default_narrator_role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "gemini_kore") or str(channel_id) in ("ch6_daftar_rawi", "ch7_aldalil_alakhir"):
+        try:
+            return synthesize_one_take_kore_story(scenes=scenes, work_dir=work_dir, out_mp3=out_mp3, lang_code="ar-EG", target_total_sec=54.5)
+        except Exception as e:
+            print(f"[!] One-take Kore synthesis warning: {e}")
     scene_mp3s = []
     curr_time = 0.0
     pause_sec = 0.16  # وقفة محكمة 160ms وفق مهارة /edit لمنع الترهل السمعي

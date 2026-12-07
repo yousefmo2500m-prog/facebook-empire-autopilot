@@ -33,7 +33,8 @@ _SEEN_STOCK_URLS = set()
 # الكلمات الكرتونية/الخيالية المحظورة التي تسبب مظهر الرسم في FLUX
 _FORBIDDEN_STYLE_TERMS = (
     "talismanic markings", "jinn queen", "pharaonic embroidery", "comic", "anime",
-    "illustration", "painting", "cartoon", "3d render", "cgi", "neon", "cyberpunk"
+    "illustration", "painting", "cartoon", "3d render", "cgi", "neon", "cyberpunk",
+    "white turban", "turban", "wool cloak"
 )
 
 

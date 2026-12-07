@@ -1,0 +1,98 @@
+{
+  "version": "14.0",
+  "description": "سجل مركزي دائم لمنع تكرار أي قصة أو موضوع في أي قناة من قنوات الشبكة نهائياً",
+  "published_stories": [
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "iram_of_the_pillars_lost_city",
+      "title": "مدينة إرم ذات العماد المفقودة في صحراء الربع الخالي",
+      "core_entities": [
+        "إرم ذات العماد",
+        "شداد بن عاد",
+        "الربع الخالي",
+        "الأحقاف"
+      ],
+      "fingerprint": "ch1_seed_iram_001"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "waad_beryas_locked_cellar_door",
+      "title": "وعد برياس وباب القبو المغلق بثلاثة أقفال",
+      "core_entities": [
+        "ماجد",
+        "القبو المغلق",
+        "الشيخ عبد الصمد",
+        "وعد برياس"
+      ],
+      "fingerprint": "ch2_seed_cellar_001"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "heracleion_sunken_city_abu_qir",
+      "title": "مدينة هيراكليون الغارقة تحت مياه أبي قير",
+      "core_entities": [
+        "هيراكليون",
+        "أبي قير",
+        "المدينة الغارقة",
+        "معبد آمون"
+      ],
+      "fingerprint": "ch3_seed_heracleion_001"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "lost_army_of_cambyses_50000_soldiers",
+      "title": "اختفاء جيش قمبيز الخمسين ألف جندي في بحر الرمال الأعظم",
+      "core_entities": [
+        "جيش قمبيز",
+        "خمسين ألف جندي",
+        "واحة سيوة",
+        "بحر الرمال الأعظم"
+      ],
+      "fingerprint": "ch4_seed_cambyses_001"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "miller_ocean_planet_time_dilation",
+      "title": "كوكب المحيط المتجمد وتمدد الزمن قرب الثقب الأسود",
+      "core_entities": [
+        "تمدد الزمن",
+        "كوكب المحيط",
+        "الثقب الأسود",
+        "سبع سنوات"
+      ],
+      "fingerprint": "ch5_seed_timedilation_001"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "dawn_morgue_shift_autopsy_diary",
+      "title": "نبطشية الفجر في المشرحة والدفتر الجلدي الأسود",
+      "core_entities": [
+        "نبطشية الفجر",
+        "المشرحة",
+        "الدفتر الجلدي",
+        "الساعة 3:14"
+      ],
+      "fingerprint": "ch6_seed_morgue_001"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "isabella_stewart_gardner_museum_heist_500m",
+      "title": "سرقة متحف بوسطن إيزابيلا ستيوارت غاردنر بنصف مليار دولار في 81 دقيقة",
+      "core_entities": [
+        "متحف بوسطن",
+        "إيزابيلا ستيوارت غاردنر",
+        "رامبرانت",
+        "81 دقيقة",
+        "نصف مليار دولار"
+      ],
+      "fingerprint": "ch7_seed_gardner_heist_001"
+    }
+  ]
+}

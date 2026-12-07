@@ -39,7 +39,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri
-          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools
 
       - name: Run Facebook Empire Production Engine V4.0
         env:
@@ -243,7 +243,7 @@ jobs:
         run: |
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/
+          git add state/ state/published_stories_ledger.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync smart director state & executive dashboard"
             git pull --rebase -X theirs origin main && git push origin main || true
