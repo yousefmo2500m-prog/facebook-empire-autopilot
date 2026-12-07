@@ -59,14 +59,14 @@ CHARACTER_VOICE_MODELS = {
     # 2. طاقم التمثيل الكامل للزوج الثاني: «بَـيـن الـعَـوالِـم» (مدرسة محيي أبو زيد / وعد برياس):
     "mohy_narrator": "6d4fb244195f4f81b43d057f0ee39ca7",           # 1. محيي أبو زيد Gold V3 (الراوي الحكواتي الأساسي)
     "mohy_basyouni": "3e499bb8443f4740a1a7febe46e9c63b",           # 1b. محيي بسيوني S3 Master
-    "young_hero": "afa3c3a6f58146f5945d85d90fa2fab6",              # 2. ماجد (الشاب المغامر الحماسي)
+    "young_hero": "afa3c3a6f58146f5945d85d90fa2fab6",              # 2. الشاب المغامر الحماسي (نوح)
     "hero": "afa3c3a6f58146f5945d85d90fa2fab6",
-    "mohsen_investigator": "5f68b4dc79d34ad3b355f8e7b726e9ac",     # 3. محسن (الصديق المحقق المتشكك)
-    "berya_entity": "d2b86a1cf2d94cb697f914f875f58781",            # 4. برياس (الجنية الخارقة صاحبة الوعد)
+    "mohsen_investigator": "f643b797ecc748929541542e05c0b4f5",     # 3. الصديق المحقق العصري (سلطان — نبرة قاهرية حديثة)
+    "berya_entity": "d2b86a1cf2d94cb697f914f875f58781",            # 4. البطلة الشابة (كهرمانة — نبرة حديثة ناعمة ومرفوعة)
     "female_lead": "d2b86a1cf2d94cb697f914f875f58781",
-    "nemour_wizard": "13f4b9f9d71d4779b25e5c5bf2793888",           # 5. نيمور / الساحر ناير
-    "sheikh_abdel_samad": "188f933ef23f43208d085351e2e8f4ad",      # 6. الشيخ عبد الصمد
-    "elder": "188f933ef23f43208d085351e2e8f4ad",
+    "nemour_wizard": "13f4b9f9d71d4779b25e5c5bf2793888",           # 5. الباحث الغامض
+    "sheikh_abdel_samad": "5d97bfa772364271bedb95cce52f71f7",      # 6. الخبير الأثري العصري (منصور — نبرة قاهرية مثقفة)
+    "elder": "5d97bfa772364271bedb95cce52f71f7",
     "el_hagga_mother": "90a7eb81be364eefb55eb840cb49c477",         # 7. الحاجة / الجدة
     "ancient_priest": "2241075e4dc643dd86f6a65bbc3b430f",          # 8. الكاهن الأثري (حارس الرصد والأبعاد)
     "entity": "2241075e4dc643dd86f6a65bbc3b430f",
@@ -355,30 +355,31 @@ def synthesize_character_speech(
     raise RuntimeError(f"تعذر توليد الصوت الرسمي للدور {role} ({ref_id})")
 
 
-# خريطة تغيير البصمة الصوتية وطبقات الرنين (Vocal Timbre & Formant Shift) لضمان استقلال الهوية الصوتية 100%
+# خريطة تغيير البصمة الصوتية وطبقات الرنين العصرية (Modern Urban Cairene Vocal Timbre & Formant Shift)
+# ترفع جميع الأصوات لطبقات شبابية قاهرية حديثة ومتحررة (بدون أي ثقل ريفي/بلدي) مع استقلال الهوية الصوتية 100%
 VOCAL_TIMBRE_IDENTITY_PROFILES = {
-    "atef_narrator": (1.158, 0.94, "equalizer=f=135:t=q:w=1.0:g=-4.8,equalizer=f=780:t=q:w=1.1:g=4.5,equalizer=f=3150:t=q:w=1.1:g=3.4"),
-    "narrator": (1.158, 0.94, "equalizer=f=135:t=q:w=1.0:g=-4.8,equalizer=f=780:t=q:w=1.1:g=4.5,equalizer=f=3150:t=q:w=1.1:g=3.4"),
-    "mohy_narrator": (0.835, 1.25, "equalizer=f=145:t=q:w=1.0:g=4.8,equalizer=f=980:t=q:w=1.2:g=-4.5,equalizer=f=2800:t=q:w=1.1:g=3.2"),
-    "mohy_basyouni": (0.835, 1.25, "equalizer=f=145:t=q:w=1.0:g=4.8,equalizer=f=980:t=q:w=1.2:g=-4.5,equalizer=f=2800:t=q:w=1.1:g=3.2"),
-    "mohsen_investigator": (0.845, 1.24, "equalizer=f=140:t=q:w=1.0:g=5.0,equalizer=f=1100:t=q:w=1.3:g=-4.5,equalizer=f=2700:t=q:w=1.1:g=3.0"),
-    "berya_entity": (1.095, 0.96, "equalizer=f=220:t=q:w=1.1:g=-3.2,equalizer=f=1250:t=q:w=1.2:g=3.4,equalizer=f=3850:t=q:w=1.1:g=3.6"),
-    "female_lead": (1.095, 0.96, "equalizer=f=220:t=q:w=1.1:g=-3.2,equalizer=f=1250:t=q:w=1.2:g=3.4,equalizer=f=3850:t=q:w=1.1:g=3.6"),
-    "young_hero": (1.155, 0.93, "equalizer=f=200:t=q:w=1.1:g=-3.8,equalizer=f=820:t=q:w=1.1:g=4.0,equalizer=f=3350:t=q:w=1.1:g=3.4"),
-    "hero": (1.155, 0.93, "equalizer=f=200:t=q:w=1.1:g=-3.8,equalizer=f=820:t=q:w=1.1:g=4.0,equalizer=f=3350:t=q:w=1.1:g=3.4"),
-    "sheikh_abdel_samad": (0.838, 1.24, "equalizer=f=130:t=q:w=1.0:g=5.2,equalizer=f=1020:t=q:w=1.3:g=-4.4,equalizer=f=2550:t=q:w=1.1:g=2.8"),
-    "elder": (0.838, 1.24, "equalizer=f=130:t=q:w=1.0:g=5.2,equalizer=f=1020:t=q:w=1.3:g=-4.4,equalizer=f=2550:t=q:w=1.1:g=2.8"),
-    "lost_epochs_narrator": (0.845, 1.22, "equalizer=f=155:t=q:w=1.0:g=4.8,equalizer=f=920:t=q:w=1.2:g=-4.2,equalizer=f=3000:t=q:w=1.1:g=3.0"),
-    "classified_narrator": (1.155, 0.94, "equalizer=f=140:t=q:w=1.0:g=-4.5,equalizer=f=820:t=q:w=1.1:g=4.2,equalizer=f=3100:t=q:w=1.1:g=3.5"),
-    "cosmic_narrator": (1.152, 0.94, "equalizer=f=185:t=q:w=1.1:g=-3.8,equalizer=f=790:t=q:w=1.1:g=4.0,equalizer=f=3450:t=q:w=1.1:g=3.6"),
+    "atef_narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_narrator": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_basyouni": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohsen_investigator": (1.148, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=640:t=q:w=1.3:g=-2.6,equalizer=f=1700:t=q:w=1.1:g=3.6,equalizer=f=4300:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "berya_entity": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "female_lead": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "young_hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "sheikh_abdel_samad": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "elder": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "lost_epochs_narrator": (1.118, 0.96, "equalizer=f=210:t=q:w=1.1:g=-4.4,equalizer=f=660:t=q:w=1.3:g=-2.6,equalizer=f=1750:t=q:w=1.1:g=3.6,equalizer=f=4400:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "classified_narrator": (1.168, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "cosmic_narrator": (1.158, 0.94, "equalizer=f=205:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=4.0,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
 }
 
 
 def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
-    تطبيق الماسترينج الإذاعي الدافئ + تغيير البصمة الصوتية (Vocal Timbre & Formant Shift) للأصوات المستنسخة:
+    تطبيق الماسترينج الإذاعي العصري + تغيير البصمة الصوتية (Modern Urban Vocal Timbre & Formant Shift):
     - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
-    - توحيد التردد الأساسي (`aresample=44100`) قبل تغيير طول الأحبال الصوتية والرنين (`asetrate` + `atempo` + `3-band Formant EQ`) لإنتاج هوية صوتية مستقلة 100%.
+    - توحيد التردد الأساسي (`aresample=44100`) ثم رفع طبقة الصوت (`asetrate` + `atempo`) مع تنقية الترددات المنخفضة (`highpass=f=95` + خفض `200Hz`) وتعزيز الوضوح العصري (`1800Hz` + `4500Hz` + `7500Hz`).
     - موازنة Loudness قياسية (`-15.5 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
@@ -386,16 +387,15 @@ def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
     if prof:
         p_ratio, t_ratio, eq_chain = prof
-        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=75,afftdn=nf=-26,{eq_chain},"
+        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=95,afftdn=nf=-26,{eq_chain},"
     else:
-        timbre_stage = "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=2.4,equalizer=f=3200:t=q:w=1.0:g=1.8,"
+        timbre_stage = "highpass=f=95,equalizer=f=210:t=q:w=1.1:g=-3.0,equalizer=f=3800:t=q:w=1.0:g=2.8,"
 
     filter_chain = (
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
         "areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-46dB,areverse,"
         f"{timbre_stage}"
-        "equalizer=f=5500:t=q:w=1.5:g=-2.2,"
-        "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
+        "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160,"
         "loudnorm=I=-15.5:TP=-1.5:LRA=8"
     )
     try:
