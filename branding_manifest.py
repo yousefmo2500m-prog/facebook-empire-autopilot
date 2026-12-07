@@ -42,22 +42,30 @@ MASTER_EMPIRE_CHANNELS = [
         "name": "بَـيـن الـعَـوالِـم",
         "lang": "ar",
         "reference_url": "https://www.facebook.com/lina.basyouni.3",
-        "tagline": "حكايات البيوت المهجورة • الأرض الملبوسة • دراما الواقع الغامض",
-        "bio": "قصص درامية واقعية من القرى والنجوع والبيوت المصرية القديمة بأداء تمثيلي متعدد الشخصيات وتصوير بشري واقعي 100%.",
+        "tagline": "دراما الواقع الغامض • شخصيات حية وحوارات متفاعلة • تشويق يتفوق على المرجع",
+        "bio": "فيلم درامي واقعي حي (Character-Driven Live-Action Dramatic Film) بشخصيات حاضرة تتكلم وتتفاعل وتتحرك داخل المشهد وحوارات مصرية طبيعية مشحونة بالمشاعر والتوتر (للشورتس والفيديوهات الطويلة) — ممنوع أسلوب اللقطات العشوائية (B-Roll) أو الكرتون نهائياً.",
         "voice_style": "mohy_multi_character_cast",
         "voice_model_id": "d2b86a1cf2d94cb697f914f875f58781",
         "voice_key_env": "FISH_KEY_2",
-        "visual_style": "100_percent_photorealistic_live_action_egyptian_humans_and_places_no_cartoon",
-        "theme": "egyptian_rural_paranormal_realistic_drama",
+        "directing_mode": "CHARACTER_DRIVEN_LIVE_ACTION_DRAMA_FILM",
+        "supported_formats": ["shorts_vertical_9_16", "longform_horizontal_16_9"],
+        "camera_blocking_rules": [
+            "Two-Shot dialogue framing showing speaking and reacting characters together",
+            "Over-The-Shoulder (OTS) and Shot-Reverse-Shot cuts during heated exchanges",
+            "Tight Reaction Close-Ups capturing fear, hesitation, and emotional tension",
+            "Continuous spatial and actor continuity across every shot (zero random B-Roll)"
+        ],
+        "visual_style": "100_percent_photorealistic_live_action_character_driven_egyptian_drama_film_no_broll_no_cartoon",
+        "theme": "character_driven_live_action_egyptian_paranormal_and_psychological_drama_film",
         "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1092",
         "page_id": "1566173123242332",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: سر الأرض الملبوسة ووعد برياس", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: ناير في النجع وبيوت الصعيد", "episodes_count": 30}
+            {"season_id": "S01", "title": "الموسم الأول: سر الأرض الملبوسة ووعد برياس (دراما حوارية واقعية)", "episodes_count": 30},
+            {"season_id": "S02", "title": "الموسم الثاني: ناير في النجع وبيوت الصعيد (أفلام قصيرة وطويلة)", "episodes_count": 30}
         ],
-        "partitions": ["الأرض الملبوسة ووعد برياس", "حكايات النجع والبيوت القديمة", "مواجهات الشيخ عبد الصمد"],
-        "playlists": ["ملحمة وعد برياس الكاملة (الأجزاء 1-15)", "سلسلة الأرض المهجورة في المنيا", "سلسلة حكايات محيي بسيوني الليلية"]
+        "partitions": ["دراما الأبواب المغلقة ووعد برياس", "حكايات النجع والبيوت القديمة التمثيلية", "مواجهات الشيخ عبد الصمد الحوارية"],
+        "playlists": ["ملحمة وعد برياس الدرامية الكاملة (الأجزاء 1-15)", "سلسلة أفلام بين العوالم الواقعية", "سلسلة ليالي الرعب الدرامي الحي"]
     },
     {
         "id": "fb_ch3_lost_epochs",
@@ -143,10 +151,12 @@ MASTER_EMPIRE_CHANNELS = [
         "lang": "ar",
         "reference_url": "https://www.facebook.com/daftar.rawi",
         "tagline": "روايات وقصص بكل أنواعها • واقعية وخيالية • دراما وتشويق",
-        "bio": "روايات وقصص مشوقة بكل أنواعها، واقعية وخيالية، بصوت روائي درامي متفاعل ينبض بالمشاعر والانفعال مع كل حدث.",
-        "voice_style": "kore_daftar_rawi",
+        "bio": "روايات وقصص مشوقة بكل أنواعها، واقعية وخيالية، بصوت راوٍ واحد ثابت الهوية 100% طوال الفيديو مع ارتفاع وتغير نبرة الصوت والانفعال الدرامي طبيعياً حسب الموقف (بدون تغيير الصوت نفسه).",
+        "voice_style": "kore_daftar_rawi_single_voice_dynamic_arc",
         "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
         "voice_key_env": "GEMINI_API_KEY_6",
+        "single_speaker_lock": True,
+        "dynamic_emotion_envelope": True,
         "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
         "theme": "novels_and_stories_real_and_fictional_all_genres",
         "zernio_key_var": "ZERNIO_KEY_6",
@@ -167,22 +177,24 @@ MASTER_EMPIRE_CHANNELS = [
         "name": "الـدَّلِـيـل الأَخِـيـر",
         "lang": "ar",
         "reference_url": "https://www.facebook.com/aldalil.alakhir",
-        "tagline": "ألغاز بوليسية بأسلوب المحقق كونان • تصوير واقعي حي 100% • اكتشف القاتل بنفسك",
-        "bio": "ألغاز بوليسية تفاعلية ذكية بأسلوب المحقق كونان ولكن بتصوير سينمائي واقعي حي 100% لأشخاص وأماكن حقيقية (ممنوع الكرتون نهائياً): ثلاثة مشتبه بهم، ثلاثة أدلة، وتحدي لكشف القاتل قبل نهاية الفيديو!",
-        "voice_style": "kore_eldalil_elakhir",
+        "tagline": "وثائقي تحقيقي مشوق • تحقيقات FBI وسرقات ضخمة • ألغاز تاريخية وجرائم غامضة",
+        "bio": "وثائقي تحقيقي مشوق وسينمائي داكن وواقعي (Dark Realistic Investigative Documentary): ألغاز تاريخية، جرائم معقدة، تحقيقات FBI، وسرقات ضخمة، بهوك صادم في أول 3 ثوانٍ للشورتس أو فصول تحقيقية مشوقة للفيديوهات الطويلة، مع مشاهد ملفات وأدلة وخرائط وإضاءة خافتة وواقعية تحقيقية 100% (ممنوع الكرتون أو الأنمي أو الرسومات الطفولية نهائياً).",
+        "voice_style": "kore_eldalil_elakhir_investigative_doc",
         "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
         "voice_key_env": "GEMINI_API_KEY_11",
-        "visual_style": "100_percent_photorealistic_live_action_detective_conan_mystery_no_cartoon",
-        "theme": "live_action_detective_conan_style_interactive_riddles_and_mysteries",
+        "directing_mode": "DARK_REALISTIC_INVESTIGATIVE_DOCUMENTARY",
+        "supported_formats": ["shorts_vertical_9_16", "longform_horizontal_16_9"],
+        "visual_style": "100_percent_dark_realistic_investigative_documentary_fbi_files_forensic_evidence_maps_low_key_no_cartoon",
+        "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
         "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "aldalil_alakhir_account",
         "page_id": "aldalil_alakhir_page",
         "seasons": [
-            {"season_id": "S01", "title": "الموسم الأول: ألغاز الغرفة المغلقة بأسلوب المحقق كونان (تصوير واقعي حي 100%)", "episodes_count": 30},
-            {"season_id": "S02", "title": "الموسم الثاني: تحدي الـ 50 ثانية لكشف الجاني بالمنطق الجنائي", "episodes_count": 30}
+            {"season_id": "S01", "title": "الموسم الأول: تحقيقات الـ FBI السرية وأكبر السرقات في التاريخ", "episodes_count": 30},
+            {"season_id": "S02", "title": "الموسم الثاني: ملفات الجرائم المستحيلة والألغاز التاريخية المحظورة", "episodes_count": 30}
         ],
-        "partitions": ["جرائم الغرفة المغلقة الواقعية", "تحدي الـ 3 مشتبه بهم", "ألغاز الخدع الفيزيائية والسموم"],
-        "playlists": ["سلسلة ألغاز المحقق التفاعلية بتصوير واقعي (حلقات 1-30)", "سلسلة اكتشف القاتل في 60 ثانية", "سلسلة أذكى الخدع البوليسية"]
+        "partitions": ["تحقيقات FBI والسرقات الكبرى", "ملفات الجرائم والأدلة الجنائية", "ألغاز تاريخية ووثائق سرية"],
+        "playlists": ["سلسلة سرقة متحف بوسطن وأعظم السرقات (حلقات 1-30)", "سلسلة ملفات الـ FBI المفتوحة", "سلسلة الدليل الأخير الوثائقية"]
     },
 
     # ==================== القنوات الإنجليزية (5 قنوات High-RPM Tier-1) ====================

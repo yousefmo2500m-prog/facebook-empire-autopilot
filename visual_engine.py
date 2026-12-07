@@ -69,7 +69,17 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
         base = re.sub(re.escape(bad), "", base, flags=re.IGNORECASE)
 
     low = base.lower()
-    if any(k in low for k in ("black hole", "galaxy", "event horizon", "cosmos", "nebula", "wormhole", "spacecraft", "astrophysics", "m87")):
+    if any(k in low for k in ("fbi", "forensic", "evidence", "heist", "crime scene", "dossier", "investigative", "vault", "scalpel", "vhs", "blueprint", "map", "police", "museum")):
+        prefix = (
+            "RAW 35mm Netflix true-crime investigative documentary cinematography shot on ARRI Alexa, "
+            "dark low-key chiaroscuro tungsten lighting, authentic forensic crime scene evidence, classified FBI dossiers, maps, and real archival realism, "
+        )
+    elif any(k in low for k in ("two-shot", "over-the-shoulder", "shot-reverse-shot", "reaction close-up", "cellar door", "crowbar", "headshawl", "turban", "maged", "egyptian mother")):
+        prefix = (
+            "RAW 35mm ARRI Alexa live-action Egyptian drama film shot, consistent real human actors in continuous dramatic scene blocking "
+            "(Two-Shot, Over-The-Shoulder, Shot-Reverse-Shot, Reaction Close-Up), natural skin pores, expressive emotional faces, warm oil lantern chiaroscuro, "
+        )
+    elif any(k in low for k in ("black hole", "galaxy", "event horizon", "cosmos", "nebula", "wormhole", "spacecraft", "astrophysics", "m87")):
         prefix = (
             "IMAX 70mm photorealistic sci-fi documentary cinema shot, Interstellar movie visual fidelity, "
             "deep cosmic scale, ultra-realistic relativistic light bending and accretion disk plasma glow, "
