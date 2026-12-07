@@ -342,7 +342,7 @@ def synthesize_character_speech(
                     if r.status_code == 200 and len(r.content) > 3000:
                         out_mp3.write_bytes(r.content)
                         print(f"[✓] Official S3 Voice ({role} -> {ref_id[:8]}.. / {fish_model}) generated ({len(r.content) // 1024} KB)")
-                        _apply_studio_mastering(out_mp3)
+                        _apply_studio_mastering(out_mp3, role=role)
                         if role in ("entity", "ancient_priest"):
                             _apply_tomb_reverb_fx(out_mp3)
                         return out_mp3
@@ -355,24 +355,48 @@ def synthesize_character_speech(
     raise RuntimeError(f"تعذر توليد الصوت الرسمي للدور {role} ({ref_id})")
 
 
-def _apply_studio_mastering(mp3_path: Path):
+# خريطة تغيير البصمة الصوتية وطبقات الرنين (Vocal Timbre & Formant Shift) لضمان استقلال الهوية الصوتية 100%
+VOCAL_TIMBRE_IDENTITY_PROFILES = {
+    "atef_narrator": (0.918, 1.15, "equalizer=f=155:t=q:w=1.1:g=3.8,equalizer=f=980:t=q:w=1.3:g=-3.6,equalizer=f=2950:t=q:w=1.1:g=2.6"),
+    "narrator": (0.918, 1.15, "equalizer=f=155:t=q:w=1.1:g=3.8,equalizer=f=980:t=q:w=1.3:g=-3.6,equalizer=f=2950:t=q:w=1.1:g=2.6"),
+    "mohy_narrator": (1.078, 1.03, "equalizer=f=195:t=q:w=1.2:g=-2.8,equalizer=f=740:t=q:w=1.2:g=3.2,equalizer=f=3150:t=q:w=1.1:g=2.8"),
+    "mohy_basyouni": (1.078, 1.03, "equalizer=f=195:t=q:w=1.2:g=-2.8,equalizer=f=740:t=q:w=1.2:g=3.2,equalizer=f=3150:t=q:w=1.1:g=2.8"),
+    "mohsen_investigator": (0.912, 1.18, "equalizer=f=145:t=q:w=1.0:g=4.2,equalizer=f=1150:t=q:w=1.4:g=-3.8,equalizer=f=2750:t=q:w=1.1:g=2.4"),
+    "berya_entity": (0.938, 1.15, "equalizer=f=225:t=q:w=1.1:g=3.4,equalizer=f=1350:t=q:w=1.3:g=-3.2,equalizer=f=3500:t=q:w=1.2:g=2.8"),
+    "female_lead": (0.938, 1.15, "equalizer=f=225:t=q:w=1.1:g=3.4,equalizer=f=1350:t=q:w=1.3:g=-3.2,equalizer=f=3500:t=q:w=1.2:g=2.8"),
+    "young_hero": (1.085, 1.02, "equalizer=f=210:t=q:w=1.2:g=-2.4,equalizer=f=820:t=q:w=1.2:g=3.0,equalizer=f=3300:t=q:w=1.1:g=2.6"),
+    "hero": (1.085, 1.02, "equalizer=f=210:t=q:w=1.2:g=-2.4,equalizer=f=820:t=q:w=1.2:g=3.0,equalizer=f=3300:t=q:w=1.1:g=2.6"),
+    "sheikh_abdel_samad": (0.902, 1.18, "equalizer=f=135:t=q:w=1.0:g=4.5,equalizer=f=1050:t=q:w=1.3:g=-3.5,equalizer=f=2600:t=q:w=1.2:g=2.2"),
+    "elder": (0.902, 1.18, "equalizer=f=135:t=q:w=1.0:g=4.5,equalizer=f=1050:t=q:w=1.3:g=-3.5,equalizer=f=2600:t=q:w=1.2:g=2.2"),
+    "lost_epochs_narrator": (0.928, 1.14, "equalizer=f=175:t=q:w=1.1:g=3.5,equalizer=f=920:t=q:w=1.3:g=-3.2,equalizer=f=3100:t=q:w=1.1:g=2.5"),
+    "classified_narrator": (0.914, 1.16, "equalizer=f=150:t=q:w=1.0:g=4.0,equalizer=f=1080:t=q:w=1.3:g=-3.6,equalizer=f=2850:t=q:w=1.1:g=2.7"),
+    "cosmic_narrator": (1.068, 1.03, "equalizer=f=200:t=q:w=1.1:g=-2.0,equalizer=f=780:t=q:w=1.2:g=2.8,equalizer=f=3450:t=q:w=1.1:g=3.0"),
+}
+
+
+def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
-    تطبيق الماسترينج الإذاعي الدافئ المعتمد في الدستور + مهارة `/edit` لقص الصمت الميت من الأطراف:
-    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`) لضمان إيقاع سريع بدون نفس ضائع.
-    - تعزيز الدفء الرخيم (220Hz +2.4dB) والحضور البشري (3200Hz +1.8dB) وتنعيم الحدة (5500Hz -2.2dB).
-    - موازنة Loudness قياسية (`-16 LUFS`).
+    تطبيق الماسترينج الإذاعي الدافئ + تغيير البصمة الصوتية (Vocal Timbre & Formant Shift) للأصوات المستنسخة:
+    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
+    - تغيير طول الأحبال الصوتية والرنين (`asetrate` + `atempo` + `3-band Formant EQ`) لإنتاج هوية صوتية مستقلة 100%.
+    - موازنة Loudness قياسية (`-15.5 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
+    prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
+    if prof:
+        p_ratio, t_ratio, eq_chain = prof
+        timbre_stage = f"asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=75,afftdn=nf=-26,{eq_chain},"
+    else:
+        timbre_stage = "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=2.4,equalizer=f=3200:t=q:w=1.0:g=1.8,"
+
     filter_chain = (
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
         "areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-46dB,areverse,"
-        "highpass=f=75,"
-        "equalizer=f=220:t=q:w=1.0:g=2.4,"
-        "equalizer=f=3200:t=q:w=1.0:g=1.8,"
+        f"{timbre_stage}"
         "equalizer=f=5500:t=q:w=1.5:g=-2.2,"
         "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
-        "loudnorm=I=-16:TP=-1.5:LRA=9"
+        "loudnorm=I=-15.5:TP=-1.5:LRA=8"
     )
     try:
         subprocess.run([
