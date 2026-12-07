@@ -652,13 +652,32 @@ def synthesize_story_scenes_audio(
             role = raw_role if raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
 
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"
-        synthesize_character_speech(
-            text=line_text,
-            out_mp3=line_mp3,
-            role=role,
-            lang=lang,
-            call_idx=idx
-        )
+        segs = sc.get("segments")
+        if isinstance(segs, list) and len(segs) > 1:
+            part_files = []
+            for s_i, (seg_role, seg_txt) in enumerate(segs):
+                pf = work_dir / f"_vpart_{idx:02d}_{s_i}_{seg_role}.mp3"
+                synthesize_character_speech(
+                    text=seg_txt,
+                    out_mp3=pf,
+                    role=seg_role if seg_role in CHARACTER_VOICE_MODELS else role,
+                    lang=lang,
+                    call_idx=idx * 10 + s_i
+                )
+                part_files.append(pf)
+            subprocess.run([
+                ffmpeg_bin, "-y", "-i", str(part_files[0]), "-i", str(part_files[1]),
+                "-filter_complex", "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[a0];[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay=40|40[a1];[a0][a1]concat=n=2:v=0:a=1[aout]",
+                "-map", "[aout]", "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            synthesize_character_speech(
+                text=line_text,
+                out_mp3=line_mp3,
+                role=role,
+                lang=lang,
+                call_idx=idx
+            )
         dur = _get_mp3_duration(line_mp3)
         extra_pause = pause_sec if idx < len(scenes) - 1 else 0.0
         sc["audio_duration"] = round(dur + extra_pause, 3)

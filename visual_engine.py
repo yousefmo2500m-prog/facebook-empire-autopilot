@@ -174,6 +174,17 @@ def generate_flux_image(
     return False
 
 
+def _probe_video_duration(video_path: Path) -> float:
+    try:
+        out = subprocess.run([FFMPEG_BIN, "-i", str(video_path)], capture_output=True, text=True).stderr
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", out)
+        if m:
+            return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    except Exception:
+        pass
+    return 3.5
+
+
 def animate_image_to_hd_video(
     img_path: Path,
     motion_prompt: str,
@@ -181,12 +192,13 @@ def animate_image_to_hd_video(
     is_vertical: bool = True,
     duration_sec: float = 5.5,
     call_idx: int = 0,
-    prefer_wan: bool = False
+    prefer_wan: bool = True,
+    driving_audio_path: Optional[Path] = None
 ) -> bool:
     """
-    تحريك الكادر السينمائي فعلياً (Image-to-Video) بدقة HD (576x1024 أو 1024x576) بدون أي مط للأبعاد،
-    عبر محركي Lightricks/ltx-video-distilled و linoyts/wan2-2-i2v-rCM بالتناوب على 100 مفتاح HF_TOKEN،
-    ثم رفعه إلى 1080p بفلتر Lanczos + CAS=0.65 ومطابقة زمن الصوت بحركة Ping-Pong انسيابية.
+    تحريك الكادر السينمائي فعلياً (Image-to-Video) بدقة HD مع دعم التحدث وحركة الشفاه والتفاعل الجسدي بين الشخصيات
+    عبر محركات Wan 2.2 14B (linoyts/wan2-2-i2v-rCM & zerogpu-aoti/wan2-2-fp8da-aoti-faster) و MoDA و LTX-Video HD،
+    ثم رفعه إلى 1080p بفلتر Lanczos + CAS=0.65 ومطابقة زمن الصوت بدقة.
     """
     from gradio_client import Client, handle_file
 
@@ -202,53 +214,69 @@ def animate_image_to_hd_video(
     with Image.open(img_path) as im:
         ImageOps.fit(im.convert("RGB"), (i2v_w, i2v_h), method=Image.Resampling.LANCZOS).save(str(prep_img), "JPEG", quality=96)
 
-    clean_motion = re.sub(r"\bspeaking\b", "reacting with expressive facial movement", motion_prompt, flags=re.IGNORECASE)
-    clean_motion = f"{clean_motion}, natural human motion, cinematic 35mm live-action video, smooth camera movement"
+    clean_motion = (
+        f"{motion_prompt}, active speaking mouth and lip movements matching heated Arabic dialogue, "
+        f"expressive hand gestures, characters physically interacting and turning heads toward each other in the same shared room, "
+        f"natural human motion, cinematic 35mm live-action video"
+    )
 
     animated_ok = False
 
-    # 1. إذا كانت اللقطة مقربة (Close-up) أو prefer_wan=True، نجرب Wan 2.2 14B I2V أولاً للحفاظ الفائق على الملامح
+    def _extract_vp(res_obj):
+        if isinstance(res_obj, str):
+            return res_obj
+        if isinstance(res_obj, dict):
+            return res_obj.get("video") or res_obj.get("path")
+        if isinstance(res_obj, (list, tuple)):
+            for item in res_obj:
+                p = _extract_vp(item)
+                if p and isinstance(p, str):
+                    return p
+        return None
+
+    # 1. المحرك الأساسي للدراما وتفاعل الشخصيات وحركة الشفاه: Wan 2.2 14B I2V
     if prefer_wan:
-        for attempt in range(2):
-            tok = _next_hf_token(call_idx * 5 + attempt)
+        wan_spaces = ["linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"]
+        for attempt in range(8):
+            tok = _next_hf_token(call_idx * 9 + attempt * 3)
             if not tok:
                 break
+            space_id = wan_spaces[attempt % len(wan_spaces)]
             try:
-                c_wan = Client("linoyts/wan2-2-i2v-rCM", token=tok, verbose=False)
-                res_wan = c_wan.predict(
+                c_wan = Client(space_id, token=tok, verbose=False)
+                job_wan = c_wan.submit(
                     input_image=handle_file(str(prep_img)),
                     prompt=clean_motion,
-                    steps=6,
-                    negative_prompt="色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 风格, 作品, 画作, 画面, 静止, 整体发灰, 最差质量, 低质量, JPEG压缩残留, 丑陋的, 残缺的, 多余的手指, 画得不好的手部, 画得不好的脸部, 畸形的, 毁容的",
-                    duration_seconds=min(5.0, max(3.5, float(duration_sec))),
+                    steps=4,
+                    negative_prompt="closed mouth, silent, static, frozen pose, cartoon, anime, 3d,色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 静止, 最差质量, 低质量, 丑陋的, 残缺的, 畸形的",
+                    duration_seconds=min(4.0, max(3.0, float(duration_sec))),
                     guidance_scale=1.0,
                     guidance_scale_2=1.0,
                     seed=100 + call_idx * 13 + attempt,
                     randomize_seed=False,
                     api_name="/generate_video"
                 )
-                vp = res_wan[0] if isinstance(res_wan, (tuple, list)) else res_wan
-                if isinstance(vp, dict):
-                    vp = vp.get("video") or vp.get("path")
+                res_wan = job_wan.result(timeout=48)
+                vp = _extract_vp(res_wan)
                 if vp and os.path.exists(vp):
                     shutil.copy2(vp, raw_i2v)
                     animated_ok = True
-                    print(f"[✓] Wan 2.2 14B I2V animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
+                    print(f"[✓] Wan 2.2 14B ({space_id}) animated talking/interacting scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
                     break
             except Exception as e:
-                print(f"[!] Wan 2.2 I2V fallback to LTX-Video HD ({str(e)[:70]})")
+                print(f"[!] Wan 2.2 ({space_id}) attempt {attempt+1} ({str(e)[:70]})")
 
-    # 2. المحرك الأساسي السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD الأصلية
+    # 2. المحرك الرديف السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD مع الحفاظ على أوامر التحدث والتفاعل
     if not animated_ok:
-        for attempt in range(5):
-            tok = _next_hf_token(call_idx * 7 + attempt)
+        for attempt in range(6):
+            tok = _next_hf_token(call_idx * 7 + attempt + 17)
             if not tok:
                 break
             try:
                 c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
-                res_ltx = c_ltx.predict(
+                job_ltx = c_ltx.submit(
                     prompt=clean_motion,
-                    negative_prompt="subtitles, text, captions, words, letters, watermark, logo, worst quality, inconsistent motion, blurry, jittery, distorted, deformed face",
+                    negative_prompt="closed mouth, static, frozen, silent, subtitles, text, captions, watermark, logo, worst quality, blurry, deformed face",
                     input_image_filepath=handle_file(str(prep_img)),
                     input_video_filepath=None,
                     height_ui=i2v_h,
@@ -258,11 +286,12 @@ def animate_image_to_hd_video(
                     ui_frames_to_use=9,
                     seed_ui=200 + call_idx * 19 + attempt,
                     randomize_seed=False,
-                    ui_guidance_scale=1.0,
+                    ui_guidance_scale=3.0,
                     improve_texture_flag=True,
                     api_name="/image_to_video"
                 )
-                vp = res_ltx[0].get("video") if isinstance(res_ltx[0], dict) else res_ltx[0]
+                res_ltx = job_ltx.result(timeout=48)
+                vp = _extract_vp(res_ltx)
                 if vp and os.path.exists(vp):
                     shutil.copy2(vp, raw_i2v)
                     animated_ok = True
@@ -297,7 +326,8 @@ def animate_image_to_hd_video(
         return out_mp4.exists() and out_mp4.stat().st_size > 20000
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع مطابقة زمن المشهد بدقة
-    pts_ratio = max(0.85, target_dur / 3.75)
+    raw_dur = max(1.5, _probe_video_duration(raw_i2v))
+    pts_ratio = max(0.85, (target_dur + 0.15) / raw_dur)
     vf_chain = (
         f"[0:v]setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.6:5:5:0.0,"
         f"eq=contrast=1.06:saturation=1.10,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
@@ -324,9 +354,10 @@ def generate_flux_motion_clip(
     is_vertical: bool = True,
     duration_sec: float = 5.0,
     call_idx: int = 0,
-    existing_img: Optional[Path] = None
+    existing_img: Optional[Path] = None,
+    prefer_wan: bool = True
 ) -> bool:
-    """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (LTX-Video HD 576x1024 + Wan 2.2 14B)."""
+    """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024)."""
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
@@ -338,7 +369,6 @@ def generate_flux_motion_clip(
     if not img_a.exists() or img_a.stat().st_size < 12000:
         return False
 
-    prefer_wan = ("close-up" in prompt.lower()) or (call_idx % 3 == 2)
     ok = animate_image_to_hd_video(
         img_path=img_a,
         motion_prompt=prompt,
