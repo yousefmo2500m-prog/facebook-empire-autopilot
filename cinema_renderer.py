@@ -540,12 +540,12 @@ def render_v14_glassmorphic_master_reel(
             sfx_src = _select_unique_pro_sfx(cue, used_sfx, idx) or (PRO_SFX_DIR / "heartbeat_pounding.mp3")
 
         sfx_seg = work_dir / f"v14_sfx_seg_{idx:02d}.mp3"
-        fade_out_st = max(0.2, dur - 0.30)
         af_sfx = (
-            f"aloop=loop=-1:size=264600,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,"
-            "equalizer=f=2200:t=q:w=1.0:g=-6.5,"
-            f"afade=t=in:st=0:d=0.14,afade=t=out:st={fade_out_st:.3f}:d=0.30,"
-            "volume=0.58,"
+            f"atrim=0:{min(dur, 1.8):.3f},asetpts=PTS-STARTPTS,"
+            "highpass=f=45,lowpass=f=850,afftdn=nf=-28,"
+            "afade=t=in:st=0:d=0.10,afade=t=out:st=1.0:d=0.75,"
+            f"apad=whole_dur={dur:.3f},"
+            "volume=0.12,"
             "aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo"
         )
         subprocess.run([
@@ -564,22 +564,19 @@ def render_v14_glassmorphic_master_reel(
         "-c:a", "libmp3lame", "-b:a", "192k", str(full_sfx)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    drone_wav = SFX_DIR / "tension_drone.wav"
     master_audio = work_dir / "v14_master_audio.mp3"
     fc_audio = (
         "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
-        "highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,"
-        "acompressor=threshold=-16dB:ratio=2.6:attack=6:release=100:makeup=3.0dB,volume=1.68[v];"
-        "[1:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.22[sfx];"
-        "[2:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,aloop=loop=-1:size=441000,volume=0.05[dr];"
-        "[v][sfx][dr]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
+        "highpass=f=75,afftdn=nf=-28,equalizer=f=3000:t=q:w=1.2:g=2.4,"
+        "acompressor=threshold=-16dB:ratio=2.4:attack=8:release=120:makeup=2.2dB,volume=1.55[v];"
+        "[1:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.08[sfx];"
+        "[v][sfx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
         "alimiter=limit=0.95:attack=5:release=50[aout]"
     )
     subprocess.run([
         FFMPEG_BIN, "-y",
         "-i", str(audio_path),
         "-i", str(full_sfx),
-        "-i", str(drone_wav),
         "-filter_complex", fc_audio,
         "-map", "[aout]",
         "-t", f"{vid_dur:.3f}",
