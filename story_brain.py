@@ -439,6 +439,31 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     c_slug = channel_info.get("slug", "")
     ledger = _load_story_ledger()
     topic_key, assigned_unique_topic = _pick_next_unused_topic(channel_info, attempt_offset=call_idx)
+    # فحص أوامر المالك المباشرة القادمة من موقع التحكم على Vercel (state/ceo_orders.json)
+    try:
+        ceo_path = Path(__file__).resolve().parent / "state" / "ceo_orders.json"
+        if ceo_path.exists():
+            ceo_data = json.loads(ceo_path.read_text(encoding="utf-8"))
+            orders = ceo_data.get("pending_orders", [])
+            for ord_item in orders:
+                target_p = str(ord_item.get("pair_id", "all"))
+                target_c = str(ord_item.get("channel_id", "all"))
+                if not ord_item.get("executed") and (
+                    target_p == "all"
+                    or target_p == str(channel_info.get("pair_id"))
+                    or target_c == channel_info.get("id")
+                    or target_c == c_slug
+                ):
+                    custom_directive = str(ord_item.get("directive", "")).strip()
+                    if custom_directive:
+                        assigned_unique_topic = f"[أمر مباشر من رئيس مجلس الإدارة]: {custom_directive}"
+                        topic_key = f"ceo_order_{int(time.time())}"
+                        ord_item["executed"] = True
+                        ceo_path.write_text(json.dumps(ceo_data, ensure_ascii=False, indent=2), encoding="utf-8")
+                        print(f"   👑 [CEO DIRECT ORDER APPLIED] {assigned_unique_topic}")
+                        break
+    except Exception:
+        pass
     forbidden_past_titles = [e.get("title", "") for e in ledger.get("published_stories", []) if e.get("title")]
     forbidden_str = " | ".join(forbidden_past_titles[-20:]) if forbidden_past_titles else "لا يوجد"
     c_id = channel_info.get("id", "")
