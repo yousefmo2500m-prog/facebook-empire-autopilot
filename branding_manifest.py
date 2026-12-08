@@ -295,7 +295,10 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "fb_ch11_storytellers_ledger_en",
         "fb_page_name": "دفتر راوي",
         "youtube_channel_id": "UCqvfe94d1DRzi-sUJ8hw-CA",
-        "youtube_handle": "@daftarrawi"
+        "youtube_handle": "@daftarrawi",
+        "tiktok_account_id": "6b0109d545f3a06044979b84",
+        "tiktok_username": "@daftarrawi",
+        "tiktok_zernio_key_env": "CH1_TIKTOK_ZERNIO_KEY"
     },
     {
         "id": "ch7_aldalil_alakhir",
@@ -347,7 +350,10 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "fb_ch12_the_final_clue_en",
         "fb_page_name": "الدليل الأخير",
         "youtube_channel_id": "UCDfm3uIqu4I2l73tzcEGOfg",
-        "youtube_handle": "@eldalilelakhir"
+        "youtube_handle": "@eldalilelakhir",
+        "tiktok_account_id": "6b010a62a3ec26568132acb5",
+        "tiktok_username": "@eldalilelakheer",
+        "tiktok_zernio_key_env": "CH2_TIKTOK_ZERNIO_KEY"
     },
     {
         "id": "fb_ch6_mythic_vault_en",
@@ -599,7 +605,10 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_slug": "ch6_daftar_rawi",
         "fb_page_name": "Velvet Tales",
         "youtube_channel_id": "UCEWuB_e71JFYPVXzWbvZfVw",
-        "youtube_handle": "@velvettalesclub"
+        "youtube_handle": "@velvettalesclub",
+        "tiktok_account_id": "6b010e0906a30b0ea8c82957",
+        "tiktok_username": "@velvettalesclub",
+        "tiktok_zernio_key_env": "CH3_TIKTOK_ZERNIO_KEY"
     },
     {
         "id": "fb_ch12_the_final_clue_en",
@@ -649,6 +658,9 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_slug": "ch7_aldalil_alakhir",
         "fb_page_name": "Mindlock",
         "youtube_channel_id": "UCHTZVuCmJOPGzGBGV9Jlx_g",
-        "youtube_handle": "@mindlockcases"
+        "youtube_handle": "@mindlockcases",
+        "tiktok_account_id": "6b010d8569dec8bf7030cd4a",
+        "tiktok_username": "@mindlockcases",
+        "tiktok_zernio_key_env": "CH4_TIKTOK_ZERNIO_KEY"
     }
 ]

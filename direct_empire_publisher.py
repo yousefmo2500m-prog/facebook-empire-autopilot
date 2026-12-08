@@ -15,6 +15,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import _env_loader
 
 from channels_config import PUBLISHING_FROZEN
 from facebook_direct_publisher import (
@@ -30,6 +31,8 @@ from tiktok_direct_publisher import (
     publish_video_direct_to_tiktok,
     refresh_tiktok_token
 )
+from publisher_zernio import upload_file_to_zernio
+import requests
 
 def publish_empire_content_direct(
     channel_info: Dict[str, Any],
@@ -89,10 +92,14 @@ def publish_empire_content_direct(
         }
 
         # 3. فحص تيك توك
-        tiktok_token = os.getenv("TIKTOK_ACCESS_TOKEN")
+        tt_acc_id = channel_info.get("tiktok_account_id")
+        tt_zkey = os.getenv(channel_info.get("tiktok_zernio_key_env", ""))
+        tiktok_token = os.getenv("TIKTOK_ACCESS_TOKEN") or (tt_acc_id and tt_zkey)
         results["platforms"]["tiktok"] = {
             "status": "ready_frozen",
             "has_token": bool(tiktok_token),
+            "account_id": tt_acc_id,
+            "username": channel_info.get("tiktok_username"),
             "target": "TikTok Video"
         }
 
@@ -162,11 +169,30 @@ def publish_empire_content_direct(
     except Exception as e:
         results["platforms"]["youtube"] = {"status": "error", "error": str(e)}
 
-    # 3. تيك توك المباشر (TikTok Content Posting API v2)
-    if not is_long_video: # تيك توك مخصص للشورتس والريلز
+    # 3. تيك توك (مخصص للشورتس والريلز عبر الحسابات المربوطة أو TikTok API المباشر)
+    if not is_long_video:
         try:
+            tt_acc_id = channel_info.get("tiktok_account_id")
+            tt_zkey_env = channel_info.get("tiktok_zernio_key_env", "")
+            tt_zkey = os.getenv(tt_zkey_env) if tt_zkey_env else None
             tt_token = os.getenv("TIKTOK_ACCESS_TOKEN")
-            if tt_token:
+
+            if tt_acc_id and tt_zkey:
+                pub_url = upload_file_to_zernio(video_path, tt_zkey, content_type="video/mp4")
+                post_payload = {
+                    "content": f"{title}\n{' '.join(['#' + t.strip('#') for t in tags[:5]])}",
+                    "mediaItems": [{"type": "video", "url": pub_url}],
+                    "platforms": [{"platform": "tiktok", "accountId": tt_acc_id}],
+                    "publishNow": True
+                }
+                r_tt = requests.post(
+                    "https://zernio.com/api/v1/posts",
+                    headers={"Authorization": f"Bearer {tt_zkey}", "Content-Type": "application/json"},
+                    json=post_payload,
+                    timeout=45
+                )
+                results["platforms"]["tiktok"] = r_tt.json() if r_tt.status_code in (200, 201) else {"status": "error", "code": r_tt.status_code, "text": r_tt.text[:200]}
+            elif tt_token:
                 res_tt = publish_video_direct_to_tiktok(
                     video_path=video_path,
                     title=f"{title}\n{' '.join(['#' + t.strip('#') for t in tags[:5]])}",
@@ -174,7 +200,7 @@ def publish_empire_content_direct(
                 )
                 results["platforms"]["tiktok"] = res_tt
             else:
-                results["platforms"]["tiktok"] = {"status": "skipped", "reason": "Missing TikTok Access Token"}
+                results["platforms"]["tiktok"] = {"status": "skipped", "reason": "No TikTok account bound for this channel"}
         except Exception as e:
             results["platforms"]["tiktok"] = {"status": "error", "error": str(e)}
 
