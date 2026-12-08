@@ -93,6 +93,24 @@
         "نصف مليار دولار"
       ],
       "fingerprint": "ch7_seed_gardner_heist_001"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "babylon_hanging_gardens_secret_tunnel",
+      "title": "النفق الذي سرقه نبوخذنصر: اللوحة التي تبتلع الضوء",
+      "core_entities": [
+        "النفق",
+        "الذي",
+        "سرقه",
+        "نبوخذنصر",
+        "اللوحه",
+        "التي",
+        "تبتلع",
+        "الضوء"
+      ],
+      "fingerprint": "5ff4fd00639f519b",
+      "created_at": "2026-12-08T17:37:06Z"
     }
   ]
 }
