@@ -193,7 +193,19 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
             ]
         first_comm = pinned
 
-        # النشر المباشر الموحد لفيسبوك، يوتيوب، وتيك توك بدون أي وسيط خارجي
+        # توليد وفحص الـ 3 صور مصغرة المتنافسة (Variant A, B, C) من أول 30 ثانية في الفيديو واختيار الأعلى تبايناً ووضوحاً
+        best_thumb_path = None
+        ab_candidates = []
+        try:
+            from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
+            pkg_bundle = story.get("packaging_bundle") or {}
+            ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir)
+            if ab_candidates:
+                best_thumb_path = Path(ab_candidates[0]["thumbnail_path"])
+        except Exception as e:
+            print(f"[!] A/B/C Thumbnail Lab warning: {e}")
+
+        # النشر والجدولة الموحدة لفيسبوك، يوتيوب، وتيك توك بدون أي وسيط خارجي
         pub_result = publish_empire_content_direct(
             channel_info=channel,
             video_path=out_mp4,
@@ -201,9 +213,17 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
             description=caption,
             tags=tags,
             is_long_video=False,
+            thumbnail_path=best_thumb_path,
             first_comment=first_comm,
             youtube_seo_description=yt_seo_desc
         )
+
+        try:
+            from packaging_council import register_ab_experiment
+            yt_vid_id = ((pub_result or {}).get("platforms", {}).get("youtube") or {}).get("video_id")
+            register_ab_experiment(channel, yt_vid_id, story.get("packaging_bundle") or {}, ab_candidates)
+        except Exception:
+            pass
 
     return {
         "channel": ch_name,

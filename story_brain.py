@@ -373,11 +373,29 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
                 continue
     return None
 
-def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] = None, topic_key: str = "", topic_desc: str = "") -> Dict[str, Any]:
+def _finalize_story(
+    res: Dict[str, Any],
+    channel_info: Optional[Dict[str, Any]] = None,
+    topic_key: str = "",
+    topic_desc: str = "",
+    packaging_bundle: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     if not res:
         return res
     lang = (channel_info or {}).get("lang", "ar")
     scenes = res.get("scenes") or []
+
+    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة (Packaging-First Lock + First-30s Visual Match)
+    if packaging_bundle:
+        res["packaging_bundle"] = packaging_bundle
+        if packaging_bundle.get("winner_title"):
+            res["hook_title"] = packaging_bundle["winner_title"]
+        if scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
+            sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
+            thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
+            if thumb_vp and thumb_vp[:35] not in sc0_vp:
+                scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
+
     # 2026 Guide Rule (Sec 7 & 12): Justify the Like/Subscribe with value & promise + Open Two-Side Debate Question (Zero Engagement Bait)
     if len(scenes) >= 3:
         pre_climax_sc = scenes[-2]
@@ -402,7 +420,8 @@ def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] 
     try:
         from youtube_intelligence import enforce_viral_hook_and_title, generate_video_chapters
         is_ar = any("\u0600" <= c <= "\u06FF" for c in str(res.get("hook_title", "")))
-        res = enforce_viral_hook_and_title(res, lang="ar" if is_ar else "en")
+        if not packaging_bundle:
+            res = enforce_viral_hook_and_title(res, lang="ar" if is_ar else "en")
         if "scenes" in res and res["scenes"]:
             res["chapters"] = generate_video_chapters(res["scenes"], is_ar=is_ar)
     except Exception:
@@ -478,11 +497,47 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 - السرد بالكامل بصوت راوٍ واحد ثابت الهوية الصوتية 100% طوال الفيديو (بدون تغيير الصوت نفسه)، مع ارتفاع وتغير نبرة الصوت والانفعال الدرامي طبيعياً حسب الموقف والحدث.
 """
 
+    # الخطوة (0): تشغيل مجلس التحكيم والتحليل العميق للعناوين والصور المصغرة أولاً قبل كتابة الفيديو (Packaging-First Council V18.0)
+    packaging_bundle: Optional[Dict[str, Any]] = None
+    packaging_mandate_str = ""
+    try:
+        from packaging_council import run_pre_production_packaging_council
+        is_ser_drama = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or "بين العوالم" in c_name
+        packaging_bundle = run_pre_production_packaging_council(
+            channel=channel_info,
+            topic_seed=assigned_unique_topic,
+            is_serialized_drama=is_ser_drama,
+        )
+        if packaging_bundle:
+            w_title = packaging_bundle.get("winner_title", "")
+            w_3w = packaging_bundle.get("winner_thumb_3words", "")
+            f30_mandate = packaging_bundle.get("first_30s_payoff_mandate", "")
+            f_scene_vp = packaging_bundle.get("first_scene_visual_prompt_en", "")
+            if lang == "ar":
+                packaging_mandate_str = f"""
+🎯 قرار مجلس تحكيم العنوان والصورة المصغرة (إلزامي التنفيذ 100%):
+- العنوان المعتمد بعد التحليل: «{w_title}»
+- نص الصورة المصغرة المعتمدة: «{w_3w}»
+- شرط مطابقة أول 30 ثانية (حاسم جداً للخوارزمية): {f30_mandate}
+- يجب أن يجسد المشهد الأول والثاني (أول 5 إلى 30 ثانية) بالصوت والصورة نفس المشهد المرسوم في الصورة المصغرة والعنوان فوراً ({f_scene_vp}) حتى لا يشعر المشاهد بأي خداع بصري!
+"""
+            else:
+                packaging_mandate_str = f"""
+🎯 PACKAGING COUNCIL MANDATE (100% STRICT):
+- Approved Winner Title: "{w_title}"
+- Approved Thumbnail 3-Word Hook: "{w_3w}"
+- First-30-Second Visual & Narrative Payoff Mandate: {f30_mandate}
+- Scene 1 & Scene 2 MUST visually and verbally enact the exact scene shown on the thumbnail ({f_scene_vp}) within the opening 5 to 30 seconds!
+"""
+    except Exception as e:
+        print(f"   [PackagingCouncil] Warning: {e}")
+
     if lang == "ar":
         system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {video_format}).
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
+{packaging_mandate_str}
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
@@ -551,6 +606,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
         system_prompt = f"""You are an elite cinematic mystery director and scriptwriter for '{c_name}' on Facebook Reels.
 Niche & Theme: {c_theme}
 Tone & Style: {c_style}
+{packaging_mandate_str}
 
 Directing Directives:
 1. Not disjointed random stock footage; a continuous, connected cinematic short film with consistent narrative flow.
@@ -581,27 +637,27 @@ Output strict JSON only:
     # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
     res = _try_groq(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
 
     # 2. XKiro API Pool (7 keys - Millions of daily reset tokens)
     res = _try_xkiro(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
 
     # 3. Gemini Flash Multi-Key / Multi-Model
     res = _try_gemini(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
 
     # 3. BigModel GLM-4-Flash
     res = _try_bigmodel(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
 
     # 4. Hugging Face Serverless
     res = _try_huggingface(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
 
     # 5. Resilient Dynamic Fallback (Never Fails)
     print("   [StoryBrain] Activating dynamic narrative fallback engine")

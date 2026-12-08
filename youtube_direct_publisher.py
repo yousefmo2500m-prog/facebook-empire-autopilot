@@ -253,3 +253,39 @@ def _set_custom_thumbnail(video_id: str, thumb_path: Path, access_token: str):
                 print(f"[!] Thumbnail set returned: HTTP {r.status_code}")
     except Exception as e:
         print(f"[!] Thumbnail upload error: {e}")
+
+
+def update_youtube_title_and_thumbnail(
+    video_id: str,
+    new_title: str,
+    access_token: str,
+    new_thumb_path: Optional[Path] = None,
+) -> bool:
+    """
+    تحديث عنوان الفيديو والصورة المصغرة على يوتيوب تلقائياً ضمن نظام اختبار A/B/C Testing
+    عبر YouTube Data API v3 (videos.update + thumbnails.set) لاختيار وتثبيت الباقة الأعلى نقراً ومشاهدة.
+    """
+    headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
+    try:
+        r_get = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={"part": "snippet", "id": video_id},
+            headers=headers,
+            timeout=15,
+        )
+        if r_get.status_code == 200 and r_get.json().get("items"):
+            snippet = r_get.json()["items"][0]["snippet"]
+            snippet["title"] = new_title[:65]
+            requests.put(
+                "https://www.googleapis.com/youtube/v3/videos?part=snippet",
+                headers=headers,
+                json={"id": video_id, "snippet": snippet},
+                timeout=15,
+            )
+        if new_thumb_path and Path(new_thumb_path).exists():
+            _set_custom_thumbnail(video_id, Path(new_thumb_path), access_token)
+        return True
+    except Exception as e:
+        print(f"[!] A/B/C YouTube update error: {e}")
+        return False
+
