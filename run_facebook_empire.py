@@ -237,9 +237,14 @@ def main():
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
     args = parser.parse_args()
 
-    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + تحديث التقارير)
+    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + معالجة التعديلات الجراحية على الفيديوهات + تحديث التقارير)
     director = SmartEmpireDirector()
     director.auto_reply_to_comments()
+    try:
+        from video_editor_engine import process_pending_video_edits
+        process_pending_video_edits()
+    except Exception as e:
+        print(f"[!] Video edit queue check warning: {e}")
 
     # 2. فحص استحقاق الفيديو الطويل (كل 3 أيام بدءاً من اليوم)
     is_doc_due, doc_target_ch = director.check_is_long_video_due()
