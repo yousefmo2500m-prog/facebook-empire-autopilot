@@ -385,16 +385,25 @@ def _finalize_story(
     lang = (channel_info or {}).get("lang", "ar")
     scenes = res.get("scenes") or []
 
-    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة (Packaging-First Lock + First-30s Visual Match)
+    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة + معادلة أول 30 ثانية الثلاثية (0-5ث هوك الصورة + 5-18ث إشباع الحدث + 18-30ث القنبلة التشويقية الثانية)
     if packaging_bundle:
         res["packaging_bundle"] = packaging_bundle
         if packaging_bundle.get("winner_title"):
             res["hook_title"] = packaging_bundle["winner_title"]
-        if scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
-            sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
-            thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
-            if thumb_vp and thumb_vp[:35] not in sc0_vp:
-                scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
+        if scenes:
+            if packaging_bundle.get("first_scene_visual_prompt_en"):
+                sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
+                thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
+                if thumb_vp and thumb_vp[:35] not in sc0_vp:
+                    scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
+            hook_0_5 = str(packaging_bundle.get("hook_0_to_5s_sentence", "")).strip()
+            if hook_0_5 and len(scenes[0].get("dialogue", "")) < 22:
+                scenes[0]["dialogue"] = f"{hook_0_5}.. {scenes[0].get('dialogue', '')}".strip()
+            rehook_18_30 = str(packaging_bundle.get("rehook_18_to_30s_twist", "")).strip()
+            if rehook_18_30 and len(scenes) >= 4:
+                d_sc3 = str(scenes[2].get("dialogue", "")).strip()
+                if rehook_18_30[:18] not in d_sc3:
+                    scenes[2]["dialogue"] = f"{d_sc3}.. {rehook_18_30}".strip()
 
     # 2026 Guide Rule (Sec 7 & 12): Justify the Like/Subscribe with value & promise + Open Two-Side Debate Question (Zero Engagement Bait)
     if len(scenes) >= 3:
@@ -537,22 +546,29 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
             w_title = packaging_bundle.get("winner_title", "")
             w_3w = packaging_bundle.get("winner_thumb_3words", "")
             f30_mandate = packaging_bundle.get("first_30s_payoff_mandate", "")
+            h_0_5 = packaging_bundle.get("hook_0_to_5s_sentence", "")
+            p_5_18 = packaging_bundle.get("payoff_5_to_18s_summary", "")
+            r_18_30 = packaging_bundle.get("rehook_18_to_30s_twist", "")
             f_scene_vp = packaging_bundle.get("first_scene_visual_prompt_en", "")
             if lang == "ar":
                 packaging_mandate_str = f"""
-🎯 قرار مجلس تحكيم العنوان والصورة المصغرة (إلزامي التنفيذ 100%):
+🎯 قرار مجلس تحكيم العنوان والصورة المصغرة + معادلة أول 30 ثانية الثلاثية (إلزامي التنفيذ 100%):
 - العنوان المعتمد بعد التحليل: «{w_title}»
 - نص الصورة المصغرة المعتمدة: «{w_3w}»
-- شرط مطابقة أول 30 ثانية (حاسم جداً للخوارزمية): {f30_mandate}
-- يجب أن يجسد المشهد الأول والثاني (أول 5 إلى 30 ثانية) بالصوت والصورة نفس المشهد المرسوم في الصورة المصغرة والعنوان فوراً ({f_scene_vp}) حتى لا يشعر المشاهد بأي خداع بصري!
+- هندسة أول 30 ثانية (مقسمة إلى 3 مراحل متتابعة):
+  1) من الثانية 0 إلى 5 (المشهد 1): يظهر كادر الصورة المصغرة نفسه ({f_scene_vp}) مع جملة حماسية خاطفة تؤكد الصورة المصغرة فوراً: «{h_0_5 or f30_mandate}».
+  2) من الثانية 5 إلى 18 (المشهد 2): شرح وتجسيد اللحظة المحمسة التي دخل المشاهد الفيديو لأجلها بدون حرق النهاية: «{p_5_18}».
+  3) من الثانية 18 إلى 30 (المشهد 3): رمي القنبلة التشويقية الثانية التي تقلب التوقعات وتجبر المشاهد على البقاء لنهاية الفيديو: «{r_18_30}».
 """
             else:
                 packaging_mandate_str = f"""
-🎯 PACKAGING COUNCIL MANDATE (100% STRICT):
+🎯 PACKAGING COUNCIL MANDATE & 3-STAGE FIRST-30-SECOND FORMULA (100% STRICT):
 - Approved Winner Title: "{w_title}"
 - Approved Thumbnail 3-Word Hook: "{w_3w}"
-- First-30-Second Visual & Narrative Payoff Mandate: {f30_mandate}
-- Scene 1 & Scene 2 MUST visually and verbally enact the exact scene shown on the thumbnail ({f_scene_vp}) within the opening 5 to 30 seconds!
+- 3-Stage Opening 30 Seconds:
+  1) 0s-5s (Scene 1): Visually show the exact thumbnail frame ({f_scene_vp}) + explosive hook sentence confirming the thumbnail: "{h_0_5 or f30_mandate}".
+  2) 5s-18s (Scene 2): Deliver the thrilling moment/context promised by the thumbnail without spoiling the final ending: "{p_5_18}".
+  3) 18s-30s (Scene 3): Drop the second deeper twist/re-hook sentence that locks the viewer until the end: "{r_18_30}".
 """
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
