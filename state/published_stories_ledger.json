@@ -111,6 +111,24 @@
       ],
       "fingerprint": "5ff4fd00639f519b",
       "created_at": "2026-12-08T17:37:06Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "solomon_brass_vessels_sea_of_darkness",
+      "title": "الأوعية النحاسية المختومة في بحر الظلمات ومخطوطة طليطلة السرية: سر لا يجرؤ أحد على كشفه",
+      "core_entities": [
+        "الاوعيه",
+        "النحاسيه",
+        "المختومه",
+        "الظلمات",
+        "ومخطوطه",
+        "طليطله",
+        "السريه",
+        "يجرؤ"
+      ],
+      "fingerprint": "ca1e82d31bb34db4",
+      "created_at": "2026-12-08T17:55:20Z"
     }
   ]
 }
