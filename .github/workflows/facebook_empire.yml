@@ -1,9 +1,9 @@
-name: 14-Channel (7 Twin Pairs) Empire Autopilot V17.2 (Cairo Prime Time 8:30 PM + Full Guide SEO)
+name: 14-Channel (7 Twin Pairs) Empire Autopilot V17.4 (Early Production 2:00 PM + Prime-Time Scheduled Release)
 
 on:
   schedule:
-    # دورة النشر اليومية في ذروة تفاعل الجمهور المصري (08:30 مساءً بتوقيت القاهرة = 18:30 UTC) وفق الدليل الشامل
-    - cron: '30 18 * * *'
+    # بدء الإنتاج والرندرة والرفع المجدول مبكراً (02:00 ظهراً بتوقيت القاهرة = 12:00 UTC) ليتم جدولة الفيديوهات (SCHEDULED) لوقت الذروة (8:00 - 9:30 مساءً)
+    - cron: '0 12 * * *'
   workflow_dispatch:
     inputs:
       channel_id:

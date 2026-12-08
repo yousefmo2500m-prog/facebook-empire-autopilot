@@ -34,6 +34,40 @@ from tiktok_direct_publisher import (
 from publisher_zernio import upload_file_to_zernio
 import requests
 
+def compute_prime_time_schedule(channel_info: Dict[str, Any], is_long_video: bool = False) -> Dict[str, Any]:
+    """
+    حساب موعد الجدولة الذكي في وقت الذروة بتوقيت القاهرة (08:00 إلى 09:30 مساءً = 18:00 إلى 19:30 UTC):
+    - يتم إنتاج الفيديوهات مبكراً ثم جدولتها (SCHEDULED / private+publishAt) حتى تعالج خوادم يوتيوب وفيسبوك الجودة الكاملة HD وتفهرس السيو قبل النشر العلني.
+    - كل زوج من الأزواج الـ 7 يأخذ موعداً متدرجاً بفارق 15 دقيقة داخل ذروة المساء.
+    - إذا تم التشغيل في وقت متأخر قريب من الذروة، يضمن وجود مهلة معالجة وفهرسة لا تقل عن ساعتين قبل النشر العلني.
+    """
+    import datetime as dt
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    pair_id = int(channel_info.get("pair_id", 1) or 1)
+    # الزوج الأول 18:00 UTC (8:00م القاهرة)، الزوج الثاني 18:15 UTC، ... الزوج السابع 19:30 UTC (9:30م القاهرة)
+    offset_minutes = 0 if is_long_video else max(0, (pair_id - 1) * 15)
+    base_hour_utc = 17 if is_long_video else 18
+    base_min_utc = 45 if is_long_video else 0
+
+    target_utc = now_utc.replace(hour=base_hour_utc, minute=base_min_utc, second=0, microsecond=0) + dt.timedelta(minutes=offset_minutes)
+
+    # ضمان أن موعد النشر المجدول في المستقبل بمهلة كافية للمعالجة والفهرسة (لا ينشر علني فوراً أبداً)
+    min_lead_utc = now_utc + dt.timedelta(hours=2, minutes=offset_minutes % 45)
+    if target_utc < min_lead_utc:
+        # إذا كنا لا نزال قبل منتصف الليل بتوقيت القاهرة، نجدوله بعد ساعتين؛ وإلا نجدوله لذروة الغد الساعة 8 مساءً
+        if min_lead_utc.hour < 22:
+            target_utc = min_lead_utc.replace(second=0, microsecond=0)
+        else:
+            target_utc = (now_utc + dt.timedelta(days=1)).replace(hour=base_hour_utc, minute=base_min_utc, second=0, microsecond=0) + dt.timedelta(minutes=offset_minutes)
+
+    cairo_dt = target_utc + dt.timedelta(hours=2)
+    return {
+        "scheduled_at_iso": target_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "scheduled_unix_ts": int(target_utc.timestamp()),
+        "cairo_display": cairo_dt.strftime("%Y-%m-%d %I:%M %p Cairo Time"),
+    }
+
+
 def publish_empire_content_direct(
     channel_info: Dict[str, Any],
     video_path: Path,
@@ -46,11 +80,15 @@ def publish_empire_content_direct(
     youtube_seo_description: Optional[str] = None
 ) -> Dict[str, Any]:
     """
-    نشر موحد بدون وسيط خارجي إلى فيسبوك ويوتيوب وتيك توك
+    نشر وجدولة موحدة بدون وسيط خارجي إلى فيسبوك ويوتيوب وتيك توك
     """
     video_path = Path(video_path)
     if not video_path.exists():
         return {"status": "error", "message": f"Video file not found: {video_path}"}
+
+    sched = compute_prime_time_schedule(channel_info, is_long_video=is_long_video)
+    scheduled_at_iso = sched["scheduled_at_iso"]
+    scheduled_unix_ts = sched["scheduled_unix_ts"]
 
     results = {
         "channel": channel_info.get("name"),
@@ -58,12 +96,15 @@ def publish_empire_content_direct(
         "video_file": video_path.name,
         "is_long_video": is_long_video,
         "publishing_frozen": PUBLISHING_FROZEN,
+        "scheduled_at_iso": scheduled_at_iso,
+        "scheduled_cairo": sched["cairo_display"],
         "platforms": {}
     }
 
     print(f"\n=======================================================")
-    print(f"🚀 [DIRECT EMPIRE PUBLISHER] Channel: {channel_info.get('name')} | Type: {'Long (16:9)' if is_long_video else 'Short/Reel (9:16)'}")
+    print(f"🚀 [DIRECT EMPIRE SCHEDULER] Channel: {channel_info.get('name')} | Type: {'Long (16:9)' if is_long_video else 'Short/Reel (9:16)'}")
     print(f"📁 Video: {video_path.name} ({video_path.stat().st_size / 1024 / 1024:.2f} MB)")
+    print(f"⏰ Scheduled Release Time: {sched['cairo_display']} ({scheduled_at_iso})")
     print(f"🔒 Publishing Frozen Status: {PUBLISHING_FROZEN}")
     print(f"=======================================================")
 
@@ -137,7 +178,8 @@ def publish_empire_content_direct(
                 description=yt_desc_final,
                 tags=tags[:8],
                 access_token=yt_access_token,
-                thumbnail_path=thumbnail_path
+                thumbnail_path=thumbnail_path,
+                scheduled_at_iso=scheduled_at_iso
             )
             results["platforms"]["youtube"] = res_yt or {"status": "failed"}
             if isinstance(res_yt, dict) and res_yt.get("watch_url"):
@@ -147,7 +189,7 @@ def publish_empire_content_direct(
     except Exception as e:
         results["platforms"]["youtube"] = {"status": "error", "error": str(e)}
 
-    # 2. فيسبوك المباشر (Meta Graph API — صفر روابط خارجية في الكابتشن + رابط اليوتيوب في أول تعليق فقط)
+    # 2. فيسبوك المباشر (Meta Graph API — جدولة الفيديو + صفر روابط خارجية في الكابتشن + رابط اليوتيوب في أول تعليق فقط)
     try:
         fb_token = get_fb_token_for_channel(channel_info)
         page_id = str(channel_info.get("page_id", "")).strip()
@@ -166,7 +208,8 @@ def publish_empire_content_direct(
                     title=title,
                     description=clean_fb_desc,
                     access_token=fb_token,
-                    first_comment=fb_first_comm
+                    first_comment=fb_first_comm,
+                    scheduled_unix_ts=scheduled_unix_ts
                 )
             else:
                 res_fb = publish_reel_meta_direct(
@@ -174,7 +217,8 @@ def publish_empire_content_direct(
                     video_path=video_path,
                     caption=clean_fb_desc if clean_fb_desc.startswith(title[:15]) else f"{title}\n\n{clean_fb_desc}",
                     access_token=fb_token,
-                    first_comment=fb_first_comm
+                    first_comment=fb_first_comm,
+                    scheduled_unix_ts=scheduled_unix_ts
                 )
             results["platforms"]["facebook"] = res_fb
         else:
@@ -182,7 +226,7 @@ def publish_empire_content_direct(
     except Exception as e:
         results["platforms"]["facebook"] = {"status": "error", "error": str(e)}
 
-    # 3. تيك توك (مخصص للشورتس والريلز عبر الحسابات المربوطة أو TikTok API المباشر)
+    # 3. تيك توك (جدولة للشورتس والريلز عبر الحسابات المربوطة)
     if not is_long_video:
         try:
             tt_acc_id = channel_info.get("tiktok_account_id")
@@ -196,7 +240,7 @@ def publish_empire_content_direct(
                     "content": f"{title}\n{' '.join(['#' + t.strip('#') for t in tags[:5]])}",
                     "mediaItems": [{"type": "video", "url": pub_url}],
                     "platforms": [{"platform": "tiktok", "accountId": tt_acc_id}],
-                    "publishNow": True
+                    "scheduledFor": scheduled_at_iso,
                 }
                 r_tt = requests.post(
                     "https://zernio.com/api/v1/posts",

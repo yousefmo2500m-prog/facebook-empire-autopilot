@@ -37,8 +37,14 @@ def _load_env_map() -> Dict[str, str]:
     return env_map
 
 def get_fb_token_for_channel(channel_info: Dict[str, Any]) -> Optional[str]:
-    """استرجاع توكن فيسبوك المخصص للصفحة أو التوكن العام"""
+    """استرجاع توكن فيسبوك المخصص للصفحة بالـ Page ID أولاً ثم رقم القناة"""
     env_map = _load_env_map()
+    page_id = str(channel_info.get("page_id", "")).strip()
+    if page_id:
+        tok = env_map.get(f"FB_PAGE_TOKEN_{page_id}")
+        if tok:
+            return tok
+
     ch_id = channel_info.get("id", "")
     idx = channel_info.get("channel_index", "")
     if idx:
@@ -58,14 +64,16 @@ def publish_reel_meta_direct(
     caption: str,
     access_token: str,
     first_comment: str = "",
+    scheduled_unix_ts: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """نشر مقطع ريلز رأسي 9:16 مباشرة عبر Meta Reels API الرسمي"""
+    """نشر أو جدولة مقطع ريلز رأسي 9:16 مباشرة عبر Meta Reels API الرسمي"""
     video_path = Path(video_path)
     if not video_path.exists():
         raise FileNotFoundError(f"ملف الفيديو غير موجود: {video_path}")
 
     file_size = video_path.stat().st_size
-    print(f"\n🚀 [META REEL DIRECT] Page ID: {page_id} | File: {video_path.name} ({file_size / 1024 / 1024:.2f} MB)")
+    mode_lbl = f"SCHEDULED ({scheduled_unix_ts})" if scheduled_unix_ts else "PUBLISHED"
+    print(f"\n🚀 [META REEL DIRECT - {mode_lbl}] Page ID: {page_id} | File: {video_path.name} ({file_size / 1024 / 1024:.2f} MB)")
 
     # 1. تهيئة جلسة الرفع
     start_url = f"{GRAPH_BASE_URL}/{page_id}/video_reels"
@@ -95,15 +103,25 @@ def publish_reel_meta_direct(
     if r_upload.status_code not in (200, 201):
         return {"status": "error", "step": "upload", "code": r_upload.status_code, "response": r_upload.text}
 
-    # 3. إتمام النشر
+    # 3. إتمام الجدولة (SCHEDULED) أو النشر وفق التوقيت المحدد
     finish_url = f"{GRAPH_BASE_URL}/{page_id}/video_reels"
-    finish_payload = {
-        "upload_phase": "finish",
-        "access_token": access_token,
-        "video_id": video_id,
-        "video_state": "PUBLISHED",
-        "description": caption,
-    }
+    if scheduled_unix_ts and int(scheduled_unix_ts) > int(time.time()) + 900:
+        finish_payload = {
+            "upload_phase": "finish",
+            "access_token": access_token,
+            "video_id": video_id,
+            "video_state": "SCHEDULED",
+            "scheduled_publish_time": str(int(scheduled_unix_ts)),
+            "description": caption,
+        }
+    else:
+        finish_payload = {
+            "upload_phase": "finish",
+            "access_token": access_token,
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": caption,
+        }
     r_finish = requests.post(finish_url, data=finish_payload, timeout=45)
     if r_finish.status_code not in (200, 201):
         return {"status": "error", "step": "finish", "code": r_finish.status_code, "response": r_finish.text}
@@ -121,8 +139,9 @@ def publish_reel_meta_direct(
             pass
 
     return {
-        "status": "success",
+        "status": "scheduled" if (scheduled_unix_ts and int(scheduled_unix_ts) > int(time.time()) + 900) else "success",
         "video_id": video_id,
+        "scheduled_unix_ts": scheduled_unix_ts,
         "comment_id": comment_id,
         "direct_url": f"https://www.facebook.com/reel/{video_id}",
     }
@@ -134,14 +153,16 @@ def publish_long_video_meta_direct(
     description: str,
     access_token: str,
     first_comment: str = "",
+    scheduled_unix_ts: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """نشر فيديو وثائقي طويل 16:9 مباشرة عبر Meta Graph Video API"""
+    """نشر أو جدولة فيديو وثائقي طويل 16:9 مباشرة عبر Meta Graph Video API"""
     video_path = Path(video_path)
     if not video_path.exists():
         raise FileNotFoundError(f"ملف الفيديو غير موجود: {video_path}")
 
     file_size = video_path.stat().st_size
-    print(f"\n🚀 [META LONG VIDEO DIRECT] Page ID: {page_id} | Title: {title} ({file_size / 1024 / 1024:.2f} MB)")
+    mode_lbl = f"SCHEDULED ({scheduled_unix_ts})" if scheduled_unix_ts else "PUBLISHED"
+    print(f"\n🚀 [META LONG VIDEO DIRECT - {mode_lbl}] Page ID: {page_id} | Title: {title} ({file_size / 1024 / 1024:.2f} MB)")
 
     url = f"{GRAPH_VIDEO_BASE_URL}/{page_id}/videos"
     data = {
@@ -149,6 +170,9 @@ def publish_long_video_meta_direct(
         "description": description,
         "access_token": access_token,
     }
+    if scheduled_unix_ts and int(scheduled_unix_ts) > int(time.time()) + 900:
+        data["published"] = "false"
+        data["scheduled_publish_time"] = str(int(scheduled_unix_ts))
 
     with open(video_path, "rb") as f_vid:
         files = {"source": (video_path.name, f_vid, "video/mp4")}

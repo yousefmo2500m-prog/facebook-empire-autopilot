@@ -730,7 +730,8 @@ def render_horizontal_documentary(
     hook_badge: str,
     scenes: List[Dict[str, Any]],
     out_mp4: Path,
-    work_dir: Path
+    work_dir: Path,
+    channel_slug: str = "ch7_aldalil_alakhir"
 ) -> bool:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
