@@ -147,16 +147,51 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
 
         # القنوات الـ 12 المستقلة تنشر كل فيديو كقصة مستقلة كاملة بدون "الموسم 1 الحلقة 1" حتى لا ينفر المشاهد الجديد في الخوارزمية
         clean_title = story['hook_title']
+        full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
+        # بناء فصول زمنية تلقائية (Chapters 00:00) لوصف اليوتيوب وفق القسم 8-هـ من الدليل الشامل
+        t_cursor = 0
+        chapters_lines = []
+        for s_idx, sc in enumerate(scenes[:5]):
+            mm = int(t_cursor) // 60
+            ss = int(t_cursor) % 60
+            ch_label = str(sc.get("caption", sc.get("speaker", f"Part {s_idx+1}"))).strip()[:38]
+            chapters_lines.append(f"{mm:02d}:{ss:02d} {ch_label}")
+            t_cursor += float(sc.get("audio_duration", 8.0))
+        chapters_block = "\n".join(chapters_lines) if chapters_lines else "00:00 البداية والصدمة الأولى"
+
         if is_en:
-            cliff = story.get("cliffhanger_hook", "Follow the channel for more mind-blowing stories!")
-            pinned = story.get("pinned_comment", f"🔥 What do you think really happened here? Drop your theory in the comments 👇")
-            caption = f"{clean_title}\n\n{cliff}\n\n#Reels #Shorts #Mystery #{ch_name.replace(' ', '_')}"
+            cliff = story.get("cliffhanger_hook", "If this mystery gripped you, hit Like so it reaches others and Subscribe for a new case every night at 8 PM!")
+            pinned = story.get("pinned_comment", "🔥 Team A or Team B: If you were in their shoes at that exact moment, would you open that door and face the truth or walk away? Write your full analysis below 👇")
+            caption = f"{clean_title}\n\n{cliff}\n\n#Reels #Mystery #{ch_name.replace(' ', '_')}"
+            yt_seo_desc = (
+                f"{clean_title} — {cliff}\n\n"
+                f"In this episode of {ch_name}, we uncover the full story and hidden details behind one of the most gripping mysteries: "
+                f"{full_narration[:650]}...\n\n"
+                f"⏱️ Chapters & Key Moments:\n{chapters_block}\n\n"
+                f"🔔 If you found this story intriguing, hit LIKE so the algorithm shares it with fellow mystery lovers, and SUBSCRIBE to {ch_name} for a brand-new investigation every day at 8:00 PM!\n\n"
+                f"#Shorts #Mystery #{ch_name.replace(' ', '_')}"
+            )
+            tags = [
+                ch_name, "mystery stories", "true crime", "unsolved mysteries",
+                "plot twist", "documentary shorts", "storytime"
+            ]
         else:
-            cliff = story.get("cliffhanger_hook", "تابع القناة عشان يوصلك كل جديد أول بأول!")
-            pinned = story.get("pinned_comment", f"🔥 تفتكر إيه السر الحقيقي ورا اللي حصل؟ اكتب رأيك في الكومنتات 👇")
-            caption = f"{clean_title}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
+            cliff = story.get("cliffhanger_hook", "لو القصة شدتك اعمل لايك عشان توصل لغيرك واشترك في القناة لأن عندنا قضية وسر جديد كل يوم الساعة 8 مساءً!")
+            pinned = story.get("pinned_comment", "🔥 إنت مع الفريق الأول ولا التاني؟ لو كنت مكانه في اللحظة دي.. كنت هتفتح الباب وتواجه الحقيقة ولا تبلغ وتنسحب؟ اكتب تحليلك الكامل في التعليقات 👇")
+            caption = f"{clean_title}\n\n{cliff}\n\n#ريلز #غموض #{ch_name.replace(' ', '_')}"
+            yt_seo_desc = (
+                f"{clean_title} — {cliff}\n\n"
+                f"في هذه الحلقة الحصرية من قناة «{ch_name}» نكشف تفاصيل القصة الكاملة والأسرار الخفية وراء هذا اللغز المثير: "
+                f"{full_narration[:650]}...\n\n"
+                f"⏱️ الفصول ومحطات القصة:\n{chapters_block}\n\n"
+                f"🔔 لو القصة عجبتك اضغط إعجاب (لايك) عشان خوارزمية يوتيوب توصل الفيديو لغيرك، واشترك في قناة «{ch_name}» لأننا ننشر قصة وتحقيقاً جديداً كل يوم الساعة 8:00 مساءً بتوقيت مصر!\n\n"
+                f"#Shorts #غموض #{ch_name.replace(' ', '_')}"
+            )
+            tags = [
+                ch_name, "قصص غموض", "قصص واقعية", "تحقيقات",
+                "ألغاز محيرة", "وثائقي قصير", "أسرار خفية"
+            ]
         first_comm = pinned
-        tags = ["shorts", "reels", "mystery", ch_name.replace(' ', '_')]
 
         # النشر المباشر الموحد لفيسبوك، يوتيوب، وتيك توك بدون أي وسيط خارجي
         pub_result = publish_empire_content_direct(
@@ -166,7 +201,8 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
             description=caption,
             tags=tags,
             is_long_video=False,
-            first_comment=first_comm
+            first_comment=first_comm,
+            youtube_seo_description=yt_seo_desc
         )
 
     return {

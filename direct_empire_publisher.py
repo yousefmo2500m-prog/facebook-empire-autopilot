@@ -42,7 +42,8 @@ def publish_empire_content_direct(
     tags: List[str],
     is_long_video: bool = False,
     thumbnail_path: Optional[Path] = None,
-    first_comment: str = ""
+    first_comment: str = "",
+    youtube_seo_description: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     نشر موحد بدون وسيط خارجي إلى فيسبوك ويوتيوب وتيك توك
@@ -109,36 +110,10 @@ def publish_empire_content_direct(
     # =========================================================
     # النشر الحي المباشر (عند إلغاء التجميد)
     # =========================================================
-    
-    # 1. فيسبوك المباشر (Meta Graph API)
-    try:
-        fb_token = get_fb_token_for_channel(channel_info)
-        page_id = str(channel_info.get("page_id", "")).strip()
-        if fb_token and page_id:
-            if is_long_video:
-                res_fb = publish_long_video_meta_direct(
-                    page_id=page_id,
-                    video_path=video_path,
-                    title=title,
-                    description=description,
-                    access_token=fb_token,
-                    first_comment=first_comment
-                )
-            else:
-                res_fb = publish_reel_meta_direct(
-                    page_id=page_id,
-                    video_path=video_path,
-                    caption=f"{title}\n\n{description}",
-                    access_token=fb_token,
-                    first_comment=first_comment
-                )
-            results["platforms"]["facebook"] = res_fb
-        else:
-            results["platforms"]["facebook"] = {"status": "skipped", "reason": "Missing FB page_id or token"}
-    except Exception as e:
-        results["platforms"]["facebook"] = {"status": "error", "error": str(e)}
+    import re
+    yt_watch_url = None
 
-    # 2. يوتيوب المباشر (YouTube Data API v3 — مخصص للـ 4 قنوات في الزوج السادس والسابع)
+    # 1. يوتيوب المباشر أولاً (للحصول على رابط المشاهدة ووضعه في أول تعليق على فيسبوك للزوج السادس والسابع)
     try:
         ch_slug = channel_info.get("slug", "")
         ch_num = channel_info.get("channel_num", "")
@@ -155,19 +130,57 @@ def publish_empire_content_direct(
             yt_access_token = get_youtube_access_token(yt_client_id, yt_client_secret, yt_refresh_token)
 
         if yt_access_token:
+            yt_desc_final = youtube_seo_description or description
             res_yt = upload_video_direct_to_youtube(
                 video_path=video_path,
-                title=title if is_long_video else f"{title} #Shorts",
-                description=description,
-                tags=tags,
+                title=title if is_long_video else f"{title[:55]} #Shorts",
+                description=yt_desc_final,
+                tags=tags[:8],
                 access_token=yt_access_token,
                 thumbnail_path=thumbnail_path
             )
             results["platforms"]["youtube"] = res_yt or {"status": "failed"}
+            if isinstance(res_yt, dict) and res_yt.get("watch_url"):
+                yt_watch_url = res_yt.get("watch_url")
         else:
             results["platforms"]["youtube"] = {"status": "skipped", "reason": "No YouTube token for this channel"}
     except Exception as e:
         results["platforms"]["youtube"] = {"status": "error", "error": str(e)}
+
+    # 2. فيسبوك المباشر (Meta Graph API — صفر روابط خارجية في الكابتشن + رابط اليوتيوب في أول تعليق فقط)
+    try:
+        fb_token = get_fb_token_for_channel(channel_info)
+        page_id = str(channel_info.get("page_id", "")).strip()
+        clean_fb_desc = re.sub(r"https?://\S+", "", description).strip()
+        fb_first_comm = first_comment or ""
+        if yt_watch_url and yt_watch_url not in fb_first_comm:
+            is_en = channel_info.get("lang", "ar") == "en"
+            yt_line = f"\n\n▶️ Watch the full HD episode on our YouTube channel: {yt_watch_url}" if is_en else f"\n\n▶️ شاهد الحلقة بجودة عالية واشترك في قناتنا على يوتيوب: {yt_watch_url}"
+            fb_first_comm = f"{fb_first_comm}{yt_line}".strip()
+
+        if fb_token and page_id:
+            if is_long_video:
+                res_fb = publish_long_video_meta_direct(
+                    page_id=page_id,
+                    video_path=video_path,
+                    title=title,
+                    description=clean_fb_desc,
+                    access_token=fb_token,
+                    first_comment=fb_first_comm
+                )
+            else:
+                res_fb = publish_reel_meta_direct(
+                    page_id=page_id,
+                    video_path=video_path,
+                    caption=clean_fb_desc if clean_fb_desc.startswith(title[:15]) else f"{title}\n\n{clean_fb_desc}",
+                    access_token=fb_token,
+                    first_comment=fb_first_comm
+                )
+            results["platforms"]["facebook"] = res_fb
+        else:
+            results["platforms"]["facebook"] = {"status": "skipped", "reason": "Missing FB page_id or token"}
+    except Exception as e:
+        results["platforms"]["facebook"] = {"status": "error", "error": str(e)}
 
     # 3. تيك توك (مخصص للشورتس والريلز عبر الحسابات المربوطة أو TikTok API المباشر)
     if not is_long_video:

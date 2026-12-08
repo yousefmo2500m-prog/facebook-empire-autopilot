@@ -270,13 +270,13 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
         t_end_s = max(0.0, total_dur - 3.6)
         t_end_e = total_dur
         if is_ar_hook:
-            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 اضغط لايك لو القصة شدتك • اشترك بالقناة 🔔")
-            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 اشترك الآن وفعل الجرس 🔔 قبل كشف المفاجأة!")
-            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 شاشة النهاية: اضغط لايك 👍 • اشترك بالقناة 🔔\\N💬 اكتب (الجزء التاني) في التعليقات وشاهد القصة التالية!")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 اعمل لايك عشان القصة توصل لغيرك • اشترك بالقناة 🔔")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 اشترك الآن وفعل الجرس 🔔 (قصة جديدة يومياً الساعة 8 مساءً)")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 شاشة النهاية: لايك 👍 • اشترك بالقناة 🔔\\N💬 لو كنت مكانه هتعمل إيه؟ اكتب رأيك وشاهد القصة التالية!")
         else:
-            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 HIT LIKE & SUBSCRIBE FOR MORE 🔔")
-            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 SUBSCRIBE & TURN ON NOTIFICATIONS 🔔")
-            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 END SCREEN: LIKE 👍 • SUBSCRIBE 🔔\\N💬 COMMENT 'PART 2' BELOW & WATCH THE NEXT MYSTERY!")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 LIKE TO SHARE THIS MYSTERY • SUBSCRIBE 🔔")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 SUBSCRIBE & TURN ON NOTIFICATIONS 🔔 (NEW EPISODE DAILY)")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 END SCREEN: LIKE 👍 • SUBSCRIBE 🔔\\N💬 WHAT WOULD YOU DO? DROP YOUR THEORY & WATCH NEXT!")
 
     # Constitutional V12 rule: Do NOT write speaker/character names in subtitles (متكتبش في الترجمة اسم الشخص اللي بيتكلم)
 

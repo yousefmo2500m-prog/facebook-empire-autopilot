@@ -378,7 +378,7 @@ def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] 
         return res
     lang = (channel_info or {}).get("lang", "ar")
     scenes = res.get("scenes") or []
-    # 2026 Algorithm Hack: Inject Spoken Like + Subscribe + End-Screen CTA at the 85% Pre-Climax & Final Scene if not already spoken
+    # 2026 Guide Rule (Sec 7 & 12): Justify the Like/Subscribe with value & promise + Open Two-Side Debate Question (Zero Engagement Bait)
     if len(scenes) >= 3:
         pre_climax_sc = scenes[-2]
         final_sc = scenes[-1]
@@ -386,14 +386,14 @@ def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] 
         d_fin = str(final_sc.get("dialogue", "")).strip()
         if lang == "ar":
             if "لايك" not in d_pre and "اشترك" not in d_pre:
-                pre_climax_sc["dialogue"] = f"{d_pre}.. وقبل ما نكشف الصدمة اللي ظهرت، اضغط لايك واشترك في القناة دلوقتي!"
+                pre_climax_sc["dialogue"] = f"{d_pre}.. ولو القصة شدتك اعمل لايك عشان توصل لغيرك واشترك في القناة لأن عندنا سر جديد كل يوم الساعة تمانية!"
             if "كومنت" not in d_fin and "تعليق" not in d_fin and "شاشة النهاية" not in d_fin:
-                final_sc["dialogue"] = f"{d_fin}.. اكتب رأيك أو الجزء التاني في الكومنتات وشوف الفيلم اللي جاي على شاشة النهاية!"
+                final_sc["dialogue"] = f"{d_fin}.. قولنا في التعليقات: لو كنت مكانه هتتراجع ولا تكمل للنهاية؟ وشوف القصة التانية على شاشة النهاية!"
         else:
             if "like" not in d_pre.lower() and "subscribe" not in d_pre.lower():
-                pre_climax_sc["dialogue"] = f"{d_pre} — and before we reveal the final shock, hit Like and Subscribe right now!"
+                pre_climax_sc["dialogue"] = f"{d_pre} — If this mystery gripped you, hit Like so it reaches more people and Subscribe for a new case every night!"
             if "comment" not in d_fin.lower() and "end screen" not in d_fin.lower():
-                final_sc["dialogue"] = f"{d_fin} — Drop 'PART 2' in the comments and tap the next mystery on the end screen!"
+                final_sc["dialogue"] = f"{d_fin} — Tell us in the comments: would you walk away or open that door? And watch the next mystery on the end screen!"
 
     if res and channel_info:
         res["topic_key"] = topic_key

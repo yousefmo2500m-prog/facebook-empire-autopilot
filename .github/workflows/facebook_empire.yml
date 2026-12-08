@@ -1,13 +1,13 @@
-name: 10-Channel Facebook Empire Autopilot V4.0 (100 HF Tokens + Cloned Cast + Pro Foley + Kinetic Karaoke)
+name: 14-Channel (7 Twin Pairs) Empire Autopilot V17.2 (Cairo Prime Time 8:30 PM + Full Guide SEO)
 
 on:
   schedule:
-    # دورة نشر يومية في وقت الذروة بتوقيت القاهرة (07:00 مساءً = 17:00 UTC)
-    - cron: '0 17 * * *'
+    # دورة النشر اليومية في ذروة تفاعل الجمهور المصري (08:30 مساءً بتوقيت القاهرة = 18:30 UTC) وفق الدليل الشامل
+    - cron: '30 18 * * *'
   workflow_dispatch:
     inputs:
       channel_id:
-        description: 'رقم القناة (01-10) أو all لتشغيل كل القنوات'
+        description: 'رقم القناة (01-14) أو all لتشغيل الـ 7 أزواج (14 قناة) معاً'
         required: true
         default: 'all'
       no_publish:

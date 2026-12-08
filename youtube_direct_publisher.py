@@ -80,12 +80,18 @@ def upload_video_direct_to_youtube(
     else:
         status_dict["privacyStatus"] = "public"
 
+    is_ar_meta = any("\u0600" <= c <= "\u06FF" for c in (title + description))
+    lang_code = "ar" if is_ar_meta else "en"
+    clean_tags = [t.strip().lstrip("#") for t in tags if t.strip()][:8]  # 5-8 focused tags per 2026 Guide
+
     metadata = {
         "snippet": {
-            "title": title[:100],
+            "title": title[:65],  # 50-60 chars sweet spot per 2026 Guide
             "description": description[:5000],
-            "tags": tags[:30],
-            "categoryId": category_id
+            "tags": clean_tags,
+            "categoryId": category_id,
+            "defaultLanguage": lang_code,
+            "defaultAudioLanguage": lang_code
         },
         "status": status_dict
     }
@@ -121,9 +127,11 @@ def upload_video_direct_to_youtube(
             watch_url = f"https://www.youtube.com/watch?v={video_id}"
             print(f"[✓] Direct YouTube upload SUCCESS! Video ID: {video_id} -> {watch_url}")
 
-            # Step 3: Upload Custom Thumbnail if provided
-            if thumbnail_path and Path(thumbnail_path).exists() and video_id:
-                _set_custom_thumbnail(video_id, Path(thumbnail_path), access_token)
+            # Step 3: Upload Custom Thumbnail (auto-generate high-contrast 1280x720 3-word thumbnail if none provided)
+            if video_id:
+                t_path = Path(thumbnail_path) if thumbnail_path else _generate_auto_high_ctr_thumbnail(video_path, title)
+                if t_path and t_path.exists():
+                    _set_custom_thumbnail(video_id, t_path, access_token)
 
             # Step 4: Auto-insert into Channel Official Playlist for End-Screen / Auto-Play Session Retention
             if video_id:
@@ -140,6 +148,59 @@ def upload_video_direct_to_youtube(
     except Exception as e:
         print(f"[!] Error uploading video binary: {e}")
     return None
+
+
+def _generate_auto_high_ctr_thumbnail(video_path: Path, title: str) -> Optional[Path]:
+    """
+    توليد صورة مصغرة احترافية (1280x720) وفق دستور الدليل الشامل (القسم 6-أ):
+    - استخراج أقوى كادر سينمائي من منتصف الفيديو.
+    - تباين لوني عالٍ (3 ألوان كحد أقصى: أسود داكن، ذهبي مشع، أبيض ناصع).
+    - 2 إلى 3 كلمات كبرى فقط كحد أقصى تُقرأ فوراً على شاشة الموبايل الصغيرة.
+    """
+    try:
+        import subprocess
+        from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+        try:
+            import imageio_ffmpeg
+            ff_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ff_bin = "ffmpeg"
+
+        out_jpg = video_path.with_name(f"thumb_{video_path.stem}.jpg")
+        raw_jpg = video_path.with_name(f"_raw_thumb_{video_path.stem}.jpg")
+        subprocess.run([
+            ff_bin, "-y", "-ss", "00:00:08", "-i", str(video_path),
+            "-frames:v", "1", "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+            str(raw_jpg)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not raw_jpg.exists():
+            return None
+
+        img = Image.open(raw_jpg).convert("RGB")
+        img = ImageEnhance.Contrast(img).enhance(1.28)
+        img = ImageEnhance.Color(img).enhance(1.22)
+        overlay = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+        drw = ImageDraw.Draw(overlay)
+        drw.rectangle([0, 440, 1280, 720], fill=(6, 8, 16, 215))
+        drw.rectangle([16, 16, 1264, 704], outline=(255, 205, 40, 240), width=6)
+
+        # Extract max 3 punchy words for mobile readability
+        clean_words = [w for w in title.replace("⚠️", "").replace("🔥", "").split() if len(w) > 1][:3]
+        short_hook = " ".join(clean_words) or title[:22]
+        font_p = Path(__file__).resolve().parent / "fonts" / "Cairo-Black.ttf"
+        fnt = ImageFont.truetype(str(font_p), 88) if font_p.exists() else ImageFont.load_default()
+        bb = drw.textbbox((0, 0), short_hook, font=fnt)
+        tw = bb[2] - bb[0]
+        tx = max(40, (1280 - tw) // 2)
+        drw.text((tx + 4, 524), short_hook, font=fnt, fill=(0, 0, 0, 255))
+        drw.text((tx, 520), short_hook, font=fnt, fill=(255, 215, 45, 255))
+
+        final_img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        final_img.save(out_jpg, quality=92)
+        raw_jpg.unlink(missing_ok=True)
+        return out_jpg
+    except Exception:
+        return None
 
 
 def _auto_add_to_first_playlist(video_id: str, access_token: str):
