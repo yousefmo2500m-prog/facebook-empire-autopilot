@@ -230,6 +230,16 @@ jobs:
           FB_PAGE_TOKEN_1401932096345522: ${{ secrets.FB_PAGE_TOKEN_1401932096345522 }}
           FB_PAGE_TOKEN_1436197439584796: ${{ secrets.FB_PAGE_TOKEN_1436197439584796 }}
           FB_PAGE_TOKEN_1557116124142151: ${{ secrets.FB_PAGE_TOKEN_1557116124142151 }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_CH6: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH6 }}
+          YOUTUBE_REFRESH_TOKEN_CH7: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH7 }}
+          YOUTUBE_REFRESH_TOKEN_CH13: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH13 }}
+          YOUTUBE_REFRESH_TOKEN_CH14: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH14 }}
+          YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi }}
+          YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir }}
+          YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en }}
+          YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en }}
           ZERNIO_KEY_1: ${{ secrets.ZERNIO_KEY_1 }}
           ZERNIO_KEY_2: ${{ secrets.ZERNIO_KEY_2 }}
           ZERNIO_KEY_3: ${{ secrets.ZERNIO_KEY_3 }}

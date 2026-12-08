@@ -78,11 +78,13 @@ def publish_empire_content_direct(
             "endpoint": "video_reels" if not is_long_video else "videos"
         }
 
-        # 2. فحص يوتيوب
+        # 2. فحص يوتيوب (مخصص للزوج السادس والسابع: 4 قنوات يوتيوب)
+        ch_slug = channel_info.get("slug", "")
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
+        yt_refresh = os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}") or os.getenv("YOUTUBE_REFRESH_TOKEN")
         results["platforms"]["youtube"] = {
             "status": "ready_frozen",
-            "has_credentials": bool(yt_client_id),
+            "has_credentials": bool(yt_client_id and yt_refresh),
             "target": "YouTube Shorts" if not is_long_video else "YouTube Long Video"
         }
 
@@ -129,12 +131,18 @@ def publish_empire_content_direct(
     except Exception as e:
         results["platforms"]["facebook"] = {"status": "error", "error": str(e)}
 
-    # 2. يوتيوب المباشر (YouTube Data API v3)
+    # 2. يوتيوب المباشر (YouTube Data API v3 — مخصص للـ 4 قنوات في الزوج السادس والسابع)
     try:
-        yt_access_token = os.getenv("YOUTUBE_ACCESS_TOKEN")
+        ch_slug = channel_info.get("slug", "")
+        ch_num = channel_info.get("channel_num", "")
+        yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{ch_slug}") or os.getenv("YOUTUBE_ACCESS_TOKEN")
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
         yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET")
-        yt_refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN")
+        yt_refresh_token = (
+            os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}")
+            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{ch_num}")
+            or os.getenv("YOUTUBE_REFRESH_TOKEN")
+        )
 
         if not yt_access_token and yt_client_id and yt_client_secret and yt_refresh_token:
             yt_access_token = get_youtube_access_token(yt_client_id, yt_client_secret, yt_refresh_token)
@@ -150,7 +158,7 @@ def publish_empire_content_direct(
             )
             results["platforms"]["youtube"] = res_yt or {"status": "failed"}
         else:
-            results["platforms"]["youtube"] = {"status": "skipped", "reason": "Missing YouTube OAuth token"}
+            results["platforms"]["youtube"] = {"status": "skipped", "reason": "No YouTube token for this channel"}
     except Exception as e:
         results["platforms"]["youtube"] = {"status": "error", "error": str(e)}
 
