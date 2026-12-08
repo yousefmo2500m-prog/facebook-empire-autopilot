@@ -329,7 +329,11 @@ def synthesize_character_speech(
             ordered_keys.append(k)
 
     if ordered_keys:
+        consecutive_timeouts = 0
         for active_key in ordered_keys:
+            if consecutive_timeouts >= 2:
+                print("[!] Fish Audio cloud endpoint experiencing high latency/timeout; switching to Gemini/Studio fallback.")
+                break
             for fish_model in ("s3-pro-free", "s2.1-pro-free"):
                 headers = {
                     "Authorization": f"Bearer {active_key}",
@@ -349,6 +353,7 @@ def synthesize_character_speech(
                         json=payload,
                         timeout=25
                     )
+                    consecutive_timeouts = 0
                     if r.status_code == 200 and len(r.content) > 3000:
                         out_mp3.write_bytes(r.content)
                         print(f"[✓] Official S3 Voice ({role} -> {ref_id[:8]}.. / {fish_model}) generated ({len(r.content) // 1024} KB)")
@@ -360,7 +365,32 @@ def synthesize_character_speech(
                         break
                 except Exception as e:
                     print(f"[!] Fish key network error: {e}")
+                    if "timed out" in str(e).lower() or "connection" in str(e).lower():
+                        consecutive_timeouts += 1
                     break
+
+    # مسار الطوارئ الذكي عند بطء أو توقف خادم Fish Audio: استخدام Gemini Studio TTS أو Neural TTS مع نفس البصمة القاهرية العصرية
+    target_lang = "en-US" if (lang == "en" or "_en" in role) else "ar-EG"
+    if synthesize_gemini_kore_speech(clean_text, out_mp3, voice_name="Kore", lang_code=target_lang, call_idx=call_idx):
+        _apply_studio_mastering(out_mp3, role=role)
+        return out_mp3
+
+    try:
+        edge_voice = "en-US-AriaNeural" if (target_lang == "en-US" and role in ("female_lead", "berya_entity")) else (
+            "en-US-ChristopherNeural" if target_lang == "en-US" else (
+                "ar-EG-SalmaNeural" if role in ("female_lead", "berya_entity") else "ar-EG-ShakirNeural"
+            )
+        )
+        subprocess.run(
+            [sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--text", clean_text, "--write-media", str(out_mp3)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30
+        )
+        if out_mp3.exists() and out_mp3.stat().st_size > 2000:
+            print(f"[✓] Studio Neural Fallback Voice ({role} -> {edge_voice}) generated + Urban Mastering")
+            _apply_studio_mastering(out_mp3, role=role)
+            return out_mp3
+    except Exception as e:
+        print(f"[!] Neural TTS fallback warning: {e}")
 
     raise RuntimeError(f"تعذر توليد الصوت الرسمي للدور {role} ({ref_id})")
 

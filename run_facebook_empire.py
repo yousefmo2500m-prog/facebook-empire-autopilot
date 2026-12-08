@@ -246,14 +246,7 @@ def main():
     except Exception as e:
         print(f"[!] Video edit queue check warning: {e}")
 
-    # 2. فحص استحقاق الفيديو الطويل (كل 3 أيام بدءاً من اليوم)
-    is_doc_due, doc_target_ch = director.check_is_long_video_due()
-    if is_doc_due and not args.no_publish:
-        print(f"\n🚀 [CADENCE TRIGGER] Producing 3-day Long Documentary for {doc_target_ch['name']}...")
-        produce_long_documentary(doc_target_ch, publish=not args.no_publish)
-        director.record_long_video_published()
-
-    # 3. إنتاج الريلز اليومي للـ 14 قناة بالكامل بنظام الأزواج المتزامنة (7 أزواج = كل جوز عربي + إنجليزي مع بعض)
+    # 2. إنتاج الريلز اليومي للـ 14 قناة بالكامل بنظام الأزواج المتزامنة (7 أزواج = كل جوز عربي + إنجليزي مع بعض)
     ar_channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
     en_by_pair = {c.get("pair_id"): c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "en"}
 
@@ -286,11 +279,27 @@ def main():
         print(f"\n{'*'*70}")
         print(f"🔗 [TWIN PAIR #{pid}] {ar_ch['name']} (AR)  <===>  {en_ch['name'] if en_ch else 'N/A'} (EN)")
         print(f"{'*'*70}")
-        res_ar = execute_channel_pipeline(ar_ch, publish=not args.no_publish)
-        print(f"[✓] Finished Pair #{pid} (Arabic): {res_ar['channel']}")
+        try:
+            res_ar = execute_channel_pipeline(ar_ch, publish=not args.no_publish)
+            print(f"[✓] Finished Pair #{pid} (Arabic): {res_ar['channel']}")
+        except Exception as e:
+            print(f"[!] Error in Pair #{pid} (Arabic {ar_ch['name']}): {e}")
         if en_ch:
-            res_en = execute_channel_pipeline(en_ch, publish=not args.no_publish)
-            print(f"[✓] Finished Pair #{pid} (English): {res_en['channel']}")
+            try:
+                res_en = execute_channel_pipeline(en_ch, publish=not args.no_publish)
+                print(f"[✓] Finished Pair #{pid} (English): {res_en['channel']}")
+            except Exception as e:
+                print(f"[!] Error in Pair #{pid} (English {en_ch['name']}): {e}")
+
+    # 3. فحص استحقاق الفيديو الطويل الإضافي (كل 3 أيام) بعد انتهاء الأزواج اليومية
+    try:
+        is_doc_due, doc_target_ch = director.check_is_long_video_due()
+        if is_doc_due and not args.no_publish:
+            print(f"\n🚀 [CADENCE TRIGGER] Producing 3-day Long Documentary for {doc_target_ch['name']}...")
+            produce_long_documentary(doc_target_ch, publish=not args.no_publish)
+            director.record_long_video_published()
+    except Exception as e:
+        print(f"[!] Long documentary cadence warning: {e}")
 
     # 4. تحديث التقرير النهائي
     director.generate_dashboard_report()
