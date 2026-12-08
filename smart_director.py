@@ -138,11 +138,17 @@ class SmartEmpireDirector:
 
                 posts = r.json().get("data", [])
                 for p in posts:
+                    post_id = p.get("id", "")
                     comments = p.get("comments", {}).get("data", [])
+                    sequel_requests = 0
                     for c in comments:
                         c_id = c.get("id")
                         c_text = (c.get("message") or "").strip()
                         from_user = (c.get("from", {}) or {}).get("name", "صديق القناة")
+
+                        # رصد طلبات الجمهور للجزء الثاني أو الموسم الثاني للأفلام الناجحة
+                        if any(kw in c_text.lower() for kw in ("الجزء التاني", "الجزء الثاني", "جزء تاني", "كمل", "كملي", "الموسم التاني", "الموسم الثاني", "part 2", "season 2", "continue")):
+                            sequel_requests += 1
 
                         if not c_id or not c_text or c_id in self.state.get("replied_comments", []):
                             continue
@@ -167,6 +173,19 @@ class SmartEmpireDirector:
                             print(f"  [✓] Direct FB Reply to '{from_user}' on {ch_name}: {reply_text[:45]}...")
                             self.state["replied_comments"].append(c_id)
                             replied_count += 1
+
+                    # إذا حقق الفيلم أو المسلسل تفاعلاً قوياً أو طلب الجمهور الجزء الثاني -> يُدرج تلقائياً لإنتاج جزء/موسم جديد!
+                    if (sequel_requests >= 2 or len(comments) >= 5) and post_id:
+                        q = self.state.setdefault("hit_sequel_queue", {})
+                        ch_slug = ch.get("slug", ch.get("id", ""))
+                        if post_id not in self.state.get("sequels_produced_for_posts", []):
+                            q[ch_slug] = {
+                                "source_post_id": post_id,
+                                "sequel_requests": sequel_requests,
+                                "comments_count": len(comments),
+                                "trigger": "AUDIENCE_DEMAND_PART_2"
+                            }
+                            print(f"  [🔥 HIT DETECTED] Movie on {ch_name} triggered sequel queue (requests={sequel_requests}, comments={len(comments)})!")
             except Exception:
                 continue
 

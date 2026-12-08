@@ -247,6 +247,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: HookTop,{font_family},{hook_size},&H0028DFFF,&H000000FF,&HB8080A14,&HB8080A14,-1,0,0,0,100,100,0,0,3,11,0,8,45,45,58,1
 Style: SpeakerBadge,{font_family},{spk_size},&H0066D9FF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3.5,2.0,2,60,60,{spk_margin_v},1
 Style: KineticLead,{font_family},{sub_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,5.0,2.8,2,65,65,{margin_v},1
+Style: CtaPill,{font_family},{spk_size},&H00FFFFFF,&H000000FF,&HD00018B8,&HD00018B8,-1,0,0,0,100,100,0,0,3,12,0,8,45,45,145,1
+Style: EndScreenCard,{font_family},{hook_size},&H0045E6FF,&H000000FF,&HD8060A18,&HD8060A18,-1,0,0,0,100,100,0,0,3,14,0,5,50,50,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -254,6 +256,27 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
 """
     lines = [header]
     timings = _resolve_scene_timings(scenes, total_dur)
+
+    # 2026 Algorithm Retention & Conversion Overlays:
+    # 1) Mid-Video Like & Subscribe Micro-Prompt (at 42% runtime for 3.2s)
+    # 2) Pre-Climax 84% Subscribe & Bell Prompt (right before final reveal for 3.8s)
+    # 3) Final 3.6s Interactive End-Screen Card (Like + Subscribe + Comment 'Part 2' + Watch Next)
+    is_ar_hook = any("\u0600" <= c <= "\u06FF" for c in clean_hook)
+    if total_dur >= 18.0:
+        t_mid_s = total_dur * 0.42
+        t_mid_e = min(total_dur - 6.0, t_mid_s + 3.2)
+        t_pre_s = total_dur * 0.83
+        t_pre_e = min(total_dur - 3.6, t_pre_s + 3.6)
+        t_end_s = max(0.0, total_dur - 3.6)
+        t_end_e = total_dur
+        if is_ar_hook:
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 اضغط لايك لو القصة شدتك • اشترك بالقناة 🔔")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 اشترك الآن وفعل الجرس 🔔 قبل كشف المفاجأة!")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 شاشة النهاية: اضغط لايك 👍 • اشترك بالقناة 🔔\\N💬 اكتب (الجزء التاني) في التعليقات وشاهد القصة التالية!")
+        else:
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 HIT LIKE & SUBSCRIBE FOR MORE 🔔")
+            lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 SUBSCRIBE & TURN ON NOTIFICATIONS 🔔")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 END SCREEN: LIKE 👍 • SUBSCRIBE 🔔\\N💬 COMMENT 'PART 2' BELOW & WATCH THE NEXT MYSTERY!")
 
     # Constitutional V12 rule: Do NOT write speaker/character names in subtitles (متكتبش في الترجمة اسم الشخص اللي بيتكلم)
 

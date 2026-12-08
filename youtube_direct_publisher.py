@@ -78,7 +78,7 @@ def upload_video_direct_to_youtube(
         status_dict["privacyStatus"] = "private"
         status_dict["publishAt"] = scheduled_at_iso
     else:
-        status_dict["privacyStatus"] = "private"
+        status_dict["privacyStatus"] = "public"
 
     metadata = {
         "snippet": {
@@ -125,6 +125,10 @@ def upload_video_direct_to_youtube(
             if thumbnail_path and Path(thumbnail_path).exists() and video_id:
                 _set_custom_thumbnail(video_id, Path(thumbnail_path), access_token)
 
+            # Step 4: Auto-insert into Channel Official Playlist for End-Screen / Auto-Play Session Retention
+            if video_id:
+                _auto_add_to_first_playlist(video_id, access_token)
+
             return {
                 "success": True,
                 "video_id": video_id,
@@ -136,6 +140,41 @@ def upload_video_direct_to_youtube(
     except Exception as e:
         print(f"[!] Error uploading video binary: {e}")
     return None
+
+
+def _auto_add_to_first_playlist(video_id: str, access_token: str):
+    """إضافة الفيديو تلقائياً إلى قائمة التشغيل الرسمية للقناة لزيادة مدة الجلسة وشاشة النهاية"""
+    headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
+    try:
+        r_pl = requests.get(
+            "https://www.googleapis.com/youtube/v3/playlists",
+            params={"part": "id,snippet", "mine": "true", "maxResults": 5},
+            headers=headers,
+            timeout=12
+        )
+        items = r_pl.json().get("items", []) if r_pl.status_code == 200 else []
+        playlist_id = items[0]["id"] if items else None
+        if not playlist_id:
+            r_create = requests.post(
+                "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status",
+                headers=headers,
+                json={
+                    "snippet": {"title": "Official Mystery & Drama Series", "description": "Complete Episodes & Stories"},
+                    "status": {"privacyStatus": "public"}
+                },
+                timeout=12
+            )
+            if r_create.status_code in (200, 201):
+                playlist_id = r_create.json().get("id")
+        if playlist_id:
+            requests.post(
+                "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
+                headers=headers,
+                json={"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                timeout=12
+            )
+    except Exception:
+        pass
 
 def _set_custom_thumbnail(video_id: str, thumb_path: Path, access_token: str):
     """رفع الغلاف المخصص للفيديو مباشرة"""

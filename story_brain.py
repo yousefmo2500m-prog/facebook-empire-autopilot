@@ -374,12 +374,31 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
     return None
 
 def _finalize_story(res: Dict[str, Any], channel_info: Optional[Dict[str, Any]] = None, topic_key: str = "", topic_desc: str = "") -> Dict[str, Any]:
+    if not res:
+        return res
+    lang = (channel_info or {}).get("lang", "ar")
+    scenes = res.get("scenes") or []
+    # 2026 Algorithm Hack: Inject Spoken Like + Subscribe + End-Screen CTA at the 85% Pre-Climax & Final Scene if not already spoken
+    if len(scenes) >= 3:
+        pre_climax_sc = scenes[-2]
+        final_sc = scenes[-1]
+        d_pre = str(pre_climax_sc.get("dialogue", "")).strip()
+        d_fin = str(final_sc.get("dialogue", "")).strip()
+        if lang == "ar":
+            if "لايك" not in d_pre and "اشترك" not in d_pre:
+                pre_climax_sc["dialogue"] = f"{d_pre}.. وقبل ما نكشف الصدمة اللي ظهرت، اضغط لايك واشترك في القناة دلوقتي!"
+            if "كومنت" not in d_fin and "تعليق" not in d_fin and "شاشة النهاية" not in d_fin:
+                final_sc["dialogue"] = f"{d_fin}.. اكتب رأيك أو الجزء التاني في الكومنتات وشوف الفيلم اللي جاي على شاشة النهاية!"
+        else:
+            if "like" not in d_pre.lower() and "subscribe" not in d_pre.lower():
+                pre_climax_sc["dialogue"] = f"{d_pre} — and before we reveal the final shock, hit Like and Subscribe right now!"
+            if "comment" not in d_fin.lower() and "end screen" not in d_fin.lower():
+                final_sc["dialogue"] = f"{d_fin} — Drop 'PART 2' in the comments and tap the next mystery on the end screen!"
+
     if res and channel_info:
         res["topic_key"] = topic_key
         _record_story_in_ledger(res, channel_info, topic_key, topic_desc)
     """فحص العنوان والهوك الافتتاحي وترقيتهما تلقائياً عبر محرك youtube_intelligence V2.0"""
-    if not res:
-        return res
     try:
         from youtube_intelligence import enforce_viral_hook_and_title, generate_video_chapters
         is_ar = any("\u0600" <= c <= "\u06FF" for c in str(res.get("hook_title", "")))
@@ -409,13 +428,42 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     lang = channel_info.get("lang", "ar")
 
     channel_specific_rules = ""
-    if c_slug == "ch2_bayn_alawalim" or c_id == "fb_ch2_between_worlds" or "بين العوالم" in c_name:
-        channel_specific_rules = """
-قواعد إخراجية خاصة وإلزامية لقناة «بَـيـن الـعَـوالِـم» (Character-Driven Live-Action Egyptian Mystery Drama):
-- حظر صارم لتقليد الأسماء: يُمنع منعاً باتاً استخدام أسماء القنوات المرجعية مثل (وعد برياس، برياس، محسن، ماجد، نيمور، الباحث منصور، محيي، شمهور). ابتكر دائماً أسماء شخصيات مصرية أصلية ومستقلة تماماً خاصة بقناتنا (مثل: يحيى، سلطان، سُليمة، كهرمانة، الدكتور منصور، نوح، سلمى) وأسماء سلاسل أصلية خاصة بـ «بَـيـن الـعَـوالِـم».
+    if c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or c_id in ("fb_ch2_between_worlds", "fb_ch7_between_worlds_en") or "بين العوالم" in c_name:
+        # نظام الأفلام والمسلسلات المتعددة المتجددة (Multi-Movie & Hit-Driven Sequel Studio):
+        # 1) يفحص ما إذا كان هناك فيلم أو مسلسل سابق ضرب في التفاعل وطلب الجمهور منه (الجزء الثاني / الموسم الثاني)
+        # 2) إذا لم يكن هناك طلب لجزء ثانٍ، يبتكر فيلماً أو مسلسلاً جديداً كلياً بفكرة جديدة وأسماء وشخصيات جديدة تماماً!
+        cast_rosters = [
+            "الطاقم أ (فيلم/مسلسل جديد): آدم (البطل)، سلمى (البطلة)، طارق (الصديق)، د. شريف (الخبير)",
+            "الطاقم ب (فيلم/مسلسل جديد): كريم (البطل)، دليلة (البطلة)، فريد (الصديق)، الكابتن حازم",
+            "الطاقم ج (فيلم/مسلسل جديد): زين (البطل)، ملك (البطلة)، عمر (الصديق)، الباحث رائد",
+            "الطاقم د (فيلم/مسلسل جديد): مروان (البطل)، ليلى (البطلة)، نديم (الصديق)، د. هالة",
+            "الطاقم هـ (فيلم/مسلسل جديد): يحيى (البطل)، كهرمانة (البطلة)، سلطان (الصديق)، د. منصور",
+            "الطاقم و (فيلم/مسلسل جديد): تامر (البطل)، يارا (البطلة)، سيف (الصديق)، المستشار نبيل",
+        ]
+        roster_idx = len(ledger.get("published_stories", [])) % len(cast_rosters)
+        selected_roster = cast_rosters[roster_idx]
+        sequel_directive = f"ابتكر فيلماً أو مسلسلاً قصيراً جديداً كلياً بفكرة جديدة وعنوان جديد واستخدم هذا الطاقم الحصري من الأسماء: ({selected_roster}). ممنوع تكرار أسماء الأفلام السابقة."
+        try:
+            st_path = Path(__file__).resolve().parent / "state" / "director_state.json"
+            if st_path.exists():
+                st_data = json.loads(st_path.read_text(encoding="utf-8"))
+                hit_q = st_data.get("hit_sequel_queue", {}).get(c_slug)
+                if hit_q and ledger.get("published_stories"):
+                    last_ch_stories = [s for s in ledger["published_stories"] if s.get("channel_slug") == c_slug]
+                    if last_ch_stories:
+                        hit_title = last_ch_stories[-1].get("title", "")
+                        sequel_directive = f"🔥 الجمهور تفاعل بقوة وطلب تكملة الفيلم/المسلسل السابق ({hit_title})! اكتب الآن (الجزء الثاني / الموسم الثاني) المكمل مباشرة لأحداث ({hit_title}) بنفس أبطاله وشخصياته مع تصعيد درامي أكبر!"
+        except Exception:
+            pass
+
+        channel_specific_rules = f"""
+قواعد إخراجية خاصة وإلزامية لقناة «بَـيـن الـعَـوالِـم / Between Worlds» (Multi-Movie & Hit-Series Live-Action Studio):
+- نظام الأفلام والمسلسلات المتعددة: القناة تنتج أفلاماً ومسلسلات قصيرة متعددة، كل فيلم أو مسلسل جديد له فكرة مختلفة وعنوان مختلف وأسماء وشخصيات مختلفة تماماً، وإذا أعجب فيلم أو مسلسل الجمهور بقوة يُنتج منه الجزء الثاني أو الموسم الثاني.
+- التوجيه الحالي لهذه الحلقة: {sequel_directive}
+- حظر صارم لتقليد أسماء القنوات المرجعية: يُمنع منعاً باتاً استخدام أسماء مثل (وعد برياس، برياس، محسن، ماجد، نيمور، محيي، شمهور).
 - الترابط الدرامي الكامل (Scene Linking): جميع المشاهد العشرة تدور في مكان واحد متصل مع ثبات ملابس وملامح الأبطال في كل لقطة.
-- الربط السردي والحواري: الراوي البطل بضمير المتكلم يربط الحدث بجملة سريعة ("همست لسلطان وقلت له..."، "رد عليا سلطان وقال...") ثم يدخل الأبطال فوراً في حوار مصري عامي تفاعلي سريع وجهاً لوجه.
-- التفاعل البصري وحركة الشفاه الإلزامية: كل كادر يجب أن يجمع شخصيتين أو ثلاث معاً في نفس الكادر (Two-Shot / Three-Shot / Over-The-Shoulder) وهم يتبادلون النظرات وحركة اليدين وحركة الشفاه والفم الواضحة أثناء الكلام (speaking passionately in Arabic with clear open-and-close mouth and lip movements, expressive hand gestures, turning head toward companion). يُمنع منعاً باتاً المشاهد المنفصلة الصامتة أو الوقوف الثابت.
+- الربط السردي والحواري: الراوي البطل بضمير المتكلم يربط الحدث بجملة سريعة ثم يدخل الأبطال فوراً في حوار مصري عامي عصري تفاعلي سريع وجهاً لوجه.
+- التفاعل البصري وحركة الشفاه الإلزامية: كل كادر يجب أن يجمع شخصيتين أو ثلاث معاً في نفس الكادر (Two-Shot / Three-Shot / Over-The-Shoulder) وهم يتبادلون النظرات وحركة اليدين وحركة الشفاه والفم الواضحة أثناء الكلام (speaking passionately in Arabic with clear open-and-close mouth and lip movements, expressive hand gestures, turning head toward companion).
 """
     elif c_slug == "ch7_aldalil_alakhir" or c_id == "ch7_aldalil_alakhir" or "الدليل الأخير" in c_name:
         channel_specific_rules = """
