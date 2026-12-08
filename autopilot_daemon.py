@@ -50,5 +50,5 @@ def run_daemon_tick():
 
 if __name__ == "__main__":
     log_event("🚀 Starting Facebook Empire Autopilot Daemon...")
-    log_event(f"Status: 10 Channels Loaded | Publishing Frozen: {PUBLISHING_FROZEN}")
+    log_event(f"Status: {len(MASTER_EMPIRE_CHANNELS)} Channels (7 Twin Pairs) Loaded | Publishing Frozen: {PUBLISHING_FROZEN}")
     run_daemon_tick()
