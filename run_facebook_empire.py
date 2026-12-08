@@ -125,35 +125,36 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         if not out_mp4.exists() or out_mp4.stat().st_size < 2_000_000:
             raise RuntimeError(f"[QUALITY GATE BLOCKED] Video {out_mp4} failed size check (<2MB); aborting publish.")
 
-        # قراءة وتحديث عداد المواسم والحلقات التلقائي (S01E01 -> S01E02)
+        # تحديث سجل الحلقات في الخلفية بدون إجبار الفيديوهات المستقلة على كتابة (الموسم 1 • الحلقة 1) في العنوان
         import json
         reg_path = Path(__file__).resolve().parent / "corporate_reports" / "seasons_partitions_playlists_registry.json"
         is_en = (lang.lower() == "en")
-        ep_badge = "【Season 1 • Episode 1】" if is_en else "【الموسم 1 • الحلقة 1】"
+        ch_slug = channel.get("slug", ch_id)
+        is_serialized_drama = ch_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en")
         playlist_name = (channel.get("playlists") or (["Official Series"] if is_en else ["السلسلة الرسمية"]))[0]
         partition_name = (channel.get("partitions") or (["Main Vault"] if is_en else ["القسم الرئيسي"]))[0]
+        e_num = 1
         if reg_path.exists():
             try:
                 reg_data = json.loads(reg_path.read_text(encoding="utf-8"))
-                ch_slug = channel.get("slug", ch_id)
                 ch_reg = reg_data.get("channels", {}).get(ch_slug, {})
-                s_num = int(ch_reg.get("current_season_number", 1))
                 e_num = int(ch_reg.get("current_episode_number", 1))
-                ep_badge = f"【Season {s_num} • Episode {e_num}】" if is_en else f"【الموسم {s_num} • الحلقة {e_num}】"
                 ch_reg["current_episode_number"] = e_num + 1
                 reg_data.setdefault("channels", {})[ch_slug] = ch_reg
                 reg_path.write_text(json.dumps(reg_data, ensure_ascii=False, indent=2), encoding="utf-8")
             except Exception as e:
                 print(f"[!] Season registry update warning: {e}")
 
+        # القنوات الـ 12 المستقلة تنشر كل فيديو كقصة مستقلة كاملة بدون "الموسم 1 الحلقة 1" حتى لا ينفر المشاهد الجديد في الخوارزمية
+        clean_title = story['hook_title']
         if is_en:
-            cliff = story.get("cliffhanger_hook", "Follow the channel so you don't miss the next part!")
-            pinned = story.get("pinned_comment", f"🔥 {ep_badge} from «{playlist_name}» — What would you do in this situation? Drop your theory below 👇")
-            caption = f"{ep_badge} ⚠️ {story['hook_title']}\n📂 Section: {partition_name} | 🎬 Playlist: {playlist_name}\n\n{cliff}\n\n#Reels #Shorts #Mystery #{ch_name.replace(' ', '_')}"
+            cliff = story.get("cliffhanger_hook", "Follow the channel for more mind-blowing stories!")
+            pinned = story.get("pinned_comment", f"🔥 What do you think really happened here? Drop your theory in the comments 👇")
+            caption = f"{clean_title}\n\n{cliff}\n\n#Reels #Shorts #Mystery #{ch_name.replace(' ', '_')}"
         else:
-            cliff = story.get("cliffhanger_hook", "تابع القناة ليصلك الجزء القادم فوراً!")
-            pinned = story.get("pinned_comment", f"🔥 {ep_badge} من «{playlist_name}» — برأيك لو كنت في الموقف ده كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇")
-            caption = f"{ep_badge} ⚠️ {story['hook_title']}\n📂 القسم: {partition_name} | 🎬 القائمة: {playlist_name}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
+            cliff = story.get("cliffhanger_hook", "تابع القناة عشان يوصلك كل جديد أول بأول!")
+            pinned = story.get("pinned_comment", f"🔥 تفتكر إيه السر الحقيقي ورا اللي حصل؟ اكتب رأيك في الكومنتات 👇")
+            caption = f"{clean_title}\n\n{cliff}\n\n#ريلز #غموض #قصص_واقعية #{ch_name.replace(' ', '_')}"
         first_comm = pinned
         tags = ["shorts", "reels", "mystery", ch_name.replace(' ', '_')]
 
@@ -161,7 +162,7 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         pub_result = publish_empire_content_direct(
             channel_info=channel,
             video_path=out_mp4,
-            title=f"{ep_badge} {story['hook_title']}",
+            title=clean_title,
             description=caption,
             tags=tags,
             is_long_video=False,
