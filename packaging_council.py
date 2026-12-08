@@ -41,7 +41,7 @@ def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str,
     keys = _get_llm_keys()
     # 1. Try Groq fast high-reasoning models
     for gk in keys["groq"][:4]:
-        for model in ("qwen/qwen3-32b", "llama-3.3-70b-versatile"):
+        for model in ("openai/gpt-oss-120b", "openai/gpt-oss-120b"):
             try:
                 payload: Dict[str, Any] = {
                     "model": model,
