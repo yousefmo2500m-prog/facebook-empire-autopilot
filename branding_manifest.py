@@ -293,7 +293,9 @@ MASTER_EMPIRE_CHANNELS = [
         "pair_id": 6,
         "twin_slug": "ch13_storytellers_ledger_en",
         "twin_channel_id": "fb_ch11_storytellers_ledger_en",
-        "fb_page_name": "دفتر راوي"
+        "fb_page_name": "دفتر راوي",
+        "youtube_channel_id": "UCqvfe94d1DRzi-sUJ8hw-CA",
+        "youtube_handle": "@daftarrawi"
     },
     {
         "id": "ch7_aldalil_alakhir",
@@ -343,7 +345,9 @@ MASTER_EMPIRE_CHANNELS = [
         "pair_id": 7,
         "twin_slug": "ch14_the_final_clue_en",
         "twin_channel_id": "fb_ch12_the_final_clue_en",
-        "fb_page_name": "الدليل الأخير"
+        "fb_page_name": "الدليل الأخير",
+        "youtube_channel_id": "UCDfm3uIqu4I2l73tzcEGOfg",
+        "youtube_handle": "@eldalilelakhir"
     },
     {
         "id": "fb_ch6_mythic_vault_en",
@@ -593,7 +597,9 @@ MASTER_EMPIRE_CHANNELS = [
             "Shocking Endings Anthology"
         ],
         "twin_slug": "ch6_daftar_rawi",
-        "fb_page_name": "Velvet Tales"
+        "fb_page_name": "Velvet Tales",
+        "youtube_channel_id": "UCEWuB_e71JFYPVXzWbvZfVw",
+        "youtube_handle": "@velvettalesclub"
     },
     {
         "id": "fb_ch12_the_final_clue_en",
@@ -641,6 +647,8 @@ MASTER_EMPIRE_CHANNELS = [
             "The Final Clue Documentary Series"
         ],
         "twin_slug": "ch7_aldalil_alakhir",
-        "fb_page_name": "Mindlock"
+        "fb_page_name": "Mindlock",
+        "youtube_channel_id": "UCHTZVuCmJOPGzGBGV9Jlx_g",
+        "youtube_handle": "@mindlockcases"
     }
 ]
