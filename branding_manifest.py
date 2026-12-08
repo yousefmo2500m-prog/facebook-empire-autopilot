@@ -2,13 +2,13 @@
 """
 خريطة البراندينج والربط المباشر المعتمدة رسمياً لإمبراطورية الـ 14 قناة (7 أزواج متطابقة: 7 قنوات عربية + 7 قنوات إنجليزية)
 كل زوج (Pair 1..7) يتكون من قناة عربية وتوأمها الإنجليزي ويتم إنتاجهما ونشرهما معاً:
-- الزوج 1: سِـرداب الأسـاطـيـر <-> Mythic Vault
-- الزوج 2: بَـيـن الـعَـوالِـم <-> Between Worlds
-- الزوج 3: ذَاكِـرَة الأَرض <-> Lost Epochs
-- الزوج 4: مَـلَـفّـات سِـرِّيَّـة <-> Classified Files
-- الزوج 5: شَـفـرَة الـكَـون <-> Cosmic Code
-- الزوج 6: دَفـتَـر رَاوي <-> Storyteller's Ledger
-- الزوج 7: الـدَّلِـيـل الأَخِـيـر <-> The Final Clue
+- الزوج 1: سِـرداب الأسـاطـيـر (1502696702921917) <-> Mythic Vault (1439823825882075)
+- الزوج 2: بَـيـن الـعَـوالِـم (1566173123242332) <-> Between Worlds (1490712510790092)
+- الزوج 3: ذَاكِـرَة الأَرض (1399731836565751) <-> Lost Epochs (1371258942748210)
+- الزوج 4: مَـلَـفّـات سِـرِّيَّـة (1484436684754611) <-> Classified Files (1365949939944203)
+- الزوج 5: شَـفـرَة الـكَـون (1528905610296230) <-> Cosmic Code (1552746411247223)
+- الزوج 6: دَفـتَـر رَاوي (1514538728400958) <-> Velvet Tales (1436197439584796)
+- الزوج 7: الـدَّلِـيـل الأَخِـيـر (1401932096345522) <-> Mindlock (1557116124142151)
 """
 
 MASTER_EMPIRE_CHANNELS = [
@@ -54,7 +54,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 1,
         "twin_slug": "ch8_mythic_vault_en",
-        "twin_channel_id": "fb_ch6_mythic_vault_en"
+        "twin_channel_id": "fb_ch6_mythic_vault_en",
+        "fb_page_name": "سرداب الأساطير"
     },
     {
         "id": "fb_ch2_between_worlds",
@@ -109,7 +110,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 2,
         "twin_slug": "ch9_between_worlds_en",
-        "twin_channel_id": "fb_ch7_between_worlds_en"
+        "twin_channel_id": "fb_ch7_between_worlds_en",
+        "fb_page_name": "بين العوالم"
     },
     {
         "id": "fb_ch3_lost_epochs",
@@ -153,7 +155,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 3,
         "twin_slug": "ch10_lost_epochs_en",
-        "twin_channel_id": "fb_ch8_lost_epochs_en"
+        "twin_channel_id": "fb_ch8_lost_epochs_en",
+        "fb_page_name": "ذاكِـرة الأرض"
     },
     {
         "id": "fb_ch4_classified_files",
@@ -197,7 +200,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 4,
         "twin_slug": "ch11_classified_files_en",
-        "twin_channel_id": "fb_ch9_classified_files_en"
+        "twin_channel_id": "fb_ch9_classified_files_en",
+        "fb_page_name": "مَـلَـفّـات سِـرّيّـة"
     },
     {
         "id": "fb_ch5_cosmic_code",
@@ -241,7 +245,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 5,
         "twin_slug": "ch12_cosmic_code_en",
-        "twin_channel_id": "fb_ch10_cosmic_code_en"
+        "twin_channel_id": "fb_ch10_cosmic_code_en",
+        "fb_page_name": "شـفـرة الـكـون"
     },
     {
         "id": "ch6_daftar_rawi",
@@ -262,7 +267,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "novels_and_stories_real_and_fictional_all_genres",
         "zernio_key_var": "ZERNIO_KEY_6",
         "account_id": "daftar_rawi_account",
-        "page_id": "daftar_rawi_page",
+        "page_id": "1514538728400958",
         "seasons": [
             {
                 "season_id": "S01",
@@ -287,7 +292,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 6,
         "twin_slug": "ch13_storytellers_ledger_en",
-        "twin_channel_id": "fb_ch11_storytellers_ledger_en"
+        "twin_channel_id": "fb_ch11_storytellers_ledger_en",
+        "fb_page_name": "دفتر راوي"
     },
     {
         "id": "ch7_aldalil_alakhir",
@@ -311,7 +317,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
         "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "aldalil_alakhir_account",
-        "page_id": "aldalil_alakhir_page",
+        "page_id": "1401932096345522",
         "seasons": [
             {
                 "season_id": "S01",
@@ -336,7 +342,8 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "pair_id": 7,
         "twin_slug": "ch14_the_final_clue_en",
-        "twin_channel_id": "fb_ch12_the_final_clue_en"
+        "twin_channel_id": "fb_ch12_the_final_clue_en",
+        "fb_page_name": "الدليل الأخير"
     },
     {
         "id": "fb_ch6_mythic_vault_en",
@@ -376,7 +383,8 @@ MASTER_EMPIRE_CHANNELS = [
             "Atlantis & The Pillars of Iram Series",
             "Secrets of the Pharaohs & High Priests",
             "Mythological Creatures Anthology"
-        ]
+        ],
+        "fb_page_name": "Mythic Vault"
     },
     {
         "id": "fb_ch7_between_worlds_en",
@@ -416,7 +424,8 @@ MASTER_EMPIRE_CHANNELS = [
             "The Vault Covenant Full Drama Saga (Parts 1-15)",
             "Between Worlds Live-Action Short Films",
             "Midnight Paranormal Drama Series"
-        ]
+        ],
+        "fb_page_name": "Between Worlds"
     },
     {
         "id": "fb_ch8_lost_epochs_en",
@@ -456,7 +465,8 @@ MASTER_EMPIRE_CHANNELS = [
             "Heracleion & Sunken Metropolises Series",
             "Wonders of the Ancient World",
             "Forbidden Archaeological Discoveries"
-        ]
+        ],
+        "fb_page_name": "Lost Epochs"
     },
     {
         "id": "fb_ch9_classified_files_en",
@@ -496,7 +506,8 @@ MASTER_EMPIRE_CHANNELS = [
             "Baffling Historical Mysteries (Files 1-30)",
             "Vanished Armies & Lost Treasures",
             "Secrets of Ancient Manuscripts"
-        ]
+        ],
+        "fb_page_name": "Classified Files"
     },
     {
         "id": "fb_ch10_cosmic_code_en",
@@ -536,7 +547,8 @@ MASTER_EMPIRE_CHANNELS = [
             "Ocean Planets & Time Dilation Series",
             "Mysterious Deep Space Signals",
             "Epic Sci-Fi Anthology"
-        ]
+        ],
+        "fb_page_name": "Cosmic Code"
     },
     {
         "id": "fb_ch11_storytellers_ledger_en",
@@ -545,7 +557,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "ch6_daftar_rawi",
         "slug": "ch13_storytellers_ledger_en",
         "folder": "13_Storytellers_Ledger",
-        "name": "Storyteller's Ledger",
+        "name": "Velvet Tales",
         "lang": "en",
         "tagline": "Gripping Stories • Real & Fictional • Single-Narrator Dramatic Arc",
         "bio": "Captivating real and fictional stories across all genres told by a single consistent human narrator with dynamic emotional intensity.",
@@ -557,7 +569,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "novels_and_stories_real_and_fictional_all_genres",
         "zernio_key_var": "ZERNIO_KEY_6",
         "account_id": "storytellers_ledger_account",
-        "page_id": "storytellers_ledger_page",
+        "page_id": "1436197439584796",
         "seasons": [
             {
                 "season_id": "S01",
@@ -580,7 +592,8 @@ MASTER_EMPIRE_CHANNELS = [
             "Storyteller's Ledger Short Films",
             "Shocking Endings Anthology"
         ],
-        "twin_slug": "ch6_daftar_rawi"
+        "twin_slug": "ch6_daftar_rawi",
+        "fb_page_name": "Velvet Tales"
     },
     {
         "id": "fb_ch12_the_final_clue_en",
@@ -589,7 +602,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "ch7_aldalil_alakhir",
         "slug": "ch14_the_final_clue_en",
         "folder": "14_The_Final_Clue",
-        "name": "The Final Clue",
+        "name": "Mindlock",
         "lang": "en",
         "tagline": "Dark Investigative Documentary • FBI Dossiers & Massive Heists • Unsolved Mysteries",
         "bio": "Dark realistic investigative documentaries covering FBI cold cases, impossible museum heists, forensic breakthroughs, and historical mysteries.",
@@ -604,7 +617,7 @@ MASTER_EMPIRE_CHANNELS = [
         "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
         "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "the_final_clue_account",
-        "page_id": "the_final_clue_page",
+        "page_id": "1557116124142151",
         "seasons": [
             {
                 "season_id": "S01",
@@ -627,6 +640,7 @@ MASTER_EMPIRE_CHANNELS = [
             "Declassified FBI Cold Cases",
             "The Final Clue Documentary Series"
         ],
-        "twin_slug": "ch7_aldalil_alakhir"
+        "twin_slug": "ch7_aldalil_alakhir",
+        "fb_page_name": "Mindlock"
     }
 ]
