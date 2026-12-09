@@ -122,23 +122,28 @@ def generate_flux_image(
     try:
         import io
         import urllib.parse
-        q_enc = urllib.parse.quote(enriched_prompt[:420])
-        for p_try in range(5):
+        short_clean_p = f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting: {prompt[:210]}. No text, no watermark."
+        q_enc = urllib.parse.quote(short_clean_p)
+        for p_try in range(6):
             seed_val = 2026 + call_idx * 17 + p_try * 101
-            mdl = "flux" if p_try < 3 else "turbo"
+            mdl = "flux" if p_try < 4 else "turbo"
             p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}&model={mdl}&nologo=true&seed={seed_val}"
             with _POLLINATIONS_LOCK:
                 try:
-                    rp = requests.get(p_url, timeout=30)
+                    rp = requests.get(p_url, timeout=40)
                     if rp.status_code == 200 and len(rp.content) > 15000:
                         with Image.open(io.BytesIO(rp.content)) as im:
-                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                            rgb_im = im.convert("RGB")
+                            # Crop outer 6% margin to eliminate any corner provider badge before Lanczos fit
+                            cw, ch = rgb_im.size
+                            cropped = rgb_im.crop((int(cw * 0.03), int(ch * 0.03), int(cw * 0.94), int(ch * 0.94)))
+                            ImageOps.fit(cropped, (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
                         print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
-                        time.sleep(0.8)
+                        time.sleep(0.6)
                         return True
                 except Exception:
                     pass
-                time.sleep(1.2)
+                time.sleep(1.0)
     except Exception as e:
         print(f"[!] Pollinations FLUX notice: {e}")
 

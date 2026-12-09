@@ -482,7 +482,7 @@ def render_v14_glassmorphic_master_reel(
         pts_factor = sc_dur / raw_v_dur
         vf = (
             f"setpts={pts_factor:.4f}*PTS,"
-            "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+            "scale=1160:2060:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1080:1920,"
             "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
             "unsharp=5:5:0.85:5:5:0.0,"
@@ -551,8 +551,8 @@ def render_v14_glassmorphic_master_reel(
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                "-maxrate", "8500k", "-bufsize", "17000k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                "-maxrate", "3500k", "-bufsize", "7000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]
@@ -921,7 +921,7 @@ def render_horizontal_documentary(
         pts_factor = sc_dur / raw_v_dur
         vf = (
             f"setpts={pts_factor:.4f}*PTS,"
-            "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+            "scale=2060:1160:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1920:1080,"
             "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
             "unsharp=5:5:0.85:5:5:0.0,"
@@ -1004,8 +1004,8 @@ def render_horizontal_documentary(
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                "-maxrate", "8500k", "-bufsize", "17000k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                "-maxrate", "3500k", "-bufsize", "7000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]

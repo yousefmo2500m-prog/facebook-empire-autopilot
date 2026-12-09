@@ -206,9 +206,28 @@ def execute_channel_pipeline(
     print(f"🎬 [SHORT/REEL 9:16 PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
     print(f"{'='*60}")
 
-    story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
     temp_dir = TEMP_ROOT / f"temp_{ch_id}_short"
     temp_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
+    story_cache_p = temp_dir / "story_cache.json"
+    existing_clips = [temp_dir / f"clip_{i:02d}.mp4" for i in range(10)]
+    if out_mp4.exists() and out_mp4.stat().st_size > 2_000_000 and all(p.exists() and p.stat().st_size > 20000 for p in existing_clips) and story_cache_p.exists():
+        print(f"[✓] Resuming from completed Short for {ch_name}: {out_mp4.name}")
+        cached_story = json.loads(story_cache_p.read_text(encoding="utf-8"))
+        return {
+            "channel": ch_name,
+            "reel": str(out_mp4),
+            "story": cached_story,
+            "video_clips": existing_clips,
+            "temp_dir": temp_dir,
+            "publish_result": {"status": "already_scheduled"},
+        }
+
+    story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
+    try:
+        story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
     scenes = story.get("scenes", [])
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
 
@@ -219,6 +238,8 @@ def execute_channel_pipeline(
         def _gen_one_scene_clip(idx_sc):
             idx, sc = idx_sc
             clip_p = temp_dir / f"clip_{idx:02d}.mp4"
+            if clip_p.exists() and clip_p.stat().st_size > 20000:
+                return idx, clip_p
             sc_dur = float(sc.get("audio_duration", 4.8))
             ok = generate_ai_video_clip(
                 sc["visual_prompt"],
