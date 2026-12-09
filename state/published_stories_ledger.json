@@ -2,21 +2,21 @@
   "version": "24.1",
   "published_stories": [
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "voynich_manuscript_unbreakable_cipher",
-      "title": "مخطوطة فوينيتش: 240 صفحة من كوكب تاني محبوسة في خزنة ييل!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "petra_hidden_water_conduits_treasury_vault",
+      "title": "البتراء: أوضة سرية تحت الخزنة واللغز اللي حير العلماء",
       "core_entities": [
-        "مخطوطه",
-        "فوينيتش",
-        "صفحه",
-        "كوكب",
-        "تاني",
-        "محبوسه",
-        "خزنه",
-        "مخطوطه"
+        "البتراء",
+        "اوضه",
+        "سريه",
+        "الخزنه",
+        "واللغز",
+        "اللي",
+        "العلماء",
+        "الاوضه"
       ],
-      "fingerprint": "dee0365c8ff18dd5",
+      "fingerprint": "746dde996729f201",
       "created_at": "2026-12-09T19:54:27Z"
     }
   ]
