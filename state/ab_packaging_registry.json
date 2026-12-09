@@ -1,87 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796846895,
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "channel_name": "Lost Epochs",
-      "channel_slug": "ch10_lost_epochs_en",
-      "youtube_video_id": null,
+      "timestamp": 1796846935,
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "channel_name": "Mindlock",
+      "channel_slug": "ch14_the_final_clue_en",
+      "youtube_video_id": "dvng_GZ8DbY",
       "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الخزنة المفتوحة + الجملة الحماسية] | المرحلة 2 (5-18ث): [كشف تفاصيل الأوضة اللي لقوها تحت البتراء] | المرحلة 3 (18-30ث): [لغز هندسة المية اللي ملوش تفسير لحد دلوقتي]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صوت هواء عاصف وباب طيارة بيتفتح + دي بي كوبر نط من هنا بـ 200 ألف دولار واختفى في وسط العاصفة!] | المرحلة 2 (5-18ث): [جرافيك سريع لمسار الطيارة والفلوس وهي بتطير + الراجل ده عمل المستحيل.. خطف طيارة، خد الفلوس، ونط بالباراشوت في عز الضلمة والمطر، والشرطة ملقيتلوش أثر لحد دلوقتي!] | المرحلة 3 (18-30ث): [صورة حقيقية لشنطة قديمة تحت الأرض + بس اللعبة مخلصتش هنا، لما ظهرت ورقة فلوس واحدة في مكان مكنش حد يتخيله، قلبت القضية كلها وشككتنا في كل اللي فات!]",
       "candidates": [
         {
           "variant_id": "A",
-          "title": "Petra’s Hidden Chamber: The Secret Beneath The Treasury Revealed",
-          "thumb_text_3words": "SECRET CHAMBER OPENED",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_A.jpg",
-          "judge_score": 98,
-          "pixel_contrast_std": 78.13,
-          "combined_score": 98.4,
-          "weakness_fixed": "العنوان كان تقليدي جداً ولا يثير الفضول الكافي، تم إضافة عنصر الصدمة واللغز الهندسي لزيادة التفاعل."
+          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
+          "thumb_text_3words": "WHERE IS CASH?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 77.23,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان وصفي زيادة عن اللزوم، عدلناه عشان يبدأ بالاسم فوراً ويخلق فجوة فضول عن العاصفة والمستحيل اللي حصل."
         },
         {
           "variant_id": "B",
-          "title": "Petra’s Hidden Chamber: The Secret Beneath The Treasury Revealed",
-          "thumb_text_3words": "SECRET CHAMBER OPENED",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_B.jpg",
-          "judge_score": 95,
-          "pixel_contrast_std": 87.58,
-          "combined_score": 96.0,
-          "weakness_fixed": "العنوان يفتقر لعنصر التشويق البصري، تم تحويله ليركز على 'السر' الذي لا يعرفه أحد."
+          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
+          "thumb_text_3words": "WHERE IS CASH?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 71.61,
+          "combined_score": 95.1,
+          "weakness_fixed": "استخدام كلمة 'كيف' في المسودة كان فصحى، حولناها لـ 'إزاي' وركزنا على عجز الجهاز الأمني عشان نزود التحدي."
         },
         {
           "variant_id": "C",
-          "title": "Petra’s Hidden Chamber: The Secret Beneath The Treasury Revealed",
-          "thumb_text_3words": "SECRET CHAMBER OPENED",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_C.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 72.99,
-          "combined_score": 95.2,
-          "weakness_fixed": "كلمة 'اكتشاف' مستهلكة، تم التركيز على 'الخزنة' و'الأرض' لربط المشاهد بالمكان الشهير فوراً."
+          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
+          "thumb_text_3words": "WHERE IS CASH?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 50.64,
+          "combined_score": 88.5,
+          "weakness_fixed": "العنوان كان هادي، خليناه هجومي أكتر بالتركيز على 'السر اللي خبوه' عشان المشاهد يحس إن فيه مؤامرة."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796846682,
-      "channel_id": "fb_ch3_lost_epochs",
-      "channel_name": "ذَاكِـرَة الأَرض",
-      "channel_slug": "ch3_zakirat_alard",
-      "youtube_video_id": null,
-      "active_variant": "A",
+      "timestamp": 1796846743,
+      "channel_id": "ch7_aldalil_alakhir",
+      "channel_name": "الـدَّلِـيـل الأَخِـيـر",
+      "channel_slug": "ch7_aldalil_alakhir",
+      "youtube_video_id": "Gv_aM9ULpa4",
+      "active_variant": "B",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الخزنة المفتوحة + الجملة الحماسية] | المرحلة 2 (5-18ث): [كشف تفاصيل الأوضة اللي لقوها تحت البتراء] | المرحلة 3 (18-30ث): [لغز هندسة المية اللي ملوش تفسير لحد دلوقتي]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صوت هواء عاصف وباب طيارة بيتفتح + دي بي كوبر نط من هنا بـ 200 ألف دولار واختفى في وسط العاصفة!] | المرحلة 2 (5-18ث): [جرافيك سريع لمسار الطيارة والفلوس وهي بتطير + الراجل ده عمل المستحيل.. خطف طيارة، خد الفلوس، ونط بالباراشوت في عز الضلمة والمطر، والشرطة ملقيتلوش أثر لحد دلوقتي!] | المرحلة 3 (18-30ث): [صورة حقيقية لشنطة قديمة تحت الأرض + بس اللعبة مخلصتش هنا، لما ظهرت ورقة فلوس واحدة في مكان مكنش حد يتخيله، قلبت القضية كلها وشككتنا في كل اللي فات!]",
       "candidates": [
         {
-          "variant_id": "A",
-          "title": "البتراء: أوضة سرية تحت الخزنة واللغز اللي حير العلماء",
-          "thumb_text_3words": "أوضة سرية اتفتحت!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_A.jpg",
-          "judge_score": 98,
-          "pixel_contrast_std": 76.48,
-          "combined_score": 98.4,
-          "weakness_fixed": "العنوان كان تقليدي جداً ولا يثير الفضول الكافي، تم إضافة عنصر الصدمة واللغز الهندسي لزيادة التفاعل."
-        },
-        {
           "variant_id": "B",
-          "title": "خزنة البتراء: السر اللي خفوه تحت الأرض وإزاي هندسوا المية",
-          "thumb_text_3words": "ممنوع الدخول نهائياً!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_B.jpg",
-          "judge_score": 95,
-          "pixel_contrast_std": 85.37,
-          "combined_score": 96.0,
-          "weakness_fixed": "العنوان يفتقر لعنصر التشويق البصري، تم تحويله ليركز على 'السر' الذي لا يعرفه أحد."
+          "title": "دي بي كوبر: إزاي أغرب خاطف طيارات هرب من الـ FBI ومالوش أي أثر؟",
+          "thumb_text_3words": "الـ FBI استسلم!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 89.01,
+          "combined_score": 95.2,
+          "weakness_fixed": "استخدام كلمة 'كيف' في المسودة كان فصحى، حولناها لـ 'إزاي' وركزنا على عجز الجهاز الأمني عشان نزود التحدي."
         },
         {
           "variant_id": "C",
-          "title": "البتراء: اكتشفنا أوضة تحت الخزنة والسر اللي خلوه مخفي",
-          "thumb_text_3words": "لقوا حاجة تحت!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_C.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 78.27,
-          "combined_score": 95.2,
-          "weakness_fixed": "كلمة 'اكتشاف' مستهلكة، تم التركيز على 'الخزنة' و'الأرض' لربط المشاهد بالمكان الشهير فوراً."
+          "title": "دي بي كوبر: السر اللي ظهر بعد سنين وكشف الحقيقة اللي خبوها عننا",
+          "thumb_text_3words": "لقوا الدليل!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 85.5,
+          "combined_score": 94.4,
+          "weakness_fixed": "العنوان كان هادي، خليناه هجومي أكتر بالتركيز على 'السر اللي خبوه' عشان المشاهد يحس إن فيه مؤامرة."
+        },
+        {
+          "variant_id": "A",
+          "title": "دي بي كوبر: الراجل اللي نط بالفلوس في العاصفة ومحدش لقاه لحد دلوق",
+          "thumb_text_3words": "فين الفلوس؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 59.28,
+          "combined_score": 93.3,
+          "weakness_fixed": "العنوان كان وصفي زيادة عن اللزوم، عدلناه عشان يبدأ بالاسم فوراً ويخلق فجوة فضول عن العاصفة والمستحيل اللي حصل."
         }
       ],
       "performance_log": {}

@@ -2,22 +2,22 @@
   "version": "24.1",
   "published_stories": [
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "petra_hidden_water_conduits_treasury_vault",
-      "title": "البتراء: أوضة سرية تحت الخزنة واللغز اللي حير العلماء",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "db_cooper_boeing_727_parachute_heist_fbi",
+      "title": "دي بي كوبر: الراجل اللي نط بالفلوس في العاصفة ومحدش لقاه لحد",
       "core_entities": [
-        "البتراء",
-        "اوضه",
-        "سريه",
-        "الخزنه",
-        "واللغز",
+        "كوبر",
+        "الراجل",
         "اللي",
-        "العلماء",
-        "الاوضه"
+        "بالفلوس",
+        "العاصفه",
+        "ومحدش",
+        "لقاه",
+        "القضيه"
       ],
-      "fingerprint": "746dde996729f201",
-      "created_at": "2026-12-09T19:54:27Z"
+      "fingerprint": "e6f28040e172518f",
+      "created_at": "2026-12-09T19:54:34Z"
     }
   ]
 }
