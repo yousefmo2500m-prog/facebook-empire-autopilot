@@ -459,26 +459,22 @@ VOCAL_TIMBRE_IDENTITY_PROFILES = {
 
 def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
-    تطبيق الماسترينج الإذاعي العصري + تغيير البصمة الصوتية المعتمدة في الدستور (Modern Urban Vocal Timbre & Formant Shift V16.3):
-    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
-    - توحيد التردد الأساسي (`aresample=44100`) ثم رفع طبقة الصوت (`asetrate` + `atempo`) مع تنقية الترددات المنخفضة (`highpass=f=95` + خفض `200Hz`) وتعزيز الوضوح العصري (`1800Hz` + `4500Hz` + `7500Hz`).
-    - موازنة Loudness قياسية (`-15.5 LUFS`).
+    تطبيق الماسترينج الإذاعي الدافئ المعتمد في فيديوهات المعاينة V10.1 (بدون أي تشويه لطبقة الصوت الطبيعية asetrate):
+    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`) لضمان إيقاع سريع بدون نفس ضائع.
+    - تعزيز الدفء الرخيم (220Hz +2.4dB) والحضور البشري الطبيعي (3200Hz +1.8dB) وتنعيم الحدة (5500Hz -2.2dB).
+    - موازنة Loudness قياسية (`-16 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
-    prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
-    if prof:
-        p_ratio, t_ratio, eq_chain = prof
-        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=95,afftdn=nf=-26,{eq_chain},"
-    else:
-        timbre_stage = "aresample=44100,highpass=f=95,equalizer=f=210:t=q:w=1.1:g=-3.0,equalizer=f=3800:t=q:w=1.0:g=2.8,"
-
     filter_chain = (
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
         "areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-46dB,areverse,"
-        f"{timbre_stage}"
-        "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160,"
-        "loudnorm=I=-15.5:TP=-1.5:LRA=8"
+        "highpass=f=75,"
+        "equalizer=f=220:t=q:w=1.0:g=2.4,"
+        "equalizer=f=3200:t=q:w=1.0:g=1.8,"
+        "equalizer=f=5500:t=q:w=1.5:g=-2.2,"
+        "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
+        "loudnorm=I=-16:TP=-1.5:LRA=9"
     )
     try:
         subprocess.run([
@@ -846,13 +842,11 @@ def synthesize_story_scenes_audio(
                 lang=lang,
                 call_idx=idx
             )
-        # قص الصمت الميت + إيقاع سردي حيوي يضمن بقاء كل مشهد في نطاق 4.8-5.5 ثانية (إجمالي الشورت 52-56 ثانية)
+        # قص الصمت الميت + إيقاع سردي طبيعي 1.08x مطابق 100% لفيديوهات المعاينة V10.1 (scripts_v10_egyptian.py)
         try:
-            raw_d = _get_mp3_duration(raw_mp3)
-            target_tempo = 1.22 if raw_d > 6.0 else 1.12
             subprocess.run([
                 ffmpeg_bin, "-y", "-i", str(raw_mp3),
-                "-af", f"silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-35dB,atempo={target_tempo:.2f}",
+                "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-35dB,atempo=1.08",
                 "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             raw_mp3.unlink(missing_ok=True)

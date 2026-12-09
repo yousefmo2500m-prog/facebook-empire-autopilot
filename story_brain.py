@@ -507,12 +507,7 @@ def _finalize_story(
     if lang == "ar" and res.get("pinned_comment"):
         res["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res["pinned_comment"]))
 
-    # استخراج المرساة البصرية الموحدة للقصة (Visual World Continuity Anchor) لضمان ترابط كافة المشاهد العشرة في نفس البيئة والزمن
-    visual_anchor = str(res.get("visual_world_anchor") or "").strip()
-    if not visual_anchor and scenes:
-        visual_anchor = " ".join(str(scenes[0].get("visual_prompt", "")).split()[:14]).strip()
-
-    # تنظيف أي تعليمات إخراجية وإلزام العامية المصرية الصافية 100% وترابط البيئة البصرية في كل مشهد
+    # تنظيف أي تعليمات إخراجية وإلزام العامية المصرية الصافية 100% في كل مشهد
     for idx, sc in enumerate(scenes):
         d_raw = str(sc.get("dialogue", "")).strip()
         d_clean = re.sub(r"^(الفيديو ينتهي|ينتهي الفيديو|تنتهي اللقطة|اللقطة تنتهي|مشهد \d+\s*:)\s*[^.،!؟]*[.،]?\s*", "", d_raw).strip()
@@ -520,10 +515,6 @@ def _finalize_story(
         if lang == "ar":
             d_clean = _enforce_pure_egyptian_colloquial(d_clean or d_raw)
         sc["dialogue"] = d_clean or d_raw
-
-        vp = str(sc.get("visual_prompt", "")).strip()
-        if visual_anchor and idx > 0 and visual_anchor[:20].lower() not in vp.lower():
-            sc["visual_prompt"] = f"Continuous scene in the exact same setting ({visual_anchor}): {vp}"
 
     if res and channel_info:
         res["topic_key"] = topic_key
@@ -718,40 +709,32 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
-⚠️ دستور اللهجة والكتابة الصارم (إلزامي 100% — أي مخالفة ترفض الاسكريبت):
-1. العامية المصرية الصافية 100%: كل جملة في الـ 10 مشاهد يجب أن تكون بالعامية المصرية الأصيلة السريعة والشيقة (استخدم: اللي، إزاي، ليه، إيه، ده، دي، جوه، مفيش، دلوقتي، لما، مكنش، قدام، لحد ما).
-2. ممنوع منعاً باتاً الفصحى أو الفصحى المختلطة: يُحظر تماماً استخدام كلمات مثل (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
-3. ممنوع منعاً باتاً ذكر شاشة النهاية في الشورتس (ممنوع كتابة "شوف القصة التانية على شاشة النهاية").
-4. الترابط البصري السينمائي الكامل (10 مشاهد متصلة، كل مشهد من 11 إلى 15 كلمة بالعامية المصرية):
-   - حدد في حقل `visual_world_anchor` وصفاً إنجليزياً دقيقاً للمكان والشخصية الرئيسية والإضاءة والعصر، وكرر نفس المكان والشخصية في كل `visual_prompt` عبر المشاهد العشرة مع تغيير زاوية الكاميرا والحدث فقط حتى لا يظهر أي مشهد غريب أو منفصل!
+⚠️ دستور اللهجة والإخراج البصري المطابق 100% لفيديوهات المعاينة المعتمدة (scripts_v10_egyptian.py):
+1. العامية المصرية الصافية 100%: كل جملة في الـ 10 مشاهد يجب أن تكون من **10 إلى 12 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة (مثال: «عارف قصة البحّار اللي عدّى الجدار الجليدي بالمركب وشاف عالم تاني بعيونه؟!»).
+2. ممنوع منعاً باتاً الفصحى: يُحظر تماماً استخدام كلمات مثل (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
+3. ممنوع منعاً باتاً ذكر شاشة النهاية أو قول عبارات ميتا مثل "شوفوا الصورة اللي على الشاشة".
+4. التنوع البصري الحرفي لكل مشهد (Shot-Specific Literal Visual Prompts — 10 لقطات سينمائية متنوعة ومبهرة):
+   - ممنوع تكرار كادر شخص واقف يتكلم للكاميرا! كل مشهد من الـ 10 مشاهد يجب أن يصف باللغة الإنجليزية اللقطة البصرية الحرفية لما يُقال في الجملة نفسها (مثال: المشهد 1 لقطة واسعة للمكان أو السفينة أو الاكتشاف، المشهد 2 لقطة قريبة جداً Close-up للأداة أو الجدار أو البوصلة، المشهد 3 لقطة واسعة مبهرة للمدينة الخفية أو السرداب، المشهد 4 لقطة تتبع Tracking shot داخل الأنفاق أو الطبيعة، المشهد 5 لقطة للأبواب الحجرية أو الآثار، المشهد 6 لقطة للقاعات الداخلية، المشهد 7 لقطة قريبة للنقوش أو المخطوطة، المشهد 8 لقطة حركة درامية للحدث الفاصل، المشهد 9 لقطة سينمائية للحيرة أو التحقيق، المشهد 10 لقطة قريبة جداً للخريطة أو الدليل الأخير على طاولة خشبية).
 {actor_mode_rule_ar}
-5. تدرج الـ 10 مشاهد السريعة (إيقاع 5 ثوانٍ لكل مشهد = 52 ثانية إجمالاً):
-   - المشهد 1 (0-5ث): كادر الصورة المصغرة نفسه + جملة الهوك النارية الخاطفة بالعامية المصرية.
-   - المشهد 2 و3 (5-15ث): الدخول الفوري في صلب الحدث وتفاصيل الاكتشاف المثير.
-   - المشهد 4 و5 (15-26ث): القنبلة التشويقية الثانية والدليل الصادم اللي قلب كل التوقعات.
-   - المشهد 6 و7 و8 (26-42ث): تصاعد التوتر والغوص في أعمق تفاصيل اللغز والسر المخفي.
-   - المشهد 9 (42-48ث): ذروة الكشف الحاسمة مع جملة طبيعية سريعة تدعو للايك والاشتراك.
-   - المشهد 10 (48-53ث): القفلة الصادمة وسؤال النقاش المفتوح للجمهور في التعليقات (بدون ذكر شاشة النهاية).
-6. تحديد مؤثر الفولي الصوتي لكل لقطة: (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
+5. تحديد مؤثر الفولي الصوتي لكل لقطة من مكتبة V10.1 المعتمدة: (wind_storm, radar_sonar, ancient_reverb, echo_steps, bronze_reveal, chimes_treasure, stone_slide, rock_collapse, portal_slam, panic_heartbeat).
 
-أنتج النتيجة كـ JSON صارم فقط يحتوي على 10 مشاهد كاملة مترابطة (shot_number 1 إلى 10) دون أي نص إضافي:
+أنتج النتيجة كـ JSON صارم فقط يحتوي على 10 مشاهد كاملة (shot_number 1 إلى 10) دون أي نص إضافي:
 {{
   "hook_title": "عنوان بالعامية المصرية صادم ومكتمل المعنى (50-60 حرفاً)",
-  "hook_badge": "⚠️ {c_name}",
-  "visual_world_anchor": "Consistent 35mm live-action setting, era, lighting, and main character physical appearance used across all 10 scenes",
+  "hook_badge": "{c_name} • عنوان فرعي من كلمتين أو ثلاث",
   "pinned_comment": "سؤال جدلي بالعامية المصرية للمشاهدين يُثبت في أول التعليقات",
   "cliffhanger_hook": "جملة قفلة صادمة بالعامية المصرية",
   "scenes": [
-    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_howl", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 2, "shot_type": "medium_action", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 6, "shot_type": "tracking_movement", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 7, "shot_type": "extreme_close_up", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 8, "shot_type": "reveal_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 9, "shot_type": "pre_climax_cta", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 10, "shot_type": "climax_debate", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
+    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_storm", "visual_prompt": "Epic cinematic 35mm live-action wide shot of..."}},
+    {{"shot_number": 2, "shot_type": "extreme_closeup_object", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "radar_sonar", "visual_prompt": "Extreme close-up of..."}},
+    {{"shot_number": 3, "shot_type": "wide_reveal", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "ancient_reverb", "visual_prompt": "Breathtaking cinematic wide shot of..."}},
+    {{"shot_number": 4, "shot_type": "tracking_interior", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "echo_steps", "visual_prompt": "Cinematic tracking shot inside..."}},
+    {{"shot_number": 5, "shot_type": "low_angle_discovery", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "bronze_reveal", "visual_prompt": "Dramatic low-angle 35mm shot of..."}},
+    {{"shot_number": 6, "shot_type": "wide_architecture", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "chimes_treasure", "visual_prompt": "Jaw-dropping wide cinematic shot of..."}},
+    {{"shot_number": 7, "shot_type": "closeup_inscription", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "Close-up 85mm shot of ancient carved stone inscription and artifacts..."}},
+    {{"shot_number": 8, "shot_type": "action_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "Intense cinematic action shot of..."}},
+    {{"shot_number": 9, "shot_type": "moody_aftermath", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Cinematic moody shot of..."}},
+    {{"shot_number": 10, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "panic_heartbeat", "visual_prompt": "Extreme close-up of ancient map and relic on a wooden table under warm rim lighting, 35mm film"}}
   ]
 }}"""
     else:
