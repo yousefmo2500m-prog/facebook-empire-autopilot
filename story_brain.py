@@ -82,6 +82,55 @@ CHANNEL_UNIQUE_TOPIC_QUEUES = {
         ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: كيف حفر رجال مسنون جداراً خرسانياً بسمك مترين وسرقوا 200 مليون جنيه إسترليني؟"),
         ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متراً تحت البنك المركزي البرازيلي: سرقة 3.5 طن من الأوراق النقدية غير المتسلسلة في عطلة نهاية الأسبوع!"),
     ],
+    "ch8_mythic_vault_en": [
+        ("en_derinkuyu_18_levels_underground_megacity", "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed Themselves Inside"),
+        ("en_babylon_forbidden_tunnel_under_euphrates", "The Forbidden Tunnel Beneath Ancient Babylon and the Cursed Clay Tablet"),
+        ("en_gilgamesh_dilmun_trench_secret", "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea Floor"),
+        ("en_marib_dam_buried_sabaean_vault", "The Sealed Sabaean Vault Discovered Beneath the Desert Sands of Marib"),
+        ("en_iron_gate_of_caucasus_expedition", "The Vanished Expedition That Searched for the Ancient Iron Wall in the Frozen Peaks"),
+    ],
+    "ch9_between_worlds_en": [
+        ("en_platform_4_midnight_train_passenger", "The Midnight Passenger at Platform 4 Who Steps Off the Train Every Night and Vanishes"),
+        ("en_locked_attic_iron_chest_grandfather_will", "The Chained Iron Chest in the Attic and the Warning in Grandfather's Final Letter"),
+        ("en_covered_mirror_in_sealed_guest_room", "Why the Mirror in the Sealed Guest Room Was Covered in Black Velvet for 40 Years"),
+        ("en_abandoned_lighthouse_lantern_at_3am", "The Lantern That Lights Up by Itself on the Top Floor of the Abandoned Coastal Manor"),
+        ("en_boundary_stone_beneath_ancient_oak", "What They Found Buried Beneath the Ancient Boundary Stone at Midnight"),
+    ],
+    "ch10_lost_epochs_en": [
+        ("en_petra_sealed_royal_chamber_under_treasury", "The Sealed Royal Chamber Beneath Petra's Treasury and Its Impossible Water Engineering"),
+        ("en_antikythera_2000_year_old_astronomical_computer", "The Antikythera Mechanism: How Ancient Engineers Built a Bronze Computer 2,000 Years Ago"),
+        ("en_gobekli_tepe_deliberately_buried_temple", "Why Stone Age Builders Deliberately Buried Gobekli Tepe 12,000 Years Ago"),
+        ("en_angkor_wat_hidden_lidar_hydraulic_empire", "The Massive Hidden Megacity Revealed by LiDAR Lasers Beneath the Angkor Jungle"),
+        ("en_first_emperor_tomb_liquid_mercury_rivers", "The Toxic Rivers of Liquid Mercury Inside the Unopened Tomb of China's First Emperor"),
+    ],
+    "ch11_classified_files_en": [
+        ("en_voynich_manuscript_yale_vault_cipher", "The Unbreakable Voynich Manuscript in Yale's Vault and Plants That Don't Exist on Earth"),
+        ("en_flannan_isles_three_vanished_keepers", "The Three Lighthouse Keepers of Flannan Isles Who Vanished as Every Clock Stopped"),
+        ("en_amber_room_konigsberg_1945_disappearance", "How the Gold-Crusted Amber Room Vanished Without a Trace in 1945"),
+        ("en_dead_sea_copper_scroll_64_treasures", "The Dead Sea Copper Scroll That Mapped 64 Hidden Ancient Treasures"),
+        ("en_oak_island_engineered_flood_tunnels", "The Engineered Flood Tunnels of Oak Island That Drown Every Excavation at 130 Feet"),
+    ],
+    "ch12_cosmic_code_en": [
+        ("en_wow_signal_72_second_sagittarius_transmission", "The 72-Second Wow! Signal From Sagittarius That Scientists Still Cannot Explain"),
+        ("en_tabbys_star_megastructure_dimming_anomaly", "The Mysterious Megastructure Blocking 22% of Light From Star KIC 8462852"),
+        ("en_bootes_void_330_million_light_year_dark_zone", "The Bootes Void: A 330-Million-Light-Year Cosmic Dead Zone With Almost No Galaxies"),
+        ("en_rogue_planet_drifting_without_a_sun", "The Giant Rogue Planet Drifting Through Deep Interstellar Darkness Without a Sun"),
+        ("en_titan_liquid_methane_seas_submarine", "What NASA Discovered Beneath the Orange Clouds in Titan's Liquid Methane Seas"),
+    ],
+    "ch13_storytellers_ledger_en": [
+        ("en_car_number_4_on_the_last_night_train", "Carriage Number 4 on the Midnight Express and the Leather Briefcase Left Behind"),
+        ("en_stopped_gold_pocket_watch_that_ticked_again", "The Old Watchmaker and the Gold Pocket Watch That Started Ticking 20 Years Later"),
+        ("en_undelivered_1984_registered_letter_apartment_key", "The Registered Letter From 1984 That Contained a Brass Key to a Sealed Apartment"),
+        ("en_room_309_disconnected_rotary_phone_ringing", "Room 309 at the Grand Downtown Hotel Where the Unplugged Rotary Phone Still Rings"),
+        ("en_midnight_pharmacy_rainstorm_prescription", "The Midnight Pharmacy and the Rain-Soaked Prescription From Thirty Years Ago"),
+    ],
+    "ch14_the_final_clue_en": [
+        ("en_db_cooper_boeing_727_parachute_fbi_case", "The Only Skyjacking That Defeated the FBI: How D.B. Cooper Vanished Into a Storm With $200,000"),
+        ("en_antwerp_diamond_vault_100_million_heist", "The $100M Antwerp Diamond Heist: How Thieves Bypassed 10 Security Layers Without Breaking a Lock"),
+        ("en_alcatraz_1962_escape_secret_fbi_letter", "The Classified 1962 Alcatraz Escape File and the Letter Sent to the FBI 50 Years Later"),
+        ("en_hatton_garden_london_concrete_vault_heist", "The Hatton Garden Vault Heist: Drilling Through Two Meters of Reinforced Concrete Over Easter"),
+        ("en_fortaleza_central_bank_78_meter_tunnel", "The 78-Meter Tunnel Under the Central Bank: How 3.5 Tons of Cash Vanished Over a Weekend"),
+    ],
 }
 
 def _normalize_ar_en(text: str) -> str:
@@ -161,6 +210,10 @@ def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 
             unused.append((t_key, t_desc))
     if unused:
         return unused[attempt_offset % len(unused)]
+    if queue:
+        return queue[(len(used_keys) + attempt_offset) % len(queue)]
+    if channel_info.get("lang") == "en":
+        return (f"unique_{slug}_{len(used_keys) + attempt_offset + 1}", f"The Classified Mystery File of {channel_info.get('name', 'Vault')} Case #{len(used_keys) + attempt_offset + 1}")
     return (f"unique_{slug}_{len(used_keys) + attempt_offset + 1}", f"قصة حصرية جديدة غير مسبوقة لقناة {channel_info.get('name', '')} رقم {len(used_keys) + attempt_offset + 1}")
 
 
@@ -583,6 +636,18 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
 
+    is_multi_actor = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or c_id in ("fb_ch2_between_worlds", "fb_ch7_between_worlds_en") or "بين العوالم" in c_name
+    actor_mode_rule_ar = (
+        "2. تعدد الشخصيات الحوارية (خاص بقناة بين العوالم): حوار درامي حي بالعامية المصرية يضم الراوي والأبطال (hero, female_lead, elder)."
+        if is_multi_actor
+        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد الثمانية) بالعامية المصرية المشوقة والرصينة بدون اختلاق حوارات جانبية أو أسماء مثل يوسف ومريم."
+    )
+    actor_mode_rule_en = (
+        "2. Multi-character dramatic dialogue (narrator, hero, female_lead) with rising tension."
+        if is_multi_actor
+        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all 8 scenes) with zero filler."
+    )
+
     if lang == "ar":
         system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {video_format}).
 التخصص والموضوع: {c_theme}
@@ -592,96 +657,68 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
-قواعد الإخراج الإلزامية (10 مشاهد متصلة ومشوقة):
-1. ليست مشاهد عشوائية على الكلمات؛ بل فيلم سينمائي قصير متكامل ومتصل ومترابط الأحداث والشخصيات.
-2. تعدد الشخصيات الحوارية: حوار درامي حي وممتع وطبيعي بالعامية المصرية الصميمة (ليس كلمتين جافتين)، يضم الراوي مع شخصيتين حواريتين على الأقل (مثل الشاب المغامر، الفتاة، الشيخ الحكيم، أو الكيان الأثري).
-3. تدرج سينمائي في اللقطات: (Shot 1: كادر تأسيسي واسع مع عاصفة ورياح -> Shot 2: كادر متوسط وتفاعل وحوار وتوتر -> Shot 3: زاوية POV من فوق الكتف مع اكتشاف اللغز -> Shot 4: لقطة مقربة فائقة لكسر القفل أو فتح الحجر -> Shot 5: قمة الذروة والصدمة).
-4. تحديد مؤثر الفولي الصوتي لكل لقطة: (wind, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, explosion).
-5. صياغة التعليق المثبت التفاعلي (Pinned Comment) الذي يشعل الجدل والنقاش في الكومنتات.
+قواعد الإخراج الإلزامية (8 مشاهد متصلة ومشوقة تماماً، كل مشهد من 14 إلى 18 كلمة):
+1. ليست مشاهد عشوائية؛ بل قصة سينمائية/وثائقية متكاملة ومتصلة الأحداث من المشهد 1 إلى المشهد 8.
+{actor_mode_rule_ar}
+3. تدرج سينمائي في الـ 8 مشاهد:
+   - المشهد 1 (0-5ث): كادر الصورة المصغرة نفسه + جملة الهوك النارية الخاطفة.
+   - المشهد 2 و3 (5-18ث): تفاصيل الحدث المثير الذي دخل المشاهد لأجله.
+   - المشهد 4 و5 (18-32ث): القنبلة التشويقية الثانية وتصاعد الأدلة واللغز.
+   - المشهد 6 و7 (32-46ث): ذروة الكشف والمواجهة الحاسمة + تذكير ذكي باللايك والاشتراك في المشهد 7.
+   - المشهد 8 (46-54ث): القفلة الصادمة وسؤال التفاعل مع الإشارة لشاشة النهاية.
+4. تحديد مؤثر الفولي الصوتي لكل لقطة: (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
+5. صياغة التعليق المثبت التفاعلي (Pinned Comment) الذي يشعل النقاش في الكومنتات.
 
-أنتج النتيجة كـ JSON صارم فقط دون أي نص إضافي:
+أنتج النتيجة كـ JSON صارم فقط يحتوي على 8 مشاهد كاملة (shot_number 1 إلى 8) دون أي نص إضافي:
 {{
-  "hook_title": "عنوان درامي صادم يخطف المشاهد",
-  "hook_badge": "⚠️ تحقيق غامض",
-  "pinned_comment": "سؤال جدلي ناري للمشاهدين يُثبت في أول التعليقات لإشعال النقاش وتكثير التفاعل",
-  "cliffhanger_hook": "جملة قفلة صادمة في آخر ثانيتين تدعو لمتابعة الجزء الثاني فوراً",
+  "hook_title": "عنوان درامي صادم ومكتمل المعنى (50-60 حرفاً بدون قطع الكلمات)",
+  "hook_badge": "⚠️ {c_name}",
+  "pinned_comment": "سؤال جدلي ناري للمشاهدين يُثبت في أول التعليقات لإشعال النقاش",
+  "cliffhanger_hook": "جملة قفلة صادمة تدعو للاشتراك ومتابعة القصة",
   "scenes": [
-    {{
-      "shot_number": 1,
-      "shot_type": "establishing_wide",
-      "character_name": "الراوي",
-      "voice_role": "narrator",
-      "dialogue": "في ليلة كانت الرياح فيها بتهب على المقبرة المهجورة زي صفير تحذيري.. دخلنا المكان اللي كل أهالي القرية حذرونا من عتبته!",
-      "foley_sfx": "wind_howl",
-      "visual_prompt": "Cinematic wide establishing shot of an ominous ancient sandstone tomb entrance at midnight, violent desert dust storm swirling, dramatic volumetric amber torchlight, photorealistic 8k, 35mm film grain"
-    }},
-    {{
-      "shot_number": 2,
-      "shot_type": "medium_dialogue",
-      "character_name": "يوسف",
-      "voice_role": "hero",
-      "dialogue": "يا مريم بلاش نقرب من الباب ده.. النقش الهيروغليفي المكتوب على الجدار ده بيقول إن اللي هيزيح الحجر مش هيطلع سليم!",
-      "foley_sfx": "heartbeat_ramp",
-      "visual_prompt": "Cinematic medium two-shot of a young terrified Egyptian adventurer holding a flickering torch looking nervously at his companion, ancient stone corridors, detailed expressive eyes, dramatic shadows, 8k"
-    }},
-    {{
-      "shot_number": 3,
-      "shot_type": "pov_discovery",
-      "character_name": "مريم",
-      "voice_role": "female_lead",
-      "dialogue": "اسمع الصوت ده كويس.. ده مش صوت صدى، في حاجة بتتحرك ورا الجدار الصخري ده وبتزيح الحجر ناحيتنا!",
-      "foley_sfx": "stone_friction",
-      "visual_prompt": "Over-the-shoulder POV shot inspecting a massive sealed granite door with ancient glowing cracks, dust crumbling between stone seams, extreme depth of field, hyperrealistic texture"
-    }},
-    {{
-      "shot_number": 4,
-      "shot_type": "extreme_close_up",
-      "character_name": "الكاهن الأثري",
-      "voice_role": "entity",
-      "dialogue": "من تجرأ على كسر ختم الصمت بعد ثلاثة آلاف عام؟ لن تغادروا هذا السرداب!",
-      "foley_sfx": "braam_hit",
-      "visual_prompt": "Cinematic extreme close-up of a terrifying shadowy ancient silhouette with glowing cyan eyes emerging from deep darkness, volumetric smoke, cinematic horror lighting, 8k masterpiece"
-    }},
-    {{
-      "shot_number": 5,
-      "shot_type": "climax_cliffhanger",
-      "character_name": "الراوي",
-      "voice_role": "narrator",
-      "dialogue": "وهنا وفجأة.. انطفأت كل المشاعل، وانقفل الباب الصخري ورانا تماماً! انتظروا الجزء الثاني لمعرفة ما حدث!",
-      "foley_sfx": "sub_bass_drop",
-      "visual_prompt": "Cinematic shock cut to complete darkness with a single glowing ancient hieroglyphic seal violently slamming shut, dust shockwave, dramatic film still"
-    }}
+    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_howl", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 2, "shot_type": "medium_action", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 6, "shot_type": "extreme_close_up", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 7, "shot_type": "pre_climax_cta", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 8, "shot_type": "climax_endscreen", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
   ]
 }}"""
     else:
-        system_prompt = f"""You are an elite cinematic mystery director and scriptwriter for '{c_name}' on Facebook Reels.
+        system_prompt = f"""You are an elite cinematic mystery director and scriptwriter for '{c_name}'.
 Niche & Theme: {c_theme}
 Tone & Style: {c_style}
 {packaging_mandate_str}
+Exclusive Topic to Write Today: {assigned_unique_topic}
 
-Directing Directives:
-1. Not disjointed random stock footage; a continuous, connected cinematic short film with consistent narrative flow.
-2. Multi-character dramatic dialogue with rising suspense and realistic tension.
-3. Cinematic shot progression (Wide establishing -> Medium dialogue tension -> POV discovery -> Extreme close-up -> Shock climax).
-4. Foley SFX cues (wind_howl, stone_scrape, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
-5. Viral Pinned Comment to ignite comment section debates.
+Directing Directives (Strictly 8 Connected Scenes, 15-20 words per scene):
+1. Not disjointed random stock footage; a continuous, connected 8-scene cinematic investigation/story.
+{actor_mode_rule_en}
+3. 8-Scene Progression:
+   - Scene 1 (0-5s): Exact thumbnail visual + explosive opening hook sentence.
+   - Scenes 2-3 (5-18s): Immediate payoff of the thumbnail event.
+   - Scenes 4-5 (18-32s): Second deeper twist/re-hook and rising evidence.
+   - Scenes 6-7 (32-46s): Climax reveal + organic Like & Subscribe reminder in Scene 7.
+   - Scene 8 (46-54s): Final twist + debate question pointing to the End Screen.
+4. Foley SFX cues (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
 
-Output strict JSON only:
+Output strict JSON only with exactly 8 scenes (shot_number 1 to 8):
 {{
-  "hook_title": "Viral Cinematic Title",
-  "hook_badge": "⚠️ CLASSIFIED DOSSIER",
-  "pinned_comment": "Provocative debate question for viewers to discuss in the comments",
-  "cliffhanger_hook": "Shocking cliffhanger call to action for Part 2",
+  "hook_title": "Complete Uncut Viral Title (50-60 chars)",
+  "hook_badge": "⚠️ {c_name.upper()}",
+  "pinned_comment": "Provocative two-sided debate question for viewers in the comments",
+  "cliffhanger_hook": "Shocking final hook & subscribe reminder",
   "scenes": [
-    {{
-      "shot_number": 1,
-      "shot_type": "establishing_wide",
-      "character_name": "Narrator",
-      "voice_role": "narrator",
-      "dialogue": "Deep in the forgotten Siberian perimeter, an undocumented vault breached yesterday...",
-      "foley_sfx": "wind_howl",
-      "visual_prompt": "Cinematic wide shot of a frozen military bunker entrance during a blizzarding arctic twilight, cinematic lighting, 35mm lens, 8k"
-    }}
+    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_howl", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 2, "shot_type": "medium_action", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 6, "shot_type": "extreme_close_up", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 7, "shot_type": "pre_climax_cta", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 8, "shot_type": "climax_endscreen", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
   ]
 }}"""
 

@@ -37,11 +37,26 @@ def _get_llm_keys() -> Dict[str, List[str]]:
     return {"groq": groq_keys, "gemini": gemini_keys}
 
 
+def _smart_word_truncate(text: str, max_len: int = 62) -> str:
+    clean = str(text or "").split("|")[0].replace("[أمر مباشر من رئيس مجلس الإدارة]:", "").strip()
+    if len(clean) <= max_len:
+        return clean
+    words = clean.split()
+    out = []
+    cur = 0
+    for w in words:
+        if cur + len(w) + (1 if out else 0) > max_len:
+            break
+        out.append(w)
+        cur += len(w) + (1 if len(out) > 1 else 0)
+    return " ".join(out) if out else clean[:max_len]
+
+
 def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str, Any]]:
     keys = _get_llm_keys()
-    # 1. Try Groq fast high-reasoning models
-    for gk in keys["groq"][:4]:
-        for model in ("openai/gpt-oss-120b", "openai/gpt-oss-120b"):
+    # 1. Try Groq fast JSON-native models
+    for gk in keys["groq"][:5]:
+        for model in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
             try:
                 payload: Dict[str, Any] = {
                     "model": model,
@@ -67,8 +82,8 @@ def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str,
                 continue
 
     # 2. Fallback to Gemini
-    for mk in keys["gemini"][:5]:
-        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for mk in keys["gemini"][:6]:
+        for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={mk}",
@@ -182,43 +197,43 @@ Return valid JSON only with the exact same schema: winning_variant, council_cons
 
     res = _call_council_llm(prompt, json_mode=True)
     if not res or not isinstance(res.get("variants"), list) or len(res["variants"]) == 0:
-        # Fallback high-score structured package
-        fallback_title = topic_seed[:58]
+        # Fallback high-score structured package (whole-word clean truncation, never mid-word)
+        fallback_title = _smart_word_truncate(topic_seed, 60)
         short_3w = " ".join(fallback_title.split()[:3])
         res = {
             "winning_variant": "A",
             "council_consensus_score": 93,
             "first_30s_payoff_mandate": f"Must immediately show and address '{fallback_title}' in the opening 15 seconds before expanding the investigation.",
-            "first_scene_visual_prompt_en": f"Ultra-detailed dramatic 35mm cinematic close-up revealing the core mystery of {topic_seed}, high contrast lighting, 8k",
+            "first_scene_visual_prompt_en": f"Ultra-detailed dramatic 35mm cinematic close-up revealing the core mystery of {fallback_title}, high contrast lighting, 8k",
             "variants": [
                 {
                     "id": "A",
                     "angle_name": "Primary High-Contrast Mystery Hook",
-                    "initial_draft_title": topic_seed,
+                    "initial_draft_title": fallback_title,
                     "weakness_found": "Tightened word count and front-loaded primary keyword for mobile CTR",
                     "final_title": fallback_title,
                     "thumb_text_3words": short_3w,
-                    "thumb_visual_prompt": f"Cinematic 8k high-contrast close-up of the main subject of {topic_seed}, dramatic rim lighting, expressive focal point",
+                    "thumb_visual_prompt": f"Cinematic 8k high-contrast close-up of the main subject of {fallback_title}, dramatic rim lighting, expressive focal point",
                     "scores": {"ctr_curiosity": 94, "mobile_clarity": 93, "seo_keyword": 92, "payoff_match": 94, "total": 93},
                 },
                 {
                     "id": "B",
                     "angle_name": "Investigative Evidence Hook",
-                    "initial_draft_title": topic_seed,
+                    "initial_draft_title": fallback_title,
                     "weakness_found": "Added stronger curiosity gap around the hidden clue",
-                    "final_title": f"{fallback_title[:48]} — الدليل المخفي!" if lang == "ar" else f"{fallback_title[:45]} — The Hidden Clue!",
+                    "final_title": f"{_smart_word_truncate(fallback_title, 44)} — الدليل المخفي!" if lang == "ar" else f"{_smart_word_truncate(fallback_title, 42)} — The Hidden Clue!",
                     "thumb_text_3words": "الدليل المخفي!" if lang == "ar" else "HIDDEN CLUE!",
-                    "thumb_visual_prompt": f"Extreme close-up of a classified evidence object from {topic_seed} glowing under dark moody light, 8k",
+                    "thumb_visual_prompt": f"Extreme close-up of a classified evidence object from {fallback_title} glowing under dark moody light, 8k",
                     "scores": {"ctr_curiosity": 92, "mobile_clarity": 92, "seo_keyword": 91, "payoff_match": 93, "total": 92},
                 },
                 {
                     "id": "C",
                     "angle_name": "Shocking Dilemma Angle",
-                    "initial_draft_title": topic_seed,
+                    "initial_draft_title": fallback_title,
                     "weakness_found": "Focused on human reaction in the opening moment",
-                    "final_title": f"لماذا أُخفي سر {fallback_title[:38]}؟" if lang == "ar" else f"Why Was {fallback_title[:40]} Covered Up?",
+                    "final_title": f"لماذا أُخفي سر {_smart_word_truncate(fallback_title, 38)}؟" if lang == "ar" else f"Why Was {_smart_word_truncate(fallback_title, 38)} Covered Up?",
                     "thumb_text_3words": "لماذا أخفوه؟" if lang == "ar" else "WHY HIDE IT?",
-                    "thumb_visual_prompt": f"Dramatic cinematic shot of an investigator discovering the secret of {topic_seed}, golden and dark blue contrast, 8k",
+                    "thumb_visual_prompt": f"Dramatic cinematic shot of an investigator discovering the secret of {fallback_title}, golden and dark blue contrast, 8k",
                     "scores": {"ctr_curiosity": 91, "mobile_clarity": 92, "seo_keyword": 90, "payoff_match": 92, "total": 91},
                 },
             ],
@@ -229,8 +244,8 @@ Return valid JSON only with the exact same schema: winning_variant, council_cons
     variants.sort(key=lambda v: int(v.get("scores", {}).get("total", 90)), reverse=True)
     winner = variants[0]
     res["winning_variant"] = winner.get("id", "A")
-    res["winner_title"] = str(winner.get("final_title", topic_seed))[:62]
-    res["winner_thumb_3words"] = str(winner.get("thumb_text_3words", ""))[:28]
+    res["winner_title"] = _smart_word_truncate(str(winner.get("final_title", topic_seed)), 65)
+    res["winner_thumb_3words"] = _smart_word_truncate(str(winner.get("thumb_text_3words", "")), 28)
     res["winner_thumb_prompt"] = str(winner.get("thumb_visual_prompt", ""))
 
     print(f"  [✓] Council Approved Winner ({res['winning_variant']} - Score {res.get('council_consensus_score', 95)}/100): {res['winner_title']}")
@@ -309,9 +324,9 @@ def render_ab_thumbnail_candidates(
             drw.rectangle([0, 445, 1280, 720], fill=scheme["bg"])
             drw.rectangle([14, 14, 1266, 706], outline=scheme["border"], width=8)
 
-            hook_3w = str(var.get("thumb_text_3words") or var.get("final_title", "")[:20]).strip()
-            clean_words = [w for w in hook_3w.replace("⚠️", "").replace("🔥", "").split() if len(w) > 1][:3]
-            short_hook = " ".join(clean_words) or hook_3w[:22]
+            from render_v10_master_shorts import _clean_3word_hook
+            hook_3w = str(var.get("thumb_text_3words") or var.get("final_title", "")[:28]).strip()
+            short_hook = _clean_3word_hook(hook_3w, var.get("final_title", ""))
 
             bb = drw.textbbox((0, 0), short_hook, font=fnt)
             tw = bb[2] - bb[0]

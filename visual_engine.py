@@ -325,19 +325,21 @@ def animate_image_to_hd_video(
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return out_mp4.exists() and out_mp4.stat().st_size > 20000
 
-    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع مطابقة زمن المشهد بدقة
+    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع حركة Ping-Pong انسيابية بسرعة طبيعية (بدون تبطيء متقطع)
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
-    pts_ratio = max(0.85, (target_dur + 0.15) / raw_dur)
+    pingpong_dur = raw_dur * 2.0
+    pts_ratio = max(0.85, min(1.30, (target_dur + 0.15) / pingpong_dur))
     vf_chain = (
-        f"[0:v]setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.6:5:5:0.0,"
-        f"eq=contrast=1.06:saturation=1.10,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
+        f"[0:v]split=2[v1][v2];[v2]reverse[v2r];[v1][v2r]concat=n=2:v=1:a=0,"
+        f"setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.65:5:5:0.0,"
+        f"eq=contrast=1.07:saturation=1.12,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
     )
     try:
         subprocess.run([
             FFMPEG_BIN, "-y", "-i", str(raw_i2v),
             "-filter_complex", vf_chain,
             "-map", "[vout]",
-            "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "18", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-threads", "2", "-crf", "19", "-an",
             str(out_mp4)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         raw_i2v.unlink(missing_ok=True)

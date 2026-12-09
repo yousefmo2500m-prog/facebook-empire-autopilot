@@ -68,6 +68,15 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
     # 5. النشر المباشر الموحد للوثائقي الطويل (16:9) بدون وسيط خارجي
     pub_res = None
     if publish:
+        best_doc_thumb = None
+        try:
+            from packaging_council import render_ab_thumbnail_candidates
+            pkg_b = story.get("packaging_bundle") or {}
+            cands = render_ab_thumbnail_candidates(out_mp4, pkg_b, temp_dir)
+            if cands:
+                best_doc_thumb = Path(cands[0]["thumbnail_path"])
+        except Exception:
+            pass
         desc = f"{story['narration_text'][:300]}...\n\n#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_العالم"
         tags = ["documentary", "history", "mystery", ch_name.replace(' ', '_')]
         pub_res = publish_empire_content_direct(
@@ -77,6 +86,7 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
             description=desc,
             tags=tags,
             is_long_video=True,
+            thumbnail_path=best_doc_thumb,
             first_comment=f"🔥 اكتب رأيك في التعليقات واشترك بالقناة لمتابعة السلسلة الوثائقية القادمة!"
         )
 
@@ -108,6 +118,8 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         video_clips.append(clip_p)
 
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
+    pkg_bundle_pre = story.get("packaging_bundle") or {}
+    hook_3w_pre = str(pkg_bundle_pre.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip()
     render_vertical_reel(
         video_clips=video_clips,
         audio_path=audio_path,
@@ -115,7 +127,8 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
         scenes=scenes,
         out_mp4=out_mp4,
         work_dir=temp_dir,
-        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir')
+        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir'),
+        hook_3words=hook_3w_pre
     )
     print(f"[✓] Master Reel Rendered: {out_mp4}")
 

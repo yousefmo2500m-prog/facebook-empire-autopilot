@@ -443,15 +443,22 @@ def render_v14_glassmorphic_master_reel(
     scenes: List[Dict[str, Any]],
     out_mp4: Path,
     work_dir: Path,
-    channel_slug: str = "ch7_aldalil_alakhir"
+    channel_slug: str = "ch7_aldalil_alakhir",
+    hook_3words: str = ""
 ) -> bool:
     """
-    محرك الرندرة السينمائي المعتمد V14.0 (Glassmorphic RTL Cairo-Black Word-by-Word Karaoke + Scene-Locked Literal SFX):
-    - يدمج كابشنز الزجاج الداكن (build_karaoke_png) كلمة بكلمة بترتيب عربي RTL سليم 100% وبدون أي اسم متحدث (speaker_label="").
-    - يضبط هندسة الصوت بحيث يكون صوت الراوي/الشخصيات (1.68x + تعزيز 3kHz) أعلى بوضوح (+15dB) من المؤثرات البيئية الواقعية (0.22x مع جيب صوتي -6dB عند 2.2kHz).
-    - يحافظ على حجم ملف مثالي (~11-14 MB عبر CRF 23) لمنع امتلاء مساحة العمل.
+    محرك الرندرة السينمائي المعتمد V18.5 (Glassmorphic RTL/LTR Cairo-Black Word-by-Word Karaoke + Poster Cover + End Screen + Scene-Locked Literal SFX):
+    - يدمج غلاف الصورة المصغرة العمودية عالية التباين (build_vertical_poster_cover_png) في أول 0.28 ثانية لضمان ظهور الغلاف على فيسبوك ريلز ويوتيوب شورتس وتيك توك.
+    - يدمج كابشنز الزجاج الداكن (build_karaoke_png) كلمة بكلمة بترتيب عربي RTL أو إنجليزي LTR سليم 100% وبدون أي اسم متحدث (speaker_label="").
+    - يدمج بطاقة شاشة النهاية التفاعلية الكاملة (build_end_screen_overlay_png) في آخر 3.6 ثانية من الفيديو.
+    - يضبط جودة الصورة على 1080p HD الحقيقية (-crf 18 -maxrate 8500k).
     """
-    from render_v10_master_shorts import build_karaoke_png, CHANNEL_ACCENT_COLORS
+    from render_v10_master_shorts import (
+        build_karaoke_png,
+        build_end_screen_overlay_png,
+        build_vertical_poster_cover_png,
+        CHANNEL_ACCENT_COLORS,
+    )
 
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -463,10 +470,12 @@ def render_v14_glassmorphic_master_reel(
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
     total_dur = get_audio_duration(Path(audio_path))
     timings = _resolve_scene_timings(scenes, total_dur)
+    is_ar_video = any("\u0600" <= c <= "\u06FF" for c in (hook_badge + " " + " ".join(str(s.get("dialogue", "")) for s in scenes[:2])))
 
     subbed_clips = []
+    num_scenes = len(scenes)
     for idx, sc in enumerate(scenes):
-        sc_dur = float(timings[idx]["dur"]) if idx < len(timings) else (total_dur / max(1, len(scenes)))
+        sc_dur = float(timings[idx]["dur"]) if idx < len(timings) else (total_dur / max(1, num_scenes))
         raw_vp = Path(video_clips[idx]) if idx < len(video_clips) else Path(video_clips[-1])
         base_clip = work_dir / f"v14_base_clip_{idx:02d}.mp4"
         raw_v_dur = max(1.0, get_audio_duration(raw_vp))
@@ -475,13 +484,14 @@ def render_v14_glassmorphic_master_reel(
             f"setpts={pts_factor:.4f}*PTS,"
             "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1080:1920,"
-            "unsharp=5:5:0.8:5:5:0.0,"
+            "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
+            "unsharp=5:5:0.85:5:5:0.0,"
             "fps=30,format=yuv420p"
         )
         subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(raw_vp),
+            FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
             "-vf", vf, "-t", f"{sc_dur:.3f}",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
             str(base_clip)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -518,17 +528,56 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
+        # 1) في المشهد الأول (idx == 0): دمج غلاف الصورة المصغرة العمودية عالية التباين في أول 0.25 ثانية (أول 8 فريمات)
+        if idx == 0:
+            first_frame_jpg = ov_dir / "sc00_frame0.jpg"
+            cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
+            try:
+                subprocess.run(
+                    [FFMPEG_BIN, "-y", "-ss", "00:00:00.40", "-i", str(base_clip), "-frames:v", "1", str(first_frame_jpg)],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+                poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
+                build_vertical_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
+                if cover_png.exists():
+                    inputs.extend(["-i", str(cover_png)])
+                    next_v = f"v{ov_counter}"
+                    filter_steps.append(
+                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,0.000,0.260)'[{next_v}]"
+                    )
+                    last_v = next_v
+                    ov_counter += 1
+            except Exception as cov_e:
+                print(f"[!] Vertical poster cover overlay notice: {cov_e}")
+
+        # 2) في المشهد الأخير (idx == num_scenes - 1): دمج بطاقة شاشة النهاية التفاعلية الكاملة (End Screen Card)
+        if idx == num_scenes - 1:
+            end_png = ov_dir / "end_screen_card.png"
+            try:
+                build_end_screen_overlay_png(hook_badge, accent, str(end_png), is_vertical=True, is_ar=is_ar_video)
+                if end_png.exists():
+                    end_start = max(0.0, sc_dur - 3.6)
+                    inputs.extend(["-i", str(end_png)])
+                    next_v = f"v{ov_counter}"
+                    filter_steps.append(
+                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{end_start:.3f},{sc_dur + 0.05:.3f})'[{next_v}]"
+                    )
+                    last_v = next_v
+                    ov_counter += 1
+            except Exception as end_e:
+                print(f"[!] End screen overlay notice: {end_e}")
+
         sc_subbed = work_dir / f"v14_subbed_{idx:02d}.mp4"
         cmd = (
-            [FFMPEG_BIN, "-y", "-threads", "2"]
+            [FFMPEG_BIN, "-y", "-threads", "4"]
             + inputs
             + [
                 "-filter_complex", ";".join(filter_steps),
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-                "-maxrate", "2200k", "-bufsize", "4400k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                "-maxrate", "8500k", "-bufsize", "17000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]
@@ -628,7 +677,8 @@ def render_vertical_reel(
     scenes: List[Dict[str, Any]],
     out_mp4: Path,
     work_dir: Path,
-    channel_slug: str = "ch7_aldalil_alakhir"
+    channel_slug: str = "ch7_aldalil_alakhir",
+    hook_3words: str = ""
 ) -> bool:
     try:
         return render_v14_glassmorphic_master_reel(
@@ -638,7 +688,8 @@ def render_vertical_reel(
             scenes=scenes,
             out_mp4=out_mp4,
             work_dir=work_dir,
-            channel_slug=channel_slug
+            channel_slug=channel_slug,
+            hook_3words=hook_3words
         )
     except Exception as _v14_err:
         print(f"[!] V14 glassmorphic renderer fallback notice: {_v14_err}")

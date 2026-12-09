@@ -65,6 +65,7 @@ def publish_reel_meta_direct(
     access_token: str,
     first_comment: str = "",
     scheduled_unix_ts: Optional[int] = None,
+    thumbnail_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """نشر أو جدولة مقطع ريلز رأسي 9:16 مباشرة عبر Meta Reels API الرسمي"""
     video_path = Path(video_path)
@@ -126,6 +127,21 @@ def publish_reel_meta_direct(
     if r_finish.status_code not in (200, 201):
         return {"status": "error", "step": "finish", "code": r_finish.status_code, "response": r_finish.text}
 
+    # 3-ب. رفع الصورة المصغرة المخصصة (Thumbnail) إلى الفيديو عبر Graph API بالإضافة لوجودها في الفريم الأول
+    cov_cand = video_path.with_name(f"cover_9x16_{video_path.stem}.png")
+    eff_thumb = cov_cand if cov_cand.exists() else (Path(thumbnail_path) if thumbnail_path else None)
+    if eff_thumb and eff_thumb.exists():
+        try:
+            with eff_thumb.open("rb") as tf:
+                requests.post(
+                    f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
+                    data={"access_token": access_token, "is_preferred": "true"},
+                    files={"source": (eff_thumb.name, tf, "image/png" if eff_thumb.suffix == ".png" else "image/jpeg")},
+                    timeout=30,
+                )
+        except Exception:
+            pass
+
     # 4. نشر التعليق الأول المثبت
     comment_id = None
     if first_comment:
@@ -154,6 +170,7 @@ def publish_long_video_meta_direct(
     access_token: str,
     first_comment: str = "",
     scheduled_unix_ts: Optional[int] = None,
+    thumbnail_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """نشر أو جدولة فيديو وثائقي طويل 16:9 مباشرة عبر Meta Graph Video API"""
     video_path = Path(video_path)
@@ -182,6 +199,17 @@ def publish_long_video_meta_direct(
         resp_data = r.json()
         video_id = resp_data.get("id")
         print(f"  [✓] تم رفع ونشر الفيديو الطويل بنجاح! Video ID: {video_id}")
+        if thumbnail_path and Path(thumbnail_path).exists() and video_id:
+            try:
+                with Path(thumbnail_path).open("rb") as tf:
+                    requests.post(
+                        f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
+                        data={"access_token": access_token, "is_preferred": "true"},
+                        files={"source": (Path(thumbnail_path).name, tf, "image/jpeg")},
+                        timeout=30,
+                    )
+            except Exception:
+                pass
         
         # التعليق الأول
         comment_id = None

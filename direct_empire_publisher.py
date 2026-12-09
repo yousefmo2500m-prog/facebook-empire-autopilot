@@ -209,7 +209,8 @@ def publish_empire_content_direct(
                     description=clean_fb_desc,
                     access_token=fb_token,
                     first_comment=fb_first_comm,
-                    scheduled_unix_ts=scheduled_unix_ts
+                    scheduled_unix_ts=scheduled_unix_ts,
+                    thumbnail_path=thumbnail_path
                 )
             else:
                 res_fb = publish_reel_meta_direct(
@@ -218,7 +219,8 @@ def publish_empire_content_direct(
                     caption=clean_fb_desc if clean_fb_desc.startswith(title[:15]) else f"{title}\n\n{clean_fb_desc}",
                     access_token=fb_token,
                     first_comment=fb_first_comm,
-                    scheduled_unix_ts=scheduled_unix_ts
+                    scheduled_unix_ts=scheduled_unix_ts,
+                    thumbnail_path=thumbnail_path
                 )
             results["platforms"]["facebook"] = res_fb
         else:

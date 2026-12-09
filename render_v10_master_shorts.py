@@ -15,20 +15,27 @@ import math
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 import imageio_ffmpeg
-from PIL import Image, ImageDraw, ImageFont
-import arabic_reshaper
-from bidi.algorithm import get_display
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+try:
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+except Exception:
+    arabic_reshaper = None
+    get_display = None
 
+BASE_DIR = Path(__file__).resolve().parent
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 MANIFEST_PATH = "/var/tmp/v10_work/v10_channels_timed_manifest.json"
 OUT_DIR = "/home/user/pilot_shorts_7_arabic_channels"
-SFX_VAULT = "/home/user/facebook-empire-autopilot/sound_fx_vault"
-PRO_SFX = "/home/user/facebook-empire-autopilot/sound_fx_vault/pro_sfx"
+SFX_VAULT = str(BASE_DIR / "sound_fx_vault")
+PRO_SFX = str(BASE_DIR / "sound_fx_vault" / "pro_sfx")
 
 FONT_PATHS = [
+    str(BASE_DIR / "fonts" / "Cairo-Black.ttf"),
+    str(BASE_DIR / "fonts" / "Cairo-Bold.ttf"),
     "/home/user/facebook-empire-autopilot/fonts/Cairo-Black.ttf",
-    "/home/user/facebook-empire-autopilot/fonts/Cairo-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 
@@ -40,6 +47,13 @@ CHANNEL_ACCENT_COLORS = {
     "ch5_shifrat_alkawn": (0, 240, 255, 255),        # Cosmic Cyan
     "ch6_daftar_rawi": (255, 215, 0, 255),           # Hakawati Gold
     "ch7_aldalil_alakhir": (255, 195, 50, 255),      # Forensic Amber
+    "ch8_mythic_vault_en": (255, 210, 60, 255),
+    "ch9_between_worlds_en": (255, 95, 70, 255),
+    "ch10_lost_epochs_en": (255, 200, 80, 255),
+    "ch11_classified_files_en": (255, 75, 75, 255),
+    "ch12_cosmic_code_en": (0, 240, 255, 255),
+    "ch13_storytellers_ledger_en": (255, 215, 0, 255),
+    "ch14_the_final_clue_en": (255, 195, 50, 255),
 }
 
 
@@ -149,30 +163,213 @@ def build_karaoke_png(
         width=2,
     )
 
-    # Draw words right-to-left (word 0 on the right, last word on the left)
-    cur_right = (1080 + total_w) // 2
+    is_rtl = any("\u0600" <= c <= "\u06FF" for w in shaped_words for c in w)
     text_y = box_y1 + pad_y - 6
-    for w_idx, (sw, ww, wh) in enumerate(word_metrics):
-        wx = cur_right - ww
-        is_active = w_idx == active_idx
-        fill_col = accent_rgba if is_active else (255, 255, 255, 255)
-        if is_active:
-            draw.rounded_rectangle(
-                [wx - 10, box_y1 + 10, wx + ww + 10, box_y2 - 10],
-                radius=14,
-                fill=(accent_rgba[0], accent_rgba[1], accent_rgba[2], 48),
+    if is_rtl:
+        # Draw words right-to-left (word 0 on the right, last word on the left)
+        cur_right = (1080 + total_w) // 2
+        for w_idx, (sw, ww, wh) in enumerate(word_metrics):
+            wx = cur_right - ww
+            is_active = w_idx == active_idx
+            fill_col = accent_rgba if is_active else (255, 255, 255, 255)
+            if is_active:
+                draw.rounded_rectangle(
+                    [wx - 10, box_y1 + 10, wx + ww + 10, box_y2 - 10],
+                    radius=14,
+                    fill=(accent_rgba[0], accent_rgba[1], accent_rgba[2], 48),
+                )
+            draw.text(
+                (wx, text_y),
+                sw,
+                font=sub_font,
+                fill=fill_col,
+                stroke_width=5,
+                stroke_fill=(0, 0, 0, 255),
             )
-        draw.text(
-            (wx, text_y),
-            sw,
-            font=sub_font,
-            fill=fill_col,
-            stroke_width=5,
-            stroke_fill=(0, 0, 0, 255),
-        )
-        cur_right = wx - space_w
+            cur_right = wx - space_w
+    else:
+        # Draw words left-to-right for English channels
+        cur_left = (1080 - total_w) // 2
+        for w_idx, (sw, ww, wh) in enumerate(word_metrics):
+            wx = cur_left
+            is_active = w_idx == active_idx
+            fill_col = accent_rgba if is_active else (255, 255, 255, 255)
+            if is_active:
+                draw.rounded_rectangle(
+                    [wx - 10, box_y1 + 10, wx + ww + 10, box_y2 - 10],
+                    radius=14,
+                    fill=(accent_rgba[0], accent_rgba[1], accent_rgba[2], 48),
+                )
+            draw.text(
+                (wx, text_y),
+                sw,
+                font=sub_font,
+                fill=fill_col,
+                stroke_width=5,
+                stroke_fill=(0, 0, 0, 255),
+            )
+            cur_left = wx + ww + space_w
 
     img.save(out_png, "PNG")
+
+
+def build_end_screen_overlay_png(
+    badge_text: str,
+    accent_rgba: tuple,
+    out_png: str,
+    is_vertical: bool = True,
+    is_ar: bool = True,
+):
+    """
+    بناء بطاقة شاشة النهاية التفاعلية السينمائية (End Screen Card)
+    تظهر في آخر 3.6 ثانية من كل فيديو (شورتس أو وثائقي طويل) لتحقيق شرط شاشة النهاية الدستوري 100%.
+    """
+    res_w = 1080 if is_vertical else 1920
+    res_h = 1920 if is_vertical else 1080
+    img = Image.new("RGBA", (res_w, res_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    title_font = get_font(42 if is_vertical else 40)
+    btn_font = get_font(29 if is_vertical else 30)
+    sub_font = get_font(26 if is_vertical else 26)
+
+    card_w = 1004 if is_vertical else 1280
+    card_h = 560 if is_vertical else 480
+    cx1 = (res_w - card_w) // 2
+    cy1 = 440 if is_vertical else 180
+    cx2 = cx1 + card_w
+    cy2 = cy1 + card_h
+
+    # Outer Glassmorphic Cinema Card
+    draw.rounded_rectangle(
+        [cx1, cy1, cx2, cy2],
+        radius=36,
+        fill=(6, 9, 18, 232),
+        outline=accent_rgba,
+        width=4,
+    )
+
+    clean_ch = shape_ar(badge_text) or ("الدليل الأخير" if is_ar else "MYSTERY VAULT")
+    if is_ar:
+        hdr_txt = f"شاشة النهاية • {clean_ch}"
+        cta_btn_txt = "اضغط لايك لدعم القصة • اشترك بالقناة وفعل الجرس"
+        sched_txt = "موعدنا يومياً الساعة 8:00 مساءً بتوقيت القاهرة مع سر جديد!"
+        q_txt = "سؤال الحلقة: لو كنت مكانه.. هتفتح الباب ولا تنسحب؟"
+        next_txt = "شاهد القصة التالية على القناة الآن"
+    else:
+        hdr_txt = f"END SCREEN • {clean_ch}"
+        cta_btn_txt = "HIT LIKE TO SUPPORT • SUBSCRIBE & TURN ON NOTIFICATIONS"
+        sched_txt = "New Exclusive Mystery Every Night at 8:00 PM!"
+        q_txt = "QUESTION: Would you open that door or walk away?"
+        next_txt = "WATCH NEXT EPISODE ON CHANNEL NOW"
+
+    # 1. Header
+    hb = draw.textbbox((0, 0), hdr_txt, font=title_font)
+    hw = hb[2] - hb[0]
+    draw.text(((res_w - hw) // 2, cy1 + 34), hdr_txt, font=title_font, fill=accent_rgba, stroke_width=3, stroke_fill=(0, 0, 0, 255))
+
+    # 2. Primary CTA Button (Crimson/Gold Pill)
+    bx1, by1, bx2, by2 = cx1 + 36, cy1 + 128, cx2 - 36, cy1 + 216
+    draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(185, 20, 35, 240), outline=(255, 255, 255, 190), width=3)
+    cb = draw.textbbox((0, 0), cta_btn_txt, font=btn_font)
+    cw = cb[2] - cb[0]
+    draw.text(((res_w - cw) // 2, by1 + 24), cta_btn_txt, font=btn_font, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
+
+    # 3. Daily Schedule Line
+    sb = draw.textbbox((0, 0), sched_txt, font=sub_font)
+    sw = sb[2] - sb[0]
+    draw.text(((res_w - sw) // 2, cy1 + 248), sched_txt, font=sub_font, fill=(255, 225, 110, 255))
+
+    # 4. Debate Question Box
+    qx1, qy1, qx2, qy2 = cx1 + 36, cy1 + 320, cx2 - 36, cy1 + 408
+    draw.rounded_rectangle([qx1, qy1, qx2, qy2], radius=20, fill=(16, 22, 38, 235), outline=(255, 255, 255, 70), width=2)
+    qb = draw.textbbox((0, 0), q_txt, font=sub_font)
+    qw = qb[2] - qb[0]
+    draw.text(((res_w - qw) // 2, qy1 + 25), q_txt, font=sub_font, fill=(255, 255, 255, 255))
+
+    # 5. Watch Next Pill
+    nx1, ny1, nx2, ny2 = cx1 + 90, cy1 + 438, cx2 - 90, cy1 + 522
+    draw.rounded_rectangle([nx1, ny1, nx2, ny2], radius=22, fill=(accent_rgba[0], accent_rgba[1], accent_rgba[2], 45), outline=accent_rgba, width=3)
+    nb = draw.textbbox((0, 0), next_txt, font=btn_font)
+    nw = nb[2] - nb[0]
+    draw.text(((res_w - nw) // 2, ny1 + 22), next_txt, font=btn_font, fill=accent_rgba, stroke_width=2, stroke_fill=(0, 0, 0, 255))
+
+    img.save(out_png, "PNG")
+
+
+_AR_STOP_TAILS = frozenset({"إلى", "في", "من", "على", "عن", "مع", "تحت", "فوق", "بين", "أن", "إن", "الذي", "التي", "حتى", "قبل", "بعد", "عند", "كل", "هذا", "هذه", "كيف", "لماذا", "أين", "وما", "ومن", "وفي", "وإلى"})
+
+
+def _clean_3word_hook(raw_text: str, fallback: str = "") -> str:
+    cleaned = shape_ar(raw_text) or shape_ar(fallback)
+    words = [w for w in cleaned.split() if len(w) > 1]
+    if not words:
+        return "سر الغرفة المغلقة!"
+    picked = words[:3]
+    if len(picked) == 3 and picked[-1] in _AR_STOP_TAILS and len(words) >= 4:
+        picked = words[:4]
+    while len(picked) > 2 and picked[-1] in _AR_STOP_TAILS:
+        picked.pop()
+    return " ".join(picked)
+
+
+def build_vertical_poster_cover_png(
+    base_frame_path: str,
+    hook_3words: str,
+    badge_text: str,
+    accent_rgba: tuple,
+    out_png: str,
+):
+    """
+    بناء غلاف الصورة المصغرة العمودية عالية التباين (1080x1920) لدمجها في أول 0.25 ثانية من الريلز والشورتس
+    حتى تظهر كصورة غلاف احترافية على شبكة فيسبوك ريلز وتيك توك ويوتيوب شورتس تلقائياً.
+    """
+    if os.path.exists(base_frame_path):
+        bg = Image.open(base_frame_path).convert("RGB").resize((1080, 1920))
+        bg = ImageEnhance.Contrast(bg).enhance(1.28)
+        bg = ImageEnhance.Color(bg).enhance(1.22)
+        bg = ImageEnhance.Sharpness(bg).enhance(1.30)
+    else:
+        bg = Image.new("RGB", (1080, 1920), (10, 14, 24))
+
+    overlay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Outer Cinema Frame
+    draw.rectangle([16, 16, 1064, 1904], outline=accent_rgba, width=8)
+
+    # Top Channel Badge
+    badge_font = get_font(36)
+    shaped_badge = shape_ar(badge_text)
+    bb = draw.textbbox((0, 0), shaped_badge, font=badge_font)
+    bw = bb[2] - bb[0]
+    bh = bb[3] - bb[1]
+    bx1 = (1080 - bw - 60) // 2
+    bx2 = bx1 + bw + 60
+    draw.rounded_rectangle([bx1, 88, bx2, 88 + bh + 32], radius=24, fill=(8, 10, 18, 225), outline=accent_rgba, width=3)
+    draw.text((bx1 + 30, 100), shaped_badge, font=badge_font, fill=(255, 255, 255, 255))
+
+    # Center-Bottom High-CTR 3-Word Hook Banner
+    short_hook = _clean_3word_hook(hook_3words, shaped_badge)
+
+    hook_font = get_font(80)
+    hb = draw.textbbox((0, 0), short_hook, font=hook_font, stroke_width=6)
+    hw = hb[2] - hb[0]
+    if hw > 920:
+        hook_font = get_font(62)
+        hb = draw.textbbox((0, 0), short_hook, font=hook_font, stroke_width=5)
+        hw = hb[2] - hb[0]
+
+    px1, py1, px2, py2 = 44, 1220, 1036, 1450
+    draw.rounded_rectangle([px1, py1, px2, py2], radius=34, fill=(6, 8, 16, 232), outline=accent_rgba, width=5)
+    hx = max(56, (1080 - hw) // 2)
+    hy = py1 + 54
+    draw.text((hx + 5, hy + 6), short_hook, font=hook_font, fill=(0, 0, 0, 255))
+    draw.text((hx, hy), short_hook, font=hook_font, fill=accent_rgba, stroke_width=5, stroke_fill=(0, 0, 0, 255))
+
+    final_img = Image.alpha_composite(bg.convert("RGBA"), overlay)
+    final_img.save(out_png, "PNG")
+
 
 
 SPEAKER_AR_NAMES = {

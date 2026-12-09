@@ -38,8 +38,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri
-          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
 
       - name: Run Facebook Empire Production Engine V4.0
         env:
@@ -257,8 +257,8 @@ jobs:
         run: |
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/ state/published_stories_ledger.json
+          git add state/ corporate_reports/ || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync smart director state & executive dashboard"
-            git pull --rebase -X theirs origin main && git push origin main || true
+            git pull --rebase --autostash -X theirs origin main && git push origin main || true
           fi
