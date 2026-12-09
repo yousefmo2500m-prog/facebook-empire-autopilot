@@ -1,44 +1,44 @@
 {
   "experiments": [
     {
-      "timestamp": 1796818747,
-      "channel_id": "fb_ch5_cosmic_code",
-      "channel_name": "شَـفـرَة الـكَـون",
-      "channel_slug": "ch5_shifrat_alkawn",
-      "youtube_video_id": null,
-      "active_variant": "B",
+      "timestamp": 1796818889,
+      "channel_id": "ch7_aldalil_alakhir",
+      "channel_name": "الـدَّلِـيـل الأَخِـيـر",
+      "channel_slug": "ch7_aldalil_alakhir",
+      "youtube_video_id": "nKqeecntvdA",
+      "active_variant": "A",
       "rotation_step": 0,
       "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الصورة + الجملة الحماسية] | المرحلة 2 (5-18ث): [تفاصيل الحدث المحمس] | المرحلة 3 (18-30ث): [الجملة التشويقية الكبرى التي تمنع الخروج]",
       "candidates": [
         {
-          "variant_id": "B",
-          "title": "سر واو الفضائية: إشارة القوس 72 ثانية تُفجر الألغاز",
-          "thumb_text_3words": "لغز القوس",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 92.2,
-          "combined_score": 95.2,
-          "weakness_fixed": "العنوان يبدأ بسؤال ضعيف ولا يضع الكلمة المفتاحية في أول كلمتين، وقد يسبب انخفاض CTR."
-        },
-        {
           "variant_id": "A",
-          "title": "واو الفضائية: إشارة القوس الغامضة 72 ثانية تشعل الجدل",
-          "thumb_text_3words": "إشارة لا تُنسى",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_A.jpg",
+          "title": "قفزة دي بي كوبر المميتة: 200 ألف من طائرة عاصفة!",
+          "thumb_text_3words": "قفزة مميتة!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_A.jpg",
           "judge_score": 96,
-          "pixel_contrast_std": 65.73,
-          "combined_score": 95.1,
-          "weakness_fixed": "العنوان لا يبدأ بأقوى كلمة مفتاحية ولا يخلق فضول كافٍ؛ يفتقر إلى فجوة جذابة."
+          "pixel_contrast_std": 93.96,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان يفضح النتيجة ويطول أكثر من 60 حرفاً؛ تم تقصيره وإدخال كلمة مفتاحية قوية في أول كلمتين"
         },
         {
           "variant_id": "C",
-          "title": "دليل واو المفقود: إشارة القوس 72 ثانية تكشف سرًا جديدًا",
-          "thumb_text_3words": "دليل واو",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_C.jpg",
+          "title": "دليل هروب دي بي كوبر: 200 ألف من طائرة عاصفة!",
+          "thumb_text_3words": "دليل هروب!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 92.92,
+          "pixel_contrast_std": 90.26,
           "combined_score": 94.4,
-          "weakness_fixed": "العنوان طويل قليلًا ولا يبدأ بالكلمة المفتاحية القوية، ولا يخلق تشويقًا كافيًا."
+          "weakness_fixed": "العنوان طويل ويعطي تفاصيل النهاية؛ تم تقصيره وإضافة عنصر فضولي في البداية"
+        },
+        {
+          "variant_id": "B",
+          "title": "قفزة دي بي كوبر: السر المظلم وراء اختفائه!",
+          "thumb_text_3words": "سر الظلام",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 49.76,
+          "combined_score": 89.0,
+          "weakness_fixed": "العنوان يفتقر إلى كلمة مفتاحية قوية في البداية ويستخدم سؤالاً ضعيفاً؛ أُضيفت كلمة \"قفزة\" لتقوية الـSEO"
         }
       ],
       "performance_log": {}

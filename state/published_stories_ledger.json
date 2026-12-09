@@ -131,40 +131,40 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "wow_signal_72_seconds_sagittarius",
-      "title": "واو الفضائية: إشارة القوس الغامضة 72 ثانية تشعل الجدل",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "db_cooper_boeing_727_parachute_heist_fbi",
+      "title": "قفزة دي بي كوبر المميتة: 200 ألف من طائرة عاصفة!",
       "core_entities": [
-        "الفضائيه",
-        "اشاره",
-        "القوس",
-        "الغامضه",
-        "ثانيه",
-        "تشعل",
-        "الجدل",
-        "اشاره"
+        "قفزه",
+        "كوبر",
+        "المميته",
+        "طائره",
+        "عاصفه",
+        "القضيه",
+        "الوحيده",
+        "التي"
       ],
-      "fingerprint": "d332de230c30ad63",
-      "created_at": "2026-12-09T12:04:35Z"
+      "fingerprint": "25400b71be31f158",
+      "created_at": "2026-12-09T12:04:21Z"
     },
     {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "slug": "ch12_cosmic_code_en",
-      "topic_key": "en_wow_signal_72_second_sagittarius_transmission",
-      "title": "The 72-Second Wow! Signal From Sagittarius That Scientists",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "en_db_cooper_boeing_727_parachute_fbi_case",
+      "title": "The Only Skyjacking That Defeated the FBI: How D.B. Cooper",
       "core_entities": [
-        "second",
-        "signal",
-        "from",
-        "sagittarius",
+        "only",
+        "skyjacking",
         "that",
-        "scientists",
-        "second",
-        "signal"
+        "defeated",
+        "cooper",
+        "only",
+        "skyjacking",
+        "that"
       ],
-      "fingerprint": "fbec3475708c6d0a",
-      "created_at": "2026-12-09T12:19:13Z"
+      "fingerprint": "5d783e8c7a60cda1",
+      "created_at": "2026-12-09T12:21:34Z"
     }
   ]
 }
