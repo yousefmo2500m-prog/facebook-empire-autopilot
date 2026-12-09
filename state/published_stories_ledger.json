@@ -131,40 +131,58 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "voynich_manuscript_unbreakable_cipher",
-      "title": "مخطوطة فاونتشر في خزنة ييل: نباتات غير كوكبية",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "enoch_watchers_underground_city_cappadocia",
+      "title": "مدينة ديرينكويو: 18 طابقاً تحت الأرض، قبل الطوفان، وتنبؤ يهدد عصرنا",
       "core_entities": [
-        "مخطوطه",
-        "فاونتشر",
-        "خزنه",
-        "نباتات",
-        "كوكبيه",
-        "مخطوطه",
-        "فوينيتش",
-        "المحفوظه"
+        "مدينه",
+        "ديرينكويو",
+        "طابقا",
+        "الارض،",
+        "الطوفان،",
+        "وتنبؤ",
+        "يهدد",
+        "عصرنا"
       ],
-      "fingerprint": "351caeed9a1318cd",
-      "created_at": "2026-12-09T12:04:41Z"
+      "fingerprint": "cbbe746219e9f5cb",
+      "created_at": "2026-12-09T12:04:34Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "en_voynich_manuscript_yale_vault_cipher",
-      "title": "The Unbreakable Voynich Manuscript in Yale's Vault and",
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
+      "title": "Derinkuyu Mystery: 20,000 People Locked Underground – Why?",
       "core_entities": [
-        "unbreakable",
-        "voynich",
-        "manuscript",
-        "yale",
-        "vault",
-        "unbreakable",
-        "voynich",
-        "manuscript"
+        "derinkuyu",
+        "mystery",
+        "people",
+        "locked",
+        "underground",
+        "level",
+        "underground",
+        "city"
       ],
-      "fingerprint": "50f28fb4b1ae0e26",
-      "created_at": "2026-12-09T12:22:01Z"
+      "fingerprint": "59c4ba86d824ff78",
+      "created_at": "2026-12-09T12:21:36Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "gilgamesh_immortality_flower_dilmun",
+      "title": "جلجامش وغواية بحر دلمون: العشبة المسروقة التي تنذر بالكارثة",
+      "core_entities": [
+        "جلجامش",
+        "وغوايه",
+        "دلمون",
+        "العشبه",
+        "المسروقه",
+        "التي",
+        "تنذر",
+        "بالكارثه"
+      ],
+      "fingerprint": "6c11e2d3efb5b208",
+      "created_at": "2026-12-09T12:44:18Z"
     }
   ]
 }

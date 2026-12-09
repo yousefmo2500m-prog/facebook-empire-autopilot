@@ -1,89 +1,58 @@
 {
   "experiments": [
     {
-      "timestamp": 1796820310,
-      "channel_id": "fb_ch9_classified_files_en",
-      "channel_name": "Classified Files",
-      "channel_slug": "ch11_classified_files_en",
+      "timestamp": 1796820253,
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "channel_name": "Mythic Vault",
+      "channel_slug": "ch8_mythic_vault_en",
       "youtube_video_id": null,
-      "active_variant": "C",
+      "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "Must immediately show and address 'The Unbreakable Voynich Manuscript in Yale's Vault and' in the opening 15 seconds before expanding the investigation.",
+      "first_30s_payoff_mandate": "Within the first 5‑30 seconds show a rapid, high‑contrast cut: a close‑up of a torch‑lit stone door swinging open to reveal a glowing, endless staircase, while a dramatic voice asks “Why did 20,000 souls hide here?” followed by a flash of ancient symbols and a quick zoom to the presenter’s shocked face, syncing with a booming bass hit.",
       "candidates": [
         {
-          "variant_id": "C",
-          "title": "Why Was The Unbreakable Voynich Manuscript in Covered Up?",
-          "thumb_text_3words": "WHY HIDE IT?",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_C.jpg",
-          "judge_score": 91,
-          "pixel_contrast_std": 66.07,
-          "combined_score": 91.2,
-          "weakness_fixed": "Focused on human reaction in the opening moment"
-        },
-        {
           "variant_id": "A",
-          "title": "The Unbreakable Voynich Manuscript in Yale's Vault and",
-          "thumb_text_3words": "The Unbreakable Voynich",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_A.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 53.04,
-          "combined_score": 89.1,
-          "weakness_fixed": "Tightened word count and front-loaded primary keyword for mobile CTR"
+          "title": "Derinkuyu Mystery: 20,000 People Locked Underground – Why?",
+          "thumb_text_3words": "Locked Underground",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch6_mythic_vault_en_reel_A.jpg",
+          "judge_score": 92,
+          "pixel_contrast_std": 62.5,
+          "combined_score": 91.0,
+          "weakness_fixed": "Title lacks a strong keyword early and curiosity gap is weak."
         },
         {
           "variant_id": "B",
-          "title": "The Unbreakable Voynich Manuscript in — The Hidden Clue!",
-          "thumb_text_3words": "HIDDEN CLUE!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_B.jpg",
+          "title": "Derinkuyu Underground City: 20,000 Sealed Inside – The Hidden War",
+          "thumb_text_3words": "Hidden Warning",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch6_mythic_vault_en_reel_B.jpg",
           "judge_score": 92,
-          "pixel_contrast_std": 49.42,
-          "combined_score": 87.3,
-          "weakness_fixed": "Added stronger curiosity gap around the hidden clue"
+          "pixel_contrast_std": 62.14,
+          "combined_score": 90.9,
+          "weakness_fixed": "First 30 seconds lacked a visual shock hook."
+        },
+        {
+          "variant_id": "C",
+          "title": "Secret of Derinkuyu: 20k Lives Buried – What It Means Today",
+          "thumb_text_3words": "Secret Buried",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch6_mythic_vault_en_reel_C.jpg",
+          "judge_score": 92,
+          "pixel_contrast_std": 55.18,
+          "combined_score": 88.9,
+          "weakness_fixed": "Thumbnail text exceeds optimal length and visual lacks single focal subject."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796818917,
-      "channel_id": "fb_ch4_classified_files",
-      "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
-      "channel_slug": "ch4_malafat_serriya",
+      "timestamp": 1796818893,
+      "channel_id": "fb_ch1_mythic_lore",
+      "channel_name": "سِـرداب الأسـاطـيـر",
+      "channel_slug": "ch1_serdab_alasateer",
       "youtube_video_id": null,
       "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الصورة + الجملة الحماسية] | المرحلة 2 (5-18ث): [تفاصيل الحدث المحمس] | المرحلة 3 (18-30ث): [الجملة التشويقية الكبرى التي تمنع الخروج]",
-      "candidates": [
-        {
-          "variant_id": "A",
-          "title": "مخطوطة فاونتشر في خزنة ييل: نباتات غير كوكبية",
-          "thumb_text_3words": "مخطوطة غير كوكبية!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 79.85,
-          "combined_score": 96.8,
-          "weakness_fixed": "العنوان طويل جدًا ويحتوي على كلمات غير جذابة، لا يفتح فضولًا كافيًا"
-        },
-        {
-          "variant_id": "B",
-          "title": "ما يخبئه مخبأ ييل؟ مخطوطة فاونتشر ونباتات غير مألوفة",
-          "thumb_text_3words": "مخبأ ييل!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 58.54,
-          "combined_score": 91.5,
-          "weakness_fixed": "العنوان يحتوي على تعبيرات عامة وغير محددة، لا يبرز القوة الأولى للموضوع"
-        },
-        {
-          "variant_id": "C",
-          "title": "سر مخطوطة فاونتشر في خزنة ييل والنباتات الغريبة",
-          "thumb_text_3words": "سر مخطوطة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 61.53,
-          "combined_score": 91.5,
-          "weakness_fixed": "العنوان يفتقد عنصر التشويق القوي في البداية، ويستخدم كلمات عامة"
-        }
-      ],
+      "first_30s_payoff_mandate": "",
+      "candidates": [],
       "performance_log": {}
     }
   ]
