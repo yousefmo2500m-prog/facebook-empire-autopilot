@@ -166,5 +166,19 @@
       "fingerprint": "51c676f53470f863",
       "created_at": "2026-12-09T12:19:57Z"
     }
-  ]
+  ],
+  "channels": {
+    "fb_ch1_mythic_lore": [
+      {
+        "title": "سر 18 دور تحت الأرض!",
+        "subtitle": "سِـرداب الأسـاطـيـر • مدينة الـ 18 طابق تحت الأرض",
+        "topic_seed": "مدينة ديرينكويو السرية تحت الأرض في تركيا (Derinkuyu Underground City) ولغز الـ 18 طابق تحت الصخر",
+        "video_id": "1167440489482929",
+        "direct_url": "https://www.facebook.com/reel/1167440489482929",
+        "status": "scheduled",
+        "scheduled_unix_ts": 1796854367,
+        "engine_version": "V23.2_V10.1_EXACT_PREVIEW_CLONE"
+      }
+    ]
+  }
 }
