@@ -1,87 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796846935,
-      "channel_id": "fb_ch12_the_final_clue_en",
-      "channel_name": "Mindlock",
-      "channel_slug": "ch14_the_final_clue_en",
-      "youtube_video_id": "dvng_GZ8DbY",
+      "timestamp": 1796846993,
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "channel_name": "Velvet Tales",
+      "channel_slug": "ch13_storytellers_ledger_en",
+      "youtube_video_id": "5oMVQKjW6sI",
       "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صوت هواء عاصف وباب طيارة بيتفتح + دي بي كوبر نط من هنا بـ 200 ألف دولار واختفى في وسط العاصفة!] | المرحلة 2 (5-18ث): [جرافيك سريع لمسار الطيارة والفلوس وهي بتطير + الراجل ده عمل المستحيل.. خطف طيارة، خد الفلوس، ونط بالباراشوت في عز الضلمة والمطر، والشرطة ملقيتلوش أثر لحد دلوقتي!] | المرحلة 3 (18-30ث): [صورة حقيقية لشنطة قديمة تحت الأرض + بس اللعبة مخلصتش هنا، لما ظهرت ورقة فلوس واحدة في مكان مكنش حد يتخيله، قلبت القضية كلها وشككتنا في كل اللي فات!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الشنطة القديمة جوه العربية الضلمة + «الشنطة دي بقالها 10 ساعات هنا، وصاحبها مظهرش من ساعة ما القطر قام!»] | المرحلة 2 (5-18ث): [الركاب في العربية 4 حلفوا إن مفيش حد دخل، بس فجأة الشنطة ظهرت ومعاها وصية غريبة مكتوب عليها: «متفتحهاش قبل نص الليل»] | المرحلة 3 (18-30ث): [لما الساعة جت 12، الشنطة بدأت تطلع صوت خبط مكتوم، والوصية اتغيرت لكلام مرعب مكنش مكتوب من شوية!]",
       "candidates": [
         {
           "variant_id": "A",
-          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
-          "thumb_text_3words": "WHERE IS CASH?",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_A.jpg",
+          "title": "The Ghostly Suitcase Found on the Midnight Train to Upper Egypt",
+          "thumb_text_3words": "WHERE IS HE?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_A.jpg",
           "judge_score": 96,
-          "pixel_contrast_std": 77.23,
-          "combined_score": 96.8,
-          "weakness_fixed": "العنوان كان وصفي زيادة عن اللزوم، عدلناه عشان يبدأ بالاسم فوراً ويخلق فجوة فضول عن العاصفة والمستحيل اللي حصل."
-        },
-        {
-          "variant_id": "B",
-          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
-          "thumb_text_3words": "WHERE IS CASH?",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 71.61,
-          "combined_score": 95.1,
-          "weakness_fixed": "استخدام كلمة 'كيف' في المسودة كان فصحى، حولناها لـ 'إزاي' وركزنا على عجز الجهاز الأمني عشان نزود التحدي."
+          "pixel_contrast_std": 59.57,
+          "combined_score": 93.3,
+          "weakness_fixed": "العنوان كان ناقصه عنصر المكان (قطر الصعيد) وكلمة مفتاحية قوية في الأول لجذب انتباه خوارزمية السيو، وتم تعديله لزيادة التوتر."
         },
         {
           "variant_id": "C",
-          "title": "D.B. Cooper: The Man Who Jumped Into A Storm And Vanished Forever",
-          "thumb_text_3words": "WHERE IS CASH?",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch12_the_final_clue_en_reel_C.jpg",
+          "title": "The Ghostly Suitcase Found on the Midnight Train to Upper Egypt",
+          "thumb_text_3words": "WHERE IS HE?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 50.64,
-          "combined_score": 88.5,
-          "weakness_fixed": "العنوان كان هادي، خليناه هجومي أكتر بالتركيز على 'السر اللي خبوه' عشان المشاهد يحس إن فيه مؤامرة."
+          "pixel_contrast_std": 58.02,
+          "combined_score": 90.5,
+          "weakness_fixed": "كلمة (سر) مستهلكة، الخبير فضل استخدام فعل حركي زي (وقفت القطر) عشان يزود معدل النقر CTR ويحسس المشاهد بخطورة الموقف."
+        },
+        {
+          "variant_id": "B",
+          "title": "The Ghostly Suitcase Found on the Midnight Train to Upper Egypt",
+          "thumb_text_3words": "WHERE IS HE?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 54.29,
+          "combined_score": 90.3,
+          "weakness_fixed": "العنوان كان بيسأل سؤال مباشر أوي، الخبير اقترح ربط السؤال بـ (لغز) عشان يفتح فجوة فضول أكبر ويطول العنوان للمعدل المطلوب."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796846743,
-      "channel_id": "ch7_aldalil_alakhir",
-      "channel_name": "الـدَّلِـيـل الأَخِـيـر",
-      "channel_slug": "ch7_aldalil_alakhir",
-      "youtube_video_id": "Gv_aM9ULpa4",
+      "timestamp": 1796846794,
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "channel_slug": "ch6_daftar_rawi",
+      "youtube_video_id": "96RC-BGL_eQ",
       "active_variant": "B",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صوت هواء عاصف وباب طيارة بيتفتح + دي بي كوبر نط من هنا بـ 200 ألف دولار واختفى في وسط العاصفة!] | المرحلة 2 (5-18ث): [جرافيك سريع لمسار الطيارة والفلوس وهي بتطير + الراجل ده عمل المستحيل.. خطف طيارة، خد الفلوس، ونط بالباراشوت في عز الضلمة والمطر، والشرطة ملقيتلوش أثر لحد دلوقتي!] | المرحلة 3 (18-30ث): [صورة حقيقية لشنطة قديمة تحت الأرض + بس اللعبة مخلصتش هنا، لما ظهرت ورقة فلوس واحدة في مكان مكنش حد يتخيله، قلبت القضية كلها وشككتنا في كل اللي فات!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الشنطة القديمة جوه العربية الضلمة + «الشنطة دي بقالها 10 ساعات هنا، وصاحبها مظهرش من ساعة ما القطر قام!»] | المرحلة 2 (5-18ث): [الركاب في العربية 4 حلفوا إن مفيش حد دخل، بس فجأة الشنطة ظهرت ومعاها وصية غريبة مكتوب عليها: «متفتحهاش قبل نص الليل»] | المرحلة 3 (18-30ث): [لما الساعة جت 12، الشنطة بدأت تطلع صوت خبط مكتوم، والوصية اتغيرت لكلام مرعب مكنش مكتوب من شوية!]",
       "candidates": [
         {
           "variant_id": "B",
-          "title": "دي بي كوبر: إزاي أغرب خاطف طيارات هرب من الـ FBI ومالوش أي أثر؟",
-          "thumb_text_3words": "الـ FBI استسلم!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_B.jpg",
+          "title": "لغز قطر الصعيد: إزاي راكب يختفي ويسيب وصية في العربية 4؟",
+          "thumb_text_3words": "وصية الميت!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
           "judge_score": 94,
-          "pixel_contrast_std": 89.01,
+          "pixel_contrast_std": 79.17,
           "combined_score": 95.2,
-          "weakness_fixed": "استخدام كلمة 'كيف' في المسودة كان فصحى، حولناها لـ 'إزاي' وركزنا على عجز الجهاز الأمني عشان نزود التحدي."
-        },
-        {
-          "variant_id": "C",
-          "title": "دي بي كوبر: السر اللي ظهر بعد سنين وكشف الحقيقة اللي خبوها عننا",
-          "thumb_text_3words": "لقوا الدليل!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 85.5,
-          "combined_score": 94.4,
-          "weakness_fixed": "العنوان كان هادي، خليناه هجومي أكتر بالتركيز على 'السر اللي خبوه' عشان المشاهد يحس إن فيه مؤامرة."
+          "weakness_fixed": "العنوان كان بيسأل سؤال مباشر أوي، الخبير اقترح ربط السؤال بـ (لغز) عشان يفتح فجوة فضول أكبر ويطول العنوان للمعدل المطلوب."
         },
         {
           "variant_id": "A",
-          "title": "دي بي كوبر: الراجل اللي نط بالفلوس في العاصفة ومحدش لقاه لحد دلوق",
-          "thumb_text_3words": "فين الفلوس؟",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_A.jpg",
+          "title": "قطر الصعيد والشنطة اللي سابها راكب ملوش أثر في العربية 4",
+          "thumb_text_3words": "صاحبها فين؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
           "judge_score": 96,
-          "pixel_contrast_std": 59.28,
-          "combined_score": 93.3,
-          "weakness_fixed": "العنوان كان وصفي زيادة عن اللزوم، عدلناه عشان يبدأ بالاسم فوراً ويخلق فجوة فضول عن العاصفة والمستحيل اللي حصل."
+          "pixel_contrast_std": 58.9,
+          "combined_score": 93.2,
+          "weakness_fixed": "العنوان كان ناقصه عنصر المكان (قطر الصعيد) وكلمة مفتاحية قوية في الأول لجذب انتباه خوارزمية السيو، وتم تعديله لزيادة التوتر."
+        },
+        {
+          "variant_id": "C",
+          "title": "سر العربية 4.. الشنطة اللي وقفت قطر الصعيد وكشفت المستور",
+          "thumb_text_3words": "محدش لمسها!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 62.37,
+          "combined_score": 91.7,
+          "weakness_fixed": "كلمة (سر) مستهلكة، الخبير فضل استخدام فعل حركي زي (وقفت القطر) عشان يزود معدل النقر CTR ويحسس المشاهد بخطورة الموقف."
         }
       ],
       "performance_log": {}

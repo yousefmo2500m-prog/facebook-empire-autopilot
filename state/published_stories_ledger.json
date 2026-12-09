@@ -2,22 +2,22 @@
   "version": "24.1",
   "published_stories": [
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "db_cooper_boeing_727_parachute_heist_fbi",
-      "title": "دي بي كوبر: الراجل اللي نط بالفلوس في العاصفة ومحدش لقاه لحد",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "last_night_train_to_assiut_empty_carriage",
+      "title": "قطر الصعيد والشنطة اللي سابها راكب ملوش أثر في العربية 4",
       "core_entities": [
-        "كوبر",
-        "الراجل",
+        "الصعيد",
+        "والشنطه",
         "اللي",
-        "بالفلوس",
-        "العاصفه",
-        "ومحدش",
-        "لقاه",
-        "القضيه"
+        "سابها",
+        "راكب",
+        "ملوش",
+        "العربيه",
+        "العربيه"
       ],
-      "fingerprint": "e6f28040e172518f",
-      "created_at": "2026-12-09T19:54:34Z"
+      "fingerprint": "da28249eac14ac53",
+      "created_at": "2026-12-09T19:54:47Z"
     }
   ]
 }
