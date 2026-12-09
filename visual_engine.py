@@ -28,6 +28,7 @@ except Exception:
     FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 
 _HF_ROTATION_IDX = 0
+_EXHAUSTED_HF_TOKENS = set()
 _SEEN_STOCK_URLS = set()
 
 # الكلمات الكرتونية/الخيالية المحظورة التي تسبب مظهر الرسم في FLUX
@@ -42,10 +43,10 @@ def _get_hf_tokens() -> List[str]:
     tokens = []
     for i in range(1, 101):
         t = os.environ.get(f"HF_TOKEN_{i}", "").strip()
-        if t and t not in tokens:
+        if t and t not in tokens and t not in _EXHAUSTED_HF_TOKENS:
             tokens.append(t)
     main_t = os.environ.get("HF_TOKEN", "").strip()
-    if main_t and main_t not in tokens:
+    if main_t and main_t not in tokens and main_t not in _EXHAUSTED_HF_TOKENS:
         tokens.insert(0, main_t)
     return tokens
 
@@ -121,8 +122,10 @@ def generate_flux_image(
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(2, len(hf_tokens))):
+            for attempt in range(min(35, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 3 + attempt)
+                if not tok:
+                    break
                 try:
                     client = Client("black-forest-labs/FLUX.1-schnell", token=tok, verbose=False)
                     job = client.submit(
@@ -134,7 +137,7 @@ def generate_flux_image(
                         num_inference_steps=4,
                         api_name="/infer"
                     )
-                    res = job.result(timeout=18)
+                    res = job.result(timeout=35)
                     img_path = res[0] if isinstance(res, (tuple, list)) else res
                     if isinstance(img_path, dict):
                         img_path = img_path.get("path") or img_path.get("url")
@@ -145,8 +148,11 @@ def generate_flux_image(
                             print(f"[✓] Live-Action 35mm FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
                             return True
                 except Exception as e:
-                    print(f"[!] HF FLUX rotation retry ({str(e)[:70]})")
-                    time.sleep(0.5)
+                    err_s = str(e)
+                    if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+                        _EXHAUSTED_HF_TOKENS.add(tok)
+                    print(f"[!] HF FLUX rotation retry #{attempt+1} ({err_s[:70]})")
+                    time.sleep(0.2)
         except Exception:
             pass
 
@@ -235,112 +241,101 @@ def animate_image_to_hd_video(
                     return p
         return None
 
-    # 1. المحرك الأساسي للدراما وتفاعل الشخصيات وحركة الشفاه: Wan 2.2 14B I2V
-    if prefer_wan:
-        wan_spaces = ["linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"]
-        for attempt in range(2):
-            tok = _next_hf_token(call_idx * 9 + attempt * 3)
+    # 1. المحرك الأساسي السريع المعتمد في الفيديوهات التجريبية V10.1: Lightricks/ltx-video-distilled بدقة 576x1024 HD
+    req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
+    for attempt in range(25):
+        tok = _next_hf_token(call_idx * 7 + attempt + 11)
+        if not tok:
+            break
+        try:
+            c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
+            job_ltx = c_ltx.submit(
+                prompt=clean_motion,
+                negative_prompt="worst quality, inconsistent motion, blurry, jittery, distorted, static image, text, watermark, logo",
+                input_image_filepath=handle_file(str(prep_img)),
+                input_video_filepath=None,
+                height_ui=i2v_h,
+                width_ui=i2v_w,
+                mode="image-to-video",
+                duration_ui=req_dur,
+                ui_frames_to_use=9,
+                seed_ui=200 + call_idx * 19 + attempt,
+                randomize_seed=True,
+                ui_guidance_scale=1.0,
+                improve_texture_flag=True,
+                api_name="/image_to_video"
+            )
+            res_ltx = job_ltx.result(timeout=65)
+            vp = _extract_vp(res_ltx)
+            if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
+                shutil.copy2(vp, raw_i2v)
+                animated_ok = True
+                print(f"[✓] LTX-Video HD ({i2v_w}x{i2v_h}) animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
+                break
+        except Exception as e:
+            err_s = str(e)
+            if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+                _EXHAUSTED_HF_TOKENS.add(tok)
+            print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
+            time.sleep(0.3)
+
+    # 2. المحرك الرديف للدراما وتفاعل الشخصيات: Wan 2.2 14B I2V (linoyts/wan2-2-i2v-rCM) بالمعاملات الصحيحة 100%
+    if not animated_ok:
+        for attempt in range(12):
+            tok = _next_hf_token(call_idx * 9 + attempt * 3 + 40)
             if not tok:
                 break
-            space_id = wan_spaces[attempt % len(wan_spaces)]
             try:
-                c_wan = Client(space_id, token=tok, verbose=False)
+                c_wan = Client("linoyts/wan2-2-i2v-rCM", token=tok, verbose=False)
                 job_wan = c_wan.submit(
                     input_image=handle_file(str(prep_img)),
                     prompt=clean_motion,
                     steps=4,
-                    negative_prompt="closed mouth, silent, static, frozen pose, cartoon, anime, 3d,色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 静止, 最差质量, 低质量, 丑陋的, 残缺的, 畸形的",
-                    duration_seconds=min(4.0, max(3.0, float(duration_sec))),
-                    guidance_scale=1.0,
-                    guidance_scale_2=1.0,
+                    negative_prompt="low quality, static, blurry, distorted, watermark, text",
+                    duration_seconds=5.0,
                     seed=100 + call_idx * 13 + attempt,
-                    randomize_seed=False,
+                    randomize_seed=True,
                     api_name="/generate_video"
                 )
-                res_wan = job_wan.result(timeout=25)
+                res_wan = job_wan.result(timeout=65)
                 vp = _extract_vp(res_wan)
-                if vp and os.path.exists(vp):
+                if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
                     shutil.copy2(vp, raw_i2v)
                     animated_ok = True
-                    print(f"[✓] Wan 2.2 14B ({space_id}) animated talking/interacting scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
+                    print(f"[✓] Wan 2.2 14B animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
                     break
             except Exception as e:
-                print(f"[!] Wan 2.2 ({space_id}) attempt {attempt+1} ({str(e)[:70]})")
-
-    # 2. المحرك الرديف السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD مع الحفاظ على أوامر التحدث والتفاعل
-    if not animated_ok:
-        for attempt in range(2):
-            tok = _next_hf_token(call_idx * 7 + attempt + 17)
-            if not tok:
-                break
-            try:
-                c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
-                job_ltx = c_ltx.submit(
-                    prompt=clean_motion,
-                    negative_prompt="closed mouth, static, frozen, silent, subtitles, text, captions, watermark, logo, worst quality, blurry, deformed face",
-                    input_image_filepath=handle_file(str(prep_img)),
-                    input_video_filepath=None,
-                    height_ui=i2v_h,
-                    width_ui=i2v_w,
-                    mode="image-to-video",
-                    duration_ui=min(7.0, max(4.5, float(duration_sec))),
-                    ui_frames_to_use=9,
-                    seed_ui=200 + call_idx * 19 + attempt,
-                    randomize_seed=False,
-                    ui_guidance_scale=3.0,
-                    improve_texture_flag=True,
-                    api_name="/image_to_video"
-                )
-                res_ltx = job_ltx.result(timeout=25)
-                vp = _extract_vp(res_ltx)
-                if vp and os.path.exists(vp):
-                    shutil.copy2(vp, raw_i2v)
-                    animated_ok = True
-                    print(f"[✓] LTX-Video HD ({i2v_w}x{i2v_h}) animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
-                    break
-            except Exception as e:
-                print(f"[!] LTX-Video HD retry {attempt+1} ({str(e)[:70]})")
-                time.sleep(1.2)
+                err_s = str(e)
+                if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+                    _EXHAUSTED_HF_TOKENS.add(tok)
+                print(f"[!] Wan 2.2 retry #{attempt+1} ({err_s[:70]})")
+                time.sleep(0.3)
 
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))
 
     if not animated_ok or not raw_i2v.exists():
-        # صمام أمان سينمائي من الكادر الفوتوغرافي الأصلي 35mm (يمنع ظهور أي شاشة إجرائية أو سوداء نهائياً)
-        d_safe = max(2.0, target_dur)
-        mode = call_idx % 4
-        if mode == 0:
-            mv = f"scale=1240:2204:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})/2 + ((ih-{final_h})*0.18)*(t/{d_safe:.2f})'"
-        elif mode == 1:
-            mv = f"scale=1240:2204:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})/2 + ((ih-{final_h})*0.18)*(1-t/{d_safe:.2f})'"
-        elif mode == 2:
-            mv = f"scale=1220:2168:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})*(t/{d_safe:.2f})':'(ih-{final_h})/2'"
-        else:
-            mv = f"scale=1220:2168:flags=lanczos,crop={final_w}:{final_h}:'(iw-{final_w})*(1-t/{d_safe:.2f})':'(ih-{final_h})*(t/{d_safe:.2f})'"
-        vf_dolly = f"{mv},cas=0.55,eq=contrast=1.08:saturation=1.12,format=yuv420p"
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-loop", "1", "-framerate", "30", "-t", f"{target_dur:.2f}",
-            "-i", str(img_path), "-vf", vf_dolly, "-r", "30",
-            "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "18", "-an",
-            str(out_mp4)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return out_mp4.exists() and out_mp4.stat().st_size > 20000
+        raise RuntimeError(f"CONSTITUTIONAL GATE: Real I2V animation required for scene #{call_idx+1} (0% static images allowed).")
 
-    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.65 + Unsharp مع حركة Ping-Pong انسيابية بسرعة طبيعية (بدون تبطيء متقطع)
+    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.70 مع مطابقة زمن المشهد بدقة (1.0x Real-Time Alignment — مطابق لـ generate_v10_all_70_i2v_scenes.py)
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
-    pingpong_dur = raw_dur * 2.0
-    pts_ratio = max(0.85, min(1.30, (target_dur + 0.15) / pingpong_dur))
+    pts_factor = round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0
     vf_chain = (
-        f"[0:v]split=2[v1][v2];[v2]reverse[v2r];[v1][v2r]concat=n=2:v=1:a=0,"
-        f"setpts={pts_ratio:.4f}*PTS,scale={final_w}:{final_h}:flags=lanczos,cas=0.65,unsharp=5:5:0.65:5:5:0.0,"
-        f"eq=contrast=1.07:saturation=1.12,fps=30,trim=duration={target_dur:.2f},setpts=PTS-STARTPTS,format=yuv420p[vout]"
+        f"setpts={pts_factor}*PTS,"
+        f"scale={final_w}:{final_h}:force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={final_w}:{final_h},"
+        f"cas=0.70,"
+        f"eq=contrast=1.06:saturation=1.12:brightness=0.01,"
+        f"fps=30,"
+        f"format=yuv420p"
     )
     try:
         subprocess.run([
-            FFMPEG_BIN, "-y", "-i", str(raw_i2v),
-            "-filter_complex", vf_chain,
-            "-map", "[vout]",
-            "-c:v", "libx264", "-preset", "fast", "-threads", "2", "-crf", "19", "-an",
+            FFMPEG_BIN, "-y", "-threads", "2", "-i", str(raw_i2v),
+            "-t", f"{target_dur:.3f}",
+            "-vf", vf_chain,
+            "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             str(out_mp4)
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         raw_i2v.unlink(missing_ok=True)

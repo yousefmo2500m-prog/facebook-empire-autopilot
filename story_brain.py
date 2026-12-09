@@ -24,63 +24,63 @@ import datetime as _dt
 
 LEDGER_FILE = Path(__file__).resolve().parent / "state" / "published_stories_ledger.json"
 
-# بنك المواضيع الفريدة المشوقة لكل قناة (يضمن عدم تكرار أي فكرة أو قصة نهائياً)
+# بنك المواضيع الفريدة المشوقة لكل قناة بالعامية المصرية الأصيلة 100% (يضمن عدم تكرار أي فكرة أو قصة نهائياً)
 CHANNEL_UNIQUE_TOPIC_QUEUES = {
     "ch1_serdab_alasateer": [
-        ("babylon_hanging_gardens_secret_tunnel", "النفق السري المفقود تحت حدائق بابل المعلقة ولوح نبوخذنصر الملعون"),
-        ("solomon_brass_vessels_sea_of_darkness", "الأوعية النحاسية المختومة في بحر الظلمات ومخطوطة طليطلة السرية"),
-        ("enoch_watchers_underground_city_cappadocia", "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن بناها قبل الطوفان"),
-        ("gilgamesh_immortality_flower_dilmun", "رحلة جلجامش إلى قاع بحر دلمون وسر العشبة التي سرقتها الأفعى"),
-        ("queen_of_sheba_throne_marib_dam", "عرش بلقيس المفقود تحت رمال مأرب والكتابة المسندية المحظورة"),
-        ("alexander_iron_wall_dhu_alqarnayn", "البعثة التي حاولت الوصول إلى ردم ذي القرنين الحديدي واختفت في الجبال الجليدية"),
+        ("babylon_hanging_gardens_secret_tunnel", "النفق السري اللي لقوه تحت جناين بابل المعلقة ولوح نبوخذنصر المرصود اللي محدش قدر يقرأه"),
+        ("solomon_brass_vessels_sea_of_darkness", "القدور النحاس المختومة بالرصاص في قاع بحر الظلمات والسر اللي خبوه في طليطلة"),
+        ("enoch_watchers_underground_city_cappadocia", "مدينة ديرينكويو اللي محفورة 18 دور تحت الأرض وإزاي عشرين ألف إنسان اختفوا جواها في ليلة واحدة"),
+        ("gilgamesh_immortality_flower_dilmun", "رحلة جلجامش لقاع بحر دلمون وسر العشبة اللي خطفتها الحية قبل ما يرجع بابل"),
+        ("queen_of_sheba_throne_marib_dam", "عرش بلقيس المدفون تحت رمال مأرب والنقش المسندي اللي حذر أي حد يقرب منه"),
+        ("alexander_iron_wall_dhu_alqarnayn", "البعثة اللي دورت على ردم ذي القرنين الحديدي واختفت وسط جبال التلج ومحدش رجع منها"),
     ],
     "ch2_bayn_alawalim": [
-        ("old_mill_well_voice_at_midnight", "الساقية المهجورة في طرف النجع والنداء الذي يخرج من البئر الجاف باسم الابن الأصغر"),
-        ("grandfather_locked_wooden_chest_attic", "الصندوق الخشبي المربوط بسلاسل حديد في سطح البيت القديم ووصية الجد قبل الفجر"),
-        ("abandoned_train_station_platform_4", "رصيف القطار القديم في قرية الصعيد والراكب الذي ينزل كل ليلة ولا يغادر المحطة"),
-        ("mirror_covered_with_black_cloth_bridal_room", "المراية المتغطية بقماش أسود في أوضة الضيوف المقفولة من أربعين سنة"),
-        ("olive_grove_boundary_stone_oath", "حجر الحدود المدفون تحت شجرة الجميز العتيقة واللي حصل لما حاولوا يقلعوه بالليل"),
-        ("night_watchman_lantern_in_empty_house", "فانوس الغفير اللي بيولع لوحده في الدور التاني من السرايا المهجورة"),
+        ("old_mill_well_voice_at_midnight", "الساقية المهجورة في طرف النجع والصوت اللي بيطلع من البير الناشف ينده اسم الصغير كل ليلة"),
+        ("grandfather_locked_wooden_chest_attic", "الصندوق الخشب المربوط بسلاسل حديد فوق السطح ووصية الجد اللي قال إوعوا تفتحوه قبل الفجر"),
+        ("abandoned_train_station_platform_4", "رصيف القطر القديم في الصعيد والراكب اللي بينزل كل ليلة الساعة تلاتة الفجر ومبيخرجش من المحطة"),
+        ("mirror_covered_with_black_cloth_bridal_room", "المراية المتغطية بقماش أسود في أوضة الضيوف المقفولة من أربعين سنة واللي شافوه لما شالوا القماش"),
+        ("olive_grove_boundary_stone_oath", "حجر الحدود المدفون تحت شجرة الجميز القديمة واللي حصل في النجع لما حاولوا يقلعوه بالليل"),
+        ("night_watchman_lantern_in_empty_house", "فانوس الغفير اللي بيولع لوحده في الدور التاني من السرايا المهجورة مع إن البيت مقفول بالشمع"),
     ],
     "ch3_zakirat_alard": [
-        ("petra_hidden_water_conduits_treasury_vault", "الحجرة الملكية المختومة تحت خزنة البتراء الوردية وهندسة المياه المستحيلة"),
-        ("library_of_alexandria_serapeum_underground", "السراديب الحجرية تحت عمود السواري بالإسكندرية وأين اختفت لفائف المكتبة القديمة"),
-        ("antikhythera_mechanism_ancient_computer", "آلة أنتيكيثيرا الغارقة في بحر إيجة وكيف صنعوا حاسوباً فلكياً قبل ألفي عام"),
-        ("angkor_wat_hydraulic_megacity_lidar", "المدينة المائية العملاقة التي كشفها الليزر تحت غابات أنغكور وات"),
-        ("gobekli_tepe_buried_pillars_12000_years", "معبد غوبكلي تيبي الذي دفنه بناة العصر الحجري عمداً قبل 12 ألف سنة"),
-        ("qin_shi_huang_mercury_rivers_tomb", "أنهار الزئبق السامة داخل هرم إمبراطور الصين الأول الذي لم يجرؤ العلماء على فتحه"),
+        ("petra_hidden_water_conduits_treasury_vault", "الأوضة الملكية المختومة تحت خزنة البتراء الوردية وإزاي هندسوا المية في قلب الصخر"),
+        ("library_of_alexandria_serapeum_underground", "السراديب الحجرية اللي تحت عمود السواري في إسكندرية وفين اختفت لفائف المكتبة القديمة"),
+        ("antikhythera_mechanism_ancient_computer", "الآلة النحاس الغرقانة في بحر إيجة وإزاي عملوا كمبيوتر فلكي بالتروس من ألفين سنة"),
+        ("angkor_wat_hydraulic_megacity_lidar", "المدينة المائية العملاقة اللي كشفها الليزر تحت غابات أنغكور وات ومحدش كان شايفها"),
+        ("gobekli_tepe_buried_pillars_12000_years", "معبد غوبكلي تيبي اللي بنوه من 12 ألف سنة وبعدين ردموه بإيديهم بالرمل والحجارة"),
+        ("qin_shi_huang_mercury_rivers_tomb", "أنهار الزئبق السام اللي بتجري جوه مقبرة إمبراطور الصين الأول وليه العلماء خايفين يفتحوها"),
     ],
     "ch4_malafat_serriya": [
-        ("voynich_manuscript_unbreakable_cipher", "مخطوطة فوينيتش المحفوظة في خزنة جامعة ييل والنباتات التي لا تنتمي لكوكب الأرض"),
-        ("amber_room_disappearance_konigsberg_1945", "اختفاء غرفة الكهرمان الملكية المرصعة بالذهب في قلعة كونيغسبرغ عام 1945"),
-        ("flannan_isles_three_lighthouse_keepers", "اختفاء حراس منارة جزر فلانان الثلاثة وتوقف الساعات عند الدقيقة نفسها"),
-        ("roanoke_colony_croatoan_vanished_settlers", "مستعمرة روانوك التي اختفى جميع سكانها الـ 115 في ليلة واحدة بلا أثر معركة"),
-        ("copper_scroll_dead_sea_64_treasure_locations", "لفافة النحاس الوحيدة في البحر الميت التي حددت أماكن 64 كنزاً مفقوداً"),
-        ("oak_island_money_pit_flood_tunnels", "بئر جزيرة البلوط الهندسي وأنفاق المياه التي تغرق أي حفر عند عمق 40 متراً"),
+        ("voynich_manuscript_unbreakable_cipher", "مخطوطة فوينيتش المقفولة في خزنة جامعة ييل والرسومات اللي فيها لنباتات مش موجودة على الأرض"),
+        ("amber_room_disappearance_konigsberg_1945", "أوضة الكهرمان الملكية المرصعة بالدهب اللي اختفت من قلعة كونيغسبرغ في ليلة قصف سنة 1945"),
+        ("flannan_isles_three_lighthouse_keepers", "التلات حراس اللي اختفوا من فنار جزر فلانان في عز العاصفة وليه الساعات كلها وقفت على نفس الدقيقة"),
+        ("roanoke_colony_croatoan_vanished_settlers", "مستعمرة روانوك اللي اختفى منها 115 إنسان في ليلة واحدة ومسابوش غير كلمة واحدة محفورة على الشجرة"),
+        ("copper_scroll_dead_sea_64_treasure_locations", "لفافة النحاس الوحيدة في كهوف البحر الميت اللي مكتوب فيها أماكن 64 كنز مدفون بالمللي"),
+        ("oak_island_money_pit_flood_tunnels", "حفرة جزيرة البلوط العجيبة وأنفاق المية اللي بتغرق أي حفر أول ما يوصل لعمق أربعين متر"),
     ],
     "ch5_shifrat_alkawn": [
-        ("wow_signal_72_seconds_sagittarius", "إشارة واو الفضائية التي استمرت 72 ثانية من كوكبة القوس ولم تتكرر أبداً"),
-        ("dyson_sphere_tabbys_star_dimming", "النجم KIC 8462852 الذي يحجب ضوءه هيكل عملاق مجهول بنسبة 22 بالمئة"),
-        ("rogue_planet_pso_j318_without_sun", "الكوكب الشارد الذي يسبح في ظلام الفضاء السحيق بلا شمس ولا نهار"),
-        ("quantum_entanglement_faster_than_light_paradox", "التشابك الكمي المذهل وكيف تتواصل ذرتان عبر أطراف المجرة في اللحظة نفسها"),
-        ("bootes_void_700_million_light_years_empty", "فراغ العواء العظيم: فجوة كونية مظلمة بعرض 330 مليون سنة ضوئية شبه خالية من المجرات"),
-        ("titan_methane_seas_submarine_mission", "بحار الميثان السائل والأمطار الهيدروكربونية تحت الغلاف البرتقالي لقمر تيتان"),
+        ("wow_signal_72_seconds_sagittarius", "إشارة واو الفضائية اللي لقطها التلسكوب لمدة 72 ثانية من كوكبة القوس ومتكررتش تاني أبداً"),
+        ("dyson_sphere_tabbys_star_dimming", "النجم الغريب اللي ضوءه بيختفي بنسبة 22 في المية كأن فيه هيكل عملاق بيلف حواليه"),
+        ("rogue_planet_pso_j318_without_sun", "الكوكب التايه اللي بيسبح لوحده في ضلمة الفضاء السحيق من غير شمس ولا نهار"),
+        ("quantum_entanglement_faster_than_light_paradox", "لغز التشابك الكمي وإزاي ذرتين بيكلموا بعض في نفس اللحظة لو بينهم مجرة كاملة"),
+        ("bootes_void_700_million_light_years_empty", "فراغ العواء العظيم: حتة مضلمة في الكون بعرض 330 مليون سنة ضوئية مفيهاش مجرات خالص تقريباً"),
+        ("titan_methane_seas_submarine_mission", "بحار الميثان السايل والمطر اللي بينزل تحت السحاب البرتقالي على قمر تيتان"),
     ],
     "ch6_daftar_rawi": [
         ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة اللي نسيها راكب محدش شافه يركب"),
-        ("antique_watchmaker_khan_el_khalili_stopped_watch", "ساعاتي خان الخليلي العجوز والساعة الدهب اللي رجعت تشتغل بعد موت صاحبها بعشرين سنة"),
+        ("antique_watchmaker_khan_el_khalili_stopped_watch", "ساعاتي خان الخليلي العجوز والساعة الدهب اللي رجعت تدق لوحدها بعد موت صاحبها بعشرين سنة"),
         ("lighthouse_keeper_alexandria_winter_storm", "ليلة النوة الكبيرة في فنار إسكندرية والرسالة اللي وصلت في إزازة مقفولة بالشمع الأحمر"),
         ("old_post_office_undelivered_letter_1984", "جواب متسجل في بوسطة العتبة من سنة 1984 ولما فتحوه لقوا جواه مفتاح شقة وعنوان"),
         ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة اللي جابها طفل في عز المطر لدوا اتمنع من سنين"),
         ("forgotten_hotel_room_309_downtown_cairo", "أوضة رقم 309 في لوكاندة وسط البلد القديمة والتليفون الأرضي اللي بيرن مع إن السلك مقطوع"),
     ],
     "ch7_aldalil_alakhir": [
-        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة التي هزمت الـ FBI: كيف قفز دي بي كوبر بـ 200 ألف دولار من طائرة بوينغ في العاصفة واختفى للأبد؟"),
-        ("antwerp_diamond_center_100m_vault_heist", "سرقة العصر في أنتويرب: كيف اخترق اللصوص 10 طبقات حماية وأفرغوا 123 خزنة ألماس بمئة مليون دولار دون كسر قفل واحد؟"),
-        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف الـ FBI السري لهروب سجن ألكاتراز 1962: الملاعق المعدنية والرؤوس المزيفة والرسالة التي وصلت بعد 50 سنة!"),
-        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمزاً التي عجز عنها الـ FBI نصف قرن وكيف كشف فك الشفرة اللغز الأخطر!"),
-        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: كيف حفر رجال مسنون جداراً خرسانياً بسمك مترين وسرقوا 200 مليون جنيه إسترليني؟"),
-        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متراً تحت البنك المركزي البرازيلي: سرقة 3.5 طن من الأوراق النقدية غير المتسلسلة في عطلة نهاية الأسبوع!"),
+        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ 200 ألف دولار من طيارة بوينغ في العاصفة واختفى للأبد؟"),
+        ("antwerp_diamond_center_100m_vault_heist", "سرقة القرن في أنتويرب: إزاي اللصوص عدوا 10 طبقات حماية وفضوا 123 خزنة ألماس بمية مليون دولار من غير ما يكسروا قفل؟"),
+        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة 1962: المعالق الحديد والروس المزيفة والجواب اللي وصل للـ FBI بعد خمسين سنة!"),
+        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمز اللي حيرت المحققين نص قرن وإزاي فك الشفرة كشف اللغز الأخطر!"),
+        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين في الإجازة؟"),
+        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متر تحت البنك المركزي في البرازيل: سرقة تلاتة طن ونص فلوس كاش في يومين إجازة!"),
     ],
     "ch8_mythic_vault_en": [
         ("en_derinkuyu_18_levels_underground_megacity", "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed Themselves Inside"),
@@ -431,6 +431,50 @@ def _try_huggingface(prompt: str) -> Optional[Dict[str, Any]]:
                 continue
     return None
 
+def _enforce_pure_egyptian_colloquial(text: str) -> str:
+    """
+    مصفاة الدستور للهجة العامية المصرية الصافية (100% Pure Egyptian Colloquial Enforcer):
+    - تحول أي تراكيب أو موصولات فصحى متسربة (الذي، التي، لماذا، كيف، ماذا، عندما، لم يكن...) إلى العامية المصرية الطبيعية.
+    - تطبق فلتر الكليشيهات الدستوري (ArabicConstitutionalSlopFilter).
+    """
+    if not text:
+        return ""
+    t = str(text).strip()
+    fusha_to_masri = [
+        (r"\b(الذي|التي|الذين|اللواتي|اللاتي|اللذين|اللتين)\b", "اللي"),
+        (r"\bلماذا\b", "ليه"),
+        (r"\bكيف\b", "إزاي"),
+        (r"\bماذا\b", "إيه"),
+        (r"\bهذا\b", "ده"),
+        (r"\bهذه\b", "دي"),
+        (r"\bهؤلاء\b", "دول"),
+        (r"\b(عندما|حينما|بينما)\b", "لما"),
+        (r"\bلم يكن\b", "مكنش"),
+        (r"\bلم تكن\b", "مكنتش"),
+        (r"\b(لا يوجد|لا توجد)\b", "مفيش"),
+        (r"\bالآن\b", "دلوقتي"),
+        (r"\bأين\b", "فين"),
+        (r"\bداخل\b", "جوه"),
+        (r"\bربما\b", "يمكن"),
+        (r"\bأيضاً\b", "كمان"),
+        (r"\bفقط\b", "بس"),
+        (r"\bنحن\b", "إحنا"),
+        (r"\bأنتم\b", "إنتو"),
+        (r"\bسوف\s+", "هـ"),
+        (r"\bذات الـ\s*", "اللي من "),
+    ]
+    for pat, rep in fusha_to_masri:
+        t = re.sub(pat, rep, t)
+    # إزالة أي جمل ميتا عن "الصورة المصغرة" أو "الشاشة" لو كتبها النموذج بالخطأ
+    t = re.sub(r"^(شوفوا الصورة اللي على الشاشة|شوف الصورة اللي قدامك|زي ما شفت في الصورة|في الصورة دي)[،.:\s]*", "", t).strip()
+    try:
+        from constitutional_compliance_engine import ArabicConstitutionalSlopFilter
+        t = ArabicConstitutionalSlopFilter.filter_arabic_script(t)
+    except Exception:
+        pass
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def _finalize_story(
     res: Dict[str, Any],
     channel_info: Optional[Dict[str, Any]] = None,
@@ -443,49 +487,43 @@ def _finalize_story(
     lang = (channel_info or {}).get("lang", "ar")
     scenes = res.get("scenes") or []
 
-    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة + معادلة أول 30 ثانية الثلاثية (0-5ث هوك الصورة + 5-18ث إشباع الحدث + 18-30ث القنبلة التشويقية الثانية)
+    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة مع الحفاظ الكامل على العامية المصرية الصافية وترابط المشاهد
     if packaging_bundle:
+        if lang == "ar":
+            for k in ("winner_title", "winner_thumb_3words", "hook_0_to_5s_sentence", "payoff_5_to_18s_summary", "rehook_18_to_30s_twist"):
+                if packaging_bundle.get(k):
+                    packaging_bundle[k] = _enforce_pure_egyptian_colloquial(str(packaging_bundle[k]))
         res["packaging_bundle"] = packaging_bundle
         if packaging_bundle.get("winner_title"):
             res["hook_title"] = packaging_bundle["winner_title"]
-        if scenes:
-            if packaging_bundle.get("first_scene_visual_prompt_en"):
-                sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
-                thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
-                if thumb_vp and thumb_vp[:35] not in sc0_vp:
-                    scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
-            hook_0_5 = str(packaging_bundle.get("hook_0_to_5s_sentence", "")).strip()
-            if hook_0_5 and len(scenes[0].get("dialogue", "")) < 22:
-                scenes[0]["dialogue"] = f"{hook_0_5}.. {scenes[0].get('dialogue', '')}".strip()
-            rehook_18_30 = str(packaging_bundle.get("rehook_18_to_30s_twist", "")).strip()
-            if rehook_18_30 and len(scenes) >= 4:
-                d_sc3 = str(scenes[2].get("dialogue", "")).strip()
-                if rehook_18_30[:18] not in d_sc3:
-                    scenes[2]["dialogue"] = f"{d_sc3}.. {rehook_18_30}".strip()
+        if scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
+            sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
+            thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
+            if thumb_vp and thumb_vp[:35] not in sc0_vp:
+                scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
 
-    # تنظيف أي تعليمات إخراجية قد تكتبها بعض النماذج بالخطأ داخل الحوار المنطوق (مثل "الفيديو ينتهي...")
-    for sc in scenes:
+    if lang == "ar" and res.get("hook_title"):
+        res["hook_title"] = _enforce_pure_egyptian_colloquial(str(res["hook_title"]))
+    if lang == "ar" and res.get("pinned_comment"):
+        res["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res["pinned_comment"]))
+
+    # استخراج المرساة البصرية الموحدة للقصة (Visual World Continuity Anchor) لضمان ترابط كافة المشاهد العشرة في نفس البيئة والزمن
+    visual_anchor = str(res.get("visual_world_anchor") or "").strip()
+    if not visual_anchor and scenes:
+        visual_anchor = " ".join(str(scenes[0].get("visual_prompt", "")).split()[:14]).strip()
+
+    # تنظيف أي تعليمات إخراجية وإلزام العامية المصرية الصافية 100% وترابط البيئة البصرية في كل مشهد
+    for idx, sc in enumerate(scenes):
         d_raw = str(sc.get("dialogue", "")).strip()
         d_clean = re.sub(r"^(الفيديو ينتهي|ينتهي الفيديو|تنتهي اللقطة|اللقطة تنتهي|مشهد \d+\s*:)\s*[^.،!؟]*[.،]?\s*", "", d_raw).strip()
-        d_clean = re.sub(r"(الفيديو ينتهي بفتح البوابة[،.]?)", "وفجأة فُتحت البوابة الحجرية على مصراعيها،", d_clean).strip()
+        d_clean = re.sub(r"(وشوف القصة التانية على شاشة النهاية!?|And watch the next mystery on the end screen!?)", "", d_clean).strip()
+        if lang == "ar":
+            d_clean = _enforce_pure_egyptian_colloquial(d_clean or d_raw)
         sc["dialogue"] = d_clean or d_raw
 
-    # 2026 Guide Rule (Sec 7 & 12): Justify the Like/Subscribe with value & promise + Open Two-Side Debate Question (Zero Engagement Bait)
-    if len(scenes) >= 3:
-        pre_climax_sc = scenes[-2]
-        final_sc = scenes[-1]
-        d_pre = str(pre_climax_sc.get("dialogue", "")).strip()
-        d_fin = str(final_sc.get("dialogue", "")).strip()
-        if lang == "ar":
-            if "لايك" not in d_pre and "اشترك" not in d_pre:
-                pre_climax_sc["dialogue"] = f"{d_pre}.. ولو القصة شدتك اعمل لايك عشان توصل لغيرك واشترك في القناة لأن عندنا سر جديد كل يوم الساعة تمانية!"
-            if "كومنت" not in d_fin and "تعليق" not in d_fin and "شاشة النهاية" not in d_fin:
-                final_sc["dialogue"] = f"{d_fin}.. قولنا في التعليقات: لو كنت مكانه هتتراجع ولا تكمل للنهاية؟ وشوف القصة التانية على شاشة النهاية!"
-        else:
-            if "like" not in d_pre.lower() and "subscribe" not in d_pre.lower():
-                pre_climax_sc["dialogue"] = f"{d_pre} — If this mystery gripped you, hit Like so it reaches more people and Subscribe for a new case every night!"
-            if "comment" not in d_fin.lower() and "end screen" not in d_fin.lower():
-                final_sc["dialogue"] = f"{d_fin} — Tell us in the comments: would you walk away or open that door? And watch the next mystery on the end screen!"
+        vp = str(sc.get("visual_prompt", "")).strip()
+        if visual_anchor and idx > 0 and visual_anchor[:20].lower() not in vp.lower():
+            sc["visual_prompt"] = f"Continuous scene in the exact same setting ({visual_anchor}): {vp}"
 
     if res and channel_info:
         res["topic_key"] = topic_key
@@ -640,23 +678,21 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
             f_scene_vp = packaging_bundle.get("first_scene_visual_prompt_en", "")
             if lang == "ar":
                 packaging_mandate_str = f"""
-🎯 قرار مجلس تحكيم العنوان والصورة المصغرة + معادلة أول 30 ثانية الثلاثية (إلزامي التنفيذ 100%):
-- العنوان المعتمد بعد التحليل: «{w_title}»
-- نص الصورة المصغرة المعتمدة: «{w_3w}»
-- هندسة أول 30 ثانية (مقسمة إلى 3 مراحل متتابعة):
-  1) من الثانية 0 إلى 5 (المشهد 1): يظهر كادر الصورة المصغرة نفسه ({f_scene_vp}) مع جملة حماسية خاطفة تؤكد الصورة المصغرة فوراً: «{h_0_5 or f30_mandate}».
-  2) من الثانية 5 إلى 18 (المشهد 2): شرح وتجسيد اللحظة المحمسة التي دخل المشاهد الفيديو لأجلها بدون حرق النهاية: «{p_5_18}».
-  3) من الثانية 18 إلى 30 (المشهد 3): رمي القنبلة التشويقية الثانية التي تقلب التوقعات وتجبر المشاهد على البقاء لنهاية الفيديو: «{r_18_30}».
+🎯 توجيه الإخراج السردي لأول 30 ثانية (بأسلوب الحكواتي المصري المشوق مباشرة في صلب الحدث):
+- العنوان المعتمد: «{w_title}»
+- ممنوع منعاً باتاً قول عبارات مثل (شوفوا الصورة، على الشاشة، في هذا الفيديو، أهلاً بكم). ادخل فوراً في اللحظة الحاسمة للقصة من أول ثانية!
+- المشهد 1 (0-5ث): ابدأ مباشرة بلحظة الاكتشاف أو الحدث الصادم بالعامية المصرية الأصيلة (مثال: «سنة 1963 راجل كان بيهد حيطة في بيته وفجأة لقى وراها ممر سري بيودّي لـ 18 دور تحت الأرض!»).
+- المشهد 2 و3 (5-18ث): احكِ تفاصيل الإعجاز أو اللغز اللي لقوه جوه المكان بأسلوب مشوق وسريع: «{p_5_18}».
+- المشهد 4 و5 (18-30ث): فجّر المفاجأة التانية أو الدليل الأخطر اللي بيقلب القصة: «{r_18_30}».
 """
             else:
                 packaging_mandate_str = f"""
-🎯 PACKAGING COUNCIL MANDATE & 3-STAGE FIRST-30-SECOND FORMULA (100% STRICT):
+🎯 FIRST-30-SECOND STORYTELLING MANDATE (IN-MEDIA-RES OPENING):
 - Approved Winner Title: "{w_title}"
-- Approved Thumbnail 3-Word Hook: "{w_3w}"
-- 3-Stage Opening 30 Seconds:
-  1) 0s-5s (Scene 1): Visually show the exact thumbnail frame ({f_scene_vp}) + explosive hook sentence confirming the thumbnail: "{h_0_5 or f30_mandate}".
-  2) 5s-18s (Scene 2): Deliver the thrilling moment/context promised by the thumbnail without spoiling the final ending: "{p_5_18}".
-  3) 18s-30s (Scene 3): Drop the second deeper twist/re-hook sentence that locks the viewer until the end: "{r_18_30}".
+- NEVER say meta-phrases like "Look at the image on screen" or "In this video". Start directly inside the gripping event in second 0!
+- Scene 1 (0-5s): Open immediately with the shocking discovery or moment ("{h_0_5 or f30_mandate}").
+- Scenes 2-3 (5-18s): Deliver the thrilling details of the discovery ("{p_5_18}").
+- Scenes 4-5 (18-30s): Drop the deeper twist that locks the viewer until the end ("{r_18_30}").
 """
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
@@ -665,16 +701,16 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     actor_mode_rule_ar = (
         "2. تعدد الشخصيات الحوارية (خاص بقناة بين العوالم): حوار درامي حي بالعامية المصرية يضم الراوي والأبطال (hero, female_lead, elder)."
         if is_multi_actor
-        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد الثمانية) بالعامية المصرية المشوقة والرصينة بدون اختلاق حوارات جانبية أو أسماء مثل يوسف ومريم."
+        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد العشرة) بالعامية المصرية الأصيلة المشوقة والرصينة (أسلوب محمد / الدحيح / الحكواتي المصري السريع) بدون أي كلمة فصحى وبدون اختلاق حوارات جانبية."
     )
     actor_mode_rule_en = (
         "2. Multi-character dramatic dialogue (narrator, hero, female_lead) with rising tension."
         if is_multi_actor
-        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all 8 scenes) with zero filler."
+        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all 10 scenes) with zero filler."
     )
 
     if lang == "ar":
-        system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {video_format}).
+        system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {video_format}) وفق دستور الفيديوهات التجريبية المعتمد V10.1.
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
@@ -682,33 +718,40 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
-قواعد الإخراج الإلزامية (8 مشاهد متصلة ومشوقة تماماً، كل مشهد من 14 إلى 18 كلمة):
-1. ليست مشاهد عشوائية؛ بل قصة سينمائية/وثائقية متكاملة ومتصلة الأحداث من المشهد 1 إلى المشهد 8.
+⚠️ دستور اللهجة والكتابة الصارم (إلزامي 100% — أي مخالفة ترفض الاسكريبت):
+1. العامية المصرية الصافية 100%: كل جملة في الـ 10 مشاهد يجب أن تكون بالعامية المصرية الأصيلة السريعة والشيقة (استخدم: اللي، إزاي، ليه، إيه، ده، دي، جوه، مفيش، دلوقتي، لما، مكنش، قدام، لحد ما).
+2. ممنوع منعاً باتاً الفصحى أو الفصحى المختلطة: يُحظر تماماً استخدام كلمات مثل (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
+3. ممنوع منعاً باتاً ذكر شاشة النهاية في الشورتس (ممنوع كتابة "شوف القصة التانية على شاشة النهاية").
+4. الترابط البصري السينمائي الكامل (10 مشاهد متصلة، كل مشهد من 11 إلى 15 كلمة بالعامية المصرية):
+   - حدد في حقل `visual_world_anchor` وصفاً إنجليزياً دقيقاً للمكان والشخصية الرئيسية والإضاءة والعصر، وكرر نفس المكان والشخصية في كل `visual_prompt` عبر المشاهد العشرة مع تغيير زاوية الكاميرا والحدث فقط حتى لا يظهر أي مشهد غريب أو منفصل!
 {actor_mode_rule_ar}
-3. تدرج سينمائي في الـ 8 مشاهد:
-   - المشهد 1 (0-5ث): كادر الصورة المصغرة نفسه + جملة الهوك النارية الخاطفة.
-   - المشهد 2 و3 (5-18ث): تفاصيل الحدث المثير الذي دخل المشاهد لأجله.
-   - المشهد 4 و5 (18-32ث): القنبلة التشويقية الثانية وتصاعد الأدلة واللغز.
-   - المشهد 6 و7 (32-46ث): ذروة الكشف والمواجهة الحاسمة + تذكير ذكي باللايك والاشتراك في المشهد 7.
-   - المشهد 8 (46-54ث): القفلة الصادمة وسؤال التفاعل مع الإشارة لشاشة النهاية.
-4. تحديد مؤثر الفولي الصوتي لكل لقطة: (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
-5. صياغة التعليق المثبت التفاعلي (Pinned Comment) الذي يشعل النقاش في الكومنتات.
+5. تدرج الـ 10 مشاهد السريعة (إيقاع 5 ثوانٍ لكل مشهد = 52 ثانية إجمالاً):
+   - المشهد 1 (0-5ث): كادر الصورة المصغرة نفسه + جملة الهوك النارية الخاطفة بالعامية المصرية.
+   - المشهد 2 و3 (5-15ث): الدخول الفوري في صلب الحدث وتفاصيل الاكتشاف المثير.
+   - المشهد 4 و5 (15-26ث): القنبلة التشويقية الثانية والدليل الصادم اللي قلب كل التوقعات.
+   - المشهد 6 و7 و8 (26-42ث): تصاعد التوتر والغوص في أعمق تفاصيل اللغز والسر المخفي.
+   - المشهد 9 (42-48ث): ذروة الكشف الحاسمة مع جملة طبيعية سريعة تدعو للايك والاشتراك.
+   - المشهد 10 (48-53ث): القفلة الصادمة وسؤال النقاش المفتوح للجمهور في التعليقات (بدون ذكر شاشة النهاية).
+6. تحديد مؤثر الفولي الصوتي لكل لقطة: (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
 
-أنتج النتيجة كـ JSON صارم فقط يحتوي على 8 مشاهد كاملة (shot_number 1 إلى 8) دون أي نص إضافي:
+أنتج النتيجة كـ JSON صارم فقط يحتوي على 10 مشاهد كاملة مترابطة (shot_number 1 إلى 10) دون أي نص إضافي:
 {{
-  "hook_title": "عنوان درامي صادم ومكتمل المعنى (50-60 حرفاً بدون قطع الكلمات)",
+  "hook_title": "عنوان بالعامية المصرية صادم ومكتمل المعنى (50-60 حرفاً)",
   "hook_badge": "⚠️ {c_name}",
-  "pinned_comment": "سؤال جدلي ناري للمشاهدين يُثبت في أول التعليقات لإشعال النقاش",
-  "cliffhanger_hook": "جملة قفلة صادمة تدعو للاشتراك ومتابعة القصة",
+  "visual_world_anchor": "Consistent 35mm live-action setting, era, lighting, and main character physical appearance used across all 10 scenes",
+  "pinned_comment": "سؤال جدلي بالعامية المصرية للمشاهدين يُثبت في أول التعليقات",
+  "cliffhanger_hook": "جملة قفلة صادمة بالعامية المصرية",
   "scenes": [
     {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_howl", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 2, "shot_type": "medium_action", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 6, "shot_type": "extreme_close_up", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 7, "shot_type": "pre_climax_cta", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 8, "shot_type": "climax_endscreen", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
+    {{"shot_number": 6, "shot_type": "tracking_movement", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 7, "shot_type": "extreme_close_up", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 8, "shot_type": "reveal_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 9, "shot_type": "pre_climax_cta", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 10, "shot_type": "climax_debate", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
   ]
 }}"""
     else:
@@ -718,21 +761,23 @@ Tone & Style: {c_style}
 {packaging_mandate_str}
 Exclusive Topic to Write Today: {assigned_unique_topic}
 
-Directing Directives (Strictly 8 Connected Scenes, 15-20 words per scene):
-1. Not disjointed random stock footage; a continuous, connected 8-scene cinematic investigation/story.
+Directing Directives (Strictly 10 Connected Scenes, 12-16 words per scene):
+1. Not disjointed random stock footage; a continuous, connected 10-scene cinematic investigation/story sharing the exact same `visual_world_anchor`.
 {actor_mode_rule_en}
-3. 8-Scene Progression:
+3. 10-Scene Fast-Paced Progression (5 seconds per scene, zero End Screen mentions in Shorts):
    - Scene 1 (0-5s): Exact thumbnail visual + explosive opening hook sentence.
-   - Scenes 2-3 (5-18s): Immediate payoff of the thumbnail event.
-   - Scenes 4-5 (18-32s): Second deeper twist/re-hook and rising evidence.
-   - Scenes 6-7 (32-46s): Climax reveal + organic Like & Subscribe reminder in Scene 7.
-   - Scene 8 (46-54s): Final twist + debate question pointing to the End Screen.
+   - Scenes 2-3 (5-15s): Immediate payoff of the thumbnail event.
+   - Scenes 4-5 (15-26s): Second deeper twist/re-hook and rising evidence.
+   - Scenes 6-8 (26-42s): Deepening mystery and physical discovery in the same setting.
+   - Scene 9 (42-48s): Climax reveal + organic Like & Subscribe reminder.
+   - Scene 10 (48-53s): Final twist + two-sided debate question for the comments.
 4. Foley SFX cues (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
 
-Output strict JSON only with exactly 8 scenes (shot_number 1 to 8):
+Output strict JSON only with exactly 10 scenes (shot_number 1 to 10):
 {{
   "hook_title": "Complete Uncut Viral Title (50-60 chars)",
   "hook_badge": "⚠️ {c_name.upper()}",
+  "visual_world_anchor": "Consistent 35mm live-action setting, era, lighting, and main character physical appearance used across all 10 scenes",
   "pinned_comment": "Provocative two-sided debate question for viewers in the comments",
   "cliffhanger_hook": "Shocking final hook & subscribe reminder",
   "scenes": [
@@ -741,9 +786,11 @@ Output strict JSON only with exactly 8 scenes (shot_number 1 to 8):
     {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
     {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 6, "shot_type": "extreme_close_up", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 7, "shot_type": "pre_climax_cta", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 8, "shot_type": "climax_endscreen", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
+    {{"shot_number": 6, "shot_type": "tracking_movement", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 7, "shot_type": "extreme_close_up", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 8, "shot_type": "reveal_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 9, "shot_type": "pre_climax_cta", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
+    {{"shot_number": 10, "shot_type": "climax_debate", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
   ]
 }}"""
 

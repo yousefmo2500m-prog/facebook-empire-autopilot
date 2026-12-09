@@ -107,15 +107,22 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
     scenes = story.get("scenes", [])
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
 
-    video_clips = []
+    from concurrent.futures import ThreadPoolExecutor
 
-    for idx, sc in enumerate(scenes):
-        clip_p = temp_dir / f"clip_{idx}.mp4"
-        sc_dur = float(sc.get("audio_duration", 4.5))
+    def _gen_one_scene_clip(idx_sc):
+        idx, sc = idx_sc
+        clip_p = temp_dir / f"clip_{idx:02d}.mp4"
+        sc_dur = float(sc.get("audio_duration", 4.8))
         ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
         if not ok:
             fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
-        video_clips.append(clip_p)
+        return idx, clip_p
+
+    clip_map = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
+            clip_map[idx] = clip_p
+    video_clips = [clip_map[i] for i in range(len(scenes))]
 
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
     pkg_bundle_pre = story.get("packaging_bundle") or {}

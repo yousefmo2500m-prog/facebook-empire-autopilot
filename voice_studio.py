@@ -89,8 +89,8 @@ CHARACTER_VOICE_MODELS = {
     "kore_eldalil_elakhir": "GEMINI_STUDIO_KORE_AR_EG",
     "gemini_kore": "GEMINI_STUDIO_KORE_AR_EG",
 
-    # أصوات إنجليزية وثائقية
-    "narrator_en": "e58eb11e2f18413dbfa1202e2124a91a",
+    # أصوات إنجليزية وثائقية (مرتبطة بموديلات S3 الفعالة متعددة اللغات)
+    "narrator_en": "5d97bfa772364271bedb95cce52f71f7",
 }
 
 # خريطة ربط كل موديل صوتي مستنسخ بالمفتاح المالك له مباشرةً لضمان نجاح فوري HTTP 200 من أول محاولة
@@ -186,14 +186,15 @@ def _get_fish_keys() -> List[str]:
 
 
 def _get_gemini_tts_keys() -> List[str]:
-    """ترتيب مفاتيح Gemini بدءاً من المفاتيح الـ 5 الأسرع استجابة لموديلات الصوت (9.5s - 12.8s)"""
+    """ترتيب مفاتيح Gemini بدءاً من المفاتيح الفعالة التي تم التحقق من حصتها (HTTP 200 AUDIO OK)"""
     keys = []
     fast_first = [
-        "GEMINI_API_KEY_4", "GEMINI_API_KEY_9", "GEMINI_API_KEY_5",
-        "GEMINI_API_KEY_2", "GEMINI_API_KEY_7", "GEMINI_API_KEY_6", "GEMINI_API_KEY_11",
-        "GEMINI_API_KEY_3", "GEMINI_API_KEY_5", "GEMINI_API_KEY_8",
-        "GEMINI_API_KEY_10", "GEMINI_API_KEY_12", "GEMINI_API_KEY_13",
-        "GEMINI_API_KEY_14", "GEMINI_API_KEY_15", "GEMINI_API_KEY_1", "GEMINI_API_KEY"
+        "GEMINI_API_KEY_15", "GEMINI_API_KEY_5", "GEMINI_API_KEY_13",
+        "GEMINI_API_KEY_11", "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_4", "GEMINI_API_KEY_9", "GEMINI_API_KEY_7", "GEMINI_API_KEY_6",
+        "GEMINI_API_KEY_3", "GEMINI_API_KEY_8",
+        "GEMINI_API_KEY_10", "GEMINI_API_KEY_12",
+        "GEMINI_API_KEY_14", "GEMINI_API_KEY_1", "GEMINI_API_KEY"
     ]
     for env_name in fast_first:
         val = os.environ.get(env_name, "").strip()
@@ -258,7 +259,7 @@ def synthesize_gemini_kore_speech(
                             },
                         },
                     },
-                    timeout=18,
+                    timeout=35,
                 )
                 if r.status_code == 200 and "inlineData" in r.text:
                     part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -435,41 +436,42 @@ def synthesize_character_speech(
     raise RuntimeError(f"تعذر توليد الصوت الرسمي للدور {role} ({ref_id})")
 
 
-# خريطة البصمة الصوتية الطبيعية (100% Natural Human Pitch 1.000 — صفر تشويه لطبقة الصوت البشرية مع EQ إذاعي نظيف)
+# خريطة تغيير البصمة الصوتية وطبقات الرنين العصرية المعتمدة في الدستور (Modern Urban Cairene Vocal Timbre & Formant Shift V16.3)
+# ترفع جميع الأصوات لطبقات شبابية قاهرية حديثة ومتحررة مع استقلال الهوية الصوتية 100%
 VOCAL_TIMBRE_IDENTITY_PROFILES = {
-    "atef_narrator": (1.000, 1.00, "equalizer=f=180:t=q:w=1.2:g=-2.2,equalizer=f=3100:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "narrator": (1.000, 1.00, "equalizer=f=180:t=q:w=1.2:g=-2.2,equalizer=f=3100:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "mohy_narrator": (1.000, 1.00, "equalizer=f=185:t=q:w=1.2:g=-2.2,equalizer=f=3200:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "mohy_basyouni": (1.000, 1.00, "equalizer=f=185:t=q:w=1.2:g=-2.2,equalizer=f=3200:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "mohsen_investigator": (1.000, 1.00, "equalizer=f=190:t=q:w=1.2:g=-2.0,equalizer=f=3100:t=q:w=1.1:g=2.2,equalizer=f=6500:t=q:w=1.2:g=1.5"),
-    "berya_entity": (1.000, 1.00, "equalizer=f=210:t=q:w=1.2:g=-2.0,equalizer=f=3400:t=q:w=1.1:g=2.4,equalizer=f=7000:t=q:w=1.2:g=1.8"),
-    "female_lead": (1.000, 1.00, "equalizer=f=210:t=q:w=1.2:g=-2.0,equalizer=f=3400:t=q:w=1.1:g=2.4,equalizer=f=7000:t=q:w=1.2:g=1.8"),
-    "young_hero": (1.000, 1.00, "equalizer=f=190:t=q:w=1.2:g=-2.0,equalizer=f=3200:t=q:w=1.1:g=2.4,equalizer=f=6800:t=q:w=1.2:g=1.6"),
-    "hero": (1.000, 1.00, "equalizer=f=190:t=q:w=1.2:g=-2.0,equalizer=f=3200:t=q:w=1.1:g=2.4,equalizer=f=6800:t=q:w=1.2:g=1.6"),
-    "sheikh_abdel_samad": (1.000, 1.00, "equalizer=f=175:t=q:w=1.2:g=-1.8,equalizer=f=3000:t=q:w=1.1:g=2.2,equalizer=f=6200:t=q:w=1.2:g=1.4"),
-    "elder": (1.000, 1.00, "equalizer=f=175:t=q:w=1.2:g=-1.8,equalizer=f=3000:t=q:w=1.1:g=2.2,equalizer=f=6200:t=q:w=1.2:g=1.4"),
-    "lost_epochs_narrator": (1.000, 1.00, "equalizer=f=185:t=q:w=1.2:g=-2.0,equalizer=f=3150:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "classified_narrator": (1.000, 1.00, "equalizer=f=180:t=q:w=1.2:g=-2.2,equalizer=f=3200:t=q:w=1.1:g=2.5,equalizer=f=6500:t=q:w=1.2:g=1.6"),
-    "cosmic_narrator": (1.000, 1.00, "equalizer=f=185:t=q:w=1.2:g=-2.0,equalizer=f=3250:t=q:w=1.1:g=2.5,equalizer=f=6800:t=q:w=1.2:g=1.6"),
-    "narrator_en": (1.000, 1.00, "equalizer=f=185:t=q:w=1.2:g=-2.0,equalizer=f=3200:t=q:w=1.1:g=2.4,equalizer=f=6500:t=q:w=1.2:g=1.6"),
+    "atef_narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_narrator": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_basyouni": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohsen_investigator": (1.148, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=640:t=q:w=1.3:g=-2.6,equalizer=f=1700:t=q:w=1.1:g=3.6,equalizer=f=4300:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "berya_entity": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "female_lead": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "young_hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "sheikh_abdel_samad": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "elder": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "lost_epochs_narrator": (1.118, 0.96, "equalizer=f=210:t=q:w=1.1:g=-4.4,equalizer=f=660:t=q:w=1.3:g=-2.6,equalizer=f=1750:t=q:w=1.1:g=3.6,equalizer=f=4400:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "classified_narrator": (1.168, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "cosmic_narrator": (1.158, 0.94, "equalizer=f=205:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=4.0,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "narrator_en": (1.142, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=650:t=q:w=1.3:g=-2.6,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
 }
 
 
 def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
-    تطبيق الماسترينج الإذاعي الاحترافي الدافئ بدون أي تلاعب في طبقة الأحبال الصوتية الطبيعية (Zero Pitch Distortion):
+    تطبيق الماسترينج الإذاعي العصري + تغيير البصمة الصوتية المعتمدة في الدستور (Modern Urban Vocal Timbre & Formant Shift V16.3):
     - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
-    - تنقية الصوت وإبراز الدفء البشري (`highpass=f=80` + EQ خفيف + ضغط ديناميكي ناعم).
+    - توحيد التردد الأساسي (`aresample=44100`) ثم رفع طبقة الصوت (`asetrate` + `atempo`) مع تنقية الترددات المنخفضة (`highpass=f=95` + خفض `200Hz`) وتعزيز الوضوح العصري (`1800Hz` + `4500Hz` + `7500Hz`).
     - موازنة Loudness قياسية (`-15.5 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
     prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
     if prof:
-        _, _, eq_chain = prof
-        timbre_stage = f"aresample=44100,highpass=f=80,afftdn=nf=-25,{eq_chain},"
+        p_ratio, t_ratio, eq_chain = prof
+        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=95,afftdn=nf=-26,{eq_chain},"
     else:
-        timbre_stage = "aresample=44100,highpass=f=80,equalizer=f=190:t=q:w=1.2:g=-2.0,equalizer=f=3200:t=q:w=1.1:g=2.3,"
+        timbre_stage = "aresample=44100,highpass=f=95,equalizer=f=210:t=q:w=1.1:g=-3.0,equalizer=f=3800:t=q:w=1.0:g=2.8,"
 
     filter_chain = (
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
@@ -781,9 +783,10 @@ def synthesize_story_scenes_audio(
     channel_id: Optional[str] = None
 ) -> Path:
     """
-    توليد التمثيل الصوتي:
+    توليد التمثيل الصوتي مشهداً بمشهد بدقة المللي ثانية (Scene-Locked V10.1/V16.3 Constitutional Standard):
     - للقنوات ذات الراوي الواحد (12 قناة): صوت راوٍ واحد ثابت الهوية الصوتية 100% من أول ثانية لآخر ثانية بدون أي تبديل في منتصف الفيديو.
     - لقناة الدراما متعددة الشخصيات (بين العوالم / Between Worlds): طاقم التمثيل الكامل S3.
+    - كل مشهد يُولّد بشكل مستقل ثم يُقاس طوله الفعلي (_get_mp3_duration) لضمان تطابق 100% بين الصوت والكابشنز ومشاهد الـ I2V.
     """
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -793,28 +796,11 @@ def synthesize_story_scenes_audio(
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
     is_multi_actor_channel = str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim", "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
 
-    # 1) لقنوات Kore ذات الراوي الواحد (دفتر راوي CH6 والدليل الأخير CH7 والزوج الإنجليزي المقابل):
-    if default_narrator_role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "kore_storytellers_ledger_en", "kore_the_final_clue_en", "gemini_kore") or str(channel_id) in ("ch6_daftar_rawi", "ch7_aldalil_alakhir", "fb_ch11_storytellers_ledger_en", "fb_ch12_the_final_clue_en"):
-        target_lang_code = "en-US" if lang == "en" else "ar-EG"
-        try:
-            return synthesize_one_take_kore_story(scenes=scenes, work_dir=work_dir, out_mp3=out_mp3, lang_code=target_lang_code, target_total_sec=54.5)
-        except Exception as e:
-            print(f"[!] One-take Kore synthesis warning ({e}); falling back to continuous S3 narrator.")
-            fallback_s3_role = "narrator_en" if lang == "en" else "atef_narrator"
-            return synthesize_one_take_fish_story(scenes=scenes, work_dir=work_dir, out_mp3=out_mp3, role=fallback_s3_role, lang=lang)
-
-    # 2) لقنوات S3 ذات الراوي الواحد (سرداب الأساطير CH1، ذاكرة الأرض CH3، ملفات سرية CH4، شفرة الكون CH5 والزوج الإنجليزي المقابل):
-    if not is_multi_actor_channel:
-        try:
-            return synthesize_one_take_fish_story(scenes=scenes, work_dir=work_dir, out_mp3=out_mp3, role=default_narrator_role, lang=lang)
-        except Exception as e:
-            print(f"[!] Continuous S3 synthesis notice: {e}")
-
     scene_mp3s = []
     curr_time = 0.0
-    pause_sec = 0.16  # وقفة محكمة 160ms وفق مهارة /edit لمنع الترهل السمعي
+    pause_sec = 0.08  # وقفة محكمة 80ms وفق معيار V10.1 المعتمد في الفيديوهات التجريبية
 
-    silence_p = work_dir / "_pause_160ms.mp3"
+    silence_p = work_dir / "_pause_80ms.mp3"
     subprocess.run([
         ffmpeg_bin, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
         "-t", f"{pause_sec}", "-c:a", "libmp3lame", "-b:a", "192k", str(silence_p)
@@ -832,9 +818,10 @@ def synthesize_story_scenes_audio(
         else:
             role = raw_role if raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
 
+        raw_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}_raw.mp3"
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"
         segs = sc.get("segments")
-        if isinstance(segs, list) and len(segs) > 1:
+        if isinstance(segs, list) and len(segs) > 1 and is_multi_actor_channel:
             part_files = []
             for s_i, (seg_role, seg_txt) in enumerate(segs):
                 pf = work_dir / f"_vpart_{idx:02d}_{s_i}_{seg_role}.mp3"
@@ -849,16 +836,29 @@ def synthesize_story_scenes_audio(
             subprocess.run([
                 ffmpeg_bin, "-y", "-i", str(part_files[0]), "-i", str(part_files[1]),
                 "-filter_complex", "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[a0];[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay=40|40[a1];[a0][a1]concat=n=2:v=0:a=1[aout]",
-                "-map", "[aout]", "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
+                "-map", "[aout]", "-c:a", "libmp3lame", "-b:a", "192k", str(raw_mp3)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             synthesize_character_speech(
                 text=line_text,
-                out_mp3=line_mp3,
+                out_mp3=raw_mp3,
                 role=role,
                 lang=lang,
                 call_idx=idx
             )
+        # قص الصمت الميت + إيقاع سردي حيوي يضمن بقاء كل مشهد في نطاق 4.8-5.5 ثانية (إجمالي الشورت 52-56 ثانية)
+        try:
+            raw_d = _get_mp3_duration(raw_mp3)
+            target_tempo = 1.22 if raw_d > 6.0 else 1.12
+            subprocess.run([
+                ffmpeg_bin, "-y", "-i", str(raw_mp3),
+                "-af", f"silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-35dB,atempo={target_tempo:.2f}",
+                "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            raw_mp3.unlink(missing_ok=True)
+        except Exception:
+            shutil.move(str(raw_mp3), str(line_mp3))
+
         dur = _get_mp3_duration(line_mp3)
         extra_pause = pause_sec if idx < len(scenes) - 1 else 0.0
         sc["audio_duration"] = round(dur + extra_pause, 3)

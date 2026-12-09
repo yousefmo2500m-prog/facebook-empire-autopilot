@@ -528,7 +528,7 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
-        # 1) في المشهد الأول (idx == 0): دمج غلاف الصورة المصغرة العمودية عالية التباين في أول 0.25 ثانية (أول 8 فريمات)
+        # حفظ غلاف الصورة المصغرة العمودية كملف مستقل (cover_9x16_*.png) لرفعه عبر API المنصة بدون تشويه كادر المشهد الأول أو إضافة شاشة نهاية في الشورتس
         if idx == 0:
             first_frame_jpg = ov_dir / "sc00_frame0.jpg"
             cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
@@ -539,33 +539,8 @@ def render_v14_glassmorphic_master_reel(
                 )
                 poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
                 build_vertical_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
-                if cover_png.exists():
-                    inputs.extend(["-i", str(cover_png)])
-                    next_v = f"v{ov_counter}"
-                    filter_steps.append(
-                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,0.000,0.260)'[{next_v}]"
-                    )
-                    last_v = next_v
-                    ov_counter += 1
             except Exception as cov_e:
-                print(f"[!] Vertical poster cover overlay notice: {cov_e}")
-
-        # 2) في المشهد الأخير (idx == num_scenes - 1): دمج بطاقة شاشة النهاية التفاعلية الكاملة (End Screen Card)
-        if idx == num_scenes - 1:
-            end_png = ov_dir / "end_screen_card.png"
-            try:
-                build_end_screen_overlay_png(hook_badge, accent, str(end_png), is_vertical=True, is_ar=is_ar_video)
-                if end_png.exists():
-                    end_start = max(0.0, sc_dur - 3.6)
-                    inputs.extend(["-i", str(end_png)])
-                    next_v = f"v{ov_counter}"
-                    filter_steps.append(
-                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{end_start:.3f},{sc_dur + 0.05:.3f})'[{next_v}]"
-                    )
-                    last_v = next_v
-                    ov_counter += 1
-            except Exception as end_e:
-                print(f"[!] End screen overlay notice: {end_e}")
+                print(f"[!] Standalone vertical poster cover notice: {cov_e}")
 
         sc_subbed = work_dir / f"v14_subbed_{idx:02d}.mp4"
         cmd = (

@@ -127,20 +127,28 @@ def publish_reel_meta_direct(
     if r_finish.status_code not in (200, 201):
         return {"status": "error", "step": "finish", "code": r_finish.status_code, "response": r_finish.text}
 
-    # 3-ب. رفع الصورة المصغرة المخصصة (Thumbnail) إلى الفيديو عبر Graph API بالإضافة لوجودها في الفريم الأول
+    # 3-ب. رفع الصورة المصغرة المخصصة (Thumbnail) إلى الفيديو عبر Graph API مع إعادة المحاولة لحين انتهاء المعالجة الأولية
     cov_cand = video_path.with_name(f"cover_9x16_{video_path.stem}.png")
-    eff_thumb = cov_cand if cov_cand.exists() else (Path(thumbnail_path) if thumbnail_path else None)
+    eff_thumb = (Path(thumbnail_path) if (thumbnail_path and Path(thumbnail_path).exists()) else None) or (cov_cand if cov_cand.exists() else None)
     if eff_thumb and eff_thumb.exists():
-        try:
-            with eff_thumb.open("rb") as tf:
-                requests.post(
-                    f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
-                    data={"access_token": access_token, "is_preferred": "true"},
-                    files={"source": (eff_thumb.name, tf, "image/png" if eff_thumb.suffix == ".png" else "image/jpeg")},
-                    timeout=30,
-                )
-        except Exception:
-            pass
+        for th_attempt in range(3):
+            time.sleep(4 if th_attempt == 0 else 6)
+            try:
+                mime_t = "image/png" if eff_thumb.suffix.lower() == ".png" else "image/jpeg"
+                with eff_thumb.open("rb") as tf:
+                    r_th = requests.post(
+                        f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
+                        data={"access_token": access_token, "is_preferred": "true"},
+                        files={"source": (eff_thumb.name, tf, mime_t)},
+                        timeout=30,
+                    )
+                if r_th.status_code in (200, 201):
+                    print(f"  [✓] تم تطبيق الصورة المصغرة المخصصة بنجاح على الريلز ({eff_thumb.name})")
+                    break
+                else:
+                    print(f"  [!] محاولة رفع الصورة المصغرة #{th_attempt+1}: HTTP {r_th.status_code} ({r_th.text[:120]})")
+            except Exception as th_e:
+                print(f"  [!] تحذير رفع الصورة المصغرة #{th_attempt+1}: {th_e}")
 
     # 4. نشر التعليق الأول المثبت
     comment_id = None
@@ -193,23 +201,38 @@ def publish_long_video_meta_direct(
 
     with open(video_path, "rb") as f_vid:
         files = {"source": (video_path.name, f_vid, "video/mp4")}
-        r = requests.post(url, data=data, files=files, timeout=600)
+        thumb_fh = None
+        if thumbnail_path and Path(thumbnail_path).exists():
+            t_p = Path(thumbnail_path)
+            thumb_fh = open(t_p, "rb")
+            files["thumb"] = (t_p.name, thumb_fh, "image/png" if t_p.suffix.lower() == ".png" else "image/jpeg")
+        try:
+            r = requests.post(url, data=data, files=files, timeout=600)
+        finally:
+            if thumb_fh:
+                thumb_fh.close()
 
     if r.status_code in (200, 201):
         resp_data = r.json()
         video_id = resp_data.get("id")
         print(f"  [✓] تم رفع ونشر الفيديو الطويل بنجاح! Video ID: {video_id}")
         if thumbnail_path and Path(thumbnail_path).exists() and video_id:
-            try:
-                with Path(thumbnail_path).open("rb") as tf:
-                    requests.post(
-                        f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
-                        data={"access_token": access_token, "is_preferred": "true"},
-                        files={"source": (Path(thumbnail_path).name, tf, "image/jpeg")},
-                        timeout=30,
-                    )
-            except Exception:
-                pass
+            for th_attempt in range(3):
+                time.sleep(3 if th_attempt == 0 else 5)
+                try:
+                    t_p = Path(thumbnail_path)
+                    with t_p.open("rb") as tf:
+                        r_th = requests.post(
+                            f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
+                            data={"access_token": access_token, "is_preferred": "true"},
+                            files={"source": (t_p.name, tf, "image/png" if t_p.suffix.lower() == ".png" else "image/jpeg")},
+                            timeout=30,
+                        )
+                    if r_th.status_code in (200, 201):
+                        print(f"  [✓] تم تثبيت الصورة المصغرة المخصصة للفيديو الطويل ({t_p.name})")
+                        break
+                except Exception:
+                    pass
         
         # التعليق الأول
         comment_id = None
