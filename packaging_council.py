@@ -56,10 +56,12 @@ def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str,
     keys = _get_llm_keys()
     # 1. Try Groq fast JSON-native models
     for gk in keys["groq"][:5]:
-        for model in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+        for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
             try:
                 payload: Dict[str, Any] = {
                     "model": model,
+                    "reasoning_effort": "low",
+                    "max_tokens": 2000,
                     "messages": [
                         {"role": "system", "content": "Return valid JSON only. No markdown fences."},
                         {"role": "user", "content": prompt},
