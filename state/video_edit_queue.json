@@ -1,6 +1,24 @@
 {
   "edits": [
     {
+      "id": "edit_1796815837865",
+      "created_at": "2026-12-09T11:30:37.865Z",
+      "video_id": "1192826393416979",
+      "platform": "facebook",
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "pair_id": 6,
+      "old_title": "⚠️ دفتر راوي | #دفتر_راوي #Shorts",
+      "new_title": "⚡️ ما الذي سيحدث إذا فقدت 10,000 جنيه خلال دقيقة؟",
+      "new_description": "⚡️ ما الذي سيحدث إذا فقدت 10,000 جنيه خلال دقيقة؟\n\nبرأيك لو كنت في الموقف ده.. كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇\n\n#دَفـتَـر_رَاوي #ريلز #شورتس",
+      "thumbnail_variant": "A",
+      "custom_thumb_text": "",
+      "surgical_note": "",
+      "edit_mode": "instant_metadata",
+      "ai_generated": true,
+      "status": "applied_live"
+    },
+    {
       "id": "edit_1796815631457",
       "created_at": "2026-12-09T11:27:11.457Z",
       "video_id": "1192826393416979",
