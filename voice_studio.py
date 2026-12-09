@@ -459,22 +459,26 @@ VOCAL_TIMBRE_IDENTITY_PROFILES = {
 
 def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
-    تطبيق الماسترينج الإذاعي الدافئ المعتمد في فيديوهات المعاينة V10.1 (بدون أي تشويه لطبقة الصوت الطبيعية asetrate):
-    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`) لضمان إيقاع سريع بدون نفس ضائع.
-    - تعزيز الدفء الرخيم (220Hz +2.4dB) والحضور البشري الطبيعي (3200Hz +1.8dB) وتنعيم الحدة (5500Hz -2.2dB).
-    - موازنة Loudness قياسية (`-16 LUFS`).
+    تطبيق الماسترينج الإذاعي العصري + تغيير البصمة الصوتية المعتمدة في الدستور (Modern Urban Vocal Timbre & Formant Shift V16.3):
+    - قص الفراغات الصامتة من البداية والنهاية (`silenceremove`).
+    - توحيد التردد الأساسي (`aresample=44100`) ثم رفع طبقة الصوت (`asetrate` + `atempo`) مع تنقية الترددات المنخفضة (`highpass=f=95` + خفض `200Hz`) وتعزيز الوضوح العصري (`1800Hz` + `4500Hz` + `7500Hz`).
+    - موازنة Loudness قياسية (`-15.5 LUFS`).
     """
     ffmpeg_bin = _get_ffmpeg_bin()
     tmp_fx = mp3_path.with_name(f"mst_{mp3_path.name}")
+    prof = VOCAL_TIMBRE_IDENTITY_PROFILES.get(role)
+    if prof:
+        p_ratio, t_ratio, eq_chain = prof
+        timbre_stage = f"aresample=44100,asetrate=44100*{p_ratio:.4f},aresample=44100,atempo={t_ratio:.4f},highpass=f=95,{eq_chain},"
+    else:
+        timbre_stage = "aresample=44100,highpass=f=95,equalizer=f=210:t=q:w=1.1:g=-3.0,equalizer=f=3800:t=q:w=1.0:g=2.8,"
+
     filter_chain = (
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-46dB,"
         "areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-46dB,areverse,"
-        "highpass=f=75,"
-        "equalizer=f=220:t=q:w=1.0:g=2.4,"
-        "equalizer=f=3200:t=q:w=1.0:g=1.8,"
-        "equalizer=f=5500:t=q:w=1.5:g=-2.2,"
-        "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
-        "loudnorm=I=-16:TP=-1.5:LRA=9"
+        f"{timbre_stage}"
+        "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160,"
+        "loudnorm=I=-15.5:TP=-1.5:LRA=8"
     )
     try:
         subprocess.run([

@@ -481,13 +481,15 @@ def _finalize_story(
     topic_key: str = "",
     topic_desc: str = "",
     packaging_bundle: Optional[Dict[str, Any]] = None,
+    video_format: str = "short",
 ) -> Dict[str, Any]:
     if not res:
         return res
     lang = (channel_info or {}).get("lang", "ar")
     scenes = res.get("scenes") or []
+    is_long = str(video_format).lower().startswith("long")
 
-    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة مع الحفاظ الكامل على العامية المصرية الصافية وترابط المشاهد
+    # تطبيق نتائج مجلس تحكيم العنوان والصورة المصغرة (قاعدة أول 30 ثانية ومطابقة كادر المشهد الأول مخصصة للفيديوهات الطويلة فقط)
     if packaging_bundle:
         if lang == "ar":
             for k in ("winner_title", "winner_thumb_3words", "hook_0_to_5s_sentence", "payoff_5_to_18s_summary", "rehook_18_to_30s_twist"):
@@ -496,7 +498,7 @@ def _finalize_story(
         res["packaging_bundle"] = packaging_bundle
         if packaging_bundle.get("winner_title"):
             res["hook_title"] = packaging_bundle["winner_title"]
-        if scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
+        if is_long and scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
             sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
             thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
             if thumb_vp and thumb_vp[:35] not in sc0_vp:
@@ -511,7 +513,8 @@ def _finalize_story(
     for idx, sc in enumerate(scenes):
         d_raw = str(sc.get("dialogue", "")).strip()
         d_clean = re.sub(r"^(الفيديو ينتهي|ينتهي الفيديو|تنتهي اللقطة|اللقطة تنتهي|مشهد \d+\s*:)\s*[^.،!؟]*[.،]?\s*", "", d_raw).strip()
-        d_clean = re.sub(r"(وشوف القصة التانية على شاشة النهاية!?|And watch the next mystery on the end screen!?)", "", d_clean).strip()
+        if not is_long:
+            d_clean = re.sub(r"(وشوف القصة التانية على شاشة النهاية!?|And watch the next mystery on the end screen!?)", "", d_clean).strip()
         if lang == "ar":
             d_clean = _enforce_pure_egyptian_colloquial(d_clean or d_raw)
         sc["dialogue"] = d_clean or d_raw
@@ -525,11 +528,91 @@ def _finalize_story(
         is_ar = any("\u0600" <= c <= "\u06FF" for c in str(res.get("hook_title", "")))
         if not packaging_bundle:
             res = enforce_viral_hook_and_title(res, lang="ar" if is_ar else "en")
-        if "scenes" in res and res["scenes"]:
+        if is_long and "scenes" in res and res["scenes"]:
             res["chapters"] = generate_video_chapters(res["scenes"], is_ar=is_ar)
     except Exception:
         pass
     return res
+
+
+def translate_story_for_twin_channel(
+    ar_story: Dict[str, Any],
+    en_channel: Dict[str, Any],
+    video_format: str = "short",
+) -> Dict[str, Any]:
+    """
+    ترجمة وتطويع نفس القصة والمشاهد المعتمدة للنسخة الإنجليزية التوأم (Twin Pair Synchronization 100%):
+    - يحتفظ بنفس القصة، نفس تسلسل المشاهد، نفس الـ visual_prompt، ونفس الـ foley_sfx بنسبة 100%.
+    - يترجم العنوان، نص الـ 3 كلمات للصورة المصغرة، شارة القناة، التعليق المثبت، والحوار السردي لكل مشهد إلى الإنجليزية السردية المشوقة.
+    """
+    import copy
+    en_name = en_channel.get("name", "Mythic Vault")
+    ar_scenes = ar_story.get("scenes") or []
+    ar_dialogues = [str(s.get("dialogue", "")).strip() for s in ar_scenes]
+    ar_title = str(ar_story.get("hook_title", "")).strip()
+    ar_badge = str(ar_story.get("hook_badge", "")).strip()
+    ar_pinned = str(ar_story.get("pinned_comment", "")).strip()
+    ar_cliff = str(ar_story.get("cliffhanger_hook", "")).strip()
+    pkg_ar = ar_story.get("packaging_bundle") or {}
+    ar_3w = str(pkg_ar.get("winner_thumb_3words") or "").strip()
+
+    is_long = str(video_format).lower().startswith("long")
+    word_budget_rule = (
+        "Each translated scene dialogue MUST be 16 to 22 natural English words matching a rich documentary pace."
+        if is_long
+        else "Each translated scene dialogue MUST be 11 to 14 punchy, fast-paced English words (5 seconds of speech)."
+    )
+
+    prompt = f"""You are the Lead English Showrunner for '{en_name}', the official English twin channel of our Arabic studio.
+Translate and adapt the following approved Arabic episode into gripping, native American English while keeping 100% of the exact same facts, numbers, characters, and scene-by-scene progression.
+{word_budget_rule}
+Must contain ZERO Arabic characters in the translated fields.
+
+Arabic Episode Data:
+- Title: {ar_title}
+- Badge: {ar_badge}
+- Thumbnail 3 Words: {ar_3w}
+- Pinned Comment: {ar_pinned}
+- Cliffhanger / CTA: {ar_cliff}
+- Scene Dialogues ({len(ar_dialogues)} scenes):
+{json.dumps(ar_dialogues, ensure_ascii=False, indent=2)}
+
+Return strict JSON only with this exact schema:
+{{
+  "hook_title": "Compelling English viral title (48-60 chars)",
+  "hook_badge": "{en_name} • 2-3 word subtitle",
+  "winner_thumb_3words": "2-3 BOLD WORDS",
+  "pinned_comment": "Engaging English debate question for the comments 👇",
+  "cliffhanger_hook": "Gripping final hook & subscribe reminder",
+  "translated_dialogues": ["Scene 1 English dialogue...", "Scene 2 English dialogue...", "..."]
+}}"""
+
+    translated = _try_groq(prompt) or _try_xkiro(prompt) or _try_gemini(prompt) or _try_bigmodel(prompt)
+    en_story = copy.deepcopy(ar_story)
+    t_dialogs = (translated or {}).get("translated_dialogues") or []
+
+    en_story["hook_title"] = str((translated or {}).get("hook_title") or f"The Hidden Secret of {en_name}").strip()
+    en_story["hook_badge"] = str((translated or {}).get("hook_badge") or f"{en_name} • Classified File").strip()
+    en_story["pinned_comment"] = str((translated or {}).get("pinned_comment") or "🔥 What do you think really happened here? Share your theory in the comments below 👇").strip()
+    en_story["cliffhanger_hook"] = str((translated or {}).get("cliffhanger_hook") or f"If this mystery gripped you, hit Like and Subscribe to {en_name} for a new investigation every night!").strip()
+
+    for idx, sc in enumerate(en_story.get("scenes", [])):
+        if idx < len(t_dialogs) and str(t_dialogs[idx]).strip():
+            sc["dialogue"] = str(t_dialogs[idx]).strip()
+        else:
+            sc["dialogue"] = f"In scene {idx+1}, investigators uncovered a crucial piece of evidence inside the site."
+        if sc.get("character_name") == "الراوي":
+            sc["character_name"] = "Narrator"
+
+    en_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in en_story.get("scenes", [])).strip()
+    if en_story.get("packaging_bundle"):
+        en_story["packaging_bundle"]["winner_title"] = en_story["hook_title"]
+        en_story["packaging_bundle"]["winner_thumb_3words"] = str((translated or {}).get("winner_thumb_3words") or "SECRET REVEALED!").strip()
+        for v in en_story["packaging_bundle"].get("variants", []):
+            v["final_title"] = en_story["hook_title"]
+            v["thumb_text_3words"] = en_story["packaging_bundle"]["winner_thumb_3words"]
+
+    return en_story
 
 def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_format: str = "short") -> Dict[str, Any]:
     """
@@ -649,6 +732,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 """
 
     # الخطوة (0): تشغيل مجلس التحكيم والتحليل العميق للعناوين والصور المصغرة أولاً قبل كتابة الفيديو (Packaging-First Council V18.0)
+    is_long_format = str(video_format).lower().startswith("long")
     packaging_bundle: Optional[Dict[str, Any]] = None
     packaging_mandate_str = ""
     try:
@@ -666,24 +750,47 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
             h_0_5 = packaging_bundle.get("hook_0_to_5s_sentence", "")
             p_5_18 = packaging_bundle.get("payoff_5_to_18s_summary", "")
             r_18_30 = packaging_bundle.get("rehook_18_to_30s_twist", "")
-            f_scene_vp = packaging_bundle.get("first_scene_visual_prompt_en", "")
-            if lang == "ar":
-                packaging_mandate_str = f"""
-🎯 توجيه الإخراج السردي لأول 30 ثانية (بأسلوب الحكواتي المصري المشوق مباشرة في صلب الحدث):
+            if is_long_format:
+                # قاعدة أول 30 ثانية مخصصة للفيديوهات الطويلة (16:9) فقط!
+                if lang == "ar":
+                    packaging_mandate_str = f"""
+🎯 توجيه الإخراج السردي لأول 30 ثانية (مخصص للفيديوهات الطويلة فقط — بأسلوب الحكواتي المصري المشوق مباشرة في صلب الحدث):
 - العنوان المعتمد: «{w_title}»
 - ممنوع منعاً باتاً قول عبارات مثل (شوفوا الصورة، على الشاشة، في هذا الفيديو، أهلاً بكم). ادخل فوراً في اللحظة الحاسمة للقصة من أول ثانية!
-- المشهد 1 (0-5ث): ابدأ مباشرة بلحظة الاكتشاف أو الحدث الصادم بالعامية المصرية الأصيلة (مثال: «سنة 1963 راجل كان بيهد حيطة في بيته وفجأة لقى وراها ممر سري بيودّي لـ 18 دور تحت الأرض!»).
-- المشهد 2 و3 (5-18ث): احكِ تفاصيل الإعجاز أو اللغز اللي لقوه جوه المكان بأسلوب مشوق وسريع: «{p_5_18}».
-- المشهد 4 و5 (18-30ث): فجّر المفاجأة التانية أو الدليل الأخطر اللي بيقلب القصة: «{r_18_30}».
+- المشهد 1 (0-5ث): ابدأ مباشرة بلحظة الاكتشاف أو الحدث الصادم بالعامية المصرية الأصيلة الذي يؤكد العنوان والصورة المصغرة: «{h_0_5}».
+- المشهد 2 و3 (5-18ث): إشباع الفضول الأولي وشرح تفاصيل الإعجاز أو اللغز: «{p_5_18}».
+- المشهد 4 و5 (18-30ث): القنبلة التشويقية الثانية التي تفتح الفصل الأعمق وتمنع المشاهد من الخروج: «{r_18_30}».
+- المشاهد 6 إلى 11: تعميق التحقيق/الدراما عبر فصول متصاعدة بالأدلة والتفاصيل.
+- المشهد 12 (النهاية): كشف السر الأخير + دعوة المشاهد لمشاهدة القصة التالية الظاهرة على شاشة النهاية (End Screen).
 """
-            else:
-                packaging_mandate_str = f"""
-🎯 FIRST-30-SECOND STORYTELLING MANDATE (IN-MEDIA-RES OPENING):
+                else:
+                    packaging_mandate_str = f"""
+🎯 FIRST-30-SECOND LONG-FORM STORYTELLING MANDATE (FOR LONG-FORM VIDEOS ONLY):
 - Approved Winner Title: "{w_title}"
 - NEVER say meta-phrases like "Look at the image on screen" or "In this video". Start directly inside the gripping event in second 0!
 - Scene 1 (0-5s): Open immediately with the shocking discovery or moment ("{h_0_5 or f30_mandate}").
-- Scenes 2-3 (5-18s): Deliver the thrilling details of the discovery ("{p_5_18}").
-- Scenes 4-5 (18-30s): Drop the deeper twist that locks the viewer until the end ("{r_18_30}").
+- Scenes 2-3 (5-18s): Deliver the thrilling initial payoff ("{p_5_18}").
+- Scenes 4-5 (18-30s): Drop the deeper twist that locks the viewer into the full investigation ("{r_18_30}").
+- Scenes 6-11: Deep multi-chapter progression with concrete evidence and escalating stakes.
+- Scene 12 (Finale): Final twist + invite viewer to click the next mystery on the End Screen.
+"""
+            else:
+                # في الشورتس (9:16): نستخدم فقط خطاف أول 3 ثوانٍ السريع بدون قاعدة الـ 30 ثانية الخاصة بالفيديوهات الطويلة وبدون شاشة نهاية!
+                if lang == "ar":
+                    packaging_mandate_str = f"""
+🎯 توجيه الشورتس السريع (خطاف أول 3 ثوانٍ فقط — بدون مقدمات الفيديوهات الطويلة وبدون شاشة نهاية):
+- العنوان المعتمد للشورت: «{w_title}»
+- المشهد 1 (أول 3 ثوانٍ): ادخل فوراً بأقوى جملة خاطفة تكشف الحدث أو اللغز مباشرة بالعامية المصرية الصافية (10 إلى 12 كلمة فقط).
+- المشاهد 2 إلى 9: تصعيد سريع ومباشر للأحداث (كل مشهد حدث جديد ولقطة بصرية جديدة تماماً من 10 إلى 12 كلمة).
+- المشهد 10: القفلة الصادمة وسؤال التفاعل في التعليقات (ممنوع تماماً ذكر شاشة النهاية في الشورتس).
+"""
+                else:
+                    packaging_mandate_str = f"""
+🎯 SHORTS 3-SECOND HOOK MANDATE (FAST 10-SCENE VERTICAL SHORT — NO LONG-FORM 30S INTRO & NO END SCREEN):
+- Approved Short Title: "{w_title}"
+- Scene 1 (0-3s): Jump straight into the shocking event or question in 10-12 punchy words.
+- Scenes 2-9: Rapid-fire escalation where every scene reveals a new concrete fact and distinct visual shot (10-12 words per scene).
+- Scene 10: Shocking final twist + open question for comments (ZERO End Screen mentions in Shorts).
 """
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
@@ -692,16 +799,27 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     actor_mode_rule_ar = (
         "2. تعدد الشخصيات الحوارية (خاص بقناة بين العوالم): حوار درامي حي بالعامية المصرية يضم الراوي والأبطال (hero, female_lead, elder)."
         if is_multi_actor
-        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد العشرة) بالعامية المصرية الأصيلة المشوقة والرصينة (أسلوب محمد / الدحيح / الحكواتي المصري السريع) بدون أي كلمة فصحى وبدون اختلاق حوارات جانبية."
+        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد) بالعامية المصرية الأصيلة المشوقة والرصينة (أسلوب محمد / الدحيح / الحكواتي المصري السريع) بدون أي كلمة فصحى وبدون اختلاق حوارات جانبية."
     )
     actor_mode_rule_en = (
         "2. Multi-character dramatic dialogue (narrator, hero, female_lead) with rising tension."
         if is_multi_actor
-        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all 10 scenes) with zero filler."
+        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all scenes) with zero filler."
+    )
+
+    num_target_scenes = 12 if is_long_format else 10
+    words_per_scene_ar = "من **18 إلى 22 كلمة** بالعامية المصرية الغنية بالتفاصيل السردية" if is_long_format else "من **10 إلى 12 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة"
+    end_screen_rule_ar = (
+        "3. في المشهد الأخير (المشهد 12) اختم بدعوة طبيعية لمشاهدة الفيديو التالي الظاهر على شاشة النهاية."
+        if is_long_format
+        else "3. ممنوع منعاً باتاً ذكر شاشة النهاية في الشورتس أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'."
     )
 
     if lang == "ar":
-        system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {video_format}) وفق دستور الفيديوهات التجريبية المعتمد V10.1.
+        extra_long_scenes_json = ""
+        if is_long_format:
+            extra_long_scenes_json = ',\n    {"shot_number": 11, "shot_type": "deep_evidence_reveal", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "ancient_reverb", "visual_prompt": "Cinematic 16:9 widescreen 35mm shot of the decisive historical/forensic evidence..."},\n    {"shot_number": 12, "shot_type": "end_screen_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "panic_heartbeat", "visual_prompt": "Epic final widescreen 35mm shot of the mystery location under dramatic lighting..."}'
+        system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في إنتاج دراما الغموض والوثائقيات الفيروسية لقناة '{c_name}' (صيغة الفيديو: {'فيديو طويل 16:9 متعدد الفصول' if is_long_format else 'شورتس قصير وسريع 9:16'}) وفق دستور الفيديوهات التجريبية المعتمد V10.1.
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
@@ -710,15 +828,15 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
 ⚠️ دستور اللهجة والإخراج البصري المطابق 100% لفيديوهات المعاينة المعتمدة (scripts_v10_egyptian.py):
-1. العامية المصرية الصافية 100%: كل جملة في الـ 10 مشاهد يجب أن تكون من **10 إلى 12 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة (مثال: «عارف قصة البحّار اللي عدّى الجدار الجليدي بالمركب وشاف عالم تاني بعيونه؟!»).
+1. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشاهد يجب أن تكون {words_per_scene_ar}.
 2. ممنوع منعاً باتاً الفصحى: يُحظر تماماً استخدام كلمات مثل (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
-3. ممنوع منعاً باتاً ذكر شاشة النهاية أو قول عبارات ميتا مثل "شوفوا الصورة اللي على الشاشة".
-4. التنوع البصري الحرفي لكل مشهد (Shot-Specific Literal Visual Prompts — 10 لقطات سينمائية متنوعة ومبهرة):
-   - ممنوع تكرار كادر شخص واقف يتكلم للكاميرا! كل مشهد من الـ 10 مشاهد يجب أن يصف باللغة الإنجليزية اللقطة البصرية الحرفية لما يُقال في الجملة نفسها (مثال: المشهد 1 لقطة واسعة للمكان أو السفينة أو الاكتشاف، المشهد 2 لقطة قريبة جداً Close-up للأداة أو الجدار أو البوصلة، المشهد 3 لقطة واسعة مبهرة للمدينة الخفية أو السرداب، المشهد 4 لقطة تتبع Tracking shot داخل الأنفاق أو الطبيعة، المشهد 5 لقطة للأبواب الحجرية أو الآثار، المشهد 6 لقطة للقاعات الداخلية، المشهد 7 لقطة قريبة للنقوش أو المخطوطة، المشهد 8 لقطة حركة درامية للحدث الفاصل، المشهد 9 لقطة سينمائية للحيرة أو التحقيق، المشهد 10 لقطة قريبة جداً للخريطة أو الدليل الأخير على طاولة خشبية).
+{end_screen_rule_ar}
+4. التنوع البصري الحرفي لكل مشهد (Shot-Specific Literal Visual Prompts — {num_target_scenes} لقطات سينمائية متنوعة ومبهرة):
+   - ممنوع تكرار كادر شخص واقف يتكلم للكاميرا (إلا في مشاهد الحوار التمثيلي لقناة بين العوالم فقط)! كل مشهد يجب أن يصف باللغة الإنجليزية اللقطة البصرية الحرفية لما يُقال في الجملة نفسها (لقطة واسعة للمكان أو الاكتشاف، لقطة قريبة جداً Close-up للأداة أو النقش أو الوثيقة، لقطة تتبع Tracking shot داخل الممرات، لقطة للأبواب أو الآثار أو الأدلة، ولقطة ختامية للخريطة أو الدليل الأخير).
 {actor_mode_rule_ar}
 5. تحديد مؤثر الفولي الصوتي لكل لقطة من مكتبة V10.1 المعتمدة: (wind_storm, radar_sonar, ancient_reverb, echo_steps, bronze_reveal, chimes_treasure, stone_slide, rock_collapse, portal_slam, panic_heartbeat).
 
-أنتج النتيجة كـ JSON صارم فقط يحتوي على 10 مشاهد كاملة (shot_number 1 إلى 10) دون أي نص إضافي:
+أنتج النتيجة كـ JSON صارم فقط يحتوي على {num_target_scenes} مشاهد كاملة (shot_number 1 إلى {num_target_scenes}) دون أي نص إضافي:
 {{
   "hook_title": "عنوان بالعامية المصرية صادم ومكتمل المعنى (50-60 حرفاً)",
   "hook_badge": "{c_name} • عنوان فرعي من كلمتين أو ثلاث",
@@ -734,73 +852,65 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     {{"shot_number": 7, "shot_type": "closeup_inscription", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "Close-up 85mm shot of ancient carved stone inscription and artifacts..."}},
     {{"shot_number": 8, "shot_type": "action_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "Intense cinematic action shot of..."}},
     {{"shot_number": 9, "shot_type": "moody_aftermath", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Cinematic moody shot of..."}},
-    {{"shot_number": 10, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "panic_heartbeat", "visual_prompt": "Extreme close-up of ancient map and relic on a wooden table under warm rim lighting, 35mm film"}}
+    {{"shot_number": 10, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "panic_heartbeat", "visual_prompt": "Extreme close-up of ancient map and relic on a wooden table under warm rim lighting, 35mm film"}}{extra_long_scenes_json}
   ]
 }}"""
     else:
-        system_prompt = f"""You are an elite cinematic mystery director and scriptwriter for '{c_name}'.
+        system_prompt = f"""You are an elite cinematic mystery director and scriptwriter for '{c_name}' (Format: {'16:9 Widescreen Long-Form Documentary' if is_long_format else '9:16 Fast-Paced Vertical Short'}).
 Niche & Theme: {c_theme}
 Tone & Style: {c_style}
 {packaging_mandate_str}
 Exclusive Topic to Write Today: {assigned_unique_topic}
 
-Directing Directives (Strictly 10 Connected Scenes, 12-16 words per scene):
-1. Not disjointed random stock footage; a continuous, connected 10-scene cinematic investigation/story sharing the exact same `visual_world_anchor`.
+Directing Directives (Strictly {num_target_scenes} Connected Scenes, {'18-22' if is_long_format else '10-12'} words per scene):
+1. Every scene must have a distinct, literal 35mm live-action `visual_prompt` depicting the exact physical object, place, or event described in that sentence (never generic talking heads).
 {actor_mode_rule_en}
-3. 10-Scene Fast-Paced Progression (5 seconds per scene, zero End Screen mentions in Shorts):
-   - Scene 1 (0-5s): Exact thumbnail visual + explosive opening hook sentence.
-   - Scenes 2-3 (5-15s): Immediate payoff of the thumbnail event.
-   - Scenes 4-5 (15-26s): Second deeper twist/re-hook and rising evidence.
-   - Scenes 6-8 (26-42s): Deepening mystery and physical discovery in the same setting.
-   - Scene 9 (42-48s): Climax reveal + organic Like & Subscribe reminder.
-   - Scene 10 (48-53s): Final twist + two-sided debate question for the comments.
-4. Foley SFX cues (wind_howl, stone_friction, wooden_creak, parchment_turn, heartbeat_ramp, braam_hit, sub_bass_drop).
+3. Foley SFX cues from the V10.1 library (wind_storm, radar_sonar, ancient_reverb, echo_steps, bronze_reveal, chimes_treasure, stone_slide, rock_collapse, portal_slam, panic_heartbeat).
 
-Output strict JSON only with exactly 10 scenes (shot_number 1 to 10):
+Output strict JSON only with exactly {num_target_scenes} scenes (shot_number 1 to {num_target_scenes}):
 {{
   "hook_title": "Complete Uncut Viral Title (50-60 chars)",
-  "hook_badge": "⚠️ {c_name.upper()}",
-  "visual_world_anchor": "Consistent 35mm live-action setting, era, lighting, and main character physical appearance used across all 10 scenes",
+  "hook_badge": "{c_name} • 2-3 Word Subtitle",
   "pinned_comment": "Provocative two-sided debate question for viewers in the comments",
   "cliffhanger_hook": "Shocking final hook & subscribe reminder",
   "scenes": [
-    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_howl", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 2, "shot_type": "medium_action", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 3, "shot_type": "pov_discovery", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 4, "shot_type": "close_up_evidence", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "parchment_turn", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 5, "shot_type": "rising_tension", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wooden_creak", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 6, "shot_type": "tracking_movement", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_friction", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 7, "shot_type": "extreme_close_up", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 8, "shot_type": "reveal_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_ramp", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 9, "shot_type": "pre_climax_cta", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "braam_hit", "visual_prompt": "Cinematic 35mm live-action shot..."}},
-    {{"shot_number": 10, "shot_type": "climax_debate", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "sub_bass_drop", "visual_prompt": "Cinematic 35mm live-action shot..."}}
+    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_storm", "visual_prompt": "Epic cinematic 35mm live-action wide shot of..."}},
+    {{"shot_number": 2, "shot_type": "extreme_closeup_object", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "radar_sonar", "visual_prompt": "Extreme close-up 85mm shot of..."}},
+    {{"shot_number": 3, "shot_type": "wide_reveal", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "ancient_reverb", "visual_prompt": "Breathtaking cinematic wide shot of..."}},
+    {{"shot_number": 4, "shot_type": "tracking_interior", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "echo_steps", "visual_prompt": "Cinematic tracking shot inside..."}},
+    {{"shot_number": 5, "shot_type": "low_angle_discovery", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "bronze_reveal", "visual_prompt": "Dramatic low-angle 35mm shot of..."}},
+    {{"shot_number": 6, "shot_type": "wide_architecture", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "chimes_treasure", "visual_prompt": "Jaw-dropping wide cinematic shot of..."}},
+    {{"shot_number": 7, "shot_type": "closeup_inscription", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "Close-up 85mm shot of ancient carved inscription and artifacts..."}},
+    {{"shot_number": 8, "shot_type": "action_climax", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "Intense cinematic action shot of..."}},
+    {{"shot_number": 9, "shot_type": "moody_aftermath", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Cinematic moody shot of..."}},
+    {{"shot_number": 10, "shot_type": "closeup_final_relic", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "panic_heartbeat", "visual_prompt": "Extreme close-up of ancient map and relic on a wooden table under warm rim lighting, 35mm film"}}
   ]
 }}"""
 
     # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
     res = _try_groq(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
     # 2. XKiro API Pool (7 keys - Millions of daily reset tokens)
     res = _try_xkiro(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
     # 3. Gemini Flash Multi-Key / Multi-Model
     res = _try_gemini(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
     # 3. BigModel GLM-4-Flash
     res = _try_bigmodel(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
     # 4. Hugging Face Serverless
     res = _try_huggingface(system_prompt)
     if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle)
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
     # 5. Resilient Dynamic Fallback (Never Fails)
     print("   [StoryBrain] Activating dynamic narrative fallback engine")

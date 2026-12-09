@@ -1,17 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-منسق الإنتاج والنشر والمدير الذكي التلقائي V1.0 (Facebook Empire Autopilot Master Runner)
-- ينفذ مهام المدير الذكي (الرد على التعليقات + فحص صحة القنوات + تحديث لوحة التحكم).
-- يتحقق من استحقاق الفيديو الطويل الوثائقي (16:9) كل 3 أيام بدءاً من اليوم وينتجه وينشره تلقائياً.
-- ينتج وينشر الريلز اليومي (9:16) مع تدوير الحسابات والتوكنز.
+منسق الإنتاج والنشر والمدير الذكي التلقائي V24.0 (Facebook & YouTube Empire Autopilot Master Runner)
+- ينفذ مهام المدير الذكي (الرد على التعليقات + فحص صحة القنوات + التحسين التلقائي + تحديث لوحة التحكم).
+- ينتج ويجدول لكل زوج توأم (Twin Pair #1..#7 = 14 قناة):
+  1) فيديو شورتس/ريلز عمودي (9:16) للقناة العربية وتوأمها الإنجليزي بنفس القصة والمشاهد مع اختلاف اللغة.
+  2) فيديو طويل عريض (16:9) متعدد الفصول (بقاعدة أول 30 ثانية وشاشة النهاية) للقناة العربية وتوأمها الإنجليزي بنفس القصة والمشاهد مع اختلاف اللغة.
+- يحفظ جميع الملفات المؤقتة في /tmp/empire_work_* ويمسحها تلقائياً لمنع امتلاء مساحة العمل نهائياً.
 """
 
+import os
 import sys
+import json
+import shutil
 import argparse
 from pathlib import Path
+from typing import Any, Dict, List, Optional
+from concurrent.futures import ThreadPoolExecutor
 
 from branding_manifest import MASTER_EMPIRE_CHANNELS
-from story_brain import generate_reel_story
+from story_brain import generate_reel_story, translate_story_for_twin_channel
 from voice_studio import synthesize_narration_audio, synthesize_story_scenes_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
 from cinema_renderer import render_vertical_reel, render_horizontal_documentary
@@ -20,65 +27,132 @@ from smart_director import SmartEmpireDirector
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+TEMP_ROOT = Path("/tmp/empire_autopilot_work")
+TEMP_ROOT.mkdir(parents=True, exist_ok=True)
 
-def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
-    """إنتاج ونشر فيلم وثائقي طويل (16:9) كل 3 أيام مع غلاف استوديو مخصص"""
+
+def produce_long_documentary(
+    channel: dict,
+    publish: bool = True,
+    prebuilt_story: Optional[Dict[str, Any]] = None,
+    shared_clips: Optional[List[Path]] = None,
+) -> dict:
+    """
+    إنتاج وجدولة فيلم وثائقي/درامي طويل (16:9) متعدد الفصول (بقاعدة أول 30 ثانية + الفصول الزمنية + شاشة النهاية)
+    مع دعم مشاركة المشاهد البصرية مع القناة التوأم الإنجليزية (Twin-Pair Sync).
+    """
     ch_id = channel["id"]
     ch_name = channel["name"]
     lang = channel["lang"]
+    is_en = (lang.lower() == "en")
 
     print(f"\n{'#'*65}")
-    print(f"🎬 [3-DAY CADENCE: LONG DOCUMENTARY] Channel: {ch_name} ({ch_id})")
+    print(f"🎬 [LONG-FORM 16:9 PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
     print(f"{'#'*65}")
 
-    # 1. إعداد القصة المعمقة
-    story = generate_reel_story(channel) # يستدعي الهيكل السينمائي المعمق
-    doc_title = f"وثائقي: {story['hook_title']}"
-    print(f"[✓] Documentary Script Ready: {doc_title}")
+    # 1. إعداد القصة المعمقة للفيديو الطويل (تطبق قاعدة أول 30 ثانية والفصول وشاشة النهاية)
+    story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=1, video_format="long")
+    clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
+    doc_title = clean_title
+    print(f"[✓] Long-Form Script Ready: {doc_title}")
 
-    # 2. التمثيل الصوتي المتعدد الشخصيات والمشاهد البصرية 16:9
-    temp_dir = OUTPUT_DIR / f"temp_{ch_id}_doc"
+    temp_dir = TEMP_ROOT / f"temp_{ch_id}_doc"
     temp_dir.mkdir(parents=True, exist_ok=True)
     scenes = story.get("scenes", [])
 
+    # 2. التمثيل الصوتي بالبصمة الصوتية المعتمدة لكل قناة
     audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
-    print(f"[✓] Multi-Character Narration Synthesized: {audio_p}")
-    video_clips = []
-    for idx, sc in enumerate(scenes):
-        clip_p = temp_dir / f"hclip_{idx}.mp4"
-        sc_dur = float(sc.get("audio_duration", 4.5))
-        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
-        if not ok:
-            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
-        video_clips.append(clip_p)
+    print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
 
-    # 4. الرندرة العريضة 16:9
+    # 3. توليد أو مشاركة المشاهد المتحركة 16:9 (100% I2V)
+    if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
+        print(f"[✓] Reusing {len(scenes)} Twin-Pair 16:9 HD I2V visual scenes for {ch_name} ({lang.upper()})")
+        video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
+    else:
+        def _gen_one_hclip(idx_sc):
+            idx, sc = idx_sc
+            clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
+            sc_dur = float(sc.get("audio_duration", 5.2))
+            ok = generate_ai_video_clip(
+                sc["visual_prompt"],
+                clip_p,
+                is_vertical=False,
+                duration_sec=sc_dur,
+                call_idx=idx,
+                channel_id=ch_id,
+                dialogue=sc.get("dialogue", ""),
+            )
+            if not ok:
+                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
+            return idx, clip_p
+
+        clip_map = {}
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
+                clip_map[idx] = clip_p
+        video_clips = [clip_map[i] for i in range(len(scenes))]
+
+    # 4. الرندرة العريضة 16:9 مع الكابشنز وشاشة النهاية والغلاف
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
+    pkg_bundle = story.get("packaging_bundle") or {}
+    hook_3w = str(pkg_bundle.get("winner_thumb_3words") or clean_title[:22]).strip()
+    hook_badge = story.get("hook_badge") or (f"{ch_name} • Exclusive Documentary" if is_en else f"وثائقي حصري • {ch_name}")
     render_horizontal_documentary(
         video_clips=video_clips,
         audio_path=audio_p,
-        hook_badge=f"وثائقي حصري • {ch_name}",
+        hook_badge=hook_badge,
         scenes=scenes,
         out_mp4=out_mp4,
         work_dir=temp_dir,
-        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir')
+        channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
+        hook_3words=hook_3w,
     )
-    print(f"[✓] Master Documentary (16:9) Rendered: {out_mp4}")
+    print(f"[✓] Master Long-Form Video (16:9) Rendered: {out_mp4}")
 
-    # 5. النشر المباشر الموحد للوثائقي الطويل (16:9) بدون وسيط خارجي
+    # 5. بناء الفصول الزمنية (00:00 Chapters) ووصف السيو والجدولة المباشرة
     pub_res = None
     if publish:
-        best_doc_thumb = None
+        best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
         try:
             from packaging_council import render_ab_thumbnail_candidates
-            pkg_b = story.get("packaging_bundle") or {}
-            cands = render_ab_thumbnail_candidates(out_mp4, pkg_b, temp_dir)
-            if cands:
+            cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir)
+            if cands and Path(cands[0]["thumbnail_path"]).exists():
                 best_doc_thumb = Path(cands[0]["thumbnail_path"])
         except Exception:
             pass
-        desc = f"{story['narration_text'][:300]}...\n\n#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_العالم"
-        tags = ["documentary", "history", "mystery", ch_name.replace(' ', '_')]
+
+        full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
+        t_cursor = 0.0
+        chapters_lines = []
+        for s_idx, sc in enumerate(scenes):
+            mm = int(t_cursor) // 60
+            ss = int(t_cursor) % 60
+            ch_label = " ".join(str(sc.get("dialogue", "")).split()[:5]).strip() or f"Part {s_idx+1}"
+            chapters_lines.append(f"{mm:02d}:{ss:02d} {ch_label}")
+            t_cursor += float(sc.get("audio_duration", 5.5))
+        chapters_block = "\n".join(chapters_lines)
+
+        if is_en:
+            cliff = story.get("cliffhanger_hook", f"If this documentary gripped you, hit Like and Subscribe to {ch_name} for our next full investigation!")
+            pinned = story.get("pinned_comment", "🔥 After watching the full investigation, what is your theory on the final clue? Write your analysis below 👇")
+            desc = (
+                f"{doc_title} — {cliff}\n\n"
+                f"In this full-length episode of {ch_name}: {full_narration[:700]}...\n\n"
+                f"⏱️ Documentary Chapters:\n{chapters_block}\n\n"
+                f"#Documentary #Mystery #{ch_name.replace(' ', '_')}"
+            )
+            tags = [ch_name, "documentary", "history", "mystery", "investigation", "full episode"]
+        else:
+            cliff = story.get("cliffhanger_hook", f"لو الوثائقي ده شدك اعمل لايك واشترك في قناة «{ch_name}» عشان تتابع التحقيقات والأفلام الجاية!")
+            pinned = story.get("pinned_comment", "🔥 بعد ما شفت التفاصيل الكاملة في الفيديو.. تفتكر إيه السر الحقيقي ورا الدليل الأخير؟ اكتب تحليلك في التعليقات 👇")
+            desc = (
+                f"{doc_title} — {cliff}\n\n"
+                f"في هذه الحلقة الطويلة الكاملة من قناة «{ch_name}»: {full_narration[:700]}...\n\n"
+                f"⏱️ فصول ومحطات الحلقة:\n{chapters_block}\n\n"
+                f"#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_التاريخ #غموض"
+            )
+            tags = [ch_name, "وثائقي", "قصص غموض", "تحقيقات", "أسرار التاريخ", "حلقة كاملة"]
+
         pub_res = publish_empire_content_direct(
             channel_info=channel,
             video_path=out_mp4,
@@ -86,43 +160,72 @@ def produce_long_documentary(channel: dict, publish: bool = True) -> dict:
             description=desc,
             tags=tags,
             is_long_video=True,
-            thumbnail_path=best_doc_thumb,
-            first_comment=f"🔥 اكتب رأيك في التعليقات واشترك بالقناة لمتابعة السلسلة الوثائقية القادمة!"
+            thumbnail_path=best_doc_thumb if best_doc_thumb and best_doc_thumb.exists() else None,
+            first_comment=pinned,
+            youtube_seo_description=desc,
         )
 
-    return {"status": "success", "file": str(out_mp4), "publish": pub_res}
+    return {
+        "status": "success",
+        "file": str(out_mp4),
+        "story": story,
+        "video_clips": video_clips,
+        "temp_dir": temp_dir,
+        "publish": pub_res,
+    }
 
-def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
+
+def execute_channel_pipeline(
+    channel: dict,
+    publish: bool = True,
+    prebuilt_story: Optional[Dict[str, Any]] = None,
+    shared_clips: Optional[List[Path]] = None,
+) -> dict:
+    """
+    إنتاج وجدولة فيديو شورتس/ريلز عمودي (9:16) سريع الإيقاع (10 مشاهد، خطاف أول 3 ثوانٍ، بدون شاشة نهاية)
+    مع دعم مشاركة المشاهد البصرية مع القناة التوأم الإنجليزية (Twin-Pair Sync).
+    """
     ch_id = channel["id"]
     ch_name = channel["name"]
     lang = channel["lang"]
+    is_en = (lang.lower() == "en")
 
     print(f"\n{'='*60}")
-    print(f"🎬 [DAILY REEL PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
+    print(f"🎬 [SHORT/REEL 9:16 PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
     print(f"{'='*60}")
 
-    story = generate_reel_story(channel)
-    temp_dir = OUTPUT_DIR / f"temp_{ch_id}"
+    story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
+    temp_dir = TEMP_ROOT / f"temp_{ch_id}_short"
     temp_dir.mkdir(parents=True, exist_ok=True)
     scenes = story.get("scenes", [])
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
 
-    from concurrent.futures import ThreadPoolExecutor
+    if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
+        print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
+        video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
+    else:
+        def _gen_one_scene_clip(idx_sc):
+            idx, sc = idx_sc
+            clip_p = temp_dir / f"clip_{idx:02d}.mp4"
+            sc_dur = float(sc.get("audio_duration", 4.8))
+            ok = generate_ai_video_clip(
+                sc["visual_prompt"],
+                clip_p,
+                is_vertical=True,
+                duration_sec=sc_dur,
+                call_idx=idx,
+                channel_id=ch_id,
+                dialogue=sc.get("dialogue", ""),
+            )
+            if not ok:
+                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
+            return idx, clip_p
 
-    def _gen_one_scene_clip(idx_sc):
-        idx, sc = idx_sc
-        clip_p = temp_dir / f"clip_{idx:02d}.mp4"
-        sc_dur = float(sc.get("audio_duration", 4.8))
-        ok = generate_ai_video_clip(sc["visual_prompt"], clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
-        if not ok:
-            fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
-        return idx, clip_p
-
-    clip_map = {}
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
-            clip_map[idx] = clip_p
-    video_clips = [clip_map[i] for i in range(len(scenes))]
+        clip_map = {}
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
+                clip_map[idx] = clip_p
+        video_clips = [clip_map[i] for i in range(len(scenes))]
 
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
     pkg_bundle_pre = story.get("packaging_bundle") or {}
@@ -130,30 +233,22 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
     render_vertical_reel(
         video_clips=video_clips,
         audio_path=audio_path,
-        hook_badge=story.get("hook_badge", f"⚠️ {ch_name}"),
+        hook_badge=story.get("hook_badge", f"{ch_name}"),
         scenes=scenes,
         out_mp4=out_mp4,
         work_dir=temp_dir,
-        channel_slug=channel.get('slug', 'ch7_aldalil_alakhir'),
-        hook_3words=hook_3w_pre
+        channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
+        hook_3words=hook_3w_pre,
     )
-    print(f"[✓] Master Reel Rendered: {out_mp4}")
+    print(f"[✓] Master Reel (9:16) Rendered: {out_mp4}")
 
     pub_result = None
     if publish:
-        # بوابة فحص الجودة الإلزامية قبل النشر (Pre-Publish Quality Gate)
         if not out_mp4.exists() or out_mp4.stat().st_size < 2_000_000:
             raise RuntimeError(f"[QUALITY GATE BLOCKED] Video {out_mp4} failed size check (<2MB); aborting publish.")
 
-        # تحديث سجل الحلقات في الخلفية بدون إجبار الفيديوهات المستقلة على كتابة (الموسم 1 • الحلقة 1) في العنوان
-        import json
         reg_path = Path(__file__).resolve().parent / "corporate_reports" / "seasons_partitions_playlists_registry.json"
-        is_en = (lang.lower() == "en")
         ch_slug = channel.get("slug", ch_id)
-        is_serialized_drama = ch_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en")
-        playlist_name = (channel.get("playlists") or (["Official Series"] if is_en else ["السلسلة الرسمية"]))[0]
-        partition_name = (channel.get("partitions") or (["Main Vault"] if is_en else ["القسم الرئيسي"]))[0]
-        e_num = 1
         if reg_path.exists():
             try:
                 reg_data = json.loads(reg_path.read_text(encoding="utf-8"))
@@ -165,67 +260,41 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
             except Exception as e:
                 print(f"[!] Season registry update warning: {e}")
 
-        # القنوات الـ 12 المستقلة تنشر كل فيديو كقصة مستقلة كاملة بدون "الموسم 1 الحلقة 1" حتى لا ينفر المشاهد الجديد في الخوارزمية
-        clean_title = story['hook_title']
+        clean_title = story["hook_title"]
         full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
-        # بناء فصول زمنية تلقائية (Chapters 00:00) لوصف اليوتيوب وفق القسم 8-هـ من الدليل الشامل
-        t_cursor = 0
-        chapters_lines = []
-        for s_idx, sc in enumerate(scenes[:5]):
-            mm = int(t_cursor) // 60
-            ss = int(t_cursor) % 60
-            ch_label = str(sc.get("caption", sc.get("speaker", f"Part {s_idx+1}"))).strip()[:38]
-            chapters_lines.append(f"{mm:02d}:{ss:02d} {ch_label}")
-            t_cursor += float(sc.get("audio_duration", 8.0))
-        chapters_block = "\n".join(chapters_lines) if chapters_lines else "00:00 البداية والصدمة الأولى"
 
         if is_en:
             cliff = story.get("cliffhanger_hook", "If this mystery gripped you, hit Like so it reaches others and Subscribe for a new case every night at 8 PM!")
-            pinned = story.get("pinned_comment", "🔥 Team A or Team B: If you were in their shoes at that exact moment, would you open that door and face the truth or walk away? Write your full analysis below 👇")
+            pinned = story.get("pinned_comment", "🔥 What do you think really happened here? Write your full analysis below 👇")
             caption = f"{clean_title}\n\n{cliff}\n\n#Reels #Mystery #{ch_name.replace(' ', '_')}"
             yt_seo_desc = (
                 f"{clean_title} — {cliff}\n\n"
-                f"In this episode of {ch_name}, we uncover the full story and hidden details behind one of the most gripping mysteries: "
-                f"{full_narration[:650]}...\n\n"
-                f"⏱️ Chapters & Key Moments:\n{chapters_block}\n\n"
-                f"🔔 If you found this story intriguing, hit LIKE so the algorithm shares it with fellow mystery lovers, and SUBSCRIBE to {ch_name} for a brand-new investigation every day at 8:00 PM!\n\n"
+                f"{full_narration[:600]}...\n\n"
                 f"#Shorts #Mystery #{ch_name.replace(' ', '_')}"
             )
-            tags = [
-                ch_name, "mystery stories", "true crime", "unsolved mysteries",
-                "plot twist", "documentary shorts", "storytime"
-            ]
+            tags = [ch_name, "mystery stories", "true crime", "unsolved mysteries", "documentary shorts"]
         else:
             cliff = story.get("cliffhanger_hook", "لو القصة شدتك اعمل لايك عشان توصل لغيرك واشترك في القناة لأن عندنا قضية وسر جديد كل يوم الساعة 8 مساءً!")
-            pinned = story.get("pinned_comment", "🔥 إنت مع الفريق الأول ولا التاني؟ لو كنت مكانه في اللحظة دي.. كنت هتفتح الباب وتواجه الحقيقة ولا تبلغ وتنسحب؟ اكتب تحليلك الكامل في التعليقات 👇")
+            pinned = story.get("pinned_comment", "🔥 لو كنت مكانه في اللحظة دي.. كنت هتتصرف إزاي؟ اكتب رأيك في التعليقات 👇")
             caption = f"{clean_title}\n\n{cliff}\n\n#ريلز #غموض #{ch_name.replace(' ', '_')}"
             yt_seo_desc = (
                 f"{clean_title} — {cliff}\n\n"
-                f"في هذه الحلقة الحصرية من قناة «{ch_name}» نكشف تفاصيل القصة الكاملة والأسرار الخفية وراء هذا اللغز المثير: "
-                f"{full_narration[:650]}...\n\n"
-                f"⏱️ الفصول ومحطات القصة:\n{chapters_block}\n\n"
-                f"🔔 لو القصة عجبتك اضغط إعجاب (لايك) عشان خوارزمية يوتيوب توصل الفيديو لغيرك، واشترك في قناة «{ch_name}» لأننا ننشر قصة وتحقيقاً جديداً كل يوم الساعة 8:00 مساءً بتوقيت مصر!\n\n"
+                f"{full_narration[:600]}...\n\n"
                 f"#Shorts #غموض #{ch_name.replace(' ', '_')}"
             )
-            tags = [
-                ch_name, "قصص غموض", "قصص واقعية", "تحقيقات",
-                "ألغاز محيرة", "وثائقي قصير", "أسرار خفية"
-            ]
-        first_comm = pinned
+            tags = [ch_name, "قصص غموض", "قصص واقعية", "تحقيقات", "ألغاز محيرة", "وثائقي قصير"]
 
-        # توليد وفحص الـ 3 صور مصغرة المتنافسة (Variant A, B, C) من أول 30 ثانية في الفيديو واختيار الأعلى تبايناً ووضوحاً
-        best_thumb_path = None
+        best_thumb_path = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
         ab_candidates = []
         try:
             from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
             pkg_bundle = story.get("packaging_bundle") or {}
             ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir)
-            if ab_candidates:
+            if ab_candidates and not best_thumb_path.exists():
                 best_thumb_path = Path(ab_candidates[0]["thumbnail_path"])
         except Exception as e:
             print(f"[!] A/B/C Thumbnail Lab warning: {e}")
 
-        # النشر والجدولة الموحدة لفيسبوك، يوتيوب، وتيك توك بدون أي وسيط خارجي
         pub_result = publish_empire_content_direct(
             channel_info=channel,
             video_path=out_mp4,
@@ -233,9 +302,9 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
             description=caption,
             tags=tags,
             is_long_video=False,
-            thumbnail_path=best_thumb_path,
-            first_comment=first_comm,
-            youtube_seo_description=yt_seo_desc
+            thumbnail_path=best_thumb_path if best_thumb_path and best_thumb_path.exists() else None,
+            first_comment=pinned,
+            youtube_seo_description=yt_seo_desc,
         )
 
         try:
@@ -248,16 +317,106 @@ def execute_channel_pipeline(channel: dict, publish: bool = True) -> dict:
     return {
         "channel": ch_name,
         "reel": str(out_mp4),
-        "publish_result": pub_result
+        "story": story,
+        "video_clips": video_clips,
+        "temp_dir": temp_dir,
+        "publish_result": pub_result,
     }
 
+
+def execute_twin_pair_pipeline(
+    pid: int,
+    ar_ch: Dict[str, Any],
+    en_ch: Optional[Dict[str, Any]],
+    publish: bool = True,
+    include_long: bool = True,
+    keep_local_output: bool = False,
+) -> Dict[str, Any]:
+    """
+    تشغيل الزوج المتطابق بالكامل (القناة العربية + توأمها الإنجليزي):
+    1) ينتج الشورتس (9:16) للقناة العربية، ثم يترجم نفس القصة والمشاهد للقناة الإنجليزية التوأم ويجدول الاثنين.
+    2) ينتج الفيديو الطويل (16:9) للقناة العربية (بقاعدة أول 30 ثانية وشاشة النهاية)، ثم يترجم نفس القصة والمشاهد للقناة الإنجليزية التوأم ويجدول الاثنين.
+    3) ينظف ملفات الـ temp تلقائياً لمنع امتلاء المساحة.
+    """
+    print(f"\n{'*'*75}")
+    print(f"🔗 [TWIN PAIR #{pid} SYNCHRONIZED STUDIO] {ar_ch['name']} (AR) <===> {en_ch['name'] if en_ch else 'N/A'} (EN)")
+    print(f"{'*'*75}")
+    os.environ["EMPIRE_PAIR_ID"] = str(pid)
+    try:
+        import visual_engine
+        visual_engine._HF_ROTATION_IDX = (int(pid) - 1) * 14
+    except Exception:
+        pass
+    results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None, "long_ar": None, "long_en": None}
+
+    # أولاً: فيديو الشورتس (9:16) للزوج (عربي + إنجليزي بنفس القصة والمشاهد)
+    try:
+        res_short_ar = execute_channel_pipeline(ar_ch, publish=publish)
+        results["short_ar"] = res_short_ar
+        ar_short_story = res_short_ar.get("story")
+        ar_short_clips = res_short_ar.get("video_clips")
+
+        if en_ch and ar_short_story:
+            en_short_story = translate_story_for_twin_channel(ar_short_story, en_ch, video_format="short")
+            res_short_en = execute_channel_pipeline(
+                en_ch,
+                publish=publish,
+                prebuilt_story=en_short_story,
+                shared_clips=ar_short_clips,
+            )
+            results["short_en"] = res_short_en
+            if res_short_en.get("temp_dir"):
+                shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
+        if res_short_ar.get("temp_dir"):
+            shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
+        if publish and not keep_local_output:
+            for k in ("short_ar", "short_en"):
+                mp4_p = Path((results.get(k) or {}).get("reel", ""))
+                if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_reel.mp4":
+                    mp4_p.unlink(missing_ok=True)
+    except Exception as e:
+        print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
+
+    # ثانياً: الفيديو الطويل (16:9) للزوج (عربي + إنجليزي بنفس القصة والمشاهد + قاعدة أول 30 ثانية + شاشة النهاية)
+    if include_long:
+        try:
+            res_long_ar = produce_long_documentary(ar_ch, publish=publish)
+            results["long_ar"] = res_long_ar
+            ar_long_story = res_long_ar.get("story")
+            ar_long_clips = res_long_ar.get("video_clips")
+
+            if en_ch and ar_long_story:
+                en_long_story = translate_story_for_twin_channel(ar_long_story, en_ch, video_format="long")
+                res_long_en = produce_long_documentary(
+                    en_ch,
+                    publish=publish,
+                    prebuilt_story=en_long_story,
+                    shared_clips=ar_long_clips,
+                )
+                results["long_en"] = res_long_en
+                if res_long_en.get("temp_dir"):
+                    shutil.rmtree(res_long_en["temp_dir"], ignore_errors=True)
+            if res_long_ar.get("temp_dir"):
+                shutil.rmtree(res_long_ar["temp_dir"], ignore_errors=True)
+            if publish and not keep_local_output:
+                for k in ("long_ar", "long_en"):
+                    mp4_p = Path((results.get(k) or {}).get("file", ""))
+                    if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_documentary_16x9.mp4":
+                        mp4_p.unlink(missing_ok=True)
+        except Exception as e:
+            print(f"[!] Error in Twin Pair #{pid} Long-Form pipeline: {e}")
+
+    return results
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Facebook Empire Autopilot Runner")
-    parser.add_argument("--channel", type=str, default="01", help="Channel number (01-10) or 'all'")
+    parser = argparse.ArgumentParser(description="Facebook & YouTube 14-Channel Empire Autopilot Runner")
+    parser.add_argument("--channel", type=str, default="01", help="Twin Pair number (01-07) or 'all'")
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
+    parser.add_argument("--shorts-only", action="store_true", help="Produce Shorts only without Long-Form")
+    parser.add_argument("--keep-local", action="store_true", help="Keep rendered MP4 files in output/")
     args = parser.parse_args()
 
-    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + معالجة التعديلات الجراحية + تحليل المنافسين والفيديوهات وتحديث القديم والمجدول والجديد)
     director = SmartEmpireDirector()
     director.auto_reply_to_comments()
     try:
@@ -271,7 +430,6 @@ def main():
     except Exception as e:
         print(f"[!] Video edit queue check warning: {e}")
 
-    # 2. إنتاج الريلز اليومي للـ 14 قناة بالكامل بنظام الأزواج المتزامنة (7 أزواج = كل جوز عربي + إنجليزي مع بعض)
     ar_channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
     en_by_pair = {c.get("pair_id"): c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "en"}
 
@@ -282,12 +440,14 @@ def main():
             en_ch = en_by_pair.get(pid)
             pairs_to_run.append((pid, ar_ch, en_ch))
     else:
-        # إذا تم تحديد رقم قناة أو زوج معين، يتم تشغيل الزوج الكامل (العربي + الإنجليزي معاً)
         target_ch = None
         try:
-            idx = int(args.channel) - 1
-            if 0 <= idx < len(MASTER_EMPIRE_CHANNELS):
-                target_ch = MASTER_EMPIRE_CHANNELS[idx]
+            idx = int(args.channel)
+            ar_match = next((c for c in ar_channels if c.get("pair_id") == idx), None)
+            if ar_match:
+                target_ch = ar_match
+            elif 1 <= idx <= len(MASTER_EMPIRE_CHANNELS):
+                target_ch = MASTER_EMPIRE_CHANNELS[idx - 1]
         except ValueError:
             for ch in MASTER_EMPIRE_CHANNELS:
                 if args.channel.lower() in ch["id"].lower() or args.channel.lower() in ch.get("slug", "").lower() or args.channel in ch["name"]:
@@ -299,35 +459,19 @@ def main():
             en_ch = en_by_pair.get(pid)
             pairs_to_run.append((pid, ar_ch, en_ch))
 
-    print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs = {len(pairs_to_run)*2} Channels)...")
+    print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs = {len(pairs_to_run)*2} Channels | Shorts + Long-Form)...")
     for pid, ar_ch, en_ch in pairs_to_run:
-        print(f"\n{'*'*70}")
-        print(f"🔗 [TWIN PAIR #{pid}] {ar_ch['name']} (AR)  <===>  {en_ch['name'] if en_ch else 'N/A'} (EN)")
-        print(f"{'*'*70}")
-        try:
-            res_ar = execute_channel_pipeline(ar_ch, publish=not args.no_publish)
-            print(f"[✓] Finished Pair #{pid} (Arabic): {res_ar['channel']}")
-        except Exception as e:
-            print(f"[!] Error in Pair #{pid} (Arabic {ar_ch['name']}): {e}")
-        if en_ch:
-            try:
-                res_en = execute_channel_pipeline(en_ch, publish=not args.no_publish)
-                print(f"[✓] Finished Pair #{pid} (English): {res_en['channel']}")
-            except Exception as e:
-                print(f"[!] Error in Pair #{pid} (English {en_ch['name']}): {e}")
+        execute_twin_pair_pipeline(
+            pid=pid,
+            ar_ch=ar_ch,
+            en_ch=en_ch,
+            publish=not args.no_publish,
+            include_long=not args.shorts_only,
+            keep_local_output=args.keep_local,
+        )
 
-    # 3. فحص استحقاق الفيديو الطويل الإضافي (كل 3 أيام) بعد انتهاء الأزواج اليومية
-    try:
-        is_doc_due, doc_target_ch = director.check_is_long_video_due()
-        if is_doc_due and not args.no_publish and str(args.channel).lower() in ("all", "01", "1"):
-            print(f"\n🚀 [CADENCE TRIGGER] Producing 3-day Long Documentary for {doc_target_ch['name']}...")
-            produce_long_documentary(doc_target_ch, publish=not args.no_publish)
-            director.record_long_video_published()
-    except Exception as e:
-        print(f"[!] Long documentary cadence warning: {e}")
-
-    # 4. تحديث التقرير النهائي
     director.generate_dashboard_report()
+
 
 if __name__ == "__main__":
     main()

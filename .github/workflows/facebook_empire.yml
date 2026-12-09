@@ -86,13 +86,13 @@ jobs:
     needs: autonomous-scene-optimizer
     if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id != 'optimize_only') || (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
-        pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id)) }}
+        pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
 
     steps:
       - name: Checkout repository

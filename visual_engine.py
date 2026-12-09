@@ -27,7 +27,7 @@ try:
 except Exception:
     FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 
-_HF_ROTATION_IDX = 0
+_HF_ROTATION_IDX = (int(os.environ.get("EMPIRE_PAIR_ID", "1") or "1") - 1) * 14
 _EXHAUSTED_FLUX_TOKENS = set()
 _EXHAUSTED_LTX_TOKENS = set()
 _EXHAUSTED_WAN_TOKENS = set()
@@ -85,17 +85,43 @@ def generate_flux_image(
     call_idx: int = 0,
     angle_variant: str = "main"
 ) -> bool:
-    """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) عبر حوض الـ 100 توكن."""
+    """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) مع أولوية Cloudflare FLUX للحفاظ على حصة ZeroGPU للتحريك I2V."""
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
     enriched_prompt = _enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant)
     target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
+    # 1. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell — 0s ZeroGPU quota, preserves 100% of HF tokens for I2V!)
+    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
+    if cf_acc and cf_tok:
+        try:
+            import io
+            cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+            r = requests.post(
+                cf_url,
+                headers={"Authorization": f"Bearer {cf_tok}"},
+                json={"prompt": enriched_prompt, "steps": 4},
+                timeout=30
+            )
+            if r.status_code == 200:
+                b64 = r.json().get("result", {}).get("image")
+                if b64:
+                    img_bytes = base64.b64decode(b64)
+                    if len(img_bytes) > 15000:
+                        with Image.open(io.BytesIO(img_bytes)) as im:
+                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                        print(f"[✓] Cloudflare FLUX.1-schnell Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                        return True
+        except Exception as e:
+            print(f"[!] Cloudflare FLUX notice: {e}")
+
+    # 2. HuggingFace ZeroGPU FLUX.1-schnell Pool (100 tokens)
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(6, len(hf_tokens))):
+            for attempt in range(min(8, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 3 + attempt, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
@@ -128,31 +154,6 @@ def generate_flux_image(
                     time.sleep(0.2)
         except Exception:
             pass
-
-    # Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell — 0s ZeroGPU quota, preserves HF tokens for I2V!)
-    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
-    if cf_acc and cf_tok:
-        try:
-            import io
-            cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-            r = requests.post(
-                cf_url,
-                headers={"Authorization": f"Bearer {cf_tok}"},
-                json={"prompt": enriched_prompt, "steps": 4},
-                timeout=30
-            )
-            if r.status_code == 200:
-                b64 = r.json().get("result", {}).get("image")
-                if b64:
-                    img_bytes = base64.b64decode(b64)
-                    if len(img_bytes) > 15000:
-                        with Image.open(io.BytesIO(img_bytes)) as im:
-                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
-                        print(f"[✓] Cloudflare FLUX.1-schnell Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
-                        return True
-        except Exception as e:
-            print(f"[!] Cloudflare FLUX error: {e}")
 
     return False
 
@@ -378,7 +379,8 @@ def generate_ai_video_clip(
     out_mp4: Path,
     is_vertical: bool = True,
     duration_sec: float = 5.0,
-    call_idx: int = 0
+    call_idx: int = 0,
+    **kwargs
 ) -> bool:
     return generate_flux_motion_clip(
         prompt=prompt,
@@ -394,7 +396,8 @@ def fetch_real_stock_video_clip(
     out_mp4: Path,
     is_vertical: bool = True,
     duration_sec: float = 5.0,
-    call_idx: int = 0
+    call_idx: int = 0,
+    **kwargs
 ) -> bool:
     return generate_flux_motion_clip(
         prompt=query,
