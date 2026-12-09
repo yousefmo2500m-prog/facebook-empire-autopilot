@@ -1,0 +1,47 @@
+{
+  "experiments": [
+    {
+      "timestamp": 1796814804,
+      "channel_id": "fb_ch1_mythic_lore",
+      "channel_name": "سِـرداب الأسـاطـيـر",
+      "channel_slug": "ch1_serdab_alasateer",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "Must immediately show and address 'مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن' in the opening 15 seconds before expanding the investigation.",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن",
+          "thumb_text_3words": "مدينة ديرينكويو الجوفاء",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch1_mythic_lore_reel_A.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 63.09,
+          "combined_score": 91.9,
+          "weakness_fixed": "Tightened word count and front-loaded primary keyword for mobile CTR"
+        },
+        {
+          "variant_id": "B",
+          "title": "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً — الدليل المخفي!",
+          "thumb_text_3words": "الدليل المخفي!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch1_mythic_lore_reel_B.jpg",
+          "judge_score": 92,
+          "pixel_contrast_std": 59.29,
+          "combined_score": 90.1,
+          "weakness_fixed": "Added stronger curiosity gap around the hidden clue"
+        },
+        {
+          "variant_id": "C",
+          "title": "لماذا أُخفي سر مدينة ديرينكويو الجوفاء ذات الـ 18؟",
+          "thumb_text_3words": "لماذا أخفوه؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch1_mythic_lore_reel_C.jpg",
+          "judge_score": 91,
+          "pixel_contrast_std": 59.51,
+          "combined_score": 89.3,
+          "weakness_fixed": "Focused on human reaction in the opening moment"
+        }
+      ],
+      "performance_log": {}
+    }
+  ]
+}

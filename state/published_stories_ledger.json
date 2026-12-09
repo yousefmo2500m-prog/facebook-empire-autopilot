@@ -129,6 +129,42 @@
       ],
       "fingerprint": "ca1e82d31bb34db4",
       "created_at": "2026-12-08T17:55:20Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "enoch_watchers_underground_city_cappadocia",
+      "title": "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن",
+      "core_entities": [
+        "مدينه",
+        "ديرينكويو",
+        "الجوفاء",
+        "طابقا",
+        "الارض",
+        "مدينه",
+        "ديرينكويو",
+        "الجوفاء"
+      ],
+      "fingerprint": "c7841eaa5c71291a",
+      "created_at": "2026-12-09T11:00:16Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
+      "title": "The 18-Level Underground City of Derinkuyu and Why 20,000",
+      "core_entities": [
+        "level",
+        "underground",
+        "city",
+        "derinkuyu",
+        "level",
+        "underground",
+        "city",
+        "derinkuyu"
+      ],
+      "fingerprint": "b1aa6739a528f5e0",
+      "created_at": "2026-12-09T11:16:00Z"
     }
   ]
 }
