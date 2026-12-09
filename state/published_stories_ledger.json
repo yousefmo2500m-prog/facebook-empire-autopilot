@@ -131,40 +131,40 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "old_mill_well_voice_at_midnight",
-      "title": "سر البئر المهجور: نداء الابن الأصغر يثير الغموض في النجع",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "voynich_manuscript_unbreakable_cipher",
+      "title": "مخطوطة فاونتشر في خزنة ييل: نباتات غير كوكبية",
       "core_entities": [
-        "البئر",
-        "المهجور",
-        "نداء",
-        "الابن",
-        "الاصغر",
-        "يثير",
-        "الغموض",
-        "النجع"
+        "مخطوطه",
+        "فاونتشر",
+        "خزنه",
+        "نباتات",
+        "كوكبيه",
+        "مخطوطه",
+        "فوينيتش",
+        "المحفوظه"
       ],
-      "fingerprint": "59081a22ab5ac9b8",
-      "created_at": "2026-12-09T12:04:34Z"
+      "fingerprint": "351caeed9a1318cd",
+      "created_at": "2026-12-09T12:04:41Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "en_platform_4_midnight_train_passenger",
-      "title": "Midnight Passenger Mystery: Vanishing on Cairo Platform 4",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_voynich_manuscript_yale_vault_cipher",
+      "title": "The Unbreakable Voynich Manuscript in Yale's Vault and",
       "core_entities": [
-        "midnight",
-        "passenger",
-        "mystery",
-        "vanishing",
-        "cairo",
-        "platform",
-        "midnight",
-        "passenger"
+        "unbreakable",
+        "voynich",
+        "manuscript",
+        "yale",
+        "vault",
+        "unbreakable",
+        "voynich",
+        "manuscript"
       ],
-      "fingerprint": "c4af670de0a95770",
-      "created_at": "2026-12-09T12:20:03Z"
+      "fingerprint": "50f28fb4b1ae0e26",
+      "created_at": "2026-12-09T12:22:01Z"
     }
   ]
 }
