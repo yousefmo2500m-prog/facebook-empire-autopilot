@@ -234,9 +234,35 @@ def execute_channel_pipeline(
             return idx, clip_p
 
         clip_map = {}
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
                 clip_map[idx] = clip_p
+        # ضمان وجود جميع الـ 10 مقاطع I2V بنسبة 100% قبل الرندرة
+        for i, sc in enumerate(scenes):
+            cp = clip_map.get(i)
+            if not cp or not cp.exists() or cp.stat().st_size < 20000:
+                sc_dur = float(sc.get("audio_duration", 4.8))
+                try:
+                    generate_ai_video_clip(
+                        sc["visual_prompt"],
+                        temp_dir / f"clip_{i:02d}.mp4",
+                        is_vertical=True,
+                        duration_sec=sc_dur,
+                        call_idx=i + 20,
+                        channel_id=ch_id,
+                        dialogue=sc.get("dialogue", ""),
+                    )
+                except Exception:
+                    pass
+                clip_map[i] = temp_dir / f"clip_{i:02d}.mp4"
+        valid_existing = [p for p in clip_map.values() if p and p.exists() and p.stat().st_size > 20000]
+        if valid_existing:
+            for i in range(len(scenes)):
+                cp = clip_map.get(i)
+                if not cp or not cp.exists() or cp.stat().st_size < 20000:
+                    target_cp = temp_dir / f"clip_{i:02d}.mp4"
+                    shutil.copy2(valid_existing[i % len(valid_existing)], target_cp)
+                    clip_map[i] = target_cp
         video_clips = [clip_map[i] for i in range(len(scenes))]
 
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"

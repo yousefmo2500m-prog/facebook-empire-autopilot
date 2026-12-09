@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 from pathlib import Path
 from typing import List, Optional
@@ -32,6 +33,7 @@ _EXHAUSTED_FLUX_TOKENS = set()
 _EXHAUSTED_LTX_TOKENS = set()
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
+_POLLINATIONS_LOCK = threading.Lock()
 
 # الكلمات الكرتونية/الخيالية المحظورة التي تسبب مظهر الرسم في FLUX
 _FORBIDDEN_STYLE_TERMS = (
@@ -116,59 +118,82 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Cloudflare FLUX notice: {e}")
 
-    # 2. Pollinations FLUX Serverless (0s ZeroGPU quota — preserves 100% of HF ZeroGPU tokens for I2V animation!)
+    # 2. Pollinations FLUX Serverless (0s ZeroGPU quota — serialized via _POLLINATIONS_LOCK so concurrent threads never rate-limit!)
     try:
         import io
         import urllib.parse
-        q_enc = urllib.parse.quote(enriched_prompt[:480])
-        seed_val = 2026 + call_idx * 17
-        p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}&model=flux&nologo=true&seed={seed_val}"
-        for p_try in range(3):
-            rp = requests.get(p_url, timeout=25)
-            if rp.status_code == 200 and len(rp.content) > 15000:
-                with Image.open(io.BytesIO(rp.content)) as im:
-                    ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
-                print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
-                return True
-            time.sleep(1.0)
+        q_enc = urllib.parse.quote(enriched_prompt[:420])
+        for p_try in range(5):
+            seed_val = 2026 + call_idx * 17 + p_try * 101
+            mdl = "flux" if p_try < 3 else "turbo"
+            p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}&model={mdl}&nologo=true&seed={seed_val}"
+            with _POLLINATIONS_LOCK:
+                try:
+                    rp = requests.get(p_url, timeout=30)
+                    if rp.status_code == 200 and len(rp.content) > 15000:
+                        with Image.open(io.BytesIO(rp.content)) as im:
+                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                        print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                        time.sleep(0.8)
+                        return True
+                except Exception:
+                    pass
+                time.sleep(1.2)
     except Exception as e:
         print(f"[!] Pollinations FLUX notice: {e}")
 
-    # 3. HuggingFace ZeroGPU FLUX.1-schnell / SDXL-Flash Pool (100 tokens)
+    # 3. HuggingFace ZeroGPU SDXL-Flash (30s quota) / FLUX.1-schnell Pool (100 tokens)
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(8, len(hf_tokens))):
+            for attempt in range(min(10, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 3 + attempt, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
+                sp_kf = "KingNish/SDXL-Flash" if attempt % 2 == 0 else "black-forest-labs/FLUX.1-schnell"
                 try:
-                    client = Client("black-forest-labs/FLUX.1-schnell", token=tok, verbose=False)
-                    job = client.submit(
-                        prompt=enriched_prompt,
-                        seed=2026 + call_idx * 17 + attempt,
-                        randomize_seed=False,
-                        width=target_w,
-                        height=target_h,
-                        num_inference_steps=4,
-                        api_name="/infer"
-                    )
-                    res = job.result(timeout=30)
+                    client = Client(sp_kf, token=tok, verbose=False)
+                    if sp_kf == "KingNish/SDXL-Flash":
+                        job = client.submit(
+                            prompt=enriched_prompt,
+                            negative_prompt="blurry, text, watermark, cartoon",
+                            use_negative_prompt=True,
+                            seed=2026 + call_idx * 17 + attempt,
+                            width=target_w,
+                            height=target_h,
+                            guidance_scale=3.0,
+                            num_inference_steps=6,
+                            randomize_seed=False,
+                            api_name="/run"
+                        )
+                    else:
+                        job = client.submit(
+                            prompt=enriched_prompt,
+                            seed=2026 + call_idx * 17 + attempt,
+                            randomize_seed=False,
+                            width=target_w,
+                            height=target_h,
+                            num_inference_steps=4,
+                            api_name="/infer"
+                        )
+                    res = job.result(timeout=35)
                     img_path = res[0] if isinstance(res, (tuple, list)) else res
+                    if isinstance(img_path, list) and img_path:
+                        img_path = img_path[0]
                     if isinstance(img_path, dict):
-                        img_path = img_path.get("path") or img_path.get("url")
+                        img_path = (img_path.get("image") or {}).get("path") if isinstance(img_path.get("image"), dict) else (img_path.get("path") or img_path.get("url"))
                     if img_path and os.path.exists(img_path):
                         with Image.open(img_path) as im:
-                            im.convert("RGB").save(str(out_img), "JPEG", quality=96)
+                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
                         if out_img.exists() and out_img.stat().st_size > 15000:
-                            print(f"[✓] Live-Action 35mm FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                            print(f"[✓] Live-Action 35mm Keyframe ({target_w}x{target_h}) generated via {sp_kf} ({out_img.stat().st_size // 1024} KB)")
                             return True
                 except Exception as e:
                     err_s = str(e)
-                    if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+                    if "runs limit" in err_s.lower() or "vs. 0s left" in err_s.lower():
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
-                    print(f"[!] HF FLUX rotation retry #{attempt+1} ({err_s[:70]})")
+                    print(f"[!] HF Keyframe retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
         except Exception:
             pass

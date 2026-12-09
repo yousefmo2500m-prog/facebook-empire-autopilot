@@ -675,12 +675,12 @@ def expand_story_to_long_documentary(
     base_scenes = long_story.get("scenes", [])
     for idx, sc in enumerate(base_scenes):
         if idx < len(exp_dialogs) and str(exp_dialogs[idx]).strip():
-            sc["dialogue"] = _sanitize_colloquial_ar(str(exp_dialogs[idx]).strip())
+            sc["dialogue"] = _enforce_pure_egyptian_colloquial(str(exp_dialogs[idx]).strip())
 
     # إضافة المشهدين 11 و12 الخاصين بالفيديو الطويل
     if len(base_scenes) < 12:
-        sc11_txt = _sanitize_colloquial_ar(str(exp_dialogs[10]).strip()) if len(exp_dialogs) >= 11 else "والدليل الحاسم اللي ظهر في الأرشيف السري كشف إن اللي حصل في الليلة دي كان متخطط ليه بالمللي ومحدش قدر يوقفه."
-        sc12_txt = _sanitize_colloquial_ar(str(exp_dialogs[11]).strip()) if len(exp_dialogs) >= 12 else f"قولي رأيك في التعليقات، واضغط دلوقتي على القصة اللي ظهرت قدامك على شاشة النهاية عشان تكمل التحقيق في {c_name}!"
+        sc11_txt = _enforce_pure_egyptian_colloquial(str(exp_dialogs[10]).strip()) if len(exp_dialogs) >= 11 else "والدليل الحاسم اللي ظهر في الأرشيف السري كشف إن اللي حصل في الليلة دي كان متخطط ليه بالمللي ومحدش قدر يوقفه."
+        sc12_txt = _enforce_pure_egyptian_colloquial(str(exp_dialogs[11]).strip()) if len(exp_dialogs) >= 12 else f"قولي رأيك في التعليقات، واضغط دلوقتي على القصة اللي ظهرت قدامك على شاشة النهاية عشان تكمل التحقيق في {c_name}!"
         sc11_vp = str((expanded or {}).get("scene_11_visual_prompt") or (base_scenes[4]["visual_prompt"] if len(base_scenes) > 4 else "Cinematic 16:9 widescreen close-up of ancient forensic evidence on a dark table, 35mm film")).strip()
         sc12_vp = str((expanded or {}).get("scene_12_visual_prompt") or (base_scenes[-1]["visual_prompt"] if base_scenes else "Epic 16:9 widescreen cinematic finale shot of the site at night, 35mm film")).strip()
         base_scenes.append({
