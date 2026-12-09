@@ -131,40 +131,40 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "enoch_watchers_underground_city_cappadocia",
-      "title": "مدينة ديرينكويو الجوفاء ذات الـ 18 طابقاً تحت الأرض ومن",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "wow_signal_72_seconds_sagittarius",
+      "title": "واو الفضائية: إشارة القوس الغامضة 72 ثانية تشعل الجدل",
       "core_entities": [
-        "مدينه",
-        "ديرينكويو",
-        "الجوفاء",
-        "طابقا",
-        "الارض",
-        "مدينه",
-        "ديرينكويو",
-        "الجوفاء"
+        "الفضائيه",
+        "اشاره",
+        "القوس",
+        "الغامضه",
+        "ثانيه",
+        "تشعل",
+        "الجدل",
+        "اشاره"
       ],
-      "fingerprint": "c7841eaa5c71291a",
-      "created_at": "2026-12-09T11:00:16Z"
+      "fingerprint": "d332de230c30ad63",
+      "created_at": "2026-12-09T12:04:35Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
-      "title": "The 18-Level Underground City of Derinkuyu and Why 20,000",
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "en_wow_signal_72_second_sagittarius_transmission",
+      "title": "The 72-Second Wow! Signal From Sagittarius That Scientists",
       "core_entities": [
-        "level",
-        "underground",
-        "city",
-        "derinkuyu",
-        "level",
-        "underground",
-        "city",
-        "derinkuyu"
+        "second",
+        "signal",
+        "from",
+        "sagittarius",
+        "that",
+        "scientists",
+        "second",
+        "signal"
       ],
-      "fingerprint": "b1aa6739a528f5e0",
-      "created_at": "2026-12-09T11:16:00Z"
+      "fingerprint": "fbec3475708c6d0a",
+      "created_at": "2026-12-09T12:19:13Z"
     }
   ]
 }
