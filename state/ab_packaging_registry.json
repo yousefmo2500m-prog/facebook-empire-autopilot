@@ -1,44 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796818889,
-      "channel_id": "ch7_aldalil_alakhir",
-      "channel_name": "الـدَّلِـيـل الأَخِـيـر",
-      "channel_slug": "ch7_aldalil_alakhir",
-      "youtube_video_id": "nKqeecntvdA",
+      "timestamp": 1796819691,
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "channel_name": "Velvet Tales",
+      "channel_slug": "ch13_storytellers_ledger_en",
+      "youtube_video_id": "416yXDvaj2A",
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "Must immediately show and address 'Carriage Number 4 on the Midnight Express and the Leather' in the opening 15 seconds before expanding the investigation.",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "Carriage Number 4 on the Midnight Express and the Leather",
+          "thumb_text_3words": "Carriage Number",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_A.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 96.53,
+          "combined_score": 94.4,
+          "weakness_fixed": "Tightened word count and front-loaded primary keyword for mobile CTR"
+        },
+        {
+          "variant_id": "B",
+          "title": "Carriage Number 4 on the Midnight Express — The Hidden Clue!",
+          "thumb_text_3words": "HIDDEN CLUE!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_B.jpg",
+          "judge_score": 92,
+          "pixel_contrast_std": 98.28,
+          "combined_score": 93.6,
+          "weakness_fixed": "Added stronger curiosity gap around the hidden clue"
+        },
+        {
+          "variant_id": "C",
+          "title": "Why Was Carriage Number 4 on the Midnight Covered Up?",
+          "thumb_text_3words": "WHY HIDE IT?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_C.jpg",
+          "judge_score": 91,
+          "pixel_contrast_std": 67.62,
+          "combined_score": 91.6,
+          "weakness_fixed": "Focused on human reaction in the opening moment"
+        }
+      ],
+      "performance_log": {}
+    },
+    {
+      "timestamp": 1796818735,
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "channel_slug": "ch6_daftar_rawi",
+      "youtube_video_id": "ycW3tkNiIb8",
       "active_variant": "A",
       "rotation_step": 0,
       "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الصورة + الجملة الحماسية] | المرحلة 2 (5-18ث): [تفاصيل الحدث المحمس] | المرحلة 3 (18-30ث): [الجملة التشويقية الكبرى التي تمنع الخروج]",
       "candidates": [
         {
           "variant_id": "A",
-          "title": "قفزة دي بي كوبر المميتة: 200 ألف من طائرة عاصفة!",
-          "thumb_text_3words": "قفزة مميتة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_A.jpg",
+          "title": "اللغز الرابع في صعيد قطر: اكتشاف الشنطة المفقودة الغامضة",
+          "thumb_text_3words": "شنطة غامضة!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
           "judge_score": 96,
-          "pixel_contrast_std": 93.96,
+          "pixel_contrast_std": 76.79,
           "combined_score": 96.8,
-          "weakness_fixed": "العنوان كان يفضح النتيجة ويطول أكثر من 60 حرفاً؛ تم تقصيره وإدخال كلمة مفتاحية قوية في أول كلمتين"
-        },
-        {
-          "variant_id": "C",
-          "title": "دليل هروب دي بي كوبر: 200 ألف من طائرة عاصفة!",
-          "thumb_text_3words": "دليل هروب!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 90.26,
-          "combined_score": 94.4,
-          "weakness_fixed": "العنوان طويل ويعطي تفاصيل النهاية؛ تم تقصيره وإضافة عنصر فضولي في البداية"
+          "weakness_fixed": "العنوان كان يفتقر إلى كلمة مفتاحية قوية في أول كلمتين، لذا أُضيفت كلمة \"اللغز\" لتقوي الـ SEO وجذب الانتباه."
         },
         {
           "variant_id": "B",
-          "title": "قفزة دي بي كوبر: السر المظلم وراء اختفائه!",
-          "thumb_text_3words": "سر الظلام",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch7_aldalil_alakhir_reel_B.jpg",
+          "title": "السر المفقود في صعيد قطر: من أين جاءت الشنطة الغامضة؟",
+          "thumb_text_3words": "سر الشنطة",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
           "judge_score": 94,
-          "pixel_contrast_std": 49.76,
-          "combined_score": 89.0,
-          "weakness_fixed": "العنوان يفتقر إلى كلمة مفتاحية قوية في البداية ويستخدم سؤالاً ضعيفاً؛ أُضيفت كلمة \"قفزة\" لتقوية الـSEO"
+          "pixel_contrast_std": 78.17,
+          "combined_score": 95.2,
+          "weakness_fixed": "العنوان يبدأ بسؤال غير قوي ولا يحتوي على كلمة مفتاحية رئيسية في أول كلمتين؛ تم تعديل البداية إلى \"السر المفقود\" لتقوية SEO."
+        },
+        {
+          "variant_id": "C",
+          "title": "الدليل السري في صعيد قطر: الشنطة التي غيرت كل شيء",
+          "thumb_text_3words": "دليل سري",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 79.86,
+          "combined_score": 94.4,
+          "weakness_fixed": "العنوان طويل قليلاً ولا يخلق فجوة فضولية كافية؛ تم اختصاره وإضافة كلمة مفتاحية قوية في البداية."
         }
       ],
       "performance_log": {}
