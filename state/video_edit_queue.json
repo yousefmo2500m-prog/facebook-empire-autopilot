@@ -1,6 +1,22 @@
 {
   "edits": [
     {
+      "id": "edit_1796814802291",
+      "created_at": "2026-12-09T11:13:22.291Z",
+      "video_id": "3394095830781596",
+      "platform": "facebook",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "channel_name": "Mindlock",
+      "pair_id": 7,
+      "new_title": "حلقة Mindlock #2 — الحقيقة التي أخفوها!",
+      "new_description": "",
+      "thumbnail_variant": "A",
+      "custom_thumb_text": "",
+      "surgical_note": "",
+      "edit_mode": "instant_metadata",
+      "status": "applied_live"
+    },
+    {
       "id": "edit_1796814671284",
       "created_at": "2026-12-09T11:11:11.284Z",
       "video_id": "TgL7-XzH6E4",
