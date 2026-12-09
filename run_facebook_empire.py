@@ -237,9 +237,14 @@ def main():
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
     args = parser.parse_args()
 
-    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + معالجة التعديلات الجراحية على الفيديوهات + تحديث التقارير)
+    # 1. تشغيل المدير الذكي (الرد التلقائي على التعليقات + معالجة التعديلات الجراحية + تحليل المنافسين والفيديوهات وتحديث القديم والمجدول والجديد)
     director = SmartEmpireDirector()
     director.auto_reply_to_comments()
+    try:
+        from autonomous_studio_intelligence import run_autonomous_owner_intelligence_cycle
+        run_autonomous_owner_intelligence_cycle()
+    except Exception as e:
+        print(f"[!] Autonomous intelligence cycle warning: {e}")
     try:
         from video_editor_engine import process_pending_video_edits
         process_pending_video_edits()

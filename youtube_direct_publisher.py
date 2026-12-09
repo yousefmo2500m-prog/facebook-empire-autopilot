@@ -70,9 +70,10 @@ def upload_video_direct_to_youtube(
         "X-Upload-Content-Type": "video/mp4"
     }
 
-    # Status definition (Scheduled vs Private vs Public)
+    # Status definition (Scheduled vs Private vs Public + 2026 Synthetic Media Disclosure Compliance)
     status_dict: Dict[str, Any] = {
-        "selfDeclaredMadeForKids": False
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": True
     }
     if scheduled_at_iso:
         status_dict["privacyStatus"] = "private"

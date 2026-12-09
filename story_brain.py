@@ -448,6 +448,16 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     c_slug = channel_info.get("slug", "")
     ledger = _load_story_ledger()
     topic_key, assigned_unique_topic = _pick_next_unused_topic(channel_info, attempt_offset=call_idx)
+    # قراءة الحمض النووي للفيديوهات الناجحة ومنافسين السوق (state/winning_dna_directives.json)
+    try:
+        dna_path = Path(__file__).resolve().parent / "state" / "winning_dna_directives.json"
+        if dna_path.exists():
+            dna_obj = json.loads(dna_path.read_text(encoding="utf-8"))
+            pair_rule = (dna_obj.get("by_pair") or {}).get(str(channel_info.get("pair_id", 1)), "")
+            if pair_rule:
+                assigned_unique_topic = f"{assigned_unique_topic} | [قاعدة النجاح المستخلصة من رادار المنافسين]: {pair_rule}"
+    except Exception:
+        pass
     # فحص أوامر المالك المباشرة القادمة من موقع التحكم على Vercel (state/ceo_orders.json)
     try:
         ceo_path = Path(__file__).resolve().parent / "state" / "ceo_orders.json"
