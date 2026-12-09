@@ -1,6 +1,92 @@
 {
   "experiments": [
     {
+      "timestamp": 1796846770,
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "channel_name": "Cosmic Code",
+      "channel_slug": "ch12_cosmic_code_en",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة إشارة واو على شاشة تلسكوب] + \"الإشارة دي جت من الفضاء واختفت في ثواني!\" | المرحلة 2 (5-18ث): [شرح تفاصيل الـ 72 ثانية والتردد الغريب] | المرحلة 3 (18-30ث): [\"المفاجأة إن العلماء اكتشفوا إن الإشارة دي كانت رد على حاجة إحنا بعتناها!\"]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "The Wow Signal: A Mysterious Message That Vanished In 72 Seconds",
+          "thumb_text_3words": "MYSTERIOUS SPACE SIGNAL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 76.51,
+          "combined_score": 98.4,
+          "weakness_fixed": "العنوان كان طويل ومباشر بزيادة، تم تعديله ليكون أكثر استفزازاً للفضول مع التركيز على كلمة 'إشارة' في البداية."
+        },
+        {
+          "variant_id": "C",
+          "title": "The Wow Signal: A Mysterious Message That Vanished In 72 Seconds",
+          "thumb_text_3words": "MYSTERIOUS SPACE SIGNAL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_C.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 71.64,
+          "combined_score": 95.1,
+          "weakness_fixed": "العنوان يفتقر لعنصر المفاجأة، تم إضافة جانب 'الرد' لجذب المشاهد."
+        },
+        {
+          "variant_id": "B",
+          "title": "The Wow Signal: A Mysterious Message That Vanished In 72 Seconds",
+          "thumb_text_3words": "MYSTERIOUS SPACE SIGNAL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 58.74,
+          "combined_score": 92.3,
+          "weakness_fixed": "التركيز على الخوف قد يكون مكرراً، تم تحويله لسؤال عن 'اللغز' لزيادة التفاعل."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
+      "timestamp": 1796846618,
+      "channel_id": "fb_ch5_cosmic_code",
+      "channel_name": "شَـفـرَة الـكَـون",
+      "channel_slug": "ch5_shifrat_alkawn",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة إشارة واو على شاشة تلسكوب] + \"الإشارة دي جت من الفضاء واختفت في ثواني!\" | المرحلة 2 (5-18ث): [شرح تفاصيل الـ 72 ثانية والتردد الغريب] | المرحلة 3 (18-30ث): [\"المفاجأة إن العلماء اكتشفوا إن الإشارة دي كانت رد على حاجة إحنا بعتناها!\"]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "إشارة واو.. رسالة من الفضاء اختفت في 72 ثانية بس!",
+          "thumb_text_3words": "رسالة فضائية غامضة!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 75.98,
+          "combined_score": 98.4,
+          "weakness_fixed": "العنوان كان طويل ومباشر بزيادة، تم تعديله ليكون أكثر استفزازاً للفضول مع التركيز على كلمة 'إشارة' في البداية."
+        },
+        {
+          "variant_id": "B",
+          "title": "إشارة واو.. سر كوكبة القوس اللي حير العلماء سنين!",
+          "thumb_text_3words": "لغز الفضاء المحير!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 69.1,
+          "combined_score": 95.2,
+          "weakness_fixed": "التركيز على الخوف قد يكون مكرراً، تم تحويله لسؤال عن 'اللغز' لزيادة التفاعل."
+        },
+        {
+          "variant_id": "C",
+          "title": "إشارة واو.. هل كانت رد من كائنات تانية علينا؟",
+          "thumb_text_3words": "رد من الفضاء؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_C.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 66.98,
+          "combined_score": 93.8,
+          "weakness_fixed": "العنوان يفتقر لعنصر المفاجأة، تم إضافة جانب 'الرد' لجذب المشاهد."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
       "timestamp": 1796820792,
       "channel_id": "fb_ch8_lost_epochs_en",
       "channel_name": "Lost Epochs",
