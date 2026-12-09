@@ -1,6 +1,24 @@
 {
   "edits": [
     {
+      "id": "edit_1796816292274",
+      "created_at": "2026-12-09T11:38:12.274Z",
+      "video_id": "TgL7-XzH6E4",
+      "platform": "youtube",
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "pair_id": 6,
+      "old_title": "🚨 لغز الإشارة المفقودة: ما سر صحن الراديو رقم 7؟",
+      "new_title": "⚡️ سرّ صحن الراديو رقم 7 يفضح حقيقة لم يتوقعها أحد!",
+      "new_description": "⚡️ سرّ صحن الراديو رقم 7 يفضح حقيقة لم يتوقعها أحد!\n\nبرأيك لو كنت في الموقف ده.. كنت هتتصرف إزاي؟ اكتب لنا في الكومنتات 👇\n\n#دَفـتَـر_رَاوي #ريلز #شورتس",
+      "thumbnail_variant": "A",
+      "custom_thumb_text": "",
+      "surgical_note": "",
+      "edit_mode": "instant_metadata",
+      "ai_generated": true,
+      "status": "applied_live"
+    },
+    {
       "id": "edit_1796816282697",
       "created_at": "2026-12-09T11:38:02.697Z",
       "video_id": "TgL7-XzH6E4",
