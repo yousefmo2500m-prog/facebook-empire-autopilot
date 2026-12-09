@@ -312,7 +312,7 @@ def main():
     # 3. فحص استحقاق الفيديو الطويل الإضافي (كل 3 أيام) بعد انتهاء الأزواج اليومية
     try:
         is_doc_due, doc_target_ch = director.check_is_long_video_due()
-        if is_doc_due and not args.no_publish:
+        if is_doc_due and not args.no_publish and str(args.channel).lower() in ("all", "01", "1"):
             print(f"\n🚀 [CADENCE TRIGGER] Producing 3-day Long Documentary for {doc_target_ch['name']}...")
             produce_long_documentary(doc_target_ch, publish=not args.no_publish)
             director.record_long_video_published()

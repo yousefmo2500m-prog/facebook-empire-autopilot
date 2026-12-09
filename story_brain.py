@@ -294,29 +294,34 @@ def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
         return None
 
     models = [
-        "llama-3.3-70b-versatile",
-        "llama-3.1-8b-instant",
-        "qwen/qwen3.8-27b",
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
         "allam-2-7b"
     ]
     for key in keys:
         for model in models:
             try:
+                payload: Dict[str, Any] = {
+                    "model": model,
+                    "messages": [
+                        {"role": "system", "content": "Return valid JSON only. Never write stage directions like 'الفيديو ينتهي' inside dialogue."},
+                        {"role": "user", "content": prompt}
+                    ],
+                    "temperature": 0.7,
+                    "max_tokens": 3500,
+                    "response_format": {"type": "json_object"}
+                }
+                if "gpt-oss" in model:
+                    payload["reasoning_effort"] = "low"
                 r = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={
                         "Authorization": f"Bearer {key}",
                         "Content-Type": "application/json"
                     },
-                    json={
-                        "model": model,
-                        "messages": [{"role": "user", "content": prompt}],
-                        "temperature": 0.7,
-                        "response_format": {"type": "json_object"}
-                    },
-                    timeout=15
+                    json=payload,
+                    timeout=20
                 )
                 if r.status_code == 200:
                     raw = r.json()["choices"][0]["message"]["content"].strip()
@@ -458,6 +463,13 @@ def _finalize_story(
                 if rehook_18_30[:18] not in d_sc3:
                     scenes[2]["dialogue"] = f"{d_sc3}.. {rehook_18_30}".strip()
 
+    # تنظيف أي تعليمات إخراجية قد تكتبها بعض النماذج بالخطأ داخل الحوار المنطوق (مثل "الفيديو ينتهي...")
+    for sc in scenes:
+        d_raw = str(sc.get("dialogue", "")).strip()
+        d_clean = re.sub(r"^(الفيديو ينتهي|ينتهي الفيديو|تنتهي اللقطة|اللقطة تنتهي|مشهد \d+\s*:)\s*[^.،!؟]*[.،]?\s*", "", d_raw).strip()
+        d_clean = re.sub(r"(الفيديو ينتهي بفتح البوابة[،.]?)", "وفجأة فُتحت البوابة الحجرية على مصراعيها،", d_clean).strip()
+        sc["dialogue"] = d_clean or d_raw
+
     # 2026 Guide Rule (Sec 7 & 12): Justify the Like/Subscribe with value & promise + Open Two-Side Debate Question (Zero Engagement Bait)
     if len(scenes) >= 3:
         pre_climax_sc = scenes[-2]
@@ -509,6 +521,19 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
             pair_rule = (dna_obj.get("by_pair") or {}).get(str(channel_info.get("pair_id", 1)), "")
             if pair_rule:
                 assigned_unique_topic = f"{assigned_unique_topic} | [قاعدة النجاح المستخلصة من رادار المنافسين]: {pair_rule}"
+    except Exception:
+        pass
+    # قراءة ذاكرة التعلم المستمر من تعديلات المشاهد والاحتفاظ بالجمهور (state/continuous_learning_memory.json)
+    try:
+        learn_path = Path(__file__).resolve().parent / "state" / "continuous_learning_memory.json"
+        if learn_path.exists():
+            learn_obj = json.loads(learn_path.read_text(encoding="utf-8"))
+            learned_rules = [r.get("rule_ar", "") for r in (learn_obj.get("learned_winning_rules") or [])[:4] if r.get("rule_ar")]
+            avoid_list = (learn_obj.get("avoid_patterns") or [])[:4]
+            if learned_rules:
+                assigned_unique_topic += f" | [قواعد التعلم المستمر من تعديلات المشاهد الناجحة]: {' ؛ '.join(learned_rules)}"
+            if avoid_list:
+                assigned_unique_topic += f" | [أخطاء مشاهد سابقة ممنوع تكرارها]: {' ؛ '.join(avoid_list)}"
     except Exception:
         pass
     # فحص أوامر المالك المباشرة القادمة من موقع التحكم على Vercel (state/ceo_orders.json)

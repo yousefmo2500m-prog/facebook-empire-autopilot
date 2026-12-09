@@ -1,13 +1,15 @@
-name: 14-Channel (7 Twin Pairs) Empire Autopilot V17.4 (Early Production 2:00 PM + Prime-Time Scheduled Release)
+name: 14-Channel (7 Twin Pairs) Empire Autopilot V23.0 (Parallel Matrix + 24/7 Scene Auto-Optimizer)
 
 on:
   schedule:
-    # بدء الإنتاج والرندرة والرفع المجدول مبكراً (02:00 ظهراً بتوقيت القاهرة = 12:00 UTC) ليتم جدولة الفيديوهات (SCHEDULED) لوقت الذروة (8:00 - 9:30 مساءً)
+    # 1. الإنتاج اليومي المبكر (02:00 ظهراً بتوقيت القاهرة = 12:00 UTC) لجدولة الـ 14 قناة لوقت الذروة
     - cron: '0 12 * * *'
+    # 2. الفحص والتحسين التلقائي المستمر كل 3 ساعات على مدار الساعة (رصد توقف الفيديوهات + تعديل المشاهد والمقدم + التعلم المستمر)
+    - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
       channel_id:
-        description: 'رقم القناة (01-14) أو all لتشغيل الـ 7 أزواج (14 قناة) معاً'
+        description: 'رقم الزوج (01-07) أو all لتشغيل الـ 7 أزواج بالتوازي أو optimize_only للتحسين التلقائي فقط'
         required: true
         default: 'all'
       no_publish:
@@ -15,16 +17,82 @@ on:
         required: false
         default: 'false'
 
-concurrency:
-  group: facebook-empire-global-production
-  cancel-in-progress: false
-
 jobs:
-  produce-and-publish:
+  # مهمة التحسين التلقائي المستمر وتعديل المشاهد والتعلم الذاتي (تعمل دائماً في البداية وكل 3 ساعات)
+  autonomous-scene-optimizer:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 30
     permissions:
       contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 & FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
+
+      - name: Run 24/7 Autonomous Stagnation Detector, Scene Re-Director & Continuous Learning
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN_1502696702921917: ${{ secrets.FB_PAGE_TOKEN_1502696702921917 }}
+          FB_PAGE_TOKEN_1566173123242332: ${{ secrets.FB_PAGE_TOKEN_1566173123242332 }}
+          FB_PAGE_TOKEN_1399731836565751: ${{ secrets.FB_PAGE_TOKEN_1399731836565751 }}
+          FB_PAGE_TOKEN_1484436684754611: ${{ secrets.FB_PAGE_TOKEN_1484436684754611 }}
+          FB_PAGE_TOKEN_1528905610296230: ${{ secrets.FB_PAGE_TOKEN_1528905610296230 }}
+          FB_PAGE_TOKEN_1439823825882075: ${{ secrets.FB_PAGE_TOKEN_1439823825882075 }}
+          FB_PAGE_TOKEN_1490712510790092: ${{ secrets.FB_PAGE_TOKEN_1490712510790092 }}
+          FB_PAGE_TOKEN_1371258942748210: ${{ secrets.FB_PAGE_TOKEN_1371258942748210 }}
+          FB_PAGE_TOKEN_1365949939944203: ${{ secrets.FB_PAGE_TOKEN_1365949939944203 }}
+          FB_PAGE_TOKEN_1552746411247223: ${{ secrets.FB_PAGE_TOKEN_1552746411247223 }}
+          FB_PAGE_TOKEN_1514538728400958: ${{ secrets.FB_PAGE_TOKEN_1514538728400958 }}
+          FB_PAGE_TOKEN_1401932096345522: ${{ secrets.FB_PAGE_TOKEN_1401932096345522 }}
+          FB_PAGE_TOKEN_1436197439584796: ${{ secrets.FB_PAGE_TOKEN_1436197439584796 }}
+          FB_PAGE_TOKEN_1557116124142151: ${{ secrets.FB_PAGE_TOKEN_1557116124142151 }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi }}
+          YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir }}
+          YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en }}
+          YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en }}
+        run: |
+          python -u -c "from autonomous_studio_intelligence import run_autonomous_owner_intelligence_cycle; from video_editor_engine import process_pending_video_edits; run_autonomous_owner_intelligence_cycle(); process_pending_video_edits()"
+
+      - name: Sync Continuous Learning Memory & State
+        if: always()
+        run: |
+          git config user.name "empire-autopilot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/ corporate_reports/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "🧠 chore: sync continuous learning memory & autonomous scene optimizations"
+            git pull --rebase --autostash -X theirs origin main && git push origin main || true
+          fi
+
+  # إنتاج وجدولة الـ 7 أزواج (14 قناة) بالتوازي الفائق في نفس اللحظة (7 Parallel Runners)
+  produce-and-publish:
+    needs: autonomous-scene-optimizer
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id != 'optimize_only') || (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id)) }}
 
     steps:
       - name: Checkout repository
@@ -41,7 +109,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
 
-      - name: Run Facebook Empire Production Engine V4.0
+      - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -247,9 +315,9 @@ jobs:
           ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
         run: |
           if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
-            python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}" --no-publish
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish
           else
-            python -u run_facebook_empire.py --channel "${{ github.event.inputs.channel_id || 'all' }}"
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
           fi
 
       - name: Sync Smart Director State & Dashboard
@@ -259,6 +327,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore: sync smart director state & executive dashboard"
-            git pull --rebase --autostash -X theirs origin main && git push origin main || true
+            git commit -m "chore: sync pair ${{ matrix.pair_num }} state & executive dashboard"
+            for i in 1 2 3; do
+              git pull --rebase --autostash -X theirs origin main && git push origin main && break || sleep 3
+            done
           fi

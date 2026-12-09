@@ -121,11 +121,11 @@ def generate_flux_image(
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(5, len(hf_tokens))):
+            for attempt in range(min(2, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 3 + attempt)
                 try:
                     client = Client("black-forest-labs/FLUX.1-schnell", token=tok, verbose=False)
-                    res = client.predict(
+                    job = client.submit(
                         prompt=enriched_prompt,
                         seed=2026 + call_idx * 17 + attempt,
                         randomize_seed=False,
@@ -134,6 +134,7 @@ def generate_flux_image(
                         num_inference_steps=4,
                         api_name="/infer"
                     )
+                    res = job.result(timeout=18)
                     img_path = res[0] if isinstance(res, (tuple, list)) else res
                     if isinstance(img_path, dict):
                         img_path = img_path.get("path") or img_path.get("url")
@@ -145,7 +146,7 @@ def generate_flux_image(
                             return True
                 except Exception as e:
                     print(f"[!] HF FLUX rotation retry ({str(e)[:70]})")
-                    time.sleep(0.8)
+                    time.sleep(0.5)
         except Exception:
             pass
 
@@ -237,7 +238,7 @@ def animate_image_to_hd_video(
     # 1. المحرك الأساسي للدراما وتفاعل الشخصيات وحركة الشفاه: Wan 2.2 14B I2V
     if prefer_wan:
         wan_spaces = ["linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"]
-        for attempt in range(8):
+        for attempt in range(2):
             tok = _next_hf_token(call_idx * 9 + attempt * 3)
             if not tok:
                 break
@@ -256,7 +257,7 @@ def animate_image_to_hd_video(
                     randomize_seed=False,
                     api_name="/generate_video"
                 )
-                res_wan = job_wan.result(timeout=48)
+                res_wan = job_wan.result(timeout=25)
                 vp = _extract_vp(res_wan)
                 if vp and os.path.exists(vp):
                     shutil.copy2(vp, raw_i2v)
@@ -268,7 +269,7 @@ def animate_image_to_hd_video(
 
     # 2. المحرك الرديف السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD مع الحفاظ على أوامر التحدث والتفاعل
     if not animated_ok:
-        for attempt in range(6):
+        for attempt in range(2):
             tok = _next_hf_token(call_idx * 7 + attempt + 17)
             if not tok:
                 break
@@ -290,7 +291,7 @@ def animate_image_to_hd_video(
                     improve_texture_flag=True,
                     api_name="/image_to_video"
                 )
-                res_ltx = job_ltx.result(timeout=48)
+                res_ltx = job_ltx.result(timeout=25)
                 vp = _extract_vp(res_ltx)
                 if vp and os.path.exists(vp):
                     shutil.copy2(vp, raw_i2v)
