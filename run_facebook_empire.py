@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor
 
 from branding_manifest import MASTER_EMPIRE_CHANNELS
-from story_brain import generate_reel_story, translate_story_for_twin_channel
+from story_brain import generate_reel_story, translate_story_for_twin_channel, expand_story_to_long_documentary
 from voice_studio import synthesize_narration_audio, synthesize_story_scenes_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
 from cinema_renderer import render_vertical_reel, render_horizontal_documentary
@@ -36,6 +36,7 @@ def produce_long_documentary(
     publish: bool = True,
     prebuilt_story: Optional[Dict[str, Any]] = None,
     shared_clips: Optional[List[Path]] = None,
+    fallback_i2v_pool: Optional[List[Path]] = None,
 ) -> dict:
     """
     إنتاج وجدولة فيلم وثائقي/درامي طويل (16:9) متعدد الفصول (بقاعدة أول 30 ثانية + الفصول الزمنية + شاشة النهاية)
@@ -65,6 +66,7 @@ def produce_long_documentary(
     print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
 
     # 3. توليد أو مشاركة المشاهد المتحركة 16:9 (100% I2V)
+    valid_pool = [Path(p) for p in (fallback_i2v_pool or []) if p and Path(p).exists() and Path(p).stat().st_size > 20000]
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 16:9 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
@@ -73,21 +75,31 @@ def produce_long_documentary(
             idx, sc = idx_sc
             clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
             sc_dur = float(sc.get("audio_duration", 5.2))
-            ok = generate_ai_video_clip(
-                sc["visual_prompt"],
-                clip_p,
-                is_vertical=False,
-                duration_sec=sc_dur,
-                call_idx=idx,
-                channel_id=ch_id,
-                dialogue=sc.get("dialogue", ""),
-            )
-            if not ok:
-                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
+            if valid_pool and idx < len(valid_pool):
+                shutil.copy2(valid_pool[idx], clip_p)
+                return idx, clip_p
+            try:
+                ok = generate_ai_video_clip(
+                    sc["visual_prompt"],
+                    clip_p,
+                    is_vertical=False,
+                    duration_sec=sc_dur,
+                    call_idx=idx,
+                    channel_id=ch_id,
+                    dialogue=sc.get("dialogue", ""),
+                )
+            except Exception as e:
+                print(f"[!] Scene #{idx+1} 16:9 I2V fallback notice: {e}")
+                ok = False
+            if not ok or not clip_p.exists() or clip_p.stat().st_size < 20000:
+                if valid_pool:
+                    shutil.copy2(valid_pool[idx % len(valid_pool)], clip_p)
+                else:
+                    fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
             return idx, clip_p
 
         clip_map = {}
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
                 clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
@@ -350,6 +362,9 @@ def execute_twin_pair_pipeline(
     results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None, "long_ar": None, "long_en": None}
 
     # أولاً: فيديو الشورتس (9:16) للزوج (عربي + إنجليزي بنفس القصة والمشاهد)
+    ar_short_story = None
+    ar_short_clips = None
+    res_short_ar = None
     try:
         res_short_ar = execute_channel_pipeline(ar_ch, publish=publish)
         results["short_ar"] = res_short_ar
@@ -367,8 +382,6 @@ def execute_twin_pair_pipeline(
             results["short_en"] = res_short_en
             if res_short_en.get("temp_dir"):
                 shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
-        if res_short_ar.get("temp_dir"):
-            shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
         if publish and not keep_local_output:
             for k in ("short_ar", "short_en"):
                 mp4_p = Path((results.get(k) or {}).get("reel", ""))
@@ -380,7 +393,13 @@ def execute_twin_pair_pipeline(
     # ثانياً: الفيديو الطويل (16:9) للزوج (عربي + إنجليزي بنفس القصة والمشاهد + قاعدة أول 30 ثانية + شاشة النهاية)
     if include_long:
         try:
-            res_long_ar = produce_long_documentary(ar_ch, publish=publish)
+            ar_long_prebuilt = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
+            res_long_ar = produce_long_documentary(
+                ar_ch,
+                publish=publish,
+                prebuilt_story=ar_long_prebuilt,
+                fallback_i2v_pool=ar_short_clips,
+            )
             results["long_ar"] = res_long_ar
             ar_long_story = res_long_ar.get("story")
             ar_long_clips = res_long_ar.get("video_clips")
@@ -405,6 +424,9 @@ def execute_twin_pair_pipeline(
                         mp4_p.unlink(missing_ok=True)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Long-Form pipeline: {e}")
+
+    if res_short_ar and res_short_ar.get("temp_dir"):
+        shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
 
     return results
 

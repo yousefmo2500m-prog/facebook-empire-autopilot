@@ -116,7 +116,25 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Cloudflare FLUX notice: {e}")
 
-    # 2. HuggingFace ZeroGPU FLUX.1-schnell Pool (100 tokens)
+    # 2. Pollinations FLUX Serverless (0s ZeroGPU quota — preserves 100% of HF ZeroGPU tokens for I2V animation!)
+    try:
+        import io
+        import urllib.parse
+        q_enc = urllib.parse.quote(enriched_prompt[:480])
+        seed_val = 2026 + call_idx * 17
+        p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}&model=flux&nologo=true&seed={seed_val}"
+        for p_try in range(3):
+            rp = requests.get(p_url, timeout=25)
+            if rp.status_code == 200 and len(rp.content) > 15000:
+                with Image.open(io.BytesIO(rp.content)) as im:
+                    ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                return True
+            time.sleep(1.0)
+    except Exception as e:
+        print(f"[!] Pollinations FLUX notice: {e}")
+
+    # 3. HuggingFace ZeroGPU FLUX.1-schnell / SDXL-Flash Pool (100 tokens)
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
     if hf_tokens:
         try:
@@ -218,9 +236,10 @@ def animate_image_to_hd_video(
                     return p
         return None
 
-    # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (مع سجل منفصل للتوكنات التي تقل عن 120 ثانية)
+    # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
     req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
-    for attempt in range(8):
+    ltx_tries = 2 if (not prefer_wan and len(_EXHAUSTED_LTX_TOKENS) < 15) else 0
+    for attempt in range(ltx_tries):
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
         if not tok:
             break
@@ -256,38 +275,71 @@ def animate_image_to_hd_video(
             print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             time.sleep(0.2)
 
-    # 2. المحرك الثاني السريع والموثوق (يستهلك 35 ثانية فقط من كوتة ZeroGPU): Wan 2.2 14B I2V (linoyts/wan2-2-i2v-rCM & zerogpu-aoti/wan2-2-fp8da-aoti-faster)
+    # 2. المحرك الرئيسي السريع والموزع على 3 خوادم Wan 2.2 14B I2V مستقلة (يستهلك 23-30 ثانية فقط من كوتة ZeroGPU ويمنع طوابير الانتظار)
     if not animated_ok:
-        wan_spaces = ["linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"]
-        for attempt in range(25):
-            tok = _next_hf_token(call_idx * 9 + attempt * 3 + 15, excluded=_EXHAUSTED_WAN_TOKENS)
+        wan_cluster = [
+            "linoyts/wan2-2-i2v-rCM",
+            "Upsampler/wan-2-2-14b-image-to-video",
+            "r3gm/wan2-2-fp8da-aoti-preview2",
+        ]
+        for attempt in range(75):
+            tok = _next_hf_token(call_idx * 9 + attempt * 2 + 3, excluded=_EXHAUSTED_WAN_TOKENS)
             if not tok:
-                break
-            sp_name = wan_spaces[attempt % len(wan_spaces)]
+                _EXHAUSTED_WAN_TOKENS.clear()
+                tok = _next_hf_token(call_idx * 5 + attempt)
+                if not tok:
+                    break
+            sp_name = wan_cluster[(call_idx + attempt) % len(wan_cluster)]
+            dur_w = 2.4 if attempt < 35 else 1.6
+            steps_w = 3 if attempt < 35 else 2
             try:
                 c_wan = Client(sp_name, token=tok, verbose=False)
                 if sp_name == "linoyts/wan2-2-i2v-rCM":
                     job_wan = c_wan.submit(
                         input_image=handle_file(str(prep_img)),
                         prompt=clean_motion,
-                        steps=4,
+                        steps=steps_w,
                         negative_prompt="low quality, static, blurry, distorted, watermark, text",
-                        duration_seconds=3.5,
+                        duration_seconds=dur_w,
                         seed=100 + call_idx * 13 + attempt,
                         randomize_seed=True,
+                        api_name="/generate_video"
+                    )
+                elif sp_name == "Upsampler/wan-2-2-14b-image-to-video":
+                    job_wan = c_wan.submit(
+                        input_image=handle_file(str(prep_img)),
+                        prompt=clean_motion,
+                        steps=steps_w,
+                        negative_prompt="low quality, static, blurry, distorted, watermark, text",
+                        duration_seconds=dur_w,
+                        guidance_scale=1.0,
+                        guidance_scale_2=1.0,
+                        seed=100 + call_idx * 13 + attempt,
+                        randomize_seed=True,
+                        end_image=None,
                         api_name="/generate_video"
                     )
                 else:
                     job_wan = c_wan.submit(
                         input_image=handle_file(str(prep_img)),
+                        last_image=None,
                         prompt=clean_motion,
-                        steps=4,
+                        steps=steps_w,
                         negative_prompt="low quality, static, blurry, distorted, watermark, text",
-                        duration_seconds=3.5,
+                        duration_seconds=dur_w,
                         guidance_scale=1.0,
                         guidance_scale_2=1.0,
                         seed=100 + call_idx * 13 + attempt,
                         randomize_seed=True,
+                        quality=6,
+                        scheduler="UniPCMultistep",
+                        flow_shift=3.0,
+                        frame_multiplier=16,
+                        upscale_model="2xNomosUni_compact_otf_medium",
+                        upscale_factor=1.0,
+                        video_component=True,
+                        safe_mode=True,
+                        enable_safety_checker=True,
                         api_name="/generate_video"
                     )
                 res_wan = job_wan.result(timeout=70)
@@ -299,10 +351,11 @@ def animate_image_to_hd_video(
                     break
             except Exception as e:
                 err_s = str(e)
-                if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+                m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
+                if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 20):
                     _EXHAUSTED_WAN_TOKENS.add(tok)
                 print(f"[!] Wan 2.2 ({sp_name}) retry #{attempt+1} ({err_s[:70]})")
-                time.sleep(0.2)
+                time.sleep(0.15)
 
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))

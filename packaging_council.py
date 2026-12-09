@@ -54,13 +54,33 @@ def _smart_word_truncate(text: str, max_len: int = 62) -> str:
 
 def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str, Any]]:
     keys = _get_llm_keys()
-    # 1. Try Groq fast JSON-native models
+    # 1. Try Gemini 3 Flash FIRST (15 keys — writes 100% flawless, natural Egyptian Arabic & English)
+    for mk in keys["gemini"]:
+        for model in ("gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest"):
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={mk}",
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.65},
+                    },
+                    timeout=20,
+                )
+                if r.status_code == 200:
+                    txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    txt = txt.replace("```json", "").replace("```", "").strip()
+                    return json.loads(txt)
+            except Exception:
+                continue
+
+    # 2. Fallback to Groq Qwen 3.8 / GPT-OSS
     for gk in keys["groq"][:5]:
-        for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
+        for model in ("qwen/qwen3.8-27b", "openai/gpt-oss-120b"):
             try:
                 payload: Dict[str, Any] = {
                     "model": model,
-                    "reasoning_effort": "low",
+                    "reasoning_effort": "none" if "qwen" in model else "low",
                     "max_tokens": 2000,
                     "messages": [
                         {"role": "system", "content": "Return valid JSON only. No markdown fences."},
@@ -74,30 +94,10 @@ def _call_council_llm(prompt: str, json_mode: bool = True) -> Optional[Dict[str,
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {gk}", "Content-Type": "application/json"},
                     json=payload,
-                    timeout=25,
+                    timeout=20,
                 )
                 if r.status_code == 200:
                     txt = r.json()["choices"][0]["message"]["content"].strip()
-                    txt = txt.replace("```json", "").replace("```", "").strip()
-                    return json.loads(txt)
-            except Exception:
-                continue
-
-    # 2. Fallback to Gemini
-    for mk in keys["gemini"][:6]:
-        for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
-            try:
-                r = requests.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={mk}",
-                    headers={"Content-Type": "application/json"},
-                    json={
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.65},
-                    },
-                    timeout=25,
-                )
-                if r.status_code == 200:
-                    txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
                     txt = txt.replace("```json", "").replace("```", "").strip()
                     return json.loads(txt)
             except Exception:

@@ -218,11 +218,9 @@ def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 
 
 
 GEMINI_MODELS = [
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
     "gemini-flash-lite-latest",
-    "gemini-flash-latest",
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-3-flash-preview"
 ]
 
 def _collect_keys(prefix_or_names: List[str]) -> List[str]:
@@ -250,7 +248,7 @@ def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
         if start_idx != -1 and end_idx != -1 and end_idx > start_idx:
             clean = clean[start_idx:end_idx + 1]
         data = json.loads(clean)
-        if isinstance(data, dict) and ("scenes" in data or "narration_text" in data):
+        if isinstance(data, dict) and ("scenes" in data or "narration_text" in data or "translated_dialogues" in data):
             if "narration_text" not in data and "scenes" in data:
                 data["narration_text"] = " ".join(
                     sc.get("dialogue", sc.get("narration_part", "")) for sc in data["scenes"]
@@ -273,7 +271,10 @@ def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
                 r = requests.post(
                     url,
                     headers={"Content-Type": "application/json"},
-                    json={"contents": [{"parts": [{"text": prompt}]}]},
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
+                    },
                     timeout=20
                 )
                 if r.status_code == 200:
@@ -294,9 +295,9 @@ def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
         return None
 
     models = [
+        "qwen/qwen3.8-27b",
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
-        "qwen/qwen3.8-27b",
         "allam-2-7b"
     ]
     for key in keys:
@@ -312,7 +313,9 @@ def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
                     "max_tokens": 3500,
                     "response_format": {"type": "json_object"}
                 }
-                if "gpt-oss" in model:
+                if "qwen" in model:
+                    payload["reasoning_effort"] = "none"
+                elif "gpt-oss" in model:
                     payload["reasoning_effort"] = "low"
                 r = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
@@ -587,7 +590,7 @@ Return strict JSON only with this exact schema:
   "translated_dialogues": ["Scene 1 English dialogue...", "Scene 2 English dialogue...", "..."]
 }}"""
 
-    translated = _try_groq(prompt) or _try_xkiro(prompt) or _try_gemini(prompt) or _try_bigmodel(prompt)
+    translated = _try_gemini(prompt) or _try_groq(prompt) or _try_xkiro(prompt) or _try_bigmodel(prompt)
     en_story = copy.deepcopy(ar_story)
     t_dialogs = (translated or {}).get("translated_dialogues") or []
 
@@ -613,6 +616,99 @@ Return strict JSON only with this exact schema:
             v["thumb_text_3words"] = en_story["packaging_bundle"]["winner_thumb_3words"]
 
     return en_story
+
+
+def expand_story_to_long_documentary(
+    short_story: Dict[str, Any],
+    channel_info: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    توسيع حلقة الشورتس المعتمدة إلى حلقة فيديو طويل 16:9 (12 مشهداً) بنفس الموضوع ونفس الهوية البصرية،
+    مع تطبيق قواعد الفيديو الطويل حصرياً:
+    1) قاعدة أول 30 ثانية الثلاثية (0-5ث تأكيد الصورة المصغرة، 5-18ث إشباع الفضول الأولي، 18-30ث القنبلة التشويقية الثانية).
+    2) توسيع السرد في كل مشهد إلى 18-24 كلمة بالعامية المصرية الصافية (تعميق التفاصيل التاريخية/التحقيقية).
+    3) إضافة المشهد 11 (الدليل الحاسم) والمشهد 12 (القفلة النهائية + دعوة مشاهدة القصة التالية على شاشة النهاية End Screen).
+    """
+    import copy
+    c_name = channel_info.get("name", "")
+    short_scenes = short_story.get("scenes") or []
+    short_dialogs = [str(s.get("dialogue", "")).strip() for s in short_scenes]
+    short_title = str(short_story.get("hook_title", "")).strip()
+    pkg = short_story.get("packaging_bundle") or {}
+
+    prompt = f"""أنت كبير مخرجي الوثائقيات الطويلة (16:9) لقناة «{c_name}».
+لدينا حلقة شورتس معتمدة بعنوان: «{short_title}» مكونة من {len(short_dialogs)} مشاهد.
+المطلوب الآن توسيع هذه الحلقة إلى **فيديو وثائقي طويل من 12 مشهداً** بالعامية المصرية الصافية 100% (0% فصحى) يطبق دستور الفيديوهات الطويلة حصرياً:
+1. قاعدة أول 30 ثانية الثلاثية:
+   - المشهد 1 (0-5 ثوانٍ): افتتاحية نارية تؤكد العنوان والصورة المصغرة فوراً (18 إلى 22 كلمة).
+   - المشهد 2 و3 (5-18 ثانية): إشباع الفضول الأولي وشرح تفاصيل الحدث المحمس بالعامية المصرية (18 إلى 24 كلمة لكل مشهد).
+   - المشهد 4 و5 (18-30 ثانية): القنبلة التشويقية الثانية التي تفتح الفصل الأعمق وتمنع المشاهد من الخروج (18 إلى 24 كلمة لكل مشهد).
+2. المشاهد 6 إلى 10: تعميق كل مشهد من المشاهد المقابلة بتفاصيل وأرقام وأدلة أغنى (18 إلى 24 كلمة بالعامية المصرية لكل مشهد) مع الحفاظ على نفس موضوع اللقطة البصرية.
+3. المشهد 11 (فصل الدليل الحاسم): كشف تفصيلة أو دليل تاريخي/جنائي إضافي عميق في القصة (18 إلى 24 كلمة).
+4. المشهد 12 (خاتمة الفيديو الطويل وشاشة النهاية End Screen): كشف السر الأخير + دعوة المشاهد بالعامية المصرية للضغط على الفيديو التالي الظاهر الآن على شاشة النهاية (18 إلى 24 كلمة).
+5. ممنوع منعاً باتاً الفصحى (يُحظر: الذي، التي، لماذا، كيف، هذا، هذه، عندما، لم يكن، الآن، داخل).
+
+جمل المشاهد العشرة الأصلية:
+{json.dumps(short_dialogs, ensure_ascii=False, indent=2)}
+
+أخرج JSON صارم فقط بهذا الهيكل:
+{{
+  "hook_title": "عنوان الفيديو الطويل بالعامية المصرية (50-60 حرفاً)",
+  "hook_badge": "وثائقي حصري • {c_name}",
+  "winner_thumb_3words": "كلمتين أو 3 للغلاف",
+  "pinned_comment": "سؤال تحليلي عميق بالعامية المصرية للتعليق الأول المثبت 👇",
+  "cliffhanger_hook": "دعوة الإعجاب والاشتراك ومشاهدة الفيديو التالي على شاشة النهاية",
+  "scene_11_visual_prompt": "Cinematic 16:9 widescreen 35mm live-action shot of the decisive historical/forensic evidence...",
+  "scene_12_visual_prompt": "Epic final 16:9 widescreen 35mm live-action shot of the mystery location under dramatic lighting...",
+  "translated_dialogues": ["جملة المشهد 1 الموسعة (18-24 كلمة)...", "جملة المشهد 2...", "...", "جملة المشهد 12 مع دعوة شاشة النهاية..."]
+}}"""
+
+    expanded = _try_gemini(prompt) or _try_groq(prompt) or _try_xkiro(prompt) or _try_bigmodel(prompt)
+    long_story = copy.deepcopy(short_story)
+    exp_dialogs = (expanded or {}).get("translated_dialogues") or []
+
+    long_story["hook_title"] = str((expanded or {}).get("hook_title") or short_title).strip()
+    long_story["hook_badge"] = str((expanded or {}).get("hook_badge") or f"وثائقي حصري • {c_name}").strip()
+    long_story["pinned_comment"] = str((expanded or {}).get("pinned_comment") or short_story.get("pinned_comment", "")).strip()
+    long_story["cliffhanger_hook"] = str((expanded or {}).get("cliffhanger_hook") or short_story.get("cliffhanger_hook", "")).strip()
+
+    base_scenes = long_story.get("scenes", [])
+    for idx, sc in enumerate(base_scenes):
+        if idx < len(exp_dialogs) and str(exp_dialogs[idx]).strip():
+            sc["dialogue"] = _sanitize_colloquial_ar(str(exp_dialogs[idx]).strip())
+
+    # إضافة المشهدين 11 و12 الخاصين بالفيديو الطويل
+    if len(base_scenes) < 12:
+        sc11_txt = _sanitize_colloquial_ar(str(exp_dialogs[10]).strip()) if len(exp_dialogs) >= 11 else "والدليل الحاسم اللي ظهر في الأرشيف السري كشف إن اللي حصل في الليلة دي كان متخطط ليه بالمللي ومحدش قدر يوقفه."
+        sc12_txt = _sanitize_colloquial_ar(str(exp_dialogs[11]).strip()) if len(exp_dialogs) >= 12 else f"قولي رأيك في التعليقات، واضغط دلوقتي على القصة اللي ظهرت قدامك على شاشة النهاية عشان تكمل التحقيق في {c_name}!"
+        sc11_vp = str((expanded or {}).get("scene_11_visual_prompt") or (base_scenes[4]["visual_prompt"] if len(base_scenes) > 4 else "Cinematic 16:9 widescreen close-up of ancient forensic evidence on a dark table, 35mm film")).strip()
+        sc12_vp = str((expanded or {}).get("scene_12_visual_prompt") or (base_scenes[-1]["visual_prompt"] if base_scenes else "Epic 16:9 widescreen cinematic finale shot of the site at night, 35mm film")).strip()
+        base_scenes.append({
+            "shot_number": 11,
+            "shot_type": "deep_evidence_reveal",
+            "character_name": "الراوي",
+            "voice_role": "narrator",
+            "dialogue": sc11_txt,
+            "foley_sfx": "ancient_reverb",
+            "visual_prompt": sc11_vp,
+        })
+        base_scenes.append({
+            "shot_number": 12,
+            "shot_type": "end_screen_climax",
+            "character_name": "الراوي",
+            "voice_role": "narrator",
+            "dialogue": sc12_txt,
+            "foley_sfx": "panic_heartbeat",
+            "visual_prompt": sc12_vp,
+        })
+
+    long_story["scenes"] = base_scenes[:12]
+    long_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in long_story["scenes"]).strip()
+    if long_story.get("packaging_bundle"):
+        long_story["packaging_bundle"]["winner_title"] = long_story["hook_title"]
+        if (expanded or {}).get("winner_thumb_3words"):
+            long_story["packaging_bundle"]["winner_thumb_3words"] = str(expanded["winner_thumb_3words"]).strip()
+    return long_story
 
 def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_format: str = "short") -> Dict[str, Any]:
     """
@@ -808,7 +904,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     )
 
     num_target_scenes = 12 if is_long_format else 10
-    words_per_scene_ar = "من **18 إلى 22 كلمة** بالعامية المصرية الغنية بالتفاصيل السردية" if is_long_format else "من **10 إلى 12 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة"
+    words_per_scene_ar = "من **18 إلى 22 كلمة** بالعامية المصرية الغنية بالتفاصيل السردية" if is_long_format else "من **13 إلى 16 كلمة** بالعامية المصرية الأصيلة السريعة والشيقة (بحيث تكون مدة الشورت 52-58 ثانية)"
     end_screen_rule_ar = (
         "3. في المشهد الأخير (المشهد 12) اختم بدعوة طبيعية لمشاهدة الفيديو التالي الظاهر على شاشة النهاية."
         if is_long_format
@@ -887,18 +983,18 @@ Output strict JSON only with exactly {num_target_scenes} scenes (shot_number 1 t
   ]
 }}"""
 
-    # 1. Groq Cloud (72,000 requests/day - Instant response in 0.5s)
+    # 1. Gemini 3 Flash Multi-Key / Multi-Model (15 keys — writes 100% pure Egyptian Arabic & English)
+    res = _try_gemini(system_prompt)
+    if res:
+        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
+
+    # 2. Groq Cloud (Qwen 3.8 / GPT-OSS)
     res = _try_groq(system_prompt)
     if res:
         return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
-    # 2. XKiro API Pool (7 keys - Millions of daily reset tokens)
+    # 3. XKiro API Pool
     res = _try_xkiro(system_prompt)
-    if res:
-        return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
-
-    # 3. Gemini Flash Multi-Key / Multi-Model
-    res = _try_gemini(system_prompt)
     if res:
         return _finalize_story(res, channel_info, topic_key, assigned_unique_topic, packaging_bundle, video_format=video_format)
 
