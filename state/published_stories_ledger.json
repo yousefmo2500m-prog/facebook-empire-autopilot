@@ -131,40 +131,40 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "last_night_train_to_assiut_empty_carriage",
-      "title": "اللغز الرابع في صعيد قطر: اكتشاف الشنطة المفقودة الغامضة",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "old_mill_well_voice_at_midnight",
+      "title": "سر البئر المهجور: نداء الابن الأصغر يثير الغموض في النجع",
       "core_entities": [
-        "اللغز",
-        "الرابع",
-        "صعيد",
-        "اكتشاف",
-        "الشنطه",
-        "المفقوده",
-        "الغامضه",
-        "العربيه"
+        "البئر",
+        "المهجور",
+        "نداء",
+        "الابن",
+        "الاصغر",
+        "يثير",
+        "الغموض",
+        "النجع"
       ],
-      "fingerprint": "9505860dff04eccf",
-      "created_at": "2026-12-09T12:04:42Z"
+      "fingerprint": "59081a22ab5ac9b8",
+      "created_at": "2026-12-09T12:04:34Z"
     },
     {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "en_car_number_4_on_the_last_night_train",
-      "title": "Carriage Number 4 on the Midnight Express and the Leather",
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_platform_4_midnight_train_passenger",
+      "title": "Midnight Passenger Mystery: Vanishing on Cairo Platform 4",
       "core_entities": [
-        "carriage",
-        "number",
         "midnight",
-        "express",
-        "leather",
-        "carriage",
-        "number",
-        "midnight"
+        "passenger",
+        "mystery",
+        "vanishing",
+        "cairo",
+        "platform",
+        "midnight",
+        "passenger"
       ],
-      "fingerprint": "773019561588a333",
-      "created_at": "2026-12-09T12:18:59Z"
+      "fingerprint": "c4af670de0a95770",
+      "created_at": "2026-12-09T12:20:03Z"
     }
   ]
 }

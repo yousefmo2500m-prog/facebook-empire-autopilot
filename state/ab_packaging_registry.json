@@ -1,87 +1,44 @@
 {
   "experiments": [
     {
-      "timestamp": 1796819691,
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "channel_name": "Velvet Tales",
-      "channel_slug": "ch13_storytellers_ledger_en",
-      "youtube_video_id": "416yXDvaj2A",
-      "active_variant": "A",
-      "rotation_step": 0,
-      "first_30s_payoff_mandate": "Must immediately show and address 'Carriage Number 4 on the Midnight Express and the Leather' in the opening 15 seconds before expanding the investigation.",
-      "candidates": [
-        {
-          "variant_id": "A",
-          "title": "Carriage Number 4 on the Midnight Express and the Leather",
-          "thumb_text_3words": "Carriage Number",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_A.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 96.53,
-          "combined_score": 94.4,
-          "weakness_fixed": "Tightened word count and front-loaded primary keyword for mobile CTR"
-        },
-        {
-          "variant_id": "B",
-          "title": "Carriage Number 4 on the Midnight Express — The Hidden Clue!",
-          "thumb_text_3words": "HIDDEN CLUE!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_B.jpg",
-          "judge_score": 92,
-          "pixel_contrast_std": 98.28,
-          "combined_score": 93.6,
-          "weakness_fixed": "Added stronger curiosity gap around the hidden clue"
-        },
-        {
-          "variant_id": "C",
-          "title": "Why Was Carriage Number 4 on the Midnight Covered Up?",
-          "thumb_text_3words": "WHY HIDE IT?",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_C.jpg",
-          "judge_score": 91,
-          "pixel_contrast_std": 67.62,
-          "combined_score": 91.6,
-          "weakness_fixed": "Focused on human reaction in the opening moment"
-        }
-      ],
-      "performance_log": {}
-    },
-    {
-      "timestamp": 1796818735,
-      "channel_id": "ch6_daftar_rawi",
-      "channel_name": "دَفـتَـر رَاوي",
-      "channel_slug": "ch6_daftar_rawi",
-      "youtube_video_id": "ycW3tkNiIb8",
+      "timestamp": 1796818799,
+      "channel_id": "fb_ch2_between_worlds",
+      "channel_name": "بَـيـن الـعَـوالِـم",
+      "channel_slug": "ch2_bayn_alawalim",
+      "youtube_video_id": null,
       "active_variant": "A",
       "rotation_step": 0,
       "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر الصورة + الجملة الحماسية] | المرحلة 2 (5-18ث): [تفاصيل الحدث المحمس] | المرحلة 3 (18-30ث): [الجملة التشويقية الكبرى التي تمنع الخروج]",
       "candidates": [
         {
           "variant_id": "A",
-          "title": "اللغز الرابع في صعيد قطر: اكتشاف الشنطة المفقودة الغامضة",
-          "thumb_text_3words": "شنطة غامضة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
+          "title": "سر البئر المهجور: نداء الابن الأصغر يثير الغموض في النجع",
+          "thumb_text_3words": "صوت بئر غامض",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_A.jpg",
           "judge_score": 96,
-          "pixel_contrast_std": 76.79,
+          "pixel_contrast_std": 80.71,
           "combined_score": 96.8,
-          "weakness_fixed": "العنوان كان يفتقر إلى كلمة مفتاحية قوية في أول كلمتين، لذا أُضيفت كلمة \"اللغز\" لتقوي الـ SEO وجذب الانتباه."
+          "weakness_fixed": "العنوان كان طويلًا جدًا ولا يبدأ بالكلمة المفتاحية القوية؛ تم تقصيره وإدخال كلمة \"سر\" في أول كلمتين لجذب الانتباه."
         },
         {
           "variant_id": "B",
-          "title": "السر المفقود في صعيد قطر: من أين جاءت الشنطة الغامضة؟",
-          "thumb_text_3words": "سر الشنطة",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
+          "title": "سر النداء من بئر مهجور: ما الذي يخبئه النجع؟",
+          "thumb_text_3words": "نداء بئر غامض",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_B.jpg",
           "judge_score": 94,
-          "pixel_contrast_std": 78.17,
+          "pixel_contrast_std": 79.58,
           "combined_score": 95.2,
-          "weakness_fixed": "العنوان يبدأ بسؤال غير قوي ولا يحتوي على كلمة مفتاحية رئيسية في أول كلمتين؛ تم تعديل البداية إلى \"السر المفقود\" لتقوية SEO."
+          "weakness_fixed": "العنوان يفتقر إلى كلمة مفتاحية قوية في البداية ويقلل من الفضول؛ أضيفت كلمة \"سر\" وتوسيع الطول لتلبية الحد الأدنى."
         },
         {
           "variant_id": "C",
-          "title": "الدليل السري في صعيد قطر: الشنطة التي غيرت كل شيء",
-          "thumb_text_3words": "دليل سري",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "title": "دليل السر داخل بئر النجع المهجور: ما الذي يُسمع؟",
+          "thumb_text_3words": "دليل بئر سري",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 79.86,
+          "pixel_contrast_std": 90.08,
           "combined_score": 94.4,
-          "weakness_fixed": "العنوان طويل قليلاً ولا يخلق فجوة فضولية كافية؛ تم اختصاره وإضافة كلمة مفتاحية قوية في البداية."
+          "weakness_fixed": "العنوان طويل جدًا ولا يبرز عنصر الفضول الفوري؛ تم تقصيره وإضافة كلمة \"سر\" في المقدمة."
         }
       ],
       "performance_log": {}
