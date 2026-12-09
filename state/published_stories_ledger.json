@@ -2,22 +2,22 @@
   "version": "24.1",
   "published_stories": [
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "wow_signal_72_seconds_sagittarius",
-      "title": "إشارة واو.. رسالة من الفضاء اختفت في 72 ثانية بس!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "old_mill_well_voice_at_midnight",
+      "title": "الساقية المهجورة بتنده اسم الصغير.. سر البير اللي مرعب النجع",
       "core_entities": [
-        "اشاره",
-        "رساله",
-        "الفضاء",
-        "اختفت",
-        "ثانيه",
-        "اشاره",
-        "الفضائيه",
-        "اللي"
+        "الساقيه",
+        "المهجوره",
+        "بتنده",
+        "الصغير",
+        "البير",
+        "اللي",
+        "مرعب",
+        "النجع"
       ],
-      "fingerprint": "49cbb9205be1fe0c",
-      "created_at": "2026-12-09T19:54:27Z"
+      "fingerprint": "676bfe854492eeee",
+      "created_at": "2026-12-09T19:54:35Z"
     }
   ]
 }
