@@ -131,58 +131,40 @@
       "created_at": "2026-12-08T17:55:20Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "enoch_watchers_underground_city_cappadocia",
-      "title": "مدينة ديرينكويو: 18 طابقاً تحت الأرض، قبل الطوفان، وتنبؤ يهدد عصرنا",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "petra_hidden_water_conduits_treasury_vault",
+      "title": "مملكة البتراء: هل ستكشف القفل الذهبي الغامض؟",
       "core_entities": [
-        "مدينه",
-        "ديرينكويو",
-        "طابقا",
-        "الارض،",
-        "الطوفان،",
-        "وتنبؤ",
-        "يهدد",
-        "عصرنا"
+        "مملكه",
+        "البتراء",
+        "ستكشف",
+        "القفل",
+        "الذهبي",
+        "الغامض؟",
+        "الحجره",
+        "الملكيه"
       ],
-      "fingerprint": "cbbe746219e9f5cb",
-      "created_at": "2026-12-09T12:04:34Z"
+      "fingerprint": "ebd3a0e12742095f",
+      "created_at": "2026-12-09T12:04:28Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
-      "title": "Derinkuyu Mystery: 20,000 People Locked Underground – Why?",
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
+      "title": "The Sealed Royal Chamber Beneath Petra's Treasury and Its",
       "core_entities": [
-        "derinkuyu",
-        "mystery",
-        "people",
-        "locked",
-        "underground",
-        "level",
-        "underground",
-        "city"
+        "sealed",
+        "royal",
+        "chamber",
+        "beneath",
+        "petra",
+        "treasury",
+        "sealed",
+        "royal"
       ],
-      "fingerprint": "59c4ba86d824ff78",
-      "created_at": "2026-12-09T12:21:36Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "gilgamesh_immortality_flower_dilmun",
-      "title": "جلجامش وغواية بحر دلمون: العشبة المسروقة التي تنذر بالكارثة",
-      "core_entities": [
-        "جلجامش",
-        "وغوايه",
-        "دلمون",
-        "العشبه",
-        "المسروقه",
-        "التي",
-        "تنذر",
-        "بالكارثه"
-      ],
-      "fingerprint": "6c11e2d3efb5b208",
-      "created_at": "2026-12-09T12:44:18Z"
+      "fingerprint": "51c676f53470f863",
+      "created_at": "2026-12-09T12:19:57Z"
     }
   ]
 }
