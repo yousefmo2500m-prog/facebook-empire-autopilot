@@ -2,22 +2,22 @@
   "version": "24.1",
   "published_stories": [
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "old_mill_well_voice_at_midnight",
-      "title": "الساقية المهجورة بتنده اسم الصغير.. سر البير اللي مرعب النجع",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "voynich_manuscript_unbreakable_cipher",
+      "title": "مخطوطة فوينيتش: 240 صفحة من كوكب تاني محبوسة في خزنة ييل!",
       "core_entities": [
-        "الساقيه",
-        "المهجوره",
-        "بتنده",
-        "الصغير",
-        "البير",
-        "اللي",
-        "مرعب",
-        "النجع"
+        "مخطوطه",
+        "فوينيتش",
+        "صفحه",
+        "كوكب",
+        "تاني",
+        "محبوسه",
+        "خزنه",
+        "مخطوطه"
       ],
-      "fingerprint": "676bfe854492eeee",
-      "created_at": "2026-12-09T19:54:35Z"
+      "fingerprint": "dee0365c8ff18dd5",
+      "created_at": "2026-12-09T19:54:27Z"
     }
   ]
 }
