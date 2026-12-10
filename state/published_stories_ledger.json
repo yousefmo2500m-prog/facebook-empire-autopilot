@@ -200,40 +200,40 @@
       "created_at": "2026-12-10T19:10:50Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "zamalek_sealed_apartment_1994_cassette_will",
-      "title": "شقة الزمالك المقفولة بالشمع من 30 سنة.. لقى إيه جوه الخزنة؟",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "petra_hidden_water_conduits_treasury_vault",
+      "title": "خزنة البتراء والسر اللي لقوه تحتها ومحدش عرف يفتحه!",
       "core_entities": [
-        "الزمالك",
-        "المقفوله",
-        "بالشمع",
-        "الخزنه؟",
-        "الزمالك",
-        "المقفوله",
-        "بالشمع",
-        "الاحمر"
+        "خزنه",
+        "البتراء",
+        "والسر",
+        "اللي",
+        "لقوه",
+        "تحتها",
+        "ومحدش",
+        "يفتحه"
       ],
-      "fingerprint": "c82d715438a5a4cc",
-      "created_at": "2026-12-10T20:33:08Z"
+      "fingerprint": "d15c818166272480",
+      "created_at": "2026-12-10T20:32:55Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "aron_ralston_127_hours_canyon_survival",
-      "title": "صخرة 360 كيلو حشرت إيده.. إزاي فضل عايش 127 ساعة؟",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "antikhythera_mechanism_ancient_computer",
+      "title": "كمبيوتر بحر إيجة.. سر الآلة النحاس اللي سبقت عصرها!",
       "core_entities": [
-        "صخره",
-        "كيلو",
-        "حشرت",
-        "ايده",
-        "ازاي",
-        "عايش",
-        "ساعه؟",
-        "معجزه"
+        "كمبيوتر",
+        "ايجه",
+        "الاله",
+        "النحاس",
+        "اللي",
+        "سبقت",
+        "عصرها",
+        "الاله"
       ],
-      "fingerprint": "5113e66bca489c52",
-      "created_at": "2026-12-10T20:34:20Z"
+      "fingerprint": "a34561161d85a2a6",
+      "created_at": "2026-12-10T20:34:02Z"
     }
   ]
 }
