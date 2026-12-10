@@ -233,7 +233,12 @@ def build_ass_subtitles(
     margin_v = 135 if is_vertical else 95
     spk_margin_v = 235 if is_vertical else 165
 
-    clean_hook = re.sub(r"[^\w\s\u0600-\u06FF\-\—\:\!\؟\?]", "", str(hook_badge)).strip() or "بين العوالم"
+    # ⚠️ الشارة العلوية كانت تُطبَع من hook_title (نص + أرقام عربية مقلوبة).
+    # الصح: شارة قصيرة = اسم القناة فقط. نُبقي hook_badge كاسم قناة إن مرّره المستدعي،
+    # ونقطعه على أول كلمتين لضمان عدم ظهور أي جملة/أرقام في الشريط العلوي.
+    _badge_src = re.sub(r"[^\w\s\u0600-\u06FF\-]", " ", str(hook_badge)).strip()
+    _badge_words = [w for w in _badge_src.split() if not re.search(r"[0-9\u0660-\u0669]", w)]
+    clean_hook = " ".join(_badge_words[:2]).strip() or "بين العوالم"
 
     header = f"""[Script Info]
 ScriptType: v4.00+

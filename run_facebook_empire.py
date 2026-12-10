@@ -111,7 +111,8 @@ def produce_long_documentary(
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
     pkg_bundle = story.get("packaging_bundle") or {}
     hook_3w = str(pkg_bundle.get("winner_thumb_3words") or clean_title[:22]).strip()
-    hook_badge = story.get("hook_badge") or (f"{ch_name} • Exclusive Documentary" if is_en else f"وثائقي حصري • {ch_name}")
+    # الشارة العلوية = اسم القناة فقط (كانت جملة كاملة فتظهر مشوّشة/مقلوبة في الطباعة RTL)
+    hook_badge = story.get("hook_badge") or ch_name
     render_horizontal_documentary(
         video_clips=video_clips,
         audio_path=audio_p,
