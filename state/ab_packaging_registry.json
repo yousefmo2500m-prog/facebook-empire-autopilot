@@ -1,87 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796868640,
-      "channel_id": "fb_ch7_between_worlds_en",
-      "channel_name": "Between Worlds",
-      "channel_slug": "ch9_between_worlds_en",
-      "youtube_video_id": null,
-      "active_variant": "C",
+      "timestamp": 1796868652,
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "channel_name": "Velvet Tales",
+      "channel_slug": "ch13_storytellers_ledger_en",
+      "youtube_video_id": "EEqijUE9EC4",
+      "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساقية المهجورة ليلاً مع صوت طفل ينادي] | المرحلة 2 (5-18ث): [شرح قصة الصوت اللي بيطلع من البير الناشف وبيكرر اسم ابن الغفير بالذات] | المرحلة 3 (18-30ث): [مفاجأة إن الساقية دي مفيش حد قرب منها من ٥٠ سنة والناس سمعت صوت عضم بيتكسر جوه]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساعة وهي تدق بوضوح + جملة: دي الساعة اللي رجعت تدق بعد 20 سنة!] | المرحلة 2 (5-18ث): [عرض ورشة الساعاتي القديمة في خان الخليلي وتفاصيل الساعة الدهب اللي مفيش حد لمسها من يوم وفاة صاحبها] | المرحلة 3 (18-30ث): [لقطة مقربة لعقارب الساعة وهي بتتحرك عكس عقارب الزمن + جملة: الغريب مش إنها دقت، الغريب إنها كانت بتعد تنازلي لحاجة تانية خالص!] ",
       "candidates": [
         {
-          "variant_id": "C",
-          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
-          "thumb_text_3words": "VOICE FROM WELL",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 72.77,
-          "combined_score": 94.4,
-          "weakness_fixed": "العنوان يفتقر لعنصر الخطر المباشر، تم تعديله ليركز على الرعب."
-        },
-        {
           "variant_id": "A",
-          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
-          "thumb_text_3words": "VOICE FROM WELL",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_A.jpg",
+          "title": "An Antique Gold Watch Ticked Again After Twenty Years in Cairo!",
+          "thumb_text_3words": "Why It Ticked?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_A.jpg",
           "judge_score": 98,
-          "pixel_contrast_std": 47.71,
-          "combined_score": 91.7,
-          "weakness_fixed": "العنوان كان طويلاً وغير محدد، تم تقصيره ووضع الكلمة المفتاحية في البداية لزيادة الفضول."
+          "pixel_contrast_std": 61.49,
+          "combined_score": 95.5,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم التركيز على الكلمات المفتاحية في البداية وإضافة فجوة فضول."
         },
         {
           "variant_id": "B",
-          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
-          "thumb_text_3words": "VOICE FROM WELL",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_B.jpg",
+          "title": "An Antique Gold Watch Ticked Again After Twenty Years in Cairo!",
+          "thumb_text_3words": "Why It Ticked?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_B.jpg",
           "judge_score": 95,
-          "pixel_contrast_std": 50.91,
-          "combined_score": 90.1,
-          "weakness_fixed": "استخدام كلمة 'لماذا' بالفصحى، تم استبدالها بتركيبة عامية أكثر حدة."
+          "pixel_contrast_std": 53.95,
+          "combined_score": 91.0,
+          "weakness_fixed": "العنوان يفتقد لعنصر المكان (خان الخليلي) الذي يعطي ثقلاً للقصة، تم التعديل لدمجه."
+        },
+        {
+          "variant_id": "C",
+          "title": "An Antique Gold Watch Ticked Again After Twenty Years in Cairo!",
+          "thumb_text_3words": "Why It Ticked?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 44.34,
+          "combined_score": 86.7,
+          "weakness_fixed": "العنوان يحرق جزءاً من القصة (الوصية)، تم تغييره ليفتح فجوة فضول أكبر."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796868488,
-      "channel_id": "fb_ch2_between_worlds",
-      "channel_name": "بَـيـن الـعَـوالِـم",
-      "channel_slug": "ch2_bayn_alawalim",
-      "youtube_video_id": null,
-      "active_variant": "C",
+      "timestamp": 1796868487,
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "channel_slug": "ch6_daftar_rawi",
+      "youtube_video_id": "qAdHZ-68mf8",
+      "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساقية المهجورة ليلاً مع صوت طفل ينادي] | المرحلة 2 (5-18ث): [شرح قصة الصوت اللي بيطلع من البير الناشف وبيكرر اسم ابن الغفير بالذات] | المرحلة 3 (18-30ث): [مفاجأة إن الساقية دي مفيش حد قرب منها من ٥٠ سنة والناس سمعت صوت عضم بيتكسر جوه]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساعة وهي تدق بوضوح + جملة: دي الساعة اللي رجعت تدق بعد 20 سنة!] | المرحلة 2 (5-18ث): [عرض ورشة الساعاتي القديمة في خان الخليلي وتفاصيل الساعة الدهب اللي مفيش حد لمسها من يوم وفاة صاحبها] | المرحلة 3 (18-30ث): [لقطة مقربة لعقارب الساعة وهي بتتحرك عكس عقارب الزمن + جملة: الغريب مش إنها دقت، الغريب إنها كانت بتعد تنازلي لحاجة تانية خالص!] ",
       "candidates": [
         {
-          "variant_id": "C",
-          "title": "سر الساقية اللي بتنادي على العيال في النجع بالليل!",
-          "thumb_text_3words": "سر الساقية المرعب!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 70.03,
-          "combined_score": 93.9,
-          "weakness_fixed": "العنوان يفتقر لعنصر الخطر المباشر، تم تعديله ليركز على الرعب."
+          "variant_id": "A",
+          "title": "ساعة دهب رجعت تدق لوحدها بعد 20 سنة في خان الخليلي!",
+          "thumb_text_3words": "دقت تاني ليه؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 61.04,
+          "combined_score": 95.4,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم التركيز على الكلمات المفتاحية في البداية وإضافة فجوة فضول."
         },
         {
           "variant_id": "B",
-          "title": "ليه الساقية القديمة بتنادي على عيال النجع كل ليلة؟",
-          "thumb_text_3words": "بتنادي عليهم ليه؟",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_B.jpg",
+          "title": "خان الخليلي.. ساعة ميت رجعت تدق تانى إزاي وليه؟",
+          "thumb_text_3words": "مستحيل تكون دقت!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
           "judge_score": 95,
-          "pixel_contrast_std": 54.52,
-          "combined_score": 91.1,
-          "weakness_fixed": "استخدام كلمة 'لماذا' بالفصحى، تم استبدالها بتركيبة عامية أكثر حدة."
+          "pixel_contrast_std": 56.71,
+          "combined_score": 91.8,
+          "weakness_fixed": "العنوان يفتقد لعنصر المكان (خان الخليلي) الذي يعطي ثقلاً للقصة، تم التعديل لدمجه."
         },
         {
-          "variant_id": "A",
-          "title": "الساقية المهجورة.. صوت بيطلع من البير بينادي الأسماء!",
-          "thumb_text_3words": "صوت من البير!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_A.jpg",
-          "judge_score": 98,
-          "pixel_contrast_std": 44.72,
-          "combined_score": 90.8,
-          "weakness_fixed": "العنوان كان طويلاً وغير محدد، تم تقصيره ووضع الكلمة المفتاحية في البداية لزيادة الفضول."
+          "variant_id": "C",
+          "title": "ساعة الساعاتي العجوز.. سر الـ 20 سنة اللي اتكشف!",
+          "thumb_text_3words": "السر اللي اتكشف",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 45.48,
+          "combined_score": 87.0,
+          "weakness_fixed": "العنوان يحرق جزءاً من القصة (الوصية)، تم تغييره ليفتح فجوة فضول أكبر."
         }
       ],
       "performance_log": {}
