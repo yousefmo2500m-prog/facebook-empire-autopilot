@@ -102,7 +102,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1796934749,
+      "ts": 1796934743,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
@@ -205,12 +205,8 @@
     },
     "ch6_daftar_rawi": {
       "channel_id": "ch6_daftar_rawi",
-      "ts": 1796929850,
+      "ts": 1796934788,
       "fixes": [
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
@@ -228,7 +224,7 @@
         "curiosity": 100,
         "brevity": 75,
         "address": 0,
-        "words": 12
+        "words": 11
       },
       "hook_after": {
         "total": 79.0,
@@ -239,7 +235,7 @@
         "address": 0,
         "words": 8
       },
-      "proof_density": 0.45,
+      "proof_density": 0.34,
       "voice_roles": [
         "elder",
         "entity",
@@ -248,8 +244,8 @@
         "narrator"
       ],
       "lint": {
-        "sentences": 33,
-        "avg_words": 8.6,
+        "sentences": 18,
+        "avg_words": 8.1,
         "long": 0,
         "banned": []
       },
