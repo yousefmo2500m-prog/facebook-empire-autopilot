@@ -1,0 +1,158 @@
+{
+  "generated_at": 1796917975,
+  "generated_at_cairo": "2026-12-10 15:52",
+  "mode": "production-only",
+  "note": "لا توجد مفاتيح نشر بعد: الأرقام أدناه هي إنتاج وجودة مقاسة، وليست مشاهدات. مشاهدات/احتفاظ تظهر تلقائياً بعد ربط المفاتيح.",
+  "totals": {
+    "channels_tracked": 8,
+    "videos_rendered": 3,
+    "channels_passing_gate": 3,
+    "published_stories": 0,
+    "scheduled_long_videos": 0
+  },
+  "channels": {
+    "fb_ch1_mythic_lore": {
+      "quality": {
+        "hook": 85.0,
+        "proof_per_10s": 3.06,
+        "gates": {
+          "G1_hook": true,
+          "G2_proof": true,
+          "G3_sentence": true,
+          "G4_cast": false
+        },
+        "pass": false,
+        "needs_facts": false,
+        "cast": [
+          "narrator"
+        ],
+        "avg_words": 5.7,
+        "measured_at": 1796915648
+      }
+    },
+    "t1": {
+      "quality": {
+        "hook": 75.0,
+        "proof_per_10s": 1.13,
+        "gates": {
+          "G1_hook": true,
+          "G2_proof": true,
+          "G3_sentence": true,
+          "G4_cast": true
+        },
+        "pass": true,
+        "needs_facts": null,
+        "cast": [
+          "hero",
+          "narrator"
+        ],
+        "avg_words": 9.2,
+        "measured_at": 1796906184
+      }
+    },
+    "selftest": {
+      "quality": {
+        "hook": 75.0,
+        "proof_per_10s": 2.52,
+        "gates": {
+          "G1_hook": true,
+          "G2_proof": true,
+          "G3_sentence": true,
+          "G4_cast": true
+        },
+        "pass": true,
+        "needs_facts": null,
+        "cast": [
+          "hero",
+          "narrator"
+        ],
+        "avg_words": 7.8,
+        "measured_at": 1796906344
+      }
+    },
+    "fb_ch6_mythic_vault_en": {
+      "quality": {
+        "hook": 82.5,
+        "proof_per_10s": 1.68,
+        "gates": {
+          "G1_hook": true,
+          "G2_proof": true,
+          "G3_sentence": true,
+          "G4_cast": false
+        },
+        "pass": false,
+        "needs_facts": false,
+        "cast": [
+          "narrator_en"
+        ],
+        "avg_words": 7.8,
+        "measured_at": 1796915648
+      }
+    },
+    "t": {
+      "quality": {
+        "hook": 85.0,
+        "proof_per_10s": 4.33,
+        "gates": {
+          "G1_hook": true,
+          "G2_proof": true,
+          "G3_sentence": true,
+          "G4_cast": true
+        },
+        "pass": true,
+        "needs_facts": false,
+        "cast": [
+          "hero",
+          "narrator"
+        ],
+        "avg_words": 4.5,
+        "measured_at": 1796915663
+      }
+    },
+    "ch7_aldalil_alakhir": {
+      "production": {
+        "video": "out/CH07_aldalil_ep01_720.mp4",
+        "seconds": 84.7,
+        "shots": 35,
+        "scenes": 8,
+        "voices": [
+          "elder",
+          "female",
+          "hero",
+          "narrator"
+        ],
+        "state": "rendered_unpublished"
+      }
+    },
+    "ch6_daftar_rawi": {
+      "production": {
+        "video": "out/CH06_daftar_rawi_ep01_720.mp4",
+        "seconds": 116.0,
+        "shots": 48,
+        "scenes": 11,
+        "voices": [
+          "child",
+          "elder_guard",
+          "narrator"
+        ],
+        "state": "rendered_unpublished"
+      }
+    },
+    "ch8_mythic_vault_en": {
+      "production": {
+        "video": "out/ch8_mythic_vault_en_ep01_720.mp4",
+        "seconds": 28.8,
+        "shots": 14,
+        "scenes": 4,
+        "voices": [
+          "elder",
+          "female",
+          "hero",
+          "narrator"
+        ],
+        "state": "rendered_unpublished"
+      }
+    }
+  },
+  "analytics": {}
+}
