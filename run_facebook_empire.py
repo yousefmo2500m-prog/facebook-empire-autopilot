@@ -55,7 +55,7 @@ def produce_long_documentary(
     # 1. إعداد القصة المعمقة للفيديو الطويل (تطبق قاعدة أول 30 ثانية والفصول وشاشة النهاية)
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=1, video_format="long")
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
-    enforce_quality_gate(story, channel)
+    enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
     clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
     doc_title = clean_title
     print(f"[✓] Long-Form Script Ready: {doc_title}")
@@ -228,7 +228,7 @@ def execute_channel_pipeline(
 
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
-    enforce_quality_gate(story, channel)
+    enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
     try:
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:

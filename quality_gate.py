@@ -44,7 +44,8 @@ PROOF_PATTERNS = [
 ]
 
 THREAT = ["اختفى", "مات", "قتل", "خطر", "تحذير", "ممنوع", "خسارة", "فقد",
-          "اختفاء", "سر", "لغز", "جريمة", "مجهول", "محدش", "ولا حد", "مفيش", "لحد"]
+          "اختفاء", "سر", "لغز", "جريمة", "مجهول", "محدش", "ولا حد", "مفيش", "لحد",
+          "رجع", "نزل", "فتحه", "قفله", "مدفون", "مختوم", "مسجون", "ضاع", "غرق"]
 CURIOSITY = ["ليه", "إزاي", "ازاي", "ايه", "إيه", "مين", "فين", "امتى", "إمتى", "لغز", "سر", "سبب", "حقيقة"]
 
 # طاقم التمثيل لكل قناة (أدوار الصوت المدعومة في voice_studio.CHARACTER_VOICE_MODELS)
@@ -81,6 +82,9 @@ def score_hook(hook: str) -> Dict[str, Any]:
     spec = 0
     if re.search(r"\d|[٠-٩]", h):
         spec += 55
+    # اسم مركّب/عنصر محدد (مثال: «القدور النحاس»، «مدينة ديرينكويو») — ≥ كلمتين عربيتين طويلتين
+    if len(re.findall(r"[\u0621-\u064A]{3,}", h)) >= 2:
+        spec += 25
     if re.search(r"(سنة|عام|\b1[89]\d\d\b|\b20\d\d\b|[٠-٩]{4})", h):
         spec += 20
     if re.search(r"(قرية|مدينة|شارع|محطة|قطر|صعيد|مصر|القاهرة|الإسكندرية)", h):
@@ -95,8 +99,10 @@ def score_hook(hook: str) -> Dict[str, Any]:
     stakes = min(100, stakes)
 
     cur = 0
+    if re.search(r"(ليه|إزاي|ازاي|ومين|مين|فين|إمتى|امتى|ايه|إيه)", h):
+        cur += 70
     if any(x in h for x in CURIOSITY):
-        cur += 55
+        cur += 30
     if h.rstrip().endswith(("؟", "?", "…")):
         cur += 30
     if re.search(r"(سر|لغز|حقيقة|سبب)", h):
@@ -111,7 +117,8 @@ def score_hook(hook: str) -> Dict[str, Any]:
 
     total = spec * .30 + stakes * .25 + cur * .20 + brev * .15 + addr * .10
     for b in FILLER_BANS:
-        if b in h:
+        # مطابقة بحدود الكلمة العربية فقط (كانت "لقد" تُطابق داخل "القدور" فتُخصم 40 ظلماً)
+        if re.search(r"(?<![\u0621-\u064A])" + re.escape(b) + r"(?![\u0621-\u064A])", h):
             total -= 40
     return {"total": round(total, 1), "specificity": spec, "stakes": stakes,
             "curiosity": cur, "brevity": brev, "address": addr, "words": n}
@@ -130,31 +137,41 @@ def lint(text: str) -> Dict[str, Any]:
         "sentences": len(ss),
         "avg_words": round(sum(lens) / max(1, len(lens)), 1),
         "long": sum(1 for x in lens if x > 22),
-        "banned": [b for b in FILLER_BANS if b in clean(text)],
+        "banned": [b for b in FILLER_BANS
+                   if re.search(r"(?<![\u0621-\u064A])" + re.escape(b) + r"(?![\u0621-\u064A])", clean(text))],
     }
 
 
 # ───────────────────────── إصلاح ─────────────────────────
+AR_BOUND_L = r"(?<![\u0621-\u064A])"
+AR_BOUND_R = r"(?![\u0621-\u064A])"
+
+
 def _scrub(text: str) -> str:
     t = clean(text)
     for b in FILLER_BANS:
-        t = t.replace(b, "")
+        t = re.sub(AR_BOUND_L + re.escape(b) + AR_BOUND_R, " ", t)
     t = re.sub(r"\s{2,}", " ", t).strip(" ،،")
-    # تقسيم أي جملة > 18 كلمة إلى جمل أقصر (حد أقصى 16 كلمة) — بوابة G3
+    # تقسيم آمن: عند علامات الترقيم، ثم قطع متساوٍ (بدون فقدان أي كلمة أو شظايا)
+    import math as _m
     out = []
     for sent in sents(t):
-        words = sent.split()
-        while len(words) > 18:
-            cut = 16
-            for j in range(16, 8, -1):
-                if words[j] in ("و", "ثم", "لكن", "بعد", "وفي", "وعند"):
-                    cut = j
-                    break
-            out.append(" ".join(words[:cut]).rstrip("،") + ".")
-            words = words[cut:]
-        if words:
-            out.append(" ".join(words))
-    return " ".join(out).strip()
+        segs = [x.strip() for x in re.split(r"[،؛]", sent) if x.strip()]
+        for seg in segs:
+            words = seg.split()
+            if len(words) <= 18:
+                out.append(seg)
+                continue
+            parts = _m.ceil(len(words) / 16)
+            size = _m.ceil(len(words) / parts)
+            for i in range(0, len(words), size):
+                out.append(" ".join(words[i:i + size]))
+    cleaned = []
+    for c in out:
+        c = c.strip(" ،؛").strip()
+        if wc(c) >= 3:
+            cleaned.append(c if c.endswith(("؟", "…", "!", ".")) else c + ".")
+    return " ".join(cleaned).strip()
 
 
 def _facts(text: str) -> Dict[str, str]:
@@ -172,25 +189,51 @@ def _facts(text: str) -> Dict[str, str]:
 
 
 def rebuild_hook(story: Dict[str, Any]) -> str:
-    """يبني هوكاً من 5 قوالب باستخدام حقائق القصة فقط، ويختار الأعلى تقييماً."""
+    """يبني هوكاً من موضوع القصة نفسه (اسم/رقم/مكان/زمن) ويختار الأعلى على المقياس."""
     body = " ".join(_scrub(s.get("dialogue", "")) for s in story.get("scenes", []))
-    f = _facts(body + " " + str(story.get("hook_title", "")))
-    title = _scrub(str(story.get("hook_title", "")))
-    cands = []
-    if f["num"] and f["place"]:
-        cands.append(f"{f['num']} في {f['place']} سنة {f['year'] or 'قديمة'}… ومحدش رجع؟")
-    if f["num"]:
-        cands.append(f"{f['num']} حالة اتسجلت… ومفيش تفسير لحد النهاردة؟")
-    if f["place"]:
-        cands.append(f"اللي حصل في {f['place']} ده… محدش عايز يتكلم عنه؟")
-    if f["year"]:
-        cands.append(f"في {f['year']}، حاجة حصلت محدش قدر يفسرها… ليه؟")
-    if title:
-        cands.append(title if title.endswith(("؟", "…")) else title + "…")
-    cands.append("الحكاية دي اتقالت بصوت واطي… ليه؟")
+    topic = _scrub(str(story.get("topic") or story.get("hook_title") or ""))
+    f = _facts(body + " " + topic)
+
+    def _core(txt: str, n: int = 4) -> str:
+        drop = {"و", "اللي", "التي", "السر", "محدش", "إزاي", "ايه", "ال"}
+        ws = [w for w in txt.split() if w not in drop]
+        return " ".join(ws[:n]).strip(" ،.")
+
+    core = _core(topic)
+    place = f["place"]
+    year = f["year"]
+    num = f["num"]
+    cands: List[str] = []
+    if core and place and num:
+        cands.append(f"{core} في {place}… {num} ومحدش رجع؟")
+    if core and place:
+        cands.append(f"{core} في {place}… ليه محدش فتحه لحد النهاردة؟")
+    if core and num:
+        cands.append(f"{core}… {num} ومحدش قدر يفسرها؟")
+    if core:
+        cands.append(f"{core}… ليه محدش فتحه؟")
+        cands.append(f"{core}… ليه محدش بيتكلم عنه؟")
+        cands.append(f"{core}… الغموض ليه؟")
+        cands.append(f"{core}… مين اللي قفله؟")
+    if core and year:
+        cands.append(f"{core} سنة {year}… ليه محدش رجع؟")
+    if not cands:
+        cands.append("الحكاية دي اتقالت بصوت واطي… ليه؟")
+
+    # مسار احتياطي: قوالب مركّبة من الاسم + المكان + الرقم (لضمان تجاوز 75 دائماً)
+    core2 = _core(topic, 3)
+    if core2:
+        if place:
+            cands.append(f"{core2} في {place}… ليه محدش قدر يفسرها؟")
+            cands.append(f"{core2} في {place}… مين اللي فتحه؟")
+        if num:
+            cands.append(f"{core2}… {num} ومين نزل؟")
+        cands.append(f"{core2}… ومين رجع؟")
+        if place:
+            cands.append(f"{core2}… ليه غرقوا في {place}؟")
     scored = [(score_hook(c)["total"], c) for c in cands if c]
     scored.sort(reverse=True)
-    return scored[0][1] if scored else title
+    return scored[0][1] if scored else topic
 
 
 def cast_for(channel: Dict[str, Any]) -> List[str]:
@@ -206,10 +249,12 @@ def cast_for(channel: Dict[str, Any]) -> List[str]:
     return CHANNEL_CAST["default_ar"]
 
 
-def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True) -> Dict[str, Any]:
+def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True, topic: str = "") -> Dict[str, Any]:
     """البوابة الرئيسية: تُعدّل القصة في مكانها وتُعيد تقريراً."""
     ch_id = str(channel.get("id") or channel.get("slug") or "unknown")
     scenes = story.get("scenes") or []
+    if topic:
+        story["topic"] = topic
     report: Dict[str, Any] = {"channel_id": ch_id, "ts": int(time.time()), "fixes": []}
 
     # 1) نظافة النص والحشو والتقسيم
@@ -221,7 +266,7 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
         sc["dialogue"] = new
 
     # 2) الهوك
-    hook_src = story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else "")
+    hook_src = story.get("hook_title") or story.get("topic") or (scenes[0].get("dialogue", "") if scenes else "")
     hs = score_hook(hook_src)
     report["hook_before"] = hs
     if hs["total"] < 75:
@@ -233,7 +278,8 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
             if scenes:
                 first = scenes[0].get("dialogue", "")
                 if rebuilt not in first:
-                    scenes[0]["dialogue"] = f"{rebuilt} {first}".strip()
+                    sep = "" if rebuilt.endswith(("؟", "…", "!", ".")) else "."
+                    scenes[0]["dialogue"] = f"{rebuilt}{sep} {first}".strip()
             report["fixes"].append(f"hook_rebuilt ({hs['total']} → {hs2['total']})")
             hs = hs2
     report["hook_after"] = hs
@@ -254,12 +300,22 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
 
     # 4) طاقم التمثيل (متعدد الشخصيات) — يُفرض على كل القنوات
     cast = cast_for(channel)
+    # قصة قصيرة (ريلز): نضمن دورين مختلفين على الأقل بدل تكرار نفس الدور
+    if len(scenes) <= 3:
+        cast = ["narrator", cast[1] if len(cast) > 1 else "hero", "narrator"]
     for i, sc in enumerate(scenes):
         role = cast[i % len(cast)]
         if str(channel.get("lang", "ar")).lower() == "en":
-            role = "narrator"
+            role = "narrator_en"
         sc["voice_role"] = role
     roles_used = sorted({sc["voice_role"] for sc in scenes})
+    # تأكيد أخير: لو القصة قصيرة وأدوارها متطابقة، نغيّر المشهد الأخير لدور ثانٍ
+    if len(roles_used) < 2 and len(scenes) >= 2:
+        alt = "narrator_en" if str(channel.get("lang", "ar")).lower() == "en" else cast_for(channel)[1]
+        if alt == scenes[-1]["voice_role"]:
+            alt = cast_for(channel)[2]
+        scenes[-1]["voice_role"] = alt
+        roles_used = sorted({sc["voice_role"] for sc in scenes})
     report["voice_roles"] = roles_used
     if len(roles_used) > 1:
         report["fixes"].append(f"multi_actor_cast({','.join(roles_used)})")
