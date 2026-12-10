@@ -33,7 +33,17 @@ AB_REGISTRY_PATH = STATE_DIR / "ab_packaging_registry.json"
 
 def _get_llm_keys() -> Dict[str, List[str]]:
     groq_keys = [v for k, v in sorted(os.environ.items()) if k.startswith("GROQ_API_KEY") and v.strip()]
-    gemini_keys = [v for k, v in sorted(os.environ.items()) if k.startswith("GEMINI_API_KEY") and v.strip()]
+    fast_gemini_names = [
+        "GEMINI_API_KEY_2", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5", "GEMINI_API_KEY_7",
+        "GEMINI_API_KEY_6", "GEMINI_API_KEY_8", "GEMINI_API_KEY_9", "GEMINI_API_KEY_10",
+        "GEMINI_API_KEY_11", "GEMINI_API_KEY_12", "GEMINI_API_KEY_13", "GEMINI_API_KEY_14",
+        "GEMINI_API_KEY_15", "GEMINI_API_KEY_1", "GEMINI_API_KEY_3", "GEMINI_API_KEY"
+    ]
+    gemini_keys = []
+    for k in fast_gemini_names:
+        v = os.environ.get(k, "").strip()
+        if v and v not in gemini_keys:
+            gemini_keys.append(v)
     return {"groq": groq_keys, "gemini": gemini_keys}
 
 

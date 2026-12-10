@@ -245,7 +245,7 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
             continue
         try:
             r = requests.get(
-                f"https://graph.facebook.com/v21.0/{page_id}/videos?fields=id,title,description,views,length,created_time&limit=6&access_token={fb_tok}",
+                f"https://graph.facebook.com/v21.0/{page_id}/videos?fields=id,title,description,views,length,created_time,published&limit=6&access_token={fb_tok}",
                 timeout=10
             )
             if r.status_code != 200:
@@ -253,6 +253,18 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
             vids = r.json().get("data", [])
             for v in vids:
                 vid_id = str(v.get("id", ""))
+                # عدم المساس بالفيديوهات المجدولة التي لم تُنشر بعد أو الفيديوهات الحديثة التي لم يمر على نشرها 18 ساعة
+                if v.get("published") is False:
+                    continue
+                created_str = str(v.get("created_time") or "").strip()
+                if created_str:
+                    try:
+                        c_dt = dt.datetime.fromisoformat(created_str.replace("+0000", "+00:00").replace("Z", "+00:00"))
+                        age_hours = (dt.datetime.now(dt.timezone.utc) - c_dt).total_seconds() / 3600.0
+                        if age_hours < 18.0:
+                            continue
+                    except Exception:
+                        pass
                 views_now = int(v.get("views") or 0)
                 length_sec = float(v.get("length") or 58.0)
                 desc = v.get("description") or ""
@@ -276,12 +288,13 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                             "status": "تمت إضافتها لذاكرة التعلم المستمر تلقائياً 🏆"
                         }
                         memory.setdefault("learned_winning_rules", []).insert(0, new_learned_rule)
+                        memory.setdefault("channel_specific_rules", {}).setdefault(ch.get("id", ""), []).append(new_learned_rule["rule_ar"])
                         memory["successful_learnings_count"] = int(memory.get("successful_learnings_count", 3)) + 1
                     continue
 
-                # ب) رصد الفيديو الذي توقف عن التوسع (Stagnant) أو عنوانه/مشاهده تحتاج تدخل جراحي
+                # ب) رصد الفيديو الذي توقف عن التوسع بعد مرور 18 ساعة على نشره الفعلي
                 clean_check = first_line.replace("#Shorts", "").replace("⚠️", "").replace("|", "").strip()
-                is_stagnant = (views_now < 250) or (len(clean_check) < 30) or (length_sec < 48 or length_sec > 75)
+                is_stagnant = (views_now < 250) or (len(clean_check) < 30)
                 if not is_stagnant:
                     continue
 
@@ -302,24 +315,28 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                 is_en = ch.get("lang") == "en"
                 prompt = (
                     f'You are an Autonomous Video Scene Re-Director & Retention AI for channel "{ch.get("name")}".\n'
-                    f'Video ID {vid_id} stagnated at {views_now} views (Duration: {length_sec:.0f}s).\n'
-                    f'Viewer Drop-Off Detected at Second {dropoff_sec} ({scene_targeted}). Reason: {dropoff_reason}\n'
+                    f'Video ID {vid_id} stagnated at {views_now} views after 18+ hours (Duration: {length_sec:.0f}s).\n'
+                    f'Original Story Title: "{first_line}"\n'
                     f'Current Caption: "{desc[:220]}"\n'
-                    f'Generate a surgical fix for: 1) New viral title, 2) New description, 3) Exact Presenter Hook rewrite (0-5s), '
-                    f'4) Exact Scene #{1 if dropoff_sec <= 5 else (2 if dropoff_sec <= 15 else 4)} rewrite at second {dropoff_sec} to stop viewer drop-off, '
-                    f'5) A permanent learning rule in Arabic for future videos.\n'
+                    f'Viewer Drop-Off Detected at Second {dropoff_sec} ({scene_targeted}). Reason: {dropoff_reason}\n'
+                    f'STRICT RULE: Keep 100% of the exact same story topic, facts, and location as "{first_line}".\n'
+                    f'Generate a surgical fix for: 1) Stronger viral title for this exact story, 2) New description, 3) Exact Presenter Hook rewrite (0-5s), '
+                    f'4) Exact Scene #{1 if dropoff_sec <= 5 else (2 if dropoff_sec <= 15 else 4)} rewrite at second {dropoff_sec}, '
+                    f'5) A permanent structural pacing rule for future videos.\n'
                     f'Return valid JSON only: {{"new_title":"...","new_description":"...","presenter_hook_fix_ar":"...","scene_rewrite_ar":"...","extracted_lesson_ar":"..."}}'
                     if is_en else
                     f'أنت المخرج الجراحي الذكي ومحرك التعلم المستمر لقناة «{ch.get("name")}».\n'
-                    f'الفيديو رقم {vid_id} توقف عن التوسع عند {views_now} مشاهدة (المدة: {length_sec:.0f} ثانية).\n'
-                    f'تحليل الاحتفاظ كشف خروج المشاهدين عند الثانية {dropoff_sec} ({scene_targeted}). السبب: {dropoff_reason}\n'
+                    f'الفيديو رقم {vid_id} توقف عن التوسع عند {views_now} مشاهدة بعد مرور أكثر من 18 ساعة على نشره (المدة: {length_sec:.0f} ثانية).\n'
+                    f'عنوان القصة الأصلي: «{first_line}»\n'
                     f'الوصف الحالي: «{desc[:220]}»\n'
+                    f'تحليل الاحتفاظ كشف خروج المشاهدين عند الثانية {dropoff_sec} ({scene_targeted}). السبب: {dropoff_reason}\n'
+                    f'⚠️ شرط دستوري صارم: حافظ بنسبة 100% على نفس قصة وموضوع الفيديو الأصلي («{first_line}») واكتب بالعامية المصرية الصافية 100% (ممنوع الفصحى نهائياً مثل الذي/التي/لماذا/كيف/هذا/هذه).\n'
                     f'المطلوب JSON صالح فقط يحتوي على:\n'
-                    f'1) "new_title": عنوان فيروسي جديد وقوي جداً (50-65 حرفاً).\n'
-                    f'2) "new_description": وصف SEO محسن يبدأ بالعنوان الجديد.\n'
-                    f'3) "presenter_hook_fix_ar": تعديل جملة وأداء المقدم في أول 4 ثوانٍ لجذب المشاهد فوراً.\n'
-                    f'4) "scene_rewrite_ar": التعديل الجراحي للمشهد عند الثانية {dropoff_sec} (الكادر البصري + الجملة المنطوقة + سرعة التقطيع) لمنع خروج المشاهد.\n'
-                    f'5) "extracted_lesson_ar": القاعدة التي يتعلمها النظام من هذا التعديل ليطبقها في كل الفيديوهات القادمة.\n'
+                    f'1) "new_title": عنوان فيروسي أقوى لنفس القصة بالعامية المصرية الصافية (50-65 حرفاً).\n'
+                    f'2) "new_description": وصف SEO محسن بالعامية المصرية يبدأ بالعنوان الجديد.\n'
+                    f'3) "presenter_hook_fix_ar": تعديل جملة وأداء المقدم في أول 4 ثوانٍ بالعامية المصرية.\n'
+                    f'4) "scene_rewrite_ar": التعديل الجراحي للمشهد عند الثانية {dropoff_sec}.\n'
+                    f'5) "extracted_lesson_ar": قاعدة إخراجية عامة بالعامية المصرية يتعلمها النظام لتطبيقها في الحلقات القادمة.\n'
                     f'أخرج JSON فقط: {{"new_title":"...","new_description":"...","presenter_hook_fix_ar":"...","scene_rewrite_ar":"...","extracted_lesson_ar":"..."}}'
                 )
 
@@ -344,6 +361,28 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                     scene_fix = (parsed.get("scene_rewrite_ar") or f"تعديل المشهد عند الثانية {dropoff_sec} بلقطة مقربة وتبديل بصري كل 3 ثوانٍ").strip()
                     lesson_ar = (parsed.get("extracted_lesson_ar") or f"منع خروج المشاهد عند الثانية {dropoff_sec} عبر {scene_fix}").strip()
 
+                    if not is_en:
+                        try:
+                            from story_brain import _enforce_pure_egyptian_colloquial
+                            new_t = _enforce_pure_egyptian_colloquial(new_t)
+                            new_d = _enforce_pure_egyptian_colloquial(new_d)
+                            pres_fix = _enforce_pure_egyptian_colloquial(pres_fix)
+                            scene_fix = _enforce_pure_egyptian_colloquial(scene_fix)
+                            lesson_ar = _enforce_pure_egyptian_colloquial(lesson_ar)
+                        except Exception:
+                            pass
+
+                    # إذا كان هناك عنوان وصورة مصغرة بديلة معتمدة مسبقاً في مجلس التحكيم (Variant B / Variant C)، نفضل استخدامها
+                    rotated_thumb_path = None
+                    try:
+                        from packaging_council import rotate_underperforming_packaging
+                        rot = rotate_underperforming_packaging(channel_id=str(ch.get("id", "")), video_id=vid_id)
+                        if rot and rot.get("new_title"):
+                            new_t = str(rot["new_title"]).strip()
+                            rotated_thumb_path = rot.get("new_thumbnail_path")
+                    except Exception:
+                        pass
+
                     if new_t and new_t != first_line:
                         full_desc = f"{new_t}\n\n{new_d}" if not new_d.startswith(new_t) else new_d
                         up_r = requests.post(
@@ -352,6 +391,12 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                             timeout=10
                         )
                         platform_ok = (up_r.status_code == 200)
+                        if rotated_thumb_path and Path(rotated_thumb_path).exists():
+                            try:
+                                from facebook_direct_publisher import upload_facebook_video_thumbnail
+                                upload_facebook_video_thumbnail(vid_id, Path(rotated_thumb_path), fb_tok)
+                            except Exception:
+                                pass
 
                         # تسجيل التعديل الجراحي للمشاهد والمقدم في طابور المونتاج وفي ذاكرة التعلم المستمر
                         intervention_entry = {
@@ -375,6 +420,7 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                         }
                         history.insert(0, intervention_entry)
                         memory["total_interventions_count"] = int(memory.get("total_interventions_count", 3)) + 1
+                        memory.setdefault("channel_specific_rules", {}).setdefault(str(ch.get("id", "")), []).append(lesson_ar)
 
                         # إضافة القاعدة الجديدة مباشرة إلى قواعد التعلم المستمر لتستفيد منها الحلقات القادمة فوراً
                         memory.setdefault("learned_winning_rules", []).insert(0, {

@@ -384,69 +384,66 @@ def build_cinema_audio_mix(
     scenes: List[Dict[str, Any]],
     out_mixed_audio: Path
 ) -> Path:
+    """
+    المكساج الصوتي النقي V15.1 (بدون tension_drone.wav نهائياً):
+    يدمج مؤثر فولي قصير غير متكرر (1.8 ثانية فقط) بفلتر lowpass=f=850,afftdn=nf=-28 مع صوت بشري نقي 100%.
+    """
     speech_path = Path(speech_path)
     out_mixed_audio = Path(out_mixed_audio)
-    drone_p = SFX_DIR / "tension_drone.wav"
-
-    inputs = ["-i", str(speech_path)]
-    filter_complex = [
-        "[0:a]highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,"
-        "acompressor=threshold=-16dB:ratio=2.6:attack=6:release=100:makeup=3.0dB,volume=1.68[speech]"
-    ]
-    mix_sources = ["[speech]"]
-    curr_idx = 1
-
-    if drone_p.exists():
-        inputs.extend(["-stream_loop", "-1", "-i", str(drone_p)])
-        filter_complex.append(f"[{curr_idx}:a]volume=0.05,lowpass=f=2400[{curr_idx}_d]")
-        mix_sources.append(f"[{curr_idx}_d]")
-        curr_idx += 1
+    from render_v10_master_shorts import resolve_sfx_file
 
     timings = _resolve_scene_timings(scenes, total_dur)
-    used_sfx = set()
+    work_dir = out_mixed_audio.parent
+    sfx_seg_files = []
     for s_idx, sc in enumerate(scenes):
-        explicit_sfx = (sc.get("foley_sfx") or "").strip()
-        sfx_p = None
-        if explicit_sfx.endswith(".mp3") and (PRO_SFX_DIR / explicit_sfx).exists():
-            sfx_p = PRO_SFX_DIR / explicit_sfx
+        dur = float(timings[s_idx]["dur"])
+        sfx_tag = (sc.get("foley_sfx") or sc.get("literal_sfx") or "ancient_reverb").strip()
+        sfx_file = resolve_sfx_file(sfx_tag)
+        seg_sfx = work_dir / f"_cmix_sfx_{s_idx:02d}.mp3"
+        active_sfx_len = min(dur, 1.8)
+        fade_out_st = max(0.25, active_sfx_len - 0.75)
+        if os.path.exists(sfx_file):
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-i", str(sfx_file), "-t", f"{active_sfx_len:.3f}",
+                "-af", (
+                    f"aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
+                    f"highpass=f=45,lowpass=f=850,afftdn=nf=-28,"
+                    f"afade=t=in:st=0:d=0.10,afade=t=out:st={fade_out_st:.2f}:d=0.75,"
+                    f"apad=whole_dur={dur:.3f},volume=0.12"
+                ),
+                "-c:a", "libmp3lame", "-b:a", "192k", str(seg_sfx)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            cue = f"{explicit_sfx} {sc.get('dialogue', '')} {sc.get('visual_prompt', '')}"
-            sfx_p = _select_unique_pro_sfx(cue, used_sfx, s_idx)
-        if sfx_p and sfx_p.exists():
-            start_sec = timings[s_idx]["start"]
-            sc_dur = timings[s_idx]["dur"]
-            sfx_len = min(4.2, max(2.2, sc_dur * 0.78))
-            fade_out_st = max(0.4, sfx_len - 0.85)
-            delay_ms = max(40, int((start_sec + 0.06) * 1000))
-            vol = min(0.28, float(sc.get("sfx_vol", 0.24)))
-            inputs.extend(["-i", str(sfx_p)])
-            lbl = f"sfx_{curr_idx}"
-            filter_complex.append(
-                f"[{curr_idx}:a]atrim=0:{sfx_len:.2f},asetpts=PTS-STARTPTS,"
-                "equalizer=f=2200:t=q:w=1.0:g=-6.0,"
-                f"afade=t=in:st=0:d=0.10,afade=t=out:st={fade_out_st:.2f}:d=0.80,"
-                f"adelay={delay_ms}|{delay_ms},volume={vol:.2f}[{lbl}]"
-            )
-            mix_sources.append(f"[{lbl}]")
-            curr_idx += 1
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                "-t", f"{dur:.3f}", "-c:a", "libmp3lame", "-b:a", "192k", str(seg_sfx)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sfx_seg_files.append(seg_sfx)
 
-    num_inputs = len(mix_sources)
-    filter_complex.append(
-        f"{''.join(mix_sources)}amix=inputs={num_inputs}:duration=first:dropout_transition=0:normalize=0,"
-        f"alimiter=limit=0.95:attack=5:release=50[aout]"
+    sfx_concat_txt = work_dir / "_cmix_sfx_concat.txt"
+    with open(sfx_concat_txt, "w", encoding="utf-8") as f:
+        for p in sfx_seg_files:
+            f.write(f"file '{p.resolve()}'\n")
+    sfx_timeline = work_dir / "_cmix_sfx_timeline.mp3"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(sfx_concat_txt),
+        "-c", "copy", str(sfx_timeline)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    fc_audio = (
+        "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
+        "highpass=f=75,afftdn=nf=-28,equalizer=f=3000:t=q:w=1.2:g=2.4,"
+        "acompressor=threshold=-16dB:ratio=2.4:attack=8:release=120:makeup=2.2dB,volume=1.55[voice];"
+        "[1:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.08[sfx];"
+        "[voice][sfx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+        "alimiter=limit=0.96[aout]"
     )
-
-    cmd = [
-        FFMPEG_BIN, "-y",
-        *inputs,
-        "-filter_complex", ";".join(filter_complex),
-        "-map", "[aout]",
-        "-c:a", "libmp3lame", "-b:a", "256k",
-        str(out_mixed_audio)
-    ]
-
     try:
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(speech_path), "-i", str(sfx_timeline),
+            "-filter_complex", fc_audio, "-map", "[aout]",
+            "-c:a", "libmp3lame", "-b:a", "256k", str(out_mixed_audio)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return out_mixed_audio
     except Exception as e:
         print(f"[!] Audio mix error: {e}, falling back to speech")
@@ -501,7 +498,7 @@ def render_v14_glassmorphic_master_reel(
         pts_factor = sc_dur / raw_v_dur
         vf = (
             f"setpts={pts_factor:.4f}*PTS,"
-            "scale=1160:2060:force_original_aspect_ratio=increase:flags=lanczos,"
+            "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1080:1920,"
             "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
             "unsharp=5:5:0.85:5:5:0.0,"
@@ -521,23 +518,39 @@ def render_v14_glassmorphic_master_reel(
         chunk_size = 4
         chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)] or [["..."]]
         total_words = max(1, len(words))
-        sec_per_word = sc_dur / total_words
+        word_timings = sc.get("word_timings") or []
+
+        # إذا لم تتوفر توقيتات Whisper الكاملة، استخدم توزيع وزن الحروف والوقفات الطبيعية
+        if len(word_timings) != len(words):
+            char_weights = [max(2.0, len(re.sub(r"[^\w\u0600-\u06FF]", "", w)) + (1.8 if any(p in w for p in ("،", ".", "!", "؟", "..")) else 0.0)) for w in words] or [1.0]
+            sum_cw = sum(char_weights)
+            word_timings = []
+            acc_t = 0.0
+            for cw in char_weights:
+                wd = sc_dur * (cw / sum_cw)
+                word_timings.append([round(acc_t, 3), round(acc_t + wd, 3)])
+                acc_t += wd
 
         inputs = ["-i", str(base_clip)]
         filter_steps = []
         last_v = "0:v"
         ov_counter = 1
-        cur_t = 0.0
+        global_w_idx = 0
 
         for c_idx, chunk in enumerate(chunks):
             for w_idx in range(len(chunk)):
                 png_path = ov_dir / f"sc{idx:02d}_c{c_idx:02d}_w{w_idx:02d}.png"
                 build_karaoke_png(chunk, w_idx, hook_badge, accent, str(png_path), speaker_label)
-                t_start = cur_t
-                t_end = cur_t + sec_per_word
+                if global_w_idx < len(word_timings):
+                    t_start = float(word_timings[global_w_idx][0])
+                    t_end = float(word_timings[global_w_idx][1])
+                else:
+                    sec_per_word = sc_dur / total_words
+                    t_start = global_w_idx * sec_per_word
+                    t_end = t_start + sec_per_word
                 if c_idx == len(chunks) - 1 and w_idx == len(chunk) - 1:
                     t_end = sc_dur + 0.05
-                cur_t = t_end
+                global_w_idx += 1
 
                 inputs.extend(["-i", str(png_path)])
                 next_v = f"v{ov_counter}"
@@ -547,7 +560,7 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
-        # حفظ غلاف الصورة المصغرة العمودية كملف مستقل (cover_9x16_*.png) لرفعه عبر API المنصة بدون تشويه كادر المشهد الأول أو إضافة شاشة نهاية في الشورتس
+        # حفظ غلاف الصورة المصغرة العمودية كملف مستقل (cover_9x16_*.png) بدون وميض ثابت على الفيديو
         if idx == 0:
             first_frame_jpg = ov_dir / "sc00_frame0.jpg"
             cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
@@ -571,7 +584,7 @@ def render_v14_glassmorphic_master_reel(
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-                "-maxrate", "3500k", "-bufsize", "7000k",
+                "-maxrate", "2500k", "-bufsize", "5000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]
@@ -590,65 +603,67 @@ def render_v14_glassmorphic_master_reel(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     vid_dur = get_audio_duration(visual_master)
 
-    # بناء المكساج الصوتي السينمائي المطابق 100% لفيديوهات المعاينة V10.1 (render_v10_master_shorts.py -> build_channel_audio_mix)
+    # المكساج الصوتي السينمائي النقي V15.1 (بدون tension_drone.wav وبدون أي تشويش خلفية مستمر):
+    # مؤثر فولي قصير غير متكرر (1.8 ثانية فقط) بفلتر lowpass=f=850,afftdn=nf=-28 وصوت بشري نقي 100%
     from render_v10_master_shorts import resolve_sfx_file
-    drone_path = SFX_DIR / "tension_drone.wav"
-    inputs_aud = ["-i", str(audio_path)]
-    filter_parts = [
-        "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=1.05[v0]"
-    ]
-    mix_labels = ["[v0]"]
-    in_idx = 1
-
-    if drone_path.exists():
-        inputs_aud.extend(["-stream_loop", "-1", "-i", str(drone_path)])
-        filter_parts.append(
-            f"[{in_idx}:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
-            f"atrim=0:{vid_dur:.3f},afade=t=in:st=0:d=0.8,afade=t=out:st={max(0.5, vid_dur-1.5):.3f}:d=1.5,volume=0.09[bgm]"
-        )
-        mix_labels.append("[bgm]")
-        in_idx += 1
-
-    cur_start_s = 0.0
+    sfx_seg_files = []
     for idx, sc in enumerate(scenes):
         dur = float(timings[idx]["dur"]) if idx < len(timings) else (vid_dur / max(1, len(scenes)))
-        st_sec = float(sc.get("start_sec", cur_start_s))
-        cur_start_s += dur
         sfx_tag = (sc.get("foley_sfx") or sc.get("literal_sfx") or "ancient_reverb").strip()
         sfx_file = resolve_sfx_file(sfx_tag)
+        seg_sfx = work_dir / f"v14_sfx_seg_{idx:02d}.mp3"
+        active_sfx_len = min(dur, 1.8)
+        fade_out_st = max(0.25, active_sfx_len - 0.75)
         if os.path.exists(sfx_file):
-            delay_ms = int(st_sec * 1000)
-            sc_sfx_dur = min(3.0, dur)
-            inputs_aud.extend(["-i", str(sfx_file)])
-            lbl = f"sfx{idx}"
-            filter_parts.append(
-                f"[{in_idx}:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
-                f"atrim=0:{sc_sfx_dur:.2f},afade=t=in:st=0:d=0.10,afade=t=out:st={max(0.2, sc_sfx_dur-0.5):.2f}:d=0.50,"
-                f"volume=0.20,adelay={delay_ms}|{delay_ms}[{lbl}]"
-            )
-            mix_labels.append(f"[{lbl}]")
-            in_idx += 1
+            subprocess.run([
+                FFMPEG_BIN, "-y",
+                "-i", str(sfx_file),
+                "-t", f"{active_sfx_len:.3f}",
+                "-af", (
+                    f"aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
+                    f"highpass=f=45,lowpass=f=850,afftdn=nf=-28,"
+                    f"afade=t=in:st=0:d=0.10,afade=t=out:st={fade_out_st:.2f}:d=0.75,"
+                    f"apad=whole_dur={dur:.3f},volume=0.12"
+                ),
+                "-c:a", "libmp3lame", "-b:a", "192k",
+                str(seg_sfx)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                "-t", f"{dur:.3f}", "-c:a", "libmp3lame", "-b:a", "192k", str(seg_sfx)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sfx_seg_files.append(seg_sfx)
 
-    amix_str = (
-        "".join(mix_labels)
-        + f"amix=inputs={len(mix_labels)}:duration=first:dropout_transition=0:normalize=0,"
-        + "alimiter=limit=0.96[aout]"
-    )
-    fc_audio = ";".join(filter_parts + [amix_str])
+    sfx_concat_txt = work_dir / "v14_sfx_concat.txt"
+    with open(sfx_concat_txt, "w", encoding="utf-8") as f:
+        for p in sfx_seg_files:
+            f.write(f"file '{p.resolve()}'\n")
+    sfx_timeline = work_dir / "v14_sfx_timeline.mp3"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(sfx_concat_txt),
+        "-c", "copy", str(sfx_timeline)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     master_audio = work_dir / "v14_master_audio.mp3"
-    subprocess.run(
-        [FFMPEG_BIN, "-y", "-threads", "2"]
-        + inputs_aud
-        + [
-            "-filter_complex", fc_audio,
-            "-map", "[aout]",
-            "-t", f"{vid_dur:.3f}",
-            "-c:a", "libmp3lame", "-b:a", "192k",
-            str(master_audio)
-        ],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    fc_audio = (
+        "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
+        "highpass=f=75,afftdn=nf=-28,equalizer=f=3000:t=q:w=1.2:g=2.4,"
+        "acompressor=threshold=-16dB:ratio=2.4:attack=8:release=120:makeup=2.2dB,volume=1.55[voice];"
+        "[1:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.08[sfx];"
+        "[voice][sfx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+        "alimiter=limit=0.96[aout]"
     )
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-threads", "2",
+        "-i", str(audio_path),
+        "-i", str(sfx_timeline),
+        "-filter_complex", fc_audio,
+        "-map", "[aout]",
+        "-t", f"{vid_dur:.3f}",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        str(master_audio)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     subprocess.run([
         FFMPEG_BIN, "-y",
@@ -940,7 +955,7 @@ def render_horizontal_documentary(
         pts_factor = sc_dur / raw_v_dur
         vf = (
             f"setpts={pts_factor:.4f}*PTS,"
-            "scale=2060:1160:force_original_aspect_ratio=increase:flags=lanczos,"
+            "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
             "crop=1920:1080,"
             "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
             "unsharp=5:5:0.85:5:5:0.0,"
@@ -1023,8 +1038,8 @@ def render_horizontal_documentary(
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-                "-maxrate", "3500k", "-bufsize", "7000k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                "-maxrate", "8500k", "-bufsize", "16000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]
@@ -1043,63 +1058,8 @@ def render_horizontal_documentary(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     vid_dur = get_audio_duration(visual_master)
 
-    drone_path = SFX_DIR / "tension_drone.wav"
-    inputs_aud = ["-i", str(audio_path)]
-    filter_parts = [
-        "[0:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,volume=1.05[v0]"
-    ]
-    mix_labels = ["[v0]"]
-    in_idx = 1
-
-    if drone_path.exists():
-        inputs_aud.extend(["-stream_loop", "-1", "-i", str(drone_path)])
-        filter_parts.append(
-            f"[{in_idx}:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
-            f"atrim=0:{vid_dur:.3f},afade=t=in:st=0:d=0.8,afade=t=out:st={max(0.5, vid_dur-1.5):.3f}:d=1.5,volume=0.09[bgm]"
-        )
-        mix_labels.append("[bgm]")
-        in_idx += 1
-
-    cur_start_s = 0.0
-    for idx, sc in enumerate(scenes):
-        dur = float(timings[idx]["dur"]) if idx < len(timings) else (vid_dur / max(1, len(scenes)))
-        st_sec = float(sc.get("start_sec", cur_start_s))
-        cur_start_s += dur
-        sfx_tag = (sc.get("foley_sfx") or sc.get("literal_sfx") or "ancient_reverb").strip()
-        sfx_file = resolve_sfx_file(sfx_tag)
-        if os.path.exists(sfx_file):
-            delay_ms = int(st_sec * 1000)
-            sc_sfx_dur = min(3.5, dur)
-            inputs_aud.extend(["-i", str(sfx_file)])
-            lbl = f"sfx{idx}"
-            filter_parts.append(
-                f"[{in_idx}:a]aresample=44100,aformat=sample_rates=44100:channel_layouts=stereo,"
-                f"atrim=0:{sc_sfx_dur:.2f},afade=t=in:st=0:d=0.10,afade=t=out:st={max(0.2, sc_sfx_dur-0.5):.2f}:d=0.50,"
-                f"volume=0.20,adelay={delay_ms}|{delay_ms}[{lbl}]"
-            )
-            mix_labels.append(f"[{lbl}]")
-            in_idx += 1
-
-    amix_str = (
-        "".join(mix_labels)
-        + f"amix=inputs={len(mix_labels)}:duration=first:dropout_transition=0:normalize=0,"
-        + "alimiter=limit=0.96[aout]"
-    )
-    fc_audio = ";".join(filter_parts + [amix_str])
-
     master_audio = work_dir / "v14_hmaster_audio.mp3"
-    subprocess.run(
-        [FFMPEG_BIN, "-y", "-threads", "2"]
-        + inputs_aud
-        + [
-            "-filter_complex", fc_audio,
-            "-map", "[aout]",
-            "-t", f"{vid_dur:.3f}",
-            "-c:a", "libmp3lame", "-b:a", "192k",
-            str(master_audio)
-        ],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-    )
+    build_cinema_audio_mix(Path(audio_path), vid_dur, scenes, master_audio)
 
     subprocess.run([
         FFMPEG_BIN, "-y",

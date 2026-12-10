@@ -149,9 +149,30 @@ def publish_empire_content_direct(
         return results
 
     # =========================================================
-    # النشر الحي المباشر (عند إلغاء التجميد)
+    # النشر الحي المباشر (عند إلغاء التجميد) + حماية منع ازدواج الجدولة لنفس اليوم
     # =========================================================
     import re
+    import requests
+    try:
+        fb_token_chk = get_fb_token_for_channel(channel_info)
+        page_id_chk = str(channel_info.get("page_id", "")).strip()
+        if not is_long_video and fb_token_chk and page_id_chk:
+            r_chk = requests.get(
+                f"https://graph.facebook.com/v21.0/{page_id_chk}/scheduled_posts",
+                params={"fields": "id,scheduled_publish_time", "access_token": fb_token_chk},
+                timeout=10,
+            )
+            if r_chk.status_code == 200:
+                sched_items = r_chk.json().get("data") or []
+                for item in sched_items:
+                    spt = int(item.get("scheduled_publish_time") or 0)
+                    if spt and abs(spt - int(scheduled_unix_ts or 0)) < 6 * 3600:
+                        print(f"[✓] Channel {channel_info.get('name')} already has a scheduled post ({item.get('id')}) for this prime-time window; skipping duplicate upload.")
+                        results["platforms"]["facebook"] = {"status": "already_scheduled", "post_id": item.get("id")}
+                        return results
+    except Exception:
+        pass
+
     yt_watch_url = None
 
     # 1. يوتيوب المباشر أولاً (للحصول على رابط المشاهدة ووضعه في أول تعليق على فيسبوك للزوج السادس والسابع)
