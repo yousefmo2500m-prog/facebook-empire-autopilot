@@ -20,22 +20,22 @@
       "created_at": "2026-12-09T19:54:47Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "voynich_manuscript_unbreakable_cipher",
-      "title": "مخطوطة فوينيتش.. نباتات مش من كوكبنا جوه خزنة مقفولة",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "old_mill_well_voice_at_midnight",
+      "title": "الساقية المهجورة.. صوت بيطلع من البير بينادي الأسماء!",
       "core_entities": [
-        "مخطوطه",
-        "فوينيتش",
-        "نباتات",
-        "كوكبنا",
-        "خزنه",
-        "مقفوله",
-        "مخطوطه",
-        "فوينيتش"
+        "الساقيه",
+        "المهجوره",
+        "بيطلع",
+        "البير",
+        "بينادي",
+        "الاسماء",
+        "الساقيه",
+        "المهجوره"
       ],
-      "fingerprint": "05941a3498ba8ba7",
-      "created_at": "2026-12-10T02:01:48Z"
+      "fingerprint": "51251f34494da7b9",
+      "created_at": "2026-12-10T02:01:49Z"
     }
   ]
 }

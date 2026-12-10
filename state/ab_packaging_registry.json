@@ -1,87 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796868621,
-      "channel_id": "fb_ch9_classified_files_en",
-      "channel_name": "Classified Files",
-      "channel_slug": "ch11_classified_files_en",
+      "timestamp": 1796868640,
+      "channel_id": "fb_ch7_between_worlds_en",
+      "channel_name": "Between Worlds",
+      "channel_slug": "ch9_between_worlds_en",
       "youtube_video_id": null,
-      "active_variant": "A",
+      "active_variant": "C",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [ظهور كادر المخطوطة الغريبة مع جملة: المخطوطة دي فيها نباتات مش موجودة على كوكب الأرض!] | المرحلة 2 (5-18ث): [شرح تفاصيل الخزنة في جامعة ييل وكيف فشل أكبر علماء التشفير في فك رموزها منذ عقود] | المرحلة 3 (18-30ث): [رمي قنبلة: والأخطر إن أجهزة المخابرات لقت فيها خريطة لمكان مكنش حد يعرفه قبل كدة!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساقية المهجورة ليلاً مع صوت طفل ينادي] | المرحلة 2 (5-18ث): [شرح قصة الصوت اللي بيطلع من البير الناشف وبيكرر اسم ابن الغفير بالذات] | المرحلة 3 (18-30ث): [مفاجأة إن الساقية دي مفيش حد قرب منها من ٥٠ سنة والناس سمعت صوت عضم بيتكسر جوه]",
       "candidates": [
         {
+          "variant_id": "C",
+          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
+          "thumb_text_3words": "VOICE FROM WELL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 72.77,
+          "combined_score": 94.4,
+          "weakness_fixed": "العنوان يفتقر لعنصر الخطر المباشر، تم تعديله ليركز على الرعب."
+        },
+        {
           "variant_id": "A",
-          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
-          "thumb_text_3words": "ALIEN PLANTS FOUND",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 75.89,
-          "combined_score": 96.8,
-          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم تعديله ليكون أكثر مباشرة مع التركيز على عنصر الصدمة."
+          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
+          "thumb_text_3words": "VOICE FROM WELL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 47.71,
+          "combined_score": 91.7,
+          "weakness_fixed": "العنوان كان طويلاً وغير محدد، تم تقصيره ووضع الكلمة المفتاحية في البداية لزيادة الفضول."
         },
         {
           "variant_id": "B",
-          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
-          "thumb_text_3words": "ALIEN PLANTS FOUND",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 93.35,
-          "combined_score": 95.2,
-          "weakness_fixed": "السؤال تقليدي جداً، تم تحويله ليركز على السر المخبأ بدلاً من مجرد التساؤل عن الجامعة."
-        },
-        {
-          "variant_id": "C",
-          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
-          "thumb_text_3words": "ALIEN PLANTS FOUND",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 62.48,
-          "combined_score": 91.8,
-          "weakness_fixed": "كلمة وثائق مسربة قد توحي بالتزييف، تم تعديلها للتركيز على محتوى المخطوطة الصادم."
+          "title": "The Abandoned Waterwheel: A Voice From The Well Calls Your Name",
+          "thumb_text_3words": "VOICE FROM WELL",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch7_between_worlds_en_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 50.91,
+          "combined_score": 90.1,
+          "weakness_fixed": "استخدام كلمة 'لماذا' بالفصحى، تم استبدالها بتركيبة عامية أكثر حدة."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796868465,
-      "channel_id": "fb_ch4_classified_files",
-      "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
-      "channel_slug": "ch4_malafat_serriya",
+      "timestamp": 1796868488,
+      "channel_id": "fb_ch2_between_worlds",
+      "channel_name": "بَـيـن الـعَـوالِـم",
+      "channel_slug": "ch2_bayn_alawalim",
       "youtube_video_id": null,
-      "active_variant": "A",
+      "active_variant": "C",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [ظهور كادر المخطوطة الغريبة مع جملة: المخطوطة دي فيها نباتات مش موجودة على كوكب الأرض!] | المرحلة 2 (5-18ث): [شرح تفاصيل الخزنة في جامعة ييل وكيف فشل أكبر علماء التشفير في فك رموزها منذ عقود] | المرحلة 3 (18-30ث): [رمي قنبلة: والأخطر إن أجهزة المخابرات لقت فيها خريطة لمكان مكنش حد يعرفه قبل كدة!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الساقية المهجورة ليلاً مع صوت طفل ينادي] | المرحلة 2 (5-18ث): [شرح قصة الصوت اللي بيطلع من البير الناشف وبيكرر اسم ابن الغفير بالذات] | المرحلة 3 (18-30ث): [مفاجأة إن الساقية دي مفيش حد قرب منها من ٥٠ سنة والناس سمعت صوت عضم بيتكسر جوه]",
       "candidates": [
         {
-          "variant_id": "A",
-          "title": "مخطوطة فوينيتش.. نباتات مش من كوكبنا جوه خزنة مقفولة",
-          "thumb_text_3words": "نباتات مش أرضية!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 74.43,
-          "combined_score": 96.8,
-          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم تعديله ليكون أكثر مباشرة مع التركيز على عنصر الصدمة."
+          "variant_id": "C",
+          "title": "سر الساقية اللي بتنادي على العيال في النجع بالليل!",
+          "thumb_text_3words": "سر الساقية المرعب!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 70.03,
+          "combined_score": 93.9,
+          "weakness_fixed": "العنوان يفتقر لعنصر الخطر المباشر، تم تعديله ليركز على الرعب."
         },
         {
           "variant_id": "B",
-          "title": "مخطوطة فوينيتش.. سر الخزنة اللي ييل مخبياه عن العالم",
-          "thumb_text_3words": "سر الخزنة الممنوع",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 93.57,
-          "combined_score": 95.2,
-          "weakness_fixed": "السؤال تقليدي جداً، تم تحويله ليركز على السر المخبأ بدلاً من مجرد التساؤل عن الجامعة."
+          "title": "ليه الساقية القديمة بتنادي على عيال النجع كل ليلة؟",
+          "thumb_text_3words": "بتنادي عليهم ليه؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 54.52,
+          "combined_score": 91.1,
+          "weakness_fixed": "استخدام كلمة 'لماذا' بالفصحى، تم استبدالها بتركيبة عامية أكثر حدة."
         },
         {
-          "variant_id": "C",
-          "title": "مخطوطة فوينيتش.. رسومات كائنات مش موجودة على الأرض",
-          "thumb_text_3words": "خريطة مش أرضية",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_C.jpg",
-          "judge_score": 93,
-          "pixel_contrast_std": 84.15,
-          "combined_score": 94.4,
-          "weakness_fixed": "كلمة وثائق مسربة قد توحي بالتزييف، تم تعديلها للتركيز على محتوى المخطوطة الصادم."
+          "variant_id": "A",
+          "title": "الساقية المهجورة.. صوت بيطلع من البير بينادي الأسماء!",
+          "thumb_text_3words": "صوت من البير!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch2_between_worlds_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 44.72,
+          "combined_score": 90.8,
+          "weakness_fixed": "العنوان كان طويلاً وغير محدد، تم تقصيره ووضع الكلمة المفتاحية في البداية لزيادة الفضول."
         }
       ],
       "performance_log": {}
