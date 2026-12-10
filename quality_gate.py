@@ -57,8 +57,19 @@ CHANNEL_CAST = {
     "doc":        ["narrator", "narrator", "hero", "narrator", "hero", "narrator",
                    "female_lead", "narrator", "hero", "narrator"],
 }
+# جذور لا كلمات كاملة: "vanish" يجب أن تلتقط vanished/vanishing/vanish
+EN_THREAT = [r"vanish\w*", r"disappear\w*", r"died", r"dead", r"killed?", r"lost", r"missing",
+             r"buried?", r"seal(ed|s)?", r"forbidden", r"warning", r"secret\w*", r"myster\w*",
+             r"lock(ed|s)?", r"sank", r"sunk", r"erased?", r"gone", r"never"]
+EN_CURIOSITY = ["why", "how", "who", "what", "where", "when", "nobody", "no one", "never"]
+EN_PLACE = r"(Egypt|Cairo|Alexandria|Luxor|Aswan|Sinai|Nile|desert|village|city|street|station|temple|museum|archive)"
+
 EN_CAST = ["narrator", "narrator", "hero", "narrator", "elder", "narrator",
            "female_lead", "narrator", "entity", "narrator"]
+
+PLACES_RE = (r"(الصعيد|القاهرة|الاسكندرية|الإسكندرية|اسكندرية|أسوان|اسوان|الاقصر|الأقصر|"
+             r"سوهاج|المنيا|سيناء|الفيوم|الواحات|البحر الأحمر|المحلة|طنطا|دمنهور|بورسعيد|"
+             r"السويس|إسنا|اسنا|دير مواس|ملوي|المتحف المصري)")
 
 STATE_DIR = Path(__file__).resolve().parent / "state"
 
@@ -89,9 +100,20 @@ def score_hook(hook: str) -> Dict[str, Any]:
         spec += 20
     if re.search(r"(قرية|مدينة|شارع|محطة|قطر|صعيد|مصر|القاهرة|الإسكندرية)", h):
         spec += 25
+    if re.search(r"[A-Za-z]{3,}", h):  # نص إنجليزي → مقياس إنجليزي
+        spec = 0
+        if re.search(r"\b(1[89]\d\d|20\d\d)\b|\b\d{2,}\b", h):
+            spec += 55
+        if len(re.findall(r"\b[A-Za-z]{4,}\b", h)) >= 2:
+            spec += 25
+        if re.search(EN_PLACE, h):
+            spec += 25
+        spec = min(100, spec)
     spec = min(100, spec)
 
     stakes = 0
+    if re.search(r"\b(" + "|".join(EN_THREAT) + r")\b", h, re.I):
+        stakes += 70
     if any(x in h for x in THREAT):
         stakes += 70
     if re.search(r"(ومحدش|ولا حد|مفيش|لسه|لحد)", h):
@@ -99,6 +121,8 @@ def score_hook(hook: str) -> Dict[str, Any]:
     stakes = min(100, stakes)
 
     cur = 0
+    if re.search(r"\b(" + "|".join(EN_CURIOSITY) + r")\b", h, re.I):
+        cur += 70
     if re.search(r"(ليه|إزاي|ازاي|ومين|مين|فين|إمتى|امتى|ايه|إيه)", h):
         cur += 70
     if any(x in h for x in CURIOSITY):
@@ -111,6 +135,8 @@ def score_hook(hook: str) -> Dict[str, Any]:
 
     brev = 95 if n <= 6 else 100 if n <= 10 else 75 if n <= 14 else max(0, 100 - (n - 14) * 8)
     addr = 0
+    if re.search(r"\b(you|your|imagine|look|listen|if you)\b", h, re.I):
+        addr += 70
     if re.search(r"(إنت|انت|عندك|بتاعك|شوف|تخيل|لو سمعت|لو شفت)", h):
         addr += 70
     addr = min(100, addr)
@@ -178,7 +204,7 @@ def _facts(text: str) -> Dict[str, str]:
     """يستخرج أقوى حقيقة من نص القصة لإعادة بناء الهوك بدون اختلاق."""
     nums = re.findall(r"[٠-٩0-9]{2,4}", text)
     place = ""
-    m = re.search(r"(الصعيد|القاهرة|الإسكندرية|أسوان|الأقصر|سوهاج|المنيا|سيناء|الفيوم|الواحات|البحر الأحمر)", text)
+    m = re.search(PLACES_RE, text)
     if m:
         place = m.group(1)
     year = ""
@@ -188,22 +214,91 @@ def _facts(text: str) -> Dict[str, str]:
     return {"num": nums[0] if nums else "", "place": place, "year": year}
 
 
-def rebuild_hook(story: Dict[str, Any]) -> str:
+def _topic_text(txt: str) -> str:
+    """تنظيف الموضوع بلا شرط الطول — كان الموضوع القصير (كلمتين) يُمحى تماماً
+    فيرجع الهوك قالباً عاماً («الحكاية دي اتقالت بصوت واطي») بدل اسم القصة."""
+    t = clean(txt)
+    for b in FILLER_BANS:
+        t = re.sub(AR_BOUND_L + re.escape(b) + AR_BOUND_R, " ", t)
+    return re.sub(r"\s{2,}", " ", t).strip(" ،.:…؟!")
+
+
+def _rebuild_hook_en(story: Dict[str, Any]) -> str:
+    """قوالب إنجليزية للقنوات EN (كانت تأخذ الهوك العربي حرفياً → نص مختلط)."""
+    body = " ".join(str(s.get("dialogue", "")) for s in story.get("scenes", []))
+    topic = str(story.get("topic") or story.get("hook_title") or "")
+    nums = re.findall(r"\b\d{2,4}\b", body + " " + topic)
+    years = re.findall(r"\b(1[89]\d\d|20\d\d)\b", body + " " + topic)
+    place = ""
+    m = re.search(EN_PLACE, body + " " + topic, re.I)
+    if m:
+        place = m.group(1)
+    drop = {"the", "a", "an", "of", "in", "on", "and", "why", "how", "what", "who", "this",
+            "that", "story", "secret", "mystery", "true"}
+    ws = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", topic) if w.lower() not in drop]
+    core = " ".join(ws[:4]) or "This case"
+    num = nums[0] if nums else ""
+    year = years[0] if years else ""
+    c = [f"{core}… why did nobody come back?",
+         f"{core}… why is it still unexplained?",
+         f"{core}… who locked it?",
+         f"{core}… and nobody ever returned?"]
+    if num:
+        c.insert(0, f"{core}… {num} and nobody could explain it?")
+    if year:
+        c.insert(0, f"{core} in {year}… and nobody came back?")
+    if place:
+        c.insert(0, f"{core} in {place}… why did nobody return?")
+    if year and num and num != year:
+        c.insert(0, f"{core}… {num} in {year} and still unexplained?")
+    scored = sorted(((score_hook(x)["total"], x) for x in c), reverse=True)
+    return scored[0][1]
+
+
+def rebuild_hook(story: Dict[str, Any], lang: str = "ar") -> str:
     """يبني هوكاً من موضوع القصة نفسه (اسم/رقم/مكان/زمن) ويختار الأعلى على المقياس."""
+    if str(lang).lower().startswith("en"):
+        return _rebuild_hook_en(story)
     body = " ".join(_scrub(s.get("dialogue", "")) for s in story.get("scenes", []))
-    topic = _scrub(str(story.get("topic") or story.get("hook_title") or ""))
-    f = _facts(body + " " + topic)
+    topic = _topic_text(str(story.get("topic") or story.get("hook_title") or ""))
+    f = _facts(_topic_text(topic) + " " + body)
+
+    GENERIC = {
+        # كلمات لا تُحدّد شيئاً (كانت تدخل في «الاسم» فتُنتج هوكاً بلا تحديد)
+        "سر", "السر", "لغز", "اللغز", "حقيقة", "الحقيقة", "قصة", "القصة", "حكاية",
+        "محدش", "ولا", "حد", "إزاي", "ازاي", "ايه", "إيه", "ليه", "مين", "فين",
+        "و", "اللي", "التي", "الذي", "عن", "في", "من", "على", "مع", "أن", "ان",
+        "ال", "ده", "دي", "هذا", "هذه", "كان", "كانت", "بسبب", "حول",
+    }
 
     def _core(txt: str, n: int = 4) -> str:
-        drop = {"و", "اللي", "التي", "السر", "محدش", "إزاي", "ايه", "ال"}
-        ws = [w for w in txt.split() if w not in drop]
-        return " ".join(ws[:n]).strip(" ،.")
+        ws = []
+        for w in txt.split():
+            bare = re.sub(r"^ال", "", w).strip("،.:…؟!")
+            if w in GENERIC or bare in GENERIC or len(bare) < 2:
+                continue
+            w2 = w.strip("،.:…؟!")
+            # اسم المكان داخل الاسم يحتاج حرف جر: «القدور النحاس الصعيد» → «القدور النحاس في الصعيد»
+            if ws and re.fullmatch(PLACES_RE, w2):
+                w2 = "في " + w2
+            ws.append(w2)
+            if len(ws) >= n:
+                break
+        tail = {"سنة", "في", "رقم", "من", "عن", "على", "مع", "اللي"}
+        while ws and ws[-1] in tail:
+            ws.pop()
+        return " ".join(ws).strip(" ،.")
 
     core = _core(topic)
+    if not core:  # لا موضوع → اسم من أول جملة في القصة نفسها
+        first = (story.get("scenes") or [{}])[0].get("dialogue", "")
+        core = _core(_topic_text(first), 3)
     place = f["place"]
     year = f["year"]
     num = f["num"]
     cands: List[str] = []
+    if place and place in core:
+        place = ""
     if core and place and num:
         cands.append(f"{core} في {place}… {num} ومحدش رجع؟")
     if core and place:
@@ -215,8 +310,15 @@ def rebuild_hook(story: Dict[str, Any]) -> str:
         cands.append(f"{core}… ليه محدش بيتكلم عنه؟")
         cands.append(f"{core}… الغموض ليه؟")
         cands.append(f"{core}… مين اللي قفله؟")
-    if core and year:
+    if core and year and year in core:
+        cands.insert(0, f"{core}… ومحدش قدر يفسرها؟")
+    if core and year and year not in core:
         cands.append(f"{core} سنة {year}… ليه محدش رجع؟")
+        cands.append(f"{core} سنة {year}… ومحدش رجع؟")
+    if core and num and year and num != year and num not in core:
+        cands.append(f"{core}… {num} سنة {year} ومحدش فسرها؟")
+    if core and year and place:
+        cands.append(f"{core} في {place} سنة {year}… ومحدش رجع؟")
     if not cands:
         cands.append("الحكاية دي اتقالت بصوت واطي… ليه؟")
 
@@ -233,7 +335,20 @@ def rebuild_hook(story: Dict[str, Any]) -> str:
             cands.append(f"{core2}… ليه غرقوا في {place}؟")
     scored = [(score_hook(c)["total"], c) for c in cands if c]
     scored.sort(reverse=True)
-    return scored[0][1] if scored else topic
+    best = scored[0] if scored else (0.0, topic)
+    # أرضية: إذا كان أعلى مرشح < 78 والفيديو يحمل حقيقة (سنة/رقم)، نُقوّي الهوك بمخاطبة المشاهد
+    if best[0] < 78 and core:
+        boost = [c for c in cands if ("تخيل" in c or "شوف" in c)]
+        boost += [f"{core}… تخيّل اللي حصل بعدها؟",
+                  f"{core}… شوف بنفسك اللي حصل؟"]
+        if year:
+            boost.insert(0, f"{core} سنة {year}… تخيّل اللي لقوه؟")
+        if num:
+            boost.insert(0, f"{core}… {num} ومحدش رجع؟")
+        b2 = sorted(((score_hook(c)["total"], c) for c in boost), reverse=True)
+        if b2 and b2[0][0] > best[0]:
+            best = b2[0]
+    return best[1]
 
 
 def cast_for(channel: Dict[str, Any]) -> List[str]:
@@ -270,7 +385,7 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
     hs = score_hook(hook_src)
     report["hook_before"] = hs
     if hs["total"] < 75:
-        rebuilt = rebuild_hook(story)
+        rebuilt = rebuild_hook(story, lang=str(channel.get("lang", "ar")))
         hs2 = score_hook(rebuilt)
         if hs2["total"] > hs["total"]:
             story["hook_title"] = rebuilt
@@ -329,6 +444,8 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
         "G4_cast": len(roles_used) >= 2,
     }
     report["pass"] = all(report["gates"].values())
+    # إعلان صريح بدل تلفيق: الهوك لا يصل 75 لأن القصة نفسها بلا حقيقة (سنة/رقم/اسم مكان)
+    report["needs_facts"] = bool(report["hook_after"]["specificity"] < 50)
 
     try:
         STATE_DIR.mkdir(parents=True, exist_ok=True)
