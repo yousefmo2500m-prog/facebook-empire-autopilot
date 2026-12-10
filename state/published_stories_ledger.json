@@ -162,6 +162,42 @@
       ],
       "fingerprint": "34bcd3f348d2bd09",
       "created_at": "2026-12-10T18:36:10Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "lighthouse_keeper_alexandria_winter_storm",
+      "title": "فنار إسكندرية والرسالة اللي خبتها النوة في إزازة الشمع الأحمر",
+      "core_entities": [
+        "فنار",
+        "اسكندريه",
+        "والرساله",
+        "اللي",
+        "خبتها",
+        "النوه",
+        "ازازه",
+        "الشمع"
+      ],
+      "fingerprint": "81feddbb1b39bbe3",
+      "created_at": "2026-12-10T19:07:19Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "old_post_office_undelivered_letter_1984",
+      "title": "جواب العتبة اللي اتفتح بعد 40 سنة.. إيه اللي جوه الشقة دي؟",
+      "core_entities": [
+        "جواب",
+        "العتبه",
+        "اللي",
+        "اتفتح",
+        "اللي",
+        "الشقه",
+        "جواب",
+        "متسجل"
+      ],
+      "fingerprint": "09d6809d4ea364f1",
+      "created_at": "2026-12-10T19:10:50Z"
     }
   ]
 }
