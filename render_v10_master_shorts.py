@@ -18,6 +18,20 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+
+
+def _has_arabic(text: str) -> bool:
+    """يكشف العربية بما فيها أشكال العرض المشكّلة (U+FE70–U+FEFF).
+
+    كان الفحص القديم `\u0600 <= c <= \u06FF` يفشل بعد `arabic_reshaper` (النص يتحول
+    إلى presentation forms) فتُرسم الجُمل العربية من اليسار لليمين → ترتيب كلمات مقلوب.
+    """
+    for c in str(text):
+        o = ord(c)
+        if 0x0600 <= o <= 0x06FF or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF:
+            return True
+    return False
+
 try:
     import arabic_reshaper
     from bidi.algorithm import get_display
@@ -136,18 +150,22 @@ def build_karaoke_png(
         draw.text((sx1 + 20, sy1 + 7), shaped_spk, font=spk_font, fill=accent_rgba)
 
     # 3. Karaoke Word-by-Word RTL Subtitle Box at y=1410
-    sub_font = get_font(54)
     shaped_words = [shape_ar(w) for w in words]
     space_w = 20
-    word_metrics = []
-    for sw in shaped_words:
-        wb = draw.textbbox((0, 0), sw, font=sub_font, stroke_width=5)
-        word_metrics.append((sw, wb[2] - wb[0], wb[3] - wb[1]))
-
-    total_w = sum(m[1] for m in word_metrics) + space_w * max(0, len(word_metrics) - 1)
+    pad_x, pad_y = 38, 24
+    # تصغير تلقائي: كان السطر الطويل يفيض خارج الصندوق ويُقطع عند حدود الشاشة
+    sub_font = get_font(54)
+    for _size in (54, 48, 44, 40, 36, 32):
+        sub_font = get_font(_size)
+        word_metrics = []
+        for sw in shaped_words:
+            wb = draw.textbbox((0, 0), sw, font=sub_font, stroke_width=5)
+            word_metrics.append((sw, wb[2] - wb[0], wb[3] - wb[1]))
+        total_w = sum(m[1] for m in word_metrics) + space_w * max(0, len(word_metrics) - 1)
+        if total_w + pad_x * 2 <= 1000:
+            break
     max_h = max((m[2] for m in word_metrics), default=64)
 
-    pad_x, pad_y = 38, 24
     box_w = min(1000, total_w + pad_x * 2)
     box_h = max_h + pad_y * 2
     box_x1 = (1080 - box_w) // 2
@@ -163,7 +181,7 @@ def build_karaoke_png(
         width=2,
     )
 
-    is_rtl = any("\u0600" <= c <= "\u06FF" for w in shaped_words for c in w)
+    is_rtl = _has_arabic(" ".join(shaped_words))
     text_y = box_y1 + pad_y - 6
     if is_rtl:
         # Draw words right-to-left (word 0 on the right, last word on the left)

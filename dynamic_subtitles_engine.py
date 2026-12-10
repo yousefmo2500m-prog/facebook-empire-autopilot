@@ -16,6 +16,20 @@ from typing import Any, Dict, List
 import _env_loader
 
 
+def _has_arabic(text: str) -> bool:
+    """يكشف العربية بما فيها أشكال العرض المشكّلة (U+FE70–U+FEFF).
+
+    كان الفحص القديم `\u0600 <= c <= \u06FF` يفشل بعد `arabic_reshaper` (النص يتحول
+    إلى presentation forms) فتُرسم الجُمل العربية من اليسار لليمين → ترتيب كلمات مقلوب.
+    """
+    for c in str(text):
+        o = ord(c)
+        if 0x0600 <= o <= 0x06FF or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF:
+            return True
+    return False
+
+
+
 def _ts_to_ass(seconds: float) -> str:
     seconds = max(0.0, float(seconds))
     h = int(seconds // 3600)
@@ -36,7 +50,7 @@ def format_ass_rtl_karaoke(chunk: List[str], active_idx: int) -> str:
     """
     if not chunk:
         return ""
-    is_ar = any("\u0600" <= c <= "\u06FF" for w in chunk for c in str(w))
+    is_ar = _has_arabic(" ".join(str(x) for x in chunk))
     if not is_ar:
         parts = []
         for idx, w in enumerate(chunk):
