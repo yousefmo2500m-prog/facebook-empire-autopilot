@@ -122,6 +122,20 @@ jobs:
           print('QUALITY GATE OK')
           "
 
+      - name: 🔑 HF / ZeroGPU preflight (حصة حقيقية لا تخمين)
+        run: |
+          python -u hf_fabric.py --probe || true
+          python -u hf_fabric.py --zerogpu || true
+          python -u -c "
+          import json, hf_fabric as H
+          toks = H.load_tokens(); led = H.QuotaLedger()
+          v = H.quota_verdict(toks, led)
+          print('[HF]', json.dumps(v, ensure_ascii=False))
+          if v['usable_tokens_now'] == 0:
+              print('[HF] ⚠️ لا يوجد توكن بحصة ZeroGPU متاحة الآن — الحركة الحقيقية ستُستبدل بلقطة سينمائية متحركة الكاميرا (لا فيديو ثابت).')
+          print(f"[HF] سعة الحركة الآن: {v['clips_available_now']} لقطة")
+          "
+
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}

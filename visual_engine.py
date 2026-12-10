@@ -101,14 +101,49 @@ def _get_hf_tokens(excluded: Optional[set] = None) -> List[str]:
     return tokens
 
 
-def _next_hf_token(offset: int = 0, excluded: Optional[set] = None) -> Optional[str]:
+try:  # إدارة الحصة عبر الحسابات (10 حسابات = 10 حصص ZeroGPU) بدل حرق التوكنات
+    import hf_fabric as _HF_FABRIC
+except Exception:  # pragma: no cover
+    _HF_FABRIC = None
+
+
+def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: float = 30.0) -> Optional[str]:
+    """يختار توكن صالح الحصة (الأقل استهلاكاً) — لا يكرر توكن نفدت حصته.
+
+    كان السلوك القديم دوراناً أعمى: يجرّب نفس التوكن عشرات المرات ثم يعلن «الحصة خلصت».
+    """
     global _HF_ROTATION_IDX
     tokens = _get_hf_tokens(excluded=excluded)
     if not tokens:
         return None
+    if _HF_FABRIC is not None:
+        try:
+            names = {f"HF_TOKEN_{i}": t for i, t in enumerate(tokens, start=1)}
+            names.setdefault("HF_TOKEN", tokens[0])
+            led = _HF_FABRIC.QuotaLedger()
+            budget = float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "300"))
+            pick = _HF_FABRIC.pick_token(names, led, want_sec=want_sec, budget_sec=budget)
+            if pick:
+                return names[pick]
+            # لا توكن بحصة كافية الآن → نُرجع تالياً بالقائمة ليسقط المسار إلى اللقطة السينمائية
+            return None
+        except Exception:
+            pass
     idx = (_HF_ROTATION_IDX + offset) % len(tokens)
     _HF_ROTATION_IDX = (idx + 1) % len(tokens)
     return tokens[idx]
+
+
+def _hf_note_spend(token_value: str, sec: float, failed: bool = False, exhausted: bool = False):
+    """يُسجّل استهلاك ZeroGPU/الفشل في السجل الدائم (state/hf_quota_ledger.json)."""
+    if _HF_FABRIC is None:
+        return
+    try:
+        names = {f"HF_TOKEN_{i}": t for i, t in enumerate(_get_hf_tokens(), start=1)}
+        name = next((n for n, v in names.items() if v == token_value), "HF_TOKEN_unmapped")
+        _HF_FABRIC.QuotaLedger().spend(name, sec=sec, failed=failed, exhausted=exhausted)
+    except Exception:
+        pass
 
 
 def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_variant: str = "main") -> str:
@@ -349,6 +384,7 @@ def animate_image_to_hd_video(
             err_s = str(e)
             if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
                 _EXHAUSTED_LTX_TOKENS.add(tok)
+                _hf_note_spend(tok, req_dur, failed=True, exhausted=True)
             print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             time.sleep(0.2)
 
@@ -426,6 +462,7 @@ def animate_image_to_hd_video(
                 if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
                     shutil.copy2(vp, raw_i2v)
                     animated_ok = True
+                    _hf_note_spend(tok, dur_w)
                     print(f"[✓] Wan 2.2 14B ({sp_name}) animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
                     break
             except Exception as e:
@@ -433,6 +470,7 @@ def animate_image_to_hd_video(
                 m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                 if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 20):
                     _EXHAUSTED_WAN_TOKENS.add(tok)
+                    _hf_note_spend(tok, dur_w, failed=True, exhausted=True)
                 print(f"[!] Wan 2.2 ({sp_name}) retry #{attempt+1} ({err_s[:70]})")
                 time.sleep(0.15)
 
