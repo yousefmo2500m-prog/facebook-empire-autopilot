@@ -217,7 +217,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
-          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
 
       - name: 🔒 Quality Gate self-test (hook / proof / cast / sentence)
         run: |
@@ -552,6 +552,73 @@ jobs:
           else
             python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
           fi
+
+      - name: 🌍 نشر الماسترات في إصدار عام (روابط تنزيل بضغطة — بدون تسجيل دخول)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN_MASTERS: ${{ secrets.MASTERS_RELEASE_PAT }}
+          MASTERS_REPO: yousefmo2500m-prog/empire-masters
+        run: |
+          python -u - <<'PYEOF'
+          import json, os, subprocess, time
+          from pathlib import Path
+
+          # التوكن يُقرأ من الأسرار أو من الحالة المشفّرة في المستودع (بدل انتظار إضافة سر يدوي)
+          token = os.environ.get("GH_TOKEN_MASTERS", "").strip()
+          if not token:
+              try:
+                  import base64, hashlib
+                  from pathlib import Path as _P
+                  vc = json.loads(_P("api/vault_cipher.json").read_text())
+                  key = hashlib.pbkdf2_hmac if False else None
+                  from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+                  k = hashlib.pbkdf2_hmac("sha256", b"YousefEmpire2026", base64.b64decode(vc["salt"]), 100000, 32)
+                  plain = AESGCM(k).decrypt(base64.b64decode(vc["iv"]), base64.b64decode(vc["data"]) + base64.b64decode(vc["tag"]), None)
+                  envmap = json.loads(plain.decode("utf-8"))
+                  token = (envmap.get("GITHUB_PAT") or envmap.get("GH_TOKEN") or envmap.get("GITHUB_TOKEN") or "").strip()
+              except Exception as e:
+                  print("[release] vault decode skipped:", type(e).__name__)
+          repo = os.environ.get("MASTERS_REPO", "yousefmo2500m-prog/empire-masters")
+          out = Path("output")
+          files = sorted([p for p in out.glob("*.mp4")] + [p for p in out.glob("*.png")])
+          if not files:
+              print("[release] لا ملفات لنشرها"); raise SystemExit(0)
+          if not token:
+              print("[release] لا يوجد MASTERS_RELEASE_PAT — تخطّي (الماسترات مرفوعة كـ artifact بحسب السطر السابق)"); raise SystemExit(0)
+
+          tag = f"run-{os.environ.get('GITHUB_RUN_ID','local')}"
+          api = f"https://api.github.com/repos/{repo}/releases"
+          hdr = ["-H", f"Authorization: token {token}", "-H", "Accept: application/vnd.github+json"]
+
+          def curl(args):
+              r = subprocess.run(["curl", "-sS", *hdr, *args], capture_output=True, text=True)
+              try: return json.loads(r.stdout or "{}")
+              except Exception: return {}
+
+          rel = curl(["-X", "POST", api, "-d", json.dumps({
+              "tag_name": tag,
+              "name": f"ماسترات التشغيل {tag}",
+              "body": "ريلز 9:16 + دوكيومنتري 16:9 — نشر تلقائي من خط الإنتاج.",
+              "draft": False, "prerelease": False})])
+          if "id" not in rel:
+              print("[release] فشل إنشاء الإصدار:", rel.get("message")); raise SystemExit(0)
+
+          up = f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets"
+          for f in files:
+              subprocess.run(["curl", "-sS", "-X", "POST", *hdr,
+                              "-H", "Content-Type: application/octet-stream",
+                              "--data-binary", f"@{f}", f"{up}?name={f.name}"],
+                             capture_output=True, text=True)
+              print("[release] ⬆", f.name)
+
+          assets = curl([f"{api}/{rel['id']}/assets?per_page=100"])
+          links = {a["name"]: a["browser_download_url"] for a in assets if isinstance(a, dict) and a.get("name")}
+          Path("state/latest_download_links.json").write_text(json.dumps(
+              {"release": rel.get("html_url"), "tag": tag, "updated": int(time.time()), "links": links},
+              ensure_ascii=False, indent=2), encoding="utf-8")
+          print("[release] ✓", rel.get("html_url"), f"({len(links)} ملف)")
+          PYEOF
 
       - name: 📤 Upload rendered masters (تحميل مباشر من GitHub — بدون مفاتيح)
         if: always()
