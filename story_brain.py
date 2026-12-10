@@ -723,6 +723,17 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     topic_key, assigned_unique_topic = _pick_next_unused_topic(channel_info, attempt_offset=call_idx)
     # قراءة الحمض النووي للفيديوهات الناجحة ومنافسين السوق (state/winning_dna_directives.json)
     try:
+        # أولوية: قواعد مستخلصة من أرقام حقيقية (analytics_loop) ثم القواعد اليدوية
+        dna_auto = Path(__file__).resolve().parent / "state" / "winning_dna_auto.json"
+        if dna_auto.exists():
+            try:
+                auto = json.loads(dna_auto.read_text(encoding="utf-8"))
+                pair_key = str(channel_info.get("pair_id", 1))
+                auto_rule = (auto.get("by_pair") or {}).get(pair_key) or ""
+                if auto_rule:
+                    assigned_unique_topic = f"{assigned_unique_topic} | [قاعدة من أرقام حقيقية]: {auto_rule}"
+            except Exception:
+                pass
         dna_path = Path(__file__).resolve().parent / "state" / "winning_dna_directives.json"
         if dna_path.exists():
             dna_obj = json.loads(dna_path.read_text(encoding="utf-8"))

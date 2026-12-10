@@ -47,6 +47,35 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
             f"real human skin texture with pores, shallow depth of field, subtle film grain, "
             f"Kodak Vision3 500T color grade, documentary realism")
 _EXHAUSTED_LTX_TOKENS = set()
+
+# ══════ بوابة الحصة (G5): حماية ZeroGPU من الاستهلاك الأعمى ══════
+# سبب المشكلة في اللوجات: 75 محاولة فاشلة لكل مشهد تأكل الحصة وتخلّي الجودة غير ثابتة.
+# الحل: حد أقصى للمحاولات، وتسجيل التوكنات المستهلكة، وإيقاف مبكر.
+import threading as _threading
+_QUOTA_LOCK = _threading.Lock()
+_QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
+MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "6"))
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "40"))
+
+
+def _quota_guard(kind: str) -> bool:
+    """يسمح بالمحاولة أو يوقفها قبل أن تُحرق حصة المشروع كله."""
+    with _QUOTA_LOCK:
+        if _QUOTA_STATE["hard_stop"]:
+            return False
+        _QUOTA_STATE["attempts"] += 1
+        if _QUOTA_STATE["failures"] >= MAX_FAILURES_PER_RUN:
+            _QUOTA_STATE["hard_stop"] = True
+            print(f"[⛔ QUOTA-GUARD] إيقاف محاولات {kind}: تجاوزنا {MAX_FAILURES_PER_RUN} فشل في هذه الدورة "
+                  f"→ تحويل باقي المشاهد إلى لقطة سينمائية ساكنة بحركة كاميرا (أفضل من لقطة مشوّهة)")
+            return False
+        return True
+
+
+def _quota_note_failure(kind: str):
+    with _QUOTA_LOCK:
+        _QUOTA_STATE["failures"] += 1
+
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
 _POLLINATIONS_LOCK = threading.Lock()
@@ -330,7 +359,9 @@ def animate_image_to_hd_video(
             "Upsampler/wan-2-2-14b-image-to-video",
             "r3gm/wan2-2-fp8da-aoti-preview2",
         ]
-        for attempt in range(75):
+        for attempt in range(min(75, MAX_ATTEMPTS_PER_SCENE)):
+            if not _quota_guard("Wan 2.2"):
+                break
             tok = _next_hf_token(call_idx * 9 + attempt * 2 + 3, excluded=_EXHAUSTED_WAN_TOKENS)
             if not tok:
                 _EXHAUSTED_WAN_TOKENS.clear()

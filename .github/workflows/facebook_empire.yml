@@ -69,6 +69,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en }}
         run: |
           python -u -c "from autonomous_studio_intelligence import run_autonomous_owner_intelligence_cycle; from video_editor_engine import process_pending_video_edits; run_autonomous_owner_intelligence_cycle(); process_pending_video_edits()"
+          python -u -c "from analytics_loop import run; run()"
 
       - name: Sync Continuous Learning Memory & State
         if: always()
@@ -76,7 +77,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
-          git add state/quality_gate_report.json || true
+          git add state/quality_gate_report.json state/analytics_loop.json state/winning_dna_auto.json || true
           if ! git diff --staged --quiet; then
             git commit -m "🧠 chore: sync continuous learning memory & autonomous scene optimizations"
             git pull --rebase --autostash -X theirs origin main && git push origin main || true
@@ -338,7 +339,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
-          git add state/quality_gate_report.json || true
+          git add state/quality_gate_report.json state/analytics_loop.json state/winning_dna_auto.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync pair ${{ matrix.pair_num }} state & executive dashboard"
             for i in 1 2 3; do

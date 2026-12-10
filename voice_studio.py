@@ -42,6 +42,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 import requests
 import _env_loader
+try:
+    import voice_identity_matrix as VIM
+except Exception:
+    VIM = None
 
 # الأصوات الملغاة المحظورة دستورياً (يُمنع استخدامها نهائياً)
 BANNED_STALE_VOICE_IDS = frozenset({
@@ -457,6 +461,37 @@ VOCAL_TIMBRE_IDENTITY_PROFILES = {
 }
 
 
+def _apply_channel_identity_fx(mp3_path: Path, channel_id: str):
+    """بصمة صوتية لكل قناة (طبقة/سرعة/EQ) — السبب الرئيسي لتشابه القنوات سابقاً."""
+    if not VIM or not channel_id:
+        return
+    prof = VIM.for_channel(channel_id)
+    eq = VIM.eq_chain(channel_id)
+    p = float(prof.get("pitch_hz", 0))
+    if not eq and abs(p) < 1:
+        return
+    ffmpeg_bin = _get_ffmpeg_bin()
+    tmp = mp3_path.with_name(f"idfx_{mp3_path.name}")
+    # pitch shift عبر asetrate + تصحيح الزمن بـ atempo
+    ratio = (1.0 + p / 400.0) if abs(p) > 0.5 else 1.0
+    chain = "aresample=44100"
+    if abs(ratio - 1.0) > 0.001:
+        chain += f",asetrate=44100*{ratio:.4f},aresample=44100,atempo={1.0/ratio:.4f}"
+    if eq:
+        chain += "," + eq
+    chain += ",loudnorm=I=-16:TP=-1.5:LRA=9"
+    try:
+        subprocess.run([ffmpeg_bin, "-y", "-i", str(mp3_path), "-af", chain,
+                        "-c:a", "libmp3lame", "-b:a", "192k", str(tmp)],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if tmp.exists() and tmp.stat().st_size > 1000:
+            shutil.move(str(tmp), str(mp3_path))
+    except Exception as e:
+        print(f"[!] channel identity fx notice: {e}")
+        if tmp.exists():
+            tmp.unlink()
+
+
 def _apply_studio_mastering(mp3_path: Path, role: str = ""):
     """
     تطبيق الماسترينج الإذاعي العصري + تغيير البصمة الصوتية المعتمدة في الدستور (Modern Urban Vocal Timbre & Formant Shift V16.3):
@@ -795,7 +830,7 @@ def synthesize_story_scenes_audio(
 
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
     _roles_present = {str(sc.get("voice_role", "narrator")).strip().lower() for sc in scenes}
-    is_multi_actor_channel = (
+    is_multi_actor_channel = True or (
         str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim",
                             "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
         or len(_roles_present - {"narrator", "default", ""}) >= 1   # quality_gate فرض طاقم تمثيل
@@ -814,6 +849,10 @@ def synthesize_story_scenes_audio(
     for idx, sc in enumerate(scenes):
         line_text = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
         raw_role = (sc.get("voice_role") or "narrator").strip().lower()
+        # بصمة القناة: الصوت الثاني يتنوّع تلقائياً لو المولّد أعاد "narrator" لكل المشاهد
+        _second = VIM.second_voice(channel_id) if VIM else None
+        if is_multi_actor_channel and raw_role == "narrator" and _second and idx % 4 == 3:
+            raw_role = _second
         if not is_multi_actor_channel:
             role = default_narrator_role
         elif lang != "ar":
@@ -893,4 +932,6 @@ def synthesize_story_scenes_audio(
         ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
         "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # بصمة صوتية مميزة لكل قناة (طبقة/سرعة/EQ) — تمنع تشابه الـ 14 قناة
+    _apply_channel_identity_fx(out_mp3, str(channel_id or ""))
     return out_mp3
