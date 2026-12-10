@@ -18,6 +18,20 @@ from typing import Any, Dict, List, Optional
 
 from dynamic_subtitles_engine import extract_word_timestamps, format_ass_rtl_karaoke
 
+
+def _has_arabic(text: str) -> bool:
+    """يكشف العربية بما فيها أشكال العرض المشكّلة (U+FE70–U+FEFF).
+
+    كان الفحص القديم `\u0600 <= c <= \u06FF` يفشل بعد `arabic_reshaper` (النص يتحول
+    إلى presentation forms) فتُرسم الجُمل العربية من اليسار لليمين → ترتيب كلمات مقلوب.
+    """
+    for c in str(text):
+        o = ord(c)
+        if 0x0600 <= o <= 0x06FF or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF:
+            return True
+    return False
+
+
 FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 FONT_AR_VAR = FONTS_DIR / "Cairo-Variable.ttf"
 FONT_AR_BLACK = FONTS_DIR / "Cairo-Black.ttf"
@@ -266,7 +280,7 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
     # 1) Mid-Video Like & Subscribe Micro-Prompt (at 42% runtime for 3.2s)
     # 2) Pre-Climax 84% Subscribe & Bell Prompt (right before final reveal for 3.8s)
     # 3) Final 3.6s Interactive End-Screen Card (Like + Subscribe + Comment 'Part 2' + Watch Next)
-    is_ar_hook = any("\u0600" <= c <= "\u06FF" for c in clean_hook)
+    is_ar_hook = _has_arabic(clean_hook)
     if total_dur >= 18.0:
         t_mid_s = total_dur * 0.42
         t_mid_e = min(total_dur - 6.0, t_mid_s + 3.2)
@@ -475,7 +489,7 @@ def render_v14_glassmorphic_master_reel(
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
     total_dur = get_audio_duration(Path(audio_path))
     timings = _resolve_scene_timings(scenes, total_dur)
-    is_ar_video = any("\u0600" <= c <= "\u06FF" for c in (hook_badge + " " + " ".join(str(s.get("dialogue", "")) for s in scenes[:2])))
+    is_ar_video = _has_arabic(hook_badge + " " + " ".join(str(sc.get("dialogue", "")) for sc in scenes[:2]))
 
     subbed_clips = []
     num_scenes = len(scenes)
@@ -810,7 +824,7 @@ def _build_horizontal_karaoke_png(
         width=2,
     )
 
-    is_rtl = any("\u0600" <= c <= "\u06FF" for w in shaped_words for c in w)
+    is_rtl = _has_arabic(" ".join(shaped_words))
     text_y = box_y1 + pad_y - 5
     if is_rtl:
         cur_right = (1920 + total_w) // 2
@@ -914,7 +928,7 @@ def render_horizontal_documentary(
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
     total_dur = get_audio_duration(Path(audio_path))
     timings = _resolve_scene_timings(scenes, total_dur)
-    is_ar_video = any("\u0600" <= c <= "\u06FF" for c in (hook_badge + " " + " ".join(str(s.get("dialogue", "")) for s in scenes[:2])))
+    is_ar_video = _has_arabic(hook_badge + " " + " ".join(str(sc.get("dialogue", "")) for sc in scenes[:2]))
 
     subbed_clips = []
     num_scenes = len(scenes)
