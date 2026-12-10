@@ -20,22 +20,22 @@
       "created_at": "2026-12-09T19:54:47Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "petra_hidden_water_conduits_treasury_vault",
-      "title": "البتراء.. سر الغرفة الممنوعة تحت الخزنة اللي محدش يعرفه",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "wow_signal_72_seconds_sagittarius",
+      "title": "إشارة واو الفضائية.. رسالة غامضة من كوكبة القوس!",
       "core_entities": [
-        "البتراء",
-        "الغرفه",
-        "الممنوعه",
-        "الخزنه",
-        "اللي",
-        "محدش",
-        "يعرفه",
-        "الاوضه"
+        "اشاره",
+        "الفضائيه",
+        "رساله",
+        "غامضه",
+        "كوكبه",
+        "القوس",
+        "اشاره",
+        "الفضائيه"
       ],
-      "fingerprint": "e5615faad826c72b",
-      "created_at": "2026-12-10T02:02:06Z"
+      "fingerprint": "4b2d80c598a05dfb",
+      "created_at": "2026-12-10T02:02:27Z"
     }
   ]
 }

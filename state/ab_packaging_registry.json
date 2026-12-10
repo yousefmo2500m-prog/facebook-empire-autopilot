@@ -1,87 +1,87 @@
 {
   "experiments": [
     {
-      "timestamp": 1796868671,
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "channel_name": "Lost Epochs",
-      "channel_slug": "ch10_lost_epochs_en",
+      "timestamp": 1796868701,
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "channel_name": "Cosmic Code",
+      "channel_slug": "ch12_cosmic_code_en",
       "youtube_video_id": null,
-      "active_variant": "B",
+      "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الغرفة المظلمة + جملة: البتراء مخبية سر مرعب تحت الخزنة!] | المرحلة 2 (5-18ث): [شرح هندسة المياة المعقدة اللي خلت المكان ده يفضل جاف تماماً لآلاف السنين رغم السيول] | المرحلة 3 (18-30ث): [جملة: بس اللي اكتشفناه جوه الأوضة دي بيغير كل اللي نعرفه عن تاريخ الأنباط بالكامل!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة إشارة واو مع تداخل رقمي] | المرحلة 2 (5-18ث): [شرح الـ 72 ثانية اللي جننت العلماء] | المرحلة 3 (18-30ث): [ليه الإشارة دي بالذات هي دليل على وجود حياة ذكية؟]",
       "candidates": [
         {
+          "variant_id": "A",
+          "title": "The Wow! Signal: A Mysterious Message From Deep Space",
+          "thumb_text_3words": "WHO SENT IT?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 69.51,
+          "combined_score": 96.1,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم اختصاره ليكون أكثر مباشرة وإثارة للفضول."
+        },
+        {
           "variant_id": "B",
-          "title": "Petra: The Forbidden Secret Room Hidden Beneath The Treasury",
-          "thumb_text_3words": "HIDDEN FORBIDDEN ROOM",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_B.jpg",
+          "title": "The Wow! Signal: A Mysterious Message From Deep Space",
+          "thumb_text_3words": "WHO SENT IT?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_B.jpg",
           "judge_score": 94,
-          "pixel_contrast_std": 76.36,
+          "pixel_contrast_std": 96.99,
           "combined_score": 95.2,
-          "weakness_fixed": "العنوان يطرح سؤالاً تعليمياً وليس غامضاً، تم تحسينه ليوحي بوجود هندسة مستحيلة"
+          "weakness_fixed": "العنوان يبدو كأنه سؤال تعليمي ممل، تم تحويله ليركز على الغرابة والسر المكتوم."
         },
         {
           "variant_id": "C",
-          "title": "Petra: The Forbidden Secret Room Hidden Beneath The Treasury",
-          "thumb_text_3words": "HIDDEN FORBIDDEN ROOM",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_C.jpg",
+          "title": "The Wow! Signal: A Mysterious Message From Deep Space",
+          "thumb_text_3words": "WHO SENT IT?",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch10_cosmic_code_en_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 75.08,
-          "combined_score": 94.4,
-          "weakness_fixed": "يفتقر لقوة الصدمة البصرية، تم تعديله ليركز على 'الاكتشاف' والغموض"
-        },
-        {
-          "variant_id": "A",
-          "title": "Petra: The Forbidden Secret Room Hidden Beneath The Treasury",
-          "thumb_text_3words": "HIDDEN FORBIDDEN ROOM",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch8_lost_epochs_en_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 61.76,
-          "combined_score": 94.0,
-          "weakness_fixed": "العنوان كان تقريرياً ومملاً، تم تحويله ليركز على 'السر' والبتراء ككلمة مفتاحية أولى لزيادة الفضول"
+          "pixel_contrast_std": 60.79,
+          "combined_score": 91.3,
+          "weakness_fixed": "العنوان يفتقر لـ 'الصدمة' التي تجذب المشاهد، تم إضافة لمسة من الخطر والغموض."
         }
       ],
       "performance_log": {}
     },
     {
-      "timestamp": 1796868524,
-      "channel_id": "fb_ch3_lost_epochs",
-      "channel_name": "ذَاكِـرَة الأَرض",
-      "channel_slug": "ch3_zakirat_alard",
+      "timestamp": 1796868553,
+      "channel_id": "fb_ch5_cosmic_code",
+      "channel_name": "شَـفـرَة الـكَـون",
+      "channel_slug": "ch5_shifrat_alkawn",
       "youtube_video_id": null,
-      "active_variant": "B",
+      "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الغرفة المظلمة + جملة: البتراء مخبية سر مرعب تحت الخزنة!] | المرحلة 2 (5-18ث): [شرح هندسة المياة المعقدة اللي خلت المكان ده يفضل جاف تماماً لآلاف السنين رغم السيول] | المرحلة 3 (18-30ث): [جملة: بس اللي اكتشفناه جوه الأوضة دي بيغير كل اللي نعرفه عن تاريخ الأنباط بالكامل!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة إشارة واو مع تداخل رقمي] | المرحلة 2 (5-18ث): [شرح الـ 72 ثانية اللي جننت العلماء] | المرحلة 3 (18-30ث): [ليه الإشارة دي بالذات هي دليل على وجود حياة ذكية؟]",
       "candidates": [
         {
+          "variant_id": "A",
+          "title": "إشارة واو الفضائية.. رسالة غامضة من كوكبة القوس!",
+          "thumb_text_3words": "جات منين؟",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 67.44,
+          "combined_score": 95.5,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم اختصاره ليكون أكثر مباشرة وإثارة للفضول."
+        },
+        {
           "variant_id": "B",
-          "title": "البتراء.. إزاي هندسوا المياة جوه الصخر؟ سر مش هتصدقه",
-          "thumb_text_3words": "هندسة مستحيلة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_B.jpg",
+          "title": "سر إشارة واو.. 72 ثانية من الفضاء حيرت العالم!",
+          "thumb_text_3words": "رسالة مش مفهومة",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_B.jpg",
           "judge_score": 94,
-          "pixel_contrast_std": 74.14,
+          "pixel_contrast_std": 100.84,
           "combined_score": 95.2,
-          "weakness_fixed": "العنوان يطرح سؤالاً تعليمياً وليس غامضاً، تم تحسينه ليوحي بوجود هندسة مستحيلة"
+          "weakness_fixed": "العنوان يبدو كأنه سؤال تعليمي ممل، تم تحويله ليركز على الغرابة والسر المكتوم."
         },
         {
           "variant_id": "C",
-          "title": "البتراء.. اكتشفنا أوضة مختومة تحت الخزنة من آلاف السنين",
-          "thumb_text_3words": "فتحت الأوضة.. أخيراً!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_C.jpg",
+          "title": "إشارة واو.. دليل وجود كائنات تانية في الكون؟",
+          "thumb_text_3words": "خطر من الفضاء",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 71.57,
-          "combined_score": 94.3,
-          "weakness_fixed": "يفتقر لقوة الصدمة البصرية، تم تعديله ليركز على 'الاكتشاف' والغموض"
-        },
-        {
-          "variant_id": "A",
-          "title": "البتراء.. سر الغرفة الممنوعة تحت الخزنة اللي محدش يعرفه",
-          "thumb_text_3words": "غرفة ممنوعة.. سراً!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch3_lost_epochs_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 55.85,
-          "combined_score": 92.3,
-          "weakness_fixed": "العنوان كان تقريرياً ومملاً، تم تحويله ليركز على 'السر' والبتراء ككلمة مفتاحية أولى لزيادة الفضول"
+          "pixel_contrast_std": 60.88,
+          "combined_score": 91.3,
+          "weakness_fixed": "العنوان يفتقر لـ 'الصدمة' التي تجذب المشاهد، تم إضافة لمسة من الخطر والغموض."
         }
       ],
       "performance_log": {}
