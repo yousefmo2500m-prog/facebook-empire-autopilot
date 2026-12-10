@@ -200,40 +200,40 @@
       "created_at": "2026-12-10T19:10:50Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "petra_hidden_water_conduits_treasury_vault",
-      "title": "خزنة البتراء والسر اللي لقوه تحتها ومحدش عرف يفتحه!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "quantum_entanglement_faster_than_light_paradox",
+      "title": "التشابك الكمي: إزاي ذرتين بيكلموا بعض وهما في آخر الكون كدة؟",
       "core_entities": [
-        "خزنه",
-        "البتراء",
-        "والسر",
-        "اللي",
-        "لقوه",
-        "تحتها",
-        "ومحدش",
-        "يفتحه"
+        "التشابك",
+        "الكمي",
+        "ازاي",
+        "ذرتين",
+        "بيكلموا",
+        "وهما",
+        "الكون",
+        "كده؟"
       ],
-      "fingerprint": "d15c818166272480",
-      "created_at": "2026-12-10T20:32:55Z"
+      "fingerprint": "14a4f91ce7613e1b",
+      "created_at": "2026-12-10T20:33:18Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "antikhythera_mechanism_ancient_computer",
-      "title": "كمبيوتر بحر إيجة.. سر الآلة النحاس اللي سبقت عصرها!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "bootes_void_700_million_light_years_empty",
+      "title": "فراغ العواء العظيم: حتة في الكون مفيهاش ولا نجمة واحدة!",
       "core_entities": [
-        "كمبيوتر",
-        "ايجه",
-        "الاله",
-        "النحاس",
-        "اللي",
-        "سبقت",
-        "عصرها",
-        "الاله"
+        "فراغ",
+        "العواء",
+        "العظيم",
+        "الكون",
+        "مفيهاش",
+        "نجمه",
+        "واحده",
+        "فراغ"
       ],
-      "fingerprint": "a34561161d85a2a6",
-      "created_at": "2026-12-10T20:34:02Z"
+      "fingerprint": "3bd113a6b8ba53ac",
+      "created_at": "2026-12-10T20:34:28Z"
     }
   ]
 }
