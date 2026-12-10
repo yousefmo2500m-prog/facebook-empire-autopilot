@@ -1,0 +1,41 @@
+{
+  "_comment": "هوية كل قناة: نوع المحتوى + طاقم الصوت (TTS) + بصمة المِكس + اللقطات المتاحة. مطابق لمصفوفة voice_identity_matrix في المستودع.",
+  "channels": {
+    "ch6_daftar_rawi": {
+      "name": "دفتر راوي",
+      "lang": "ar-EG",
+      "niche": "حكايات شعبية مصرية متواترة",
+      "brand_line": "دفتر راوي",
+      "cast": {
+        "narrator": {"voice": "ar-EG-ShakirNeural", "rate": "-4%", "pitch": "+0Hz", "label": "الراوي"},
+        "hero":     {"voice": "ar-EG-ShakirNeural", "rate": "+6%", "pitch": "+20Hz", "label": "الشاب"},
+        "elder":    {"voice": "ar-EG-ShakirNeural", "rate": "-12%", "pitch": "-25Hz", "label": "القفال"},
+        "female":   {"voice": "ar-EG-SalmaNeural",  "rate": "+2%", "pitch": "+0Hz", "label": "الست"}
+      },
+      "cast_order": ["narrator", "narrator", "elder", "narrator", "hero", "narrator", "female", "narrator", "elder", "narrator"],
+      "mix": {"pitch_hz": -10, "eq": "warm_folk", "tempo": 1.0},
+      "palette": ["#0a0f12", "#e0a040"],
+      "plates": ["train_night", "station", "guard", "corridor", "suitcase", "tickets"]
+    },
+    "ch7_aldalil_alakhir": {
+      "name": "الدليل الأخير",
+      "lang": "ar-EG",
+      "niche": "تحقيقات وثائقية وألغاز حقيقية",
+      "brand_line": "الدليل الأخير",
+      "cast": {
+        "narrator": {"voice": "ar-EG-ShakirNeural", "rate": "+0%", "pitch": "-14Hz", "label": "المحقق"},
+        "hero":     {"voice": "ar-EG-ShakirNeural", "rate": "+8%", "pitch": "+14Hz", "label": "الطيار"},
+        "elder":    {"voice": "ar-EG-ShakirNeural", "rate": "-14%", "pitch": "-30Hz", "label": "المصدر"},
+        "female":   {"voice": "ar-EG-SalmaNeural",  "rate": "-2%", "pitch": "-6Hz", "label": "المراسلة"}
+      },
+      "cast_order": ["narrator", "narrator", "hero", "narrator", "elder", "narrator", "female", "narrator", "narrator", "elder"],
+      "mix": {"pitch_hz": -22, "eq": "cold_archive", "tempo": 0.98},
+      "palette": ["#080c12", "#7fa8c8"],
+      "plates": ["aircraft", "radio", "glacier", "newspaper", "cockpit", "wreck"]
+    }
+  },
+  "mix_presets": {
+    "warm_folk": "equalizer=f=140:width_type=o:width=1.4:g=2.5,equalizer=f=3600:width_type=o:width=1.2:g=1.8,equalizer=f=8000:width_type=o:width=1:g=-1.5",
+    "cold_archive": "highpass=f=110,equalizer=f=220:width_type=o:width=1.2:g=1.5,equalizer=f=2800:width_type=o:width=1:g=2.5,lowpass=f=9500"
+  }
+}
