@@ -126,6 +126,42 @@
       ],
       "fingerprint": "a815532a65ee0fde",
       "created_at": "2026-12-10T18:17:43Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "night_pharmacist_rainy_friday_prescription",
+      "title": "صيدلية شبرا والروشتة المستحيلة اللي جابها طفل لدوا ممنوع من سنين",
+      "core_entities": [
+        "صيدليه",
+        "شبرا",
+        "والروشته",
+        "المستحيله",
+        "اللي",
+        "جابها",
+        "لدوا",
+        "ممنوع"
+      ],
+      "fingerprint": "05a8897ac23a0c60",
+      "created_at": "2026-12-10T18:31:45Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "old_post_office_undelivered_letter_1984",
+      "title": "جواب العتبة اللي اتفتح بعد 40 سنة.. المفتاح ده بيفتح إيه؟",
+      "core_entities": [
+        "جواب",
+        "العتبه",
+        "اللي",
+        "اتفتح",
+        "المفتاح",
+        "بيفتح",
+        "ايه؟",
+        "جواب"
+      ],
+      "fingerprint": "34bcd3f348d2bd09",
+      "created_at": "2026-12-10T18:36:10Z"
     }
   ]
 }

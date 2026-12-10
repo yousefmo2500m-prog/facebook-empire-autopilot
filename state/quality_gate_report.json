@@ -102,7 +102,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1796926228,
+      "ts": 1796927458,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
@@ -205,7 +205,7 @@
     },
     "ch6_daftar_rawi": {
       "channel_id": "ch6_daftar_rawi",
-      "ts": 1796926663,
+      "ts": 1796927770,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
@@ -219,29 +219,29 @@
         "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
-        "hook_rebuilt (39.0 → 79.0)",
+        "hook_rebuilt (61.2 → 85.0)",
         "proof_line_added",
         "multi_actor_cast(elder,entity,female_lead,hero,narrator)"
       ],
       "hook_before": {
-        "total": 39.0,
-        "specificity": 80,
+        "total": 61.2,
+        "specificity": 100,
         "stakes": 0,
-        "curiosity": 0,
-        "brevity": 100,
+        "curiosity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 9
+        "words": 11
       },
       "hook_after": {
-        "total": 79.0,
-        "specificity": 80,
+        "total": 85.0,
+        "specificity": 100,
         "stakes": 100,
         "curiosity": 75,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
-      "proof_density": 0.65,
+      "proof_density": 0.28,
       "voice_roles": [
         "elder",
         "entity",
@@ -250,8 +250,8 @@
         "narrator"
       ],
       "lint": {
-        "sentences": 35,
-        "avg_words": 7.9,
+        "sentences": 27,
+        "avg_words": 10.1,
         "long": 0,
         "banned": []
       },
@@ -266,20 +266,31 @@
     },
     "fb_ch11_storytellers_ledger_en": {
       "channel_id": "fb_ch11_storytellers_ledger_en",
-      "ts": 1796927083,
+      "ts": 1796928579,
       "fixes": [
-        "hook_rebuilt (55.2 → 60.0)",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "hook_rebuilt (56.5 → 60.0)",
         "proof_line_added",
         "multi_actor_cast(hero,narrator_en)"
       ],
       "hook_before": {
-        "total": 55.2,
+        "total": 56.5,
         "specificity": 80,
-        "stakes": 0,
-        "curiosity": 100,
-        "brevity": 75,
+        "stakes": 70,
+        "curiosity": 0,
+        "brevity": 100,
         "address": 0,
-        "words": 11
+        "words": 10
       },
       "hook_after": {
         "total": 60.0,
@@ -290,14 +301,14 @@
         "address": 0,
         "words": 7
       },
-      "proof_density": 0.49,
+      "proof_density": 0.21,
       "voice_roles": [
         "hero",
         "narrator_en"
       ],
       "lint": {
-        "sentences": 27,
-        "avg_words": 9.7,
+        "sentences": 26,
+        "avg_words": 9.5,
         "long": 0,
         "banned": []
       },
