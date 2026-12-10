@@ -39,6 +39,18 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
 
+      - name: 🔑 HF / ZeroGPU capacity report (يعمل في كل تشغيل)
+        run: |
+          python -u hf_fabric.py --probe || true
+          python -u -c "
+          import json, hf_fabric as H
+          toks = H.load_tokens(); led = H.QuotaLedger()
+          v = H.quota_verdict(toks, led)
+          print('[HF] tokens=', v['tokens'], 'usable_now=', v['usable_tokens_now'],
+                'clips_now=', v['clips_available_now'])
+          "
+        continue-on-error: true
+
       - name: Run 24/7 Autonomous Stagnation Detector, Scene Re-Director & Continuous Learning
         env:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
