@@ -2,70 +2,70 @@
   "tokens": {
     "HF_TOKEN_10": {
       "spent_sec": 0.0,
-      "window_start": 1796934734,
+      "window_start": 1796934750,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_8": {
       "spent_sec": 0.0,
-      "window_start": 1796934735,
+      "window_start": 1796934751,
       "calls": 10,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_9": {
       "spent_sec": 0.0,
-      "window_start": 1796934735,
+      "window_start": 1796934751,
       "calls": 10,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_1": {
       "spent_sec": 0.0,
-      "window_start": 1796934735,
+      "window_start": 1796934751,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_2": {
       "spent_sec": 0.0,
-      "window_start": 1796934736,
+      "window_start": 1796934752,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_3": {
       "spent_sec": 0.0,
-      "window_start": 1796934737,
+      "window_start": 1796934752,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_4": {
       "spent_sec": 0.0,
-      "window_start": 1796934737,
+      "window_start": 1796934752,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_5": {
       "spent_sec": 0.0,
-      "window_start": 1796934738,
+      "window_start": 1796934753,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_6": {
       "spent_sec": 0.0,
-      "window_start": 1796934738,
+      "window_start": 1796934753,
       "calls": 7,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_7": {
       "spent_sec": 0.0,
-      "window_start": 1796934738,
+      "window_start": 1796934753,
       "calls": 10,
       "failures": 0,
       "exhausted_until": 0
@@ -302,5 +302,5 @@
       "exhausted_until": 1796933666
     }
   },
-  "updated": 1796934738
+  "updated": 1796934753
 }
