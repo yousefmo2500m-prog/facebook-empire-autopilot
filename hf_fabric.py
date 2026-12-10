@@ -268,6 +268,14 @@ if __name__ == "__main__":
         (STATE / "hf_zerogpu_probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
         sys.exit(0)
 
+    if "--verdict" in sys.argv:
+        v = quota_verdict(toks, led)
+        print(f"[HF] tokens={v['tokens']} usable_now={v['usable_tokens_now']} "
+              f"clips_now={v['clips_available_now']} sec_per_clip={v['sec_per_clip']}")
+        if v["usable_tokens_now"] == 0:
+            print("[HF] WARN: no token with ZeroGPU quota now — motion falls back to cinematic camera moves.")
+        sys.exit(0)
+
     if "--probe" in sys.argv:
         rep = probe_tokens(toks)
         print(json.dumps({k: v for k, v in rep.items() if k != "per_token"}, ensure_ascii=False, indent=2))
