@@ -102,7 +102,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1796934729,
+      "ts": 1796934732,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
