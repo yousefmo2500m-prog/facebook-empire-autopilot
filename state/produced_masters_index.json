@@ -1,0 +1,39 @@
+{
+  "updated": 1796925896,
+  "run_id": "48607793701",
+  "pair": null,
+  "masters": [
+    {
+      "path": "output/ch6_daftar_rawi_documentary_16x9.mp4",
+      "mb": 33.8,
+      "pair": null,
+      "run_id": "48607793701",
+      "artifact": "masters-pair-None-48607793701",
+      "ts": 1796925896
+    },
+    {
+      "path": "output/ch6_daftar_rawi_reel.mp4",
+      "mb": 27.8,
+      "pair": null,
+      "run_id": "48607793701",
+      "artifact": "masters-pair-None-48607793701",
+      "ts": 1796925896
+    },
+    {
+      "path": "output/fb_ch11_storytellers_ledger_en_documentary_16x9.mp4",
+      "mb": 32.2,
+      "pair": null,
+      "run_id": "48607793701",
+      "artifact": "masters-pair-None-48607793701",
+      "ts": 1796925896
+    },
+    {
+      "path": "output/fb_ch11_storytellers_ledger_en_reel.mp4",
+      "mb": 23.2,
+      "pair": null,
+      "run_id": "48607793701",
+      "artifact": "masters-pair-None-48607793701",
+      "ts": 1796925896
+    }
+  ]
+}

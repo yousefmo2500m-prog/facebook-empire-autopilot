@@ -72,6 +72,24 @@
       ],
       "fingerprint": "0b840ab1f74e9e91",
       "created_at": "2026-12-10T17:12:59Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "lighthouse_keeper_alexandria_winter_storm",
+      "title": "رسالة الإزازة في فنار إسكندرية.. الوصية اللي صدمت الكل في النوة",
+      "core_entities": [
+        "رساله",
+        "الازازه",
+        "فنار",
+        "اسكندريه",
+        "الوصيه",
+        "اللي",
+        "صدمت",
+        "الكل"
+      ],
+      "fingerprint": "e60780f327e7478b",
+      "created_at": "2026-12-10T17:46:44Z"
     }
   ]
 }
