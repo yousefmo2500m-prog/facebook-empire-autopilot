@@ -144,13 +144,7 @@ jobs:
           HF_TOKEN_100: ${{ secrets.HF_TOKEN_100 }}
         run: |
           python -u hf_fabric.py --probe || true
-          python -u -c "
-          import json, hf_fabric as H
-          toks = H.load_tokens(); led = H.QuotaLedger()
-          v = H.quota_verdict(toks, led)
-          print('[HF] tokens=', v['tokens'], 'usable_now=', v['usable_tokens_now'],
-                'clips_now=', v['clips_available_now'])
-          "
+          python -u hf_fabric.py --verdict || true
         continue-on-error: true
 
       - name: Run 24/7 Autonomous Stagnation Detector, Scene Re-Director & Continuous Learning
@@ -342,15 +336,7 @@ jobs:
         run: |
           python -u hf_fabric.py --probe || true
           python -u hf_fabric.py --zerogpu || true
-          python -u -c "
-          import json, hf_fabric as H
-          toks = H.load_tokens(); led = H.QuotaLedger()
-          v = H.quota_verdict(toks, led)
-          print('[HF]', json.dumps(v, ensure_ascii=False))
-          if v['usable_tokens_now'] == 0:
-              print('[HF] ⚠️ لا يوجد توكن بحصة ZeroGPU متاحة الآن — الحركة الحقيقية ستُستبدل بلقطة سينمائية متحركة الكاميرا (لا فيديو ثابت).')
-          print(f"[HF] سعة الحركة الآن: {v['clips_available_now']} لقطة")
-          "
+          python -u hf_fabric.py --verdict || true
 
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
