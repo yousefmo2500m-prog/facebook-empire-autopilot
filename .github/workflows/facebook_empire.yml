@@ -340,6 +340,10 @@ jobs:
 
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
+          EQ_PAIR_NUM: ${{ matrix.pair_num }}
+          EQ_MAX_I2V_ATTEMPTS: "4"
+          EQ_MAX_I2V_FAILURES: "12"
+          EQ_ZEROGPU_BUDGET_SEC: "300"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -548,6 +552,47 @@ jobs:
           else
             python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
           fi
+
+      - name: 📤 Upload rendered masters (تحميل مباشر من GitHub — بدون مفاتيح)
+        if: always()
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: masters-pair-${{ matrix.pair_num }}-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            output/*.jpg
+            output/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 0
+
+      - name: 🗂️ فهرس الفيديوهات المنتجة (حتى لا يضيع أي ملف)
+        if: always()
+        run: |
+          python -u - <<'PYEOF'
+          import json, os, time
+          from pathlib import Path
+          out = Path("output"); idx = Path("state/produced_masters_index.json")
+          data = {"updated": int(time.time()), "run_id": os.environ.get("GITHUB_RUN_ID"),
+                  "pair": os.environ.get("EQ_PAIR_NUM"), "masters": []}
+          try:
+              if idx.exists(): data.update(json.loads(idx.read_text(encoding="utf-8"))); data["updated"]=int(time.time()); data["run_id"]=os.environ.get("GITHUB_RUN_ID")
+          except Exception: pass
+          data.setdefault("masters", [])
+          known = {m.get("path") for m in data["masters"]}
+          for f in sorted(out.glob("*.mp4")):
+              rel = str(f)
+              if rel in known: continue
+              data["masters"].append({"path": rel, "mb": round(f.stat().st_size/1e6,1),
+                                      "pair": os.environ.get("EQ_PAIR_NUM"),
+                                      "run_id": os.environ.get("GITHUB_RUN_ID"),
+                                      "artifact": f"masters-pair-{os.environ.get('EQ_PAIR_NUM')}-{os.environ.get('GITHUB_RUN_ID')}",
+                                      "ts": int(time.time())})
+          idx.parent.mkdir(parents=True, exist_ok=True)
+          idx.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"[✓] فهرس الماسترات: {len(data['masters'])} ملف")
+          PYEOF
 
       - name: Sync Smart Director State & Dashboard
         if: always()
