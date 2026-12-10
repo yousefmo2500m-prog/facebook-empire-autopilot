@@ -20,22 +20,22 @@
       "created_at": "2026-12-09T19:54:47Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "antique_watchmaker_khan_el_khalili_stopped_watch",
-      "title": "ساعة دهب رجعت تدق لوحدها بعد 20 سنة في خان الخليلي!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "petra_hidden_water_conduits_treasury_vault",
+      "title": "البتراء.. سر الغرفة الممنوعة تحت الخزنة اللي محدش يعرفه",
       "core_entities": [
-        "ساعه",
-        "رجعت",
-        "لوحدها",
-        "الخليلي",
-        "ساعاتي",
-        "الخليلي",
-        "العجوز",
-        "والساعه"
+        "البتراء",
+        "الغرفه",
+        "الممنوعه",
+        "الخزنه",
+        "اللي",
+        "محدش",
+        "يعرفه",
+        "الاوضه"
       ],
-      "fingerprint": "f7444e22632940d3",
-      "created_at": "2026-12-10T02:01:49Z"
+      "fingerprint": "e5615faad826c72b",
+      "created_at": "2026-12-10T02:02:06Z"
     }
   ]
 }
