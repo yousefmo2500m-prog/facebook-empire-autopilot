@@ -3,49 +3,53 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1796909944,
+      "ts": 1796907830,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
         "scrub_filler_or_split",
-        "hook_rebuilt (49.0 → 85.0)",
-        "multi_actor_cast(elder,hero,narrator)"
+        "scrub_filler_or_split",
+        "hook_rebuilt (46.5 → 52.5)",
+        "proof_line_added",
+        "multi_actor_cast(elder,entity,female_lead,hero,narrator)"
       ],
       "hook_before": {
-        "total": 49.0,
-        "specificity": 25,
+        "total": 46.5,
+        "specificity": 0,
         "stakes": 70,
-        "curiosity": 45,
-        "brevity": 100,
-        "address": 0,
-        "words": 10
-      },
-      "hook_after": {
-        "total": 85.0,
-        "specificity": 100,
-        "stakes": 100,
-        "curiosity": 75,
+        "curiosity": 70,
         "brevity": 100,
         "address": 0,
         "words": 8
       },
-      "proof_density": 1.05,
+      "hook_after": {
+        "total": 52.5,
+        "specificity": 0,
+        "stakes": 70,
+        "curiosity": 100,
+        "brevity": 100,
+        "address": 0,
+        "words": 8
+      },
+      "proof_density": 0.2,
       "voice_roles": [
         "elder",
+        "entity",
+        "female_lead",
         "hero",
         "narrator"
       ],
       "lint": {
-        "sentences": 9,
-        "avg_words": 8.2,
+        "sentences": 25,
+        "avg_words": 10.2,
         "long": 0,
         "banned": []
       },
       "gates": {
-        "G1_hook": true,
-        "G2_proof": true,
+        "G1_hook": false,
+        "G2_proof": false,
         "G3_sentence": true,
         "G4_cast": true
       },
@@ -96,19 +100,17 @@
       },
       "pass": true
     },
-    "c": {
-      "channel_id": "c",
-      "ts": 1796909941,
+    "selftest": {
+      "channel_id": "selftest",
+      "ts": 1796906344,
       "fixes": [
         "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (22.5 → 85.0)",
+        "hook_rebuilt (-25.0 → 75.0)",
         "multi_actor_cast(hero,narrator)"
       ],
       "hook_before": {
-        "total": 22.5,
-        "specificity": 25,
+        "total": -25.0,
+        "specificity": 0,
         "stakes": 0,
         "curiosity": 0,
         "brevity": 100,
@@ -116,22 +118,22 @@
         "words": 7
       },
       "hook_after": {
-        "total": 85.0,
-        "specificity": 100,
-        "stakes": 100,
-        "curiosity": 75,
+        "total": 75.0,
+        "specificity": 75,
+        "stakes": 70,
+        "curiosity": 100,
         "brevity": 100,
         "address": 0,
         "words": 8
       },
-      "proof_density": 1.9,
+      "proof_density": 2.52,
       "voice_roles": [
         "hero",
         "narrator"
       ],
       "lint": {
-        "sentences": 6,
-        "avg_words": 6.8,
+        "sentences": 4,
+        "avg_words": 7.8,
         "long": 0,
         "banned": []
       },
@@ -142,6 +144,61 @@
         "G4_cast": true
       },
       "pass": true
+    },
+    "fb_ch6_mythic_vault_en": {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "ts": 1796909321,
+      "fixes": [
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "scrub_filler_or_split",
+        "hook_rebuilt (11.2 → 31.2)",
+        "proof_line_added"
+      ],
+      "hook_before": {
+        "total": 11.2,
+        "specificity": 0,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 75,
+        "address": 0,
+        "words": 11
+      },
+      "hook_after": {
+        "total": 31.2,
+        "specificity": 0,
+        "stakes": 0,
+        "curiosity": 85,
+        "brevity": 95,
+        "address": 0,
+        "words": 6
+      },
+      "proof_density": 0.09,
+      "voice_roles": [
+        "narrator"
+      ],
+      "lint": {
+        "sentences": 26,
+        "avg_words": 10.3,
+        "long": 0,
+        "banned": []
+      },
+      "gates": {
+        "G1_hook": false,
+        "G2_proof": false,
+        "G3_sentence": true,
+        "G4_cast": false
+      },
+      "pass": false
     }
   }
 }

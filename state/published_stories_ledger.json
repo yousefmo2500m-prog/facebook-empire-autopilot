@@ -36,6 +36,24 @@
       ],
       "fingerprint": "46a34a0ea19f5830",
       "created_at": "2026-12-10T02:01:46Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "solomon_brass_vessels_sea_of_darkness",
+      "title": "القدر المختوم بالرصاص.. سر طليطلة اللي هيدمرنا!",
+      "core_entities": [
+        "القدر",
+        "المختوم",
+        "بالرصاص",
+        "طليطله",
+        "اللي",
+        "هيدمرنا",
+        "القدور",
+        "النحاس"
+      ],
+      "fingerprint": "9288130184fd3d3a",
+      "created_at": "2026-12-10T12:39:50Z"
     }
   ]
 }
