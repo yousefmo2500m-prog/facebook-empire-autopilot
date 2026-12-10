@@ -20,21 +20,21 @@
       "created_at": "2026-12-09T19:54:47Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "db_cooper_boeing_727_parachute_heist_fbi",
-      "title": "دي بي كوبر.. سرق الطيارة واختفى في الهوا من غير أثر!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "babylon_hanging_gardens_secret_tunnel",
+      "title": "سر نفق بابل.. لوح نبوخذنصر اللي بيحذرنا من اللي جاي!",
       "core_entities": [
-        "كوبر",
-        "الطياره",
-        "واختفي",
-        "الهوا",
-        "القضيه",
-        "الوحيده",
+        "بابل",
+        "نبوخذنصر",
         "اللي",
-        "غلبت"
+        "بيحذرنا",
+        "اللي",
+        "النفق",
+        "السري",
+        "اللي"
       ],
-      "fingerprint": "6edb57d56802c341",
+      "fingerprint": "46a34a0ea19f5830",
       "created_at": "2026-12-10T02:01:46Z"
     }
   ]
