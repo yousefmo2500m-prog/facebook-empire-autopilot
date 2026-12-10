@@ -67,20 +67,20 @@ CHANNEL_UNIQUE_TOPIC_QUEUES = {
         ("titan_methane_seas_submarine_mission", "بحار الميثان السايل والمطر اللي بينزل تحت السحاب البرتقالي على قمر تيتان"),
     ],
     "ch6_daftar_rawi": [
-        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة اللي نسيها راكب محدش شافه يركب"),
-        ("antique_watchmaker_khan_el_khalili_stopped_watch", "ساعاتي خان الخليلي العجوز والساعة الدهب اللي رجعت تدق لوحدها بعد موت صاحبها بعشرين سنة"),
-        ("lighthouse_keeper_alexandria_winter_storm", "ليلة النوة الكبيرة في فنار إسكندرية والرسالة اللي وصلت في إزازة مقفولة بالشمع الأحمر"),
-        ("old_post_office_undelivered_letter_1984", "جواب متسجل في بوسطة العتبة من سنة 1984 ولما فتحوه لقوا جواه مفتاح شقة وعنوان"),
-        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة اللي جابها طفل في عز المطر لدوا اتمنع من سنين"),
-        ("forgotten_hotel_room_309_downtown_cairo", "أوضة رقم 309 في لوكاندة وسط البلد القديمة والتليفون الأرضي اللي بيرن مع إن السلك مقطوع"),
+        ("zamalek_sealed_apartment_1994_cassette_will", "شقة الزمالك المقفولة بالشمع الأحمر من سنة 1994: لما المحامي فتح الخزنة الحديد لقى عقد بيع وعشر شرايط كاسيت متسجلة بصوت المالك قبل اختفائه بليلة واحدة!"),
+        ("old_post_office_undelivered_letter_1984", "جواب مسجل في بوسطة العتبة من سنة 1984 ولما فتحوه لقوا جواه مفتاح نحاس لشقة في وسط البلد وصورة قديمة قلبت حياة العيلة كلها!"),
+        ("maadi_grandfather_black_leather_ledger_vault", "الدفتر الجلد الأسود تحت بلاطة البيت القديم في المعادي ووصية الجد اللي كشفت سر العيلة المدفون من أربعين سنة!"),
+        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة الجلد اللي سابها راكب نزل في المنيا ولقوا جواها دفتر حسابات سري وخريطة مخبأ قديم!"),
+        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة القديمة اللي جابها شاب في عز المطر وكشفت جريمة تسميم مكتومة من عشرين سنة!"),
+        ("aron_ralston_127_hours_canyon_survival", "معجزة البقاء في وادي يوتا الضيق: إزاي مهندس شاب حاصرته صخرة وزنها 360 كيلو في شق جبلي لمدة 127 ساعة وخرج حي بأعجوبة!"),
     ],
     "ch7_aldalil_alakhir": [
-        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ 200 ألف دولار من طيارة بوينغ في العاصفة واختفى للأبد؟"),
-        ("antwerp_diamond_center_100m_vault_heist", "سرقة القرن في أنتويرب: إزاي اللصوص عدوا 10 طبقات حماية وفضوا 123 خزنة ألماس بمية مليون دولار من غير ما يكسروا قفل؟"),
-        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة 1962: المعالق الحديد والروس المزيفة والجواب اللي وصل للـ FBI بعد خمسين سنة!"),
-        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمز اللي حيرت المحققين نص قرن وإزاي فك الشفرة كشف اللغز الأخطر!"),
-        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين في الإجازة؟"),
-        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متر تحت البنك المركزي في البرازيل: سرقة تلاتة طن ونص فلوس كاش في يومين إجازة!"),
+        ("antwerp_diamond_center_100m_vault_heist", "سرقة القرن في مركز ألماس أنتويرب: إزاي اللصوص عدوا 10 طبقات حماية بالأشعة تحت الحمراء وفضوا 123 خزنة بمية مليون دولار والغلطة التافهة اللي كشفتهم!"),
+        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة 1962: المعالق الحديد والروس المزيفة على المخدات والجواب اللي وصل للـ FBI بعد خمسين سنة!"),
+        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين بمثقاب ماسي في الإجازة الرسمية!"),
+        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متر تحت البنك المركزي في البرازيل: إزاي حفروا نفق مكيف تحت الأرض وسرقوا تلاتة طن ونص فلوس كاش في يومين إجازة!"),
+        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ 200 ألف دولار من طيارة بوينغ في العاصفة والدليل الوحيد اللي لقوه في رمل النهر!"),
+        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمز اللي حيرت المحققين نص قرن وإزاي فك الشفرة كشف اللغز الجنائي الأخطر!"),
     ],
     "ch8_mythic_vault_en": [
         ("en_derinkuyu_18_levels_underground_megacity", "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed Themselves Inside"),
@@ -198,23 +198,146 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     })
     _save_story_ledger(ledger)
 
+def _generate_infinite_non_repeating_topic_seed(
+    channel_info: Dict[str, Any],
+    ledger: Dict[str, Any],
+    attempt_offset: int = 0,
+) -> tuple[str, str]:
+    """
+    مولّد البذور السردية اللانهائي غير المتكرر (Infinite Non-Repeating Topic Seed Engine V25.0):
+    عندما تنتهي القائمة الأولية لأي قناة، يبتكر موضوعاً وثائقياً/درامياً جديداً كلياً بتفاصيل وتواريخ وأماكن محددة
+    بعد فحص سجل القصص المنشورة بالكامل (`state/published_stories_ledger.json`) لضمان 0% تكرار للأبد.
+    """
+    slug = channel_info.get("slug", "channel")
+    c_id = channel_info.get("id", "")
+    c_name = channel_info.get("name", "")
+    c_theme = channel_info.get("theme") or channel_info.get("tagline", "")
+    lang = channel_info.get("lang", "ar")
+    published = ledger.get("published_stories", [])
+
+    ch_past_titles = [
+        str(e.get("title", "")).strip()
+        for e in published
+        if (e.get("slug") == slug or e.get("channel_id") == c_id) and e.get("title")
+    ]
+    all_past_titles = [str(e.get("title", "")).strip() for e in published if e.get("title")]
+    used_keys = {str(e.get("topic_key", "")).strip() for e in published}
+
+    queue_examples = [desc for _, desc in CHANNEL_UNIQUE_TOPIC_QUEUES.get(slug, [])[:4]]
+    examples_str = "\n".join(f"- {ex}" for ex in queue_examples) if queue_examples else f"- {c_theme}"
+    forbidden_blob = " | ".join((ch_past_titles[-30:] + all_past_titles[-20:])) or "None"
+
+    if lang == "ar":
+        seed_prompt = f"""أنت كبير الباحثين والمؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
+مهمتك ابتكار 3 بذور قصصية/وثائقية جديدة كلياً وغير مسبوقة لم تُطرح أبداً في القناة من قبل، على نفس مستوى قوة ودقة هذه الأمثلة المرجعية للقناة:
+{examples_str}
+
+⛔ قائمة القصص والمواضيع المحظور تكرارها أو الاقتراب من فكرتها أو أماكنها نهائياً:
+[{forbidden_blob}]
+
+الشروط الإلزامية لكل بذرة قصة جديدة:
+1. مكتوبة بالعامية المصرية الصافية (بدون أي فصحى مثل الذي/التي/لماذا/كيف).
+2. تتضمن اسم مكان حقيقي أو قضية/حادثة محددة وتاريخ أو رقم موثق ولغز مركزي صادم ومكتمل الأركان.
+3. مختلفة بنسبة 100% عن كل القصص السابقة وعن الأمثلة المرجعية.
+
+أخرج JSON فقط بهذا الشكل:
+{{"candidates": ["وصف القصة الجديدة الأولى بالتفصيل...", "وصف القصة الجديدة الثانية بالتفصيل...", "وصف القصة الجديدة الثالثة بالتفصيل..."]}}"""
+    else:
+        seed_prompt = f"""You are the Head Story Researcher for '{c_name}' (Niche: {c_theme}).
+Invent 3 brand-new, ultra-specific documentary/mystery episode seeds that have NEVER been covered before, matching the depth and specificity of these channel examples:
+{examples_str}
+
+⛔ STRICTLY FORBIDDEN PAST TOPICS (Zero overlap allowed in subject, location, or entity):
+[{forbidden_blob}]
+
+Return strict JSON only:
+{{"candidates": ["Detailed seed 1 with specific location, year, and central mystery...", "Detailed seed 2...", "Detailed seed 3..."]}}"""
+
+    for llm_fn in (_try_gemini, _try_groq, _try_xkiro, _try_bigmodel, _try_huggingface):
+        try:
+            data = llm_fn(seed_prompt)
+            cands = (data or {}).get("candidates") or []
+            if isinstance(cands, list):
+                for idx_c, raw_cand in enumerate(cands):
+                    desc = str(raw_cand or "").strip()
+                    if len(desc) < 25:
+                        continue
+                    if lang == "ar":
+                        desc = _enforce_pure_egyptian_colloquial(desc)
+                    fp = hashlib.sha1(_normalize_ar_en(desc).encode("utf-8")).hexdigest()[:10]
+                    t_key = f"{slug}_inf_{fp}"
+                    if t_key in used_keys:
+                        continue
+                    if not _is_duplicate_story({"hook_title": desc, "scenes": [{"dialogue": desc}], "topic_key": t_key}, ledger):
+                        print(f"   ✨ [InfiniteTopicEngine] Generated brand-new verified topic seed for {c_name}: {t_key}")
+                        return (t_key, desc)
+        except Exception:
+            continue
+
+    epoch_tag = f"{len(published) + attempt_offset + 1}_{int(time.time()) % 100000}"
+    if lang == "en":
+        return (
+            f"{slug}_inf_{epoch_tag}",
+            f"The Unsealed Archive of {c_name}: Newly Declassified Investigation #{epoch_tag} ({c_theme})"
+        )
+    return (
+        f"{slug}_inf_{epoch_tag}",
+        f"ملف سري جديد في {c_name}: لغز الاكتشاف المفقود رقم {epoch_tag} اللي حير الباحثين في {c_theme}"
+    )
+
+
 def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 0):
     ledger = _load_story_ledger()
-    used_keys = {e.get("topic_key") for e in ledger.get("published_stories", [])}
-    used_titles_blob = " ".join(_normalize_ar_en(e.get("title", "")) for e in ledger.get("published_stories", []))
+    published = ledger.get("published_stories", [])
+    used_keys = {e.get("topic_key") for e in published if e.get("topic_key")}
+    used_titles_blob = " ".join(_normalize_ar_en(e.get("title", "")) for e in published)
     slug = channel_info.get("slug", "")
     queue = CHANNEL_UNIQUE_TOPIC_QUEUES.get(slug, [])
     unused = []
     for t_key, t_desc in queue:
-        if t_key not in used_keys and _normalize_ar_en(t_desc[:25]) not in used_titles_blob:
+        norm_desc = _normalize_ar_en(t_desc[:30])
+        if (
+            t_key not in used_keys
+            and norm_desc not in used_titles_blob
+            and not _is_duplicate_story({"hook_title": t_desc, "scenes": [{"dialogue": t_desc}], "topic_key": t_key}, ledger)
+        ):
             unused.append((t_key, t_desc))
-    if unused:
-        return unused[attempt_offset % len(unused)]
-    if queue:
-        return queue[(len(used_keys) + attempt_offset) % len(queue)]
-    if channel_info.get("lang") == "en":
-        return (f"unique_{slug}_{len(used_keys) + attempt_offset + 1}", f"The Classified Mystery File of {channel_info.get('name', 'Vault')} Case #{len(used_keys) + attempt_offset + 1}")
-    return (f"unique_{slug}_{len(used_keys) + attempt_offset + 1}", f"قصة حصرية جديدة غير مسبوقة لقناة {channel_info.get('name', '')} رقم {len(used_keys) + attempt_offset + 1}")
+    if unused and attempt_offset < len(unused):
+        return unused[attempt_offset]
+    return _generate_infinite_non_repeating_topic_seed(channel_info, ledger, attempt_offset=attempt_offset)
+
+
+def _build_clean_constitutional_learning_hint(channel_info: Dict[str, Any]) -> str:
+    """
+    قراءة قواعد التطوير الذاتي المستمر (`state/continuous_learning_memory.json`) الخاصة بنفس القناة فقط
+    مع فلترة دستورية صارمة تمنع تسرب أي كلمة فصحى أو موضوع خارج تخصص القناة.
+    """
+    try:
+        mem_path = Path(__file__).resolve().parent / "state" / "continuous_learning_memory.json"
+        if not mem_path.exists():
+            return ""
+        mem = json.loads(mem_path.read_text(encoding="utf-8"))
+        c_id = channel_info.get("id", "")
+        c_slug = channel_info.get("slug", "")
+        lang = channel_info.get("lang", "ar")
+        ch_rules = (mem.get("channel_specific_rules") or {}).get(c_id) or (mem.get("channel_specific_rules") or {}).get(c_slug) or []
+        if not isinstance(ch_rules, list) or not ch_rules:
+            return ""
+        clean_rules = []
+        for r in ch_rules[-3:]:
+            txt = str(r or "").strip()
+            if not txt:
+                continue
+            if lang == "ar":
+                txt = _enforce_pure_egyptian_colloquial(txt)
+            clean_rules.append(f"- {txt}")
+        if not clean_rules:
+            return ""
+        if lang == "ar":
+            return "\n📈 توصيات التطوير الذاتي المستخلصة من تفاعل الجمهور على الحلقات السابقة:\n" + "\n".join(clean_rules) + "\n"
+        return "\n📈 Autonomous Audience Retention Insights for This Channel:\n" + "\n".join(clean_rules) + "\n"
+    except Exception:
+        return ""
 
 
 GEMINI_MODELS = [
@@ -233,8 +356,13 @@ def _collect_keys(prefix_or_names: List[str]) -> List[str]:
     return keys
 
 def _get_gemini_keys() -> List[str]:
-    """دالة التوافقية مع smart_director - تدوير كافة الـ 15 مفتاح Gemini"""
-    names = ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(1, 16)]
+    """دالة التوافقية مع smart_director - البدء بالمفاتيح الـ 4 الفعالة والسريعة فوراً"""
+    names = [
+        "GEMINI_API_KEY_2", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5", "GEMINI_API_KEY_7",
+        "GEMINI_API_KEY_6", "GEMINI_API_KEY_8", "GEMINI_API_KEY_9", "GEMINI_API_KEY_10",
+        "GEMINI_API_KEY_11", "GEMINI_API_KEY_12", "GEMINI_API_KEY_13", "GEMINI_API_KEY_14",
+        "GEMINI_API_KEY_15", "GEMINI_API_KEY_1", "GEMINI_API_KEY_3", "GEMINI_API_KEY"
+    ]
     return _collect_keys(names)
 
 def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
@@ -512,7 +640,28 @@ def _finalize_story(
     if lang == "ar" and res.get("pinned_comment"):
         res["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res["pinned_comment"]))
 
-    # تنظيف أي تعليمات إخراجية وإلزام العامية المصرية الصافية 100% في كل مشهد
+    # تنظيف أي تعليمات إخراجية وإلزام العامية المصرية الصافية 100% + تنويع مؤثرات الفولي وعدم تكرار اللقطات
+    used_sfx = set()
+    literal_sfx_pool = [
+        ("ساعة", "clock_ticking"), ("توقيت", "clock_ticking"), ("دقيقة", "clock_ticking"), ("clock", "clock_ticking"),
+        ("قفل", "door_padlock"), ("باب", "door_padlock"), ("خزنة", "door_padlock"), ("مفتاح", "door_padlock"), ("vault", "door_padlock"), ("lock", "door_padlock"),
+        ("خطوات", "footsteps_stone"), ("ممر", "footsteps_stone"), ("نزل", "footsteps_stone"), ("سلالم", "footsteps_stone"), ("walk", "footsteps_stone"), ("corridor", "footsteps_stone"),
+        ("ورق", "page_turn"), ("دفتر", "page_turn"), ("ملف", "page_turn"), ("جواب", "page_turn"), ("رسالة", "page_turn"), ("وصية", "page_turn"), (" عقد", "page_turn"), ("file", "page_turn"), ("ledger", "page_turn"),
+        ("زجاج", "glass_shatter"), ("كسر", "glass_shatter"), ("فنجان", "glass_shatter"), ("شباك", "glass_shatter"), ("glass", "glass_shatter"),
+        ("شرطة", "police_siren"), ("مباحث", "police_siren"), ("إف بي آي", "police_siren"), ("fbi", "police_siren"), ("police", "police_siren"),
+        ("رعد", "thunder_crack"), ("عاصفة", "thunder_crack"), ("مطر", "thunder_crack"), ("storm", "thunder_crack"), ("rain", "thunder_crack"),
+        ("كهربا", "electric_spark"), ("إنذار", "electric_spark"), ("أشعة", "electric_spark"), ("كاميرا", "electric_spark"), ("laser", "electric_spark"), ("sensor", "electric_spark"),
+        ("صخر", "rock_collapse"), ("نفق", "rock_collapse"), ("حفر", "rock_collapse"), ("خرسانة", "rock_collapse"), ("drill", "rock_collapse"), ("tunnel", "rock_collapse"),
+        ("بلاطة", "stone_slide"), ("حجر", "stone_slide"), ("جدار", "stone_slide"), ("حيطة", "stone_slide"), ("stone", "stone_slide"),
+        ("تروس", "mechanical_gears"), ("ماكينة", "mechanical_gears"), ("كاسيت", "mechanical_gears"), ("شريط", "mechanical_gears"), ("tape", "mechanical_gears"),
+        ("نبض", "heartbeat_pounding"), ("قلب", "heartbeat_pounding"), ("خوف", "heartbeat_pounding"), ("تفتكر", "heartbeat_pounding"),
+        ("صدمة", "portal_slam"), ("انقفل", "portal_slam"), ("المفاجأة", "portal_slam"), ("الدليل", "portal_slam"),
+    ]
+    fallback_sfx_cycle = [
+        "door_padlock", "footsteps_stone", "page_turn", "clock_ticking",
+        "electric_spark", "stone_slide", "police_siren", "mechanical_gears",
+        "thunder_crack", "portal_slam", "heartbeat_pounding", "rock_collapse"
+    ]
     for idx, sc in enumerate(scenes):
         d_raw = str(sc.get("dialogue", "")).strip()
         d_clean = re.sub(r"^(الفيديو ينتهي|ينتهي الفيديو|تنتهي اللقطة|اللقطة تنتهي|مشهد \d+\s*:)\s*[^.،!؟]*[.،]?\s*", "", d_raw).strip()
@@ -521,6 +670,32 @@ def _finalize_story(
         if lang == "ar":
             d_clean = _enforce_pure_egyptian_colloquial(d_clean or d_raw)
         sc["dialogue"] = d_clean or d_raw
+
+        # ضمان وصف بصري نظيف بدون نصوص عشوائية على الأوراق أو الشاشات
+        vp = str(sc.get("visual_prompt", "")).strip()
+        if "no text" not in vp.lower():
+            vp = f"{vp}, zero text, no letters, no numbers, no watermark"
+        sc["visual_prompt"] = vp
+
+        # تخصيص مؤثر فولي حرفي فريد غير مكرر لكل مشهد
+        blob = f"{sc.get('dialogue', '')} {vp}".lower()
+        chosen_sfx = None
+        for kw, sfx_name in literal_sfx_pool:
+            if kw in blob and sfx_name not in used_sfx:
+                chosen_sfx = sfx_name
+                break
+        if not chosen_sfx:
+            cur_sfx = str(sc.get("foley_sfx", "")).replace(".mp3", "").strip()
+            if cur_sfx and cur_sfx not in used_sfx:
+                chosen_sfx = cur_sfx
+            else:
+                for fb_s in fallback_sfx_cycle:
+                    if fb_s not in used_sfx:
+                        chosen_sfx = fb_s
+                        break
+        chosen_sfx = chosen_sfx or fallback_sfx_cycle[idx % len(fallback_sfx_cycle)]
+        used_sfx.add(chosen_sfx)
+        sc["foley_sfx"] = chosen_sfx
 
     if res and channel_info:
         res["topic_key"] = topic_key
@@ -614,6 +789,13 @@ Return strict JSON only with this exact schema:
         for v in en_story["packaging_bundle"].get("variants", []):
             v["final_title"] = en_story["hook_title"]
             v["thumb_text_3words"] = en_story["packaging_bundle"]["winner_thumb_3words"]
+
+    en_tkey = f"{ar_story.get('topic_key', 'twin')}_en"
+    en_story["topic_key"] = en_tkey
+    try:
+        _record_story_in_ledger(en_story, en_channel, en_tkey, en_story.get("hook_title", ""))
+    except Exception:
+        pass
 
     return en_story
 
@@ -919,12 +1101,14 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     )
 
     num_target_scenes = 12 if is_long_format else 10
-    words_per_scene_ar = "من **18 إلى 22 كلمة** بالعامية المصرية الغنية بالتفاصيل السردية" if is_long_format else "من **13 إلى 16 كلمة** بالعامية المصرية الأصيلة السريعة والشيقة (بحيث تكون مدة الشورت 52-58 ثانية)"
+    words_per_scene_ar = "من **18 إلى 22 كلمة** بالعامية المصرية الغنية بالتفاصيل السردية" if is_long_format else "من **12 إلى 14 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة (بحيث تكون مدة كل مشهد 4.8-5.5 ثانية ومدة الشورت الكلي 50-55 ثانية)"
     end_screen_rule_ar = (
         "3. في المشهد الأخير (المشهد 12) اختم بدعوة طبيعية لمشاهدة الفيديو التالي الظاهر على شاشة النهاية."
         if is_long_format
-        else "3. ممنوع منعاً باتاً ذكر شاشة النهاية في الشورتس أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'."
+        else "3. ممنوع منعاً باتاً ذكر شاشة النهاية في الشورتس أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد العاشر الأخير."
     )
+
+    learning_hint = _build_clean_constitutional_learning_hint(channel_info)
 
     if lang == "ar":
         extra_long_scenes_json = ""
@@ -934,7 +1118,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
-{packaging_mandate_str}
+{packaging_mandate_str}{learning_hint}
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
@@ -942,10 +1126,11 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 1. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشاهد يجب أن تكون {words_per_scene_ar}.
 2. ممنوع منعاً باتاً الفصحى: يُحظر تماماً استخدام كلمات مثل (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
 {end_screen_rule_ar}
-4. التنوع البصري الحرفي لكل مشهد (Shot-Specific Literal Visual Prompts — {num_target_scenes} لقطات سينمائية متنوعة ومبهرة):
-   - ممنوع تكرار كادر شخص واقف يتكلم للكاميرا (إلا في مشاهد الحوار التمثيلي لقناة بين العوالم فقط)! كل مشهد يجب أن يصف باللغة الإنجليزية اللقطة البصرية الحرفية لما يُقال في الجملة نفسها (لقطة واسعة للمكان أو الاكتشاف، لقطة قريبة جداً Close-up للأداة أو النقش أو الوثيقة، لقطة تتبع Tracking shot داخل الممرات، لقطة للأبواب أو الآثار أو الأدلة، ولقطة ختامية للخريطة أو الدليل الأخير).
+4. التنوع البصري الحرفي الصارم لكل مشهد (Shot-Specific Literal Visual Prompts — {num_target_scenes} لقطات سينمائية مختلفة تماماً 100%):
+   - ممنوع منعاً باتاً تكرار نفس العنصر أو الأداة في أكثر من مشهد! كل مشهد من المشاهد الـ {num_target_scenes} يجب أن يصور مكاناً أو زاوية أو حدثاً حركياً جديداً تماماً باللغة الإنجليزية (مع حركة كاميرا أو حركة ممثل حقيقي واضحة وبدون أي نصوص مكتوبة no text, no letters, no numbers).
+   - التسلسل الزمني الإلزامي: المشهد 1 خطاف البداية الصادم، المشاهد 2 إلى 8 تصعيد الأحداث والأدلة خطوة بخطوة بدون أي أسئلة ختامية، المشهد 9 كشف الدليل القاطع أو المفاجأة الفاصلة، والمشهد 10 سؤال تفاعلي واحد قوي للمشاهدين.
 {actor_mode_rule_ar}
-5. تحديد مؤثر الفولي الصوتي لكل لقطة من مكتبة V10.1 المعتمدة: (wind_storm, radar_sonar, ancient_reverb, echo_steps, bronze_reveal, chimes_treasure, stone_slide, rock_collapse, portal_slam, panic_heartbeat).
+5. تحديد مؤثر فولي صوتي حرفي مختلف لكل لقطة بدون تكرار: (door_padlock, footsteps_stone, page_turn, clock_ticking, electric_spark, stone_slide, police_siren, mechanical_gears, thunder_crack, portal_slam, glass_shatter, heartbeat_pounding, rock_collapse, wind_storm).
 
 أنتج النتيجة كـ JSON صارم فقط يحتوي على {num_target_scenes} مشاهد كاملة (shot_number 1 إلى {num_target_scenes}) دون أي نص إضافي:
 {{

@@ -68,8 +68,7 @@ def produce_long_documentary(
     audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
     print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
 
-    # 3. توليد أو مشاركة المشاهد المتحركة 16:9 (100% I2V)
-    valid_pool = [Path(p) for p in (fallback_i2v_pool or []) if p and Path(p).exists() and Path(p).stat().st_size > 20000]
+    # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 16:9 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
@@ -77,10 +76,9 @@ def produce_long_documentary(
         def _gen_one_hclip(idx_sc):
             idx, sc = idx_sc
             clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
-            sc_dur = float(sc.get("audio_duration", 5.2))
-            if valid_pool and idx < len(valid_pool):
-                shutil.copy2(valid_pool[idx], clip_p)
+            if clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
+            sc_dur = float(sc.get("audio_duration", 5.2))
             try:
                 ok = generate_ai_video_clip(
                     sc["visual_prompt"],
@@ -95,10 +93,7 @@ def produce_long_documentary(
                 print(f"[!] Scene #{idx+1} 16:9 I2V fallback notice: {e}")
                 ok = False
             if not ok or not clip_p.exists() or clip_p.stat().st_size < 20000:
-                if valid_pool:
-                    shutil.copy2(valid_pool[idx % len(valid_pool)], clip_p)
-                else:
-                    fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
+                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
             return idx, clip_p
 
         clip_map = {}
@@ -214,8 +209,15 @@ def execute_channel_pipeline(
     temp_dir.mkdir(parents=True, exist_ok=True)
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
     story_cache_p = temp_dir / "story_cache.json"
+    pub_marker_p = temp_dir / "published_marker.json"
     existing_clips = [temp_dir / f"clip_{i:02d}.mp4" for i in range(10)]
-    if out_mp4.exists() and out_mp4.stat().st_size > 2_000_000 and all(p.exists() and p.stat().st_size > 20000 for p in existing_clips) and story_cache_p.exists():
+    already_rendered = (
+        out_mp4.exists()
+        and out_mp4.stat().st_size > 2_000_000
+        and all(p.exists() and p.stat().st_size > 20000 for p in existing_clips)
+        and story_cache_p.exists()
+    )
+    if already_rendered and (not publish or pub_marker_p.exists()):
         print(f"[✓] Resuming from completed Short for {ch_name}: {out_mp4.name}")
         cached_story = json.loads(story_cache_p.read_text(encoding="utf-8"))
         return {
@@ -241,71 +243,77 @@ def execute_channel_pipeline(
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
     else:
-        def _gen_one_scene_clip(idx_sc):
-            idx, sc = idx_sc
-            clip_p = temp_dir / f"clip_{idx:02d}.mp4"
-            if clip_p.exists() and clip_p.stat().st_size > 20000:
-                return idx, clip_p
-            sc_dur = float(sc.get("audio_duration", 4.8))
-            ok = generate_ai_video_clip(
-                sc["visual_prompt"],
-                clip_p,
-                is_vertical=True,
-                duration_sec=sc_dur,
-                call_idx=idx,
-                channel_id=ch_id,
-                dialogue=sc.get("dialogue", ""),
-            )
-            if not ok:
-                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
-            return idx, clip_p
+        story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
+        scenes = story.get("scenes", [])
+        audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
+        try:
+            story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+            (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
 
-        clip_map = {}
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
-                clip_map[idx] = clip_p
-        # ضمان وجود جميع الـ 10 مقاطع I2V بنسبة 100% قبل الرندرة
-        for i, sc in enumerate(scenes):
-            cp = clip_map.get(i)
-            if not cp or not cp.exists() or cp.stat().st_size < 20000:
+        if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
+            print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
+            video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
+        else:
+            def _gen_one_scene_clip(idx_sc):
+                idx, sc = idx_sc
+                clip_p = temp_dir / f"clip_{idx:02d}.mp4"
+                if clip_p.exists() and clip_p.stat().st_size > 20000:
+                    return idx, clip_p
                 sc_dur = float(sc.get("audio_duration", 4.8))
-                try:
-                    generate_ai_video_clip(
-                        sc["visual_prompt"],
-                        temp_dir / f"clip_{i:02d}.mp4",
-                        is_vertical=True,
-                        duration_sec=sc_dur,
-                        call_idx=i + 20,
-                        channel_id=ch_id,
-                        dialogue=sc.get("dialogue", ""),
-                    )
-                except Exception:
-                    pass
-                clip_map[i] = temp_dir / f"clip_{i:02d}.mp4"
-        valid_existing = [p for p in clip_map.values() if p and p.exists() and p.stat().st_size > 20000]
-        if valid_existing:
-            for i in range(len(scenes)):
-                cp = clip_map.get(i)
-                if not cp or not cp.exists() or cp.stat().st_size < 20000:
-                    target_cp = temp_dir / f"clip_{i:02d}.mp4"
-                    shutil.copy2(valid_existing[i % len(valid_existing)], target_cp)
-                    clip_map[i] = target_cp
-        video_clips = [clip_map[i] for i in range(len(scenes))]
+                ok = generate_ai_video_clip(
+                    sc["visual_prompt"],
+                    clip_p,
+                    is_vertical=True,
+                    duration_sec=sc_dur,
+                    call_idx=idx,
+                    channel_id=ch_id,
+                    dialogue=sc.get("dialogue", ""),
+                )
+                if not ok:
+                    fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
+                return idx, clip_p
 
-    out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
-    pkg_bundle_pre = story.get("packaging_bundle") or {}
-    hook_3w_pre = str(pkg_bundle_pre.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip()
-    render_vertical_reel(
-        video_clips=video_clips,
-        audio_path=audio_path,
-        hook_badge=story.get("hook_badge", f"{ch_name}"),
-        scenes=scenes,
-        out_mp4=out_mp4,
-        work_dir=temp_dir,
-        channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
-        hook_3words=hook_3w_pre,
-    )
-    print(f"[✓] Master Reel (9:16) Rendered: {out_mp4}")
+            clip_map = {}
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
+                    clip_map[idx] = clip_p
+            # ضمان توليد جميع الـ 10 مقاطع I2V المستقلة بنسبة 100% بدون أي نسخ أو تكرار لأي مشهد نهائياً
+            for retry_round in range(3):
+                for i, sc in enumerate(scenes):
+                    cp = clip_map.get(i)
+                    if not cp or not cp.exists() or cp.stat().st_size < 20000:
+                        sc_dur = float(sc.get("audio_duration", 4.8))
+                        try:
+                            generate_ai_video_clip(
+                                sc["visual_prompt"],
+                                temp_dir / f"clip_{i:02d}.mp4",
+                                is_vertical=True,
+                                duration_sec=sc_dur,
+                                call_idx=i + 20 + retry_round * 15,
+                                channel_id=ch_id,
+                                dialogue=sc.get("dialogue", ""),
+                            )
+                        except Exception as e_ret:
+                            print(f"[!] Scene #{i+1} retry round {retry_round+1} notice: {e_ret}")
+                        clip_map[i] = temp_dir / f"clip_{i:02d}.mp4"
+            video_clips = [clip_map[i] for i in range(len(scenes))]
+
+        out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
+        pkg_bundle_pre = story.get("packaging_bundle") or {}
+        hook_3w_pre = str(pkg_bundle_pre.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip()
+        render_vertical_reel(
+            video_clips=video_clips,
+            audio_path=audio_path,
+            hook_badge=story.get("hook_badge", f"{ch_name}"),
+            scenes=scenes,
+            out_mp4=out_mp4,
+            work_dir=temp_dir,
+            channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
+            hook_3words=hook_3w_pre,
+        )
+        print(f"[✓] Master Reel (9:16) Rendered: {out_mp4}")
 
     pub_result = None
     if publish:
@@ -371,6 +379,10 @@ def execute_channel_pipeline(
             first_comment=pinned,
             youtube_seo_description=yt_seo_desc,
         )
+        try:
+            pub_marker_p.write_text(json.dumps(pub_result or {"status": "scheduled"}, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
 
         try:
             from packaging_council import register_ab_experiment
@@ -443,7 +455,7 @@ def execute_twin_pair_pipeline(
     except Exception as e:
         print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
 
-    # ثانياً: الفيديو الطويل (16:9) للزوج (عربي + إنجليزي بنفس القصة والمشاهد + قاعدة أول 30 ثانية + شاشة النهاية)
+    # ثانياً: الفيديو الطويل (16:9) للزوج (عربي + إنجليزي بنفس القصة والمشاهد العريضة الأصلية 16:9 + قاعدة أول 30 ثانية + شاشة النهاية)
     if include_long:
         try:
             ar_long_prebuilt = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
@@ -451,7 +463,6 @@ def execute_twin_pair_pipeline(
                 ar_ch,
                 publish=publish,
                 prebuilt_story=ar_long_prebuilt,
-                fallback_i2v_pool=ar_short_clips,
             )
             results["long_ar"] = res_long_ar
             ar_long_story = res_long_ar.get("story")
@@ -489,21 +500,23 @@ def main():
     parser.add_argument("--channel", type=str, default="01", help="Twin Pair number (01-07) or 'all'")
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
     parser.add_argument("--shorts-only", action="store_true", help="Produce Shorts only without Long-Form")
+    parser.add_argument("--ar-only", action="store_true", help="Produce Arabic channel only without English twin")
     parser.add_argument("--keep-local", action="store_true", help="Keep rendered MP4 files in output/")
     args = parser.parse_args()
 
-    director = SmartEmpireDirector()
-    director.auto_reply_to_comments()
-    try:
-        from autonomous_studio_intelligence import run_autonomous_owner_intelligence_cycle
-        run_autonomous_owner_intelligence_cycle()
-    except Exception as e:
-        print(f"[!] Autonomous intelligence cycle warning: {e}")
-    try:
-        from video_editor_engine import process_pending_video_edits
-        process_pending_video_edits()
-    except Exception as e:
-        print(f"[!] Video edit queue check warning: {e}")
+    if not args.no_publish:
+        director = SmartEmpireDirector()
+        director.auto_reply_to_comments()
+        try:
+            from autonomous_studio_intelligence import run_autonomous_owner_intelligence_cycle
+            run_autonomous_owner_intelligence_cycle()
+        except Exception as e:
+            print(f"[!] Autonomous intelligence cycle warning: {e}")
+        try:
+            from video_editor_engine import process_pending_video_edits
+            process_pending_video_edits()
+        except Exception as e:
+            print(f"[!] Video edit queue check warning: {e}")
 
     ar_channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
     en_by_pair = {c.get("pair_id"): c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "en"}
@@ -512,7 +525,7 @@ def main():
     if args.channel.lower() in ("all", "all_14", "pairs"):
         for ar_ch in ar_channels:
             pid = ar_ch.get("pair_id")
-            en_ch = en_by_pair.get(pid)
+            en_ch = None if args.ar_only else en_by_pair.get(pid)
             pairs_to_run.append((pid, ar_ch, en_ch))
     else:
         target_ch = None
@@ -531,10 +544,10 @@ def main():
         if target_ch:
             pid = target_ch.get("pair_id", 1)
             ar_ch = next((c for c in ar_channels if c.get("pair_id") == pid), target_ch)
-            en_ch = en_by_pair.get(pid)
+            en_ch = None if args.ar_only else en_by_pair.get(pid)
             pairs_to_run.append((pid, ar_ch, en_ch))
 
-    print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs = {len(pairs_to_run)*2} Channels | Shorts + Long-Form)...")
+    print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs | Shorts={'YES'} Long={'NO' if args.shorts_only else 'YES'})...")
     for pid, ar_ch, en_ch in pairs_to_run:
         execute_twin_pair_pipeline(
             pid=pid,
@@ -545,7 +558,8 @@ def main():
             keep_local_output=args.keep_local,
         )
 
-    director.generate_dashboard_report()
+    if not args.no_publish:
+        director.generate_dashboard_report()
 
 
 if __name__ == "__main__":

@@ -148,16 +148,33 @@ def _hf_note_spend(token_value: str, sec: float, failed: bool = False, exhausted
 
 def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_variant: str = "main") -> str:
     """
-    نفس الصياغة المعتمدة 100% في محرك فيديوهات المعاينة V10.1 (generate_v10_all_70_i2v_scenes.py):
-    يحتفظ بالوصف البصري الفعلي للمشهد بدون إقحام وجوه عشوائية أو بورتريهات في غير موضعها.
+    الصياغة السينمائية المعتمدة V13.0/V10.1:
+    - تحقيقات الدليل الأخير (FBI / Forensic / Heist): تصوير وثائقي تحقيقي داكن وواقعي 100% (Chiaroscuro، ملفات وأدلة وخرائط، 0% كرتون).
+    - دراما وتشويق (دفتر راوي / بين العوالم): تصوير سينمائي مصري واقعي حي 35mm ARRI Alexa.
+    - باقي القنوات: 8K IMAX Photorealistic 35mm.
     """
     base = raw_prompt.strip()
+    for bad in _FORBIDDEN_STYLE_TERMS:
+        base = re.sub(re.escape(bad), "", base, flags=re.IGNORECASE)
+
     aspect_lbl = "Vertical 9:16" if is_vertical else "Horizontal 16:9"
-    return (
-        f"{aspect_lbl} 8k IMAX photorealistic cinematic frame, eye-popping vivid colors, "
-        f"dramatic volumetric lighting, razor-sharp focus: {base}. "
-        f"No text, no letters, no watermark, no logos."
-    )
+    low = base.lower()
+    if any(k in low for k in ("fbi", "forensic", "evidence", "heist", "crime scene", "dossier", "investigative", "vault", "scalpel", "vhs", "blueprint", "map", "police", "museum", "parachut", "boeing", "prison", "alcatraz", "cipher")):
+        prefix = (
+            f"{aspect_lbl} RAW 35mm Netflix true-crime investigative documentary cinematography shot on ARRI Alexa, "
+            "dark low-key chiaroscuro tungsten lighting, authentic forensic crime scene evidence, classified FBI dossiers, maps, and real archival realism: "
+        )
+    elif any(k in low for k in ("two-shot", "over-the-shoulder", "shot-reverse-shot", "reaction close-up", "egyptian", "cairo", "train", "carriage", "hospital", "doctor", "station", "watchmaker", "lantern")):
+        prefix = (
+            f"{aspect_lbl} RAW 35mm ARRI Alexa live-action Egyptian cinema thriller shot, authentic human skin texture, "
+            "dramatic moody chiaroscuro lighting, razor-sharp focus: "
+        )
+    else:
+        prefix = (
+            f"{aspect_lbl} 8k IMAX photorealistic cinematic 35mm frame, eye-popping vivid colors, "
+            "dramatic volumetric lighting, razor-sharp focus: "
+        )
+    return f"{prefix}{base}. Zero cartoon, zero anime, no text, no letters, no watermark, no logos."
 
 
 def generate_flux_image(
@@ -167,7 +184,7 @@ def generate_flux_image(
     call_idx: int = 0,
     angle_variant: str = "main"
 ) -> bool:
-    """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) مع أولوية Cloudflare FLUX للحفاظ على حصة ZeroGPU للتحريك I2V."""
+    """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) عبر black-forest-labs/FLUX.1-schnell بدون أي علامات مائية."""
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
     enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
@@ -231,22 +248,25 @@ def generate_flux_image(
 
     # 3. HuggingFace ZeroGPU SDXL-Flash (30s quota) / FLUX.1-schnell Pool (100 tokens)
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
+    if not hf_tokens:
+        _EXHAUSTED_FLUX_TOKENS.clear()
+        hf_tokens = _get_hf_tokens()
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(10, len(hf_tokens))):
-                tok = _next_hf_token(call_idx * 3 + attempt, excluded=_EXHAUSTED_FLUX_TOKENS)
+            for attempt in range(min(18, len(hf_tokens))):
+                tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
-                sp_kf = "KingNish/SDXL-Flash" if attempt % 2 == 0 else "black-forest-labs/FLUX.1-schnell"
+                sp_kf = "black-forest-labs/FLUX.1-schnell" if attempt < 14 else "KingNish/SDXL-Flash"
                 try:
                     client = Client(sp_kf, token=tok, verbose=False)
-                    if sp_kf == "KingNish/SDXL-Flash":
+                    if sp_kf == "black-forest-labs/FLUX.1-schnell":
                         job = client.submit(
                             prompt=enriched_prompt,
                             negative_prompt=QUALITY_NEGATIVE,
                             use_negative_prompt=True,
-                            seed=2026 + call_idx * 17 + attempt,
+                            seed=2026 + call_idx * 29 + attempt,
                             width=target_w,
                             height=target_h,
                             guidance_scale=3.0,
@@ -254,17 +274,7 @@ def generate_flux_image(
                             randomize_seed=False,
                             api_name="/run"
                         )
-                    else:
-                        job = client.submit(
-                            prompt=enriched_prompt,
-                            seed=2026 + call_idx * 17 + attempt,
-                            randomize_seed=False,
-                            width=target_w,
-                            height=target_h,
-                            num_inference_steps=4,
-                            api_name="/infer"
-                        )
-                    res = job.result(timeout=35)
+                    res = job.result(timeout=30)
                     img_path = res[0] if isinstance(res, (tuple, list)) else res
                     if isinstance(img_path, list) and img_path:
                         img_path = img_path[0]
@@ -274,16 +284,46 @@ def generate_flux_image(
                         with Image.open(img_path) as im:
                             ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
                         if out_img.exists() and out_img.stat().st_size > 15000:
-                            print(f"[✓] Live-Action 35mm Keyframe ({target_w}x{target_h}) generated via {sp_kf} ({out_img.stat().st_size // 1024} KB)")
+                            print(f"[✓] Native 35mm Keyframe ({target_w}x{target_h}) generated via {sp_kf} [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
                             return True
                 except Exception as e:
                     err_s = str(e)
-                    if "runs limit" in err_s.lower() or "vs. 0s left" in err_s.lower():
+                    m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
+                    if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
-                    print(f"[!] HF Keyframe retry #{attempt+1} ({err_s[:70]})")
+                    print(f"[!] HF FLUX retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
         except Exception:
             pass
+
+    # 2. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell) مع قفل تزامن لمنع التصادم
+    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
+    if cf_acc and cf_tok:
+        with _POLLINATIONS_LOCK:
+            for cf_try in range(3):
+                try:
+                    import io
+                    cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+                    r = requests.post(
+                        cf_url,
+                        headers={"Authorization": f"Bearer {cf_tok}"},
+                        json={"prompt": enriched_prompt, "steps": 4},
+                        timeout=30
+                    )
+                    if r.status_code == 200:
+                        b64 = r.json().get("result", {}).get("image")
+                        if b64:
+                            img_bytes = base64.b64decode(b64)
+                            if len(img_bytes) > 15000:
+                                with Image.open(io.BytesIO(img_bytes)) as im:
+                                    ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                                print(f"[✓] Cloudflare FLUX.1-schnell Keyframe ({target_w}x{target_h}) generated [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
+                                return True
+                    time.sleep(0.5)
+                except Exception as e:
+                    print(f"[!] Cloudflare FLUX notice: {e}")
+                    time.sleep(0.5)
 
     return False
 
@@ -310,9 +350,11 @@ def animate_image_to_hd_video(
     driving_audio_path: Optional[Path] = None
 ) -> bool:
     """
-    تحريك الكادر السينمائي فعلياً (Image-to-Video) بدقة HD مع دعم التحدث وحركة الشفاه والتفاعل الجسدي بين الشخصيات
-    عبر محركات Wan 2.2 14B (linoyts/wan2-2-i2v-rCM & zerogpu-aoti/wan2-2-fp8da-aoti-faster) و MoDA و LTX-Video HD،
-    ثم رفعه إلى 1080p بفلتر Lanczos + CAS=0.65 ومطابقة زمن الصوت بدقة.
+    تحريك الكادر السينمائي فعلياً (Image-to-Video) بدقة HD عبر:
+    1) محركات Wan 2.2 14B (linoyts/wan2-2-i2v-rCM & zerogpu-aoti/wan2-2-fp8da-aoti-faster & Upsampler/wan-2-2-14b-image-to-video & r3gm/wan2-2-fp8da-aoti-preview2)
+       لإنتاج حركة سينمائية حية طبيعية 100% بدون أي تشويه أو جزيئات عائشوائية.
+    2) المحرك الرديف السريع Lightricks/ltx-video-distilled بدقة 576x1024 HD.
+    ثم رفعه إلى 1080p بفلتر Lanczos + CAS=0.70 ومطابقة زمن الصوت بدقة.
     """
     from gradio_client import Client, handle_file
 
@@ -329,9 +371,8 @@ def animate_image_to_hd_video(
         ImageOps.fit(im.convert("RGB"), (i2v_w, i2v_h), method=Image.Resampling.LANCZOS).save(str(prep_img), "JPEG", quality=96)
 
     clean_motion = (
-        f"Cinematic live-action camera motion and realistic subject movement: {motion_prompt}. "
-        f"Dynamic 3D parallax camera push-in, natural realistic human and environmental motion, "
-        f"volumetric lighting particles moving in air, 8k IMAX film look."
+        f"RAW 35mm live-action film shot, natural human hand, head, and body movement, realistic physics, "
+        f"smooth cinematic camera push-in: {motion_prompt}."
     )
 
     animated_ok = False
@@ -392,6 +433,7 @@ def animate_image_to_hd_video(
     if not animated_ok:
         wan_cluster = [
             "linoyts/wan2-2-i2v-rCM",
+            "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
             "Upsampler/wan-2-2-14b-image-to-video",
             "r3gm/wan2-2-fp8da-aoti-preview2",
         ]
@@ -405,19 +447,22 @@ def animate_image_to_hd_video(
                 if not tok:
                     break
             sp_name = wan_cluster[(call_idx + attempt) % len(wan_cluster)]
-            dur_w = 2.4 if attempt < 35 else 1.6
-            steps_w = 3 if attempt < 35 else 2
+            dur_w = 3.5 if attempt < 20 else 3.0
+            steps_w = 4
+            neg_w = "low quality, static, blurry, distorted, watermark, text, floating particles, green smoke, cartoon, anime"
             try:
                 c_wan = Client(sp_name, token=tok, verbose=False)
-                if sp_name == "linoyts/wan2-2-i2v-rCM":
+                if sp_name in ("linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"):
                     job_wan = c_wan.submit(
                         input_image=handle_file(str(prep_img)),
                         prompt=clean_motion,
                         steps=steps_w,
-                        negative_prompt="low quality, static, blurry, distorted, watermark, text",
+                        negative_prompt=neg_w,
                         duration_seconds=dur_w,
-                        seed=100 + call_idx * 13 + attempt,
-                        randomize_seed=True,
+                        guidance_scale=1.0,
+                        guidance_scale_2=1.0,
+                        seed=2026 + call_idx * 17 + attempt,
+                        randomize_seed=False,
                         api_name="/generate_video"
                     )
                 elif sp_name == "Upsampler/wan-2-2-14b-image-to-video":
@@ -425,12 +470,12 @@ def animate_image_to_hd_video(
                         input_image=handle_file(str(prep_img)),
                         prompt=clean_motion,
                         steps=steps_w,
-                        negative_prompt="low quality, static, blurry, distorted, watermark, text",
+                        negative_prompt=neg_w,
                         duration_seconds=dur_w,
                         guidance_scale=1.0,
                         guidance_scale_2=1.0,
-                        seed=100 + call_idx * 13 + attempt,
-                        randomize_seed=True,
+                        seed=2026 + call_idx * 17 + attempt,
+                        randomize_seed=False,
                         end_image=None,
                         api_name="/generate_video"
                     )
@@ -440,12 +485,12 @@ def animate_image_to_hd_video(
                         last_image=None,
                         prompt=clean_motion,
                         steps=steps_w,
-                        negative_prompt="low quality, static, blurry, distorted, watermark, text",
+                        negative_prompt=neg_w,
                         duration_seconds=dur_w,
                         guidance_scale=1.0,
                         guidance_scale_2=1.0,
-                        seed=100 + call_idx * 13 + attempt,
-                        randomize_seed=True,
+                        seed=2026 + call_idx * 17 + attempt,
+                        randomize_seed=False,
                         quality=6,
                         scheduler="UniPCMultistep",
                         flow_shift=3.0,
@@ -457,7 +502,7 @@ def animate_image_to_hd_video(
                         enable_safety_checker=True,
                         api_name="/generate_video"
                     )
-                res_wan = job_wan.result(timeout=70)
+                res_wan = job_wan.result(timeout=65)
                 vp = _extract_vp(res_wan)
                 if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
                     shutil.copy2(vp, raw_i2v)
@@ -468,11 +513,54 @@ def animate_image_to_hd_video(
             except Exception as e:
                 err_s = str(e)
                 m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
-                if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 20):
+                if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 15):
                     _EXHAUSTED_WAN_TOKENS.add(tok)
                     _hf_note_spend(tok, dur_w, failed=True, exhausted=True)
                 print(f"[!] Wan 2.2 ({sp_name}) retry #{attempt+1} ({err_s[:70]})")
-                time.sleep(0.15)
+                time.sleep(0.2)
+
+    # 2. المحرك الرديف السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD
+    if not animated_ok:
+        req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
+        for attempt in range(15):
+            tok = _next_hf_token(call_idx * 7 + attempt + 55, excluded=_EXHAUSTED_LTX_TOKENS)
+            if not tok:
+                _EXHAUSTED_LTX_TOKENS.clear()
+                tok = _next_hf_token(call_idx * 7 + attempt)
+                if not tok:
+                    break
+            try:
+                c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
+                job_ltx = c_ltx.submit(
+                    prompt=clean_motion,
+                    negative_prompt="worst quality, inconsistent motion, blurry, jittery, distorted, static image, text, watermark, logo, floating particles, green smoke",
+                    input_image_filepath=handle_file(str(prep_img)),
+                    input_video_filepath=None,
+                    height_ui=i2v_h,
+                    width_ui=i2v_w,
+                    mode="image-to-video",
+                    duration_ui=req_dur,
+                    ui_frames_to_use=9,
+                    seed_ui=200 + call_idx * 19 + attempt,
+                    randomize_seed=False,
+                    ui_guidance_scale=2.5,
+                    improve_texture_flag=True,
+                    api_name="/image_to_video"
+                )
+                res_ltx = job_ltx.result(timeout=65)
+                vp = _extract_vp(res_ltx)
+                if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
+                    shutil.copy2(vp, raw_i2v)
+                    animated_ok = True
+                    print(f"[✓] LTX-Video HD ({i2v_w}x{i2v_h}) animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
+                    break
+            except Exception as e:
+                err_s = str(e)
+                m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
+                if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 10):
+                    _EXHAUSTED_LTX_TOKENS.add(tok)
+                print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
+                time.sleep(0.2)
 
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))
@@ -480,7 +568,7 @@ def animate_image_to_hd_video(
     if not animated_ok or not raw_i2v.exists():
         raise RuntimeError(f"CONSTITUTIONAL GATE: Real I2V animation required for scene #{call_idx+1} (0% static images allowed).")
 
-    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.70 مع مطابقة زمن المشهد بدقة (1.0x Real-Time Alignment — مطابق لـ generate_v10_all_70_i2v_scenes.py)
+    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.70 مع مطابقة زمن المشهد بدقة
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
     pts_factor = round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0
     vf_chain = (
@@ -524,8 +612,7 @@ def generate_flux_motion_clip(
 
     img_a = existing_img if (existing_img and existing_img.exists()) else (out_mp4.parent / f"_kf_{call_idx:02d}.jpg")
     if not img_a.exists() or img_a.stat().st_size < 12000:
-        angle = "closeup" if (call_idx % 2 == 1) else "main"
-        generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant=angle)
+        generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
     if not img_a.exists() or img_a.stat().st_size < 12000:
         return False
@@ -539,8 +626,6 @@ def generate_flux_motion_clip(
         call_idx=call_idx,
         prefer_wan=prefer_wan
     )
-    if img_a != existing_img:
-        img_a.unlink(missing_ok=True)
     return ok
 
 
