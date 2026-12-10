@@ -25,3 +25,15 @@ EQ_RES=720x1280 EQ_CRF=23 python3 -u src/produce.py ch7_aldalil_alakhir config/s
 - ffmpeg يكتب `moov` عند الخروج فقط → لا تحكم بالفشل من `moov atom not found` أثناء التشغيل؛
   راقب العملية أو انتظر سطر `[✓]`.
 - `edge-tts` معامل `pitch` غير مستقر → استخدم `ffmpeg setrate/atempo` بدلًا منه.
+
+## حُرّاس الرندر (اختبارات تمنع رجوع الأخطاء)
+```bash
+python3 tests/test_render_guards.py     # 3/3
+```
+1. `test_plates_are_distinct` — يمنع خطأ دمج «الحبيبات» الذي **استبدل كل اللقطات** بصورة واحدة.
+2. `test_timeline_matches_audio` — مجموع مدد اللقطات = مدة الصوت ± 0.6s (كان فيه 18 ثانية انزياح كابشن).
+3. `test_caption_split_never_breaks_words` — لا قطع كلمة عند تقسيم الكابشن.
+
+## ملاحظات تشغيلية إضافية
+- لا تستخدم `-shortest` مع أنبوب rawvideo: عند نهاية الصوت يقصّ الفيديو ويغلق الأنبوب
+  فيظهر `BrokenPipeError` كأنه فشل، بينما الترميز نجح. الآن يُترك الترميز يكتمل ويُفحص `rc`.

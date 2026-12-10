@@ -7,15 +7,60 @@
       "niche": "حكايات شعبية مصرية متواترة",
       "brand_line": "دفتر راوي",
       "cast": {
-        "narrator": {"voice": "ar-EG-ShakirNeural", "rate": "-4%", "pitch": "+0Hz", "label": "الراوي"},
-        "hero":     {"voice": "ar-EG-ShakirNeural", "rate": "+6%", "pitch": "+20Hz", "label": "الشاب"},
-        "elder":    {"voice": "ar-EG-ShakirNeural", "rate": "-12%", "pitch": "-25Hz", "label": "القفال"},
-        "female":   {"voice": "ar-EG-SalmaNeural",  "rate": "+2%", "pitch": "+0Hz", "label": "الست"}
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz",
+          "label": "الراوي"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+6%",
+          "pitch": "+20Hz",
+          "label": "الشاب"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-12%",
+          "pitch": "-25Hz",
+          "label": "القفال"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "+2%",
+          "pitch": "+0Hz",
+          "label": "الست"
+        }
       },
-      "cast_order": ["narrator", "narrator", "elder", "narrator", "hero", "narrator", "female", "narrator", "elder", "narrator"],
-      "mix": {"pitch_hz": -10, "eq": "warm_folk", "tempo": 1.0},
-      "palette": ["#0a0f12", "#e0a040"],
-      "plates": ["train_night", "station", "guard", "corridor", "suitcase", "tickets"]
+      "cast_order": [
+        "narrator",
+        "narrator",
+        "elder",
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -10,
+        "eq": "warm_folk",
+        "tempo": 1.0
+      },
+      "palette": [
+        "#0a0f12",
+        "#e0a040"
+      ],
+      "plates": [
+        "train_night",
+        "station",
+        "guard",
+        "corridor",
+        "suitcase",
+        "tickets"
+      ]
     },
     "ch7_aldalil_alakhir": {
       "name": "الدليل الأخير",
@@ -23,19 +68,774 @@
       "niche": "تحقيقات وثائقية وألغاز حقيقية",
       "brand_line": "الدليل الأخير",
       "cast": {
-        "narrator": {"voice": "ar-EG-ShakirNeural", "rate": "+0%", "pitch": "-14Hz", "label": "المحقق"},
-        "hero":     {"voice": "ar-EG-ShakirNeural", "rate": "+8%", "pitch": "+14Hz", "label": "الطيار"},
-        "elder":    {"voice": "ar-EG-ShakirNeural", "rate": "-14%", "pitch": "-30Hz", "label": "المصدر"},
-        "female":   {"voice": "ar-EG-SalmaNeural",  "rate": "-2%", "pitch": "-6Hz", "label": "المراسلة"}
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+0%",
+          "pitch": "-14Hz",
+          "label": "المحقق"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+8%",
+          "pitch": "+14Hz",
+          "label": "الطيار"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-14%",
+          "pitch": "-30Hz",
+          "label": "المصدر"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "-2%",
+          "pitch": "-6Hz",
+          "label": "المراسلة"
+        }
       },
-      "cast_order": ["narrator", "narrator", "hero", "narrator", "elder", "narrator", "female", "narrator", "narrator", "elder"],
-      "mix": {"pitch_hz": -22, "eq": "cold_archive", "tempo": 0.98},
-      "palette": ["#080c12", "#7fa8c8"],
-      "plates": ["aircraft", "radio", "glacier", "newspaper", "cockpit", "wreck"]
+      "cast_order": [
+        "narrator",
+        "narrator",
+        "hero",
+        "narrator",
+        "elder",
+        "narrator",
+        "female",
+        "narrator",
+        "narrator",
+        "elder"
+      ],
+      "mix": {
+        "pitch_hz": -22,
+        "eq": "cold_archive",
+        "tempo": 0.98
+      },
+      "palette": [
+        "#080c12",
+        "#7fa8c8"
+      ],
+      "plates": [
+        "aircraft",
+        "radio",
+        "glacier",
+        "newspaper",
+        "cockpit",
+        "wreck"
+      ]
+    },
+    "ch1_serdab_alasateer": {
+      "name": "سِـرداب الأسـاطـيـر",
+      "lang": "ar-EG",
+      "niche": "أساطير وخوارق الحضارات القديمة",
+      "brand_line": "سرداب الأساطير",
+      "cast": {
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-8%",
+          "pitch": "-12Hz",
+          "label": "الراوي"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+4%",
+          "pitch": "+10Hz",
+          "label": "البطل"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-16%",
+          "pitch": "-30Hz",
+          "label": "الشيخ"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "-4%",
+          "pitch": "-8Hz",
+          "label": "الكاهنة"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "elder",
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder"
+      ],
+      "mix": {
+        "pitch_hz": -18,
+        "eq": "warm_folk",
+        "tempo": 1.0
+      },
+      "palette": [
+        "#0b0a08",
+        "#d4a12a"
+      ],
+      "plates": [
+        "station",
+        "corridor",
+        "tickets",
+        "train_night",
+        "suitcase",
+        "guard"
+      ]
+    },
+    "ch2_bayn_alawalim": {
+      "name": "بَـيـن الـعَـوالِـم",
+      "lang": "ar-EG",
+      "niche": "حكايات ما بين الحياة والموت",
+      "brand_line": "بين العوالم",
+      "cast": {
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-2%",
+          "pitch": "-6Hz",
+          "label": "الراوي"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+8%",
+          "pitch": "+22Hz",
+          "label": "الشاب"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-14%",
+          "pitch": "-24Hz",
+          "label": "العجوز"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "+4%",
+          "pitch": "+8Hz",
+          "label": "البنت"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "female",
+        "hero",
+        "narrator",
+        "elder",
+        "female",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -6,
+        "eq": "cold_archive",
+        "tempo": 1.02
+      },
+      "palette": [
+        "#0a0812",
+        "#9b7be0"
+      ],
+      "plates": [
+        "corridor",
+        "guard",
+        "suitcase",
+        "station",
+        "tickets",
+        "train_night"
+      ]
+    },
+    "ch3_zakirat_alard": {
+      "name": "ذَاكِـرَة الأَرض",
+      "lang": "ar-EG",
+      "niche": "تاريخ وأماكن وأحداث منسية",
+      "brand_line": "ذاكرة الأرض",
+      "cast": {
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-10%",
+          "pitch": "-14Hz",
+          "label": "الراوي"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+2%",
+          "pitch": "+6Hz",
+          "label": "الشاهد"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-18%",
+          "pitch": "-32Hz",
+          "label": "القفال"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "-6%",
+          "pitch": "-10Hz",
+          "label": "الأم"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "narrator",
+        "hero",
+        "narrator",
+        "elder",
+        "narrator",
+        "female",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -12,
+        "eq": "warm_folk",
+        "tempo": 0.98
+      },
+      "palette": [
+        "#0a0f0b",
+        "#8fae5a"
+      ],
+      "plates": [
+        "station",
+        "train_night",
+        "suitcase",
+        "guard",
+        "corridor",
+        "tickets"
+      ]
+    },
+    "ch4_malafat_serriya": {
+      "name": "مَـلَـفّـات سِـرِّيَّـة",
+      "lang": "ar-EG",
+      "niche": "ملفات وتحقيقات ومحاضر رسمية",
+      "brand_line": "ملفات سرية",
+      "cast": {
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+2%",
+          "pitch": "-10Hz",
+          "label": "المحقق"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+10%",
+          "pitch": "+16Hz",
+          "label": "المخبر"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-10%",
+          "pitch": "-26Hz",
+          "label": "المصدر"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "+6%",
+          "pitch": "+4Hz",
+          "label": "المحققة"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder",
+        "hero",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -10,
+        "eq": "cold_archive",
+        "tempo": 1.04
+      },
+      "palette": [
+        "#0d0708",
+        "#d9534f"
+      ],
+      "plates": [
+        "newspaper",
+        "guard",
+        "radio",
+        "corridor",
+        "tickets",
+        "suitcase"
+      ]
+    },
+    "ch5_shifrat_alkawn": {
+      "name": "شَـفـرَة الـكَـون",
+      "lang": "ar-EG",
+      "niche": "علم وأسرار كونية",
+      "brand_line": "شفرة الكون",
+      "cast": {
+        "narrator": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-6%",
+          "pitch": "-4Hz",
+          "label": "الراوي"
+        },
+        "hero": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "+4%",
+          "pitch": "+12Hz",
+          "label": "العالم"
+        },
+        "elder": {
+          "voice": "ar-EG-ShakirNeural",
+          "rate": "-14%",
+          "pitch": "-22Hz",
+          "label": "البروفيسور"
+        },
+        "female": {
+          "voice": "ar-EG-SalmaNeural",
+          "rate": "+2%",
+          "pitch": "+6Hz",
+          "label": "الباحثة"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder",
+        "narrator",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -8,
+        "eq": "cold_archive",
+        "tempo": 0.97
+      },
+      "palette": [
+        "#050a12",
+        "#4aa3ff"
+      ],
+      "plates": [
+        "glacier",
+        "aircraft",
+        "radio",
+        "wreck",
+        "cockpit",
+        "newspaper"
+      ]
+    },
+    "ch8_mythic_vault_en": {
+      "name": "Mythic Vault",
+      "lang": "en-US",
+      "niche": "ancient myths & lost civilisations",
+      "brand_line": "MYTHIC VAULT",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-6%",
+          "pitch": "-10Hz",
+          "label": "Narrator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+6%",
+          "pitch": "+14Hz",
+          "label": "Witness"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-14%",
+          "pitch": "-28Hz",
+          "label": "Keeper"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+2%",
+          "pitch": "+6Hz",
+          "label": "Oracle"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "elder",
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -8,
+        "eq": "warm_folk_en",
+        "tempo": 1.0
+      },
+      "palette": [
+        "#0b0a08",
+        "#c9a227"
+      ],
+      "plates": [
+        "corridor",
+        "station",
+        "tickets",
+        "suitcase",
+        "train_night",
+        "guard"
+      ]
+    },
+    "ch9_between_worlds_en": {
+      "name": "Between Worlds",
+      "lang": "en-US",
+      "niche": "stories from the edge of life and death",
+      "brand_line": "BETWEEN WORLDS",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-2%",
+          "pitch": "-5Hz",
+          "label": "Narrator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+9%",
+          "pitch": "+20Hz",
+          "label": "Hero"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-13%",
+          "pitch": "-22Hz",
+          "label": "Old Man"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+5%",
+          "pitch": "+10Hz",
+          "label": "Girl"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "female",
+        "hero",
+        "narrator",
+        "elder",
+        "narrator",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -4,
+        "eq": "cold_archive_en",
+        "tempo": 1.02
+      },
+      "palette": [
+        "#0a0812",
+        "#a98bea"
+      ],
+      "plates": [
+        "guard",
+        "corridor",
+        "tickets",
+        "station",
+        "suitcase",
+        "train_night"
+      ]
+    },
+    "ch10_lost_epochs_en": {
+      "name": "Lost Epochs",
+      "lang": "en-US",
+      "niche": "forgotten history and places",
+      "brand_line": "LOST EPOCHS",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-9%",
+          "pitch": "-12Hz",
+          "label": "Narrator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+3%",
+          "pitch": "+8Hz",
+          "label": "Witness"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-17%",
+          "pitch": "-30Hz",
+          "label": "Keeper"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "-5%",
+          "pitch": "-8Hz",
+          "label": "Mother"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "narrator",
+        "hero",
+        "narrator",
+        "elder",
+        "narrator",
+        "female",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -10,
+        "eq": "warm_folk_en",
+        "tempo": 0.98
+      },
+      "palette": [
+        "#0a0f0b",
+        "#93b25e"
+      ],
+      "plates": [
+        "train_night",
+        "station",
+        "guard",
+        "suitcase",
+        "corridor",
+        "tickets"
+      ]
+    },
+    "ch11_classified_files_en": {
+      "name": "Classified Files",
+      "lang": "en-US",
+      "niche": "case files and official records",
+      "brand_line": "CLASSIFIED FILES",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+3%",
+          "pitch": "-9Hz",
+          "label": "Investigator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+11%",
+          "pitch": "+16Hz",
+          "label": "Agent"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-10%",
+          "pitch": "-25Hz",
+          "label": "Source"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+7%",
+          "pitch": "+5Hz",
+          "label": "Analyst"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder",
+        "hero",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -9,
+        "eq": "cold_archive_en",
+        "tempo": 1.04
+      },
+      "palette": [
+        "#0d0708",
+        "#e05a56"
+      ],
+      "plates": [
+        "newspaper",
+        "radio",
+        "guard",
+        "corridor",
+        "tickets",
+        "suitcase"
+      ]
+    },
+    "ch12_cosmic_code_en": {
+      "name": "Cosmic Code",
+      "lang": "en-US",
+      "niche": "science and cosmic mysteries",
+      "brand_line": "COSMIC CODE",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-5%",
+          "pitch": "-3Hz",
+          "label": "Narrator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+5%",
+          "pitch": "+12Hz",
+          "label": "Scientist"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-13%",
+          "pitch": "-20Hz",
+          "label": "Professor"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+3%",
+          "pitch": "+7Hz",
+          "label": "Researcher"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator",
+        "elder",
+        "narrator",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -6,
+        "eq": "cold_archive_en",
+        "tempo": 0.97
+      },
+      "palette": [
+        "#050a12",
+        "#5bb0ff"
+      ],
+      "plates": [
+        "glacier",
+        "cockpit",
+        "radio",
+        "wreck",
+        "aircraft",
+        "newspaper"
+      ]
+    },
+    "ch13_storytellers_ledger_en": {
+      "name": "Velvet Tales",
+      "lang": "en-US",
+      "niche": "folk tales and handed-down stories",
+      "brand_line": "VELVET TALES",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-4%",
+          "pitch": "+1Hz",
+          "label": "Storyteller"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+7%",
+          "pitch": "+18Hz",
+          "label": "Young Man"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-12%",
+          "pitch": "-24Hz",
+          "label": "Lock Keeper"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+3%",
+          "pitch": "+2Hz",
+          "label": "The Woman"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "narrator",
+        "elder",
+        "narrator",
+        "hero",
+        "narrator",
+        "female",
+        "narrator"
+      ],
+      "mix": {
+        "pitch_hz": -8,
+        "eq": "warm_folk_en",
+        "tempo": 1.0
+      },
+      "palette": [
+        "#0a0f12",
+        "#d8a95a"
+      ],
+      "plates": [
+        "station",
+        "suitcase",
+        "train_night",
+        "tickets",
+        "guard",
+        "corridor"
+      ]
+    },
+    "ch14_the_final_clue_en": {
+      "name": "Mindlock",
+      "lang": "en-US",
+      "niche": "documentary investigations and real puzzles",
+      "brand_line": "MINDLOCK",
+      "cast": {
+        "narrator": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+1%",
+          "pitch": "-13Hz",
+          "label": "Investigator"
+        },
+        "hero": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+9%",
+          "pitch": "+13Hz",
+          "label": "Pilot"
+        },
+        "elder": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-15%",
+          "pitch": "-28Hz",
+          "label": "Source"
+        },
+        "female": {
+          "voice": "en-US-AriaNeural",
+          "rate": "-1%",
+          "pitch": "-6Hz",
+          "label": "Correspondent"
+        }
+      },
+      "cast_order": [
+        "narrator",
+        "hero",
+        "narrator",
+        "elder",
+        "narrator",
+        "female",
+        "narrator",
+        "hero"
+      ],
+      "mix": {
+        "pitch_hz": -13,
+        "eq": "cold_archive_en",
+        "tempo": 1.01
+      },
+      "palette": [
+        "#060b0f",
+        "#8cc3da"
+      ],
+      "plates": [
+        "cockpit",
+        "wreck",
+        "aircraft",
+        "glacier",
+        "newspaper",
+        "radio"
+      ]
     }
   },
   "mix_presets": {
-    "warm_folk": "equalizer=f=140:width_type=o:width=1.4:g=2.5,equalizer=f=3600:width_type=o:width=1.2:g=1.8,equalizer=f=8000:width_type=o:width=1:g=-1.5",
-    "cold_archive": "highpass=f=110,equalizer=f=220:width_type=o:width=1.2:g=1.5,equalizer=f=2800:width_type=o:width=1:g=2.5,lowpass=f=9500"
+    "warm_folk": "highpass=f=75,equalizer=f=220:t=q:w=1.1:g=2.4,equalizer=f=3200:t=q:w=1.4:g=1.6",
+    "cold_archive": "highpass=f=110,equalizer=f=2800:t=q:w=1.2:g=2.5,equalizer=f=120:t=q:w=1.0:g=-1.5",
+    "warm_folk_en": "highpass=f=85,equalizer=f=250:t=q:w=1.0:g=1.8,equalizer=f=4000:t=q:w=1.4:g=1.2",
+    "cold_archive_en": "highpass=f=120,equalizer=f=3100:t=q:w=1.2:g=2.2,equalizer=f=140:t=q:w=1.0:g=-1.2"
   }
 }

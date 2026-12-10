@@ -103,12 +103,58 @@ def accentize(chunk: str):
 
 
 # ───────────────────────── اللقطات ─────────────────────────
+def _plate_path(name):
+    fn = PLATE_MAP[name]
+    p = os.path.join(PLATES, fn)
+    if not os.path.exists(p):
+        p = os.path.join(PLATES, fn.replace(".png", ".jpg"))
+    return p
+
+
 def load_plate(name):
-    p = os.path.join(PLATES, PLATE_MAP[name])
-    im = Image.open(p).convert("RGB")
+    im = Image.open(_plate_path(name)).convert("RGB")
     # تكبير 1.35× لمساحة حركة الكاميرا
     tw, th = int(W * 1.38), int(H * 1.38)
-    return np.asarray(im.resize((tw, th), Image.LANCZOS)).astype(np.float32)
+    im = im.resize((tw, th), Image.LANCZOS)
+    if SURFACE is not None:
+        # ⚠️ كان هنا خطأ فادح: `im = SURFACE.resize(...)` كان يستبدل اللقطة بقماشة الحبيبات
+        # فصارت كل لقطات الحلقة صورة واحدة. الصح: نأخذ الحبيبات فقط ونضيفها فوق اللقطة.
+        g = np.asarray(SURFACE.resize(im.size, Image.LANCZOS), dtype=np.float32)
+        g -= g.mean(axis=(0, 1), keepdims=True)
+        arr = np.asarray(im, dtype=np.float32) + 0.30 * g
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    return np.asarray(im).astype(np.float32)
+
+
+def _glyph_surface(w=768, h=1376, seed=1947):
+    """قماشة حبيبات **إجرائية** (بلا أي صورة أساس): ضجيج ناعم متعدد المقاييس فقط.
+
+    ⚠️ النسخة الأولى كانت تُبنى من لقطة `station`، فبقايا «نخيل/حيطة» كانت تُضاف فوق
+    كل اللقطات (شوهدت أشباحاً في CH07). الآن القماشة ضجيج خالص بعد طرح المتوسط.
+    """
+    rng = np.random.default_rng(seed)
+    fine = rng.normal(0, 5.0, (h, w))
+    mid = np.asarray(Image.fromarray((rng.normal(0, 1, (h // 8 + 1, w // 8 + 1)) * 40 + 128)
+                                     .clip(0, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR),
+                     dtype=np.float32) - 128.0
+    cosc = np.cos(np.mgrid[0:h, 0:w][1] / 7.0) * 1.6  # نمط خفيف جداً يمنع «التسطيح»
+    g = (fine + 0.45 * mid + cosc)
+    g -= g.mean()
+    img = np.clip(128 + g, 0, 255).astype(np.uint8)
+    return Image.fromarray(np.dstack([img] * 3))
+
+
+SURFACE = None
+SHARP = None
+
+
+def _init_surface():
+    """يهيّئ قماشة الجدّة مرة واحدة (تُستدعى عند بداية الرندر)."""
+    global SURFACE, SHARP
+    if SURFACE is None:
+        SURFACE = _glyph_surface()
+        SHARP = ImageFilter.UnsharpMask(radius=2.0, percent=105, threshold=2)
+    return SURFACE
 
 
 def camera(plate, t, mode):
@@ -294,6 +340,7 @@ def render(story_path, out_path, max_s=60.0, vo_path=None, log=None):
     log(f"[i] {len(shots)} لقطة / {total:.1f}s — متوسط طول اللقطة "
         f"{total/max(1,len(shots)):.2f}s")
 
+    _init_surface()
     plates = {k: load_plate(k) for k in {s["plate"] for s in shots}}
     caps = {}
     for s in shots:
@@ -307,7 +354,7 @@ def render(story_path, out_path, max_s=60.0, vo_path=None, log=None):
     cmd = [ff, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", audio, "-af", "alimiter=limit=0.891:level=false",
            "-c:v", "libx264", "-preset", PRESET, "-crf", CRF,
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
            "-movflags", "+faststart", out_path]
     # stderr → ملف لا أنبوب: أنبوب 64KB كان يمتلئ فيوقف ffmpeg (deadlock) عند الرندر الطويل
     errf = open(out_path + ".fflog", "w+")
@@ -347,8 +394,7 @@ def render(story_path, out_path, max_s=60.0, vo_path=None, log=None):
             try:
                 p.stdin.write(img.tobytes())
             except BrokenPipeError:
-                err = _tail(errf, 1500)
-                raise RuntimeError("ffmpeg died: " + err)
+                break  # نُنهي الحلقة ونحكم من returncode (كان يرمي خطأً زائفاً بعد ترميز ناجح)
         if si % 6 == 0:
             log(f"    · {si+1}/{len(shots)} {s['plate']}")
     p.stdin.close()
@@ -365,6 +411,7 @@ def render(story_path, out_path, max_s=60.0, vo_path=None, log=None):
 def render_timeline(ch: dict, shots: list, total: float, vo_wav: str, out_path: str, log=print):
     """رندر من تايم لاين جاهز (يستخدمه produce.py) — صوت حقيقي + مزاج القناة."""
     plates_needed = {s["plate"] for s in shots}
+    _init_surface()
     plates = {k: load_plate(k) for k in plates_needed}
     caps = {}
     for s in shots:
@@ -379,7 +426,7 @@ def render_timeline(ch: dict, shots: list, total: float, vo_wav: str, out_path: 
     cmd = [ff, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", audio, "-af", "alimiter=limit=0.891:level=false",
            "-c:v", "libx264", "-preset", PRESET, "-crf", CRF,
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
            "-movflags", "+faststart", out_path]
     # stderr → ملف لا أنبوب: أنبوب 64KB كان يمتلئ فيوقف ffmpeg (deadlock) عند الرندر الطويل
     errf = open(out_path + ".fflog", "w+")
@@ -420,7 +467,8 @@ def render_timeline(ch: dict, shots: list, total: float, vo_wav: str, out_path: 
             try:
                 p.stdin.write(img.tobytes())
             except BrokenPipeError:
-                raise RuntimeError("ffmpeg died: " + _tail(errf, 1200))
+                # ffmpeg أغلق الأنبوب (انتهى أو فشل) — نُكمل للفحص النهائي على returncode
+                break
         if si % 8 == 0:
             log(f"    · {si+1}/{len(shots)} {s['plate']}")
     p.stdin.close()

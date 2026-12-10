@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import os
 import re
 import subprocess
@@ -122,16 +123,64 @@ def make_voice_track(ch: Dict[str, Any], story: Dict[str, Any], log=None) -> Pat
 
 
 # ───────────────────────── تايم لاين ─────────────────────────
+def split_captions(text: str, n: int) -> List[str]:
+    """يقسّم نص المشهد إلى n كابشن متساوية تقريباً — بدون قطع أي كلمة، وباحترام علامات الترقيم.
+    كان التقسيم القديم يستخدم max(2.0, min(3.4, ...)) فينحرف مجموع اللقطات عن مدة الصوت
+    (CH06: 133.9s لقطات مقابل 115.9s صوت = 18 ثانية انزياح كابشن)."""
+    import math
+    words = text.split()
+    if n <= 1 or len(words) <= 1:
+        return [text]
+    n = min(n, len(words))
+    # نقاط قطع مفضّلة عند نهايات الجُمل
+    pieces: List[List[str]] = []
+    cur: List[str] = []
+    for w in words:
+        cur.append(w)
+        if w.endswith(("،", "…", ".", "؟", "!", ":", "،")):
+            pieces.append(cur)
+            cur = []
+    if cur:
+        pieces.append(cur)
+    # نوزّع الجُمل على n خانة بحسب عدد الكلمات
+    total_words = len(words)
+    target = total_words / n
+    out: List[List[str]] = []
+    for pc in pieces:
+        if out and len(out[-1]) + len(pc) <= math.ceil(target * 0.9):
+            out[-1] += pc
+        else:
+            out.append(list(pc))
+    # لو زادت الخانات المطلوبة: نقسّم الأطول
+    while len(out) < n:
+        i = max(range(len(out)), key=lambda k: len(out[k]))
+        if len(out[i]) < 2:
+            break
+        half = len(out[i]) // 2
+        out[i:i + 1] = [out[i][:half], out[i][half:]]
+    # لو زادت الخانات: ندمج الأقصر
+    while len(out) > n and len(out) > 1:
+        i = min(range(len(out)), key=lambda k: len(out[k]))
+        j = i - 1 if i > 0 else i + 1
+        a, b = sorted((i, j))
+        out[a:a + 2] = [out[a] + out[b]]
+    return [" ".join(w) for w in out if w]
+
+
 def build_timeline(ch: Dict[str, Any], story: Dict[str, Any], durs: List[float]):
     """يحوّل كل مشهد إلى لقطات 2–3.4 ثانية بكابشن مقسّم، متزامنة مع مدة الصوت الفعلية."""
     plates = ch["plates"]
     shots: List[Dict[str, Any]] = []
     t = 0.0
     for i, (sc, d) in enumerate(zip(story["scenes"], durs)):
-        d = max(2.5, d + 0.35)
-        chunks = RE.phrase_chunks(sc["vo"], max_words=sc.get("chunk", 3))
+        # المدة المستهدفة = مدة صوت المشهد + فاصل 0.35s (نفس ما في التجميع) → مجموع اللقطات = مدة الصوت
+        target = max(1.6, d + 0.35)
+        # عدد اللقطات: لقطة كل ~2.3s مع حد أقصى 3.4s (دستور G5: لا لقطة > 3.5s)
+        # إيقاع: ~2.4s للقطة، بسقف صارم 3.4s (دستور G5)
+        n = max(1, int(math.ceil(target / 3.4)), int(round(target / 2.4)))
+        chunks = split_captions(sc["vo"], n)
         n = max(1, len(chunks))
-        per = max(2.0, min(3.4, d / n))
+        per = target / n
         pl = sc.get("plates") or [plates[i % len(plates)]]
         for k, c in enumerate(chunks):
             shots.append({
