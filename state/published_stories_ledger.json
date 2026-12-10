@@ -90,6 +90,42 @@
       ],
       "fingerprint": "e60780f327e7478b",
       "created_at": "2026-12-10T17:46:44Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "old_post_office_undelivered_letter_1984",
+      "title": "سر الجواب اللي اتبعت سنة 1984 وفيه مفتاح شقة غامض!",
+      "core_entities": [
+        "الجواب",
+        "اللي",
+        "اتبعت",
+        "1984",
+        "وفيه",
+        "مفتاح",
+        "غامض",
+        "جواب"
+      ],
+      "fingerprint": "6e830de04f35fb3d",
+      "created_at": "2026-12-10T18:12:27Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "forgotten_hotel_room_309_downtown_cairo",
+      "title": "أوضة 309 الملعونة.. التليفون بيرن والسلك مقطوع قدام عيني!",
+      "core_entities": [
+        "اوضه",
+        "الملعونه",
+        "التليفون",
+        "بيرن",
+        "والسلك",
+        "مقطوع",
+        "قدام",
+        "عيني"
+      ],
+      "fingerprint": "a815532a65ee0fde",
+      "created_at": "2026-12-10T18:17:43Z"
     }
   ]
 }
