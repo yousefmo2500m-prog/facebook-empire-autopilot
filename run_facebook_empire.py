@@ -24,6 +24,7 @@ from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
 from cinema_renderer import render_vertical_reel, render_horizontal_documentary
 from direct_empire_publisher import publish_empire_content_direct
 from smart_director import SmartEmpireDirector
+from quality_gate import enforce as enforce_quality_gate
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -53,6 +54,8 @@ def produce_long_documentary(
 
     # 1. إعداد القصة المعمقة للفيديو الطويل (تطبق قاعدة أول 30 ثانية والفصول وشاشة النهاية)
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=1, video_format="long")
+    # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
+    enforce_quality_gate(story, channel)
     clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
     doc_title = clean_title
     print(f"[✓] Long-Form Script Ready: {doc_title}")
@@ -224,6 +227,8 @@ def execute_channel_pipeline(
         }
 
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
+    # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
+    enforce_quality_gate(story, channel)
     try:
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:

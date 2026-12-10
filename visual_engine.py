@@ -30,6 +30,22 @@ except Exception:
 
 _HF_ROTATION_IDX = (int(os.environ.get("EMPIRE_PAIR_ID", "1") or "1") - 1) * 14
 _EXHAUSTED_FLUX_TOKENS = set()
+
+# ── بوابة الجودة G6 (بصريات): قالب سينمائي إلزامي ──
+QUALITY_NEGATIVE = ("cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, "
+                    "extra fingers, deformed hands, distorted face, oversaturated neon, spaceship, "
+                    "alien, sci-fi hologram, text, watermark, logo, subtitles")
+CULTURAL_ANCHORS = ("kerosene lantern, mashrabiya window, kilim rug, glass of tea, mud-brick wall, "
+                    "old rotary telephone, wooden sideboard, hand-painted wall, brass tray, dust in light beam")
+
+def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
+    """يضيف الهوية البصرية المصرية + منع الرسم + عدسة سينمائية حقيقية."""
+    anchor = CULTURAL_ANCHORS.split(", ")[hash(prompt) % 10]
+    orient = "vertical 9:16 composition" if is_vertical else "wide 16:9 cinematic composition"
+    return (f"{orient}, 1950s Egypt, live-action 35mm film still, {prompt}, "
+            f"authentic Egyptian texture ({anchor}), hard warm practical light source, deep shadows, "
+            f"real human skin texture with pores, shallow depth of field, subtle film grain, "
+            f"Kodak Vision3 500T color grade, documentary realism")
 _EXHAUSTED_LTX_TOKENS = set()
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
@@ -90,7 +106,7 @@ def generate_flux_image(
     """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) مع أولوية Cloudflare FLUX للحفاظ على حصة ZeroGPU للتحريك I2V."""
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
-    enriched_prompt = _enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant)
+    enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
     target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
     # 1. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell — 0s ZeroGPU quota, preserves 100% of HF tokens for I2V!)
@@ -103,7 +119,7 @@ def generate_flux_image(
             r = requests.post(
                 cf_url,
                 headers={"Authorization": f"Bearer {cf_tok}"},
-                json={"prompt": enriched_prompt, "steps": 4},
+                json={"prompt": enriched_prompt, "negative_prompt": QUALITY_NEGATIVE, "steps": 6},
                 timeout=30
             )
             if r.status_code == 200:
@@ -118,8 +134,10 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Cloudflare FLUX notice: {e}")
 
-    # 2. Pollinations FLUX Serverless (0s ZeroGPU quota — serialized via _POLLINATIONS_LOCK so concurrent threads never rate-limit!)
+    # 2. Pollinations FLUX — معطّل نهائياً بقرار الجودة (كان يولّد لقطات رسم/كرتونية)
     try:
+        if os.environ.get("ALLOW_POLLINATIONS", "0") != "1":
+            raise RuntimeError("disabled_by_quality_gate")
         import io
         import urllib.parse
         short_clean_p = f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting: {prompt[:210]}. No text, no watermark."
@@ -162,7 +180,7 @@ def generate_flux_image(
                     if sp_kf == "KingNish/SDXL-Flash":
                         job = client.submit(
                             prompt=enriched_prompt,
-                            negative_prompt="blurry, text, watermark, cartoon",
+                            negative_prompt=QUALITY_NEGATIVE,
                             use_negative_prompt=True,
                             seed=2026 + call_idx * 17 + attempt,
                             width=target_w,

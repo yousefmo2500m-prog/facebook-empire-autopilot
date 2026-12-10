@@ -895,12 +895,16 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     actor_mode_rule_ar = (
         "2. تعدد الشخصيات الحوارية (خاص بقناة بين العوالم): حوار درامي حي بالعامية المصرية يضم الراوي والأبطال (hero, female_lead, elder)."
         if is_multi_actor
-        else "2. سرد حكواتي/وثائقي متصل بصوت راوٍ واحد فقط (voice_role='narrator' في جميع المشاهد) بالعامية المصرية الأصيلة المشوقة والرصينة (أسلوب محمد / الدحيح / الحكواتي المصري السريع) بدون أي كلمة فصحى وبدون اختلاق حوارات جانبية."
+        else ("2. تمثيل درامي متعدد الأصوات: كل مشهد له voice_role مناسب (narrator للحكاية، "
+              "elder لصوت الشاهد/المُسنّ، hero للشخصية الرئيسية، female_lead للأنثى، entity للكيان/الراوي الغامض). "
+              "اكتب الحوار بالعامية المصرية الصافية 100% بدون أي كلمة فصحى، وجملة واحدة قصيرة لكل مشهد (8–14 كلمة).")
     )
     actor_mode_rule_en = (
         "2. Multi-character dramatic dialogue (narrator, hero, female_lead) with rising tension."
         if is_multi_actor
-        else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all scenes) with zero filler."
+        else ("2. Multi-voice dramatic narration: assign a fitting voice_role per scene "
+              "(narrator for the spine, elder for the witness, hero for the lead, female_lead for the woman, "
+              "entity for the ominous presence). One short sentence per scene (8-14 words), zero filler.")
     )
 
     num_target_scenes = 12 if is_long_format else 10

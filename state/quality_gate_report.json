@@ -1,0 +1,95 @@
+{
+  "updated": 1796906180,
+  "channels": {
+    "fb_ch1_mythic_lore": {
+      "channel_id": "fb_ch1_mythic_lore",
+      "ts": 1796906180,
+      "fixes": [
+        "scrub_filler_or_split",
+        "hook_rebuilt (-25.0 → 75.0)",
+        "multi_actor_cast(hero,narrator)"
+      ],
+      "hook_before": {
+        "total": -25.0,
+        "specificity": 0,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
+        "address": 0,
+        "words": 7
+      },
+      "hook_after": {
+        "total": 75.0,
+        "specificity": 75,
+        "stakes": 70,
+        "curiosity": 100,
+        "brevity": 100,
+        "address": 0,
+        "words": 8
+      },
+      "proof_density": 1.16,
+      "voice_roles": [
+        "hero",
+        "narrator"
+      ],
+      "lint": {
+        "sentences": 3,
+        "avg_words": 15.0,
+        "long": 1,
+        "banned": []
+      },
+      "gates": {
+        "G1_hook": true,
+        "G2_proof": true,
+        "G3_sentence": false,
+        "G4_cast": true
+      },
+      "pass": false
+    },
+    "t1": {
+      "channel_id": "t1",
+      "ts": 1796906184,
+      "fixes": [
+        "scrub_filler_or_split",
+        "hook_rebuilt (-25.0 → 75.0)",
+        "multi_actor_cast(hero,narrator)"
+      ],
+      "hook_before": {
+        "total": -25.0,
+        "specificity": 0,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
+        "address": 0,
+        "words": 7
+      },
+      "hook_after": {
+        "total": 75.0,
+        "specificity": 75,
+        "stakes": 70,
+        "curiosity": 100,
+        "brevity": 100,
+        "address": 0,
+        "words": 8
+      },
+      "proof_density": 1.13,
+      "voice_roles": [
+        "hero",
+        "narrator"
+      ],
+      "lint": {
+        "sentences": 5,
+        "avg_words": 9.2,
+        "long": 0,
+        "banned": []
+      },
+      "gates": {
+        "G1_hook": true,
+        "G2_proof": true,
+        "G3_sentence": true,
+        "G4_cast": true
+      },
+      "pass": true
+    }
+  }
+}

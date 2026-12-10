@@ -794,7 +794,12 @@ def synthesize_story_scenes_audio(
     ffmpeg_bin = _get_ffmpeg_bin()
 
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
-    is_multi_actor_channel = str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim", "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
+    _roles_present = {str(sc.get("voice_role", "narrator")).strip().lower() for sc in scenes}
+    is_multi_actor_channel = (
+        str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim",
+                            "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
+        or len(_roles_present - {"narrator", "default", ""}) >= 1   # quality_gate فرض طاقم تمثيل
+    )
 
     scene_mp3s = []
     curr_time = 0.0
@@ -817,6 +822,13 @@ def synthesize_story_scenes_audio(
             role = default_narrator_role
         else:
             role = raw_role if raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
+
+        # بوابة G5: تقسيم السطر الطويل إلى جملتين متصلتين بنفس الصوت (زيادة كثافة القطع)
+        if len(_clean_tts_text(line_text).split()) > 13:
+            _parts = [p.strip() for p in re.split(r"(?<=[،.!؟…])\s+", line_text) if p.strip()]
+            if len(_parts) > 1:
+                _mid = len(_parts) // 2
+                line_text = " ... ".join([" ".join(_parts[:_mid]), " ".join(_parts[_mid:])])
 
         raw_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}_raw.mp3"
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"

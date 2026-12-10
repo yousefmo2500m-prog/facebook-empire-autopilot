@@ -76,6 +76,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
+          git add state/quality_gate_report.json || true
           if ! git diff --staged --quiet; then
             git commit -m "🧠 chore: sync continuous learning memory & autonomous scene optimizations"
             git pull --rebase --autostash -X theirs origin main && git push origin main || true
@@ -108,6 +109,17 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi
+
+      - name: 🔒 Quality Gate self-test (hook / proof / cast / sentence)
+        run: |
+          python -u -c "
+          import quality_gate as q
+          demo={'hook_title':'في فيديو النهاردة هنحكي عن حاجة غريبة','scenes':[{'dialogue':'لقد شاهدنا شيئا غامضا سنة 1899 في الصقراء ولم يستطع احد تفسيره ابدا على الاطلاق في تلك الليلة الطويلة جدا','voice_role':'narrator'},{'dialogue':'الراوي خاف','voice_role':'narrator'},{'dialogue':'الوثيقة اختفت','voice_role':'narrator'}]}
+          r=q.enforce(demo, {'id':'selftest','name':'اختبار','lang':'ar'})
+          assert r['gates']['G1_hook'], 'hook gate failed'
+          assert r['gates']['G3_sentence'], 'sentence gate failed'
+          print('QUALITY GATE OK')
+          "
 
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
@@ -326,6 +338,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
+          git add state/quality_gate_report.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync pair ${{ matrix.pair_num }} state & executive dashboard"
             for i in 1 2 3; do
