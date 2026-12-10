@@ -20,22 +20,22 @@
       "created_at": "2026-12-09T19:54:47Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "wow_signal_72_seconds_sagittarius",
-      "title": "إشارة واو الفضائية.. رسالة غامضة من كوكبة القوس!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "db_cooper_boeing_727_parachute_heist_fbi",
+      "title": "دي بي كوبر.. سرق الطيارة واختفى في الهوا من غير أثر!",
       "core_entities": [
-        "اشاره",
-        "الفضائيه",
-        "رساله",
-        "غامضه",
-        "كوكبه",
-        "القوس",
-        "اشاره",
-        "الفضائيه"
+        "كوبر",
+        "الطياره",
+        "واختفي",
+        "الهوا",
+        "القضيه",
+        "الوحيده",
+        "اللي",
+        "غلبت"
       ],
-      "fingerprint": "4b2d80c598a05dfb",
-      "created_at": "2026-12-10T02:02:27Z"
+      "fingerprint": "6edb57d56802c341",
+      "created_at": "2026-12-10T02:01:46Z"
     }
   ]
 }
