@@ -200,40 +200,40 @@
       "created_at": "2026-12-10T19:10:50Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "quantum_entanglement_faster_than_light_paradox",
-      "title": "التشابك الكمي: إزاي ذرتين بيكلموا بعض وهما في آخر الكون كدة؟",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "hatton_garden_london_easter_weekend_vault_drill",
+      "title": "سرقة خزنة هاتون غاردن.. إزاي عصابة عواجيز خرموا حيطة مترين؟",
       "core_entities": [
-        "التشابك",
-        "الكمي",
+        "سرقه",
+        "خزنه",
+        "هاتون",
+        "غاردن",
         "ازاي",
-        "ذرتين",
-        "بيكلموا",
-        "وهما",
-        "الكون",
-        "كده؟"
+        "عصابه",
+        "عواجيز",
+        "خرموا"
       ],
-      "fingerprint": "14a4f91ce7613e1b",
-      "created_at": "2026-12-10T20:33:18Z"
+      "fingerprint": "3b62e6510d1b3cf6",
+      "created_at": "2026-12-10T20:33:13Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "bootes_void_700_million_light_years_empty",
-      "title": "فراغ العواء العظيم: حتة في الكون مفيهاش ولا نجمة واحدة!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "banco_central_fortaleza_tunnel_70m_heist",
+      "title": "سرقة البنك المركزي: نفق مكيف تحت الأرض شال تلاتة طن كاش!",
       "core_entities": [
-        "فراغ",
-        "العواء",
-        "العظيم",
-        "الكون",
-        "مفيهاش",
-        "نجمه",
-        "واحده",
-        "فراغ"
+        "سرقه",
+        "البنك",
+        "المركزي",
+        "مكيف",
+        "الارض",
+        "تلاته",
+        "البنك",
+        "المركزي"
       ],
-      "fingerprint": "3bd113a6b8ba53ac",
-      "created_at": "2026-12-10T20:34:28Z"
+      "fingerprint": "b035db30539d3a1e",
+      "created_at": "2026-12-10T20:34:00Z"
     }
   ]
 }

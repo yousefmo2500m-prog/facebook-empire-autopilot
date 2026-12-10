@@ -102,7 +102,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1796934758,
+      "ts": 1796934738,
       "fixes": [
         "scrub_filler_or_split",
         "scrub_filler_or_split",
@@ -308,45 +308,42 @@
       "pass": false,
       "needs_facts": false
     },
-    "fb_ch5_cosmic_code": {
-      "channel_id": "fb_ch5_cosmic_code",
-      "ts": 1796934798,
+    "ch7_aldalil_alakhir": {
+      "channel_id": "ch7_aldalil_alakhir",
+      "ts": 1796934793,
       "fixes": [
         "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (38.8 → 60.0)",
+        "hook_rebuilt (60.0 → 62.0)",
         "proof_line_added",
-        "multi_actor_cast(elder,entity,female_lead,hero,narrator)"
+        "multi_actor_cast(female_lead,hero,narrator)"
       ],
       "hook_before": {
-        "total": 38.8,
-        "specificity": 25,
-        "stakes": 0,
-        "curiosity": 100,
-        "brevity": 75,
-        "address": 0,
-        "words": 11
-      },
-      "hook_after": {
         "total": 60.0,
         "specificity": 25,
         "stakes": 70,
         "curiosity": 100,
         "brevity": 100,
         "address": 0,
-        "words": 7
+        "words": 10
       },
-      "proof_density": 0.19,
+      "hook_after": {
+        "total": 62.0,
+        "specificity": 25,
+        "stakes": 70,
+        "curiosity": 75,
+        "brevity": 100,
+        "address": 70,
+        "words": 8
+      },
+      "proof_density": 0.34,
       "voice_roles": [
-        "elder",
-        "entity",
         "female_lead",
         "hero",
         "narrator"
       ],
       "lint": {
-        "sentences": 14,
-        "avg_words": 9.2,
+        "sentences": 13,
+        "avg_words": 11.2,
         "long": 0,
         "banned": []
       },
