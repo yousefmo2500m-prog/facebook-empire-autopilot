@@ -1,6 +1,92 @@
 {
   "experiments": [
     {
+      "timestamp": 1796868621,
+      "channel_id": "fb_ch9_classified_files_en",
+      "channel_name": "Classified Files",
+      "channel_slug": "ch11_classified_files_en",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [ظهور كادر المخطوطة الغريبة مع جملة: المخطوطة دي فيها نباتات مش موجودة على كوكب الأرض!] | المرحلة 2 (5-18ث): [شرح تفاصيل الخزنة في جامعة ييل وكيف فشل أكبر علماء التشفير في فك رموزها منذ عقود] | المرحلة 3 (18-30ث): [رمي قنبلة: والأخطر إن أجهزة المخابرات لقت فيها خريطة لمكان مكنش حد يعرفه قبل كدة!]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
+          "thumb_text_3words": "ALIEN PLANTS FOUND",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 75.89,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم تعديله ليكون أكثر مباشرة مع التركيز على عنصر الصدمة."
+        },
+        {
+          "variant_id": "B",
+          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
+          "thumb_text_3words": "ALIEN PLANTS FOUND",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 93.35,
+          "combined_score": 95.2,
+          "weakness_fixed": "السؤال تقليدي جداً، تم تحويله ليركز على السر المخبأ بدلاً من مجرد التساؤل عن الجامعة."
+        },
+        {
+          "variant_id": "C",
+          "title": "The Voynich Manuscript: Alien Plants Inside Yale's Vault",
+          "thumb_text_3words": "ALIEN PLANTS FOUND",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch9_classified_files_en_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 62.48,
+          "combined_score": 91.8,
+          "weakness_fixed": "كلمة وثائق مسربة قد توحي بالتزييف، تم تعديلها للتركيز على محتوى المخطوطة الصادم."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
+      "timestamp": 1796868465,
+      "channel_id": "fb_ch4_classified_files",
+      "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
+      "channel_slug": "ch4_malafat_serriya",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [ظهور كادر المخطوطة الغريبة مع جملة: المخطوطة دي فيها نباتات مش موجودة على كوكب الأرض!] | المرحلة 2 (5-18ث): [شرح تفاصيل الخزنة في جامعة ييل وكيف فشل أكبر علماء التشفير في فك رموزها منذ عقود] | المرحلة 3 (18-30ث): [رمي قنبلة: والأخطر إن أجهزة المخابرات لقت فيها خريطة لمكان مكنش حد يعرفه قبل كدة!]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "مخطوطة فوينيتش.. نباتات مش من كوكبنا جوه خزنة مقفولة",
+          "thumb_text_3words": "نباتات مش أرضية!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 74.43,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان طويلاً وغير محفز للنقر، تم تعديله ليكون أكثر مباشرة مع التركيز على عنصر الصدمة."
+        },
+        {
+          "variant_id": "B",
+          "title": "مخطوطة فوينيتش.. سر الخزنة اللي ييل مخبياه عن العالم",
+          "thumb_text_3words": "سر الخزنة الممنوع",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 93.57,
+          "combined_score": 95.2,
+          "weakness_fixed": "السؤال تقليدي جداً، تم تحويله ليركز على السر المخبأ بدلاً من مجرد التساؤل عن الجامعة."
+        },
+        {
+          "variant_id": "C",
+          "title": "مخطوطة فوينيتش.. رسومات كائنات مش موجودة على الأرض",
+          "thumb_text_3words": "خريطة مش أرضية",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch4_classified_files_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 84.15,
+          "combined_score": 94.4,
+          "weakness_fixed": "كلمة وثائق مسربة قد توحي بالتزييف، تم تعديلها للتركيز على محتوى المخطوطة الصادم."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
       "timestamp": 1796846993,
       "channel_id": "fb_ch11_storytellers_ledger_en",
       "channel_name": "Velvet Tales",
