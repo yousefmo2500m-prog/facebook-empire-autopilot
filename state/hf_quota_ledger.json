@@ -3,73 +3,143 @@
     "HF_TOKEN_10": {
       "spent_sec": 0.0,
       "window_start": 1796922262,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_8": {
       "spent_sec": 0.0,
       "window_start": 1796922262,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_9": {
-      "spent_sec": 0.0,
+      "spent_sec": 2.4,
       "window_start": 1796922263,
-      "calls": 1,
+      "calls": 3,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_1": {
       "spent_sec": 0.0,
       "window_start": 1796922263,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_2": {
       "spent_sec": 0.0,
       "window_start": 1796922263,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_3": {
       "spent_sec": 0.0,
       "window_start": 1796922263,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_4": {
       "spent_sec": 0.0,
       "window_start": 1796922264,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_5": {
       "spent_sec": 0.0,
       "window_start": 1796922264,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_6": {
       "spent_sec": 0.0,
       "window_start": 1796922264,
-      "calls": 1,
+      "calls": 2,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_7": {
       "spent_sec": 0.0,
       "window_start": 1796922265,
+      "calls": 2,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_99": {
+      "spent_sec": 4.8,
+      "window_start": 1796922975,
+      "calls": 2,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_98": {
+      "spent_sec": 4.8,
+      "window_start": 1796923044,
+      "calls": 2,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_97": {
+      "spent_sec": 4.8,
+      "window_start": 1796923402,
+      "calls": 2,
+      "failures": 2,
+      "exhausted_until": 1796927002
+    },
+    "HF_TOKEN_96": {
+      "spent_sec": 4.8,
+      "window_start": 1796923420,
+      "calls": 2,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_95": {
+      "spent_sec": 2.4,
+      "window_start": 1796923464,
       "calls": 1,
       "failures": 0,
       "exhausted_until": 0
+    },
+    "HF_TOKEN_94": {
+      "spent_sec": 2.4,
+      "window_start": 1796923519,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_93": {
+      "spent_sec": 2.4,
+      "window_start": 1796923541,
+      "calls": 1,
+      "failures": 1,
+      "exhausted_until": 1796927141
+    },
+    "HF_TOKEN_92": {
+      "spent_sec": 2.4,
+      "window_start": 1796923553,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_91": {
+      "spent_sec": 2.4,
+      "window_start": 1796923596,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_90": {
+      "spent_sec": 4.8,
+      "window_start": 1796924105,
+      "calls": 2,
+      "failures": 1,
+      "exhausted_until": 1796927705
     }
   },
-  "updated": 1796922265
+  "updated": 1796924122
 }
