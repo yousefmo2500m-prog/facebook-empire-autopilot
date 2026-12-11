@@ -248,7 +248,7 @@ def execute_channel_pipeline(
     out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
     story_cache_p = temp_dir / "story_cache.json"
     pub_marker_p = temp_dir / "published_marker.json"
-    existing_clips = [temp_dir / f"clip_{i:02d}.mp4" for i in range(10)]
+    existing_clips = [temp_dir / f"clip_{i:02d}.mp4" for i in range(14)]
     already_rendered = (
         out_mp4.exists()
         and out_mp4.stat().st_size > 2_000_000
@@ -475,23 +475,20 @@ def execute_twin_pair_pipeline(
         pass
     results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None, "long_ar": None, "long_en": None}
 
-    # أولاً: فيديو الشورتس (9:16) للزوج (عربي + إنجليزي بنفس القصة والمشاهد)
+    # أولاً: فيديو الشورتس (9:16) بعزل تام 100% بين القنوات (كل قناة بقصتها وفيديوهاتها ومشاهدها المستقلة تماماً دون أي تداخل)
     ar_short_story = None
-    ar_short_clips = None
     res_short_ar = None
     try:
-        res_short_ar = execute_channel_pipeline(ar_ch, publish=publish)
+        res_short_ar = execute_channel_pipeline(ar_ch, publish=publish, prebuilt_story=None, shared_clips=None)
         results["short_ar"] = res_short_ar
         ar_short_story = res_short_ar.get("story")
-        ar_short_clips = res_short_ar.get("video_clips")
 
-        if en_ch and ar_short_story:
-            en_short_story = translate_story_for_twin_channel(ar_short_story, en_ch, video_format="short")
+        if en_ch:
             res_short_en = execute_channel_pipeline(
                 en_ch,
                 publish=publish,
-                prebuilt_story=en_short_story,
-                shared_clips=ar_short_clips,
+                prebuilt_story=None,
+                shared_clips=None,
             )
             results["short_en"] = res_short_en
             if res_short_en.get("temp_dir"):
@@ -504,7 +501,7 @@ def execute_twin_pair_pipeline(
     except Exception as e:
         print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
 
-    # ثانياً: الفيديو الطويل (16:9) للزوج (عربي + إنجليزي بنفس القصة والمشاهد العريضة الأصلية 16:9 + قاعدة أول 30 ثانية + شاشة النهاية)
+    # ثانياً: الفيديو الطويل (16:9) بعزل تام 100% بين القنوات (36 مشهداً عريضاً أصلياً 16:9 + منطقة الـ 45 ثانية الذهبية + نداءات التفاعل)
     if include_long:
         try:
             ar_long_prebuilt = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
@@ -512,18 +509,16 @@ def execute_twin_pair_pipeline(
                 ar_ch,
                 publish=publish,
                 prebuilt_story=ar_long_prebuilt,
+                shared_clips=None,
             )
             results["long_ar"] = res_long_ar
-            ar_long_story = res_long_ar.get("story")
-            ar_long_clips = res_long_ar.get("video_clips")
 
-            if en_ch and ar_long_story:
-                en_long_story = translate_story_for_twin_channel(ar_long_story, en_ch, video_format="long")
+            if en_ch:
                 res_long_en = produce_long_documentary(
                     en_ch,
                     publish=publish,
-                    prebuilt_story=en_long_story,
-                    shared_clips=ar_long_clips,
+                    prebuilt_story=None,
+                    shared_clips=None,
                 )
                 results["long_en"] = res_long_en
                 if res_long_en.get("temp_dir"):

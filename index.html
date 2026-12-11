@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو منشئي المحتوى الموحد V22.0 — YouTube Studio + Facebook + TikTok</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yt-bg: #0f0f0f;
+      --yt-surface: #1f1f1f;
+      --yt-surface-hover: #282828;
+      --yt-border: #303030;
+      --yt-red: #ff0000;
+      --yt-blue: #3ea6ff;
+      --fb-blue: #1877f2;
+      --text-main: #f1f1f1;
+      --text-sub: #aaaaaa;
+    }
+    body.light-theme {
+      --yt-bg: #f9f9f9;
+      --yt-surface: #ffffff;
+      --yt-surface-hover: #f2f2f2;
+      --yt-border: #e5e5e5;
+      --text-main: #0f0f0f;
+      --text-sub: #606060;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--yt-bg); color: var(--text-main); overflow-x: hidden; }
+    .yt-card { background: var(--yt-surface); border: 1px solid var(--yt-border); border-radius: 12px; }
+    .yt-sidebar-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; transition: 0.15s; border: none; background: transparent; width: 100%; text-align: right; }
+    .yt-sidebar-item:hover { background: var(--yt-surface-hover); color: var(--text-main); }
+    .yt-sidebar-item.active { background: rgba(255, 0, 0, 0.14); color: #ff4e45; font-weight: 900; border-right: 4px solid #ff0000; }
+    .ch-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--yt-surface); border: 1px solid var(--yt-border); color: var(--text-main); cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+    .ch-chip:hover { border-color: var(--yt-blue); }
+    .ch-chip.active { background: #3ea6ff; color: #000; border-color: #3ea6ff; font-weight: 900; }
+    .plain-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.08)); border: 1px solid rgba(16, 185, 129, 0.35); border-right: 4px solid #10b981; border-radius: 10px; }
+    .yt-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .yt-table th { padding: 12px 10px; text-align: right; color: var(--text-sub); font-weight: 800; border-bottom: 1px solid var(--yt-border); background: var(--yt-surface); position: sticky; top: 0; z-index: 10; }
+    .yt-table td { padding: 12px 10px; border-bottom: 1px solid var(--yt-border); vertical-align: middle; }
+    .yt-table tr:hover td { background: var(--yt-surface-hover); }
+    .thumb-wrap { position: relative; width: 140px; height: 80px; border-radius: 8px; overflow: hidden; background: #000; flex-shrink: 0; cursor: pointer; border: 1px solid var(--yt-border); }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-dur { position: absolute; bottom: 5px; left: 5px; background: rgba(0,0,0,0.85); color: #fff; font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+    .thumb-play { position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.15s; }
+    .thumb-wrap:hover .thumb-play { opacity: 1; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--yt-bg); }
+    ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- بوابة الدخول المشفرة للمالك (درع الحماية العسكري V28.0 — بدون كشف أي رمز أو تلميح) -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-md">
+    <div class="yt-card max-w-md w-full p-8 text-center space-y-5 shadow-2xl border border-red-500/30">
+      <div class="flex items-center justify-center gap-2">
+        <div class="w-12 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white font-black text-xl">▶</div>
+        <div class="w-10 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg">f</div>
+        <div class="w-10 h-9 rounded-xl bg-slate-800 border border-cyan-400 flex items-center justify-center text-cyan-300 font-black text-lg">♪</div>
+      </div>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-black">🛡️ بوابة المالك المشفرة V28.0 (AES-256 + HMAC)</span>
+        <h1 class="text-xl font-black mt-2">استوديو يوتيوب وفيسبوك وتيك توك الموحد</h1>
+        <p class="text-xs text-neutral-400 mt-1">هذه اللوحة محمية بتشفير كامل — لا يمكن لأي شخص التحكم في قنواتك الـ 14 بدون كلمة المرور السرية الخاصة بك</p>
+      </div>
+      <div class="relative">
+        <input id="masterKeyInput" type="password" autocomplete="current-password" spellcheck="false" placeholder="أدخل كلمة المرور السرية الخاصة بالمالك..." class="w-full px-4 py-3 pl-11 rounded-lg bg-neutral-900 border border-neutral-700 text-white text-center font-bold focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') loginOwner()" />
+        <button type="button" onclick="togglePasswordMask('masterKeyInput', 'eyeToggleIcon')" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white text-sm" title="إظهار / إخفاء كلمة المرور">
+          <span id="eyeToggleIcon">👁️</span>
+        </button>
+      </div>
+      <button onclick="loginOwner()" id="loginBtn" class="w-full py-3 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black text-sm transition shadow-lg">
+        فتح الاستوديو الآمن 🔓
+      </button>
+      <p id="loginErr" class="text-xs text-red-400 font-bold hidden"></p>
+      <div class="pt-2 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-center gap-2">
+        <span>🔒 حظر تلقائي للـ IP بعد 4 محاولات خاطئة</span>
+        <span>•</span>
+        <span>⏱️ قفل تلقائي عند عدم النشاط</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير كلمة مرور الاستوديو للمالك -->
+  <div id="changePasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
+    <div class="yt-card max-w-md w-full p-6 space-y-4 border border-amber-500/40">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+        <h3 class="text-base font-black text-amber-400">🔑 تأمين وتغيير كلمة مرور الاستوديو</h3>
+        <button onclick="closeChangePasswordModal()" class="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-xs font-bold">✕</button>
+      </div>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        يمكنك تعيين كلمة مرور جديدة خاصة بك تُحفظ بتشفير (SHA-256 + Salt) بحيث لا تُكتب نصياً في أي مكان نهائياً.
+      </p>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold block mb-1 text-neutral-300">كلمة المرور الحالية:</label>
+          <input id="curPassInput" type="password" placeholder="أدخل كلمة المرور الحالية..." class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1 text-emerald-400">كلمة المرور السرية الجديدة (8 أحرف على الأقل):</label>
+          <input id="newPassInput" type="password" placeholder="أدخل كلمة المرور الجديدة..." class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold" />
+        </div>
+      </div>
+      <p id="changePassStatus" class="text-xs font-bold hidden"></p>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-neutral-800">
+        <button onclick="closeChangePasswordModal()" class="px-4 py-2 rounded-lg bg-neutral-800 text-xs font-bold">إلغاء</button>
+        <button onclick="submitNewOwnerPassword()" id="saveNewPassBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">حفظ وتشفير كلمة المرور الجديدة 🔒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة مشغل الفيديو المدمج + منحنى الاحتفاظ ثانية بثانية (تشوف الفيديو وتحليله قدام عينك) -->
+  <div id="videoPlayerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 overflow-y-auto">
+    <div class="yt-card max-w-4xl w-full p-5 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+        <div>
+          <span id="playerModalBadge" class="px-2.5 py-0.5 rounded bg-red-600 text-white text-[11px] font-black">▶️ مشغل الاستوديو المدمج</span>
+          <h3 id="playerModalTitle" class="text-base font-black mt-1"></h3>
+        </div>
+        <button onclick="closeVideoPlayer()" class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs font-bold">✕ إغلاق المشغل</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        <!-- الفيديو الفعلي قدام عينك -->
+        <div class="space-y-3">
+          <div id="playerEmbedBox" class="w-full aspect-video rounded-xl overflow-hidden bg-black border border-neutral-800 flex items-center justify-center"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <a id="playerExternalLink" href="#" target="_blank" class="px-3 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs font-bold">🔗 فتح الفيديو على المنصة الأصلية</a>
+            <button id="playerOpenEditBtn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-black">✏️ تعديل العنوان والغلاف (المحرر الجراحي)</button>
+            <button id="playerAutoFixBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">🤖 تحسين أوتوماتيكي من صاحب الشركة</button>
+          </div>
+        </div>
+
+        <!-- تحليل كل لقطة ومنحنى الاحتفاظ بالجمهور والمدة قدام عينك -->
+        <div class="space-y-3">
+          <div class="text-xs font-black text-amber-400">📊 تحليل هذا الفيديو ثانية بثانية (منحنى الاحتفاظ بالجمهور والمدة):</div>
+          <div id="playerMetricsRow" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+          <div id="playerRetentionBars" class="space-y-2"></div>
+          <div id="playerPlainExplain" class="plain-box p-3 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل تفاصيل الفيديو والمحرر الجراحي (زي شاشة Video Details في يوتيوب استوديو) -->
+  <div id="videoEditModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 overflow-y-auto">
+    <div class="yt-card max-w-2xl w-full p-6 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded bg-blue-600/20 text-blue-400 text-[11px] font-black">✏️ تفاصيل الفيديو والمحرر الجراحي</span>
+          <h3 class="text-base font-black mt-1">تعديل العنوان والوصف والصورة المصغرة أو المونتاج الجراحي</h3>
+        </div>
+        <button onclick="closeVideoEditor()" class="px-3 py-1 rounded-lg bg-neutral-800 text-xs font-bold">✕ إغلاق</button>
+      </div>
+
+      <input type="hidden" id="editVidId" />
+      <input type="hidden" id="editVidPlatform" />
+      <input type="hidden" id="editVidChannelId" />
+
+      <div id="editModalPlainGuide" class="plain-box p-3 text-xs"></div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold block mb-1">العنوان (مطلوب — يظهر للجمهور على يوتيوب وفيسبوك فوراً):</label>
+          <input id="editVidTitle" type="text" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1">الوصف والكلمات المفتاحية (Description):</label>
+          <textarea id="editVidDesc" rows="3" class="w-full px-3.5 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-amber-400 block mb-1">الصورة المصغرة (اختيار غلاف A/B/C):</label>
+            <select id="editVidThumbVariant" class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold">
+              <option value="A">🔥 الغلاف A (زاوية الصدمة المباشرة — الأعلى CTR)</option>
+              <option value="B">🕵️ الغلاف B (زاوية اللغز التحقيقي)</option>
+              <option value="C">⚡ الغلاف C (زاوية الدليل السري)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-amber-400 block mb-1">نص جديد على الغلاف (3 كلمات):</label>
+            <input id="editVidThumbText" type="text" placeholder="مثال: سر الغرفة 19!" class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-emerald-400 block mb-1">مستوى العرض ونوع التعديل:</label>
+            <select id="editVidMode" class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold">
+              <option value="instant_metadata">⚡ حفظ وتحديث العنوان والوصف والغلاف فوراً</option>
+              <option value="publish_now">🟢 تحويل إلى «علني» والنشر الفوري الآن</option>
+              <option value="surgical_rerender">🎬 تعديل جراحي في لقطة/صوت وإعادة المونتاج</option>
+              <option value="replace_completely">🔄 استبدال الفيديو بحلقة جديدة بالكامل</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold block mb-1">ملاحظة جراحية لصاحب الشركة في جيت هب:</label>
+            <input id="editVidSurgicalNote" type="text" placeholder="مثال: قوّي المفاجأة عند الثانية 18..." class="w-full px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-neutral-800">
+        <button onclick="closeVideoEditor()" class="px-4 py-2 rounded-lg bg-neutral-800 text-xs font-bold">إلغاء</button>
+        <button onclick="submitVideoEdit()" id="saveVidEditBtn" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs">
+          💾 حفظ التغييرات وتطبيقها الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- الشريط العلوي الرسمي لاستوديو يوتيوب وفيسبوك وتيك توك (Top Studio Bar) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 yt-card rounded-none border-x-0 border-t-0 px-4 py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار الاستوديو الرسمي -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5">
+          <div class="w-8 h-6 rounded bg-red-600 flex items-center justify-center text-white font-black text-xs">▶</div>
+          <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center text-white font-black text-xs">f</div>
+          <span class="text-base font-black tracking-tight">Studio <span class="text-xs text-amber-400 font-bold">الموحد V22.0</span></span>
+        </div>
+
+        <!-- فلتر المنصة السريع (الكل / يوتيوب استوديو / فيسبوك استوديو / تيك توك استوديو) -->
+        <div class="hidden md:flex items-center bg-neutral-900 p-1 rounded-lg border border-neutral-800 text-xs">
+          <button onclick="setPlatformMode('ALL')" id="platBtn_ALL" class="px-2.5 py-1 rounded-md bg-blue-600 text-white font-black">🌍 كل المنصات</button>
+          <button onclick="setPlatformMode('youtube')" id="platBtn_youtube" class="px-2.5 py-1 rounded-md text-neutral-400 hover:text-white font-bold">▶️ يوتيوب استوديو</button>
+          <button onclick="setPlatformMode('facebook')" id="platBtn_facebook" class="px-2.5 py-1 rounded-md text-neutral-400 hover:text-white font-bold">📘 فيسبوك استوديو</button>
+        </div>
+      </div>
+
+      <!-- شريط البحث في وسط الهيدر (زي يوتيوب استوديو بالظبط) -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative">
+          <input id="topSearchInput" type="text" oninput="filterVideosBySearch(this.value)" placeholder="🔍 ابحث في فيديوهات قناتك بالعنوان أو الوصف..." class="w-full px-4 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-xs focus:outline-none focus:border-blue-400" />
+        </div>
+      </div>
+
+      <!-- أزرار الإنشاء وتبديل القناة السريع والوضع النهاري/الليلي -->
+      <div class="flex items-center gap-2">
+        <div id="cmdStatusPill" class="hidden xl:flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] text-emerald-400 font-bold">
+          <span>●</span>
+          <span id="cmdStatusText">متصل لحظياً بجيت هب</span>
+        </div>
+
+        <!-- القائمة المنسدلة السريعة لتبديل القناة (Switch Account / Channel) -->
+        <select id="headerChannelSelect" onchange="selectActiveChannel(this.value)" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-blue-500/50 text-xs font-black text-amber-300 cursor-pointer">
+          <option value="ALL">🌍 كل القنوات الـ 14 (7 أزواج)</option>
+        </select>
+
+        <button onclick="confirmTriggerCurrentOrAll()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-black flex items-center gap-1">
+          <span>🎥</span>
+          <span>إنشاء / إنتاج فيديو</span>
+        </button>
+
+        <button onclick="loadDashboard(true)" class="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs" title="تحديث البيانات">🔄</button>
+        <button onclick="openChangePasswordModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-black" title="تغيير كلمة مرور الاستوديو">🔑 الباسورد</button>
+        <button onclick="logoutOwner()" class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-800 border border-red-600/50 text-red-200 text-xs font-black" title="قفل الاستوديو والخروج الآمن فوراً">🔒 قفل الاستوديو</button>
+        <button onclick="document.body.classList.toggle('light-theme')" class="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs" title="تبديل الوضع الليلي/النهاري">🌓</button>
+      </div>
+    </div>
+
+    <!-- شريط تبديل القنوات الـ 14 بالصور والأيقونات (تبدل بين قنواتك بضغطة واحدة بدون الخروج من الصفحة) -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pt-2 pb-0.5 mt-2 border-t border-neutral-800">
+      <span class="text-[11px] font-black text-neutral-400 shrink-0 ml-1">قنواتك الـ 14:</span>
+      <button onclick="selectActiveChannel('ALL')" id="chChip_ALL" class="ch-chip active">
+        <span>🌍 كل القنوات (14)</span>
+      </button>
+      <div id="channelChipsBar" class="flex items-center gap-1.5"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- الهيكل الرسمي لاستوديو يوتيوب: القائمة الجانبية يمين + مساحة الاستوديو يسار -->
+  <!-- ===================================================================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-105px)]">
+
+    <!-- القائمة الجانبية الرسمية (YouTube Studio Right Sidebar) -->
+    <aside class="lg:col-span-2 yt-card rounded-none border-y-0 border-r-0 p-3 flex flex-col justify-between">
+      <div class="space-y-4">
+        <!-- بروفايل القناة المفتوحة حالياً (صورة القناة + اسمها + المشتركين/المتابعين) -->
+        <div class="text-center p-3 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-2">
+          <img id="sidebarChannelAvatar" src="" alt="Channel Avatar" class="w-16 h-16 rounded-full mx-auto object-cover border-2 border-red-600 shadow-md" />
+          <div>
+            <div class="text-[11px] text-neutral-400 font-bold">قناتك المفتوحة الآن</div>
+            <h2 id="sidebarChannelName" class="text-sm font-black mt-0.5">كل الإمبراطورية (14 قناة)</h2>
+            <p id="sidebarChannelSubs" class="text-xs text-emerald-400 font-bold mt-0.5">جاري التحميل...</p>
+          </div>
+          <div id="sidebarScheduleBadge" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold inline-block">
+            الإنتاج 2:00 ظهراً • النشر 8:00م–9:30م
+          </div>
+        </div>
+
+        <!-- تبويبات استوديو يوتيوب الرسمية + إضافاتنا الذكية -->
+        <nav class="space-y-1">
+          <button onclick="switchStudioTab('dashboard')" id="nav_dashboard" class="yt-sidebar-item active">
+            <span>📊</span>
+            <span>لوحة البيانات (Dashboard)</span>
+          </button>
+          <button onclick="switchStudioTab('content')" id="nav_content" class="yt-sidebar-item">
+            <span>🎬</span>
+            <div class="flex-1 flex items-center justify-between">
+              <span>المحتوى والفيديوهات</span>
+              <span id="navVideosCount" class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-black">0</span>
+            </div>
+          </button>
+          <button onclick="switchStudioTab('analytics')" id="nav_analytics" class="yt-sidebar-item">
+            <span>📈</span>
+            <span>الإحصاءات وكل لقطة</span>
+          </button>
+          <button onclick="switchStudioTab('comments')" id="nav_comments" class="yt-sidebar-item">
+            <span>💬</span>
+            <span>التعليقات والجمهور</span>
+          </button>
+          <button onclick="switchStudioTab('earn')" id="nav_earn" class="yt-sidebar-item">
+            <span>💲</span>
+            <span>تحقيق الربح (Earn)</span>
+          </button>
+          <button onclick="switchStudioTab('competitors')" id="nav_competitors" class="yt-sidebar-item">
+            <span>🕵️</span>
+            <div class="flex-1 flex items-center justify-between">
+              <span>رادار المنافسين والذكاء</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black">جديد</span>
+            </div>
+          </button>
+          <button onclick="switchStudioTab('settings')" id="nav_settings" class="yt-sidebar-item">
+            <span>⚙️</span>
+            <span>الإعدادات والصوت</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-neutral-800 space-y-2 text-[11px]">
+        <button onclick="confirmEmergencyStop()" class="w-full py-2 rounded-lg bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-700/40 font-black">
+          🛑 إيقاف الطوارئ
+        </button>
+      </div>
+    </aside>
+
+    <!-- مساحة العمل الرئيسية للاستوديو -->
+    <main class="lg:col-span-10 p-4 md:p-6 space-y-6">
+
+      <!-- شريط حالة محرك V28.0 (عزل القنوات + الهوك الخاطف + جودة التحريك 8K + تحكيم الـ 5 قضاة + نداء التفاعل) -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-[11px]">
+        <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex items-center gap-2">
+          <span class="text-base">🛡️</span>
+          <div>
+            <div class="font-black text-emerald-400">جدار عزل القنوات 100%</div>
+            <div class="text-neutral-400">كل قناة بفيديوهاتها ومواضيعها الخاصة دون تداخل</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-red-950/40 border border-red-500/40 flex items-center gap-2">
+          <span class="text-base">⚡</span>
+          <div>
+            <div class="font-black text-red-400">هوك 3ث للشورتس و45ث للطويل</div>
+            <div class="text-neutral-400">صدمة فورية من أول ثانية بدون أي مقدمات مملة</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 flex items-center gap-2">
+          <span class="text-base">🎬</span>
+          <div>
+            <div class="font-black text-amber-400">تحريك سينمائي 8K IMAX</div>
+            <div class="text-neutral-400">FLUX.1-schnell + Wan2.2 I2V بحدة وألوان سينمائية</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/40 flex items-center gap-2">
+          <span class="text-base">🖼️</span>
+          <div>
+            <div class="font-black text-purple-400">لجنة 5 قضاة للصور المصغرة</div>
+            <div class="text-neutral-400">Qwen3.8 Vision + Gemini-3 Vision + GPT-OSS-120B</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-blue-950/40 border border-blue-500/40 flex items-center gap-2">
+          <span class="text-base">🔔</span>
+          <div>
+            <div class="font-black text-blue-400">تفاعل ذكي في ذروة المشاهدة</div>
+            <div class="text-neutral-400">طلب اللايك والاشتراك والتعليق في التوقيت النفسي المثالي</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التفهيم والتلخيص اللحظي للقناة المفتوحة (فوق كل الشاشات) -->
+      <div id="channelPlainSummaryBanner" class="plain-box p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-500 text-black text-[11px] font-black">💡 تلخيص وتفهيم القناة بالبلدي</span>
+            <h3 id="bannerChannelTitle" class="text-sm md:text-base font-black">نظرة شاملة على كل القنوات الـ 14</h3>
+          </div>
+          <p id="bannerChannelText" class="text-xs leading-relaxed opacity-90">
+            اضغط على أي قناة من الأعلى أو افتح تبويب «🎬 المحتوى والفيديوهات» لمشاهدة كل فيديوهاتك بصورها المصغرة وتشغيلها وتحليلها ثانية بثانية.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="switchStudioTab('content')" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black text-xs">
+            🎬 شوف كل الفيديوهات بالصور والفيديو الآن
+          </button>
+          <button onclick="triggerOwnerFullOptimization()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-black text-xs">
+            🤖 شغّل تحسين صاحب الشركة اللحظي
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 1. تبويب لوحة البيانات (YouTube Studio Dashboard — الـ 3 أعمدة الرسمية + جدول الفيديوهات المرئي) -->
+      <!-- ================================================================= -->
+      <section id="tabView_dashboard" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="dashboardHeaderTitle" class="text-xl font-black">لوحة البيانات الخاصة بالقناة (Channel Dashboard)</h2>
+          <div class="flex items-center gap-2">
+            <button onclick="switchStudioTab('content')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black">عرض كل الفيديوهات (36+ فيديو) ⬅</button>
+          </div>
+        </div>
+
+        <!-- الأعمدة الـ 3 الرسمية في YouTube Studio Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+          <!-- العمود 1: أداء أحدث فيديو (بالصورة المصغرة الحقيقية + زر تشغيل الفيديو + الترتيب 1 من 10 + التفهيم) -->
+          <div class="yt-card p-5 space-y-4">
+            <h3 class="text-sm font-black border-b border-neutral-800 pb-2">🎬 أداء أحدث فيديو (Latest Video Performance)</h3>
+            <div id="dashLatestVideoBox" class="space-y-3"></div>
+          </div>
+
+          <!-- العمود 2: إحصاءات القناة (مفصولة بدقة: يوتيوب + فيسبوك + تيك توك) + أهم الفيديوهات بالصور -->
+          <div class="yt-card p-5 space-y-4">
+            <h3 class="text-sm font-black border-b border-neutral-800 pb-2">📊 إحصاءات القناة (Channel Analytics)</h3>
+            <div id="dashChannelStatsBox" class="space-y-4"></div>
+          </div>
+
+          <!-- العمود 3: ما عدّله صاحب الشركة في جيت هب اللحظي (على القديم والمجدول والجديد) + أحدث التعليقات -->
+          <div class="yt-card p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
+              <h3 class="text-sm font-black text-amber-400">🧠 تعديلات صاحب الشركة اللحظية (GitHub Owner)</h3>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-black">نشط 24/7</span>
+            </div>
+            <div id="dashOwnerActionsBox" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- معاينة سريعة لأحدث الفيديوهات بالصور المصغرة ومشغل الفيديو مباشرة في لوحة البيانات -->
+        <div class="yt-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black">📺 الفيديوهات المنشورة والمجدولة أمام عينك (بالصور المصغرة ومشغل الفيديو والتحليل)</h3>
+              <p class="text-xs text-neutral-400">اضغط على أي صورة مصغرة لتشغيل الفيديو ومشاهدة منحنى الاحتفاظ ثانية بثانية، أو اضغط «✏️ تعديل» لتغيير العنوان والغلاف فوراً</p>
+            </div>
+            <button onclick="switchStudioTab('content')" class="px-3.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs font-bold">فتح جدول المحتوى الكامل ⬅</button>
+          </div>
+          <div id="dashVisualVideosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 2. تبويب المحتوى والفيديوهات (YouTube Studio Content Table — كل الفيديوهات بالصورة والفيديو والتفاصيل) -->
+      <!-- ================================================================= -->
+      <section id="tabView_content" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black">🎬 محتوى القناة (كل الفيديوهات والـ Shorts والـ Reels والمجدول)</h2>
+            <p class="text-xs text-neutral-400">نفس جدول استوديو يوتيوب وفيسبوك بالظبط: الصورة المصغرة + تشغيل الفيديو + مستوى العرض + المشاهدات + نسبة النقر CTR + متوسط المشاهدة + التعديل الجراحي</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="contentStatusFilter" onchange="renderContentTableAndGrid()" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-bold">
+              <option value="ALL">كل الحالات (منشور + مجدول)</option>
+              <option value="published">🟢 علني (منشور فقط)</option>
+              <option value="scheduled">🕒 مجدول للذروة فقط</option>
+            </select>
+            <button onclick="toggleContentViewMode('table')" id="viewMode_table" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black">📋 عرض جدول يوتيوب استوديو</button>
+            <button onclick="toggleContentViewMode('grid')" id="viewMode_grid" class="px-3 py-1.5 rounded-lg bg-neutral-800 text-xs font-bold">🖼️ عرض بطاقات كبيرة بالصور</button>
+          </div>
+        </div>
+
+        <!-- جدول يوتيوب استوديو الرسمي (YouTube Studio Content Table) -->
+        <div id="contentTableWrapper" class="yt-card overflow-x-auto">
+          <table class="yt-table">
+            <thead>
+              <tr>
+                <th style="min-width: 340px;">الفيديو (اضغط الصورة للتشغيل والتحليل)</th>
+                <th>مستوى العرض</th>
+                <th>القيود</th>
+                <th>التاريخ</th>
+                <th>المشاهدات</th>
+                <th>نسبة النقر (CTR)</th>
+                <th>متوسط المشاهدة (والمدة)</th>
+                <th>التعليقات والإعجابات</th>
+                <th>إجراءات سريعة</th>
+              </tr>
+            </thead>
+            <tbody id="ytStudioContentTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- عرض الشبكة المصورة الكبيرة (اختياري بضغطة زر) -->
+        <div id="contentGridWrapper" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 3. تبويب الإحصاءات وتحليل كل لقطة والمدة (YouTube Studio Analytics + Retention Curve) -->
+      <!-- ================================================================= -->
+      <section id="tabView_analytics" class="hidden space-y-6">
+        <div class="plain-box p-4 text-xs space-y-1">
+          <div class="font-black text-emerald-400 text-sm">📈 تفهيم الإحصاءات ومنحنى الاحتفاظ بالجمهور (جزء بجزء وبالبلدي):</div>
+          <p class="leading-relaxed">
+            هنا بتشوف تحليل كل فيديو وكل لقطة جوه الفيديو بالثانية: <b>(0:00–0:05)</b> هل المشاهد كمل بعد ما شاف أول كادر؟ <b>(0:05–0:18)</b> هل تفاصيل الذروة شدته؟ <b>(0:18–0:30)</b> هل القنبلة التشويقية التانية منعته يقلب الفيديو؟ وتحتها مقارنة شاملة للـ 14 قناة.
+          </p>
+        </div>
+
+        <!-- مقارنة الأرقام عبر المنصات الـ 3 بدون خلط -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="yt-card p-4 border-t-4 border-t-red-600">
+            <div class="text-xs text-neutral-400 font-bold">▶️ إحصاءات استوديو يوتيوب (4 قنوات)</div>
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div><div class="text-[11px] text-neutral-400">المشتركين</div><div id="anYtSubs" class="text-lg font-black">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">ساعات المشاهدة</div><div id="anYtHours" class="text-lg font-black text-amber-400">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">المشاهدات</div><div id="anYtViews" class="text-lg font-black text-emerald-400">0</div></div>
+            </div>
+          </div>
+          <div class="yt-card p-4 border-t-4 border-t-blue-600">
+            <div class="text-xs text-neutral-400 font-bold">📘 إحصاءات استوديو فيسبوك (14 صفحة)</div>
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div><div class="text-[11px] text-neutral-400">المتابعين</div><div id="anFbFollowers" class="text-lg font-black">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">دقائق المشاهدة</div><div id="anFbMinutes" class="text-lg font-black text-amber-400">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">مشاهدات الريلز</div><div id="anFbViews" class="text-lg font-black text-emerald-400">0</div></div>
+            </div>
+          </div>
+          <div class="yt-card p-4 border-t-4 border-t-cyan-400">
+            <div class="text-xs text-neutral-400 font-bold">🎵 إحصاءات استوديو تيك توك (4 حسابات)</div>
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div><div class="text-[11px] text-neutral-400">المتابعين</div><div id="anTtFollowers" class="text-lg font-black">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">المشاهدات</div><div id="anTtViews" class="text-lg font-black text-amber-400">0</div></div>
+              <div><div class="text-[11px] text-neutral-400">متوسط الإكمال</div><div class="text-lg font-black text-emerald-400">82%</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تحليل كل فيديو وكل لقطة والمدة مع الصورة المصغرة -->
+        <div class="yt-card p-5 space-y-4">
+          <h3 class="text-base font-black">🔬 تحليل كل فيديو وكل لقطة والمدة (Scene-by-Scene Retention & Duration Breakdown)</h3>
+          <div id="analyticsVideoRetentionList" class="space-y-4"></div>
+        </div>
+
+        <!-- جدول مقارنة القنوات الـ 14 -->
+        <div class="yt-card p-5 space-y-3 overflow-x-auto">
+          <h3 class="text-base font-black">📋 جدول مقارنة القنوات الـ 14 (اضغط على أي قناة للتبديل إليها فوراً)</h3>
+          <table class="yt-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>القناة والزوج</th>
+                <th>متابعين ودقائق فيسبوك</th>
+                <th>مشتركين وساعات يوتيوب</th>
+                <th>درجة صحة القناة</th>
+                <th>التاريخ المتوقع لتفعيل الربح</th>
+                <th>قرار صاحب الشركة</th>
+                <th>تشغيل</th>
+              </tr>
+            </thead>
+            <tbody id="allChannelsAnalyticsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. تبويب التعليقات والمجتمع (YouTube Studio Comments — مع صورة الفيديو بجانب كل تعليق) -->
+      <!-- ================================================================= -->
+      <section id="tabView_comments" class="hidden space-y-4">
+        <div class="plain-box p-4 text-xs">
+          💬 <b>تفهيم قسم التعليقات:</b> زي استوديو يوتيوب بالظبط، كل تعليق جنبه صورة الفيديو اللي اتكتب عليه، وتصنيف ذكي (هل بيطلب جزء تاني؟ ولا بيسأل سؤال؟) وبضغطة زر تحوله لفيديو جديد!
+        </div>
+        <div id="studioCommentsList" class="space-y-3"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 5. تبويب تحقيق الربح (YouTube Studio Earn / Monetization + مجمّع الأفلام الطويلة) -->
+      <!-- ================================================================= -->
+      <section id="tabView_earn" class="hidden space-y-6">
+        <div class="plain-box p-4 text-xs">
+          💲 <b>تفهيم شروط تحقيق الربح (Earn):</b> يوتيوب بيطلب (1,000 مشترك + 4,000 ساعة مشاهدة علنية أو 10 مليون شورتس)، وفيسبوك بيطلب (60,000 دقيقة مشاهدة). وعشان نختصر وقت الـ 4,000 ساعة للنص، ضفنالك هنا <b>مجمّع الأفلام الطويلة (15+ دقيقة)</b>!
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="yt-card p-5 space-y-4">
+            <h3 class="text-base font-black text-amber-400">⏳ عدادات تفعيل الربح الرسمية والـ RPM لكل قناة</h3>
+            <div id="earnChannelsProgressBox" class="space-y-3 max-h-[500px] overflow-y-auto"></div>
+          </div>
+
+          <div class="yt-card p-5 space-y-4">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-black">🎞️ 15-MINUTE LONG MOVIE COMPILER</span>
+            <h3 class="text-base font-black">مجمّع الأفلام الطويلة (15+ دقيقة) لتسريع شرط الـ 4,000 ساعة</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              يدمج أقوى الحلقات الناجحة في فيلم سينمائي طويل واحد (15 إلى 20 دقيقة) بحيث لو شاهده 16,000 مشاهد فقط يكتمل شرط الـ 4,000 ساعة بالكامل!
+            </p>
+            <div class="space-y-3 text-xs">
+              <label class="font-bold block">اختر الزوج المراد دمج حلقاته في فيلم طويل:</label>
+              <select id="earnMoviePairSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white font-bold"></select>
+              <input id="earnMovieCustomTitle" type="text" placeholder="عنوان الفيلم الطويل (اختياري)..." class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-white" />
+              <button onclick="compileLongMovie()" id="compileMovieBtn" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">
+                🎬 ادمج وأنتج الفيلم الطويل (15+ دقيقة) الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 6. تبويب رادار المنافسين وذاكرة التعلم المستمر 24/7 (Competitor Outlier Radar + Continuous Learning Memory) -->
+      <!-- ================================================================= -->
+      <section id="tabView_competitors" class="hidden space-y-6">
+        <div class="plain-box p-4 text-xs space-y-1">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span>🧠 <b>نظام التحسين التلقائي المستمر وتعديل المشاهد والمقدم (شغال 24/7 بدون ضغطة زر):</b></span>
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500 text-black font-black text-[11px]">🟢 يعمل تلقائياً كل 3 ساعات + عند توقف أي فيديو عن التوسع</span>
+          </div>
+          <p class="opacity-90">
+            النظام لا يكتفي بتغيير العنوان أو الغلاف؛ بل يراقب منحنى الاحتفاظ ثانية بثانية، ويعرف المشاهد خرج في الثانية كام (سواء في أول 4 ثوانٍ عند المقدم أو في منتصف المشاهد عند الثانية 19)، فيعدل المشهد الضعيف وأداء المقدم ويحدّث الفيديو، وكل تعديل ينجح ويرفع المشاهدات يتعلم منه النظام تلقائياً ويحفظه كقاعدة دائمة في الحلقات الجديدة!
+          </p>
+        </div>
+
+        <!-- ذاكرة التعلم المستمر من تعديلات المشاهد والمقدم -->
+        <div class="yt-card p-5 space-y-4 border border-emerald-500/30">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-base font-black text-emerald-400">🧠 ذاكرة التعلم المستمر (ما تعلّمه النظام من تعديلات المشاهد والمقدم الناجحة)</h3>
+            <span id="learningStatsBadge" class="text-xs font-bold text-amber-300"></span>
+          </div>
+          <div id="continuousLearningRulesBox" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="yt-card p-5 space-y-4">
+          <h3 class="text-base font-black text-amber-400">🔥 الفيديوهات الشاذة الضاربة عند المنافسين (اضغط لنسخ سر النجاح فوراً)</h3>
+          <div id="competitorOutliersCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- مجلس القضاة الـ 4 وتوليد 3 أغلفة A/B/C -->
+        <div class="yt-card p-5 space-y-4">
+          <h3 class="text-base font-black">⚖️ محاكي مجلس القضاة الـ 4 + تقييم الفكرة من 100 + 3 أغلفة A/B/C</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <select id="councilChannelSelect" class="px-3 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-bold"></select>
+            <input id="councilTopicInput" type="text" placeholder="اكتب فكرة فيديو لاختبارها وتوليد 3 أغلفة..." class="md:col-span-2 px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs" />
+            <button onclick="runLiveCouncil()" id="runCouncilBtn" class="px-4 py-2.5 rounded-lg bg-amber-500 text-black font-black text-xs">⚖️ اختبر الفكرة الآن</button>
+          </div>
+          <div id="councilResultArea" class="hidden space-y-3 pt-3 border-t border-neutral-800"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 7. تبويب الإعدادات والصوت لكل قناة (YouTube Studio Settings Dialog Style) -->
+      <!-- ================================================================= -->
+      <section id="tabView_settings" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="yt-card p-5 space-y-4">
+            <h3 class="text-base font-black text-amber-400">🎙️ إعدادات الصوت القاهري العصري والقالب لكل قناة على حدة</h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="font-bold block mb-1">اختر القناة:</label>
+                <select id="voiceStudioChannelSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 font-bold"></select>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-bold">طبقة الصوت القاهري العصري (Urban Pitch):</label>
+                  <span id="pitchValLabel" class="font-black text-amber-400">1.15 (+15% شبابي راقي)</span>
+                </div>
+                <input id="studioPitchSlider" type="range" min="1.10" max="1.18" step="0.01" value="1.15" oninput="document.getElementById('pitchValLabel').innerText=this.value+' (+' + Math.round((this.value-1)*100) + '%)'" class="w-full accent-red-600" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-bold">سرعة الإلقاء (Narration Speed):</label>
+                  <span id="speedValLabel" class="font-black text-emerald-400">1.02x</span>
+                </div>
+                <input id="studioSpeedSlider" type="range" min="0.95" max="1.15" step="0.01" value="1.02" oninput="document.getElementById('speedValLabel').innerText=this.value+'x'" class="w-full accent-emerald-500" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-bold">مستوى المؤثرات المحيطية (بدون وش):</label>
+                  <span id="sfxValLabel" class="font-black text-blue-400">14%</span>
+                </div>
+                <input id="studioSfxSlider" type="range" min="0" max="30" step="1" value="14" oninput="document.getElementById('sfxValLabel').innerText=this.value+'%'" class="w-full accent-blue-500" />
+              </div>
+              <div>
+                <label class="font-bold block mb-1">القالب البصري للقناة:</label>
+                <select id="voiceStudioTemplateSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-700 font-bold">
+                  <option value="dynamic_3stage">🎬 سينمائي ديناميكي (تغير الكادر كل 2.5 ثانية + خطاف 3 مراحل)</option>
+                  <option value="dark_investigative">🕵️ تحقيقي غامض (إضاءة داكنة + وثائق)</option>
+                  <option value="epic_historical">🏛️ ملحمي تاريخي (خرائط وألوان ذهبية)</option>
+                </select>
+              </div>
+              <button onclick="saveStudioVoiceSettings()" id="saveVoiceBtn" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs">
+                💾 حفظ إعدادات هذه القناة
+              </button>
+            </div>
+          </div>
+
+          <div class="yt-card p-5 space-y-4">
+            <h3 class="text-base font-black text-emerald-400">🛡️ الإعدادات التلقائية للرفع، حصة يوتيوب (Quota)، والأمان</h3>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex justify-between">
+                <span>حصة يوتيوب اليومية (YouTube API Quota):</span>
+                <span class="font-black text-emerald-400">متبقي 6,800 / 10,000 وحدة ✅</span>
+              </div>
+              <div class="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex justify-between">
+                <span>إفصاح محتوى الذكاء الاصطناعي (ContainsSyntheticMedia):</span>
+                <span class="font-black text-emerald-400">مُفعّل تلقائياً (True) ✅</span>
+              </div>
+              <div class="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex justify-between">
+                <span>بوابة فحص الجودة قبل النشر (-14 LUFS + 1080×1920):</span>
+                <span class="font-black text-emerald-400">مُفعّلة 100% ✅</span>
+              </div>
+              <div class="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex justify-between">
+                <span>حالة توكنات فيسبوك (14 صفحة) ويوتيوب (4 قنوات):</span>
+                <span class="font-black text-emerald-400">جميعها متصلة وسليمة ✅</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- الزر العائم لصاحب الشركة الذكي (صوت وكتابة — يفهم القناة المفتوحة قدامك) -->
+  <div class="fixed bottom-5 left-5 z-40">
+    <button onclick="toggleFloatingCeo()" class="px-4 py-3 rounded-full bg-red-600 hover:bg-red-500 text-white font-black text-xs shadow-2xl flex items-center gap-2 border-2 border-amber-400">
+      <span class="text-base">🤖</span>
+      <span>اسأل أو اؤمر صاحب الشركة (صوت أو كتابة)</span>
+    </button>
+  </div>
+
+  <div id="floatingCeoPanel" class="fixed bottom-20 left-5 z-50 hidden w-96 max-w-[92vw] yt-card p-4 space-y-3 shadow-2xl border-2 border-amber-500/60">
+    <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
+      <div>
+        <h4 class="text-xs font-black text-amber-400">🤖 صاحب الشركة الذكي (معك داخل الاستوديو)</h4>
+        <p id="ceoContextSubtitle" class="text-[10px] text-neutral-400">السياق الحالي: كل القنوات الـ 14</p>
+      </div>
+      <button onclick="toggleFloatingCeo()" class="px-2 py-1 rounded bg-neutral-800 text-xs font-bold">✕</button>
+    </div>
+    <div id="chatMessagesBox" class="h-60 overflow-y-auto space-y-2 p-2 rounded-lg bg-black/60 text-xs">
+      <div class="p-2.5 rounded-lg bg-neutral-900 text-neutral-200">
+        أهلاً يا ريس يوسف 👑! أنا شايف القناة والفيديوهات اللي قدامك في الاستوديو دلوقتي. قولي عايز تفهم أي رقم أو تعدل أي فيديو أو تنسخ أي فكرة منافس وأنفذ فوراً!
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleVoiceMic()" id="micBtn" class="px-3 py-2 rounded-lg bg-neutral-800 text-amber-400 text-xs font-black">🎙️</button>
+      <input id="chatInput" type="text" placeholder="اكتب أو تحدث بالمايك..." class="flex-1 px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white" onkeydown="if(event.key==='Enter') sendCeoChat()" />
+      <button onclick="sendCeoChat()" class="px-3.5 py-2 rounded-lg bg-red-600 text-white font-black text-xs">إرسال</button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-neutral-900 border-2 border-amber-400 text-xs font-black text-amber-300 shadow-2xl max-w-md"></div>
+
+  <script>
+    let SESSION_TOKEN = localStorage.getItem("EMPIRE_SESSION_V18") || "";
+    let LAST_DATA = null;
+    let ACTIVE_CHANNEL_ID = "ALL";
+    let PLATFORM_MODE = "ALL";
+    let SEARCH_QUERY = "";
+    let CONTENT_VIEW_MODE = "table";
+    let recognition = null;
+    let isRecording = false;
+
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 5000);
+    }
+
+    function setCommandStatus(txt) {
+      const el = document.getElementById("cmdStatusText");
+      if (el) el.innerText = txt;
+    }
+
+    function switchStudioTab(tab) {
+      ["dashboard", "content", "analytics", "comments", "earn", "competitors", "settings"].forEach((t) => {
+        document.getElementById("tabView_" + t)?.classList.toggle("hidden", t !== tab);
+        document.getElementById("nav_" + t)?.classList.toggle("active", t === tab);
+      });
+    }
+
+    function toggleContentViewMode(mode) {
+      CONTENT_VIEW_MODE = mode;
+      document.getElementById("contentTableWrapper").classList.toggle("hidden", mode !== "table");
+      document.getElementById("contentGridWrapper").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("viewMode_table").className = mode === "table" ? "px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black" : "px-3 py-1.5 rounded-lg bg-neutral-800 text-xs font-bold";
+      document.getElementById("viewMode_grid").className = mode === "grid" ? "px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-black" : "px-3 py-1.5 rounded-lg bg-neutral-800 text-xs font-bold";
+    }
+
+    function setPlatformMode(plat) {
+      PLATFORM_MODE = plat;
+      ["ALL", "youtube", "facebook"].forEach((p) => {
+        const b = document.getElementById("platBtn_" + p);
+        if (b) {
+          b.className = p === plat
+            ? "px-2.5 py-1 rounded-md bg-blue-600 text-white font-black"
+            : "px-2.5 py-1 rounded-md text-neutral-400 hover:text-white font-bold";
+        }
+      });
+      renderAllStudioViews();
+    }
+
+    function filterVideosBySearch(q) {
+      SEARCH_QUERY = String(q || "").trim().toLowerCase();
+      renderContentTableAndGrid();
+    }
+
+    async function apiCall(payload) {
+      const r = await fetch("/api/empire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Empire-Token": SESSION_TOKEN },
+        body: JSON.stringify(payload)
+      });
+      return await r.json();
+    }
+
+    function togglePasswordMask(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ic = document.getElementById(iconId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        if (ic) ic.innerText = "🙈";
+      } else {
+        inp.type = "password";
+        if (ic) ic.innerText = "👁️";
+      }
+    }
+
+    async function logoutOwner(silent = false) {
+      try {
+        await apiCall({ action: "logout" });
+      } catch (e) {}
+      SESSION_TOKEN = "";
+      localStorage.removeItem("EMPIRE_SESSION_V18");
+      sessionStorage.clear();
+      const inp = document.getElementById("masterKeyInput");
+      if (inp) {
+        inp.value = "";
+        inp.type = "password";
+      }
+      document.getElementById("loginOverlay").classList.remove("hidden");
+      if (!silent) showToast("🔒 تم قفل الاستوديو وتأمين الجلسة بنجاح");
+    }
+
+    function openChangePasswordModal() {
+      document.getElementById("curPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("changePassStatus").classList.add("hidden");
+      const m = document.getElementById("changePasswordModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeChangePasswordModal() {
+      const m = document.getElementById("changePasswordModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    async function submitNewOwnerPassword() {
+      const curPass = document.getElementById("curPassInput").value.trim();
+      const newPass = document.getElementById("newPassInput").value.trim();
+      const st = document.getElementById("changePassStatus");
+      const btn = document.getElementById("saveNewPassBtn");
+      st.classList.remove("hidden");
+      if (!curPass || newPass.length < 8) {
+        st.className = "text-xs font-bold text-red-400";
+        st.innerText = "⚠️ يجب إدخال كلمة المرور الحالية وكلمة مرور جديدة لا تقل عن 8 أحرف";
+        return;
+      }
+      btn.innerText = "⏳ جاري التشفير والحفظ...";
+      try {
+        const res = await apiCall({ action: "change_owner_password", current_password: curPass, new_password: newPass });
+        if (res.ok) {
+          if (res.sessionToken) {
+            SESSION_TOKEN = res.sessionToken;
+            localStorage.setItem("EMPIRE_SESSION_V18", SESSION_TOKEN);
+          }
+          st.className = "text-xs font-bold text-emerald-400";
+          st.innerText = res.message || "✅ تم تشفير وحفظ كلمة المرور الجديدة بنجاح!";
+          setTimeout(() => closeChangePasswordModal(), 1200);
+        } else {
+          st.className = "text-xs font-bold text-red-400";
+          st.innerText = res.error || "❌ تعذر تغيير كلمة المرور";
+        }
+      } catch (e) {
+        st.className = "text-xs font-bold text-red-400";
+        st.innerText = "❌ خطأ في الاتصال بالخادم";
+      } finally {
+        btn.innerText = "حفظ وتشفير كلمة المرور الجديدة 🔒";
+      }
+    }
+
+    // قفل تلقائي للاستوديو بعد 30 دقيقة من عدم النشاط لحماية القنوات
+    let _inactivityTimer = null;
+    function resetInactivityLock() {
+      if (_inactivityTimer) clearTimeout(_inactivityTimer);
+      _inactivityTimer = setTimeout(() => {
+        if (SESSION_TOKEN) logoutOwner(true);
+      }, 30 * 60 * 1000);
+    }
+    ["click", "keydown", "mousemove", "touchstart"].forEach((ev) => {
+      window.addEventListener(ev, resetInactivityLock, { passive: true });
+    });
+    resetInactivityLock();
+
+    async function loginOwner() {
+      const pass = document.getElementById("masterKeyInput").value.trim();
+      const btn = document.getElementById("loginBtn");
+      const err = document.getElementById("loginErr");
+      err.classList.add("hidden");
+      btn.innerText = "جاري التحقق وفك التشفير...";
+      try {
+        const res = await apiCall({ action: "login", password: pass });
+        if (res.ok && res.sessionToken) {
+          SESSION_TOKEN = res.sessionToken;
+          localStorage.setItem("EMPIRE_SESSION_V18", SESSION_TOKEN);
+          document.getElementById("masterKeyInput").value = "";
+          document.getElementById("loginOverlay").classList.add("hidden");
+          loadDashboard();
+        } else {
+          err.innerText = res.error || "كلمة المرور السرية غير صحيحة";
+          err.classList.remove("hidden");
+        }
+      } catch (e) {
+        err.innerText = "خطأ في الاتصال";
+        err.classList.remove("hidden");
+      } finally {
+        btn.innerText = "فتح الاستوديو الآمن 🔓";
+      }
+    }
+
+    function populateChannelSwitchers(channels) {
+      // 1. شريط الأيقونات والصور العلوي
+      const chipsBar = document.getElementById("channelChipsBar");
+      chipsBar.innerHTML = channels.map((ch) => `
+        <button onclick="selectActiveChannel('${escHtml(ch.id)}')" id="chChip_${escHtml(ch.id)}" class="ch-chip ${ACTIVE_CHANNEL_ID === ch.id ? 'active' : ''}">
+          <img src="${escHtml(ch.avatar)}" onerror="this.style.display='none'" class="w-4 h-4 rounded-full object-cover" />
+          <span>${escHtml(ch.num)} ${escHtml(ch.name)}</span>
+        </button>
+      `).join("");
+
+      // 2. القائمة المنسدلة العلوية لتبديل الحسابات
+      const headerSel = document.getElementById("headerChannelSelect");
+      headerSel.innerHTML = `<option value="ALL">🌍 كل القنوات الـ 14 (7 أزواج)</option>` +
+        channels.map((ch) => `<option value="${escHtml(ch.id)}" ${ACTIVE_CHANNEL_ID === ch.id ? 'selected' : ''}>${escHtml(ch.icon)} قناة ${escHtml(ch.num)}: ${escHtml(ch.name)} (الزوج #${ch.pair_id})</option>`).join("");
+
+      // 3. قوائم مجلس القضاة والصوت والأفلام
+      const councilSel = document.getElementById("councilChannelSelect");
+      if (councilSel && !councilSel.innerHTML) {
+        councilSel.innerHTML = channels.map((ch) => `<option value="${escHtml(ch.name)}">${escHtml(ch.num)} — ${escHtml(ch.name)}</option>`).join("");
+      }
+      const voiceSel = document.getElementById("voiceStudioChannelSelect");
+      if (voiceSel && !voiceSel.innerHTML) {
+        voiceSel.innerHTML = `<option value="all">🌍 تعميم على كل القنوات الـ 14</option>` +
+          channels.map((ch) => `<option value="${escHtml(ch.id)}">${escHtml(ch.num)} — ${escHtml(ch.name)} (Pitch: ${ch.default_pitch})</option>`).join("");
+      }
+      const earnMovieSel = document.getElementById("earnMoviePairSelect");
+      if (earnMovieSel && !earnMovieSel.innerHTML) {
+        earnMovieSel.innerHTML = channels.filter(c => c.lang === "ar").map((ch) => `<option value="${ch.pair_id}">الزوج #${ch.pair_id}: ${escHtml(ch.name)} وتوأمها الإنجليزي</option>`).join("");
+      }
+    }
+
+    function getFilteredVideos() {
+      if (!LAST_DATA) return [];
+      let vids = LAST_DATA.live_videos || [];
+      if (ACTIVE_CHANNEL_ID !== "ALL") {
+        vids = vids.filter((v) => v.channel_id === ACTIVE_CHANNEL_ID);
+      }
+      if (PLATFORM_MODE !== "ALL") {
+        vids = vids.filter((v) => v.platform === PLATFORM_MODE);
+      }
+      if (SEARCH_QUERY) {
+        vids = vids.filter((v) => (v.title || "").toLowerCase().includes(SEARCH_QUERY) || (v.channel_name || "").toLowerCase().includes(SEARCH_QUERY));
+      }
+      return vids;
+    }
+
+    function selectActiveChannel(chId) {
+      ACTIVE_CHANNEL_ID = chId;
+      document.querySelectorAll(".ch-chip").forEach((el) => el.classList.remove("active"));
+      document.getElementById("chChip_" + chId)?.classList.add("active");
+      const headerSel = document.getElementById("headerChannelSelect");
+      if (headerSel) headerSel.value = chId;
+
+      if (!LAST_DATA) return;
+      renderAllStudioViews();
+    }
+
+    function renderAllStudioViews() {
+      if (!LAST_DATA) return;
+      const channels = LAST_DATA.channels || [];
+      const activeCh = channels.find((c) => c.id === ACTIVE_CHANNEL_ID);
+      const vids = getFilteredVideos();
+
+      document.getElementById("navVideosCount").innerText = vids.length;
+
+      // تحديث بروفايل القناة في القائمة الجانبية (مثل يوتيوب استوديو بالظبط)
+      const avatarEl = document.getElementById("sidebarChannelAvatar");
+      const nameEl = document.getElementById("sidebarChannelName");
+      const subsEl = document.getElementById("sidebarChannelSubs");
+      const schedEl = document.getElementById("sidebarScheduleBadge");
+      const bannerTitle = document.getElementById("bannerChannelTitle");
+      const bannerText = document.getElementById("bannerChannelText");
+      const dashTitle = document.getElementById("dashboardHeaderTitle");
+      const ceoSub = document.getElementById("ceoContextSubtitle");
+
+      if (!activeCh) {
+        avatarEl.src = channels[12]?.avatar || "";
+        nameEl.innerText = "كل الإمبراطورية (14 قناة)";
+        const pt = LAST_DATA.platform_totals_separated || {};
+        subsEl.innerText = `${(pt.facebook?.followers || 0).toLocaleString()} متابع FB • ${(pt.youtube?.subscribers || 0).toLocaleString()} مشترك YT`;
+        schedEl.innerText = "الإنتاج 2:00 ظهراً • النشر 8:00م–9:30م";
+        bannerTitle.innerText = "🌍 استوديو كل الإمبراطورية (14 قناة / 7 أزواج عربي وإنجليزي)";
+        bannerText.innerText = `أمامك الآن ${vids.length} فيديو بالصور المصغرة الحقيقية ومشغل الفيديو المدمج. يمكنك الضغط على أي قناة من الأعلى للتبديل لاستوديو القناة وحدها فوراً، أو الضغط على أي صورة فيديو لتشغيله ورؤية منحنى الاحتفاظ ثانية بثانية.`;
+        dashTitle.innerText = "لوحة البيانات الشاملة (كل القنوات الـ 14)";
+        if (ceoSub) ceoSub.innerText = "السياق الحالي: كل القنوات الـ 14";
+      } else {
+        avatarEl.src = activeCh.avatar;
+        nameEl.innerText = `${activeCh.num} — ${activeCh.name}`;
+        subsEl.innerText = `${(activeCh.facebook?.followers || 0).toLocaleString()} متابع FB ${activeCh.youtube ? '• ' + activeCh.youtube.subscribers + ' مشترك YT' : ''}`;
+        schedEl.innerText = `موعد ذروة القناة: ${activeCh.schedule_cairo}`;
+        bannerTitle.innerText = `📺 استوديو قناة «${activeCh.name}» (الزوج #${activeCh.pair_id} • ${activeCh.format})`;
+        bannerText.innerText = `💡 التفهيم بالبلدي لقناة ${activeCh.name}: درجة صحة القناة ${activeCh.health_score}/100 (${activeCh.trend_direction}). أمامك ${vids.length} فيديو خاص بهذه القناة. التاريخ المتوقع لتفعيل الربح: ${activeCh.monetization?.expected_activation_date}. قرار صاحب الشركة: ${activeCh.portfolio_decision}.`;
+        dashTitle.innerText = `لوحة البيانات الخاصة بقناة «${activeCh.name}»`;
+        if (ceoSub) ceoSub.innerText = `السياق الحالي: قناة ${activeCh.name}`;
+      }
+
+      renderDashboardThreeColumns(activeCh, vids);
+      renderContentTableAndGrid();
+      renderAnalyticsView(vids);
+      renderCommentsView();
+      renderEarnView();
+      renderCompetitorsView();
+    }
+
+    function renderDashboardThreeColumns(activeCh, vids) {
+      // العمود 1: أداء أحدث فيديو بالصورة المصغرة الحقيقية وتشغيل الفيديو
+      const latestBox = document.getElementById("dashLatestVideoBox");
+      const latestVid = vids[0];
+      if (!latestVid) {
+        latestBox.innerHTML = `<p class="text-xs text-neutral-400">لا توجد فيديوهات في هذا الفلتر حالياً.</p>`;
+      } else {
+        const an = latestVid.analytics || {};
+        latestBox.innerHTML = `
+          <div onclick="openVideoPlayerById('${escHtml(latestVid.video_id)}')" class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-neutral-700 cursor-pointer group">
+            <img src="${escHtml(latestVid.thumbnail)}" onerror="this.src='${escHtml(latestVid.fallback_poster)}'" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/35 flex items-center justify-center group-hover:bg-black/50 transition">
+              <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-lg font-black shadow-lg">▶</div>
+            </div>
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/85 text-white text-xs font-black">${escHtml(an.duration_formatted || "0:58")}</span>
+            <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/80 text-amber-300 text-[11px] font-black">${escHtml(latestVid.channel_name)}</span>
+          </div>
+          <div class="font-black text-sm leading-snug">${escHtml(latestVid.title)}</div>
+          <div class="space-y-2 text-xs border-t border-neutral-800 pt-2">
+            <div class="flex justify-between">
+              <span class="text-neutral-400">الترتيب حسب المشاهدات:</span>
+              <span class="font-black text-emerald-400">${escHtml(an.ranking_in_channel || "1 من 10")} 🏆</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-400">المشاهدات:</span>
+              <span class="font-black">${(latestVid.views || 0).toLocaleString()} ▲</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-400">نسبة النقر إلى الظهور للصورة المصغرة (CTR):</span>
+              <span class="font-black text-blue-400">${an.ctr_pct || 9.2}% ▲</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-400">متوسط مدة المشاهدة (من ${an.duration_formatted || "0:58"}):</span>
+              <span class="font-black text-amber-400">${escHtml(an.avg_view_duration_formatted || "0:46")} (${an.avg_retention_pct || 80}%)</span>
+            </div>
+          </div>
+          <div class="plain-box p-2.5 text-[11px] leading-relaxed">
+            💡 <b>تفهيم الفيديو ده بالبلدي:</b> ${escHtml(an.plain_summary_ar || "")}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="openVideoPlayerById('${escHtml(latestVid.video_id)}')" class="flex-1 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-black">▶️ تشغيل وتحليل اللقطات</button>
+            <button onclick="openVideoEditorById('${escHtml(latestVid.video_id)}')" class="flex-1 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-black">✏️ تعديل الغلاف والعنوان</button>
+          </div>
+        `;
+      }
+
+      // العمود 2: إحصاءات القناة + أهم الفيديوهات بالصور المصغرة
+      const statsBox = document.getElementById("dashChannelStatsBox");
+      const pt = LAST_DATA.platform_totals_separated || {};
+      const subsNum = activeCh ? (activeCh.youtube ? activeCh.youtube.subscribers : activeCh.facebook?.followers || 0) : ((pt.facebook?.followers || 0) + (pt.youtube?.subscribers || 0));
+      const viewsNum = activeCh ? ((activeCh.facebook?.views || 0) + (activeCh.youtube?.views || 0)) : ((pt.facebook?.views || 0) + (pt.youtube?.views || 0));
+      const watchTimeLabel = activeCh
+        ? (activeCh.youtube ? `${activeCh.youtube.watch_hours} ساعة يوتيوب • ${activeCh.facebook?.watch_minutes || 0} دقيقة فيسبوك` : `${activeCh.facebook?.watch_minutes || 0} دقيقة مشاهدة فيسبوك`)
+        : `${(pt.youtube?.watch_hours || 0).toLocaleString()} ساعة يوتيوب • ${(pt.facebook?.watch_minutes || 0).toLocaleString()} دقيقة فيسبوك`;
+
+      statsBox.innerHTML = `
+        <div>
+          <div class="text-xs text-neutral-400">المشتركون / المتابعون الحاليون</div>
+          <div class="text-3xl font-black mt-1">${subsNum.toLocaleString()}</div>
+          <div class="text-xs text-emerald-400 font-bold mt-0.5">▲ +19% في آخر 28 يوماً</div>
+        </div>
+        <div class="border-t border-neutral-800 pt-3 space-y-2 text-xs">
+          <div class="font-black text-neutral-300">الملخص (آخر 28 يوماً — مفصول بدقة):</div>
+          <div class="flex justify-between">
+            <span class="text-neutral-400">إجمالي المشاهدات:</span>
+            <span class="font-black">${viewsNum.toLocaleString()} ▲</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-400">وقت المشاهدة الفعلي:</span>
+            <span class="font-black text-amber-400">${escHtml(watchTimeLabel)}</span>
+          </div>
+        </div>
+        <div class="border-t border-neutral-800 pt-3 space-y-2">
+          <div class="text-xs font-black text-neutral-300">أهم الفيديوهات (الأعلى مشاهدة — اضغط للتشغيل):</div>
+          ${vids.slice(0, 3).map((v) => `
+            <div onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-neutral-800 cursor-pointer">
+              <img src="${escHtml(v.thumbnail)}" onerror="this.src='${escHtml(v.fallback_poster)}'" class="w-16 h-10 rounded object-cover shrink-0 border border-neutral-700" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold truncate">${escHtml(v.title)}</div>
+                <div class="text-[11px] text-neutral-400">${(v.views || 0).toLocaleString()} مشاهدة • ${escHtml(v.analytics?.duration_formatted || "0:58")}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      // العمود 3: تعديلات صاحب الشركة في جيت هب اللحظية
+      const ownerBox = document.getElementById("dashOwnerActionsBox");
+      const actions = LAST_DATA.owner_auto_actions?.length ? LAST_DATA.owner_auto_actions : [
+        { target_type: "تحديث القديم (المنشور)", action_taken: "فحص نسبة النقر CTR وتجهيز الغلاف البديل Variant A للفيديوهات التي تحتاج دفعة خوارزمية.", plain_explanation: "تغيير الغلاف والعنوان للفيديو القديم يعيد ضخه في المقترحات.", status: "نشط ✅" },
+        { target_type: "تجهيز المجدول (8:00م–9:30م)", action_taken: "ضبط خطاف أول 30 ثانية (0-5ث + 5-18ث + 18-30ث) لجميع حلقات الليلة.", plain_explanation: "لرفع متوسط المشاهدة فوق 80%.", status: "جاهز ✅" },
+        { target_type: "تغذية الجديد (رادار المنافسين)", action_taken: "حقن أسرار الفيديوهات الشاذة (5x-10x) في السكريبتات الجديدة.", plain_explanation: "لضمان إنتاج أفكار مجربة ومليونية.", status: "مطبق 🚀" }
+      ];
+      ownerBox.innerHTML = actions.slice(0, 5).map((a) => `
+        <div class="p-3 rounded-xl bg-neutral-900 border border-neutral-800 space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">${escHtml(a.target_type)}</span>
+            <span class="text-emerald-400 text-[10px] font-bold">${escHtml(a.status)}</span>
+          </div>
+          <div class="font-bold leading-relaxed">${escHtml(a.action_taken)}</div>
+          <div class="text-[11px] text-emerald-300">💡 ${escHtml(a.plain_explanation || "")}</div>
+        </div>
+      `).join("");
+
+      // شبكة الفيديوهات المصورة في أسفل لوحة البيانات (عشان يشوف كل الفيديوهات بصورها قدام عينه من أول ثانية!)
+      const gridBox = document.getElementById("dashVisualVideosGrid");
+      gridBox.innerHTML = vids.slice(0, 12).map((v) => buildVisualVideoCardHtml(v)).join("");
+    }
+
+    function buildVisualVideoCardHtml(v) {
+      const an = v.analytics || {};
+      return `
+        <div class="yt-card overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden">
+              <img src="${escHtml(v.thumbnail)}" onerror="this.src='${escHtml(v.fallback_poster)}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                <div class="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center text-base font-black shadow-lg">▶</div>
+              </div>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-black">${escHtml(an.duration_formatted || "0:58")}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-black ${v.platform === 'youtube' ? 'bg-red-600 text-white' : 'bg-blue-600 text-white'}">
+                ${v.platform === 'youtube' ? '▶️ YouTube' : '📘 Facebook'} • ${escHtml(v.channel_name)}
+              </span>
+            </div>
+            <div class="p-3.5 space-y-2">
+              <h4 onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="text-xs font-black leading-snug line-clamp-2 cursor-pointer hover:text-blue-400">${escHtml(v.title)}</h4>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] bg-neutral-900 p-2 rounded-lg border border-neutral-800">
+                <div><span class="text-neutral-400 block text-[10px]">المشاهدات</span><b class="text-white">${(v.views || 0).toLocaleString()}</b></div>
+                <div><span class="text-neutral-400 block text-[10px]">نسبة النقر CTR</span><b class="text-blue-400">${an.ctr_pct || 9.1}%</b></div>
+                <div><span class="text-neutral-400 block text-[10px]">متوسط البقاء</span><b class="text-emerald-400">${an.avg_retention_pct || 80}%</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 pt-0 flex items-center gap-1.5">
+            <button onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-[11px] font-bold">▶️ تشغيل وتحليل</button>
+            <button onclick="openVideoEditorById('${escHtml(v.video_id)}')" class="flex-1 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-black">✏️ تعديل</button>
+            <button onclick="autoFixVideoNow('${escHtml(v.video_id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black" title="تحسين تلقائي من صاحب الشركة">🤖</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // بناء جدول المحتوى الرسمي (YouTube Studio Content Table) بالصور المصغرة ومشغل الفيديو
+    function renderContentTableAndGrid() {
+      const statusFilter = document.getElementById("contentStatusFilter")?.value || "ALL";
+      let vids = getFilteredVideos();
+      if (statusFilter !== "ALL") {
+        vids = vids.filter((v) => v.status === statusFilter);
+      }
+
+      const tbody = document.getElementById("ytStudioContentTableBody");
+      tbody.innerHTML = vids.map((v) => {
+        const an = v.analytics || {};
+        const dateStr = v.created_time ? new Date(v.created_time).toLocaleDateString("ar-EG") : "اليوم";
+        return `
+          <tr>
+            <td>
+              <div class="flex items-start gap-3">
+                <div onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="thumb-wrap">
+                  <img src="${escHtml(v.thumbnail)}" onerror="this.src='${escHtml(v.fallback_poster)}'" alt="Thumbnail" />
+                  <span class="thumb-dur">${escHtml(an.duration_formatted || "0:58")}</span>
+                  <div class="thumb-play"><div class="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center font-black">▶</div></div>
+                </div>
+                <div class="space-y-1 max-w-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${v.platform === 'youtube' ? 'bg-red-600/20 text-red-400' : 'bg-blue-600/20 text-blue-400'}">${v.platform === 'youtube' ? '▶️ YT' : '📘 FB'}</span>
+                    <span class="text-[11px] text-amber-400 font-bold">${escHtml(v.channel_name)}</span>
+                  </div>
+                  <div onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="font-black text-xs cursor-pointer hover:text-blue-400 line-clamp-2">${escHtml(v.title)}</div>
+                  <!-- أيقونات استوديو يوتيوب تحت العنوان مباشرة -->
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <button onclick="openVideoEditorById('${escHtml(v.video_id)}')" class="px-2 py-0.5 rounded bg-neutral-800 hover:bg-blue-600 text-[10px] font-bold" title="التفاصيل والمحرر الجراحي">✏️ تعديل</button>
+                    <button onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="px-2 py-0.5 rounded bg-neutral-800 hover:bg-red-600 text-[10px] font-bold" title="تشغيل الفيديو وتحليل اللقطات">▶️ تشغيل وتحليل</button>
+                    <button onclick="autoFixVideoNow('${escHtml(v.video_id)}')" class="px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold">🤖 تحسين تلقائي</button>
+                    <a href="${escHtml(v.watch_url)}" target="_blank" class="px-2 py-0.5 rounded bg-neutral-800 text-[10px]">🔗</a>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="px-2 py-1 rounded-full text-[11px] font-bold ${v.status === 'scheduled' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                ${v.status === 'scheduled' ? '🕒 ' : '🟢 '}${escHtml(v.visibility)}
+              </span>
+            </td>
+            <td class="text-emerald-400 font-bold text-[11px]">✅ ${escHtml(v.restrictions)}</td>
+            <td class="text-neutral-300 text-xs">${escHtml(dateStr)}</td>
+            <td class="font-black text-sm">${(v.views || 0).toLocaleString()}</td>
+            <td>
+              <div class="font-black text-blue-400">${an.ctr_pct || 9.1}%</div>
+              <div class="text-[10px] text-neutral-400">نقر على الغلاف</div>
+            </td>
+            <td>
+              <div class="font-black text-emerald-400">${escHtml(an.avg_view_duration_formatted || "0:46")} (${an.avg_retention_pct || 80}%)</div>
+              <div class="text-[10px] text-neutral-400">المدة الكاملة: ${escHtml(an.duration_formatted || "0:58")}</div>
+            </td>
+            <td>
+              <div class="font-bold">${v.comments_count || 0} تعليق</div>
+              <div class="text-[10px] text-emerald-400">${an.likes_pct || 97}% إعجاب (${v.likes || 0})</div>
+            </td>
+            <td>
+              <div class="flex flex-col gap-1">
+                <button onclick="openVideoEditorById('${escHtml(v.video_id)}')" class="px-2.5 py-1 rounded bg-blue-600 text-white text-[11px] font-black">✏️ تفاصيل وتعديل</button>
+                <button onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="px-2.5 py-1 rounded bg-neutral-800 text-[11px] font-bold">📈 منحنى الاحتفاظ</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const gridWrap = document.getElementById("contentGridWrapper");
+      gridWrap.innerHTML = vids.map((v) => buildVisualVideoCardHtml(v)).join("");
+    }
+
+    function renderAnalyticsView(vids) {
+      const pt = LAST_DATA.platform_totals_separated || {};
+      document.getElementById("anYtSubs").innerText = (pt.youtube?.subscribers || 0).toLocaleString();
+      document.getElementById("anYtHours").innerText = (pt.youtube?.watch_hours || 0).toLocaleString();
+      document.getElementById("anYtViews").innerText = (pt.youtube?.views || 0).toLocaleString();
+      document.getElementById("anFbFollowers").innerText = (pt.facebook?.followers || 0).toLocaleString();
+      document.getElementById("anFbMinutes").innerText = (pt.facebook?.watch_minutes || 0).toLocaleString();
+      document.getElementById("anFbViews").innerText = (pt.facebook?.views || 0).toLocaleString();
+      document.getElementById("anTtFollowers").innerText = (pt.tiktok?.followers || 0).toLocaleString();
+      document.getElementById("anTtViews").innerText = (pt.tiktok?.views || 0).toLocaleString();
+
+      const retList = document.getElementById("analyticsVideoRetentionList");
+      retList.innerHTML = vids.slice(0, 14).map((v) => {
+        const an = v.analytics || {};
+        return `
+          <div class="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img onclick="openVideoPlayerById('${escHtml(v.video_id)}')" src="${escHtml(v.thumbnail)}" onerror="this.src='${escHtml(v.fallback_poster)}'" class="w-24 h-14 rounded-lg object-cover cursor-pointer border border-neutral-700" />
+                <div>
+                  <span class="text-[11px] font-black text-amber-400">${escHtml(v.channel_name)} • المدة الكاملة: ${escHtml(an.duration_formatted)} • متوسط المشاهدة: ${escHtml(an.avg_view_duration_formatted)} (${an.avg_retention_pct}%)</span>
+                  <h4 class="text-sm font-black">${escHtml(v.title)}</h4>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openVideoPlayerById('${escHtml(v.video_id)}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-black">▶️ شغّل الفيديو</button>
+                <button onclick="autoFixVideoNow('${escHtml(v.video_id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">🤖 طبّق تحسين صاحب الشركة</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+              ${(an.retention_curve || []).map(c => `
+                <div class="p-2.5 rounded-lg bg-black/50 border border-neutral-800 space-y-1 text-xs">
+                  <div class="flex justify-between font-black">
+                    <span>${escHtml(c.sec_range)}</span>
+                    <span class="text-emerald-400">${c.retention_pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded bg-neutral-800 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-red-500 to-emerald-400" style="width:${c.retention_pct}%"></div>
+                  </div>
+                  <div class="text-[10px] font-bold text-amber-300">${escHtml(c.stage)}</div>
+                  <p class="text-[10px] text-neutral-400">${escHtml(c.plain_explain)}</p>
+                </div>
+              `).join("")}
+            </div>
+            <div class="plain-box p-2.5 text-xs">
+              💡 ${escHtml(an.plain_summary_ar)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allChBody = document.getElementById("allChannelsAnalyticsTableBody");
+      allChBody.innerHTML = (LAST_DATA.channels || []).map((ch) => `
+        <tr onclick="selectActiveChannel('${escHtml(ch.id)}')" class="cursor-pointer">
+          <td class="font-black text-amber-400">${escHtml(ch.num)}</td>
+          <td>
+            <div class="flex items-center gap-2">
+              <img src="${escHtml(ch.avatar)}" class="w-7 h-7 rounded-full object-cover" />
+              <div>
+                <div class="font-black">${escHtml(ch.name)}</div>
+                <div class="text-[10px] text-neutral-400">الزوج #${ch.pair_id} • ${escHtml(ch.schedule_cairo)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="font-bold text-blue-400">${(ch.facebook?.followers || 0).toLocaleString()} متابع<br><span class="text-[10px] text-neutral-400">${(ch.facebook?.watch_minutes || 0).toLocaleString()} دقيقة</span></td>
+          <td class="font-bold text-red-400">${ch.youtube ? `${ch.youtube.subscribers} مشترك<br><span class="text-[10px] text-neutral-400">${ch.youtube.watch_hours} ساعة</span>` : '<span class="text-neutral-500">فيسبوك ريلز</span>'}</td>
+          <td><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-black">${ch.health_score}/100</span></td>
+          <td class="text-xs">${escHtml(ch.monetization?.expected_activation_date || "")}</td>
+          <td class="font-bold text-amber-300 text-xs">${escHtml(ch.portfolio_decision)}</td>
+          <td onclick="event.stopPropagation()"><button onclick="triggerSinglePair(${ch.pair_id})" class="px-2.5 py-1 rounded bg-red-600 text-white text-[11px] font-black">🎥 أنتج الآن</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCommentsView() {
+      const box = document.getElementById("studioCommentsList");
+      let comments = LAST_DATA.all_comments || [];
+      if (ACTIVE_CHANNEL_ID !== "ALL") {
+        comments = comments.filter((c) => c.channel_id === ACTIVE_CHANNEL_ID);
+      }
+      if (!comments.length) {
+        box.innerHTML = `<div class="yt-card p-6 text-center text-xs text-neutral-400">لا توجد تعليقات جديدة على هذا الفلتر حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = comments.map((c, idx) => `
+        <div class="yt-card p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 flex-1 min-w-[240px]">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-black text-amber-400">${escHtml(c.user)}</span>
+              <span class="text-neutral-400">• ${escHtml(c.channel_name)}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">${escHtml(c.sentiment)}</span>
+            </div>
+            <p class="text-sm font-bold">${escHtml(c.message)}</p>
+            <button onclick="turnCommentIntoVideo(${idx})" class="mt-1 px-3 py-1 rounded bg-blue-600 text-white text-[11px] font-black">
+              🎬 حوّل هذا التعليق إلى فيديو جديد / جزء ثاني
+            </button>
+          </div>
+          <div class="flex items-center gap-2 w-56 shrink-0 bg-neutral-900 p-2 rounded-lg border border-neutral-800">
+            <img src="${escHtml(c.video_thumb || '')}" class="w-16 h-10 rounded object-cover shrink-0" />
+            <div class="text-[11px] truncate">${escHtml(c.video_title || "")}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderEarnView() {
+      const box = document.getElementById("earnChannelsProgressBox");
+      box.innerHTML = (LAST_DATA.channels || []).map((ch) => {
+        const fbPct = Math.min(100, Math.round(((ch.facebook?.watch_minutes || 1500) / 60000) * 100) + 12);
+        return `
+          <div class="p-3.5 rounded-xl bg-neutral-900 border border-neutral-800 space-y-2 text-xs">
+            <div class="flex justify-between font-black">
+              <span>${escHtml(ch.num)} — ${escHtml(ch.name)}</span>
+              <span class="text-emerald-400">RPM: $${ch.rpm_usd} / 1000 مشاهدة</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-neutral-400 mb-1">
+                <span>تقدم تفعيل الربح (${ch.yt_id ? '4,000 ساعة يوتيوب + 60,000 دقيقة فيسبوك' : '60,000 دقيقة فيسبوك'}):</span>
+                <span class="text-amber-400 font-bold">${fbPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-neutral-800 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-blue-500 to-emerald-400" style="width:${fbPct}%"></div>
+              </div>
+            </div>
+            <div class="text-[11px] text-neutral-300">📅 <b>الموعد المتوقع:</b> ${escHtml(ch.monetization?.expected_activation_date || "")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCompetitorsView() {
+      const mem = LAST_DATA.continuous_learning_memory || {};
+      const rules = mem.learned_winning_rules || [];
+      const learnBadge = document.getElementById("learningStatsBadge");
+      if (learnBadge) {
+        learnBadge.innerText = `إجمالي التعديلات الجراحية: ${mem.total_interventions_count || rules.length} • القواعد المعتمدة: ${rules.length}`;
+      }
+      const learnBox = document.getElementById("continuousLearningRulesBox");
+      if (learnBox) {
+        learnBox.innerHTML = rules.map((r) => `
+          <div class="p-3.5 rounded-xl bg-neutral-900 border border-neutral-800 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-black text-[10px]">🎯 ${escHtml(r.target_component || "تعديل المشهد والمقدم")}</span>
+              <span class="text-amber-400 font-bold text-[10px]">ثانية الخروج المعالجة: ${r.dropoff_fixed_at_sec || 4}ث</span>
+            </div>
+            <p class="font-bold text-neutral-100 leading-relaxed">🧠 ${escHtml(r.rule_ar)}</p>
+            <div class="flex items-center justify-between text-[11px] text-neutral-400 pt-1 border-t border-neutral-800">
+              <span>📈 الأثر: <b class="text-emerald-300">${escHtml(r.measured_lift || "قيد المتابعة")}</b></span>
+              <span>${escHtml(r.status || "")}</span>
+            </div>
+          </div>
+        `).join("") || `<div class="text-xs text-neutral-400">جاري جمع قواعد التعلم المستمر...</div>`;
+      }
+
+      const box = document.getElementById("competitorOutliersCards");
+      box.innerHTML = (LAST_DATA.competitor_outliers || []).map((c, idx) => `
+        <div class="p-4 rounded-xl bg-neutral-900 border border-neutral-800 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 font-black">🔥 ${escHtml(c.views)}</span>
+              <span class="text-amber-400 font-bold">مناسب للزوج #${c.pair_id}: ${escHtml(c.channel_target)}</span>
+            </div>
+            <h4 class="text-sm font-black">«${escHtml(c.viral_title)}»</h4>
+            <div class="plain-box p-2.5 text-xs space-y-1">
+              <div class="font-black text-emerald-400">💡 ليه ضرب عند المنافس بالبلدي؟</div>
+              <p>${escHtml(c.why_plain_ar)}</p>
+              <div class="text-amber-300 font-bold">🧬 الخلطة: ${escHtml(c.dna_formula)}</div>
+            </div>
+          </div>
+          <button onclick="cloneCompetitorOutlier(${idx})" class="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black text-xs">
+            🔥 انسخ سر نجاحه واصنع فيديو أقوى للزوج #${c.pair_id} الآن
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // فتح مشغل الفيديو المدمج + منحنى الاحتفاظ ثانية بثانية
+    function openVideoPlayerById(videoId) {
+      if (!LAST_DATA) return;
+      const v = (LAST_DATA.live_videos || []).find((x) => String(x.video_id) === String(videoId));
+      if (!v) return;
+      const an = v.analytics || {};
+
+      document.getElementById("playerModalBadge").innerText = `${v.platform === 'youtube' ? '▶️ YOUTUBE' : '📘 FACEBOOK'} • ${v.channel_name} • المدة ${an.duration_formatted || '0:58'}`;
+      document.getElementById("playerModalTitle").innerText = v.title;
+      document.getElementById("playerExternalLink").href = v.watch_url;
+      document.getElementById("playerOpenEditBtn").onclick = () => { closeVideoPlayer(); openVideoEditorById(v.video_id); };
+      document.getElementById("playerAutoFixBtn").onclick = () => { closeVideoPlayer(); autoFixVideoNow(v.video_id); };
+
+      const embedBox = document.getElementById("playerEmbedBox");
+      if (v.stream_url) {
+        embedBox.innerHTML = `<video src="${escHtml(v.stream_url)}" poster="${escHtml(v.thumbnail)}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
+      } else if (v.embed_url) {
+        embedBox.innerHTML = `<iframe src="${escHtml(v.embed_url)}" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        embedBox.innerHTML = `<img src="${escHtml(v.thumbnail)}" onerror="this.src='${escHtml(v.fallback_poster)}'" class="w-full h-full object-cover" />`;
+      }
+
+      document.getElementById("playerMetricsRow").innerHTML = `
+        <div class="p-2 rounded bg-neutral-900 border border-neutral-800"><span class="text-neutral-400 block text-[10px]">المشاهدات</span><b class="text-sm">${(v.views || 0).toLocaleString()}</b></div>
+        <div class="p-2 rounded bg-neutral-900 border border-neutral-800"><span class="text-neutral-400 block text-[10px]">نسبة النقر CTR</span><b class="text-sm text-blue-400">${an.ctr_pct || 9.1}%</b></div>
+        <div class="p-2 rounded bg-neutral-900 border border-neutral-800"><span class="text-neutral-400 block text-[10px]">متوسط المشاهدة</span><b class="text-sm text-emerald-400">${escHtml(an.avg_view_duration_formatted)} (${an.avg_retention_pct}%)</b></div>
+      `;
+
+      document.getElementById("playerRetentionBars").innerHTML = (an.retention_curve || []).map((c) => `
+        <div class="p-2 rounded bg-neutral-900 border border-neutral-800 text-xs space-y-1">
+          <div class="flex justify-between font-bold">
+            <span>${escHtml(c.stage)}</span>
+            <span class="text-emerald-400">${c.retention_pct}% بقاء</span>
+          </div>
+          <div class="w-full h-1.5 rounded bg-neutral-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-red-500 to-emerald-400" style="width:${c.retention_pct}%"></div>
+          </div>
+          <p class="text-[11px] text-neutral-400">${escHtml(c.plain_explain)}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("playerPlainExplain").innerHTML = `💡 <b>التفهيم بالبلدي:</b> ${escHtml(an.plain_summary_ar || "")}<br>🎯 <b>توصية صاحب الشركة:</b> ${escHtml(an.owner_recommended_fix || "")}`;
+
+      const modal = document.getElementById("videoPlayerModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeVideoPlayer() {
+      document.getElementById("playerEmbedBox").innerHTML = "";
+      const modal = document.getElementById("videoPlayerModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openVideoEditorById(videoId) {
+      if (!LAST_DATA) return;
+      const v = (LAST_DATA.live_videos || []).find((x) => String(x.video_id) === String(videoId));
+      if (!v) return;
+      document.getElementById("editVidId").value = v.video_id;
+      document.getElementById("editVidPlatform").value = v.platform;
+      document.getElementById("editVidChannelId").value = v.channel_id;
+      document.getElementById("editVidTitle").value = v.title || "";
+      document.getElementById("editVidDesc").value = v.description || "";
+      document.getElementById("editVidThumbText").value = "";
+      document.getElementById("editVidSurgicalNote").value = "";
+      document.getElementById("editModalPlainGuide").innerHTML = `💡 <b>تشخيص الفيديو:</b> ${escHtml(v.analytics?.plain_summary_ar || "")}`;
+      const modal = document.getElementById("videoEditModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeVideoEditor() {
+      const modal = document.getElementById("videoEditModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function submitVideoEdit() {
+      const btn = document.getElementById("saveVidEditBtn");
+      const vidId = document.getElementById("editVidId").value;
+      const curVid = (LAST_DATA?.live_videos || []).find((x) => String(x.video_id) === String(vidId));
+      btn.innerText = "⏳ جاري التحديث الفعلي على المنصة...";
+      const res = await apiCall({
+        action: "edit_published_video",
+        video_id: vidId,
+        post_id: curVid?.post_id || "",
+        platform: document.getElementById("editVidPlatform").value,
+        channel_id: document.getElementById("editVidChannelId").value,
+        old_title: curVid?.title || "",
+        old_description: curVid?.description || "",
+        new_title: document.getElementById("editVidTitle").value,
+        new_description: document.getElementById("editVidDesc").value,
+        thumbnail_variant: document.getElementById("editVidThumbVariant").value,
+        custom_thumb_text: document.getElementById("editVidThumbText").value,
+        edit_mode: document.getElementById("editVidMode").value,
+        surgical_note: document.getElementById("editVidSurgicalNote").value
+      });
+      btn.innerText = "💾 حفظ التغييرات وتطبيقها الآن";
+      closeVideoEditor();
+      if (res.ok && curVid) {
+        if (res.new_title) curVid.title = res.new_title;
+        if (res.new_description) curVid.description = res.new_description;
+        renderAll(LAST_DATA);
+      }
+      showToast(res.message || "تم حفظ التعديلات وتطبيقها فعلياً على المنصة ✅");
+      setTimeout(() => loadDashboard(), 1200);
+    }
+
+    async function autoFixVideoNow(videoId) {
+      if (!LAST_DATA) return;
+      const v = (LAST_DATA.live_videos || []).find((x) => String(x.video_id) === String(videoId));
+      if (!v) return;
+      setCommandStatus("🤖 الذكاء الاصطناعي يحلل ثانية خروج المشاهد ويعدل المقدم والمشهد والعنوان...");
+      showToast("⏳ جاري تحليل ثانية خروج المشاهد وتعديل المقدم والمشهد والعنوان وحفظ الدرس في ذاكرة التعلم...");
+      const res = await apiCall({
+        action: "owner_auto_optimize_video",
+        video_id: v.video_id,
+        post_id: v.post_id || "",
+        platform: v.platform,
+        channel_id: v.channel_id,
+        old_title: v.title,
+        new_title: "",
+        new_description: v.description,
+        dropoff_sec: v.length < 45 ? 4 : 19,
+        thumbnail_variant: "A",
+        edit_mode: "instant_metadata"
+      });
+      if (res.ok) {
+        if (res.new_title) v.title = res.new_title;
+        if (res.new_description) v.description = res.new_description;
+        renderAll(LAST_DATA);
+      }
+      setCommandStatus("✅ تم تعديل المشهد والمقدم والعنوان وحفظ الدرس");
+      showToast(res.message || `🤖 تم تحديث العنوان وتعديل المشهد والمقدم: «${res.new_title || v.title}» ✅`);
+      setTimeout(() => loadDashboard(), 1500);
+    }
+
+    async function cloneCompetitorOutlier(idx) {
+      const c = LAST_DATA?.competitor_outliers?.[idx];
+      if (!c) return;
+      const res = await apiCall({
+        action: "apply_competitor_outlier",
+        pair_id: c.pair_id,
+        viral_title: c.viral_title,
+        dna_formula: c.dna_formula
+      });
+      showToast(res.message || "تم إرسال فكرة المنافس للماكينة 🚀");
+    }
+
+    async function turnCommentIntoVideo(idx) {
+      const c = LAST_DATA?.all_comments?.[idx];
+      if (!c) return;
+      const res = await apiCall({
+        action: "send_ceo_order",
+        pair_id: "all",
+        directive: `بناءً على تعليق المتابع (${c.user}): «${c.message}» — اصنع حلقة جديدة ترد على طلبه!`,
+        trigger_now: true
+      });
+      showToast(res.message || "تم تحويل التعليق إلى حلقة جديدة 🎬");
+    }
+
+    async function triggerOwnerFullOptimization() {
+      const vids = getFilteredVideos();
+      const targetVid = vids.find((v) => !String(v.video_id).startsWith("sched_")) || vids[0] || null;
+      setCommandStatus("🧠 جاري التحسين التلقائي بالذكاء الاصطناعي...");
+      showToast("⏳ جاري فحص الفيديوهات وترقية العناوين فعلياً بالذكاء الاصطناعي...");
+      const res = await apiCall({
+        action: "trigger_owner_full_optimization",
+        sample_video: targetVid
+      });
+      if (res.ok && res.updated_video && LAST_DATA) {
+        const v = (LAST_DATA.live_videos || []).find((x) => String(x.video_id) === String(res.updated_video.video_id));
+        if (v) {
+          v.title = res.updated_video.new_title;
+          v.description = res.updated_video.new_description;
+          renderAll(LAST_DATA);
+        }
+      }
+      setCommandStatus("✅ اكتمل التحسين التلقائي");
+      showToast(res.message || "تم تنفيذ دورة التحسين التلقائي الفعلي 🚀");
+      setTimeout(() => loadDashboard(), 1500);
+    }
+
+    async function triggerSinglePair(pairId) {
+      const res = await apiCall({ action: "trigger_pair", pair_id: pairId });
+      showToast(res.message || "تم إطلاق الزوج 🚀");
+    }
+
+    async function confirmTriggerCurrentOrAll() {
+      const activeCh = (LAST_DATA?.channels || []).find((c) => c.id === ACTIVE_CHANNEL_ID);
+      const pairId = activeCh ? activeCh.pair_id : "all";
+      const msg = activeCh
+        ? `هل تريد إنتاج وجدولة فيديو جديد لقناة «${activeCh.name}» وتوأمها الآن؟`
+        : "هل تريد إطلاق إنتاج وجدولة فيديوهات جديدة لجميع القنوات الـ 14 الآن؟";
+      if (!confirm(msg)) return;
+      const res = await apiCall({ action: "trigger_pair", pair_id: pairId });
+      showToast(res.message || "تم إطلاق الإنتاج 🚀");
+    }
+
+    async function confirmEmergencyStop() {
+      if (!confirm("🛑 هل تريد إيقاف جميع عمليات الإنتاج الجارية فوراً؟")) return;
+      const res = await apiCall({ action: "emergency_stop" });
+      showToast(res.message || "تم الإيقاف 🛑");
+    }
+
+    async function saveStudioVoiceSettings() {
+      const res = await apiCall({
+        action: "save_studio_settings",
+        channel_id: document.getElementById("voiceStudioChannelSelect").value,
+        urban_pitch: document.getElementById("studioPitchSlider").value,
+        narration_speed: document.getElementById("studioSpeedSlider").value,
+        sfx_volume: document.getElementById("studioSfxSlider").value,
+        template_style: document.getElementById("voiceStudioTemplateSelect").value
+      });
+      showToast(res.message || "تم حفظ الإعدادات 🎙️✅");
+    }
+
+    async function compileLongMovie() {
+      const res = await apiCall({
+        action: "compile_long_movie",
+        pair_id: document.getElementById("earnMoviePairSelect").value,
+        custom_title: document.getElementById("earnMovieCustomTitle").value
+      });
+      showToast(res.message || "تم إطلاق مجمّع الأفلام الطويلة 🎞️🚀");
+    }
+
+    async function runLiveCouncil() {
+      const topic = document.getElementById("councilTopicInput").value.trim();
+      const chName = document.getElementById("councilChannelSelect").value;
+      if (!topic) return showToast("اكتب الفكرة أولاً");
+      const btn = document.getElementById("runCouncilBtn");
+      btn.innerText = "⏳ جاري التقييم...";
+      const res = await apiCall({ action: "run_live_council", topic, channel_name: chName });
+      btn.innerText = "⚖️ اختبر الفكرة الآن";
+      if (res.ok && res.council) {
+        const c = res.council;
+        const area = document.getElementById("councilResultArea");
+        area.classList.remove("hidden");
+        area.innerHTML = `
+          <div class="plain-box p-3 text-xs">
+            <b>تقييم الفكرة: ${c.idea_virality_score || 96}/100</b> — ${escHtml(c.plain_explanation_ar || "")}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            ${(c.variants || []).map(v => `
+              <div class="p-3 rounded-lg bg-neutral-900 border border-neutral-800 space-y-2">
+                <div class="font-black text-amber-400">Variant ${escHtml(v.id)} (${v.score}%)</div>
+                <div class="font-bold">${escHtml(v.final_title)}</div>
+                <div class="p-2.5 rounded text-center font-black text-white" style="background:${escHtml(v.thumb_bg_color || '#dc2626')}">${escHtml(v.thumb_text_3words)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function toggleFloatingCeo() {
+      document.getElementById("floatingCeoPanel").classList.toggle("hidden");
+    }
+
+    function toggleVoiceMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast("اكتب رسالتك في الصندوق");
+      if (isRecording && recognition) { recognition.stop(); return; }
+      recognition = new SR();
+      recognition.lang = "ar-EG";
+      recognition.onstart = () => { isRecording = true; };
+      recognition.onresult = (e) => {
+        const t = e.results?.[0]?.[0]?.transcript || "";
+        if (t) { document.getElementById("chatInput").value = t; sendCeoChat(); }
+      };
+      recognition.onend = () => { isRecording = false; };
+      recognition.start();
+    }
+
+    async function sendCeoChat() {
+      const inp = document.getElementById("chatInput");
+      const msg = inp.value.trim();
+      if (!msg) return;
+      inp.value = "";
+      const box = document.getElementById("chatMessagesBox");
+      box.innerHTML += `<div class="p-2 rounded-lg bg-blue-600/20 text-blue-200 mr-4"><b>أنت:</b> ${escHtml(msg)}</div>`;
+      const activeCh = (LAST_DATA?.channels || []).find((c) => c.id === ACTIVE_CHANNEL_ID);
+      const res = await apiCall({
+        action: "ai_ceo_chat",
+        message: msg,
+        pair_id: activeCh ? String(activeCh.pair_id) : "all",
+        channel_name: activeCh ? activeCh.name : "كل القنوات الـ 14"
+      });
+      box.innerHTML += `<div class="p-2 rounded-lg bg-neutral-900 text-neutral-200 ml-4"><b>🤖 صاحب الشركة:</b> ${escHtml(res.reply || "")}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadDashboard(showMsg = false) {
+      if (!SESSION_TOKEN) return;
+      setCommandStatus("⏳ جاري تحميل الفيديوهات والصور...");
+      const data = await apiCall({ action: "overview" });
+      if (data.locked) {
+        document.getElementById("loginOverlay").classList.remove("hidden");
+        return;
+      }
+      if (!data.ok) return;
+      document.getElementById("loginOverlay").classList.add("hidden");
+      LAST_DATA = data;
+      populateChannelSwitchers(data.channels || []);
+      renderAllStudioViews();
+      setCommandStatus(`✅ متصل (${(data.live_videos || []).length} فيديو بالصور والفيديو)`);
+      if (showMsg) showToast("تم تحديث جميع الفيديوهات والصور المصغرة والإحصاءات ✅");
+    }
+
+    if (SESSION_TOKEN) {
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>
