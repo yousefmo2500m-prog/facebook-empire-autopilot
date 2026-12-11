@@ -75,10 +75,9 @@
     "token": "HF_TOKEN_6",
     "space": "black-forest-labs/FLUX.1-schnell",
     "reachable": true,
-    "quota_free": true,
-    "message": "المساحة متاحة للحساب (لم يتم استهلاك أي ثانية بعد)",
-    "account": "88bjolj",
-    "api_available": true
+    "quota_free": null,
+    "message": "Could not get Gradio config from: https://black-forest-labs-flux-1-schnell.hf.space",
+    "account": "88bjolj"
   },
   {
     "token": "HF_TOKEN_7",
