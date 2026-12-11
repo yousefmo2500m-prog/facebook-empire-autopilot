@@ -67,18 +67,18 @@ CHANNEL_UNIQUE_TOPIC_QUEUES = {
         ("titan_methane_seas_submarine_mission", "بحار الميثان السايل والمطر اللي بينزل تحت السحاب البرتقالي على قمر تيتان"),
     ],
     "ch6_daftar_rawi": [
-        ("wedding_ring_inside_charity_coat_alexandria", "البالطو الصوف القديم في جمعية خيرية بالإسكندرية: لما بنت فقيرة فتحت البطانة المقطوعة لقت دبلة دهب وجواب مكتوب بدموع أم من ٢٥ سنة قلب حياتها!"),
-        ("father_recorded_365_tapes_for_blind_son", "الأب اللي سجل ٣٦٥ شريط كاسيت بصوته لابنه الكفيف قبل ما يموت.. بس لما الابن شغل الشريط رقم ٣٠٠ يوم فرحه سمع اعتراف هز العيلة كلها!"),
-        ("old_post_office_undelivered_letter_1984", "جواب مسجل في بوسطة العتبة من سنة ١٩٨٤ ولما فتحوه لقوا جواه مفتاح نحاس لشقة في وسط البلد وصورة قديمة جمعت أخين اتفرقوا من أربعين سنة!"),
-        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة القديمة اللي جابها طفل في عز المطر، ولما الدكتور دقق في خط الإيد اكتشف إن اللي كاتبها أبوه المتوفي من ١٠ سنين!"),
-        ("maadi_grandfather_black_leather_ledger_vault", "الدفتر الجلد الأسود تحت بلاطة البيت القديم في المعادي ووصية الجد اللي رجعت حق يتيم اتظلم من تلاتين سنة!"),
-        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة الجلد اللي سابها راكب عجوز نزل في المنيا ولقوا جواها دفتر ديون مشطوب بالكامل ورسالة مبكية!"),
+        ("hidden_room_behind_new_apartment_wall_cairo", "اشترى شقة فخمة في التجمع.. ولما كسر الحيطة عشان يوسع الريسبشن لقى أوضة سرية مقفولة بباب فولاذ وجواها شاشات مراقبة بتصوره لايف!"),
+        ("surgeon_recognizes_impostor_on_operating_table", "جراح كبير دخل غرفة العمليات عشان ينقذ مريض في حادثة.. ولما كشف وشه تحت الكشافات إيده اتشلت لما اكتشف إنه الشخص اللي سرق هويته من سنين!"),
+        ("millionaire_fake_bankruptcy_test_at_family_dinner", "الملياردير اللي جمع عيلته في فيلا الشيخ زايد وقالهم إنه أفلس واتحجز على كل أملاكه.. وفي نص العشا الكاميرات المخفية كشفت الصدمة!"),
+        ("gps_tracker_inside_luxury_car_gift", "هدية عربية فارهة يوم الفرح.. بس لما العريس وداها التوكيل، المهندس طلع من تحت الكرسي جهاز تتبع مرتبط بشقة مجهولة قلبت حياته!"),
+        ("fingerprint_on_sealed_inheritance_safe_shock", "الخزنة الذكية في مكتب رجل الأعمال الراحل: لما المحامي طلب بصمة الصباع عشان تفتح، الجهاز رفض الكل وفتح لبنت الممرضة اللي واقفة في آخر الأوضة!"),
+        ("ai_voice_call_at_3am_saved_entire_building", "مكالمة تليفون الساعة ٣ الفجر بصوت ابنه المسافر بتقوله انزل من العمارة فوراً.. وبعد ٥ دقايق حصلت المفاجأة والابن الحقيقي حلف إنه متصلش!"),
     ],
     "ch7_aldalil_alakhir": [
-        ("nile_yacht_broken_watch_314am_forensic_case", "جريمة اليخت الغامضة في نص النيل: الساعة السويسرية اللي وقفت عند ٣:١٤ الفجر وكوباية المية اللي كشفت القاتل الحقيقي قدام المحقق في آخر دقيقة!"),
-        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة ١٩٦٢: المعالق الحديد والروس المزيفة على المخدات والجواب اللي وصل للـ FBI بعد خمسين سنة بخط الهاربين!"),
+        ("nile_yacht_broken_watch_314am_forensic_case", "جريمة اليخت الغامضة في نص النيل: الساعة السويسرية اللي وقفت عند ٣:١٤ الفجر والبصمة الحرارية اللي كشفت القاتل الحقيقي قدام المحقق في آخر دقيقة!"),
+        ("antwerp_diamond_vault_10_laser_layers_forensic", "سرقة القرن في قبو الألماس المصفح: إزاي اخترقوا ١٠ أجهزة ليزر وحراري في الضلمة، والدليل الجنائي الوحيد اللي كشف العقل المدبر!"),
         ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ ٢٠٠ ألف دولار من طيارة بوينغ في عز العاصفة والدليل الوحيد اللي لقوه مدفون في رمل النهر!"),
-        ("hatton_garden_london_easter_weekend_vault_drill", "اختراق القبو الحصين في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين بمثقاب ماسي في الإجازة الرسمية والغلطة التافهة اللي وقعتهم!"),
+        ("hatton_garden_london_easter_weekend_vault_drill", "اختراق القبو الفولاذي في لندن: إزاي خرموا حيطة خرسانة سمكها مترين بمثقاب ماسي في ٤٨ ساعة، وكاميرا الشارع الخلفي كشفت المستور!"),
         ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ ٧٨ متر تحت البنك المركزي: إزاي حفروا نفق مكيف تحت الأرض وسرقوا تلاتة طن ونص فلوس كاش من غير ما يرن جرس إنذار واحد!"),
         ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ ٣٤٠ رمز اللي حيرت المحققين نص قرن وإزاي غلطة حسابية واحدة في السطر الخامس كشفت أخطر لغز جنائي!"),
     ],
@@ -118,11 +118,11 @@ CHANNEL_UNIQUE_TOPIC_QUEUES = {
         ("en_titan_liquid_methane_seas_submarine", "What NASA Discovered Beneath the Orange Clouds in Titan's Liquid Methane Seas"),
     ],
     "ch13_storytellers_ledger_en": [
-        ("en_car_number_4_on_the_last_night_train", "Carriage Number 4 on the Midnight Express and the Leather Briefcase Left Behind"),
-        ("en_stopped_gold_pocket_watch_that_ticked_again", "The Old Watchmaker and the Gold Pocket Watch That Started Ticking 20 Years Later"),
-        ("en_undelivered_1984_registered_letter_apartment_key", "The Registered Letter From 1984 That Contained a Brass Key to a Sealed Apartment"),
-        ("en_room_309_disconnected_rotary_phone_ringing", "Room 309 at the Grand Downtown Hotel Where the Unplugged Rotary Phone Still Rings"),
-        ("en_midnight_pharmacy_rainstorm_prescription", "The Midnight Pharmacy and the Rain-Soaked Prescription From Thirty Years Ago"),
+        ("en_hidden_steel_room_behind_luxury_penthouse_wall", "He Bought a $3M Penthouse and Found a Live Surveillance Control Room Behind the Living Room Wall"),
+        ("en_surgeon_recognizes_man_who_stole_his_identity", "The Surgeon Walked Into Operating Room 4 and Froze When He Saw Who Was on the Table"),
+        ("en_billionaire_faked_bankruptcy_at_family_dinner", "A Billionaire Told His Family He Lost Everything at Dinner—Hidden Cameras Captured Their True Faces"),
+        ("en_gps_tracker_hidden_in_wedding_supercar_gift", "A Mystery Supercar Was Delivered on His Wedding Night—Then Mechanics Found What Was Under the Seat"),
+        ("en_biometric_safe_opened_only_for_the_nurses_daughter", "The Tycoon's Biometric Safe Rejected Every Heir—Then Opened for the Quiet Girl in the Back"),
     ],
     "ch14_the_final_clue_en": [
         ("en_db_cooper_boeing_727_parachute_fbi_case", "The Only Skyjacking That Defeated the FBI: How D.B. Cooper Vanished Into a Storm With $200,000"),
@@ -670,7 +670,7 @@ def _finalize_story(
     # استخراج أو بناء دستور الاتصال السينمائي للفيلم (Movie Visual Continuity Bible) لضمان ترابط جميع المشاهد كفيلم واحد متصل
     vb = res.get("movie_visual_bible") or {}
     protag_anchor = str(vb.get("protagonist_anchor_en") or "Egyptian lead investigator in a dark charcoal coat with realistic expressive facial features").strip()
-    world_anchor = str(vb.get("world_setting_anchor_en") or "cohesive atmospheric 35mm live-action cinema set with warm tungsten and deep chiaroscuro shadows").strip()
+    world_anchor = str(vb.get("world_setting_anchor_en") or "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K daylight white balance and vibrant true-to-life colors").strip()
     res["movie_visual_bible"] = {
         "protagonist_anchor_en": protag_anchor,
         "world_setting_anchor_en": world_anchor,
@@ -868,7 +868,7 @@ def expand_story_to_long_documentary(
     short_title = str(short_story.get("hook_title", "")).strip()
     vb = short_story.get("movie_visual_bible") or {}
     protag_anchor = str(vb.get("protagonist_anchor_en") or "Egyptian lead investigator in a dark charcoal coat with expressive realistic face").strip()
-    world_anchor = str(vb.get("world_setting_anchor_en") or "cohesive 35mm live-action cinema set with warm amber tungsten and deep chiaroscuro shadows").strip()
+    world_anchor = str(vb.get("world_setting_anchor_en") or "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K daylight white balance and vibrant true-to-life colors").strip()
 
     is_multi_actor = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or "بين العوالم" in c_name
 
@@ -1261,7 +1261,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
   "cliffhanger_hook": "جملة قفلة صادمة بالعامية المصرية تدعو للاشتراك والمتابعة",
   "movie_visual_bible": {{
     "protagonist_anchor_en": "38-year-old Egyptian protagonist with expressive realistic facial features",
-    "world_setting_anchor_en": "atmospheric IMAX 70mm live-action cinema set with warm golden key light and cyan rim shadows"
+    "world_setting_anchor_en": "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors"
   }},
   "scenes": [
     {{"shot_number": 1, "shot_type": "shock_cold_open_closeup", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous IMAX 70mm dramatic close-up push-in shot of the protagonist's stunned face holding the glowing central mystery evidence right in front of the camera..."}},
@@ -1301,7 +1301,7 @@ Output strict JSON only with `movie_visual_bible` and {num_target_scenes} scenes
   "cliffhanger_hook": "Shocking final hook & subscribe reminder",
   "movie_visual_bible": {{
     "protagonist_anchor_en": "lead investigator in a dark charcoal coat with realistic expressive features",
-    "world_setting_anchor_en": "cohesive 35mm live-action cinema set with warm tungsten and deep chiaroscuro shadows"
+    "world_setting_anchor_en": "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors"
   }},
   "scenes": [
     {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "Narrator", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "door_padlock", "visual_prompt": "Continuous 35mm movie wide shot of..."}},

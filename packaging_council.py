@@ -428,21 +428,19 @@ def _generate_flux_thumbnail_artwork(
     """
     target_w, target_h = (768, 1344) if is_vertical else (1280, 720)
     clean_p = re.sub(
-        r"\b(dark|dim|shadowy|low-key|pitch black|murky|gloomy|underexposed|stunned human eyes|youtube thumbnail|viral youtube|netflix|poster|clickbait)\b",
-        "brightly illuminated cinematic",
+        r"\b(dark|dim|shadowy|low-key|pitch black|murky|gloomy|underexposed|stunned human eyes|youtube thumbnail|viral youtube|netflix|poster|clickbait|sepia|vintage|yellowed|golden|1984|1973)\b",
+        "bright modern",
         thumb_visual_prompt,
         flags=re.I,
     )
     viral_thumb_prompt = (
-        f"Raw photorealistic IMAX 70mm cinema still frame shot on ARRI Alexa 65 with 50mm Prime lens at f/1.8, "
-        f"balanced central framing where both the realistic human protagonist and the key foreground object are clearly visible together: "
+        f"Documentary photograph taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: "
         f"{clean_p}. "
-        f"Bright natural dramatic studio key lighting, authentic lifelike human skin texture and natural intense eyes, "
-        f"crisp optical focus on the foreground evidence, rich cinema color grading, "
-        f"zero text, zero letters, zero logos, zero watermark."
+        f"Authentic lifelike human skin pores and natural facial expression, true-to-life natural colors, "
+        f"sharp optical focus on the subject and object, zero CGI, zero plastic skin, zero yellow tint, no text, no numbers, no watermark."
     )
 
-    # 1. استدعاء مباشر وسريع لمحرك black-forest-labs/FLUX.1-schnell عبر التوكنات الطازجة وبذرة فريدة لكل موضوع
+    # 1. استدعاء مباشر لمحرك black-forest-labs/FLUX.1-dev (24 خطوة واقعية فائقة) عبر حوض الـ 100 توكن
     topic_hash = abs(hash(viral_thumb_prompt + str(out_jpg.name))) % 8000
     try:
         from visual_engine import _get_hf_tokens, _EXHAUSTED_FLUX_TOKENS
@@ -450,20 +448,33 @@ def _generate_flux_thumbnail_artwork(
         from PIL import Image, ImageOps
 
         hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS) or _get_hf_tokens()
-        for attempt in range(min(15, len(hf_tokens))):
-            tok = hf_tokens[(attempt * 7 + seed_idx * 3 + (topic_hash % 19)) % len(hf_tokens)]
+        for attempt in range(min(18, len(hf_tokens))):
+            tok = hf_tokens[(attempt * 7 + seed_idx * 5 + (topic_hash % 23)) % len(hf_tokens)]
+            sp_thumb = "black-forest-labs/FLUX.1-dev" if attempt < 12 else "black-forest-labs/FLUX.1-schnell"
             try:
-                client = Client("black-forest-labs/FLUX.1-schnell", token=tok, verbose=False)
-                job = client.submit(
-                    prompt=viral_thumb_prompt,
-                    seed=1000 + topic_hash + seed_idx * 41 + attempt,
-                    randomize_seed=False,
-                    width=target_w,
-                    height=target_h,
-                    num_inference_steps=4,
-                    api_name="/infer",
-                )
-                res = job.result(timeout=26)
+                client = Client(sp_thumb, token=tok, verbose=False)
+                if sp_thumb == "black-forest-labs/FLUX.1-dev":
+                    job = client.submit(
+                        prompt=viral_thumb_prompt,
+                        seed=1000 + topic_hash + seed_idx * 41 + attempt,
+                        randomize_seed=False,
+                        width=target_w,
+                        height=target_h,
+                        guidance_scale=3.5,
+                        num_inference_steps=24,
+                        api_name="/infer",
+                    )
+                else:
+                    job = client.submit(
+                        prompt=viral_thumb_prompt,
+                        seed=1000 + topic_hash + seed_idx * 41 + attempt,
+                        randomize_seed=False,
+                        width=target_w,
+                        height=target_h,
+                        num_inference_steps=4,
+                        api_name="/infer",
+                    )
+                res = job.result(timeout=42)
                 img_p = res[0] if isinstance(res, (tuple, list)) else res
                 if isinstance(img_p, dict):
                     img_p = img_p.get("path") or img_p.get("url")
@@ -521,24 +532,12 @@ def _enhance_and_composite_viral_thumbnail(
     )
 
     def _lift_brightness_and_vibrancy(im: Image.Image) -> Image.Image:
-        from PIL import ImageFilter
         arr = np.asarray(im, dtype=np.float32)
         mean_lum = float(arr.mean())
-        if mean_lum < 95.0:
-            gamma = max(0.68, min(0.88, mean_lum / 115.0))
-            norm = np.clip(arr / 255.0, 0.0, 1.0) ** gamma
-            arr = np.clip(norm * 255.0, 0.0, 255.0)
-        # V28.1 Photorealistic Cinema Grading: natural skin tones + focal spotlight + crisp micro-contrast
-        h_px, w_px = arr.shape[:2]
-        yy, xx = np.ogrid[:h_px, :w_px]
-        cx, cy = w_px * 0.50, h_px * 0.42
-        dist_sq = ((xx - cx) / (w_px * 0.56)) ** 2 + ((yy - cy) / (h_px * 0.52)) ** 2
-        spotlight = np.clip(1.06 - 0.12 * dist_sq, 0.90, 1.06)[..., np.newaxis]
-        arr = np.clip(arr * spotlight, 0.0, 255.0)
-        im = Image.fromarray(np.uint8(arr))
-        im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=55, threshold=4))
-        im = ImageEnhance.Contrast(im).enhance(1.12)
-        im = ImageEnhance.Color(im).enhance(1.14)
+        if mean_lum < 85.0:
+            im = ImageEnhance.Brightness(im).enhance(min(1.25, 95.0 / max(mean_lum, 40.0)))
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Color(im).enhance(1.06)
         return im
 
     clean_3w = _clean_3word_hook(hook_3words, badge_text)
