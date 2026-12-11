@@ -198,6 +198,9 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     })
     _save_story_ledger(ledger)
 
+from inspiration_policy import inspiration_guidance
+
+
 def _generate_infinite_non_repeating_topic_seed(
     channel_info: Dict[str, Any],
     ledger: Dict[str, Any],
@@ -253,6 +256,7 @@ Invent 3 brand-new, ultra-specific documentary/mystery episode seeds that have N
 Return strict JSON only:
 {{"candidates": ["Detailed seed 1 with specific location, year, and central mystery...", "Detailed seed 2...", "Detailed seed 3..."]}}"""
 
+    seed_prompt += "\n\n" + inspiration_guidance(channel_info)
     for llm_fn in (_try_gemini, _try_groq, _try_xkiro, _try_bigmodel, _try_huggingface):
         try:
             data = llm_fn(seed_prompt)
@@ -1234,6 +1238,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
+{inspiration_guidance(channel_info)}
 {packaging_mandate_str}{learning_hint}
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
@@ -1284,6 +1289,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
         system_prompt = f"""You are an elite theatrical mystery director and master screenwriter for '{c_name}'.
 Niche & Theme: {c_theme}
 Tone & Style: {c_style}
+{inspiration_guidance(channel_info)}
 {packaging_mandate_str}
 Exclusive Topic to Write Today: {assigned_unique_topic}
 

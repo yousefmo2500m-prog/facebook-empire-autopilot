@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from branding_manifest import MASTER_EMPIRE_CHANNELS
+from inspiration_policy import inspiration_guidance
 
 BASE_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = BASE_DIR / "corporate_reports"
@@ -73,6 +74,7 @@ class AutonomousCompanyOwnerAgent:
     def __init__(self) -> None:
         REPORTS_DIR.mkdir(parents=True, exist_ok=True)
         self.channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
+        self.inspiration_guidance = {str(c.get("id")): inspiration_guidance(c) for c in MASTER_EMPIRE_CHANNELS}
         self.registry = self._load_or_init_seasons_registry()
 
     def _load_or_init_seasons_registry(self) -> Dict[str, Any]:

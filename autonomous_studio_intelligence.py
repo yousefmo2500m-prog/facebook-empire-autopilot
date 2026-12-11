@@ -24,6 +24,7 @@ from typing import Dict, Any, List
 import requests
 import _env_loader
 from branding_manifest import MASTER_EMPIRE_CHANNELS
+from inspiration_policy import inspiration_guidance, ORIGINALITY_RULE
 
 BASE_DIR = Path(__file__).resolve().parent
 STATE_DIR = BASE_DIR / "state"
@@ -205,7 +206,9 @@ def run_competitor_outlier_radar() -> List[Dict[str, Any]]:
 
     dna_map = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "inspiration_by_channel": {str(c.get("id")): inspiration_guidance(c) for c in MASTER_EMPIRE_CHANNELS},
         "global_mandate": (
+            ORIGINALITY_RULE + " "
             "تطبيق قواعد الفيديوهات الشاذة الناجحة (Outlier DNA) + ذاكرة التعلم المستمر من المشاهد: "
             "1) افتتاحية 0-5 ثوانٍ بدليل مرئي أو سمعي مباشر يطابق الصورة المصغرة 100% بدون أي تمهيد من المقدم. "
             "2) إيقاع مونتاج سريع وتبديل بصري كل 3.5 ثانية. "
@@ -340,6 +343,7 @@ def _diagnose_and_heal_stagnant_videos_and_scenes(memory: Dict[str, Any]) -> Lis
                     f'أخرج JSON فقط: {{"new_title":"...","new_description":"...","presenter_hook_fix_ar":"...","scene_rewrite_ar":"...","extracted_lesson_ar":"..."}}'
                 )
 
+                prompt += "\n\n" + inspiration_guidance(ch)
                 gr = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
