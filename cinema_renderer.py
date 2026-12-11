@@ -560,9 +560,9 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
-        # توليد وحفظ غلاف الصورة المصغرة العمودية (cover_9x16_*.png/.jpg) والأفقية (cover_16x9_*.jpg) + تثبيت الإطار رقم 0 (0.04ث) ليظهر كغلاف تلقائي في الشورتس والريلز وتيك توك
+        # توليد وحفظ غلاف الصورة المصغرة العمودية (cover_9x16_*.png/.jpg) والأفقية (cover_16x9_*.jpg) من الكادر الخام النظيف بدون أي ترجمة سابقة
         if idx == 0:
-            first_frame_jpg = ov_dir / "sc00_frame0.jpg"
+            first_frame_jpg = out_mp4.with_name(f"raw_frame_{out_mp4.stem}.jpg")
             cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
             cover_jpg = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg")
             cover_16x9_jpg = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
@@ -896,8 +896,29 @@ def _build_horizontal_poster_cover_png(
     from PIL import Image, ImageDraw, ImageEnhance
     from render_v10_master_shorts import get_font, shape_ar, _clean_3word_hook
 
+    # منع الرسم فوق غلاف يحتوي مسبقاً على نصوص (استخدام الكادر الخام النظيف دائماً)
+    bp = Path(base_frame_path)
+    if bp.name.startswith(("cover_9x16_", "cover_16x9_", "thumb_")):
+        stem_clean = re.sub(r"^(cover_9x16_|cover_16x9_|thumb_)", "", bp.stem)
+        raw_cand = bp.with_name(f"raw_frame_{stem_clean}.jpg")
+        if raw_cand.exists():
+            base_frame_path = str(raw_cand)
+
     if os.path.exists(base_frame_path):
-        bg = Image.open(base_frame_path).convert("RGB").resize((1280, 720))
+        src_img = Image.open(base_frame_path).convert("RGB")
+        sw, sh = src_img.size
+        # إذا كان المصدر صورة غلاف قديمة فيها نصوص في الأعلى والأسفل، نقص المنطقة الوسطى النظيفة فقط (بدون أي نصوص سابقة)
+        if Path(base_frame_path).name.startswith(("cover_", "thumb_")):
+            src_img = src_img.crop((int(sw * 0.04), int(sh * 0.14), int(sw * 0.96), int(sh * 0.60)))
+            sw, sh = src_img.size
+        # تحويل ذكي بأبعاد 1280x720 (Crop-to-Fill من المنتصف بدون مطّ الصورة)
+        target_ratio = 1280.0 / 720.0
+        cur_ratio = sw / max(1.0, float(sh))
+        if cur_ratio < target_ratio:
+            new_h = int(sw / target_ratio)
+            y0 = max(0, int((sh - new_h) * 0.35))
+            src_img = src_img.crop((0, y0, sw, min(sh, y0 + new_h)))
+        bg = src_img.resize((1280, 720))
         bg = ImageEnhance.Contrast(bg).enhance(1.26)
         bg = ImageEnhance.Color(bg).enhance(1.20)
         bg = ImageEnhance.Sharpness(bg).enhance(1.28)
@@ -908,15 +929,31 @@ def _build_horizontal_poster_cover_png(
     draw = ImageDraw.Draw(overlay)
     draw.rectangle([12, 12, 1268, 708], outline=accent_rgba, width=6)
 
+    # شارة القناة العلوية الموحدة (صندوق علوي نظيف واحد فقط)
+    if badge_text:
+        b_font = get_font(30)
+        sh_badge = shape_ar(badge_text)
+        bb = draw.textbbox((0, 0), sh_badge, font=b_font)
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        bx_top1 = (1280 - bw - 52) // 2
+        bx_top2 = bx_top1 + bw + 52
+        draw.rounded_rectangle([bx_top1, 32, bx_top2, 32 + bh + 24], radius=18, fill=(8, 10, 18, 228), outline=accent_rgba, width=3)
+        draw.text((bx_top1 + 26, 40), sh_badge, font=b_font, fill=(255, 255, 255, 255))
+
+    # عنوان الصدمة السفلي الموحد (صندوق سفلي واحد فقط بدون أي تداخل)
     clean_3w = _clean_3word_hook(hook_3words, badge_text)
-    f_main = get_font(78)
+    f_main = get_font(74)
     tb = draw.textbbox((0, 0), clean_3w, font=f_main, stroke_width=6)
     tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    if tw > 1100:
+        f_main = get_font(58)
+        tb = draw.textbbox((0, 0), clean_3w, font=f_main, stroke_width=5)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
     bx1 = max(40, (1280 - tw - 76) // 2)
     bx2 = min(1240, bx1 + tw + 76)
     by1 = 520
     by2 = by1 + th + 42
-    draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(6, 8, 16, 224), outline=accent_rgba, width=4)
+    draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(6, 8, 16, 232), outline=accent_rgba, width=4)
     draw.text(((1280 - tw) // 2, by1 + 12), clean_3w, font=f_main, fill=accent_rgba, stroke_width=6, stroke_fill=(0, 0, 0, 255))
 
     final_img = Image.alpha_composite(bg.convert("RGBA"), overlay).convert("RGB")

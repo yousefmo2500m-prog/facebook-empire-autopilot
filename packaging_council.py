@@ -316,17 +316,42 @@ def render_ab_thumbnail_candidates(
         out_jpg = video_path.with_name(f"thumb_{video_path.stem}_{vid_id_lbl}.jpg")
 
         try:
-            subprocess.run(
-                [
-                    ff_bin, "-y", "-ss", ts, "-i", str(video_path),
-                    "-frames:v", "1",
-                    "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-                    str(raw_jpg),
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+            # استخراج الكادر من المقطع الخام غير المترجم (بدون أي كابشنز سابقة) لمنع تداخل النصوص نهائياً
+            raw_clips = sorted(
+                list(work_dir.glob("v14_hbase_*.mp4"))
+                + list(work_dir.glob("v14_base_*.mp4"))
+                + list(work_dir.glob("hclip_*.mp4"))
+                + list(work_dir.glob("clip_*.mp4"))
             )
+            clean_frame_cand = video_path.with_name(f"raw_frame_{video_path.stem}.jpg")
+            if raw_clips:
+                src_clip = raw_clips[idx % len(raw_clips)]
+                subprocess.run(
+                    [
+                        ff_bin, "-y", "-ss", "00:00:00.50", "-i", str(src_clip),
+                        "-frames:v", "1",
+                        "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+                        str(raw_jpg),
+                    ],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+            elif clean_frame_cand.exists():
+                shutil.copy2(str(clean_frame_cand), str(raw_jpg))
+            else:
+                # إذا لم يتوفر سوى الفيديو المترجم، نقص النصف العلوي والأوسط النظيف فقط (بعيداً عن منطقة الكابشن السفلي)
+                subprocess.run(
+                    [
+                        ff_bin, "-y", "-ss", ts, "-i", str(video_path),
+                        "-frames:v", "1",
+                        "-vf", "crop=iw:ih*0.58:0:ih*0.12,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+                        str(raw_jpg),
+                    ],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
             if not raw_jpg.exists():
                 continue
 

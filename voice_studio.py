@@ -240,7 +240,7 @@ def synthesize_gemini_kore_speech(
         return False
 
     cue = emotion_cue.strip() or _infer_scene_emotion_cue(clean_text, voice_name)
-    directed_prompt = f"Say briskly in natural Egyptian colloquial Arabic with {cue}: {clean_text}"
+    directed_prompt = f"Speak at a natural, clear, unhurried storytelling pace in Egyptian colloquial Arabic with {cue}: {clean_text}"
 
     models = ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts")
     ffmpeg_bin = _get_ffmpeg_bin()
@@ -442,21 +442,21 @@ def synthesize_character_speech(
 # خريطة تغيير البصمة الصوتية وطبقات الرنين العصرية المعتمدة في الدستور (Modern Urban Cairene Vocal Timbre & Formant Shift V16.3)
 # ترفع جميع الأصوات لطبقات شبابية قاهرية حديثة ومتحررة مع استقلال الهوية الصوتية 100%
 VOCAL_TIMBRE_IDENTITY_PROFILES = {
-    "atef_narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
-    "narrator": (1.165, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
-    "mohy_narrator": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
-    "mohy_basyouni": (1.135, 0.95, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
-    "mohsen_investigator": (1.148, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=640:t=q:w=1.3:g=-2.6,equalizer=f=1700:t=q:w=1.1:g=3.6,equalizer=f=4300:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
-    "berya_entity": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
-    "female_lead": (1.132, 0.95, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
-    "young_hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
-    "hero": (1.160, 0.93, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
-    "sheikh_abdel_samad": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
-    "elder": (1.125, 0.96, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
-    "lost_epochs_narrator": (1.118, 0.96, "equalizer=f=210:t=q:w=1.1:g=-4.4,equalizer=f=660:t=q:w=1.3:g=-2.6,equalizer=f=1750:t=q:w=1.1:g=3.6,equalizer=f=4400:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
-    "classified_narrator": (1.168, 0.94, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
-    "cosmic_narrator": (1.158, 0.94, "equalizer=f=205:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=4.0,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
-    "narrator_en": (1.142, 0.95, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=650:t=q:w=1.3:g=-2.6,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "atef_narrator": (1.165, 0.8584, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "narrator": (1.165, 0.8584, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1750:t=q:w=1.1:g=3.8,equalizer=f=4400:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_narrator": (1.135, 0.8811, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohy_basyouni": (1.135, 0.8811, "equalizer=f=210:t=q:w=1.1:g=-4.6,equalizer=f=680:t=q:w=1.3:g=-3.0,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.2,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "mohsen_investigator": (1.148, 0.8711, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=640:t=q:w=1.3:g=-2.6,equalizer=f=1700:t=q:w=1.1:g=3.6,equalizer=f=4300:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "berya_entity": (1.132, 0.8834, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "female_lead": (1.132, 0.8834, "equalizer=f=230:t=q:w=1.1:g=-4.5,equalizer=f=720:t=q:w=1.3:g=-2.8,equalizer=f=1950:t=q:w=1.1:g=4.0,equalizer=f=4800:t=q:w=1.1:g=4.4,equalizer=f=8000:t=q:w=1.2:g=3.5"),
+    "young_hero": (1.160, 0.8621, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "hero": (1.160, 0.8621, "equalizer=f=215:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=3.8,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "sheikh_abdel_samad": (1.125, 0.8889, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "elder": (1.125, 0.8889, "equalizer=f=195:t=q:w=1.1:g=-4.2,equalizer=f=640:t=q:w=1.3:g=-2.5,equalizer=f=1650:t=q:w=1.1:g=3.5,equalizer=f=4200:t=q:w=1.1:g=3.8,equalizer=f=7200:t=q:w=1.2:g=3.0"),
+    "lost_epochs_narrator": (1.118, 0.8945, "equalizer=f=210:t=q:w=1.1:g=-4.4,equalizer=f=660:t=q:w=1.3:g=-2.6,equalizer=f=1750:t=q:w=1.1:g=3.6,equalizer=f=4400:t=q:w=1.1:g=3.8,equalizer=f=7500:t=q:w=1.2:g=3.0"),
+    "classified_narrator": (1.168, 0.8562, "equalizer=f=200:t=q:w=1.1:g=-4.8,equalizer=f=650:t=q:w=1.3:g=-2.8,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
+    "cosmic_narrator": (1.158, 0.8636, "equalizer=f=205:t=q:w=1.1:g=-4.6,equalizer=f=660:t=q:w=1.3:g=-2.8,equalizer=f=1850:t=q:w=1.1:g=4.0,equalizer=f=4600:t=q:w=1.1:g=4.2,equalizer=f=7800:t=q:w=1.2:g=3.4"),
+    "narrator_en": (1.142, 0.8757, "equalizer=f=205:t=q:w=1.1:g=-4.5,equalizer=f=650:t=q:w=1.3:g=-2.6,equalizer=f=1800:t=q:w=1.1:g=3.8,equalizer=f=4500:t=q:w=1.1:g=4.0,equalizer=f=7500:t=q:w=1.2:g=3.2"),
 }
 
 
@@ -895,7 +895,7 @@ def synthesize_one_take_kore_story(
     subprocess.run(cmd_conv, check=True)
     tmp_in.unlink(missing_ok=True)
 
-    # 2. إزالة الصمت الزائد وضبط سرعة السرد الوثائقي المشوق بشكل موحد (بدون تغيير طبقة الصوت)
+    # 2. إزالة الصمت الزائد فقط مع الحفاظ على سرعة السرد البشرية الطبيعية 100% (1.00x بدون أي تسريع للصوت)
     trimmed_mp3 = work_dir / "_kore_one_take_trimmed.mp3"
     subprocess.run([
         ffmpeg_bin, "-y", "-i", str(raw_one_take_mp3),
@@ -903,18 +903,8 @@ def synthesize_one_take_kore_story(
         "-c:a", "libmp3lame", "-b:a", "192k", str(trimmed_mp3)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    raw_dur = _get_mp3_duration(trimmed_mp3)
-    if target_total_sec >= 70.0:
-        tempo = max(1.00, min(1.16, raw_dur / max(75.0, target_total_sec)))
-    else:
-        tempo = max(1.08, min(1.48, raw_dur / max(48.0, target_total_sec)))
-
     paced_mp3 = work_dir / "_kore_one_take_paced.mp3"
-    subprocess.run([
-        ffmpeg_bin, "-y", "-i", str(trimmed_mp3),
-        "-af", f"atempo={tempo:.4f}",
-        "-c:a", "libmp3lame", "-b:a", "192k", str(paced_mp3)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    shutil.copy2(str(trimmed_mp3), str(paced_mp3))
 
     total_dur = _get_mp3_duration(paced_mp3)
 
@@ -1149,12 +1139,11 @@ def synthesize_story_scenes_audio(
                 lang=lang,
                 call_idx=idx
             )
-        # قص الصمت الميت + إيقاع سردي طبيعي (1.00x للأفلام الوثائقية الطويلة، 1.08x للشورتس)
-        scene_tempo = "1.00" if is_long_movie else "1.08"
+        # قص الصمت الميت فقط مع الحفاظ على سرعة السرد البشرية الطبيعية 100% (1.00x بدون أي تسريع للصوت)
         try:
             subprocess.run([
                 ffmpeg_bin, "-y", "-i", str(raw_mp3),
-                "-af", f"silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-35dB,atempo={scene_tempo}",
+                "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-35dB",
                 "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             raw_mp3.unlink(missing_ok=True)

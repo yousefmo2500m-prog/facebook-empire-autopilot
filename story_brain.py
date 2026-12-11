@@ -377,7 +377,7 @@ def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
             clean = clean[start_idx:end_idx + 1]
         data = json.loads(clean)
         if isinstance(data, dict) and any(
-            k in data for k in ("scenes", "scenes_part1", "scenes_part2", "narration_text", "translated_dialogues")
+            k in data for k in ("scenes", "scenes_part1", "scenes_part2", "scenes_part3", "narration_text", "translated_dialogues")
         ):
             if "narration_text" not in data and "scenes" in data:
                 data["narration_text"] = " ".join(
@@ -911,8 +911,31 @@ def expand_story_to_long_documentary(
 
     res_p2 = _try_groq(prompt_part2) or _try_gemini(prompt_part2) or _try_xkiro(prompt_part2) or _try_bigmodel(prompt_part2) or {}
     p2_scenes = res_p2.get("scenes_part2") or []
+    p2_summary = [str(s.get("dialogue", "")).strip() for s in p2_scenes[-4:]] if p2_scenes else p1_summary
 
-    combined_raw = list(p1_scenes)[:12] + list(p2_scenes)[:12]
+    prompt_part3 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
+نحن نكمل الآن **الجزء الثالث والأخير (المشاهد من 25 إلى 36 — الفصل الخامس والسادس: تفكيك الخطة بالثانية، المواجهة الحاسمة، كشف الفاعل والدليل الأخير، وسؤال النقاش الختامي)** للفيلم الطويل «{res_p1.get('hook_title') or short_title}».
+آخر ما وصلت إليه الأحداث في المشهد 24:
+{json.dumps(p2_summary, ensure_ascii=False, indent=2)}
+
+⚠️ القواعد الإلزامية للمشاهد من 25 إلى 36:
+1. طول كل مشهد: **من 24 إلى 32 كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100% (بحيث يتكون الفيلم الكامل من **36 مشهداً بصرياً مستقلاً ومتصلاً** مدتها الإجمالية 6 إلى 8+ دقائق).
+2. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات الـ 12 تصور نفس البطل (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يكمل الفعل الدرامي خطوة بخطوة بزاوية تصوير جديدة لكل مشهد.
+
+أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 25 إلى 36):
+{{
+  "pinned_comment": "سؤال تحليلي عميق بالعامية المصرية للتعليق الأول المثبت 👇",
+  "cliffhanger_hook": "جملة ختامية قوية بالعامية المصرية تدعو للإعجاب والاشتراك في القناة",
+  "scenes_part3": [
+    {{"shot_number": 25, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من 24 إلى 32 كلمة...", "foley_sfx": "electric_spark", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor}..."}},
+    "... حتى المشهد 36"
+  ]
+}}"""
+
+    res_p3 = _try_groq(prompt_part3) or _try_gemini(prompt_part3) or _try_xkiro(prompt_part3) or _try_bigmodel(prompt_part3) or {}
+    p3_scenes = res_p3.get("scenes_part3") or []
+
+    combined_raw = list(p1_scenes)[:12] + list(p2_scenes)[:12] + list(p3_scenes)[:12]
     fallback_sfx_cycle = [
         "door_padlock", "footsteps_stone", "page_turn", "clock_ticking",
         "electric_spark", "stone_slide", "police_siren", "mechanical_gears",
@@ -924,24 +947,23 @@ def expand_story_to_long_documentary(
         "low_angle_reveal", "cinematic_two_shot", "extreme_closeup_detail", "dolly_push_in"
     ]
 
-    # إذا أعاد النموذج أقل من 24 مشهداً، نبني الـ 24 مشهداً كاملة من المشاهد المتوفرة مع توسيعها الدرامي
-    final_24_scenes: List[Dict[str, Any]] = []
+    # بناء 36 مشهداً بصرياً متصلاً ومستقلاً للفيلم الطويل (بسرعة صوت طبيعية 100% بدون أي تسريع)
+    final_36_scenes: List[Dict[str, Any]] = []
     chapter_bridges_ar = [
-        "وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة من غير ما حد يجرؤ يقربلها.",
-        "بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة تخلي أي حد يقف مذهول قدامها.",
-        "وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور قدام الجميع.",
-        "ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر اللي فضح كل حاجة.",
+        "وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة.",
+        "بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة.",
+        "وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور.",
+        "ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر.",
     ]
 
-    for idx in range(24):
+    for idx in range(36):
         src_sc = combined_raw[idx] if idx < len(combined_raw) else (short_scenes[idx % max(1, len(short_scenes))] if short_scenes else {})
         raw_d = str(src_sc.get("dialogue") or "").strip()
         clean_d = _enforce_pure_egyptian_colloquial(raw_d)
         clean_d = re.sub(r"(وشوف القصة التانية على شاشة النهاية!?|اضغط دلوقتي على القصة اللي ظهرت قدامك على شاشة النهاية[^.،!؟]*)", "", clean_d).strip()
 
-        # ضمان ألا يقل أي مشهد عن 34 كلمة حتى يتجاوز الفيلم الكامل 5.5 إلى 6.5 دقائق (860+ كلمة)
         words_now = clean_d.split()
-        if len(words_now) < 32:
+        if len(words_now) < 22:
             bridge = chapter_bridges_ar[idx % len(chapter_bridges_ar)]
             clean_d = _enforce_pure_egyptian_colloquial(f"{clean_d} .. {bridge}").strip()
 
@@ -955,7 +977,7 @@ def expand_story_to_long_documentary(
             raw_vp = f"{raw_vp}, lifelike cinematic motion, zero text, no letters, no numbers, no watermark"
 
         role = src_sc.get("voice_role") if is_multi_actor else "narrator"
-        final_24_scenes.append({
+        final_36_scenes.append({
             "shot_number": idx + 1,
             "shot_type": shot_angle,
             "character_name": src_sc.get("character_name") or "الراوي",
@@ -969,16 +991,16 @@ def expand_story_to_long_documentary(
     long_story = copy.deepcopy(short_story)
     long_story["hook_title"] = _enforce_pure_egyptian_colloquial(str(res_p1.get("hook_title") or short_title).strip())
     long_story["hook_badge"] = str(res_p1.get("hook_badge") or c_name).strip()
-    long_story["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res_p2.get("pinned_comment") or short_story.get("pinned_comment", "")).strip())
-    long_story["cliffhanger_hook"] = _enforce_pure_egyptian_colloquial(str(res_p2.get("cliffhanger_hook") or short_story.get("cliffhanger_hook", "")).strip())
+    long_story["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res_p3.get("pinned_comment") or res_p2.get("pinned_comment") or short_story.get("pinned_comment", "")).strip())
+    long_story["cliffhanger_hook"] = _enforce_pure_egyptian_colloquial(str(res_p3.get("cliffhanger_hook") or res_p2.get("cliffhanger_hook") or short_story.get("cliffhanger_hook", "")).strip())
     long_story["movie_visual_bible"] = {
         "protagonist_anchor_en": protag_anchor,
         "world_setting_anchor_en": world_anchor,
     }
-    long_story["scenes"] = final_24_scenes
-    long_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in final_24_scenes).strip()
+    long_story["scenes"] = final_36_scenes
+    long_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in final_36_scenes).strip()
     total_w_count = len(long_story["narration_text"].split())
-    print(f"   🎬 [LongFormMovieEngine] Built 24-Scene Connected Movie Script: {total_w_count} words (~{total_w_count / 2.45 / 60:.1f} minutes)")
+    print(f"   🎬 [LongFormMovieEngine] Built 36-Scene Connected Movie Script: {total_w_count} words (~{total_w_count / 2.25 / 60:.1f} minutes at natural 1.00x voice speed)")
     if long_story.get("packaging_bundle"):
         long_story["packaging_bundle"]["winner_title"] = long_story["hook_title"]
         if res_p1.get("winner_thumb_3words"):
@@ -1153,8 +1175,8 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
         else "2. Single-narrator gripping documentary/storytelling narration (voice_role='narrator' across all scenes) with zero filler."
     )
 
-    num_target_scenes = 10
-    words_per_scene_ar = "من **12 إلى 14 كلمة فقط** بالعامية المصرية الأصيلة السريعة والشيقة (بحيث تكون مدة كل مشهد 4.8-5.5 ثانية ومدة الشورت الكلي 50-55 ثانية)"
+    num_target_scenes = 14
+    words_per_scene_ar = "من **10 إلى 12 كلمة** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.8-4.2 ثانية)"
     end_screen_rule_ar = "3. ممنوع منعاً باتاً ذكر شاشة النهاية كمشهد داخل الحوار أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد الأخير."
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
@@ -1172,15 +1194,15 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 1. القصة نفسها لازم تشد المشاهد من أول ثانية لآخر ثانية (ممنوع الكلام العام أو الهبل أو الحشو):
    - ابني القصة على واقعة محددة بتفاصيل ملموسة (اسم الشخص أو المحقق، المكان الحقيقي، السنة أو التوقيت، الدليل المادي المحير، الخدعة اللي ضللت الكل، والمفاجأة الصادمة اللي كشفت الحقيقة).
    - نهاية كل مشهد لازم تفتح فضول المشهد اللي بعده كحلقة متصلة تخلي المشاهد مستحيل يقفل الفيديو.
-2. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشاهد يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
+2. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشهداً يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
 {end_screen_rule_ar}
-4. ترابط المشاهد كفيلم سينمائي واحد متصل (Connected Movie Continuity — ممنوع المشاهد العابرة العشوائية):
+4. ترابط المشاهد كفيلم سينمائي واحد متصل ({num_target_scenes} Connected Movie Scenes — ممنوع المشاهد العابرة العشوائية):
    - حدد في `movie_visual_bible` وصفاً ثابتاً بالإنجليزية للبطل/المحقق (`protagonist_anchor_en`: الملامح، العمر، الملابس الثابتة طوال الفيلم) ولبيئة وإضاءة الفيلم (`world_setting_anchor_en`).
-   - كل `visual_prompt` في المشاهد العشرة يجب أن يصور **نفس البطل في نفس المكان وهو يعيش وينفذ الحدث الذي يُحكى في جملة المشهد حرفياً أمام المشاهد كفيلم سينمائي متصل** (مع حركة تمثيلية وحركة كاميرا واضحة وبدون أي نصوص مكتوبة no text, no letters, no numbers).
+   - كل `visual_prompt` في الـ {num_target_scenes} مشهداً يجب أن يصور **نفس البطل في نفس المكان وهو يعيش وينفذ الحدث الذي يُحكى في جملة المشهد حرفياً أمام المشاهد كفيلم سينمائي متصل** (مع حركة تمثيلية وحركة كاميرا واضحة وبدون أي نصوص مكتوبة no text, no letters, no numbers).
 {actor_mode_rule_ar}
 5. تحديد مؤثر فولي صوتي حرفي مختلف لكل لقطة بدون تكرار: (door_padlock, footsteps_stone, page_turn, clock_ticking, electric_spark, stone_slide, police_siren, mechanical_gears, thunder_crack, portal_slam, glass_shatter, heartbeat_pounding, rock_collapse, wind_storm).
 
-أنتج النتيجة كـ JSON صارم فقط يحتوي على `movie_visual_bible` و{num_target_scenes} مشاهد متصلة (shot_number 1 إلى {num_target_scenes}) دون أي نص إضافي:
+أنتج النتيجة كـ JSON صارم فقط يحتوي على `movie_visual_bible` و{num_target_scenes} مشهداً متصلاً (shot_number 1 إلى {num_target_scenes}) دون أي نص إضافي:
 {{
   "hook_title": "عنوان بالعامية المصرية صادم ومكتمل المعنى (50-60 حرفاً)",
   "hook_badge": "{c_name}",
@@ -1198,9 +1220,13 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     {{"shot_number": 5, "shot_type": "low_angle_discovery", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "mechanical_gears", "visual_prompt": "Continuous 35mm movie low-angle shot of the same investigator uncovering..."}},
     {{"shot_number": 6, "shot_type": "wide_revelation", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "electric_spark", "visual_prompt": "Continuous 35mm movie wide shot of the same investigator reacting in shock as..."}},
     {{"shot_number": 7, "shot_type": "closeup_evidence", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "Continuous 35mm movie 85mm close-up shot of the physical evidence held by the same investigator..."}},
-    {{"shot_number": 8, "shot_type": "action_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "thunder_crack", "visual_prompt": "Continuous 35mm movie intense dramatic shot of the decisive turning point..."}},
-    {{"shot_number": 9, "shot_type": "moody_aftermath", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous 35mm movie shot of the final truth revealed in front of the investigator..."}},
-    {{"shot_number": 10, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_pounding", "visual_prompt": "Continuous 35mm movie final shot of the investigator looking at the decisive clue under warm rim lighting"}}
+    {{"shot_number": 8, "shot_type": "dolly_push_in", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "police_siren", "visual_prompt": "Continuous 35mm movie dolly push-in shot of the same investigator discovering the hidden mechanism..."}},
+    {{"shot_number": 9, "shot_type": "extreme_closeup_detail", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "glass_shatter", "visual_prompt": "Continuous 35mm movie macro close-up shot of the crucial detail on the evidence..."}},
+    {{"shot_number": 10, "shot_type": "cinematic_two_shot", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "Continuous 35mm movie dramatic shot of the false lead collapsing..."}},
+    {{"shot_number": 11, "shot_type": "action_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "thunder_crack", "visual_prompt": "Continuous 35mm movie intense dramatic shot of the decisive turning point..."}},
+    {{"shot_number": 12, "shot_type": "over_shoulder_reveal", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_storm", "visual_prompt": "Continuous 35mm movie over-the-shoulder reveal of the true culprit or secret..."}},
+    {{"shot_number": 13, "shot_type": "moody_aftermath", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous 35mm movie shot of the final truth revealed in front of the investigator..."}},
+    {{"shot_number": 14, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_pounding", "visual_prompt": "Continuous 35mm movie final shot of the investigator looking at the decisive clue under warm rim lighting"}}
   ]
 }}"""
     else:
