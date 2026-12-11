@@ -303,8 +303,17 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
     for i, sc in enumerate(scenes):
         st = timings[i]["start"]
         et = min(total_dur, timings[i]["end"])
-        txt = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
-        if not txt or et <= st:
+        txt = (
+            sc.get("dialogue")
+            or sc.get("narration_part")
+            or sc.get("narration")
+            or sc.get("voiceover")
+            or sc.get("subtitle")
+            or sc.get("caption")
+            or sc.get("text")
+            or ""
+        ).strip()
+        if not txt or txt == "..." or et <= st:
             continue
         raw_words = [
             re.sub(r"[^\w\s\u0600-\u06FF\?\!؟]", "", w).strip() or w.strip()
@@ -557,13 +566,13 @@ def render_v14_glassmorphic_master_reel(
             d2 = round(max(0.8, sc_dur - d1), 3)
             vsub1 = work_dir / f"v14_vsub1_{idx:02d}.mp4"
             vsub2 = work_dir / f"v14_vsub2_{idx:02d}.mp4"
-            vf1 = "setpts=1.08*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
-            vf2 = "setpts=1.08*PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.14:brightness=0.025:saturation=1.22:gamma=1.04,fps=30,format=yuv420p"
+            vf1 = "setpts=1.08*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p"
+            vf2 = "setpts=1.08*PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,fps=30,format=yuv420p"
             for sp, vd, vff in ((vsub1, d1, vf1), (vsub2, d2, vf2)):
                 subprocess.run([
                     FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
                     "-vf", vff, "-t", f"{vd:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an", str(sp)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
                 ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             vsub_list = work_dir / f"v14_vsub_list_{idx:02d}.txt"
             vsub_list.write_text(f"file '{vsub1.resolve()}'\nfile '{vsub2.resolve()}'\n", encoding="utf-8")
@@ -577,24 +586,30 @@ def render_v14_glassmorphic_master_reel(
                 f"setpts={pts_factor:.4f}*PTS,"
                 "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1080:1920,"
-                "cas=0.78,"
-                "unsharp=5:5:0.95:3:3:0.45,"
-                "eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,"
                 "fps=30,format=yuv420p"
             )
             subprocess.run([
                 FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
                 "-vf", vf, "-t", f"{sc_dur:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
                 str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-        dialogue = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
-        words = [w for w in dialogue.split() if w.strip()]
+        dialogue = (
+            sc.get("dialogue")
+            or sc.get("narration_part")
+            or sc.get("narration")
+            or sc.get("voiceover")
+            or sc.get("subtitle")
+            or sc.get("caption")
+            or sc.get("text")
+            or ""
+        ).strip()
+        words = [w for w in dialogue.split() if w.strip() and w.strip(".… ") != ""]
         speaker_label = ""  # منع كتابة اسم المتحدث في الترجمة نهائياً
 
         chunk_size = 4
-        chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)] or [["..."]]
+        chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)]
         total_words = max(1, len(words))
         word_timings = sc.get("word_timings") or []
 
@@ -1108,14 +1123,14 @@ def render_horizontal_documentary(
             sub1 = work_dir / f"v14_hsub1_{idx:02d}.mp4"
             sub2 = work_dir / f"v14_hsub2_{idx:02d}.mp4"
             sub3 = work_dir / f"v14_hsub3_{idx:02d}.mp4"
-            vf_s1 = "setpts=1.10*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
-            vf_s2 = "setpts=1.10*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.14:brightness=0.025:saturation=1.22:gamma=1.04,fps=30,format=yuv420p"
-            vf_s3 = "setpts=1.10*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
+            vf_s1 = "setpts=1.10*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,format=yuv420p"
+            vf_s2 = "setpts=1.10*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,fps=30,format=yuv420p"
+            vf_s3 = "setpts=1.10*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,fps=30,format=yuv420p"
             for sp, vd, vff in ((sub1, d1, vf_s1), (sub2, d2, vf_s2), (sub3, d3, vf_s3)):
                 subprocess.run([
                     FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
                     "-vf", vff, "-t", f"{vd:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an", str(sp)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
                 ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             sub_list = work_dir / f"v14_hsub_list_{idx:02d}.txt"
             sub_list.write_text(f"file '{sub1.resolve()}'\nfile '{sub2.resolve()}'\nfile '{sub3.resolve()}'\n", encoding="utf-8")
@@ -1129,22 +1144,28 @@ def render_horizontal_documentary(
                 f"setpts={pts_factor:.4f}*PTS,"
                 "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1920:1080,"
-                "cas=0.78,"
-                "unsharp=5:5:0.95:3:3:0.45,"
-                "eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,"
                 "fps=30,format=yuv420p"
             )
             subprocess.run([
                 FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
                 "-vf", vf, "-t", f"{sc_dur:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
                 str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-        dialogue = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
-        words = [w for w in dialogue.split() if w.strip()]
+        dialogue = (
+            sc.get("dialogue")
+            or sc.get("narration_part")
+            or sc.get("narration")
+            or sc.get("voiceover")
+            or sc.get("subtitle")
+            or sc.get("caption")
+            or sc.get("text")
+            or ""
+        ).strip()
+        words = [w for w in dialogue.split() if w.strip() and w.strip(".… ") != ""]
         chunk_size = 6
-        chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)] or [["..."]]
+        chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)]
         total_words = max(1, len(words))
         word_timings = sc.get("word_timings") or []
         if len(word_timings) != len(words):

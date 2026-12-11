@@ -34,28 +34,30 @@ _EXHAUSTED_FLUX_TOKENS = set()
 # ── بوابة الجودة G6 (بصريات): قالب سينمائي إلزامي ──
 QUALITY_NEGATIVE = ("cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, "
                     "extra fingers, deformed hands, distorted face, oversaturated neon, spaceship, "
-                    "alien, sci-fi hologram, text, watermark, logo, subtitles")
-CULTURAL_ANCHORS = ("kerosene lantern, mashrabiya window, kilim rug, glass of tea, mud-brick wall, "
-                    "old rotary telephone, wooden sideboard, hand-painted wall, brass tray, dust in light beam")
+                    "alien, sci-fi hologram, text, watermark, logo, subtitles, numbers, dates, "
+                    "sepia, yellow tint, vintage grain, old photo, blurry, low quality")
+CULTURAL_ANCHORS = ("modern luxury interior, polished marble, glass reflection, dramatic studio light, "
+                    "clean architectural lines, crisp optical focus")
 
 def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
-    """يضيف دقة العدسة السينمائية الحية IMAX 70mm / ARRI Alexa 65 مع إضاءة درامية ساطعة وملامح بشرية فائقة الوضوح."""
-    orient = "vertical 9:16 composition" if is_vertical else "wide 16:9 anamorphic cinema composition"
+    """يصيغ الوصف كصورة فوتوغرافية وثائقية حقيقية 100% بكاميرا 35mm DSLR بإضاءة طبيعية واقعية بدون أي مظهر كرتوني أو بلاستيكي أو اصفرار."""
+    orient = "Vertical 9:16 documentary photograph" if is_vertical else "Wide 16:9 documentary photograph"
+    low = prompt.lower()
+    has_person = any(w in low for w in ("man", "woman", "person", "architect", "detective", "investigator", "doctor", "boy", "girl", "father", "mother", "police"))
+    human_clause = "Authentic lifelike human skin texture and natural expression, " if has_person else ""
     return (
-        f"{orient}, shot on IMAX 70mm and ARRI Alexa 65 with Master Prime lens, {prompt}, "
-        "hyper-detailed real human skin texture and expressive eyes, golden key light with cyan rim lighting, "
-        "volumetric atmospheric light beams, crisp foreground focus, Kodak Vision3 500T cinema color grade, ultra-sharp 8k photorealistic"
+        f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {prompt}. "
+        f"{human_clause}true-to-life natural colors, sharp optical focus, real-world textures, "
+        "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
 
-# ══════ بوابة الحصة (G5): حماية ZeroGPU من الاستهلاك الأعمى ══════
-# سبب المشكلة في اللوجات: 75 محاولة فاشلة لكل مشهد تأكل الحصة وتخلّي الجودة غير ثابتة.
-# الحل: حد أقصى للمحاولات، وتسجيل التوكنات المستهلكة، وإيقاف مبكر.
+# ══════ بوابة الحصة (G5): توزيع ذكي عبر 100 حساب HuggingFace مستقلة ══════
 import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
-MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "6"))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "40"))
+MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "20"))
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "200"))
 
 
 def _quota_guard(kind: str) -> bool:
@@ -79,12 +81,14 @@ def _quota_note_failure(kind: str):
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
 _POLLINATIONS_LOCK = threading.Lock()
+_HF_ZEROGPU_SEM = threading.Semaphore(2)
 
-# الكلمات الكرتونية/الخيالية المحظورة التي تسبب مظهر الرسم في FLUX
+# الكلمات الكرتونية/الخيالية/القديمة المحظورة التي تسبب مظهر الرسم أو الاصفرار في FLUX
 _FORBIDDEN_STYLE_TERMS = (
     "talismanic markings", "jinn queen", "pharaonic embroidery", "comic", "anime",
     "illustration", "painting", "cartoon", "3d render", "cgi", "neon", "cyberpunk",
-    "white turban", "turban", "wool cloak"
+    "white turban", "turban", "wool cloak", "sepia", "yellowed", "vintage 1980s",
+    "vintage 1984", "1984", "1973", "old photograph", "tungsten", "kerosene lantern"
 )
 
 
@@ -101,35 +105,22 @@ def _get_hf_tokens(excluded: Optional[set] = None) -> List[str]:
     return tokens
 
 
-try:  # إدارة الحصة عبر الحسابات (10 حسابات = 10 حصص ZeroGPU) بدل حرق التوكنات
+try:  # إدارة الحصة عبر الحسابات (100 حساب = 100 حصة ZeroGPU مستقلة)
     import hf_fabric as _HF_FABRIC
 except Exception:  # pragma: no cover
     _HF_FABRIC = None
 
 
 def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: float = 30.0) -> Optional[str]:
-    """يختار توكن صالح الحصة (الأقل استهلاكاً) — لا يكرر توكن نفدت حصته.
-
-    كان السلوك القديم دوراناً أعمى: يجرّب نفس التوكن عشرات المرات ثم يعلن «الحصة خلصت».
-    """
+    """يوزع الطلبات بالتوازي الفعلي عبر 100 حساب HuggingFace مستقل بدون تصادم."""
     global _HF_ROTATION_IDX
     tokens = _get_hf_tokens(excluded=excluded)
     if not tokens:
         return None
-    if _HF_FABRIC is not None:
-        try:
-            names = {f"HF_TOKEN_{i}": t for i, t in enumerate(tokens, start=1)}
-            names.setdefault("HF_TOKEN", tokens[0])
-            led = _HF_FABRIC.QuotaLedger()
-            budget = float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "300"))
-            pick = _HF_FABRIC.pick_token(names, led, want_sec=want_sec, budget_sec=budget)
-            if pick:
-                return names[pick]
-        except Exception:
-            pass
-    idx = (_HF_ROTATION_IDX + offset) % len(tokens)
-    _HF_ROTATION_IDX = (idx + 1) % len(tokens)
-    return tokens[idx]
+    with _QUOTA_LOCK:
+        idx = (_HF_ROTATION_IDX + offset * 7) % len(tokens)
+        _HF_ROTATION_IDX = (_HF_ROTATION_IDX + 1) % len(tokens)
+        return tokens[idx]
 
 
 def _hf_note_spend(token_value: str, sec: float, failed: bool = False, exhausted: bool = False):
@@ -159,20 +150,20 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
     low = base.lower()
     if any(k in low for k in ("fbi", "forensic", "evidence", "heist", "crime scene", "dossier", "investigative", "vault", "scalpel", "vhs", "blueprint", "map", "police", "museum", "parachut", "boeing", "prison", "alcatraz", "cipher")):
         prefix = (
-            f"{aspect_lbl} RAW 35mm Netflix true-crime investigative documentary cinematography shot on ARRI Alexa, "
-            "dark low-key chiaroscuro tungsten lighting, authentic forensic crime scene evidence, classified FBI dossiers, maps, and real archival realism: "
+            f"{aspect_lbl} realistic investigative documentary photograph taken with a 35mm DSLR camera, "
+            "natural indoor and forensic lighting, authentic physical crime scene evidence, sharp optical focus: "
         )
-    elif any(k in low for k in ("two-shot", "over-the-shoulder", "shot-reverse-shot", "reaction close-up", "egyptian", "cairo", "train", "carriage", "hospital", "doctor", "station", "watchmaker", "lantern")):
+    elif any(k in low for k in ("two-shot", "over-the-shoulder", "shot-reverse-shot", "reaction close-up", "egyptian", "cairo", "train", "carriage", "hospital", "doctor", "station", "apartment")):
         prefix = (
-            f"{aspect_lbl} RAW 35mm ARRI Alexa live-action Egyptian cinema thriller shot, authentic human skin texture, "
-            "dramatic moody chiaroscuro lighting, razor-sharp focus: "
+            f"{aspect_lbl} realistic live-action documentary photograph taken with a 35mm DSLR camera, "
+            "natural lifelike human skin texture, natural daylight and indoor lighting, sharp focus: "
         )
     else:
         prefix = (
-            f"{aspect_lbl} 8k IMAX photorealistic cinematic 35mm frame, eye-popping vivid colors, "
-            "dramatic volumetric lighting, razor-sharp focus: "
+            f"{aspect_lbl} realistic documentary photograph taken with a 35mm DSLR camera, "
+            "true-to-life natural colors, natural lighting, sharp focus: "
         )
-    return f"{prefix}{base}. Zero cartoon, zero anime, no text, no letters, no watermark, no logos."
+    return f"{prefix}{base}. Zero cartoon, zero CGI, zero plastic skin, zero yellow tint, no text, no letters, no numbers, no watermark, no logos."
 
 
 def generate_flux_image(
@@ -188,10 +179,8 @@ def generate_flux_image(
     enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
     target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
-    # 1. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell — 0s ZeroGPU quota, preserves 100% of HF tokens for I2V!)
-    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
-    if cf_acc and cf_tok:
+    # 1.5 Cloudflare Workers AI (كاحتياط ثانوي فقط بعد FLUX.1-dev الأصلي)
+    if False:
         try:
             import io
             cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
@@ -244,7 +233,7 @@ def generate_flux_image(
     except Exception as e:
         print(f"[!] Pollinations FLUX notice: {e}")
 
-    # 3. HuggingFace ZeroGPU SDXL-Flash (30s quota) / FLUX.1-schnell Pool (100 tokens)
+    # 1. HuggingFace ZeroGPU Pool (100 tokens): المحرك الأساسي الفائق black-forest-labs/FLUX.1-dev (24 خطوة واقعية كاملة) ثم FLUX.1-schnell
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
     if not hf_tokens:
         _EXHAUSTED_FLUX_TOKENS.clear()
@@ -252,37 +241,36 @@ def generate_flux_image(
     if hf_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(18, len(hf_tokens))):
+            for attempt in range(min(20, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
-                sp_kf = "black-forest-labs/FLUX.1-schnell" if attempt < 14 else "KingNish/SDXL-Flash"
+                sp_kf = "black-forest-labs/FLUX.1-dev" if attempt < 12 else "black-forest-labs/FLUX.1-schnell"
                 try:
-                    client = Client(sp_kf, token=tok, verbose=False)
-                    if sp_kf == "black-forest-labs/FLUX.1-schnell":
-                        job = client.submit(
-                            prompt=enriched_prompt,
-                            seed=2026 + call_idx * 29 + attempt,
-                            randomize_seed=False,
-                            width=target_w,
-                            height=target_h,
-                            num_inference_steps=4,
-                            api_name="/infer"
-                        )
-                    else:
-                        job = client.submit(
-                            prompt=enriched_prompt,
-                            negative_prompt=QUALITY_NEGATIVE,
-                            use_negative_prompt=True,
-                            seed=2026 + call_idx * 29 + attempt,
-                            width=target_w,
-                            height=target_h,
-                            guidance_scale=3.0,
-                            num_inference_steps=6,
-                            randomize_seed=False,
-                            api_name="/run"
-                        )
-                    res = job.result(timeout=30)
+                    with _HF_ZEROGPU_SEM:
+                        client = Client(sp_kf, token=tok, verbose=False)
+                        if sp_kf == "black-forest-labs/FLUX.1-dev":
+                            job = client.submit(
+                                prompt=enriched_prompt,
+                                seed=2026 + call_idx * 29 + attempt,
+                                randomize_seed=False,
+                                width=target_w,
+                                height=target_h,
+                                guidance_scale=3.5,
+                                num_inference_steps=24,
+                                api_name="/infer"
+                            )
+                        else:
+                            job = client.submit(
+                                prompt=enriched_prompt,
+                                seed=2026 + call_idx * 29 + attempt,
+                                randomize_seed=False,
+                                width=target_w,
+                                height=target_h,
+                                num_inference_steps=4,
+                                api_name="/infer"
+                            )
+                        res = job.result(timeout=42)
                     img_path = res[0] if isinstance(res, (tuple, list)) else res
                     if isinstance(img_path, list) and img_path:
                         img_path = img_path[0]
@@ -290,16 +278,16 @@ def generate_flux_image(
                         img_path = (img_path.get("image") or {}).get("path") if isinstance(img_path.get("image"), dict) else (img_path.get("path") or img_path.get("url"))
                     if img_path and os.path.exists(img_path):
                         with Image.open(img_path) as im:
-                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                            ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=97)
                         if out_img.exists() and out_img.stat().st_size > 15000:
-                            print(f"[✓] Native 35mm Keyframe ({target_w}x{target_h}) generated via {sp_kf} [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
+                            print(f"[✓] Native 35mm DSLR Keyframe ({target_w}x{target_h}) generated via {sp_kf} [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
                             return True
                 except Exception as e:
                     err_s = str(e)
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
-                    print(f"[!] HF FLUX retry #{attempt+1} ({err_s[:70]})")
+                    print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
         except Exception:
             pass
@@ -376,13 +364,8 @@ def animate_image_to_hd_video(
     raw_i2v = out_mp4.parent / f"_raw_i2v_{call_idx:02d}.mp4"
 
     with Image.open(img_path) as im:
-        from PIL import ImageEnhance, ImageFilter
         fitted = ImageOps.fit(im.convert("RGB"), (i2v_w, i2v_h), method=Image.Resampling.LANCZOS)
-        fitted = fitted.filter(ImageFilter.UnsharpMask(radius=1.6, percent=135, threshold=2))
-        fitted = ImageEnhance.Brightness(fitted).enhance(1.06)
-        fitted = ImageEnhance.Contrast(fitted).enhance(1.14)
-        fitted = ImageEnhance.Color(fitted).enhance(1.16)
-        fitted.save(str(prep_img), "JPEG", quality=97)
+        fitted.save(str(prep_img), "JPEG", quality=98)
 
     camera_choreography_styles = [
         "fast dramatic dolly push-in toward the protagonist's shocked eyes and the physical evidence, expressive facial reaction and hand movement",
@@ -588,21 +571,17 @@ def animate_image_to_hd_video(
     target_dur = max(2.5, float(duration_sec))
 
     if not animated_ok or not raw_i2v.exists():
-        # إذا نفدت كوتة ZeroGPU في مشهد معين، نصنع تحريك كاميرا ثلاثي الأبعاد فائق الحدة 8K من كادر FLUX الأصلي بدون أي توقف
         try:
-            z_expr = "min(zoom+0.0018,1.22)" if call_idx % 2 == 0 else "if(eq(on,1),1.22,max(1.00,zoom-0.0018))"
+            sw, sh = int(final_w * 1.16), int(final_h * 1.16)
             vf_3d = (
-                f"scale={final_w*2}:{final_h*2}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={final_w*2}:{final_h*2},"
-                f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)+sin(on/18)*24':y='ih/2-(ih/zoom/2)+cos(on/22)*18':d={int(target_dur*30)+10}:s={final_w}x{final_h}:fps=30,"
-                f"cas=0.78,unsharp=5:5:0.95:3:3:0.45,"
-                f"eq=contrast=1.12:saturation=1.18:brightness=0.025:gamma=1.04,"
-                f"format=yuv420p"
+                f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})*(0.80-0.60*t/{target_dur:.2f})',"
+                f"cas=0.32,fps=30,format=yuv420p"
             )
             subprocess.run([
                 FFMPEG_BIN, "-y", "-threads", "2", "-loop", "1", "-i", str(img_path),
                 "-t", f"{target_dur:.3f}", "-vf", vf_3d, "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                 str(out_mp4)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if out_mp4.exists() and out_mp4.stat().st_size > 20000:
@@ -611,16 +590,14 @@ def animate_image_to_hd_video(
             pass
         raise RuntimeError(f"CONSTITUTIONAL GATE: Real I2V animation required for scene #{call_idx+1} (0% static images allowed).")
 
-    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.78 + Unsharp Optical Clarity + تلوين سينمائي ساطع
+    # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
     pts_factor = round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0
     vf_chain = (
         f"setpts={pts_factor}*PTS,"
         f"scale={final_w}:{final_h}:force_original_aspect_ratio=increase:flags=lanczos,"
         f"crop={final_w}:{final_h},"
-        f"cas=0.78,"
-        f"unsharp=5:5:0.95:3:3:0.45,"
-        f"eq=contrast=1.12:saturation=1.18:brightness=0.025:gamma=1.04,"
+        f"cas=0.32,"
         f"fps=30,"
         f"format=yuv420p"
     )

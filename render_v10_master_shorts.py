@@ -150,6 +150,11 @@ def build_karaoke_png(
         draw.text((sx1 + 20, sy1 + 7), shaped_spk, font=spk_font, fill=accent_rgba)
 
     # 3. Karaoke Word-by-Word RTL Subtitle Box at y=1410
+    clean_words = [str(w).strip() for w in words if str(w).strip() and str(w).strip(".… ") != ""]
+    if not clean_words:
+        img.save(out_png, "PNG")
+        return
+    words = clean_words
     shaped_words = [shape_ar(w) for w in words]
     space_w = 20
     pad_x, pad_y = 38, 24
