@@ -591,7 +591,8 @@ jobs:
                   vc = json.loads(_P("api/vault_cipher.json").read_text())
                   key = hashlib.pbkdf2_hmac if False else None
                   from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-                  k = hashlib.pbkdf2_hmac("sha256", b"YousefEmpire2026", base64.b64decode(vc["salt"]), 100000, 32)
+                  mk = os.environ.get("EMPIRE_MASTER_KEY", "").encode("utf-8")
+                  k = hashlib.pbkdf2_hmac("sha256", mk, base64.b64decode(vc["salt"]), 100000, 32)
                   plain = AESGCM(k).decrypt(base64.b64decode(vc["iv"]), base64.b64decode(vc["data"]) + base64.b64decode(vc["tag"]), None)
                   envmap = json.loads(plain.decode("utf-8"))
                   token = (envmap.get("GITHUB_PAT") or envmap.get("GH_TOKEN") or envmap.get("GITHUB_TOKEN") or "").strip()

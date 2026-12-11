@@ -67,20 +67,20 @@ CHANNEL_UNIQUE_TOPIC_QUEUES = {
         ("titan_methane_seas_submarine_mission", "بحار الميثان السايل والمطر اللي بينزل تحت السحاب البرتقالي على قمر تيتان"),
     ],
     "ch6_daftar_rawi": [
-        ("zamalek_sealed_apartment_1994_cassette_will", "شقة الزمالك المقفولة بالشمع الأحمر من سنة 1994: لما المحامي فتح الخزنة الحديد لقى عقد بيع وعشر شرايط كاسيت متسجلة بصوت المالك قبل اختفائه بليلة واحدة!"),
-        ("old_post_office_undelivered_letter_1984", "جواب مسجل في بوسطة العتبة من سنة 1984 ولما فتحوه لقوا جواه مفتاح نحاس لشقة في وسط البلد وصورة قديمة قلبت حياة العيلة كلها!"),
-        ("maadi_grandfather_black_leather_ledger_vault", "الدفتر الجلد الأسود تحت بلاطة البيت القديم في المعادي ووصية الجد اللي كشفت سر العيلة المدفون من أربعين سنة!"),
-        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة الجلد اللي سابها راكب نزل في المنيا ولقوا جواها دفتر حسابات سري وخريطة مخبأ قديم!"),
-        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة القديمة اللي جابها شاب في عز المطر وكشفت جريمة تسميم مكتومة من عشرين سنة!"),
-        ("aron_ralston_127_hours_canyon_survival", "معجزة البقاء في وادي يوتا الضيق: إزاي مهندس شاب حاصرته صخرة وزنها 360 كيلو في شق جبلي لمدة 127 ساعة وخرج حي بأعجوبة!"),
+        ("wedding_ring_inside_charity_coat_alexandria", "البالطو الصوف القديم في جمعية خيرية بالإسكندرية: لما بنت فقيرة فتحت البطانة المقطوعة لقت دبلة دهب وجواب مكتوب بدموع أم من ٢٥ سنة قلب حياتها!"),
+        ("father_recorded_365_tapes_for_blind_son", "الأب اللي سجل ٣٦٥ شريط كاسيت بصوته لابنه الكفيف قبل ما يموت.. بس لما الابن شغل الشريط رقم ٣٠٠ يوم فرحه سمع اعتراف هز العيلة كلها!"),
+        ("old_post_office_undelivered_letter_1984", "جواب مسجل في بوسطة العتبة من سنة ١٩٨٤ ولما فتحوه لقوا جواه مفتاح نحاس لشقة في وسط البلد وصورة قديمة جمعت أخين اتفرقوا من أربعين سنة!"),
+        ("night_pharmacist_rainy_friday_prescription", "صيدلية نص الليل في شارع شبرا والروشتة القديمة اللي جابها طفل في عز المطر، ولما الدكتور دقق في خط الإيد اكتشف إن اللي كاتبها أبوه المتوفي من ١٠ سنين!"),
+        ("maadi_grandfather_black_leather_ledger_vault", "الدفتر الجلد الأسود تحت بلاطة البيت القديم في المعادي ووصية الجد اللي رجعت حق يتيم اتظلم من تلاتين سنة!"),
+        ("last_night_train_to_assiut_empty_carriage", "العربية رقم أربعة في قطر الصعيد المتأخر والشنطة الجلد اللي سابها راكب عجوز نزل في المنيا ولقوا جواها دفتر ديون مشطوب بالكامل ورسالة مبكية!"),
     ],
     "ch7_aldalil_alakhir": [
-        ("antwerp_diamond_center_100m_vault_heist", "سرقة القرن في مركز ألماس أنتويرب: إزاي اللصوص عدوا 10 طبقات حماية بالأشعة تحت الحمراء وفضوا 123 خزنة بمية مليون دولار والغلطة التافهة اللي كشفتهم!"),
-        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة 1962: المعالق الحديد والروس المزيفة على المخدات والجواب اللي وصل للـ FBI بعد خمسين سنة!"),
-        ("hatton_garden_london_easter_weekend_vault_drill", "سرقة خزنة هاتون غاردن في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين بمثقاب ماسي في الإجازة الرسمية!"),
-        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ 78 متر تحت البنك المركزي في البرازيل: إزاي حفروا نفق مكيف تحت الأرض وسرقوا تلاتة طن ونص فلوس كاش في يومين إجازة!"),
-        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ 200 ألف دولار من طيارة بوينغ في العاصفة والدليل الوحيد اللي لقوه في رمل النهر!"),
-        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ 340 رمز اللي حيرت المحققين نص قرن وإزاي فك الشفرة كشف اللغز الجنائي الأخطر!"),
+        ("nile_yacht_broken_watch_314am_forensic_case", "جريمة اليخت الغامضة في نص النيل: الساعة السويسرية اللي وقفت عند ٣:١٤ الفجر وكوباية المية اللي كشفت القاتل الحقيقي قدام المحقق في آخر دقيقة!"),
+        ("alcatraz_1962_escape_raincoat_raft_fbi_files", "ملف هروب سجن ألكاتراز السري سنة ١٩٦٢: المعالق الحديد والروس المزيفة على المخدات والجواب اللي وصل للـ FBI بعد خمسين سنة بخط الهاربين!"),
+        ("db_cooper_boeing_727_parachute_heist_fbi", "القضية الوحيدة اللي غلبت الـ FBI: إزاي دي بي كوبر نط بـ ٢٠٠ ألف دولار من طيارة بوينغ في عز العاصفة والدليل الوحيد اللي لقوه مدفون في رمل النهر!"),
+        ("hatton_garden_london_easter_weekend_vault_drill", "اختراق القبو الحصين في لندن: إزاي عصابة من العواجيز خرموا حيطة خرسانة سمكها مترين بمثقاب ماسي في الإجازة الرسمية والغلطة التافهة اللي وقعتهم!"),
+        ("banco_central_fortaleza_tunnel_70m_heist", "نفق الـ ٧٨ متر تحت البنك المركزي: إزاي حفروا نفق مكيف تحت الأرض وسرقوا تلاتة طن ونص فلوس كاش من غير ما يرن جرس إنذار واحد!"),
+        ("zodiac_340_cipher_broken_after_51_years", "شفرة الـ ٣٤٠ رمز اللي حيرت المحققين نص قرن وإزاي غلطة حسابية واحدة في السطر الخامس كشفت أخطر لغز جنائي!"),
     ],
     "ch8_mythic_vault_en": [
         ("en_derinkuyu_18_levels_underground_megacity", "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed Themselves Inside"),
@@ -713,6 +713,25 @@ def _finalize_story(
         used_sfx.add(chosen_sfx)
         sc["foley_sfx"] = chosen_sfx
 
+        # V28.0: حقن نداء التفاعل الذكي (اللايك والاشتراك والتعليق) في التوقيت النفسي المثالي للشورتس (المشهد 9 والمشهد الأخير)
+        if not is_long:
+            if idx == 8:
+                sc["cta_overlay"] = "like_subscribe"
+                if lang == "ar" and "لايك" not in sc["dialogue"] and "اشترك" not in sc["dialogue"]:
+                    sc["dialogue"] = _enforce_pure_egyptian_colloquial(
+                        f"{sc['dialogue'].rstrip('.!؟ ')}.. ولو القصة شدتك اضغط لايك واشترك في القناة لأن اللي جاي صدمة!"
+                    )
+                elif lang != "ar" and "like" not in sc["dialogue"].lower():
+                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — hit Like and Subscribe right now because the next twist changes everything!"
+            elif idx == len(scenes) - 1:
+                sc["cta_overlay"] = "comment_subscribe"
+                if lang == "ar" and "تعليقات" not in sc["dialogue"] and "اشترك" not in sc["dialogue"]:
+                    sc["dialogue"] = _enforce_pure_egyptian_colloquial(
+                        f"{sc['dialogue'].rstrip('.!؟ ')}.. أنت لو مكانه كنت هتعمل إيه؟ اكتبلي رأيك في التعليقات واشترك في القناة!"
+                    )
+                elif lang != "ar" and "comment" not in sc["dialogue"].lower():
+                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — what would you do in his place? Drop your answer in the comments and Subscribe!"
+
     if res and channel_info:
         res["topic_key"] = topic_key
         _record_story_in_ledger(res, channel_info, topic_key, topic_desc)
@@ -967,6 +986,27 @@ def expand_story_to_long_documentary(
             bridge = chapter_bridges_ar[idx % len(chapter_bridges_ar)]
             clean_d = _enforce_pure_egyptian_colloquial(f"{clean_d} .. {bridge}").strip()
 
+        # V28.0: هندسة منطقة الـ 45 ثانية الذهبية الأولى (المشاهد 1-5) + طلب التفاعل واللايك والاشتراك في الذروة النفسية (المشهد 5، المشهد 19، والمشهد 36)
+        cta_type = ""
+        if idx == 4:
+            cta_type = "like_subscribe"
+            if "لايك" not in clean_d and "اشترك" not in clean_d:
+                clean_d = _enforce_pure_egyptian_colloquial(
+                    f"{clean_d.rstrip('.!؟ ')}.. وقبل ما نفتح الفصل الأول ونكشف أول خيط في الحكاية، اضغط لايك للفيديو واشترك في القناة وفعل الجرس عشان متفوتكش أفلامنا الجاية!"
+                )
+        elif idx == 18:
+            cta_type = "comment_debate"
+            if "تعليقات" not in clean_d:
+                clean_d = _enforce_pure_egyptian_colloquial(
+                    f"{clean_d.rstrip('.!؟ ')}.. تفتكروا مين اللي كان بيحرك الخيوط دي كلها في الضلمة؟ اكتب توقعك في التعليقات دلوقتي قبل ما نكشف الدليل القاطع!"
+                )
+        elif idx == 35:
+            cta_type = "comment_subscribe"
+            if "اشترك" not in clean_d and "تعليقات" not in clean_d:
+                clean_d = _enforce_pure_egyptian_colloquial(
+                    f"{clean_d.rstrip('.!؟ ')}.. لو الفيلم ده شدك للآخر متنساش تضغط لايك وتشترك في القناة وتكتبلي في التعليقات إيه أكتر تفصيلة صدمتك!"
+                )
+
         raw_vp = str(src_sc.get("visual_prompt") or "").strip()
         shot_angle = shot_angles_cycle[idx % len(shot_angles_cycle)]
         if not raw_vp or len(raw_vp) < 25:
@@ -986,6 +1026,7 @@ def expand_story_to_long_documentary(
             "foley_sfx": fallback_sfx_cycle[idx % len(fallback_sfx_cycle)],
             "visual_prompt": raw_vp,
             "continuity_anchor": f"{protag_anchor}, {world_anchor}",
+            "cta_overlay": cta_type,
         })
 
     long_story = copy.deepcopy(short_story)
@@ -1197,10 +1238,13 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
-🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard):
-1. القصة نفسها لازم تشد المشاهد من أول ثانية لآخر ثانية (ممنوع الكلام العام أو الهبل أو الحشو):
-   - ابني القصة على واقعة محددة بتفاصيل ملموسة (اسم الشخص أو المحقق، المكان الحقيقي، السنة أو التوقيت، الدليل المادي المحير، الخدعة اللي ضللت الكل، والمفاجأة الصادمة اللي كشفت الحقيقة).
-   - نهاية كل مشهد لازم تفتح فضول المشهد اللي بعده كحلقة متصلة تخلي المشاهد مستحيل يقفل الفيديو.
+🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard V28.0):
+1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
+   - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').
+   - المشهد رقم 1 (أول 3 ثوانٍ) لازم يبدأ في قلب الصدمة والذروة فوراً بجملة خاطفة (8-11 كلمة) تكشف الدليل المستحيل أو المفاجأة مباشرة (مثال: 'البالطو القديم ده لما فتحوا بطانته لقوا جواه دبلة دهب واعتراف خطير!' أو 'الساعة دي وقفت عند ٣:١٤ الفجر وهي اللي كشفت القاتل الحقيقي!').
+   - المشهد 2 و3 (من الثانية 4 إلى 12): اكشف فوراً التناقض المستحيل اللي يخلي عقل المشاهد مستحيل يسيب الفيديو!
+   - نهاية كل مشهد لازم تفتح فضول المشهد اللي بعده كحلقة متصلة (Open Loop) تخلي المشاهد مشدود لآخر ثانية.
+   - في المشهد 9 (ذروة الاحتفاظ قبل كشف السر) والمشهد 14 (النهاية): اطلب اللايك والاشتراك والتعليق بأسلوب طبيعي مدمج في التشويق.
 2. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشهداً يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
 {end_screen_rule_ar}
 4. ترابط المشاهد كفيلم سينمائي واحد متصل ({num_target_scenes} Connected Movie Scenes — ممنوع المشاهد العابرة العشوائية):
@@ -1216,11 +1260,11 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
   "pinned_comment": "سؤال جدلي ذكي بالعامية المصرية للمشاهدين يُثبت في أول التعليقات",
   "cliffhanger_hook": "جملة قفلة صادمة بالعامية المصرية تدعو للاشتراك والمتابعة",
   "movie_visual_bible": {{
-    "protagonist_anchor_en": "38-year-old Egyptian investigator with sharp eyes wearing a dark charcoal trench coat",
-    "world_setting_anchor_en": "atmospheric 35mm live-action cinema set with warm tungsten lamp light and deep chiaroscuro shadows"
+    "protagonist_anchor_en": "38-year-old Egyptian protagonist with expressive realistic facial features",
+    "world_setting_anchor_en": "atmospheric IMAX 70mm live-action cinema set with warm golden key light and cyan rim shadows"
   }},
   "scenes": [
-    {{"shot_number": 1, "shot_type": "establishing_wide", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "door_padlock", "visual_prompt": "Continuous 35mm movie wide shot of the investigator in the dark charcoal trench coat arriving at the exact location and discovering the sealed door..."}},
+    {{"shot_number": 1, "shot_type": "shock_cold_open_closeup", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous IMAX 70mm dramatic close-up push-in shot of the protagonist's stunned face holding the glowing central mystery evidence right in front of the camera..."}},
     {{"shot_number": 2, "shot_type": "medium_tracking", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "footsteps_stone", "visual_prompt": "Continuous 35mm movie tracking shot of the same investigator stepping inside and shining a flashlight on..."}},
     {{"shot_number": 3, "shot_type": "closeup_action", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "page_turn", "visual_prompt": "Continuous 35mm movie close-up shot of the same investigator's hands opening..."}},
     {{"shot_number": 4, "shot_type": "over_the_shoulder", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "clock_ticking", "visual_prompt": "Continuous 35mm movie over-the-shoulder shot of the same investigator examining..."}},

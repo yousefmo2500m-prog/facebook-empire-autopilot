@@ -452,6 +452,62 @@ def build_cinema_audio_mix(
 
 
 
+def _build_interactive_cta_badge_png(
+    cta_mode: str,
+    is_vertical: bool,
+    is_ar: bool,
+    accent_rgba: tuple,
+    out_png: str,
+) -> None:
+    """بناء شارة تفاعل سينمائية أنيقة (لايك + اشتراك + تعليق) في ذروة الاحتفاظ بدون أي إيموجي مكسور."""
+    from PIL import Image, ImageDraw
+    from render_v10_master_shorts import get_font, shape_ar
+
+    w_canvas, h_canvas = (1080, 1920) if is_vertical else (1920, 1080)
+    img = Image.new("RGBA", (w_canvas, h_canvas), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    if is_ar:
+        if cta_mode == "like_subscribe":
+            txt_raw = "لو القصة شدتك.. اضغط لايك واشترك في القناة الآن!"
+        elif cta_mode == "comment_debate":
+            txt_raw = "تفتكر مين الفاعل؟ اكتب توقعك في التعليقات دلوقتي!"
+        else:
+            txt_raw = "لايك للفيديو + اشترك في القناة واكتب رأيك في التعليقات!"
+    else:
+        if cta_mode == "like_subscribe":
+            txt_raw = "ENJOYING THIS MYSTERY? HIT LIKE & SUBSCRIBE NOW!"
+        elif cta_mode == "comment_debate":
+            txt_raw = "WHO DO YOU THINK DID IT? DROP YOUR THEORY BELOW!"
+        else:
+            txt_raw = "HIT LIKE + SUBSCRIBE & SHARE YOUR THOUGHTS IN COMMENTS!"
+
+    f_cta = get_font(34 if is_vertical else 30)
+    shaped = shape_ar(txt_raw) if is_ar else txt_raw
+    tb = draw.textbbox((0, 0), shaped, font=f_cta, stroke_width=3)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+
+    pad_x, pad_y = 36, 16
+    bw = min(w_canvas - 80, tw + pad_x * 2)
+    bh = th + pad_y * 2
+    bx1 = (w_canvas - bw) // 2
+    bx2 = bx1 + bw
+    by1 = 195 if is_vertical else 118
+    by2 = by1 + bh
+
+    draw.rounded_rectangle(
+        [bx1, by1, bx2, by2],
+        radius=22,
+        fill=(185, 16, 28, 232),
+        outline=accent_rgba,
+        width=4,
+    )
+    tx = (w_canvas - tw) // 2 - tb[0]
+    ty = by1 + pad_y - tb[1]
+    draw.text((tx, ty), shaped, font=f_cta, fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    img.save(out_png, "PNG")
+
+
 def render_v14_glassmorphic_master_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -495,21 +551,43 @@ def render_v14_glassmorphic_master_reel(
         raw_vp = Path(video_clips[idx]) if idx < len(video_clips) else Path(video_clips[-1])
         base_clip = work_dir / f"v14_base_clip_{idx:02d}.mp4"
         raw_v_dur = max(1.0, get_audio_duration(raw_vp))
-        pts_factor = sc_dur / raw_v_dur
-        vf = (
-            f"setpts={pts_factor:.4f}*PTS,"
-            "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
-            "crop=1080:1920,"
-            "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
-            "unsharp=5:5:0.85:5:5:0.0,"
-            "fps=30,format=yuv420p"
-        )
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
-            "-vf", vf, "-t", f"{sc_dur:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-            str(base_clip)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # V28.0: إذا كان المشهد أطول من الكادر المتحرك الخام، نعمل تقطيع كاميرا سينمائي مزدوج (Wide -> Close-Up) بسرعة طبيعية 100% لمنع أي بطء Slow-Motion
+        if sc_dur > raw_v_dur * 1.25:
+            d1 = round(sc_dur * 0.52, 3)
+            d2 = round(max(0.8, sc_dur - d1), 3)
+            vsub1 = work_dir / f"v14_vsub1_{idx:02d}.mp4"
+            vsub2 = work_dir / f"v14_vsub2_{idx:02d}.mp4"
+            vf1 = "setpts=1.08*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
+            vf2 = "setpts=1.08*PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.14:brightness=0.025:saturation=1.22:gamma=1.04,fps=30,format=yuv420p"
+            for sp, vd, vff in ((vsub1, d1, vf1), (vsub2, d2, vf2)):
+                subprocess.run([
+                    FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
+                    "-vf", vff, "-t", f"{vd:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an", str(sp)
+                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            vsub_list = work_dir / f"v14_vsub_list_{idx:02d}.txt"
+            vsub_list.write_text(f"file '{vsub1.resolve()}'\nfile '{vsub2.resolve()}'\n", encoding="utf-8")
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(vsub_list),
+                "-c", "copy", str(base_clip)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            pts_factor = sc_dur / raw_v_dur
+            vf = (
+                f"setpts={pts_factor:.4f}*PTS,"
+                "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+                "crop=1080:1920,"
+                "cas=0.78,"
+                "unsharp=5:5:0.95:3:3:0.45,"
+                "eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,"
+                "fps=30,format=yuv420p"
+            )
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
+                "-vf", vf, "-t", f"{sc_dur:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an",
+                str(base_clip)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         dialogue = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
         words = [w for w in dialogue.split() if w.strip()]
@@ -590,6 +668,21 @@ def render_v14_glassmorphic_master_reel(
             except Exception as cov_e:
                 print(f"[!] Standalone vertical poster cover notice: {cov_e}")
 
+        # V28.0: إظهار شارة التفاعل البصرية (لايك + اشتراك + تعليق) في التوقيت النفسي المثالي (المشهد 9 والمشهد الأخير)
+        cta_mode = str(sc.get("cta_overlay") or ("like_subscribe" if idx == 8 else ("comment_subscribe" if idx == num_scenes - 1 else ""))).strip()
+        if cta_mode:
+            cta_png = ov_dir / f"cta_v_{idx:02d}.png"
+            _build_interactive_cta_badge_png(cta_mode, True, is_ar_video, accent, str(cta_png))
+            inputs.extend(["-i", str(cta_png)])
+            next_v = f"v{ov_counter}"
+            c_start = max(0.15, sc_dur * 0.20)
+            c_end = max(c_start + 1.5, sc_dur - 0.10)
+            filter_steps.append(
+                f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{c_start:.3f},{c_end:.3f})'[{next_v}]"
+            )
+            last_v = next_v
+            ov_counter += 1
+
         sc_subbed = work_dir / f"v14_subbed_{idx:02d}.mp4"
         cmd = (
             [FFMPEG_BIN, "-y", "-threads", "4"]
@@ -599,8 +692,8 @@ def render_v14_glassmorphic_master_reel(
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-                "-maxrate", "2500k", "-bufsize", "5000k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                "-maxrate", "10000k", "-bufsize", "20000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]
@@ -1007,7 +1100,7 @@ def render_horizontal_documentary(
         base_clip = work_dir / f"v14_hbase_{idx:02d}.mp4"
         raw_v_dur = max(1.0, get_audio_duration(raw_vp))
 
-        # إذا كان المشهد طويلاً (مثلاً 13-16 ثانية في الفيلم الطويل)، نطبق تقطيعاً سينمائياً متعدد الزوايا (Wide -> Close-Up -> Medium Tracking) بسرعة طبيعية
+        # إذا كان المشهد طويلاً (مثلاً 11-16 ثانية في الفيلم الطويل)، نطبق تقطيعاً سينمائياً متعدد الزوايا (Wide -> Close-Up -> Medium Tracking) بسرعة طبيعية
         if sc_dur > raw_v_dur * 1.38:
             d1 = round(sc_dur * 0.36, 3)
             d2 = round(sc_dur * 0.34, 3)
@@ -1015,14 +1108,14 @@ def render_horizontal_documentary(
             sub1 = work_dir / f"v14_hsub1_{idx:02d}.mp4"
             sub2 = work_dir / f"v14_hsub2_{idx:02d}.mp4"
             sub3 = work_dir / f"v14_hsub3_{idx:02d}.mp4"
-            vf_s1 = "setpts=1.15*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,eq=contrast=1.08:brightness=-0.01:saturation=1.14,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
-            vf_s2 = "setpts=1.15*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,eq=contrast=1.10:brightness=-0.01:saturation=1.16,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
-            vf_s3 = "setpts=1.15*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,eq=contrast=1.08:brightness=-0.01:saturation=1.14,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
+            vf_s1 = "setpts=1.10*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
+            vf_s2 = "setpts=1.10*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.14:brightness=0.025:saturation=1.22:gamma=1.04,fps=30,format=yuv420p"
+            vf_s3 = "setpts=1.10*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,cas=0.78,unsharp=5:5:0.95:3:3:0.45,eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,fps=30,format=yuv420p"
             for sp, vd, vff in ((sub1, d1, vf_s1), (sub2, d2, vf_s2), (sub3, d3, vf_s3)):
                 subprocess.run([
                     FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
                     "-vf", vff, "-t", f"{vd:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an", str(sp)
                 ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             sub_list = work_dir / f"v14_hsub_list_{idx:02d}.txt"
             sub_list.write_text(f"file '{sub1.resolve()}'\nfile '{sub2.resolve()}'\nfile '{sub3.resolve()}'\n", encoding="utf-8")
@@ -1036,14 +1129,15 @@ def render_horizontal_documentary(
                 f"setpts={pts_factor:.4f}*PTS,"
                 "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1920:1080,"
-                "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
-                "unsharp=5:5:0.85:5:5:0.0,"
+                "cas=0.78,"
+                "unsharp=5:5:0.95:3:3:0.45,"
+                "eq=contrast=1.12:brightness=0.025:saturation=1.20:gamma=1.04,"
                 "fps=30,format=yuv420p"
             )
             subprocess.run([
                 FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
                 "-vf", vf, "-t", f"{sc_dur:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-an",
                 str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -1120,6 +1214,22 @@ def render_horizontal_documentary(
             except Exception as cov_e:
                 print(f"[!] Standalone horizontal cover notice: {cov_e}")
 
+        # V28.0: شارة التفاعل البصرية في الأفلام الطويلة (المشهد 5 بعد الهوك الذهبي، المشهد 19 في منتصف الفيلم، والمشهد 36 في الخاتمة)
+        is_ar_h = _has_arabic(hook_badge + " " + dialogue)
+        cta_h_mode = str(sc.get("cta_overlay") or ("like_subscribe" if idx == 4 else ("comment_debate" if idx == 18 else ("comment_subscribe" if idx == num_scenes - 1 else "")))).strip()
+        if cta_h_mode:
+            cta_h_png = ov_dir / f"cta_h_{idx:02d}.png"
+            _build_interactive_cta_badge_png(cta_h_mode, False, is_ar_h, accent, str(cta_h_png))
+            inputs.extend(["-i", str(cta_h_png)])
+            next_v = f"v{ov_counter}"
+            ch_start = max(0.30, sc_dur * 0.25)
+            ch_end = max(ch_start + 2.5, sc_dur - 0.15)
+            filter_steps.append(
+                f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{ch_start:.3f},{ch_end:.3f})'[{next_v}]"
+            )
+            last_v = next_v
+            ov_counter += 1
+
         sc_subbed = work_dir / f"v14_hsubbed_{idx:02d}.mp4"
         cmd = (
             [FFMPEG_BIN, "-y", "-threads", "4"]
@@ -1129,8 +1239,8 @@ def render_horizontal_documentary(
                 "-map", f"[{last_v}]",
                 "-t", f"{sc_dur:.3f}",
                 "-r", "30",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                "-maxrate", "8500k", "-bufsize", "16000k",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                "-maxrate", "10000k", "-bufsize", "20000k",
                 "-pix_fmt", "yuv420p", "-an",
                 str(sc_subbed)
             ]

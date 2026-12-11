@@ -55,16 +55,16 @@ def _strip_forbidden_series_badges(title_text: str, is_serialized_drama: bool = 
 
 
 def _extract_fallback_3words(title_text: str, topic_seed: str, lang: str = "ar") -> str:
-    """استخراج 3 كلمات صدمة قوية تلقائياً إذا ترك النموذج الحقل فارغاً أو وضع نقاطاً."""
+    """استخراج 3 كلمات صدمة قوية تلقائياً مرتبطة حصرياً بموضوع الحلقة (بدون أي جملة ثابتة مكررة)."""
     src = _strip_forbidden_series_badges(title_text or topic_seed)
     src = re.sub(r"[«»\"'،,:؛.!؟?\-\(\)\[\]]+", " ", src)
-    stop_words = {"في", "من", "على", "إلى", "عن", "مع", "أو", "ثم", "حتى", "بعد", "قبل", "اللي", "إزاي", "ليه"}
+    stop_words = {"في", "من", "على", "إلى", "عن", "مع", "أو", "ثم", "حتى", "بعد", "قبل", "اللي", "إزاي", "ليه", "كان", "كانت", "هذا", "هذه"}
     words = [w.strip() for w in src.split() if len(w.strip()) >= 2 and w.strip() not in stop_words]
     if len(words) >= 3:
         return f"{words[0]} {words[1]} {words[2]}!"
     if words:
         return " ".join(words) + "!"
-    return "السر جوه الخزنة!" if lang == "ar" else "THE HIDDEN TRUTH!"
+    return "مفاجأة تقلب الموازين!" if lang == "ar" else "THE HIDDEN TRUTH!"
 
 
 def _extract_json_dict(raw: str) -> Optional[Dict[str, Any]]:
@@ -221,7 +221,7 @@ def run_pre_production_packaging_council(
       "initial_draft_title": "مسودة العنوان الأول",
       "weakness_found": "تم تقوية الكلمة المفتاحية وربطها بكادر البطل أمام الدليل المفتوح",
       "final_title": "عنوان كامل وجذاب بالعامية المصرية للبديل الأول (50-65 حرفاً)",
-      "thumb_text_3words": "السر جوه الخزنة!",
+      "thumb_text_3words": "<CONNECTED_3_WORD_ARABIC_HOOK_PHRASE_ENDING_WITH_EXCLAMATION_NO_COMMAS_A>",
       "thumb_visual_prompt": "<ENGLISH_FLUX_PROMPT_FOR_VARIANT_A_SHOWING_SHOCKED_PROTAGONIST_AND_EXACT_PHYSICAL_EVIDENCE_OF_THE_STORY>",
       "scores": {{"ctr_curiosity": 98, "mobile_clarity": 97, "seo_keyword": 96, "payoff_match": 97, "total": 97}}
     }},
@@ -231,7 +231,7 @@ def run_pre_production_packaging_council(
       "initial_draft_title": "مسودة العنوان الثاني",
       "weakness_found": "تم التركيز على الغلطة الوحيدة التي كشفت المستور",
       "final_title": "عنوان كامل وجذاب بالعامية المصرية للبديل الثاني (50-65 حرفاً)",
-      "thumb_text_3words": "غلطة واحدة كشفتهم!",
+      "thumb_text_3words": "<CONNECTED_3_WORD_ARABIC_HOOK_PHRASE_ENDING_WITH_EXCLAMATION_NO_COMMAS_B>",
       "thumb_visual_prompt": "<ENGLISH_FLUX_PROMPT_FOR_VARIANT_B_SHOWING_DETECTIVE_EXAMINING_FORENSIC_CLUE_OF_THE_STORY>",
       "scores": {{"ctr_curiosity": 96, "mobile_clarity": 96, "seo_keyword": 95, "payoff_match": 96, "total": 96}}
     }},
@@ -241,7 +241,7 @@ def run_pre_production_packaging_council(
       "initial_draft_title": "مسودة العنوان الثالث",
       "weakness_found": "تم إبراز الصدمة عند فتح الباب المغلق",
       "final_title": "عنوان كامل وجذاب بالعامية المصرية للبديل الثالث (50-65 حرفاً)",
-      "thumb_text_3words": "محدش صدق اللي لقوه!",
+      "thumb_text_3words": "<CONNECTED_3_WORD_ARABIC_HOOK_PHRASE_ENDING_WITH_EXCLAMATION_NO_COMMAS_C>",
       "thumb_visual_prompt": "<ENGLISH_FLUX_PROMPT_FOR_VARIANT_C_SHOWING_DRAMATIC_REVEAL_MOMENT_AND_GLOWING_MYSTERY_OBJECT>",
       "scores": {{"ctr_curiosity": 95, "mobile_clarity": 95, "seo_keyword": 94, "payoff_match": 95, "total": 95}}
     }}
@@ -297,8 +297,19 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
             or ""
         ).strip()
         raw_3w_clean = re.sub(r"[\.…!؟?\s]+", "", raw_3w)
-        if not raw_3w_clean or len(raw_3w_clean) < 3:
+        if (
+            not raw_3w_clean
+            or len(raw_3w_clean) < 3
+            or "<" in raw_3w
+            or "," in raw_3w
+            or "،" in raw_3w
+            or "shock_words" in raw_3w.lower()
+            or "connected_" in raw_3w.lower()
+            or "السر جوه الخزنة" in raw_3w
+        ):
             raw_3w = _extract_fallback_3words(v["final_title"], topic_seed, lang=lang)
+        if not raw_3w.endswith(("!", "؟", "?")):
+            raw_3w = raw_3w.rstrip(".… ") + "!"
         v["thumb_text_3words"] = raw_3w
 
         raw_vp = str(v.get("thumb_visual_prompt") or "").strip()
@@ -311,15 +322,15 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
             or re.search(r"[\u0600-\u06FF]", raw_vp)
         ):
             vp_fix = _call_council_llm(
-                f"Write a vivid 35-word English visual prompt for FLUX.1-schnell describing a bright viral YouTube documentary thumbnail (Variant {v.get('id', 'A')}) for this story: «{topic_seed}» (Title: «{v['final_title']}»). "
-                f"Must feature a realistic human investigator/protagonist from the chest up with an intense shocked expression right next to the specific physical objects of the story (e.g., open steel safe, vintage red cassette tapes, red wax seal, diamond vault, red laser beams, ancient artifact) in the center of the frame. "
+                f"Write a vivid 35-word English visual prompt for FLUX.1-schnell describing a bright viral YouTube documentary thumbnail (Variant {v.get('id', 'A')}) for this exact story: «{topic_seed}» (Title: «{v['final_title']}»). "
+                f"Must feature a realistic human protagonist from the chest up with an intense shocked expression right next to the specific physical objects and setting of THIS story in the center of the frame. "
                 f"Output JSON only: {{\"en_prompt\": \"...\"}}",
                 preferred_model="qwen/qwen3.8-27b",
             )
             v["thumb_visual_prompt"] = str((vp_fix or {}).get("en_prompt") or "").strip() or (
                 f"Photorealistic viral YouTube documentary thumbnail mid-shot, central framing: "
-                f"a realistic investigator from the chest up holding a flashlight and looking shocked right next to "
-                f"an open steel vault revealing glowing red security lasers and secret evidence in the center of the frame, "
+                f"a realistic Egyptian protagonist from the chest up with an intense shocked expression right next to "
+                f"the glowing central physical evidence of {topic_seed[:60]} in the center of the frame, "
                 f"bright golden key light and cyan rim light, 8k Sony A7R V"
             )
 
@@ -417,18 +428,18 @@ def _generate_flux_thumbnail_artwork(
     """
     target_w, target_h = (768, 1344) if is_vertical else (1280, 720)
     clean_p = re.sub(
-        r"\b(dark|dim|shadowy|low-key|pitch black|murky|gloomy|underexposed|stunned human eyes)\b",
-        "brightly illuminated",
+        r"\b(dark|dim|shadowy|low-key|pitch black|murky|gloomy|underexposed|stunned human eyes|youtube thumbnail|viral youtube|netflix|poster|clickbait)\b",
+        "brightly illuminated cinematic",
         thumb_visual_prompt,
         flags=re.I,
     )
     viral_thumb_prompt = (
-        f"Masterpiece viral YouTube documentary thumbnail, photorealistic 8K Sony A7R V 35mm medium close-up shot, "
-        f"CENTERED COMPOSITION where both the human subject and the mystery object are side-by-side in the central vertical third of the frame: "
+        f"Raw photorealistic IMAX 70mm cinema still frame shot on ARRI Alexa 65 with 50mm Prime lens at f/1.8, "
+        f"balanced central framing where both the realistic human protagonist and the key foreground object are clearly visible together: "
         f"{clean_p}. "
-        f"Bright high-key studio lighting, natural human facial features from chest up with shocked/intense expression lit by warm golden key light "
-        f"right next to the glowing physical mystery evidence, vivid teal and gold contrast, razor sharp focus, "
-        f"no text, no letters, no watermark."
+        f"Bright natural dramatic studio key lighting, authentic lifelike human skin texture and natural intense eyes, "
+        f"crisp optical focus on the foreground evidence, rich cinema color grading, "
+        f"zero text, zero letters, zero logos, zero watermark."
     )
 
     # 1. استدعاء مباشر وسريع لمحرك black-forest-labs/FLUX.1-schnell عبر التوكنات الطازجة وبذرة فريدة لكل موضوع
@@ -510,15 +521,24 @@ def _enhance_and_composite_viral_thumbnail(
     )
 
     def _lift_brightness_and_vibrancy(im: Image.Image) -> Image.Image:
+        from PIL import ImageFilter
         arr = np.asarray(im, dtype=np.float32)
         mean_lum = float(arr.mean())
-        if mean_lum < 105.0:
-            gamma = max(0.52, min(0.82, mean_lum / 128.0))
+        if mean_lum < 95.0:
+            gamma = max(0.68, min(0.88, mean_lum / 115.0))
             norm = np.clip(arr / 255.0, 0.0, 1.0) ** gamma
-            im = Image.fromarray(np.uint8(np.clip(norm * 255.0, 0, 255)))
-        im = ImageEnhance.Contrast(im).enhance(1.30)
-        im = ImageEnhance.Color(im).enhance(1.32)
-        im = ImageEnhance.Sharpness(im).enhance(1.35)
+            arr = np.clip(norm * 255.0, 0.0, 255.0)
+        # V28.1 Photorealistic Cinema Grading: natural skin tones + focal spotlight + crisp micro-contrast
+        h_px, w_px = arr.shape[:2]
+        yy, xx = np.ogrid[:h_px, :w_px]
+        cx, cy = w_px * 0.50, h_px * 0.42
+        dist_sq = ((xx - cx) / (w_px * 0.56)) ** 2 + ((yy - cy) / (h_px * 0.52)) ** 2
+        spotlight = np.clip(1.06 - 0.12 * dist_sq, 0.90, 1.06)[..., np.newaxis]
+        arr = np.clip(arr * spotlight, 0.0, 255.0)
+        im = Image.fromarray(np.uint8(arr))
+        im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=55, threshold=4))
+        im = ImageEnhance.Contrast(im).enhance(1.12)
+        im = ImageEnhance.Color(im).enhance(1.14)
         return im
 
     clean_3w = _clean_3word_hook(hook_3words, badge_text)
@@ -808,10 +828,10 @@ def render_ab_thumbnail_candidates(
             or packaging_result.get("winner_thumb_3words")
             or ""
         ).strip()
-        if not raw_hook or raw_hook.strip(".…!؟? ") == "":
+        if not raw_hook or raw_hook.strip(".…!؟? ") == "" or "<" in raw_hook or "السر جوه الخزنة" in raw_hook:
             raw_hook = _extract_fallback_3words(v.get("final_title", ""), topic_seed)
         words = raw_hook.split()
-        hook_text = " ".join(words[:4]) if words else "السر جوه الخزنة!"
+        hook_text = " ".join(words[:4]) if words else _extract_fallback_3words(v.get("final_title", ""), topic_seed)
 
         t_prompt = str(v.get("thumb_visual_prompt") or packaging_result.get("winner_thumb_prompt") or topic_seed).strip()
         flux_16x9_jpg = work_dir / f"_flux_thumb_16x9_{vid}.jpg"

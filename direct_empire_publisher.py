@@ -86,6 +86,36 @@ def publish_empire_content_direct(
     if not video_path.exists():
         return {"status": "error", "message": f"Video file not found: {video_path}"}
 
+    # 🛡️ جدار عزل القنوات الصارم V28.0: منع نشر نفس ملف الفيديو أو نفس العنوان على قناتين مختلفين نهائياً
+    import hashlib
+    import json
+    fw_path = Path(__file__).resolve().parent / "state" / "cross_channel_publish_firewall.json"
+    ch_id_cur = str(channel_info.get("id") or channel_info.get("slug") or "").strip()
+    vid_sha = hashlib.sha256(video_path.read_bytes()[:512 * 1024]).hexdigest()[:20]
+    norm_title = " ".join(str(title or "").lower().split())
+    try:
+        fw_data = json.loads(fw_path.read_text(encoding="utf-8")) if fw_path.exists() else {"published_items": []}
+    except Exception:
+        fw_data = {"published_items": []}
+    for prev in fw_data.get("published_items", []):
+        prev_ch = str(prev.get("channel_id") or "").strip()
+        if prev_ch and prev_ch != ch_id_cur:
+            if prev.get("video_sha") == vid_sha or (norm_title and prev.get("norm_title") == norm_title):
+                print(f"[⛔ CHANNEL FIREWALL BLOCK] Refusing to publish duplicate video/title on {ch_id_cur} (already belongs to {prev_ch})!")
+                return {"status": "blocked_cross_channel_duplicate", "owner_channel": prev_ch, "blocked_channel": ch_id_cur}
+    fw_data.setdefault("published_items", []).append({
+        "channel_id": ch_id_cur,
+        "video_sha": vid_sha,
+        "norm_title": norm_title,
+        "video_file": video_path.name,
+    })
+    fw_data["published_items"] = fw_data["published_items"][-200:]
+    try:
+        fw_path.parent.mkdir(parents=True, exist_ok=True)
+        fw_path.write_text(json.dumps(fw_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
     sched = compute_prime_time_schedule(channel_info, is_long_video=is_long_video)
     scheduled_at_iso = sched["scheduled_at_iso"]
     scheduled_unix_ts = sched["scheduled_unix_ts"]
@@ -179,13 +209,12 @@ def publish_empire_content_direct(
     try:
         ch_slug = channel_info.get("slug", "")
         ch_num = channel_info.get("channel_num", "")
-        yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{ch_slug}") or os.getenv("YOUTUBE_ACCESS_TOKEN")
+        yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{ch_slug}")
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
         yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET")
         yt_refresh_token = (
             os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}")
             or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{ch_num}")
-            or os.getenv("YOUTUBE_REFRESH_TOKEN")
         )
 
         if not yt_access_token and yt_client_id and yt_client_secret and yt_refresh_token:

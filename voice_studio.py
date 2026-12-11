@@ -779,8 +779,8 @@ def synthesize_one_take_kore_story(
     out_mp3 = Path(out_mp3)
     ffmpeg_bin = _get_ffmpeg_bin()
 
-    # إذا كان فيلماً طويلاً (أكثر من 12 مشهداً، مثلاً 24 مشهداً لمدة 5.5-6.5+ دقائق)، نولده على فصول متصلة (6 مشاهد لكل فصل) بنفس صوت Kore
-    if len(scenes) > 12:
+    # إذا كان فيلماً طويلاً (أكثر من 16 مشهداً، مثلاً 36 مشهداً لمدة 6-8.5+ دقائق)، نولده على فصول متصلة (6 مشاهد لكل فصل) بنفس صوت Kore
+    if len(scenes) > 16:
         chapter_size = 6
         chapter_mp3s = []
         cum_offset = 0.0
@@ -1074,7 +1074,7 @@ def synthesize_story_scenes_audio(
                             "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
         or len(_roles_present - {"narrator", "default", ""}) >= 1
     )
-    is_long_movie = len(scenes) > 12
+    is_long_movie = len(scenes) > 16
 
     # لقنوات Kore ذات الراوي الواحد (دفتر راوي CH6 والدليل الأخير CH7 والزوج الإنجليزي المقابل):
     # توليد القصة كاملة في تسجيل متصل واحد للشورتس (54.5ث)، أو فصول متصلة للأفلام الطويلة (5.5 إلى 6.5+ دقائق)
