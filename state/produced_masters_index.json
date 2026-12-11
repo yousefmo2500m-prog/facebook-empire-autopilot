@@ -1,6 +1,6 @@
 {
-  "updated": 1796930656,
-  "run_id": "48623812612",
+  "updated": 1796966957,
+  "run_id": "48717442243",
   "pair": null,
   "masters": [
     {
@@ -34,6 +34,14 @@
       "run_id": "48607793701",
       "artifact": "masters-pair-None-48607793701",
       "ts": 1796925896
+    },
+    {
+      "path": "output/fb_ch5_cosmic_code_reel.mp4",
+      "mb": 18.3,
+      "pair": null,
+      "run_id": "48717442243",
+      "artifact": "masters-pair-None-48717442243",
+      "ts": 1796966957
     }
   ]
 }

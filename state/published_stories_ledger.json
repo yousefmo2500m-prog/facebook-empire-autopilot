@@ -198,6 +198,114 @@
       ],
       "fingerprint": "09d6809d4ea364f1",
       "created_at": "2026-12-10T19:10:50Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "hatton_garden_london_easter_weekend_vault_drill",
+      "title": "سرقة خزنة هاتون غاردن.. إزاي عصابة عواجيز خرموا حيطة مترين؟",
+      "core_entities": [
+        "سرقه",
+        "خزنه",
+        "هاتون",
+        "غاردن",
+        "ازاي",
+        "عصابه",
+        "عواجيز",
+        "خرموا"
+      ],
+      "fingerprint": "3b62e6510d1b3cf6",
+      "created_at": "2026-12-10T20:33:13Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "banco_central_fortaleza_tunnel_70m_heist",
+      "title": "سرقة البنك المركزي: نفق مكيف تحت الأرض شال تلاتة طن كاش!",
+      "core_entities": [
+        "سرقه",
+        "البنك",
+        "المركزي",
+        "مكيف",
+        "الارض",
+        "تلاته",
+        "البنك",
+        "المركزي"
+      ],
+      "fingerprint": "b035db30539d3a1e",
+      "created_at": "2026-12-10T20:34:00Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "quantum_entanglement_faster_than_light_paradox",
+      "title": "التشابك الكمي: إزاي ذرتين بيكلموا بعض في نفس اللحظة وسر اللغز ده؟",
+      "core_entities": [
+        "التشابك",
+        "الكمي",
+        "ازاي",
+        "ذرتين",
+        "بيكلموا",
+        "اللحظه",
+        "اللغز",
+        "التشابك"
+      ],
+      "fingerprint": "7164ab7451c54449",
+      "created_at": "2026-12-11T05:03:04Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "bootes_void_700_million_light_years_empty",
+      "title": "فراغ العواء العظيم.. حتة في الكون مفيهاش ولا مجرة!",
+      "core_entities": [
+        "فراغ",
+        "العواء",
+        "العظيم",
+        "الكون",
+        "مفيهاش",
+        "مجره",
+        "فراغ",
+        "العواء"
+      ],
+      "fingerprint": "bcd8e02c2335f85b",
+      "created_at": "2026-12-11T05:04:11Z"
+    },
+    {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "bootes_void_700_million_light_years_empty_en",
+      "title": "The Great Void: A Gigantic Hole Where Galaxies Simply Disappear",
+      "core_entities": [
+        "great",
+        "void",
+        "gigantic",
+        "hole",
+        "where",
+        "galaxies",
+        "simply",
+        "disappear"
+      ],
+      "fingerprint": "574143bd5414f42f",
+      "created_at": "2026-12-11T05:11:17Z"
+    },
+    {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "bootes_void_700_million_light_years_empty_en",
+      "title": "The Universe’s Greatest Terror: Who Locked the Cosmic Void?",
+      "core_entities": [
+        "universe",
+        "greatest",
+        "terror",
+        "locked",
+        "cosmic",
+        "void",
+        "universe",
+        "greatest"
+      ],
+      "fingerprint": "83c14427526c2a58",
+      "created_at": "2026-12-11T05:24:19Z"
     }
   ]
 }

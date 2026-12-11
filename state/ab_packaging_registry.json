@@ -1,6 +1,49 @@
 {
   "experiments": [
     {
+      "timestamp": 1796965876,
+      "channel_id": "fb_ch5_cosmic_code",
+      "channel_name": "شَـفـرَة الـكَـون",
+      "channel_slug": "ch5_shifrat_alkawn",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الفراغ الكوني المظلم مع نص 'مفيش حاجة هنا!'] | المرحلة 2 (5-18ث): [شرح لغز الفراغ اللي حجمه 330 مليون سنة ضوئية ومفيش فيه مجرات] | المرحلة 3 (18-30ث): [تلميح إن الفراغ ده مش مجرد حتة فاضية، ده ممكن يكون مكان لشيء تاني خالص]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "فراغ العواء العظيم.. حتة في الكون مفيهاش ولا مجرة!",
+          "thumb_text_3words": "مفيش حاجة هنا!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 62.48,
+          "combined_score": 95.8,
+          "weakness_fixed": "العنوان طويل وممل، تم تعديله ليكون أكثر استفزازاً للفضول مع دمج الكلمة المفتاحية في البداية."
+        },
+        {
+          "variant_id": "C",
+          "title": "فراغ العواء العظيم.. ليه المنطقة دي مرعبة فعلاً؟",
+          "thumb_text_3words": "مرعبة فعلاً!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 89.32,
+          "combined_score": 94.4,
+          "weakness_fixed": "العنوان يبدو كأنه تقرير إخباري وليس قصة غموض، تم تعديله ليكون أكثر درامية."
+        },
+        {
+          "variant_id": "B",
+          "title": "فراغ العواء العظيم.. سر المنطقة اللي الكون نسيها!",
+          "thumb_text_3words": "الكون نسيها!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 60.39,
+          "combined_score": 92.8,
+          "weakness_fixed": "السؤال تقليدي، تم تغييره ليركز على الرعب الكوني واللغز الذي لا يُفسر."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
       "timestamp": 1796868680,
       "channel_id": "fb_ch6_mythic_vault_en",
       "channel_name": "Mythic Vault",
