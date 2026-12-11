@@ -1,6 +1,49 @@
 {
   "experiments": [
     {
+      "timestamp": 1796965803,
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "channel_slug": "ch6_daftar_rawi",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [تطابق كادر الصورة + جملة: دي مش صخرة، دي مقبرة! شوف المهندس اللي اتحبس 127 ساعة!] | المرحلة 2 (5-18ث): [عرض لقطة سريعة للصخرة وهي بتطبق إيده في الشق الضيق وسط صرخة مكتومة] | المرحلة 3 (18-30ث): [جملة: الغريب مش إنه اتحبس، الغريب إنه كان معاه سكين مطبخ وقرار مرعب خده عشان يعيش!]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "صخرة الموت: إزاي مهندس فضل محبوس 127 ساعة وخرج حي؟",
+          "thumb_text_3words": "محبوس 127 ساعة!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 77.15,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان طويل ويفتقر لعنصر الفضول الحاد، تم تعديله ليكون أكثر إثارة وتركيزاً على الصدمة."
+        },
+        {
+          "variant_id": "B",
+          "title": "لغز وادي يوتا: إيه اللي عمله المهندس عشان يهرب من الصخرة؟",
+          "thumb_text_3words": "قرار الموت المستحيل",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 91.34,
+          "combined_score": 95.2,
+          "weakness_fixed": "حرق جزء من القصة (قطع الإيد) يقلل الفضول، تم تعديله لإخفاء القرار الصادم."
+        },
+        {
+          "variant_id": "C",
+          "title": "360 كيلو فوق إيده! إزاي المهندس ده قدر يخدع الموت؟",
+          "thumb_text_3words": "إيده تحت الصخرة!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 86.34,
+          "combined_score": 94.4,
+          "weakness_fixed": "العنوان تقريري وممل، تم تحويله ليركز على الجانب العاطفي والغموض."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
       "timestamp": 1796868680,
       "channel_id": "fb_ch6_mythic_vault_en",
       "channel_name": "Mythic Vault",
