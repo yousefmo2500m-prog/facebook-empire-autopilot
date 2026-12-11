@@ -1152,7 +1152,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
         from packaging_council import run_pre_production_packaging_council
         is_ser_drama = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or "بين العوالم" in c_name
         packaging_bundle = run_pre_production_packaging_council(
-            channel=channel_info,
+            channel_info=channel_info,
             topic_seed=assigned_unique_topic,
             is_serialized_drama=is_ser_drama,
         )

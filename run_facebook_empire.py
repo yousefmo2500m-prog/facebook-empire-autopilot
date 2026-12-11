@@ -303,6 +303,11 @@ def execute_channel_pipeline(
         pass
     scenes = story.get("scenes", [])
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
+    # Refuse unsuitable narration before spending GPU on scenes; never trim or accelerate speech.
+    from cinema_renderer import get_audio_duration
+    narration_sec = get_audio_duration(audio_path)
+    if not (50.0 <= narration_sec <= 60.0):
+        raise RuntimeError(f"Short narration {narration_sec:.2f}s is outside 50-60 seconds; regenerate a fitting complete script")
 
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
