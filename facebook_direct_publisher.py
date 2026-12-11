@@ -128,9 +128,21 @@ def publish_reel_meta_direct(
         return {"status": "error", "step": "finish", "code": r_finish.status_code, "response": r_finish.text}
 
     # 3-ب. رفع الصورة المصغرة المخصصة (Thumbnail) إلى الفيديو عبر Graph API مع إعادة المحاولة لحين انتهاء المعالجة الأولية
-    cov_cand = video_path.with_name(f"cover_9x16_{video_path.stem}.png")
-    eff_thumb = (Path(thumbnail_path) if (thumbnail_path and Path(thumbnail_path).exists()) else None) or (cov_cand if cov_cand.exists() else None)
+    cov_jpg = video_path.with_name(f"cover_9x16_{video_path.stem}.jpg")
+    cov_png = video_path.with_name(f"cover_9x16_{video_path.stem}.png")
+    eff_thumb = (
+        (Path(thumbnail_path) if (thumbnail_path and Path(thumbnail_path).exists()) else None)
+        or (cov_jpg if cov_jpg.exists() else None)
+        or (cov_png if cov_png.exists() else None)
+    )
     if eff_thumb and eff_thumb.exists():
+        jpg_thumb = eff_thumb.with_name(f"_fb_reel_{eff_thumb.stem}.jpg")
+        try:
+            from PIL import Image
+            Image.open(eff_thumb).convert("RGB").save(jpg_thumb, "JPEG", quality=92)
+            eff_thumb = jpg_thumb
+        except Exception:
+            pass
         for th_attempt in range(3):
             time.sleep(4 if th_attempt == 0 else 6)
             try:
@@ -141,6 +153,13 @@ def publish_reel_meta_direct(
                         data={"access_token": access_token, "is_preferred": "true"},
                         files={"source": (eff_thumb.name, tf, mime_t)},
                         timeout=30,
+                    )
+                with eff_thumb.open("rb") as tf2:
+                    requests.post(
+                        f"{GRAPH_BASE_URL}/{video_id}",
+                        data={"access_token": access_token},
+                        files={"thumb": (eff_thumb.name, tf2, mime_t)},
+                        timeout=25,
                     )
                 if r_th.status_code in (200, 201):
                     print(f"  [✓] تم تطبيق الصورة المصغرة المخصصة بنجاح على الريلز ({eff_thumb.name})")
@@ -189,6 +208,54 @@ def publish_long_video_meta_direct(
     mode_lbl = f"SCHEDULED ({scheduled_unix_ts})" if scheduled_unix_ts else "PUBLISHED"
     print(f"\n🚀 [META LONG VIDEO DIRECT - {mode_lbl}] Page ID: {page_id} | Title: {title} ({file_size / 1024 / 1024:.2f} MB)")
 
+    # استخراج أحدث فيديو سابق على الصفحة لوضعه كـ "رابط الفيديو التالي" + زر متابعة/اشتراك الصفحة في إعدادات الفيديو والتعليق المثبت
+    next_fb_video_url = ""
+    page_subscribe_url = f"https://www.facebook.com/{page_id}"
+    try:
+        r_prev = requests.get(
+            f"{GRAPH_BASE_URL}/{page_id}/videos",
+            params={"fields": "id,title", "limit": 4, "access_token": access_token},
+            timeout=12,
+        )
+        if r_prev.status_code == 200:
+            for pv in r_prev.json().get("data", []):
+                if pv.get("id"):
+                    next_fb_video_url = f"https://www.facebook.com/watch/?v={pv['id']}"
+                    break
+    except Exception:
+        pass
+
+    is_ar_desc = any("\u0600" <= c <= "\u06FF" for c in (title + description))
+    if is_ar_desc:
+        end_cta_lines = []
+        if next_fb_video_url:
+            end_cta_lines.append(f"🎬 شاهد الفيلم الوثائقي التالي مباشرة: {next_fb_video_url}")
+        end_cta_lines.append(f"🔔 اشترك وتابع الصفحة الرسمية ليصلك كل جديد: {page_subscribe_url}")
+    else:
+        end_cta_lines = []
+        if next_fb_video_url:
+            end_cta_lines.append(f"🎬 Watch the Next Documentary Here: {next_fb_video_url}")
+        end_cta_lines.append(f"🔔 Follow & Subscribe to the Official Page: {page_subscribe_url}")
+    end_cta_block = "\n".join(end_cta_lines)
+    if end_cta_block and page_subscribe_url not in description:
+        description = f"{description.strip()}\n\n━━━━━━━━━━━━━━━━━━━━\n{end_cta_block}"
+
+    cov_jpg = video_path.with_name(f"cover_16x9_{video_path.stem}.jpg")
+    cov_png = video_path.with_name(f"cover_16x9_{video_path.stem}.png")
+    eff_thumb = (
+        (Path(thumbnail_path) if (thumbnail_path and Path(thumbnail_path).exists()) else None)
+        or (cov_jpg if cov_jpg.exists() else None)
+        or (cov_png if cov_png.exists() else None)
+    )
+    if eff_thumb and eff_thumb.exists():
+        jpg_t = eff_thumb.with_name(f"_fb_long_{eff_thumb.stem}.jpg")
+        try:
+            from PIL import Image
+            Image.open(eff_thumb).convert("RGB").save(jpg_t, "JPEG", quality=92)
+            eff_thumb = jpg_t
+        except Exception:
+            pass
+
     url = f"{GRAPH_VIDEO_BASE_URL}/{page_id}/videos"
     data = {
         "title": title[:255],
@@ -202,10 +269,9 @@ def publish_long_video_meta_direct(
     with open(video_path, "rb") as f_vid:
         files = {"source": (video_path.name, f_vid, "video/mp4")}
         thumb_fh = None
-        if thumbnail_path and Path(thumbnail_path).exists():
-            t_p = Path(thumbnail_path)
-            thumb_fh = open(t_p, "rb")
-            files["thumb"] = (t_p.name, thumb_fh, "image/png" if t_p.suffix.lower() == ".png" else "image/jpeg")
+        if eff_thumb and eff_thumb.exists():
+            thumb_fh = open(eff_thumb, "rb")
+            files["thumb"] = (eff_thumb.name, thumb_fh, "image/png" if eff_thumb.suffix.lower() == ".png" else "image/jpeg")
         try:
             r = requests.post(url, data=data, files=files, timeout=600)
         finally:
@@ -216,31 +282,33 @@ def publish_long_video_meta_direct(
         resp_data = r.json()
         video_id = resp_data.get("id")
         print(f"  [✓] تم رفع ونشر الفيديو الطويل بنجاح! Video ID: {video_id}")
-        if thumbnail_path and Path(thumbnail_path).exists() and video_id:
+        if eff_thumb and eff_thumb.exists() and video_id:
             for th_attempt in range(3):
                 time.sleep(3 if th_attempt == 0 else 5)
                 try:
-                    t_p = Path(thumbnail_path)
-                    with t_p.open("rb") as tf:
+                    with eff_thumb.open("rb") as tf:
                         r_th = requests.post(
                             f"{GRAPH_BASE_URL}/{video_id}/thumbnails",
                             data={"access_token": access_token, "is_preferred": "true"},
-                            files={"source": (t_p.name, tf, "image/png" if t_p.suffix.lower() == ".png" else "image/jpeg")},
+                            files={"source": (eff_thumb.name, tf, "image/png" if eff_thumb.suffix.lower() == ".png" else "image/jpeg")},
                             timeout=30,
                         )
                     if r_th.status_code in (200, 201):
-                        print(f"  [✓] تم تثبيت الصورة المصغرة المخصصة للفيديو الطويل ({t_p.name})")
+                        print(f"  [✓] تم تثبيت الصورة المصغرة المخصصة للفيديو الطويل ({eff_thumb.name})")
                         break
                 except Exception:
                     pass
         
-        # التعليق الأول
+        # التعليق الأول التفاعلي شاملاً رابط الفيديو التالي وزر الاشتراك
         comment_id = None
-        if first_comment and video_id:
+        full_first_comment = first_comment.strip()
+        if end_cta_block and next_fb_video_url and next_fb_video_url not in full_first_comment:
+            full_first_comment = f"{full_first_comment}\n\n{end_cta_block}".strip()
+        if full_first_comment and video_id:
             time.sleep(4)
             try:
                 cmt_url = f"{GRAPH_BASE_URL}/{video_id}/comments"
-                r_cmt = requests.post(cmt_url, data={"message": first_comment, "access_token": access_token}, timeout=20)
+                r_cmt = requests.post(cmt_url, data={"message": full_first_comment, "access_token": access_token}, timeout=20)
                 if r_cmt.status_code in (200, 201):
                     comment_id = r_cmt.json().get("id")
             except Exception:
