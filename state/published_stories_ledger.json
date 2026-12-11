@@ -362,22 +362,22 @@
       "created_at": "2026-12-11T12:09:40Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "antikhythera_mechanism_ancient_computer",
-      "title": "لغز آلة أنتيكيثيرا.. أول كمبيوتر في التاريخ غرق في بحر إيجة!",
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "twin_en",
+      "title": "Forbidden Vaults Revealed: Earth's Hidden Memory Unlocked",
       "core_entities": [
-        "انتيكيثيرا",
-        "كمبيوتر",
-        "التاريخ",
-        "ايجه",
-        "الاله",
-        "النحاس",
-        "الغرقانه",
-        "ايجه"
+        "forbidden",
+        "vaults",
+        "revealed",
+        "earth",
+        "hidden",
+        "memory",
+        "unlocked",
+        "forbidden"
       ],
-      "fingerprint": "b9d1b8db86dca226",
-      "created_at": "2026-12-11T14:02:40Z"
+      "fingerprint": "da06c8ccf584cc60",
+      "created_at": "2026-12-11T14:12:44Z"
     }
   ]
 }
