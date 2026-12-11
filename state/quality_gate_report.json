@@ -449,33 +449,33 @@
     },
     "fb_ch3_lost_epochs": {
       "channel_id": "fb_ch3_lost_epochs",
-      "ts": 1796988489,
+      "ts": 1796997760,
       "fixes": [],
       "hook_before": {
-        "total": 82.5,
-        "specificity": 100,
+        "total": 45.2,
+        "specificity": 25,
         "stakes": 70,
-        "curiosity": 100,
-        "brevity": 100,
+        "curiosity": 45,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 11
       },
       "hook_after": {
-        "total": 82.5,
-        "specificity": 100,
+        "total": 45.2,
+        "specificity": 25,
         "stakes": 70,
-        "curiosity": 100,
-        "brevity": 100,
+        "curiosity": 45,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 11
       },
-      "proof_density": 0.63,
+      "proof_density": 0.53,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 14,
-        "avg_words": 11.9,
+        "sentences": 18,
+        "avg_words": 10.9,
         "long": 0,
         "banned": []
       },
