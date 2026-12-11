@@ -571,24 +571,10 @@ def animate_image_to_hd_video(
     target_dur = max(2.5, float(duration_sec))
 
     if not animated_ok or not raw_i2v.exists():
-        try:
-            sw, sh = int(final_w * 1.16), int(final_h * 1.16)
-            vf_3d = (
-                f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={final_w}:{final_h}:'(iw-{final_w})/2':'(ih-{final_h})*(0.80-0.60*t/{target_dur:.2f})',"
-                f"cas=0.32,fps=30,format=yuv420p"
-            )
-            subprocess.run([
-                FFMPEG_BIN, "-y", "-threads", "2", "-loop", "1", "-i", str(img_path),
-                "-t", f"{target_dur:.3f}", "-vf", vf_3d, "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                str(out_mp4)
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            if out_mp4.exists() and out_mp4.stat().st_size > 20000:
-                return True
-        except Exception:
-            pass
-        raise RuntimeError(f"CONSTITUTIONAL GATE: Real I2V animation required for scene #{call_idx+1} (0% static images allowed).")
+        # Do not silently turn an image into a pseudo-moving clip.
+        # Missing I2V capacity must halt production rather than publishing stills.
+        out_mp4.unlink(missing_ok=True)
+        raise RuntimeError(f"Real I2V unavailable for scene #{call_idx+1}; refusing static fallback")
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
