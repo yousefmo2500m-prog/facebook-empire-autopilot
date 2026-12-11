@@ -39,13 +39,13 @@ CULTURAL_ANCHORS = ("kerosene lantern, mashrabiya window, kilim rug, glass of te
                     "old rotary telephone, wooden sideboard, hand-painted wall, brass tray, dust in light beam")
 
 def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
-    """يضيف الهوية البصرية المصرية + منع الرسم + عدسة سينمائية حقيقية."""
-    anchor = CULTURAL_ANCHORS.split(", ")[hash(prompt) % 10]
+    """يضيف دقة العدسة السينمائية الحية 35mm مع احترام بيئة وزمن القصة الفعلي."""
     orient = "vertical 9:16 composition" if is_vertical else "wide 16:9 cinematic composition"
-    return (f"{orient}, 1950s Egypt, live-action 35mm film still, {prompt}, "
-            f"authentic Egyptian texture ({anchor}), hard warm practical light source, deep shadows, "
-            f"real human skin texture with pores, shallow depth of field, subtle film grain, "
-            f"Kodak Vision3 500T color grade, documentary realism")
+    return (
+        f"{orient}, live-action 35mm ARRI Alexa cinema shot, {prompt}, "
+        "real human skin texture with natural pores, dramatic volumetric lighting, "
+        "shallow depth of field, Kodak Vision3 500T color grade, photorealistic 8k"
+    )
 _EXHAUSTED_LTX_TOKENS = set()
 
 # ══════ بوابة الحصة (G5): حماية ZeroGPU من الاستهلاك الأعمى ══════
@@ -125,8 +125,6 @@ def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: fl
             pick = _HF_FABRIC.pick_token(names, led, want_sec=want_sec, budget_sec=budget)
             if pick:
                 return names[pick]
-            # لا توكن بحصة كافية الآن → نُرجع تالياً بالقائمة ليسقط المسار إلى اللقطة السينمائية
-            return None
         except Exception:
             pass
     idx = (_HF_ROTATION_IDX + offset) % len(tokens)
@@ -262,6 +260,16 @@ def generate_flux_image(
                 try:
                     client = Client(sp_kf, token=tok, verbose=False)
                     if sp_kf == "black-forest-labs/FLUX.1-schnell":
+                        job = client.submit(
+                            prompt=enriched_prompt,
+                            seed=2026 + call_idx * 29 + attempt,
+                            randomize_seed=False,
+                            width=target_w,
+                            height=target_h,
+                            num_inference_steps=4,
+                            api_name="/infer"
+                        )
+                    else:
                         job = client.submit(
                             prompt=enriched_prompt,
                             negative_prompt=QUALITY_NEGATIVE,

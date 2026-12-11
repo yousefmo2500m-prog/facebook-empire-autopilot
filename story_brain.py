@@ -634,7 +634,7 @@ def _finalize_story(
         res["packaging_bundle"] = packaging_bundle
         if packaging_bundle.get("winner_title"):
             res["hook_title"] = packaging_bundle["winner_title"]
-        if is_long and scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
+        if scenes and packaging_bundle.get("first_scene_visual_prompt_en"):
             sc0_vp = str(scenes[0].get("visual_prompt", "")).strip()
             thumb_vp = str(packaging_bundle["first_scene_visual_prompt_en"]).strip()
             if thumb_vp and thumb_vp[:35] not in sc0_vp:
@@ -1143,22 +1143,29 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 - Scene 12 (Finale): Final twist + invite viewer to click the next mystery on the End Screen.
 """
             else:
-                # في الشورتس (9:16): نستخدم فقط خطاف أول 3 ثوانٍ السريع بدون قاعدة الـ 30 ثانية الخاصة بالفيديوهات الطويلة وبدون شاشة نهاية!
+                # في الشورتس (9:16): نبني الـ 14 مشهداً بالكامل على العنوان والصورة المصغرة الفائزة من مجلس التحكيم!
+                w_vp = packaging_bundle.get("first_scene_visual_prompt_en", "")
                 if lang == "ar":
                     packaging_mandate_str = f"""
-🎯 توجيه الشورتس السريع (خطاف أول 3 ثوانٍ فقط — بدون مقدمات الفيديوهات الطويلة وبدون شاشة نهاية):
-- العنوان المعتمد للشورت: «{w_title}»
-- المشهد 1 (أول 3 ثوانٍ): ادخل فوراً بأقوى جملة خاطفة تكشف الحدث أو اللغز مباشرة بالعامية المصرية الصافية (10 إلى 12 كلمة فقط).
-- المشاهد 2 إلى 9: تصعيد سريع ومباشر للأحداث (كل مشهد حدث جديد ولقطة بصرية جديدة تماماً من 10 إلى 12 كلمة).
-- المشهد 10: القفلة الصادمة وسؤال التفاعل في التعليقات (ممنوع تماماً ذكر شاشة النهاية في الشورتس).
+🎯 توجيه بناء الفيديو بالكامل على العنوان والصورة المصغرة الفائزة (Packaging-First 14-Scene Blueprint):
+- العنوان الفائز من مجلس التحكيم: «{w_title}»
+- نص الصورة المصغرة الفائز: «{w_3w}»
+- كادر الصورة المصغرة الفائز: `{w_vp}`
+- المشهد 1 (أول 3 ثوانٍ): يجب أن يجسد نفس كادر الصورة المصغرة حرفياً أمام المشاهد ويبدأ بالجملة النارية: «{h_0_5}».
+- المشاهد 2 إلى 5: كشف وتفسير الشيء الصادم الذي رآه المشاهد في الصورة المصغرة والعنوان («{p_5_18}»).
+- المشاهد 6 إلى 13: تصعيد درامي وتحقيقي متلاحق ({r_18_30}) حيث كل مشهد يكشف تفصيلة جديدة ولقطة بصرية متصلة.
+- المشهد 14: القفلة الصادمة وسؤال التفاعل في التعليقات.
 """
                 else:
                     packaging_mandate_str = f"""
-🎯 SHORTS 3-SECOND HOOK MANDATE (FAST 10-SCENE VERTICAL SHORT — NO LONG-FORM 30S INTRO & NO END SCREEN):
-- Approved Short Title: "{w_title}"
-- Scene 1 (0-3s): Jump straight into the shocking event or question in 10-12 punchy words.
-- Scenes 2-9: Rapid-fire escalation where every scene reveals a new concrete fact and distinct visual shot (10-12 words per scene).
-- Scene 10: Shocking final twist + open question for comments (ZERO End Screen mentions in Shorts).
+🎯 PACKAGING-FIRST 14-SCENE BLUEPRINT (BUILD THE ENTIRE SHORT AROUND THE WINNING TITLE & THUMBNAIL):
+- Approved Winner Title: "{w_title}"
+- Winning Thumbnail Hook: "{w_3w}"
+- Winning Thumbnail Visual Scene: "{w_vp}"
+- Scene 1 (0-3s): Must visually enact the exact Winning Thumbnail scene and open with: "{h_0_5}".
+- Scenes 2-5: Deliver the immediate payoff promised by the Thumbnail and Title ("{p_5_18}").
+- Scenes 6-13: Rapid-fire connected movie escalation ("{r_18_30}").
+- Scene 14: Shocking final twist + open question for comments.
 """
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
