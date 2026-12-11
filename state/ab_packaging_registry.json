@@ -1,6 +1,92 @@
 {
   "experiments": [
     {
+      "timestamp": 1796989882,
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "channel_name": "Velvet Tales",
+      "channel_slug": "ch13_storytellers_ledger_en",
+      "youtube_video_id": "jKtwqzfHaO8",
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر إيد محبوسة تحت صخرة ضخمة وضلمة + شايف الصخرة دي؟ دي كانت قبر لمهندس شاب لمدة 5 أيام!] | المرحلة 2 (5-18ث): [لقطات سريعة لآرون وهو بيحاول يزق الصخرة وبيصرخ + آرون كان لوحده في وادي ضيق، وفجأة صخرة وزنها 360 كيلو قفلت على إيده.. مفيش مخرج، مفيش شبكة، ولا حد سامعه.] | المرحلة 3 (18-30ث): [لقطة لسكينة قديمة ومصديّة + بس اللي عمله في الساعة 127 عشان يخرج، خلى العالم كله يتصدم من قوته ومحدش صدق إنه لسه عايش!]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "Trapped by a 360kg Rock: How He Survived 127 Hours Alone",
+          "thumb_text_3words": "TRAPPED ALIVE NOW",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 95.37,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان وصفي زيادة ومكنش فيه إثارة كفاية، فزودنا وزن الصخرة في الأول عشان ندي انطباع بالاستحالة."
+        },
+        {
+          "variant_id": "B",
+          "title": "Trapped by a 360kg Rock: How He Survived 127 Hours Alone",
+          "thumb_text_3words": "TRAPPED ALIVE NOW",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 99.04,
+          "combined_score": 95.2,
+          "weakness_fixed": "العنوان حرق النهاية (قطع إيده) وده بيقتل الفضول، فخليناها غامضة وركزنا على 'اللي عمله' عشان المشاهد يدخل يعرف."
+        },
+        {
+          "variant_id": "C",
+          "title": "Trapped by a 360kg Rock: How He Survived 127 Hours Alone",
+          "thumb_text_3words": "TRAPPED ALIVE NOW",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch11_storytellers_ledger_en_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 92.35,
+          "combined_score": 94.4,
+          "weakness_fixed": "كلمة 'معجزة' بقت مستهلكة، غيرناها لـ 'أغرب حاجة' عشان نفتح فجوة فضول ونربطها بشخصية المهندس."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
+      "timestamp": 1796989147,
+      "channel_id": "ch6_daftar_rawi",
+      "channel_name": "دَفـتَـر رَاوي",
+      "channel_slug": "ch6_daftar_rawi",
+      "youtube_video_id": null,
+      "active_variant": "A",
+      "rotation_step": 0,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [كادر إيد محبوسة تحت صخرة ضخمة وضلمة + شايف الصخرة دي؟ دي كانت قبر لمهندس شاب لمدة 5 أيام!] | المرحلة 2 (5-18ث): [لقطات سريعة لآرون وهو بيحاول يزق الصخرة وبيصرخ + آرون كان لوحده في وادي ضيق، وفجأة صخرة وزنها 360 كيلو قفلت على إيده.. مفيش مخرج، مفيش شبكة، ولا حد سامعه.] | المرحلة 3 (18-30ث): [لقطة لسكينة قديمة ومصديّة + بس اللي عمله في الساعة 127 عشان يخرج، خلى العالم كله يتصدم من قوته ومحدش صدق إنه لسه عايش!]",
+      "candidates": [
+        {
+          "variant_id": "A",
+          "title": "صخرة 360 كيلو حبسته في شق جبلي.. إزاي خرج حي بعد 127 ساعة؟",
+          "thumb_text_3words": "حبسته وهو حي!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
+          "judge_score": 96,
+          "pixel_contrast_std": 94.47,
+          "combined_score": 96.8,
+          "weakness_fixed": "العنوان كان وصفي زيادة ومكنش فيه إثارة كفاية، فزودنا وزن الصخرة في الأول عشان ندي انطباع بالاستحالة."
+        },
+        {
+          "variant_id": "B",
+          "title": "لغز وادي يوتا: إيه اللي عمله المهندس ده عشان يهرب من الموت؟",
+          "thumb_text_3words": "عمل المستحيل!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
+          "judge_score": 94,
+          "pixel_contrast_std": 94.86,
+          "combined_score": 95.2,
+          "weakness_fixed": "العنوان حرق النهاية (قطع إيده) وده بيقتل الفضول، فخليناها غامضة وركزنا على 'اللي عمله' عشان المشاهد يدخل يعرف."
+        },
+        {
+          "variant_id": "C",
+          "title": "قصة آرون رالستون: إزاي صخرة عملاقة خلت مهندس يعمل أغرب حاجة؟",
+          "thumb_text_3words": "محدش صدقه!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "judge_score": 93,
+          "pixel_contrast_std": 88.95,
+          "combined_score": 94.4,
+          "weakness_fixed": "كلمة 'معجزة' بقت مستهلكة، غيرناها لـ 'أغرب حاجة' عشان نفتح فجوة فضول ونربطها بشخصية المهندس."
+        }
+      ],
+      "performance_log": {}
+    },
+    {
       "timestamp": 1796965876,
       "channel_id": "fb_ch5_cosmic_code",
       "channel_name": "شَـفـرَة الـكَـون",
