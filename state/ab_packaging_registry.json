@@ -1,44 +1,44 @@
 {
   "experiments": [
     {
-      "timestamp": 1796965803,
-      "channel_id": "ch6_daftar_rawi",
-      "channel_name": "دَفـتَـر رَاوي",
-      "channel_slug": "ch6_daftar_rawi",
+      "timestamp": 1796965876,
+      "channel_id": "fb_ch5_cosmic_code",
+      "channel_name": "شَـفـرَة الـكَـون",
+      "channel_slug": "ch5_shifrat_alkawn",
       "youtube_video_id": null,
       "active_variant": "A",
       "rotation_step": 0,
-      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [تطابق كادر الصورة + جملة: دي مش صخرة، دي مقبرة! شوف المهندس اللي اتحبس 127 ساعة!] | المرحلة 2 (5-18ث): [عرض لقطة سريعة للصخرة وهي بتطبق إيده في الشق الضيق وسط صرخة مكتومة] | المرحلة 3 (18-30ث): [جملة: الغريب مش إنه اتحبس، الغريب إنه كان معاه سكين مطبخ وقرار مرعب خده عشان يعيش!]",
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): [صورة الفراغ الكوني المظلم مع نص 'مفيش حاجة هنا!'] | المرحلة 2 (5-18ث): [شرح لغز الفراغ اللي حجمه 330 مليون سنة ضوئية ومفيش فيه مجرات] | المرحلة 3 (18-30ث): [تلميح إن الفراغ ده مش مجرد حتة فاضية، ده ممكن يكون مكان لشيء تاني خالص]",
       "candidates": [
         {
           "variant_id": "A",
-          "title": "صخرة الموت: إزاي مهندس فضل محبوس 127 ساعة وخرج حي؟",
-          "thumb_text_3words": "محبوس 127 ساعة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_A.jpg",
-          "judge_score": 96,
-          "pixel_contrast_std": 77.15,
-          "combined_score": 96.8,
-          "weakness_fixed": "العنوان طويل ويفتقر لعنصر الفضول الحاد، تم تعديله ليكون أكثر إثارة وتركيزاً على الصدمة."
-        },
-        {
-          "variant_id": "B",
-          "title": "لغز وادي يوتا: إيه اللي عمله المهندس عشان يهرب من الصخرة؟",
-          "thumb_text_3words": "قرار الموت المستحيل",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_B.jpg",
-          "judge_score": 94,
-          "pixel_contrast_std": 91.34,
-          "combined_score": 95.2,
-          "weakness_fixed": "حرق جزء من القصة (قطع الإيد) يقلل الفضول، تم تعديله لإخفاء القرار الصادم."
+          "title": "فراغ العواء العظيم.. حتة في الكون مفيهاش ولا مجرة!",
+          "thumb_text_3words": "مفيش حاجة هنا!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_A.jpg",
+          "judge_score": 98,
+          "pixel_contrast_std": 62.48,
+          "combined_score": 95.8,
+          "weakness_fixed": "العنوان طويل وممل، تم تعديله ليكون أكثر استفزازاً للفضول مع دمج الكلمة المفتاحية في البداية."
         },
         {
           "variant_id": "C",
-          "title": "360 كيلو فوق إيده! إزاي المهندس ده قدر يخدع الموت؟",
-          "thumb_text_3words": "إيده تحت الصخرة!",
-          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_ch6_daftar_rawi_reel_C.jpg",
+          "title": "فراغ العواء العظيم.. ليه المنطقة دي مرعبة فعلاً؟",
+          "thumb_text_3words": "مرعبة فعلاً!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_C.jpg",
           "judge_score": 93,
-          "pixel_contrast_std": 86.34,
+          "pixel_contrast_std": 89.32,
           "combined_score": 94.4,
-          "weakness_fixed": "العنوان تقريري وممل، تم تحويله ليركز على الجانب العاطفي والغموض."
+          "weakness_fixed": "العنوان يبدو كأنه تقرير إخباري وليس قصة غموض، تم تعديله ليكون أكثر درامية."
+        },
+        {
+          "variant_id": "B",
+          "title": "فراغ العواء العظيم.. سر المنطقة اللي الكون نسيها!",
+          "thumb_text_3words": "الكون نسيها!",
+          "thumbnail_path": "/home/runner/work/facebook-empire-autopilot/facebook-empire-autopilot/output/thumb_fb_ch5_cosmic_code_reel_B.jpg",
+          "judge_score": 95,
+          "pixel_contrast_std": 60.39,
+          "combined_score": 92.8,
+          "weakness_fixed": "السؤال تقليدي، تم تغييره ليركز على الرعب الكوني واللغز الذي لا يُفسر."
         }
       ],
       "performance_log": {}
