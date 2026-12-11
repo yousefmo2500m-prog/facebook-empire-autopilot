@@ -162,9 +162,9 @@
       "exhausted_until": 0
     },
     "HF_TOKEN_86": {
-      "spent_sec": 7.0,
-      "window_start": 1796966351,
-      "calls": 9,
+      "spent_sec": 3.5,
+      "window_start": 1797001304,
+      "calls": 10,
       "failures": 0,
       "exhausted_until": 0
     },
@@ -260,11 +260,11 @@
       "exhausted_until": 0
     },
     "HF_TOKEN_73": {
-      "spent_sec": 12.0,
-      "window_start": 1796928076,
-      "calls": 5,
+      "spent_sec": 3.5,
+      "window_start": 1797002706,
+      "calls": 6,
       "failures": 1,
-      "exhausted_until": 1796933893
+      "exhausted_until": 1797006306
     },
     "HF_TOKEN_72": {
       "spent_sec": 4.8,
@@ -295,11 +295,74 @@
       "exhausted_until": 1796933667
     },
     "HF_TOKEN_68": {
-      "spent_sec": 4.8,
-      "window_start": 1796929816,
+      "spent_sec": 3.5,
+      "window_start": 1797002640,
+      "calls": 3,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_13": {
+      "spent_sec": 3.5,
+      "window_start": 1797001300,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_62": {
+      "spent_sec": 3.5,
+      "window_start": 1797001307,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_48": {
+      "spent_sec": 10.5,
+      "window_start": 1797001354,
       "calls": 2,
       "failures": 1,
-      "exhausted_until": 1796933666
+      "exhausted_until": 1797004954
+    },
+    "HF_TOKEN_44": {
+      "spent_sec": 3.5,
+      "window_start": 1797001358,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_51": {
+      "spent_sec": 3.5,
+      "window_start": 1797002054,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_30": {
+      "spent_sec": 3.5,
+      "window_start": 1797002672,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_45": {
+      "spent_sec": 3.5,
+      "window_start": 1797002703,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_17": {
+      "spent_sec": 3.5,
+      "window_start": 1797002941,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
+    },
+    "HF_TOKEN_56": {
+      "spent_sec": 3.5,
+      "window_start": 1797002989,
+      "calls": 1,
+      "failures": 0,
+      "exhausted_until": 0
     }
   },
   "updated": 1796997992
