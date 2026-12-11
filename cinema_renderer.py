@@ -726,6 +726,9 @@ def render_v14_glassmorphic_master_reel(
         "-c", "copy", str(visual_master)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     vid_dur = get_audio_duration(visual_master)
+    voice_dur = get_audio_duration(Path(audio_path))
+    if voice_dur <= 0 or vid_dur + 0.20 < voice_dur:
+        raise RuntimeError(f"Visual timeline ends before narration ({vid_dur:.2f}s vs {voice_dur:.2f}s)")
 
     # المكساج الصوتي السينمائي النقي V15.1 (بدون tension_drone.wav وبدون أي تشويش خلفية مستمر):
     # مؤثر فولي قصير غير متكرر (1.8 ثانية فقط) بفلتر lowpass=f=850,afftdn=nf=-28 وصوت بشري نقي 100%
@@ -1279,6 +1282,9 @@ def render_horizontal_documentary(
         "-c", "copy", str(visual_master)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     vid_dur = get_audio_duration(visual_master)
+    voice_dur = get_audio_duration(Path(audio_path))
+    if voice_dur <= 0 or vid_dur + 0.20 < voice_dur:
+        raise RuntimeError(f"Visual timeline ends before narration ({vid_dur:.2f}s vs {voice_dur:.2f}s)")
 
     master_audio = work_dir / "v14_hmaster_audio.mp3"
     build_cinema_audio_mix(Path(audio_path), vid_dur, scenes, master_audio)

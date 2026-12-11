@@ -32,6 +32,32 @@ TEMP_ROOT = Path("/tmp/empire_autopilot_work")
 TEMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 
+def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Path, lang: str, is_long: bool) -> None:
+    """Fail closed on missing speech, short visual timeline, missing ending or wrong duration."""
+    import subprocess
+    import copy
+    from cinema_renderer import get_audio_duration, FFMPEG_BIN
+    from voice_studio import _align_scenes_with_groq_whisper
+    video_path, source_audio = Path(video_path), Path(source_audio)
+    if not video_path.exists() or not source_audio.exists() or not scenes:
+        raise RuntimeError("Final verification blocked: missing video, narration, or scenes")
+    vd, ad = get_audio_duration(video_path), get_audio_duration(source_audio)
+    if vd <= 0 or ad <= 0 or vd + 0.25 < ad:
+        raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
+    if not is_long and not (50 <= vd <= 60.3):
+        raise RuntimeError(f"Short duration {vd:.2f}s is outside 50–60s; rewrite, never speed up/cut")
+    if is_long and vd < 360:
+        raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
+    aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
+    try:
+        subprocess.run([FFMPEG_BIN, "-y", "-v", "error", "-i", str(video_path), "-vn",
+                        "-ar", "16000", "-ac", "1", "-b:a", "48k", str(aud)], check=True)
+        if not _align_scenes_with_groq_whisper(copy.deepcopy(scenes), aud, vd, lang=lang):
+            raise RuntimeError("Final verification blocked: speech/ending mismatch or transcription unavailable")
+    finally:
+        aud.unlink(missing_ok=True)
+
+
 def produce_long_documentary(
     channel: dict,
     publish: bool = True,
@@ -164,6 +190,7 @@ def produce_long_documentary(
     # 5. بناء الفصول الزمنية (00:00 Chapters) ووصف السيو والجدولة المباشرة
     pub_res = None
     if publish:
+        verify_final_before_publish(out_mp4, scenes, audio_p, lang, is_long=True)
         best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
         if cands and Path(cands[0]["thumbnail_path"]).exists():
             best_doc_thumb = Path(cands[0]["thumbnail_path"])
@@ -281,9 +308,8 @@ def execute_channel_pipeline(
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
     else:
-        story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
-        scenes = story.get("scenes", [])
-        audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
+        # Reuse the already validated story and narration; regenerating here
+        # bypassed quality_gate and could change the content after approval.
         try:
             story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
             (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -362,6 +388,7 @@ def execute_channel_pipeline(
 
     pub_result = None
     if publish:
+        verify_final_before_publish(out_mp4, scenes, audio_path, lang, is_long=False)
         if not out_mp4.exists() or out_mp4.stat().st_size < 2_000_000:
             raise RuntimeError(f"[QUALITY GATE BLOCKED] Video {out_mp4} failed size check (<2MB); aborting publish.")
 

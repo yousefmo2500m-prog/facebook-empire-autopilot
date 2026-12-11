@@ -158,6 +158,49 @@ CHANNEL_TO_VOICE_ROLE = {
 }
 
 
+
+# Reviewed bilingual voice pairs: English uses the same source model and
+# identity processing as its Arabic counterpart, never a generic fallback.
+APPROVED_PAIRED_VOICES = {
+    "fb_ch6_mythic_vault_en": ("atef_narrator", "fb_ch1_mythic_lore"),
+    "ch8_mythic_vault_en": ("atef_narrator", "fb_ch1_mythic_lore"),
+    "fb_ch7_between_worlds_en": ("mohy_narrator", "fb_ch2_between_worlds"),
+    "ch9_between_worlds_en": ("mohy_narrator", "fb_ch2_between_worlds"),
+    "fb_ch8_lost_epochs_en": ("lost_epochs_narrator", "fb_ch3_lost_epochs"),
+    "ch10_lost_epochs_en": ("lost_epochs_narrator", "fb_ch3_lost_epochs"),
+    "fb_ch9_classified_files_en": ("classified_narrator", "fb_ch4_classified_files"),
+    "ch11_classified_files_en": ("classified_narrator", "fb_ch4_classified_files"),
+    "fb_ch10_cosmic_code_en": ("cosmic_narrator", "fb_ch5_cosmic_code"),
+    "ch12_cosmic_code_en": ("cosmic_narrator", "fb_ch5_cosmic_code"),
+}
+APPROVED_AR_IDS = {
+    "fb_ch1_mythic_lore": "fb_ch1_mythic_lore", "ch1_serdab_alasateer": "fb_ch1_mythic_lore",
+    "fb_ch2_between_worlds": "fb_ch2_between_worlds", "ch2_bayn_alawalim": "fb_ch2_between_worlds",
+    "fb_ch3_lost_epochs": "fb_ch3_lost_epochs", "ch3_zakirat_alard": "fb_ch3_lost_epochs",
+    "fb_ch4_classified_files": "fb_ch4_classified_files", "ch4_malafat_serriya": "fb_ch4_classified_files",
+    "fb_ch5_cosmic_code": "fb_ch5_cosmic_code", "ch5_shifrat_alkawn": "fb_ch5_cosmic_code",
+}
+
+def _apply_approved_voice_fx(path: Path) -> None:
+    """Approved sample chain: prior 0.96 pitch/EQ pass, then formant-preserving pitch.
+    Keep tempo at 1.0; fail closed if rubberband is unavailable.
+    """
+    tmp = path.with_name("approved_" + path.name)
+    filt = ("aresample=44100,asetrate=44100*0.96,aresample=44100,atempo=1.0416667,"
+            "equalizer=f=290:t=q:w=1:g=-1.2,equalizer=f=2800:t=q:w=1:g=1.0,"
+            "loudnorm=I=-16:TP=-1.5:LRA=9,"
+            "rubberband=tempo=1:pitch=1.22:formant=preserved:pitchq=quality,"
+            "equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3500:t=q:w=1:g=-0.8,"
+            "loudnorm=I=-16:TP=-1.5:LRA=9")
+    try:
+        subprocess.run([_get_ffmpeg_bin(), "-y", "-loglevel", "error", "-i", str(path),
+                        "-af", filt, "-c:a", "libmp3lame", "-b:a", "192k", str(tmp)], check=True)
+        if not tmp.exists() or tmp.stat().st_size < 1000:
+            raise RuntimeError("approved voice processing produced empty audio")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
 def _get_ffmpeg_bin() -> str:
     for candidate in ["/home/user/ffmpeg", "/home/user/.local/bin/ffmpeg", "ffmpeg"]:
         w = shutil.which(candidate)
@@ -411,6 +454,9 @@ def synthesize_character_speech(
                     if "timed out" in str(e).lower() or "connection" in str(e).lower():
                         consecutive_timeouts += 1
                     break
+
+    # Never silently substitute an unapproved speaker for an approved voice.
+    raise RuntimeError(f"Approved voice unavailable for {role}; publication blocked")
 
     # مسار الطوارئ الذكي: الحفاظ الصارم على جنس ونبرة الصوت (رجالي للراوي/الأبطال الذكور، نسائي للشخصيات النسائية) بدون ماسترينج مزدوج
     target_lang = "en-US" if (lang == "en" or "_en" in role) else "ar-EG"
@@ -705,6 +751,15 @@ def _align_scenes_with_groq_whisper(
         else:
             j -= 1
 
+    # Never invent timings for missing speech: a truncated narration can
+    # otherwise be made to look complete by interpolating the missing ending.
+    coverage = sum(x is not None for x in mapped) / n_s
+    tail_count = min(12, n_s)
+    tail_coverage = sum(x is not None for x in mapped[-tail_count:]) / tail_count
+    if coverage < 0.75 or tail_coverage < 0.5:
+        print(f"[!] Narration verification failed: coverage={coverage:.0%}, ending={tail_coverage:.0%}")
+        return False
+
     for idx in range(n_s):
         if mapped[idx] is None:
             prev_i = next((p for p in range(idx - 1, -1, -1) if mapped[p] is not None), None)
@@ -973,7 +1028,8 @@ def synthesize_one_take_kore_story(
 
     # 4. محاذاة بالملي ثانية عبر Groq Whisper (Global Needleman-Wunsch DP) لضمان تطابق 100% بين الصوت والمشاهد والكاريوكي
     final_master_dur = _get_mp3_duration(out_mp3)
-    _align_scenes_with_groq_whisper(scenes, out_mp3, final_master_dur, lang=lang_code)
+    if not _align_scenes_with_groq_whisper(scenes, out_mp3, final_master_dur, lang=lang_code):
+        raise RuntimeError("Narration completeness could not be verified; refusing to render or publish")
 
     # تقطيع نسخ مرجعية لكل مشهد متطابقة مع التوقيت للتحقق أو الاستخدام الفردي
     for idx, sc in enumerate(scenes):
@@ -1068,11 +1124,13 @@ def synthesize_story_scenes_audio(
     ffmpeg_bin = _get_ffmpeg_bin()
 
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
-    _roles_present = {str(sc.get("voice_role", "narrator")).strip().lower() for sc in scenes}
-    is_multi_actor_channel = (
-        str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim",
-                            "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
-        or len(_roles_present - {"narrator", "default", ""}) >= 1
+    if str(channel_id or "") in APPROVED_PAIRED_VOICES:
+        default_narrator_role = APPROVED_PAIRED_VOICES[str(channel_id)][0]
+    # Scene metadata is untrusted: a stray character role must never turn a
+    # narrator-only channel into a multi-actor channel.
+    is_multi_actor_channel = str(channel_id) in (
+        "fb_ch2_between_worlds", "ch2_bayn_alawalim",
+        "fb_ch7_between_worlds_en", "ch9_between_worlds_en",
     )
     is_long_movie = len(scenes) > 16
 
@@ -1104,9 +1162,7 @@ def synthesize_story_scenes_audio(
         raw_role = (sc.get("voice_role") or "narrator").strip().lower()
         if not is_multi_actor_channel:
             role = default_narrator_role
-        elif lang != "ar":
-            role = "narrator_en"
-        elif raw_role in ("narrator", "default", ""):
+        elif raw_role in ("narrator", "narrator_en", "default", ""):
             role = default_narrator_role
         else:
             role = raw_role if raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
@@ -1175,7 +1231,13 @@ def synthesize_story_scenes_audio(
         "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # بصمة صوتية مميزة لكل قناة (طبقة/سرعة/EQ) — تمنع تشابه الـ 14 قناة
-    _apply_channel_identity_fx(out_mp3, str(channel_id or ""))
+    chkey = str(channel_id or "")
+    paired_profile = APPROVED_PAIRED_VOICES.get(chkey)
+    fx_id = paired_profile[1] if paired_profile else APPROVED_AR_IDS.get(chkey, chkey)
+    _apply_channel_identity_fx(out_mp3, fx_id)
+    if paired_profile or chkey in APPROVED_AR_IDS:
+        _apply_approved_voice_fx(out_mp3)
     final_total_dur = _get_mp3_duration(out_mp3)
-    _align_scenes_with_groq_whisper(scenes, out_mp3, final_total_dur, lang=lang, preserve_scene_boundaries=True)
+    if not _align_scenes_with_groq_whisper(scenes, out_mp3, final_total_dur, lang=lang, preserve_scene_boundaries=True):
+        raise RuntimeError("Narration completeness could not be verified; refusing publication")
     return out_mp3
