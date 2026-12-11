@@ -2,71 +2,71 @@
   "tokens": {
     "HF_TOKEN_10": {
       "spent_sec": 0.0,
-      "window_start": 1796988449,
-      "calls": 10,
+      "window_start": 1796997713,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_8": {
       "spent_sec": 0.0,
-      "window_start": 1796988450,
-      "calls": 13,
+      "window_start": 1796997714,
+      "calls": 14,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_9": {
       "spent_sec": 0.0,
-      "window_start": 1796988451,
-      "calls": 15,
+      "window_start": 1796997714,
+      "calls": 16,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_1": {
       "spent_sec": 0.0,
-      "window_start": 1796988452,
-      "calls": 10,
+      "window_start": 1796997715,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_2": {
       "spent_sec": 0.0,
-      "window_start": 1796988453,
-      "calls": 10,
+      "window_start": 1796997715,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_3": {
       "spent_sec": 0.0,
-      "window_start": 1796988454,
-      "calls": 10,
+      "window_start": 1796997716,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_4": {
       "spent_sec": 0.0,
-      "window_start": 1796988455,
-      "calls": 10,
+      "window_start": 1796997716,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_5": {
       "spent_sec": 0.0,
-      "window_start": 1796988455,
-      "calls": 10,
+      "window_start": 1796997717,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_6": {
       "spent_sec": 0.0,
-      "window_start": 1796988456,
-      "calls": 10,
+      "window_start": 1796997717,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_7": {
       "spent_sec": 0.0,
-      "window_start": 1796988457,
-      "calls": 13,
+      "window_start": 1796997718,
+      "calls": 14,
       "failures": 0,
       "exhausted_until": 0
     },
@@ -302,5 +302,5 @@
       "exhausted_until": 1796933666
     }
   },
-  "updated": 1796990876
+  "updated": 1796997718
 }
