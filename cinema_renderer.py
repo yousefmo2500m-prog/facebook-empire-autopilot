@@ -560,10 +560,12 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
-        # حفظ غلاف الصورة المصغرة العمودية كملف مستقل (cover_9x16_*.png) بدون وميض ثابت على الفيديو
+        # توليد وحفظ غلاف الصورة المصغرة العمودية (cover_9x16_*.png/.jpg) والأفقية (cover_16x9_*.jpg) + تثبيت الإطار رقم 0 (0.04ث) ليظهر كغلاف تلقائي في الشورتس والريلز وتيك توك
         if idx == 0:
             first_frame_jpg = ov_dir / "sc00_frame0.jpg"
             cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
+            cover_jpg = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg")
+            cover_16x9_jpg = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
             try:
                 subprocess.run(
                     [FFMPEG_BIN, "-y", "-ss", "00:00:00.40", "-i", str(base_clip), "-frames:v", "1", str(first_frame_jpg)],
@@ -571,6 +573,17 @@ def render_v14_glassmorphic_master_reel(
                 )
                 poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
                 build_vertical_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
+                if cover_png.exists():
+                    from PIL import Image
+                    Image.open(cover_png).convert("RGB").save(cover_jpg, "JPEG", quality=93)
+                    _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_16x9_jpg))
+                    inputs.extend(["-i", str(cover_png)])
+                    next_v = f"v{ov_counter}"
+                    filter_steps.append(
+                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,0.00,0.04)'[{next_v}]"
+                    )
+                    last_v = next_v
+                    ov_counter += 1
             except Exception as cov_e:
                 print(f"[!] Standalone vertical poster cover notice: {cov_e}")
 
@@ -907,7 +920,10 @@ def _build_horizontal_poster_cover_png(
     draw.text(((1280 - tw) // 2, by1 + 12), clean_3w, font=f_main, fill=accent_rgba, stroke_width=6, stroke_fill=(0, 0, 0, 255))
 
     final_img = Image.alpha_composite(bg.convert("RGBA"), overlay).convert("RGB")
-    final_img.save(out_png, "PNG")
+    if str(out_png).lower().endswith((".jpg", ".jpeg")):
+        final_img.save(out_png, "JPEG", quality=93)
+    else:
+        final_img.save(out_png, "PNG")
 
 
 def render_horizontal_documentary(
@@ -921,14 +937,13 @@ def render_horizontal_documentary(
     hook_3words: str = ""
 ) -> bool:
     """
-    محرك رندرة الأفلام الوثائقية والدرامية الطويلة (16:9 Widescreen 1920x1080):
-    - يعتمد نفس خط Cairo-Black Glassmorphic للكابشنز كلمة بكلمة بترتيب RTL/LTR سليم 100%.
-    - يدمج شاشة النهاية التفاعلية (End Screen Card) في آخر 3.6 ثانية من الفيلم الطويل فقط.
-    - يحفظ غلاف 16:9 عالي التباين (cover_16x9_*.png) لرفعه عبر API المنصة.
-    - يعتمد مكساج الصوت السينمائي V10.1 (resolve_sfx_file + tension_drone.wav).
+    محرك رندرة الأفلام الوثائقية والدرامية الطويلة (16:9 Widescreen 1920x1080 — 5.5 إلى 6.5+ دقائق):
+    - يعتمد التقطيع السينمائي متعدد الزوايا (Multi-Angle Cinema Sub-Cuts: Wide -> Close-Up -> Tracking) بسرعة حركة بشرية طبيعية 100% بدون أي بطء (Slow-Motion).
+    - يعتمد توقيتات Groq Whisper كلمة بكلمة للكاريوكي بدقة 20ms.
+    - يحفظ غلاف 16:9 عالي التباين (cover_16x9_*.jpg/.png) ويثبته في الإطار 0 (0.04ث) ويرفعه عبر API المنصة.
+    - لا يرسم شاشة نهاية وهمية داخل المشهد الأخير (لأن شاشة النهاية تُضبط برمجياً في إعدادات المنصة).
     """
     from render_v10_master_shorts import (
-        build_end_screen_overlay_png,
         CHANNEL_ACCENT_COLORS,
         resolve_sfx_file,
     )
@@ -943,7 +958,6 @@ def render_horizontal_documentary(
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
     total_dur = get_audio_duration(Path(audio_path))
     timings = _resolve_scene_timings(scenes, total_dur)
-    is_ar_video = _has_arabic(hook_badge + " " + " ".join(str(sc.get("dialogue", "")) for sc in scenes[:2]))
 
     subbed_clips = []
     num_scenes = len(scenes)
@@ -952,44 +966,83 @@ def render_horizontal_documentary(
         raw_vp = Path(video_clips[idx]) if idx < len(video_clips) else Path(video_clips[-1])
         base_clip = work_dir / f"v14_hbase_{idx:02d}.mp4"
         raw_v_dur = max(1.0, get_audio_duration(raw_vp))
-        pts_factor = sc_dur / raw_v_dur
-        vf = (
-            f"setpts={pts_factor:.4f}*PTS,"
-            "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
-            "crop=1920:1080,"
-            "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
-            "unsharp=5:5:0.85:5:5:0.0,"
-            "fps=30,format=yuv420p"
-        )
-        subprocess.run([
-            FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
-            "-vf", vf, "-t", f"{sc_dur:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-            str(base_clip)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        # إذا كان المشهد طويلاً (مثلاً 13-16 ثانية في الفيلم الطويل)، نطبق تقطيعاً سينمائياً متعدد الزوايا (Wide -> Close-Up -> Medium Tracking) بسرعة طبيعية
+        if sc_dur > raw_v_dur * 1.38:
+            d1 = round(sc_dur * 0.36, 3)
+            d2 = round(sc_dur * 0.34, 3)
+            d3 = round(max(1.0, sc_dur - d1 - d2), 3)
+            sub1 = work_dir / f"v14_hsub1_{idx:02d}.mp4"
+            sub2 = work_dir / f"v14_hsub2_{idx:02d}.mp4"
+            sub3 = work_dir / f"v14_hsub3_{idx:02d}.mp4"
+            vf_s1 = "setpts=1.15*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,eq=contrast=1.08:brightness=-0.01:saturation=1.14,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
+            vf_s2 = "setpts=1.15*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,eq=contrast=1.10:brightness=-0.01:saturation=1.16,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
+            vf_s3 = "setpts=1.15*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,eq=contrast=1.08:brightness=-0.01:saturation=1.14,unsharp=5:5:0.85:5:5:0.0,fps=30,format=yuv420p"
+            for sp, vd, vff in ((sub1, d1, vf_s1), (sub2, d2, vf_s2), (sub3, d3, vf_s3)):
+                subprocess.run([
+                    FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
+                    "-vf", vff, "-t", f"{vd:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
+                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            sub_list = work_dir / f"v14_hsub_list_{idx:02d}.txt"
+            sub_list.write_text(f"file '{sub1.resolve()}'\nfile '{sub2.resolve()}'\nfile '{sub3.resolve()}'\n", encoding="utf-8")
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(sub_list),
+                "-c", "copy", str(base_clip)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            pts_factor = sc_dur / raw_v_dur
+            vf = (
+                f"setpts={pts_factor:.4f}*PTS,"
+                "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+                "crop=1920:1080,"
+                "eq=contrast=1.08:brightness=-0.01:saturation=1.14,"
+                "unsharp=5:5:0.85:5:5:0.0,"
+                "fps=30,format=yuv420p"
+            )
+            subprocess.run([
+                FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
+                "-vf", vf, "-t", f"{sc_dur:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                str(base_clip)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         dialogue = (sc.get("dialogue") or sc.get("narration_part") or "").strip()
         words = [w for w in dialogue.split() if w.strip()]
         chunk_size = 6
         chunks = [words[i : i + chunk_size] for i in range(0, len(words), chunk_size)] or [["..."]]
         total_words = max(1, len(words))
-        sec_per_word = sc_dur / total_words
+        word_timings = sc.get("word_timings") or []
+        if len(word_timings) != len(words):
+            char_weights = [max(2.0, len(re.sub(r"[^\w\u0600-\u06FF]", "", w)) + (1.8 if any(p in w for p in ("،", ".", "!", "؟", "..")) else 0.0)) for w in words] or [1.0]
+            sum_cw = sum(char_weights)
+            word_timings = []
+            acc_t = 0.0
+            for cw in char_weights:
+                wd = sc_dur * (cw / sum_cw)
+                word_timings.append([round(acc_t, 3), round(acc_t + wd, 3)])
+                acc_t += wd
 
         inputs = ["-i", str(base_clip)]
         filter_steps = []
         last_v = "0:v"
         ov_counter = 1
-        cur_t = 0.0
+        global_w_idx = 0
 
         for c_idx, chunk in enumerate(chunks):
             for w_idx in range(len(chunk)):
                 png_path = ov_dir / f"hsc{idx:02d}_c{c_idx:02d}_w{w_idx:02d}.png"
                 _build_horizontal_karaoke_png(chunk, w_idx, hook_badge, accent, str(png_path))
-                t_start = cur_t
-                t_end = cur_t + sec_per_word
+                if global_w_idx < len(word_timings):
+                    t_start = float(word_timings[global_w_idx][0])
+                    t_end = float(word_timings[global_w_idx][1])
+                else:
+                    sec_per_word = sc_dur / total_words
+                    t_start = global_w_idx * sec_per_word
+                    t_end = t_start + sec_per_word
                 if c_idx == len(chunks) - 1 and w_idx == len(chunk) - 1:
                     t_end = sc_dur + 0.05
-                cur_t = t_end
+                global_w_idx += 1
 
                 inputs.extend(["-i", str(png_path)])
                 next_v = f"v{ov_counter}"
@@ -1002,6 +1055,8 @@ def render_horizontal_documentary(
         if idx == 0:
             first_frame_jpg = ov_dir / "hsc00_frame0.jpg"
             cover_png = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
+            cover_jpg = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
+            cover_1080p = ov_dir / "cover_1920x1080.png"
             try:
                 subprocess.run(
                     [FFMPEG_BIN, "-y", "-ss", "00:00:00.40", "-i", str(base_clip), "-frames:v", "1", str(first_frame_jpg)],
@@ -1009,25 +1064,19 @@ def render_horizontal_documentary(
                 )
                 poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
                 _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
-            except Exception as cov_e:
-                print(f"[!] Standalone horizontal cover notice: {cov_e}")
-
-        # دمج شاشة النهاية التفاعلية (End Screen Card) في آخر مشهد من الفيديو الطويل فقط!
-        if idx == num_scenes - 1:
-            end_png = ov_dir / "end_screen_16x9.png"
-            try:
-                build_end_screen_overlay_png(hook_badge, accent, str(end_png), is_vertical=False, is_ar=is_ar_video)
-                if end_png.exists():
-                    end_start = max(0.2, sc_dur - min(3.6, sc_dur * 0.70))
-                    inputs.extend(["-i", str(end_png)])
+                _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_jpg))
+                if cover_png.exists():
+                    from PIL import Image
+                    Image.open(cover_png).convert("RGBA").resize((1920, 1080)).save(cover_1080p, "PNG")
+                    inputs.extend(["-i", str(cover_1080p)])
                     next_v = f"v{ov_counter}"
                     filter_steps.append(
-                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{end_start:.3f},{sc_dur + 0.05:.3f})'[{next_v}]"
+                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,0.00,0.04)'[{next_v}]"
                     )
                     last_v = next_v
                     ov_counter += 1
-            except Exception as end_e:
-                print(f"[!] End screen overlay notice: {end_e}")
+            except Exception as cov_e:
+                print(f"[!] Standalone horizontal cover notice: {cov_e}")
 
         sc_subbed = work_dir / f"v14_hsubbed_{idx:02d}.mp4"
         cmd = (

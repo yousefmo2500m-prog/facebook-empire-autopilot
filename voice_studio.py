@@ -779,6 +779,37 @@ def synthesize_one_take_kore_story(
     out_mp3 = Path(out_mp3)
     ffmpeg_bin = _get_ffmpeg_bin()
 
+    # إذا كان فيلماً طويلاً (أكثر من 12 مشهداً، مثلاً 24 مشهداً لمدة 5.5-6.5+ دقائق)، نولده على فصول متصلة (6 مشاهد لكل فصل) بنفس صوت Kore
+    if len(scenes) > 12:
+        chapter_size = 6
+        chapter_mp3s = []
+        cum_offset = 0.0
+        for ch_idx, start_i in enumerate(range(0, len(scenes), chapter_size)):
+            ch_scenes = scenes[start_i : start_i + chapter_size]
+            ch_dir = work_dir / f"kore_ch_{ch_idx:02d}"
+            ch_mp3 = work_dir / f"kore_chapter_{ch_idx:02d}.mp3"
+            ch_target_sec = max(78.0, len(ch_scenes) * 14.5)
+            synthesize_one_take_kore_story(
+                ch_scenes, ch_dir, ch_mp3, lang_code=lang_code, target_total_sec=ch_target_sec
+            )
+            ch_dur = _get_mp3_duration(ch_mp3)
+            for sc in ch_scenes:
+                sc["start_sec"] = round(float(sc.get("start_sec", 0.0)) + cum_offset, 3)
+                sc["end_sec"] = round(float(sc.get("end_sec", 0.0)) + cum_offset, 3)
+            cum_offset = round(cum_offset + ch_dur, 3)
+            chapter_mp3s.append(ch_mp3)
+
+        concat_txt = work_dir / "_kore_chapters_concat.txt"
+        with open(concat_txt, "w", encoding="utf-8") as f:
+            for p in chapter_mp3s:
+                f.write(f"file '{p.resolve()}'\n")
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        )
+        print(f"[✓] Multi-Chapter Long-Form Kore Master Audio Ready: {cum_offset:.1f}s ({cum_offset/60.0:.2f} minutes)")
+        return out_mp3
+
     # 1. دمج نصوص المشاهد العشرة في نص عربي واحد متصل بوقفات تنفس درامية طبيعية
     cleaned_lines = []
     for sc in scenes:
@@ -873,7 +904,10 @@ def synthesize_one_take_kore_story(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     raw_dur = _get_mp3_duration(trimmed_mp3)
-    tempo = max(1.08, min(1.48, raw_dur / max(48.0, target_total_sec)))
+    if target_total_sec >= 70.0:
+        tempo = max(1.00, min(1.16, raw_dur / max(75.0, target_total_sec)))
+    else:
+        tempo = max(1.08, min(1.48, raw_dur / max(48.0, target_total_sec)))
 
     paced_mp3 = work_dir / "_kore_one_take_paced.mp3"
     subprocess.run([
@@ -1045,17 +1079,18 @@ def synthesize_story_scenes_audio(
 
     default_narrator_role = CHANNEL_TO_VOICE_ROLE.get(channel_id or "", "narrator" if lang == "ar" else "narrator_en")
     _roles_present = {str(sc.get("voice_role", "narrator")).strip().lower() for sc in scenes}
-    is_multi_actor_channel = True or (
+    is_multi_actor_channel = (
         str(channel_id) in ("fb_ch2_between_worlds", "ch2_bayn_alawalim",
                             "fb_ch7_between_worlds_en", "ch9_between_worlds_en")
-        or len(_roles_present - {"narrator", "default", ""}) >= 1   # quality_gate فرض طاقم تمثيل
+        or len(_roles_present - {"narrator", "default", ""}) >= 1
     )
+    is_long_movie = len(scenes) > 12
 
     # لقنوات Kore ذات الراوي الواحد (دفتر راوي CH6 والدليل الأخير CH7 والزوج الإنجليزي المقابل):
-    # توليد القصة كاملة في تسجيل متصل واحد (Single Continuous One-Take) مع مطابقة نقاط التنفس (silencedetect) لمنع أي تبديل للصوت نهائياً!
+    # توليد القصة كاملة في تسجيل متصل واحد للشورتس (54.5ث)، أو فصول متصلة للأفلام الطويلة (5.5 إلى 6.5+ دقائق)
     if default_narrator_role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "kore_storytellers_ledger_en", "kore_the_final_clue_en", "gemini_kore") or str(channel_id) in ("ch6_daftar_rawi", "ch7_aldalil_alakhir", "fb_ch11_storytellers_ledger_en", "fb_ch12_the_final_clue_en"):
         target_lang_code = "en-US" if lang == "en" else "ar-EG"
-        target_sec = 54.5 if len(scenes) <= 10 else (len(scenes) * 7.5)
+        target_sec = 54.5 if not is_long_movie else max(345.0, len(scenes) * 14.5)
         return synthesize_one_take_kore_story(
             scenes=scenes,
             work_dir=work_dir,
@@ -1066,9 +1101,9 @@ def synthesize_story_scenes_audio(
 
     scene_mp3s = []
     curr_time = 0.0
-    pause_sec = 0.08  # وقفة محكمة 80ms وفق معيار V10.1 المعتمد في الفيديوهات التجريبية
+    pause_sec = 0.26 if is_long_movie else 0.08  # وقفة تنفس وثائقية للأفلام الطويلة (260ms) ووقفة سريعة للشورتس (80ms)
 
-    silence_p = work_dir / "_pause_80ms.mp3"
+    silence_p = work_dir / "_pause_gap.mp3"
     subprocess.run([
         ffmpeg_bin, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
         "-t", f"{pause_sec}", "-c:a", "libmp3lame", "-b:a", "192k", str(silence_p)
@@ -1077,10 +1112,6 @@ def synthesize_story_scenes_audio(
     for idx, sc in enumerate(scenes):
         line_text = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
         raw_role = (sc.get("voice_role") or "narrator").strip().lower()
-        # بصمة القناة: الصوت الثاني يتنوّع تلقائياً لو المولّد أعاد "narrator" لكل المشاهد
-        _second = VIM.second_voice(channel_id) if VIM else None
-        if is_multi_actor_channel and raw_role == "narrator" and _second and idx % 4 == 3:
-            raw_role = _second
         if not is_multi_actor_channel:
             role = default_narrator_role
         elif lang != "ar":
@@ -1089,13 +1120,6 @@ def synthesize_story_scenes_audio(
             role = default_narrator_role
         else:
             role = raw_role if raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
-
-        # بوابة G5: تقسيم السطر الطويل إلى جملتين متصلتين بنفس الصوت (زيادة كثافة القطع)
-        if len(_clean_tts_text(line_text).split()) > 13:
-            _parts = [p.strip() for p in re.split(r"(?<=[،.!؟…])\s+", line_text) if p.strip()]
-            if len(_parts) > 1:
-                _mid = len(_parts) // 2
-                line_text = " ... ".join([" ".join(_parts[:_mid]), " ".join(_parts[_mid:])])
 
         raw_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}_raw.mp3"
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"
@@ -1125,11 +1149,12 @@ def synthesize_story_scenes_audio(
                 lang=lang,
                 call_idx=idx
             )
-        # قص الصمت الميت + إيقاع سردي طبيعي 1.08x مطابق 100% لفيديوهات المعاينة V10.1 (scripts_v10_egyptian.py)
+        # قص الصمت الميت + إيقاع سردي طبيعي (1.00x للأفلام الوثائقية الطويلة، 1.08x للشورتس)
+        scene_tempo = "1.00" if is_long_movie else "1.08"
         try:
             subprocess.run([
                 ffmpeg_bin, "-y", "-i", str(raw_mp3),
-                "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-35dB,atempo=1.08",
+                "-af", f"silenceremove=start_periods=1:start_duration=0.03:start_threshold=-35dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-35dB,atempo={scene_tempo}",
                 "-c:a", "libmp3lame", "-b:a", "192k", str(line_mp3)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             raw_mp3.unlink(missing_ok=True)
@@ -1162,4 +1187,6 @@ def synthesize_story_scenes_audio(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # بصمة صوتية مميزة لكل قناة (طبقة/سرعة/EQ) — تمنع تشابه الـ 14 قناة
     _apply_channel_identity_fx(out_mp3, str(channel_id or ""))
+    final_total_dur = _get_mp3_duration(out_mp3)
+    _align_scenes_with_groq_whisper(scenes, out_mp3, final_total_dur, lang=lang, preserve_scene_boundaries=True)
     return out_mp3

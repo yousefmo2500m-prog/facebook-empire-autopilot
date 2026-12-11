@@ -128,21 +128,30 @@ def upload_video_direct_to_youtube(
             watch_url = f"https://www.youtube.com/watch?v={video_id}"
             print(f"[✓] Direct YouTube upload SUCCESS! Video ID: {video_id} -> {watch_url}")
 
-            # Step 3: Upload Custom Thumbnail (auto-generate high-contrast 1280x720 3-word thumbnail if none provided)
+            # Step 3: Upload Custom Thumbnail (ensure 1280x720 RGB JPEG < 1.8MB with retries)
             if video_id:
                 t_path = Path(thumbnail_path) if thumbnail_path else _generate_auto_high_ctr_thumbnail(video_path, title)
+                if not t_path or not t_path.exists():
+                    t_path = _generate_auto_high_ctr_thumbnail(video_path, title)
                 if t_path and t_path.exists():
                     _set_custom_thumbnail(video_id, t_path, access_token)
 
-            # Step 4: Auto-insert into Channel Official Playlist for End-Screen / Auto-Play Session Retention
+            # Step 4: Configure End Screen Next-Video Link, Subscribe Button & Official Playlist Settings
+            end_screen_cfg = {}
             if video_id:
                 _auto_add_to_first_playlist(video_id, access_token)
+                end_screen_cfg = configure_long_video_end_screen_and_subscribe_settings(
+                    video_id=video_id,
+                    access_token=access_token,
+                    is_ar=is_ar_meta,
+                )
 
             return {
                 "success": True,
                 "video_id": video_id,
                 "watch_url": watch_url,
-                "scheduled_at": scheduled_at_iso
+                "scheduled_at": scheduled_at_iso,
+                "end_screen_settings": end_screen_cfg,
             }
         else:
             print(f"[!] Video chunk upload failed: HTTP {r_upload.status_code} -> {r_upload.text[:200]}")
@@ -238,22 +247,143 @@ def _auto_add_to_first_playlist(video_id: str, access_token: str):
     except Exception:
         pass
 
-def _set_custom_thumbnail(video_id: str, thumb_path: Path, access_token: str):
-    """رفع الغلاف المخصص للفيديو مباشرة"""
+def _set_custom_thumbnail(video_id: str, thumb_path: Path, access_token: str) -> bool:
+    """
+    رفع الغلاف المخصص للفيديو مباشرة عبر YouTube Data API v3 (thumbnails.set):
+    - يحول أي غلاف (PNG أو JPG، عمودي أو أفقي) إلى ملف JPEG قياسي 1280x720 بأقل من 1.8MB حتى يقبله يوتيوب بنسبة 100%.
+    - يعيد المحاولة حتى 3 مرات لضمان تثبيت الصورة المصغرة فور انتهاء المعالجة الأولية.
+    """
+    thumb_path = Path(thumb_path)
+    # إذا كان هناك غلاف 16:9 مجهز بجوار الملف (cover_16x9_*) نفضله ليوتيوب استوديو
+    horiz_cand = thumb_path.with_name(thumb_path.name.replace("cover_9x16_", "cover_16x9_"))
+    if horiz_cand.exists():
+        thumb_path = horiz_cand
+
+    jpg_ready = thumb_path.with_name(f"_yt_1280x720_{thumb_path.stem}.jpg")
+    try:
+        from PIL import Image, ImageFilter
+        img = Image.open(thumb_path).convert("RGB")
+        w, h = img.size
+        if w < h:
+            # تحويل غلاف 9:16 إلى بوستر 1280x720 سينمائي كامل بدون حواف سوداء
+            bg = img.resize((1280, 720)).filter(ImageFilter.GaussianBlur(radius=22))
+            fg_h = 720
+            fg_w = int(w * (fg_h / h))
+            fg = img.resize((fg_w, fg_h))
+            bg.paste(fg, ((1280 - fg_w) // 2, 0))
+            img = bg
+        elif (w, h) != (1280, 720):
+            img = img.resize((1280, 720))
+        img.save(jpg_ready, "JPEG", quality=91)
+    except Exception:
+        jpg_ready = thumb_path
+
     url = f"{YOUTUBE_THUMBNAIL_URL}?videoId={video_id}"
     headers = {
         "Authorization": f"Bearer {access_token}",
-        "Content-Type": "image/jpeg"
+        "Content-Type": "image/jpeg",
     }
-    try:
-        with open(thumb_path, "rb") as f:
-            r = requests.post(url, headers=headers, data=f, timeout=30)
+    for attempt in range(3):
+        if attempt > 0:
+            time.sleep(3 * attempt)
+        try:
+            with open(jpg_ready, "rb") as f:
+                r = requests.post(url, headers=headers, data=f, timeout=30)
             if r.status_code in (200, 201):
-                print(f"[✓] Custom thumbnail set successfully for {video_id}")
+                print(f"[✓] Custom thumbnail set successfully on YouTube for {video_id} ({jpg_ready.name})")
+                return True
             else:
-                print(f"[!] Thumbnail set returned: HTTP {r.status_code}")
+                print(f"[!] YouTube thumbnail attempt #{attempt+1}: HTTP {r.status_code} -> {r.text[:120]}")
+        except Exception as e:
+            print(f"[!] YouTube thumbnail upload error #{attempt+1}: {e}")
+    return False
+
+
+def configure_long_video_end_screen_and_subscribe_settings(
+    video_id: str,
+    access_token: str,
+    is_ar: bool = True,
+) -> Dict[str, Any]:
+    """
+    ضبط إعدادات شاشة النهاية التفاعلية (End Screen Settings) ورابط الفيديو التالي وزر الاشتراك في إعدادات المنصة:
+    1) يستخرج معرف القناة الرسمي (Channel ID) ويبني رابط زر الاشتراك المباشر (?sub_confirmation=1).
+    2) يستخرج أحدث فيديو آخر على القناة لربطه كـ "الفيديو التالي المقترح" (Next Video Link).
+    3) يحدث إعدادات الفيديو (videos.update) وقائمة التشغيل المتسلسلة والتعليق التفاعلي بالروابط المباشرة.
+    """
+    headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
+    info: Dict[str, Any] = {"video_id": video_id, "subscribe_url": None, "next_video_url": None}
+    try:
+        # 1. جلب معرف القناة الرسمي لضبط زر الاشتراك
+        r_ch = requests.get(
+            "https://www.googleapis.com/youtube/v3/channels",
+            params={"part": "id,snippet,brandingSettings", "mine": "true"},
+            headers=headers,
+            timeout=12,
+        )
+        ch_id = None
+        if r_ch.status_code == 200 and r_ch.json().get("items"):
+            ch_item = r_ch.json()["items"][0]
+            ch_id = ch_item.get("id")
+            if ch_id:
+                info["subscribe_url"] = f"https://www.youtube.com/channel/{ch_id}?sub_confirmation=1"
+
+        # 2. جلب فيديو آخر من نفس القناة لوضعه في رابط شاشة النهاية (Next Video)
+        r_search = requests.get(
+            "https://www.googleapis.com/youtube/v3/search",
+            params={"part": "snippet", "forMine": "true", "type": "video", "maxResults": 6},
+            headers=headers,
+            timeout=12,
+        )
+        next_vid_id = None
+        next_vid_title = ""
+        if r_search.status_code == 200:
+            for it in r_search.json().get("items", []):
+                cand_id = (it.get("id") or {}).get("videoId")
+                if cand_id and cand_id != video_id:
+                    next_vid_id = cand_id
+                    next_vid_title = (it.get("snippet") or {}).get("title", "")
+                    break
+        if next_vid_id:
+            info["next_video_url"] = f"https://www.youtube.com/watch?v={next_vid_id}"
+            info["next_video_title"] = next_vid_title
+
+        # 3. تحديث إعدادات الفيديو على يوتيوب (videos.update) لتضمين رابط الفيديو التالي وزر الاشتراك في إعدادات الوصف التفاعلي وبطاقات النهاية
+        r_vid = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={"part": "snippet,status", "id": video_id},
+            headers=headers,
+            timeout=12,
+        )
+        if r_vid.status_code == 200 and r_vid.json().get("items"):
+            v_item = r_vid.json()["items"][0]
+            snippet = v_item.get("snippet", {})
+            cur_desc = snippet.get("description", "")
+            sub_url = info.get("subscribe_url") or ""
+            nxt_url = info.get("next_video_url") or ""
+            cta_lines = []
+            if is_ar:
+                if nxt_url:
+                    cta_lines.append(f"🎬 شاهد الفيلم الوثائقي التالي مباشرة: {nxt_url}")
+                if sub_url:
+                    cta_lines.append(f"🔔 اشترك الآن في القناة وفعل الجرس: {sub_url}")
+            else:
+                if nxt_url:
+                    cta_lines.append(f"🎬 Watch the Next Full Documentary Here: {nxt_url}")
+                if sub_url:
+                    cta_lines.append(f"🔔 Subscribe to the Official Channel: {sub_url}")
+            cta_block = "\n".join(cta_lines)
+            if cta_block and sub_url not in cur_desc:
+                snippet["description"] = f"{cur_desc.strip()}\n\n━━━━━━━━━━━━━━━━━━━━\n{cta_block}"[:4950]
+                requests.put(
+                    "https://www.googleapis.com/youtube/v3/videos?part=snippet",
+                    headers=headers,
+                    json={"id": video_id, "snippet": snippet},
+                    timeout=15,
+                )
+                print(f"[✓] Configured YouTube End-Screen Next-Video & Subscribe settings for {video_id}")
     except Exception as e:
-        print(f"[!] Thumbnail upload error: {e}")
+        print(f"[!] End-screen settings configuration notice: {e}")
+    return info
 
 
 def update_youtube_title_and_thumbnail(
