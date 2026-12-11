@@ -134,11 +134,20 @@ def produce_long_documentary(
                 clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
 
-    # 4. الرندرة العريضة 16:9 مع الكابشنز وشاشة النهاية والغلاف
+    # 4. توليد وتحكيم الصور المصغرة الثلاث عبر 4 قضاة ذكاء اصطناعي (FLUX + Llama-4-Scout Vision + GPT-OSS-120B + Qwen3) قبل الرندرة
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
     pkg_bundle = story.get("packaging_bundle") or {}
+    cands = []
+    try:
+        from packaging_council import render_ab_thumbnail_candidates
+        cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
+        if pkg_bundle.get("winner_title"):
+            doc_title = pkg_bundle["winner_title"]
+            clean_title = doc_title
+    except Exception as th_e:
+        print(f"[!] 4-AI Thumbnail Jury notice: {th_e}")
+
     hook_3w = str(pkg_bundle.get("winner_thumb_3words") or clean_title[:22]).strip()
-    # الشارة العلوية = اسم القناة فقط (كانت جملة كاملة فتظهر مشوّشة/مقلوبة في الطباعة RTL)
     hook_badge = story.get("hook_badge") or ch_name
     render_horizontal_documentary(
         video_clips=video_clips,
@@ -155,14 +164,11 @@ def produce_long_documentary(
     # 5. بناء الفصول الزمنية (00:00 Chapters) ووصف السيو والجدولة المباشرة
     pub_res = None
     if publish:
-        best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
-        try:
-            from packaging_council import render_ab_thumbnail_candidates
-            cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir)
-            if cands and Path(cands[0]["thumbnail_path"]).exists():
-                best_doc_thumb = Path(cands[0]["thumbnail_path"])
-        except Exception:
-            pass
+        best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
+        if cands and Path(cands[0]["thumbnail_path"]).exists():
+            best_doc_thumb = Path(cands[0]["thumbnail_path"])
+        elif not best_doc_thumb.exists():
+            best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
 
         full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
         t_cursor = 0.0
@@ -334,6 +340,13 @@ def execute_channel_pipeline(
 
         out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
         pkg_bundle_pre = story.get("packaging_bundle") or {}
+        try:
+            from packaging_council import render_ab_thumbnail_candidates
+            pre_cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle_pre, temp_dir, channel_badge=ch_name)
+            if pre_cands and pkg_bundle_pre.get("winner_title"):
+                story["hook_title"] = pkg_bundle_pre["winner_title"]
+        except Exception as pre_e:
+            print(f"[!] Pre-render 4-AI Thumbnail Jury notice: {pre_e}")
         hook_3w_pre = str(pkg_bundle_pre.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip()
         render_vertical_reel(
             video_clips=video_clips,
@@ -389,14 +402,18 @@ def execute_channel_pipeline(
             )
             tags = [ch_name, "قصص غموض", "قصص واقعية", "تحقيقات", "ألغاز محيرة", "وثائقي قصير"]
 
-        best_thumb_path = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
+        best_thumb_path = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg")
         ab_candidates = []
         try:
             from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
             pkg_bundle = story.get("packaging_bundle") or {}
-            ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir)
-            if ab_candidates and not best_thumb_path.exists():
+            ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
+            if ab_candidates and Path(ab_candidates[0].get("thumbnail_9x16_path", "")).exists():
+                best_thumb_path = Path(ab_candidates[0]["thumbnail_9x16_path"])
+            elif ab_candidates and Path(ab_candidates[0].get("thumbnail_path", "")).exists():
                 best_thumb_path = Path(ab_candidates[0]["thumbnail_path"])
+            if pkg_bundle.get("winner_title"):
+                clean_title = pkg_bundle["winner_title"]
         except Exception as e:
             print(f"[!] A/B/C Thumbnail Lab warning: {e}")
 

@@ -560,7 +560,7 @@ def render_v14_glassmorphic_master_reel(
                 last_v = next_v
                 ov_counter += 1
 
-        # توليد وحفظ غلاف الصورة المصغرة العمودية (cover_9x16_*.png/.jpg) والأفقية (cover_16x9_*.jpg) من الكادر الخام النظيف بدون أي ترجمة سابقة
+        # استخدام غلاف لجنة التحكيم الرباعية بالذكاء الاصطناعي (4-AI Vision Jury Winner) إذا كان جاهزاً، أو توليده من الكادر الخام النظيف
         if idx == 0:
             first_frame_jpg = out_mp4.with_name(f"raw_frame_{out_mp4.stem}.jpg")
             cover_png = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")
@@ -572,11 +572,14 @@ def render_v14_glassmorphic_master_reel(
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
                 )
                 poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
-                build_vertical_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
+                if not cover_png.exists() or cover_png.stat().st_size < 15000:
+                    build_vertical_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
                 if cover_png.exists():
                     from PIL import Image
-                    Image.open(cover_png).convert("RGB").save(cover_jpg, "JPEG", quality=93)
-                    _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_16x9_jpg))
+                    if not cover_jpg.exists():
+                        Image.open(cover_png).convert("RGB").save(cover_jpg, "JPEG", quality=93)
+                    if not cover_16x9_jpg.exists():
+                        _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_16x9_jpg))
                     inputs.extend(["-i", str(cover_png)])
                     next_v = f"v{ov_counter}"
                     filter_steps.append(
@@ -1100,8 +1103,10 @@ def render_horizontal_documentary(
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
                 )
                 poster_3w = hook_3words or " ".join(words[:3]) or hook_badge
-                _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
-                _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_jpg))
+                if not cover_png.exists() or cover_png.stat().st_size < 15000:
+                    _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_png))
+                if not cover_jpg.exists() or cover_jpg.stat().st_size < 15000:
+                    _build_horizontal_poster_cover_png(str(first_frame_jpg), poster_3w, hook_badge, accent, str(cover_jpg))
                 if cover_png.exists():
                     from PIL import Image
                     Image.open(cover_png).convert("RGBA").resize((1920, 1080)).save(cover_1080p, "PNG")
