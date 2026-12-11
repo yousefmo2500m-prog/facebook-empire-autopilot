@@ -236,22 +236,76 @@
       "created_at": "2026-12-10T20:34:00Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "antikhythera_mechanism_ancient_computer",
-      "title": "كمبيوتر من ألفين سنة؟ اللغز اللي حير العالم تحت البحر!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "zamalek_sealed_apartment_1994_cassette_will",
+      "title": "شقة الزمالك الملعونة: فتحوا الخزنة ولقوا شرايط كاسيت!",
       "core_entities": [
-        "كمبيوتر",
-        "الفين",
-        "سنه؟",
-        "اللغز",
-        "اللي",
-        "العالم",
-        "البحر",
-        "الاله"
+        "الزمالك",
+        "الملعونه",
+        "فتحوا",
+        "الخزنه",
+        "ولقوا",
+        "شرايط",
+        "كاسيت",
+        "الزمالك"
       ],
-      "fingerprint": "5f57ab25068ec470",
-      "created_at": "2026-12-11T05:03:05Z"
+      "fingerprint": "be9e2ee7e5082d7f",
+      "created_at": "2026-12-11T05:03:23Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "aron_ralston_127_hours_canyon_survival",
+      "title": "صخرة الموت: إزاي مهندس فضل محبوس 127 ساعة وخرج حي؟",
+      "core_entities": [
+        "صخره",
+        "الموت",
+        "ازاي",
+        "مهندس",
+        "محبوس",
+        "ساعه",
+        "وخرج",
+        "معجزه"
+      ],
+      "fingerprint": "73287382c541f2c0",
+      "created_at": "2026-12-11T05:04:05Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "aron_ralston_127_hours_canyon_survival_en",
+      "title": "Rock of Death: How He Survived 127 Hours Trapped Alone",
+      "core_entities": [
+        "rock",
+        "death",
+        "survived",
+        "hours",
+        "trapped",
+        "alone",
+        "rock",
+        "death"
+      ],
+      "fingerprint": "7d9df886c1b75705",
+      "created_at": "2026-12-11T05:10:14Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "aron_ralston_127_hours_canyon_survival_en",
+      "title": "127 Hours Trapped Under A Boulder: The Mystery No One Can Explain",
+      "core_entities": [
+        "hours",
+        "trapped",
+        "under",
+        "boulder",
+        "mystery",
+        "explain",
+        "hours",
+        "trapped"
+      ],
+      "fingerprint": "dc8eb63a0631301b",
+      "created_at": "2026-12-11T05:21:19Z"
     }
   ]
 }
