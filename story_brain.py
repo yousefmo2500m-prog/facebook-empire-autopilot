@@ -723,18 +723,18 @@ def _finalize_story(
                 sc["cta_overlay"] = "like_subscribe"
                 if lang == "ar" and "لايك" not in sc["dialogue"] and "اشترك" not in sc["dialogue"]:
                     sc["dialogue"] = _enforce_pure_egyptian_colloquial(
-                        f"{sc['dialogue'].rstrip('.!؟ ')}.. ولو القصة شدتك اضغط لايك واشترك في القناة لأن اللي جاي صدمة!"
+                        f"{sc['dialogue'].rstrip('.!؟ ')}.. اعمل لايك واشترك!"
                     )
                 elif lang != "ar" and "like" not in sc["dialogue"].lower():
-                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — hit Like and Subscribe right now because the next twist changes everything!"
+                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — like and subscribe!"
             elif idx == len(scenes) - 1:
                 sc["cta_overlay"] = "comment_subscribe"
                 if lang == "ar" and "تعليقات" not in sc["dialogue"] and "اشترك" not in sc["dialogue"]:
                     sc["dialogue"] = _enforce_pure_egyptian_colloquial(
-                        f"{sc['dialogue'].rstrip('.!؟ ')}.. أنت لو مكانه كنت هتعمل إيه؟ اكتبلي رأيك في التعليقات واشترك في القناة!"
+                        f"{sc['dialogue'].rstrip('.!؟ ')}.. رأيك إيه؟ اكتب تعليق!"
                     )
                 elif lang != "ar" and "comment" not in sc["dialogue"].lower():
-                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — what would you do in his place? Drop your answer in the comments and Subscribe!"
+                    sc["dialogue"] = f"{sc['dialogue'].rstrip('.!? ')} — what would you do? Comment!"
 
     if res and channel_info:
         res["topic_key"] = topic_key
@@ -1228,7 +1228,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     )
 
     num_target_scenes = 14
-    words_per_scene_ar = "من **10 إلى 12 كلمة** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.8-4.2 ثانية)"
+    words_per_scene_ar = "من **6 إلى 8 كلمات** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.8-4.2 ثانية)"
     end_screen_rule_ar = "3. ممنوع منعاً باتاً ذكر شاشة النهاية كمشهد داخل الحوار أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد الأخير."
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
@@ -1293,7 +1293,7 @@ Tone & Style: {c_style}
 {packaging_mandate_str}
 Exclusive Topic to Write Today: {assigned_unique_topic}
 
-Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, 12-14 words per scene):
+Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, 6-8 words per scene):
 1. Gripping True-to-Life Storytelling: Build the script on concrete facts, specific names, dates, a baffling physical clue, a false lead, and a jaw-dropping reveal. Zero generic filler.
 2. Connected Movie Continuity (`movie_visual_bible`): Define a consistent `protagonist_anchor_en` and `world_setting_anchor_en`. Every scene's `visual_prompt` must show the SAME protagonist in the SAME world physically enacting what is narrated in that sentence like a continuous 35mm live-action movie.
 {actor_mode_rule_en}
