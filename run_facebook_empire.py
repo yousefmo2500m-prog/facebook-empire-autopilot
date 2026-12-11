@@ -78,7 +78,39 @@ def produce_long_documentary(
             clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
             if clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
-            sc_dur = float(sc.get("audio_duration", 5.2))
+            sc_dur = float(sc.get("audio_duration", 6.5))
+            # إذا كان المشهد أطول من 5.8 ثانية، نولد لقطتين سينمائيتين مستقلتين (Shot A + Shot B) بنفس البطل والمكان لمضاعفة المشاهد البصرية
+            if sc_dur > 5.8:
+                clip_a = temp_dir / f"hclip_{idx:02d}_a.mp4"
+                clip_b = temp_dir / f"hclip_{idx:02d}_b.mp4"
+                dur_a = round(sc_dur * 0.5, 2)
+                dur_b = round(sc_dur - dur_a, 2)
+                vp_a = sc["visual_prompt"]
+                vp_b = f"Close-up dramatic reaction and action continuation of {sc.get('continuity_anchor', '')}: {vp_a}"
+                try:
+                    ok_a = generate_ai_video_clip(vp_a, clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
+                except Exception:
+                    ok_a = False
+                if not ok_a or not clip_a.exists() or clip_a.stat().st_size < 20000:
+                    fetch_real_stock_video_clip(sc.get("stock_query", vp_a), clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2)
+                try:
+                    ok_b = generate_ai_video_clip(vp_b, clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
+                except Exception:
+                    ok_b = False
+                if not ok_b or not clip_b.exists() or clip_b.stat().st_size < 20000:
+                    fetch_real_stock_video_clip(sc.get("stock_query", vp_b), clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1)
+                if clip_a.exists() and clip_b.exists():
+                    import subprocess
+                    try:
+                        import imageio_ffmpeg
+                        ff_bin = imageio_ffmpeg.get_ffmpeg_exe()
+                    except Exception:
+                        ff_bin = "ffmpeg"
+                    lst = temp_dir / f"hpair_{idx:02d}.txt"
+                    lst.write_text(f"file '{clip_a.resolve()}'\nfile '{clip_b.resolve()}'\n", encoding="utf-8")
+                    subprocess.run([ff_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(clip_p)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if clip_p.exists() and clip_p.stat().st_size > 20000:
+                    return idx, clip_p
             try:
                 ok = generate_ai_video_clip(
                     sc["visual_prompt"],
@@ -97,7 +129,7 @@ def produce_long_documentary(
             return idx, clip_p
 
         clip_map = {}
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
                 clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
