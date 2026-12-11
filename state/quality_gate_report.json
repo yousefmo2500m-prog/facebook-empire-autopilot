@@ -102,7 +102,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797003723,
+      "ts": 1797003719,
       "fixes": [
         "removed_banned_filler"
       ],
