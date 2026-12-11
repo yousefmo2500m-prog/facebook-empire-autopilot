@@ -2,71 +2,71 @@
   "tokens": {
     "HF_TOKEN_10": {
       "spent_sec": 0.0,
-      "window_start": 1796934741,
-      "calls": 7,
+      "window_start": 1796965338,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_8": {
       "spent_sec": 0.0,
-      "window_start": 1796934742,
-      "calls": 10,
+      "window_start": 1796965338,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_9": {
-      "spent_sec": 3.5,
-      "window_start": 1796934743,
-      "calls": 11,
-      "failures": 1,
-      "exhausted_until": 1796938595
+      "spent_sec": 0.0,
+      "window_start": 1796965339,
+      "calls": 12,
+      "failures": 0,
+      "exhausted_until": 0
     },
     "HF_TOKEN_1": {
       "spent_sec": 0.0,
-      "window_start": 1796934744,
-      "calls": 7,
+      "window_start": 1796965340,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_2": {
       "spent_sec": 0.0,
-      "window_start": 1796934745,
-      "calls": 7,
+      "window_start": 1796965340,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_3": {
       "spent_sec": 0.0,
-      "window_start": 1796934746,
-      "calls": 7,
+      "window_start": 1796965341,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_4": {
       "spent_sec": 0.0,
-      "window_start": 1796934749,
-      "calls": 7,
+      "window_start": 1796965342,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_5": {
       "spent_sec": 0.0,
-      "window_start": 1796934750,
-      "calls": 7,
+      "window_start": 1796965342,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_6": {
       "spent_sec": 0.0,
-      "window_start": 1796934751,
-      "calls": 7,
+      "window_start": 1796965343,
+      "calls": 8,
       "failures": 0,
       "exhausted_until": 0
     },
     "HF_TOKEN_7": {
       "spent_sec": 0.0,
-      "window_start": 1796934752,
-      "calls": 10,
+      "window_start": 1796965343,
+      "calls": 11,
       "failures": 0,
       "exhausted_until": 0
     },
@@ -302,5 +302,5 @@
       "exhausted_until": 1796933666
     }
   },
-  "updated": 1796935049
+  "updated": 1796965343
 }
