@@ -360,6 +360,24 @@
       ],
       "fingerprint": "feff58c0c47e5acd",
       "created_at": "2026-12-11T12:09:40Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "antikhythera_mechanism_ancient_computer",
+      "title": "لغز آلة أنتيكيثيرا.. أول كمبيوتر في التاريخ غرق في بحر إيجة!",
+      "core_entities": [
+        "انتيكيثيرا",
+        "كمبيوتر",
+        "التاريخ",
+        "ايجه",
+        "الاله",
+        "النحاس",
+        "الغرقانه",
+        "ايجه"
+      ],
+      "fingerprint": "b9d1b8db86dca226",
+      "created_at": "2026-12-11T14:02:40Z"
     }
   ]
 }
