@@ -20,6 +20,12 @@ import requests
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+# 🔑 لازم جداً — بيفك MASTER_ENV_BUNDLE لمتغيرات (من غيرها مفيش مفاتيح Gemini)
+try:
+    import _env_loader  # noqa: F401
+except Exception as _e:
+    print(f"⚠️ _env_loader مش اتحمل: {_e}")
+
 STATE = Path(__file__).resolve().parent / "state"
 STATE.mkdir(parents=True, exist_ok=True)
 DIRECTIVES_PATH = STATE / "competitor_directives.json"
@@ -192,6 +198,10 @@ def directives_for(channel) -> str:
 
 
 def main() -> int:
+    if not _gemini_keys():
+        print("❌ مفيش مفاتيح Gemini — MASTER_ENV_BUNDLE مش متفكوك. وقفت بدون كتابة ملف فاضي.")
+        return 1
+    print(f"🔑 مفاتيح Gemini متاحة: {len(_gemini_keys())}")
     refs = _reference_channels()
     if not refs:
         print("❌ مفيش قنوات مرجعية في المانيفست")
