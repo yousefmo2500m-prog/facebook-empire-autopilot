@@ -4028,31 +4028,111 @@
       "created_at": "2026-12-13T21:18:01Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_210_1324",
-      "title": "إزاي اكتشف محقق مصري خزانة 1940 فيها أسرار حضارات آسيوية مفقودة؟",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_211_98327",
+      "title": "قوة غريبة بتظهر في أمريكا.. والبطلة بتدفع الثمن!",
+      "core_entities": [
+        "غريبه",
+        "بتظهر",
+        "امريكا",
+        "والبطله",
+        "بتدفع",
+        "الثمن",
+        "اكتشاف",
+        "قدره"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "abd4dbabdb17e306",
+      "created_at": "2026-12-13T21:45:37Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_213_98408",
+      "title": "إزاي المفتاح الضايع غير مصيري وتكلفني كل قرش!",
       "core_entities": [
         "ازاي",
-        "اكتشف",
-        "محقق",
-        "مصري",
-        "خزانه",
-        "1940",
-        "فيها",
-        "اسرار"
+        "المفتاح",
+        "الضايع",
+        "مصيري",
+        "وتكلفني",
+        "بيحاول",
+        "يغير",
+        "قرار"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "b67bbeb3659c23a9",
-      "created_at": "2026-12-13T22:35:35Z"
+      "fingerprint": "8d2757fd6c5e908c",
+      "created_at": "2026-12-13T21:46:59Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_215_98508",
+      "title": "المفتاح اللي بيغيّر الدنيا على كوكب غامض",
+      "core_entities": [
+        "المفتاح",
+        "اللي",
+        "بيغير",
+        "الدنيا",
+        "كوكب",
+        "غامض",
+        "رحله",
+        "استكشاف"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "b8c6761a923027ed",
+      "created_at": "2026-12-13T21:48:36Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_217_98612",
+      "title": "يا عم، شوف كده، المفتاح اللي بيلمع في أمريكا هيفتح سرّ الآلهة!",
+      "core_entities": [
+        "كده،",
+        "المفتاح",
+        "اللي",
+        "بيلمع",
+        "امريكا",
+        "هيفتح",
+        "الالهه",
+        "بيصحي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "cd5dda35a39a485c",
+      "created_at": "2026-12-13T21:50:21Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_216_77",
+      "title": "البطل يكتشف المفتاح السحري… حياة مبرمجة من الأساطير!",
+      "core_entities": [
+        "البطل",
+        "يكتشف",
+        "المفتاح",
+        "السحري",
+        "حياه",
+        "مبرمجه",
+        "الاساطير",
+        "بيكتشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "fa9c2b2a1d9c1430",
+      "created_at": "2026-12-13T22:14:47Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
-    "ch3_zakirat_alard": 25,
-    "ch1_serdab_alasateer": 54,
+    "ch3_zakirat_alard": 24,
+    "ch1_serdab_alasateer": 59,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
