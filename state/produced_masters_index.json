@@ -1,6 +1,6 @@
 {
-  "updated": 1797169798,
-  "run_id": "49111494276",
+  "updated": 1797170662,
+  "run_id": "49108058478",
   "pair": null,
   "masters": [
     {
@@ -51,18 +51,11 @@
       "ts": 1797163820
     },
     {
-      "path": "output/fb_ch2_between_worlds_reel.mp4",
-      "mb": 19.4,
+      "path": "output/ch7_aldalil_alakhir_reel.mp4",
+      "mb": 23.1,
       "run_id": "49108058478",
       "artifact": "masters-pair-None-49108058478",
-      "ts": 1797165703
-    },
-    {
-      "path": "output/fb_ch2_between_worlds_documentary_16x9.mp4",
-      "mb": 354.9,
-      "run_id": "49111494276",
-      "artifact": "masters-pair-None-49111494276",
-      "ts": 1797169798
+      "ts": 1797170662
     }
   ]
 }

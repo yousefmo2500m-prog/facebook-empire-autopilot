@@ -2644,53 +2644,113 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "94545979f907d329",
-      "created_at": "2026-12-13T12:55:21Z"
+      "fingerprint": "9688f9aeb9061c11",
+      "created_at": "2026-12-13T11:54:06Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_144_67087",
-      "title": "بطل أمريكي يكتشف إن خصمه هو المفتاح لتهديد الكون كله",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_147_69076",
+      "title": "ورقة FBI سرية كشفت لغز الفضاء اللي مخبي من 1939 لحد النهاردة",
       "core_entities": [
-        "امريكي",
-        "يكتشف",
-        "خصمه",
-        "المفتاح",
-        "لتهديد",
-        "الكون",
-        "اتحاد",
-        "مضطر"
+        "ورقه",
+        "سريه",
+        "كشفت",
+        "الفضاء",
+        "اللي",
+        "مخبي",
+        "1939",
+        "النهارده"
       ],
-      "motif": "ظاهرة_خارقة",
+      "motif": "مخابرات",
       "lang": "ar",
-      "fingerprint": "0c43703f3d0da174",
-      "created_at": "2026-12-13T13:04:57Z"
+      "fingerprint": "f19ac36ff69d7941",
+      "created_at": "2026-12-13T13:38:09Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "en_locked_attic_iron_chest_grandfather_will",
-      "title": "The Chained Iron Chest in the Attic and the Warning in Grandfather's Final ",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_149_69123",
+      "title": "الغلطة اللي FBI عملها في مصر ومحدش افتكرها لحد النهاردة",
       "core_entities": [
-        "chained",
-        "iron",
-        "chest",
-        "attic",
-        "warning",
-        "grandfather",
-        "final",
-        "chained"
+        "الغلطه",
+        "اللي",
+        "عملها",
+        "ومحدش",
+        "افتكرها",
+        "النهارده",
+        "قضيه",
+        "قضايا"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "f1575d522b63bf9d",
+      "created_at": "2026-12-13T13:39:00Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_151_69182",
+      "title": "فيديو كحبة شغلة من العراق وتركيا تكشف سر FBI المفقود",
+      "core_entities": [
+        "فيديو",
+        "كحبه",
+        "شغله",
+        "العراق",
+        "وتركيا",
+        "تكشف",
+        "المفقود",
+        "بعثه"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "73d6af45059a2d8a",
+      "created_at": "2026-12-13T13:39:53Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_153_69228",
+      "title": "مفتاح 1981 اللي هيفك كل أسرار FBI",
+      "core_entities": [
+        "مفتاح",
+        "1981",
+        "اللي",
+        "هيفك",
+        "اسرار",
+        "تحقيق",
+        "قضايا",
+        "فعليه"
       ],
       "motif": "",
-      "lang": "en",
-      "fingerprint": "2d26a6a7c0ae988d",
-      "created_at": "2026-12-13T13:42:49Z"
+      "lang": "ar",
+      "fingerprint": "0c942adda804db28",
+      "created_at": "2026-12-13T13:40:40Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_152_69721",
+      "title": "الوثيقة السايبة في الصين اتقفل بالغلط.. وشوفوا إيه اللي ظهر!",
+      "core_entities": [
+        "الوثيقه",
+        "السايبه",
+        "الصين",
+        "اتقفل",
+        "بالغلط",
+        "وشوفوا",
+        "اللي",
+        "قضيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "20041bc396c4f028",
+      "created_at": "2026-12-13T13:48:52Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
-    "ch7_aldalil_alakhir": 16,
+    "ch6_daftar_rawi": 10,
+    "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 14,
