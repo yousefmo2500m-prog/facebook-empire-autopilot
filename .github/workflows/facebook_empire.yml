@@ -52,96 +52,7 @@ jobs:
           HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
           HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
           HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_10 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
         run: |
           python -u hf_fabric.py --probe || true
           python -u hf_fabric.py --verdict || true
@@ -153,7 +64,9 @@ jobs:
           missing = [k for k in required if not os.environ.get(k,"").strip()]
           hf = [k for k in os.environ if k.startswith("HF_TOKEN_") and os.environ[k].strip()]
           print(f"   أسرار ناقصة: {missing if missing else 'لا شيء ✅'}")
-          print(f"   توكنات HF الحقيقية المتاحة: {len(hf)}")
+          import _env_loader  # يوسّع HF_TOKENS_BULK إلى HF_TOKEN_n
+          hf = [k for k in os.environ if k.startswith("HF_TOKEN_") and os.environ[k].strip() and os.environ[k].startswith("hf_")]
+          print(f"   توكنات HF الحقيقية المتاحة: {len(hf)} (منها {os.environ.get('_HF_BULK_COUNT','0')} من الحزمة المجمّعة)")
           if len(hf) == 0:
               raise SystemExit("❌ مفيش أي توكن HuggingFace — الإنتاج هيستخدم احتياطي ثابت الجودة")
           PYEOF
@@ -289,96 +202,7 @@ jobs:
           HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
           HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
           HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_10 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
         run: |
           python -u hf_fabric.py --probe || true
           python -u hf_fabric.py --zerogpu || true
@@ -386,6 +210,7 @@ jobs:
 
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
           EQ_MAX_I2V_ATTEMPTS: "4"
           EQ_MAX_I2V_FAILURES: "12"
@@ -447,96 +272,7 @@ jobs:
           HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
           HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
           HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_10 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
           KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
           KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
           KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
