@@ -50,7 +50,9 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
     vd, ad = get_audio_duration(video_path), get_audio_duration(source_audio)
     if vd <= 0 or ad <= 0 or vd + 0.25 < ad:
         raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
-    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S):
+    # هامش طبيعي صغير للذيل الصوتي فقط — مش لتجاوز الهدف
+    _tol = float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2"))
+    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S + _tol):
         # القاعدة: نعيد التوليد، وممنوع نقص أو نسرّع. الاستثناء الوحيد المسموح:
         # لو الشورت أطول بفارق بسيط جداً (<2.5ث) بسبب ذيل صوت طبيعي، بنقبل —
         # مش بنقطع الصوت، بس بنمنع الفيديو يفضل واقف بعد آخر كلمة.
@@ -89,7 +91,7 @@ def _ensure_short_duration(
     for attempt in range(1, max_attempts + 1):
         video_path, scenes, audio_path = build_attempt(attempt)
         vd = _short_duration_ok(video_path)
-        if SHORT_MIN_S <= vd <= SHORT_MAX_S:
+        if SHORT_MIN_S <= vd <= SHORT_MAX_S + float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2")):
             if attempt > 1:
                 print(f"[✓] المدة اتظبطت من إعادة التوليد: {vd:.2f}ث (محاولة {attempt})")
             return video_path, scenes, audio_path
@@ -260,8 +262,10 @@ def produce_long_documentary(
     if publish:
         verify_final_before_publish(out_mp4, scenes, audio_p, lang, is_long=True)
         best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
-        if cands and Path(cands[0]["thumbnail_path"]).exists():
-            best_doc_thumb = Path(cands[0]["thumbnail_path"])
+        _c0 = cands[0] if cands else {}
+        _tp = _c0.get("thumbnail_path") or _c0.get("thumbnail_16x9_path") or ""
+        if _tp and Path(_tp).exists():
+            best_doc_thumb = Path(_tp)
         elif not best_doc_thumb.exists():
             best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
 
@@ -418,8 +422,9 @@ def execute_channel_pipeline(
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
     from cinema_renderer import get_audio_duration
     narration_sec = get_audio_duration(audio_path)
-    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", "45"))
-    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", "68"))
+    # 🔴 مصدر واحد للحقيقة: الكاتب لازم يستهدف نفس حدود بوابة الجودة بالظبط
+    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
+    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
     # مهم: مفيش رمي للشغل. لو الكلام طويل شوية بنبطّئه بمقدار بسيط (أقصى 8%)
     # ولو قصير بنسرّعه بمقدار بسيط — من غير ما نقطع كلمة واحدة.
     if not (_min_sec <= narration_sec <= _max_sec):
@@ -560,7 +565,7 @@ def execute_channel_pipeline(
             ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
             if ab_candidates and Path(ab_candidates[0].get("thumbnail_9x16_path", "")).exists():
                 best_thumb_path = Path(ab_candidates[0]["thumbnail_9x16_path"])
-            elif ab_candidates and Path(ab_candidates[0].get("thumbnail_path", "")).exists():
+            elif ab_candidates and Path(ab_candidates[0].get("thumbnail_path") or "").exists():
                 best_thumb_path = Path(ab_candidates[0]["thumbnail_path"])
             if pkg_bundle.get("winner_title"):
                 clean_title = pkg_bundle["winner_title"]

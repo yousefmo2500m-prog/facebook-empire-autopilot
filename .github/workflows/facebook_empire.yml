@@ -327,14 +327,16 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN_MASTERS: ${{ secrets.MASTERS_RELEASE_PAT }}
-          MASTERS_REPO: yousefmo2500m-prog/empire-masters
+          GH_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MASTERS_REPO: ${{ github.repository }}
         run: |
           python -u - <<'PYEOF'
           import json, os, subprocess, time
           from pathlib import Path
 
           # التوكن يُقرأ من الأسرار أو من الحالة المشفّرة في المستودع (بدل انتظار إضافة سر يدوي)
-          token = os.environ.get("GH_TOKEN_MASTERS", "").strip()
+          token = (os.environ.get("GH_TOKEN_MASTERS", "").strip()
+                   or os.environ.get("GH_FALLBACK_TOKEN", "").strip())
           if not token:
               try:
                   import base64, hashlib
