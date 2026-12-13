@@ -51,6 +51,7 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
         "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
+_PICK_SEQ = 0
 _FLUX_FAIL_STREAK = 0
 _FLUX_HARD_STOP = False
 # ⚠️ العدّاد _FLUX_FAIL_STREAK كان عام واحد: 40 فشل (حتى على حسابات مختلفة)
@@ -122,37 +123,34 @@ except Exception:  # pragma: no cover
 
 
 def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: float = 30.0) -> Optional[str]:
-    """يختار أفضل توكن متاح — مش دوران عشوائي.
+    """دوران حقيقي بين كل الحسابات — كل نداء بيدّي حساب مختلف.
 
-    قبل كده كان اختيار عشوائي تماماً، فممكن يضرب على نفس التوكن المستنفد
-    عشر مرات ويقول "الحصة خلصت" وعنده 200 حساب شغال.
+    المشكلة اللي كانت موجودة: `hf_fabric.pick_token` بيرجّع الحساب صاحب
+    أعلى رصيد باستمرار (بيكوّن ledger جديد كل مرة = كل الحسابات متساوية =
+    بيرجّع الأول دايماً). النتيجة: نفس الحساب بيتضرب 20 مرة ورا بعض
+    وبيتحرق، وعندنا 200 حساب واقفين.
     """
-    global _HF_ROTATION_IDX
+    global _HF_ROTATION_IDX, _PICK_SEQ
     _excl = set(excluded or set()) | set(_FLUX_TOKEN_DEAD) | set(_EXHAUSTED_FLUX_TOKENS)
     tokens = _get_hf_tokens(excluded=_excl)
     if not tokens:
         _FLUX_TOKEN_DEAD.clear(); _EXHAUSTED_FLUX_TOKENS.clear()
+        _EXHAUSTED_WAN_TOKENS.clear(); _EXHAUSTED_LTX_TOKENS.clear()
         tokens = _get_hf_tokens(excluded=set(excluded or set()))
     if not tokens:
         return None
-    if _HF_FABRIC is not None:
-        try:
-            _names = {f"HF_TOKEN_{i}": t for i, t in enumerate(_get_hf_tokens(excluded=_excl), start=1)}
-            _tok_map = {n: v for n, v in _names.items() if v in tokens}
-            if _tok_map:
-                _picked = _HF_FABRIC.pick_token(_tok_map, _HF_FABRIC.QuotaLedger(), want_sec=want_sec, exclude=set())
-                if _picked:
-                    return _tok_map[_picked]
-        except Exception:
-            pass
     with _QUOTA_LOCK:
+        _PICK_SEQ += 1
+        # دوران متسلسل — كل نداء بيحرّك المؤشر خطوة، فمستحيل نفس الحساب يتكرر
         for _ in range(len(tokens)):
-            idx = (_HF_ROTATION_IDX + offset * 7) % len(tokens)
+            idx = (_HF_ROTATION_IDX + _PICK_SEQ + offset) % len(tokens)
             _HF_ROTATION_IDX = (_HF_ROTATION_IDX + 1) % len(tokens)
             cand = tokens[idx]
             if _FLUX_TOKEN_FAILS.get(cand, 0) < TOKEN_MAX_FAILS:
                 return cand
-        return tokens[(_HF_ROTATION_IDX + offset * 7) % len(tokens)]
+        # كلهم متعلم عليهم فشل → نصفّر ونبدأ من جديد بدل ما نقول "خلصت"
+        _FLUX_TOKEN_FAILS.clear()
+        return tokens[(_HF_ROTATION_IDX + _PICK_SEQ) % len(tokens)]
 
 
 def _hf_note_spend(token_value: str, sec: float, failed: bool = False, exhausted: bool = False):

@@ -409,7 +409,9 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def tighten_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
-                   target_min: int = 128, target_max: int = 145) -> Dict[str, Any]:
+                   target_min: int = 112, target_max: int = 132) -> Dict[str, Any]:
+    # الميزانية محسوبة من المعدل الحقيقي (2.32 كلمة/ث):
+    # 112 كلمة = 48.3ث | 132 كلمة = 56.9ث → داخل حدود البوابة 50–60.3 بأمان.
     """يمرّر السكربت على الموديل لتقصير الكلام للميزانية بدون فقدان المعنى."""
     scenes = story.get("scenes") or []
     if not scenes or llm_fn is None:
@@ -419,7 +421,7 @@ def tighten_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
 
 قواعد صارمة:
 - كل جملة تفضل **جملة كاملة المعنى** (مش مقطوعة، ومش كلمة واحدة).
-- كل جملة تبقى من 9 لـ 10 كلمات.
+- كل جملة تبقى من 8 لـ 9 كلمات (مجموع 14 جملة ≈ 115-126 كلمة).
 - ممنوع تحذف أي حدث أو معلومة — قصّر الصياغة بس (شيل الحشو والصفات الزيادة).
 - نفس الترتيب ونفس المعنى بالظبط.
 - عامية مصرية صافية، ممنوع فصحى.
