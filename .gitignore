@@ -9,3 +9,10 @@ temp_*
 !sound_fx_vault/**/*.mp3
 !sound_fx_vault/**/*.wav
 
+
+# ⛔ ممنوع تتسجل تاني: فيها توكنات/أسرار
+state/hf_zerogpu_probe.json
+state/hf_tokens_probe.json
+state/hf_quota_ledger.json
+.env
+*.pem
