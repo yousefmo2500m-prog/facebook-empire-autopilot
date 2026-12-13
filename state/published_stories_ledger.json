@@ -3288,175 +3288,175 @@
       "created_at": "2026-12-13T18:21:51Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_174_87522",
-      "title": "الظاهرة الغريبة في القرية خلتني أفتّش أساطير جدتي وتغيّر حياتي!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_171_87517",
+      "title": "مفتاح يفتح عوالم، والنتيجة؟!",
       "core_entities": [
-        "الظاهره",
-        "الغريبه",
-        "القريه",
-        "خلتني",
-        "افتش",
-        "اساطير",
-        "جدتي",
-        "وتغير"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "53eba521fe0ac029",
-      "created_at": "2026-12-13T18:45:35Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_176_87595",
-      "title": "أيوه يا جماعة، شوفوا كده! مفتاح حكاية لعنات ملونة باللون الأحمر في خزنة مهجورة!",
-      "core_entities": [
-        "ايوه",
-        "جماعه،",
-        "شوفوا",
         "مفتاح",
-        "حكايه",
-        "لعنات",
-        "ملونه",
-        "باللون"
+        "يفتح",
+        "عوالم،",
+        "والنتيجه؟",
+        "اكتشاف",
+        "قدره",
+        "غريبه",
+        "البطل"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "afb5e0b20d8b89bf",
-      "created_at": "2026-12-13T18:46:46Z"
+      "fingerprint": "6210929c1cd69f63",
+      "created_at": "2026-12-13T18:45:27Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_178_87659",
-      "title": "المفتاح اللي هيفكّ القصة كلها في جزيرة عجيبة",
-      "core_entities": [
-        "المفتاح",
-        "اللي",
-        "هيفك",
-        "القصه",
-        "كلها",
-        "جزيره",
-        "عجيبه",
-        "قديم"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ec7870e822953789",
-      "created_at": "2026-12-13T18:47:49Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_180_87720",
-      "title": "مهمة مرفوضة؟ بطلنا من الجنوب يكتشف المفتاح اللي بيغيّر كل حاجة",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_173_87605",
+      "title": "مهمة ممنوعة، وشك هتحس بالدهشة؟",
       "core_entities": [
         "مهمه",
-        "مرفوضه؟",
-        "بطلنا",
-        "الجنوب",
-        "يكتشف",
-        "المفتاح",
-        "اللي",
-        "بيغير"
+        "ممنوعه،",
+        "هتحس",
+        "بالدهشه؟",
+        "مهمه",
+        "ممنوعه",
+        "موكله",
+        "لبطل"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "4d4241d6716bb55b",
-      "created_at": "2026-12-13T18:48:51Z"
+      "fingerprint": "b17b850622cacadd",
+      "created_at": "2026-12-13T18:46:53Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_gilgamesh_dilmun_trench_secret",
-      "title": "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea ",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_175_87675",
+      "title": "المفتاح اللي بيضيء من جوه الخزنة وبيكشف بوابة لعوالم موازية",
       "core_entities": [
-        "lost",
-        "expedition",
-        "dilmun",
-        "ancient",
-        "artifact",
-        "pulled",
-        "from",
-        "lost"
+        "المفتاح",
+        "اللي",
+        "بيضيء",
+        "الخزنه",
+        "وبيكشف",
+        "بوابه",
+        "لعوالم",
+        "موازيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c7d8ffab0e98f73f",
+      "created_at": "2026-12-13T18:48:04Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_177_87754",
+      "title": "مفتاح الروح اللي هيفتح عالـنار، إنت هتختار إيه؟",
+      "core_entities": [
+        "مفتاح",
+        "الروح",
+        "اللي",
+        "هيفتح",
+        "عالنار،",
+        "هتختار",
+        "ايه؟",
+        "مدخل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "f6bb9fe2c6a4155a",
+      "created_at": "2026-12-13T18:49:24Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_locked_attic_iron_chest_grandfather_will",
+      "title": "The Chained Iron Chest in the Attic and the Warning in Grandfather's Final ",
+      "core_entities": [
+        "chained",
+        "iron",
+        "chest",
+        "attic",
+        "warning",
+        "grandfather",
+        "final",
+        "chained"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "c904d96f078eb49e",
-      "created_at": "2026-12-13T18:57:39Z"
+      "fingerprint": "0deb3fe150bfe06f",
+      "created_at": "2026-12-13T18:59:00Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_181_88308",
-      "title": "Investigation of آلهة in أماكن نائية (جزر، أعالي جبال، أعماق بحار، صحاري) —",
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_35d26bcc3f",
+      "title": "She Found a Dying Alien in the Ice. It Demanded a Deal",
       "core_entities": [
-        "investigation",
-        "الهه",
-        "اماكن",
-        "نائيه",
-        "جزر،",
-        "اعالي",
-        "جبال،",
-        "اعماق"
+        "found",
+        "dying",
+        "alien",
+        "demanded",
+        "deal",
+        "last",
+        "neanderthal",
+        "alien"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "8dba9b19b4d59b42",
-      "created_at": "2026-12-13T18:58:34Z"
+      "fingerprint": "d54c73eb1bb47e5e",
+      "created_at": "2026-12-13T18:59:15Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_ed44a5a839",
-      "title": "The Vanished Battalion: Why Moscow Denies It Ever Existed",
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_0dce2f091d",
+      "title": "The Knight’s Curse: Tattoos That Light Up the Battlefield!",
       "core_entities": [
-        "vanished",
-        "battalion",
-        "moscow",
-        "denies",
-        "ever",
-        "existed",
-        "قريه",
-        "اورال"
+        "knight",
+        "curse",
+        "tattoos",
+        "that",
+        "light",
+        "battlefield",
+        "الفارس",
+        "ادريس"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "9923aa523d681821",
-      "created_at": "2026-12-13T18:58:44Z"
+      "fingerprint": "dd215f1b7440414b",
+      "created_at": "2026-12-13T18:59:23Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_185_88388",
-      "title": "The Lost Gods of Africa: A Glowing Mystery Uncovered",
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_70b9bed401",
+      "title": "Forgotten Oath: The Shadow That Won’t Die",
       "core_entities": [
-        "lost",
-        "gods",
-        "africa",
-        "glowing",
-        "mystery",
-        "uncovered",
-        "investigation",
-        "مخلوقات"
+        "forgotten",
+        "oath",
+        "shadow",
+        "that",
+        "الخادم",
+        "الذي",
+        "وعده",
+        "لملك"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "c64d5b2ccbb9b521",
-      "created_at": "2026-12-13T18:59:54Z"
+      "fingerprint": "88cfbef5ed1b973d",
+      "created_at": "2026-12-13T18:59:32Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 45,
-    "ch2_bayn_alawalim": 24,
+    "ch1_serdab_alasateer": 41,
+    "ch2_bayn_alawalim": 28,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 12,
-    "ch8_mythic_vault_en": 9
+    "ch9_between_worlds_en": 16,
+    "ch8_mythic_vault_en": 5
   }
 }
