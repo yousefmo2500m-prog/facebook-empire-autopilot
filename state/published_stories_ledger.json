@@ -2664,37 +2664,138 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "7c913cdb33c051f7",
-      "created_at": "2026-12-13T12:17:11Z"
+      "fingerprint": "9688f9aeb9061c11",
+      "created_at": "2026-12-13T11:54:06Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_143_64613",
-      "title": "الظاهرة الغريبة في قرية صغيرة تقلب أوروبا – إيه السرّ اللي وراها؟",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_142_64241",
+      "title": "مهمة ممنوعة! البطل يلاقي شريط روح غامضة في صندق سري بدمشق",
       "core_entities": [
-        "الظاهره",
-        "الغريبه",
-        "قريه",
-        "صغيره",
-        "تقلب",
-        "اوروبا",
-        "السر",
-        "اللي"
+        "مهمه",
+        "ممنوعه",
+        "البطل",
+        "يلاقي",
+        "شريط",
+        "غامضه",
+        "صندق",
+        "بدمشق"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "8e8da15b64aafd14",
+      "created_at": "2026-12-13T12:17:33Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_144_64289",
+      "title": "مفتاح الجبال اللي بيغيّر حياتك!",
+      "core_entities": [
+        "مفتاح",
+        "الجبال",
+        "اللي",
+        "بيغير",
+        "حياتك",
+        "اكتشاف",
+        "قدره",
+        "غريبه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "7b386e1c62308251",
-      "created_at": "2026-12-13T12:23:43Z"
+      "fingerprint": "216362ee4f82e557",
+      "created_at": "2026-12-13T12:18:19Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_platform_4_midnight_train_passenger",
+      "title": "The Midnight Passenger at Platform 4 Who Steps Off the Train Every Night an",
+      "core_entities": [
+        "midnight",
+        "passenger",
+        "platform",
+        "steps",
+        "train",
+        "every",
+        "night",
+        "midnight"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "4bb2073ba2fb9ebb",
+      "created_at": "2026-12-13T12:23:52Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_covered_mirror_in_sealed_guest_room",
+      "title": "Why the Mirror in the Sealed Guest Room Was Covered in Black Velvet for 40 ",
+      "core_entities": [
+        "mirror",
+        "sealed",
+        "guest",
+        "room",
+        "covered",
+        "black",
+        "velvet",
+        "mirror"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "bbea1cfc2828493d",
+      "created_at": "2026-12-13T12:23:57Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_91529188f5",
+      "title": "The Radio That Heard The Future: 1916 Mystery",
+      "core_entities": [
+        "radio",
+        "that",
+        "heard",
+        "future",
+        "1916",
+        "mystery",
+        "الرجل",
+        "الذي"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "e4aac39df213c382",
+      "created_at": "2026-12-13T12:24:07Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_155_64673",
+      "title": "Investigation of أكوان موازية in مصر (القاهرة، الصعيد، الإسكندرية، سيوة، ال",
+      "core_entities": [
+        "investigation",
+        "اكوان",
+        "موازيه",
+        "القاهره،",
+        "الصعيد،",
+        "الاسكندريه،",
+        "سيوه،",
+        "investigation"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "42ddeab80fd7a48a",
+      "created_at": "2026-12-13T12:24:39Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 10,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 23,
-    "ch2_bayn_alawalim": 10,
-    "ch4_malafat_serriya": 22,
-    "ch5_shifrat_alkawn": 19
+    "ch1_serdab_alasateer": 20,
+    "ch2_bayn_alawalim": 12,
+    "ch4_malafat_serriya": 27,
+    "ch5_shifrat_alkawn": 15,
+    "ch9_between_worlds_en": 4
   }
 }

@@ -1,6 +1,6 @@
 {
-  "updated": 1797165633,
-  "run_id": "49101917889",
+  "updated": 1797165703,
+  "run_id": "49108058478",
   "pair": null,
   "masters": [
     {
@@ -51,11 +51,11 @@
       "ts": 1797163820
     },
     {
-      "path": "output/fb_ch1_mythic_lore_reel.mp4",
-      "mb": 23.3,
+      "path": "output/fb_ch2_between_worlds_reel.mp4",
+      "mb": 19.4,
       "run_id": "49108058478",
       "artifact": "masters-pair-None-49108058478",
-      "ts": 1797165595
+      "ts": 1797165703
     }
   ]
 }
