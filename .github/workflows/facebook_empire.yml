@@ -210,7 +210,6 @@ jobs:
 
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
-          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
           EQ_MAX_I2V_ATTEMPTS: "4"
           EQ_MAX_I2V_FAILURES: "12"
@@ -374,7 +373,6 @@ jobs:
           files = sorted([p for p in out.glob("*.mp4")] + [p for p in out.glob("*.png")])
           if not files:
               print("[release] لا ملفات لنشرها"); raise SystemExit(0)
-          if not token:
               print("[release] لا يوجد MASTERS_RELEASE_PAT — تخطّي (الماسترات مرفوعة كـ artifact بحسب السطر السابق)"); raise SystemExit(0)
 
           tag = f"run-{os.environ.get('GITHUB_RUN_ID','local')}"
@@ -383,7 +381,6 @@ jobs:
 
           def curl(args):
               r = subprocess.run(["curl", "-sS", *hdr, *args], capture_output=True, text=True)
-              try: return json.loads(r.stdout or "{}")
               except Exception: return {}
 
           rel = curl(["-X", "POST", api, "-d", json.dumps({
@@ -433,16 +430,13 @@ jobs:
           out = Path("output"); idx = Path("state/produced_masters_index.json")
           data = {"updated": int(time.time()), "run_id": os.environ.get("GITHUB_RUN_ID"),
                   "pair": os.environ.get("EQ_PAIR_NUM"), "masters": []}
-          try:
               if idx.exists(): data.update(json.loads(idx.read_text(encoding="utf-8"))); data["updated"]=int(time.time()); data["run_id"]=os.environ.get("GITHUB_RUN_ID")
-          except Exception: pass
           data.setdefault("masters", [])
           known = {m.get("path") for m in data["masters"]}
           for f in sorted(out.glob("*.mp4")):
               rel = str(f)
               if rel in known: continue
               data["masters"].append({"path": rel, "mb": round(f.stat().st_size/1e6,1),
-                                      "pair": os.environ.get("EQ_PAIR_NUM"),
                                       "run_id": os.environ.get("GITHUB_RUN_ID"),
                                       "artifact": f"masters-pair-{os.environ.get('EQ_PAIR_NUM')}-{os.environ.get('GITHUB_RUN_ID')}",
                                       "ts": int(time.time())})
