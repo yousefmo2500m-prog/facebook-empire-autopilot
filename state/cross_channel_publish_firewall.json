@@ -53,6 +53,18 @@
       "video_sha": "4b7c9ed30dd4041311a8",
       "norm_title": "إزاي بطلنا وخصمه القديم يتحدوا باب عالم تاني في أمريكا!",
       "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "a9ab0081a1674cb3aba7",
+      "norm_title": "الظاهرة الغريبة في القرية خلتني أفتّش أساطير جدتي وتغيّر حياتي!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "b3386741e2ebc74004d1",
+      "norm_title": "the lost expedition to dilmun and the ancient artifact pulled from the sea",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }
