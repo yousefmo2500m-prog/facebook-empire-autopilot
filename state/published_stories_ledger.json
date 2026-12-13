@@ -3866,17 +3866,177 @@
       "lang": "en",
       "fingerprint": "1d5348530cc013ee",
       "created_at": "2026-12-13T20:41:55Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_203_95682",
+      "title": "أهوّقك إزاي أرجع الزمن وأدفع الثمن في بغداد!",
+      "core_entities": [
+        "اهوقك",
+        "ازاي",
+        "ارجع",
+        "الزمن",
+        "وادفع",
+        "الثمن",
+        "بغداد",
+        "بيحاول"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5d423ef1f37d9c40",
+      "created_at": "2026-12-13T21:01:35Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_205_95774",
+      "title": "قوة سحرية للراجل في القاهرة وسعرها غالي أوي!",
+      "core_entities": [
+        "سحريه",
+        "للراجل",
+        "القاهره",
+        "وسعرها",
+        "غالي",
+        "اكتشاف",
+        "قدره",
+        "غريبه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c3a975089c792edf",
+      "created_at": "2026-12-13T21:03:07Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_207_95874",
+      "title": "البوابة السحرية بتاخدك لعالم تاني والرجوع له تمن صعب!",
+      "core_entities": [
+        "البوابه",
+        "السحريه",
+        "بتاخدك",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "مدخل",
+        "بيوصل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "daaeb064c8f53c47",
+      "created_at": "2026-12-13T21:04:51Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_209_95974",
+      "title": "باب سحري يوديك لعالم تاني.. والرجوع له تمن غالي!",
+      "core_entities": [
+        "سحري",
+        "يوديك",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "غالي",
+        "مدخل",
+        "بيوصل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "7a20977c93174453",
+      "created_at": "2026-12-13T21:06:27Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_208_96548",
+      "title": "A منافسة/اختبار قاسي بيفتح سر عن ماضي البطل (صعود + ثمن) set in مصر (القاهر",
+      "core_entities": [
+        "منافسه",
+        "اختبار",
+        "قاسي",
+        "بيفتح",
+        "ماضي",
+        "البطل",
+        "صعود",
+        "القاهر"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "ae84fcfaed8c5f86",
+      "created_at": "2026-12-13T21:16:02Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_6aab580011",
+      "title": "متاهة الجليد تحت قصر باكنغهام: الخريطة التي رسمها مهندس معماري مفقود في لند",
+      "core_entities": [
+        "متاهه",
+        "الجليد",
+        "باكنغهام",
+        "الخريطه",
+        "التي",
+        "رسمها",
+        "مهندس",
+        "معماري"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "en",
+      "fingerprint": "e2a21613918223f3",
+      "created_at": "2026-12-13T21:16:17Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_212_96638",
+      "title": "A رحلة لإنقاذ شخص عزيز قبل فوات وقت محدد (عدّ تنازلي) set in أماكن نائية (ج",
+      "core_entities": [
+        "رحله",
+        "لانقاذ",
+        "عزيز",
+        "فوات",
+        "محدد",
+        "تنازلي",
+        "اماكن",
+        "نائيه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "079093feed862b00",
+      "created_at": "2026-12-13T21:17:25Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_214_96711",
+      "title": "مهمة مستحيلة: اختيار بين الخلاص والدمار في قلب القاهرة!",
+      "core_entities": [
+        "مهمه",
+        "مستحيله",
+        "اختيار",
+        "الخلاص",
+        "والدمار",
+        "القاهره",
+        "مهمه",
+        "ممنوعه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "6bf570a7cc55dbad",
+      "created_at": "2026-12-13T21:18:43Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 54,
+    "ch1_serdab_alasateer": 58,
     "ch2_bayn_alawalim": 28,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
     "ch9_between_worlds_en": 16,
-    "ch8_mythic_vault_en": 13
+    "ch8_mythic_vault_en": 17
   }
 }

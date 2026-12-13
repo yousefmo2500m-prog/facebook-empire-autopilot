@@ -89,6 +89,18 @@
       "video_sha": "0b30639f2b6d0923f051",
       "norm_title": "a وعد قديم بيتحقق بعد سنين وبيقلب حياة كل اللي عاشوا اللحظة دي (انتقام/وفاء",
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "08f2544ec1f838af4c41",
+      "norm_title": "أهوّقك إزاي أرجع الزمن وأدفع الثمن في بغداد!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "920d3603946228584822",
+      "norm_title": "a منافسة/اختبار قاسي بيفتح سر عن ماضي البطل (صعود + ثمن) set in مصر (القاهر",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }
