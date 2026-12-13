@@ -342,7 +342,7 @@ def animate_image_to_hd_video(
     is_vertical: bool = True,
     duration_sec: float = 5.5,
     call_idx: int = 0,
-    prefer_wan: bool = True,
+    prefer_wan: bool = False,
     driving_audio_path: Optional[Path] = None
 ) -> bool:
     """
@@ -611,7 +611,7 @@ def generate_flux_motion_clip(
     duration_sec: float = 5.0,
     call_idx: int = 0,
     existing_img: Optional[Path] = None,
-    prefer_wan: bool = True
+    prefer_wan: bool = False
 ) -> bool:
     """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024)."""
     out_mp4 = Path(out_mp4)

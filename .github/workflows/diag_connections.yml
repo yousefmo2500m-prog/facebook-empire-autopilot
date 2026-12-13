@@ -9,6 +9,12 @@ jobs:
     timeout-minutes: 10
     env:
       MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN_1: ${{ secrets.YOUTUBE_REFRESH_TOKEN_1 }}
+      YOUTUBE_REFRESH_TOKEN_2: ${{ secrets.YOUTUBE_REFRESH_TOKEN_2 }}
+      YOUTUBE_REFRESH_TOKEN_3: ${{ secrets.YOUTUBE_REFRESH_TOKEN_3 }}
+      YOUTUBE_REFRESH_TOKEN_4: ${{ secrets.YOUTUBE_REFRESH_TOKEN_4 }}
       HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +59,13 @@ jobs:
               except Exception as e:
                   print(f"  {k:38s} EXC {type(e).__name__}")
           print(f"  => working youtube channels: {ok}")
+          print("\n== TIKTOK CHANNEL KEYS (Zernio presign) ==")
+          for k in names("CH")+names("ZERNIO_KEY_"):
+              if "ZERNIO" not in k: continue
+              try:
+                  r=requests.post("https://zernio.com/api/v1/media/presign",json={"filename":"p.mp4","contentType":"video/mp4"},headers={"Authorization":"Bearer "+env[k]},timeout=20)
+                  print(f"  {k:24s} {'✅' if r.status_code==200 else '❌'} {r.status_code}")
+              except Exception as e: print(f"  {k:24s} EXC")
           print("\n== FACEBOOK PAGES (live check) ==")
           good=0
           for k in names("FB_PAGE_TOKEN_"):
