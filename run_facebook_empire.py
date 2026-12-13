@@ -72,6 +72,20 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
 
 
 
+def _as_dict(v) -> dict:
+    """أي باكدج بيرجع string من الـLLM بنمارشاله dict بدل ما نقع."""
+    if isinstance(v, dict):
+        return v
+    if isinstance(v, str) and v.strip():
+        try:
+            import json as _j
+            _d = _j.loads(v)
+            return _d if isinstance(_d, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
 def _short_duration_ok(video_path: Path) -> float:
     """يرجّع مدة الفيديو النهائي بالثواني."""
     from cinema_renderer import get_audio_duration
