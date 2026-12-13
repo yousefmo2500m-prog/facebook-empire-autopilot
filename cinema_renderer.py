@@ -1202,12 +1202,24 @@ def render_horizontal_documentary(
                 "crop=1920:1080,"
                 "fps=30,format=yuv420p"
             )
-            subprocess.run([
-                FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
+            # -stream_loop -1 لازم هنا: المشهد ممكن يبقى أطول من المقطع الخام
+            # (20.26ث من مصدر 15ث) و`setpts` لوحده بيرجّع exit 254.
+            _r = subprocess.run([
+                FFMPEG_BIN, "-y", "-threads", "4", "-stream_loop", "-1", "-i", str(raw_vp),
                 "-vf", vf, "-t", f"{sc_dur:.3f}",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
                 str(base_clip)
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ], capture_output=True, text=True)
+            if _r.returncode != 0 or not base_clip.exists() or base_clip.stat().st_size < 20000:
+                _err = (_r.stderr or "").strip().splitlines()
+                print(f"   [!] تقطيع 16:9 فشل للمشهد {idx} — {_err[-1] if _err else 'reason unknown'}")
+                # بدل ما نرمي الزوج كله: استخدم المقطع الخام زي ما هو
+                try:
+                    import shutil as _sh
+                    _sh.copyfile(raw_vp, base_clip)
+                    print(f"   [i] استُخدم المقطع الخام للمشهد {idx}")
+                except Exception as _e2:
+                    print(f"   [x] نسخ خام فشل: {_e2}")
 
         dialogue = (
             sc.get("dialogue")

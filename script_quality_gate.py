@@ -56,12 +56,13 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
     # 🔴 معدل التقدير لازم يطابق الصوت الحقيقي. اتقاس فعلياً من الرندر:
     # 149 كلمة → 64.12 ثانية = 2.32 كلمة/ثانية (مش 2.55).
     # التقدير القديم كان بيعدّي قصص 58ث تقديري اللي بتطلع 64ث حقيقي → فشل البوابة.
-    _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "2.32"))
+    # اتقاس مرتين من رندر حقيقي: 116 كلمة → 63.32 ثانية = 1.83 ك/ث
+    _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "1.83"))
     est_sec = total_words / max(1.8, _wps)
     stats.update(words=total_words, est_seconds=round(est_sec, 1))
     # النطاق مربوط بحدود بوابة الطول النهائية (50–60.3) + هامش أمان
     _gmin = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5"))
-    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "59.0"))
+    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "58.0"))
     if not (_gmin <= est_sec <= _gmax):
         problems.append(f"طول الكلام التقديري {est_sec:.0f} ثانية خارج نطاق {_gmin:.0f}-{_gmax:.0f}")
 
@@ -409,9 +410,10 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def tighten_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
-                   target_min: int = 112, target_max: int = 132) -> Dict[str, Any]:
-    # الميزانية محسوبة من المعدل الحقيقي (2.32 كلمة/ث):
-    # 112 كلمة = 48.3ث | 132 كلمة = 56.9ث → داخل حدود البوابة 50–60.3 بأمان.
+                   target_min: int = 96, target_max: int = 105) -> Dict[str, Any]:
+    # الميزانية من المعدل المقيس (1.83 كلمة/ث):
+    # 96 كلمة = 52.5ث | 105 كلمة = 57.4ث → داخل 50–60.3 بأمان.
+    # 116 كلمة كانت بتطلع 63.3ث وترفضها البوابة.
     """يمرّر السكربت على الموديل لتقصير الكلام للميزانية بدون فقدان المعنى."""
     scenes = story.get("scenes") or []
     if not scenes or llm_fn is None:
@@ -421,7 +423,7 @@ def tighten_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
 
 قواعد صارمة:
 - كل جملة تفضل **جملة كاملة المعنى** (مش مقطوعة، ومش كلمة واحدة).
-- كل جملة تبقى من 8 لـ 9 كلمات (مجموع 14 جملة ≈ 115-126 كلمة).
+- كل جملة تبقى من 6 لـ 8 كلمات (مجموع 14 جملة ≈ 96-105 كلمة).
 - ممنوع تحذف أي حدث أو معلومة — قصّر الصياغة بس (شيل الحشو والصفات الزيادة).
 - نفس الترتيب ونفس المعنى بالظبط.
 - عامية مصرية صافية، ممنوع فصحى.
