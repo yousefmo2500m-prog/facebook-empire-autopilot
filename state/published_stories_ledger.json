@@ -4286,6 +4286,166 @@
       "lang": "en",
       "fingerprint": "6cbb0bb1195502e5",
       "created_at": "2026-12-13T22:59:36Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_221_4035",
+      "title": "الوعد اللي اتكسر قبل 10 سنين، دلوقتي بيتحقق قدام عيني في قلب أفريقيا!",
+      "core_entities": [
+        "الوعد",
+        "اللي",
+        "اتكسر",
+        "سنين،",
+        "دلوقتي",
+        "بيتحقق",
+        "قدام",
+        "عيني"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "1ba97f5ca1b9bbf5",
+      "created_at": "2026-12-13T23:20:47Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_223_4116",
+      "title": "إحنا في أوروبا ومخلّية القدرات بتقفل دماغي للابد!",
+      "core_entities": [
+        "احنا",
+        "اوروبا",
+        "ومخليه",
+        "القدرات",
+        "بتقفل",
+        "دماغي",
+        "للابد",
+        "رحله"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "f537f58e2742ee6f",
+      "created_at": "2026-12-13T23:22:08Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_225_4188",
+      "title": "مهمة مستحيلة وممنوعة: بطل أمريكا يكتشف أكوان موازية تغير حياته!",
+      "core_entities": [
+        "مهمه",
+        "مستحيله",
+        "وممنوعه",
+        "امريكا",
+        "يكتشف",
+        "اكوان",
+        "موازيه",
+        "تغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "e25e50d64d7de5b3",
+      "created_at": "2026-12-13T23:23:56Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_227_4302",
+      "title": "الوعد القديم بيتحقق! شوف إزاي رحلة أمريكا غيرت حياتهم للابد",
+      "core_entities": [
+        "الوعد",
+        "القديم",
+        "بيتحقق",
+        "ازاي",
+        "رحله",
+        "امريكا",
+        "غيرت",
+        "حياتهم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "81669c244653ec5d",
+      "created_at": "2026-12-13T23:25:16Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_230_4785",
+      "title": "A رحلة استكشاف لكوكب/بُعد مجهول ورجوع البطل متغيّر للأبد (اكتشاف ذاتي) set ",
+      "core_entities": [
+        "رحله",
+        "استكشاف",
+        "لكوكب",
+        "مجهول",
+        "ورجوع",
+        "البطل",
+        "متغير",
+        "للابد"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "2caa26ba67fb2ab8",
+      "created_at": "2026-12-13T23:33:12Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_232_4877",
+      "title": "A باب/مدخل بيوصل لعالم تاني والرجوع منه ليه تمن (اختيار صعب) set in الشرق الأوسط (العراق، الشام، الجزيرة العربية، تركيا): the protagonist uncovers the truth behind أشباح/أرواح",
+      "core_entities": [
+        "مدخل",
+        "بيوصل",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "اختيار",
+        "الشرق",
+        "الاوسط"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "en",
+      "fingerprint": "c96fd2419b22e8f1",
+      "created_at": "2026-12-13T23:34:53Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_234_4998",
+      "title": "A بطل بيكتشف إن حياته كلها كانت مزروعة/مبرمجة (اكتشاف الهوية الحقيقية) set ",
+      "core_entities": [
+        "بيكتشف",
+        "حياته",
+        "كلها",
+        "كانت",
+        "مزروعه",
+        "مبرمجه",
+        "اكتشاف",
+        "الهويه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "0e0483aa1e52a274",
+      "created_at": "2026-12-13T23:36:55Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_236_5119",
+      "title": "A وعد قديم بيتحقق بعد سنين وبيقلب حياة كل اللي عاشوا اللحظة دي (انتقام/وفاء",
+      "core_entities": [
+        "قديم",
+        "بيتحقق",
+        "سنين",
+        "وبيقلب",
+        "حياه",
+        "اللي",
+        "عاشوا",
+        "اللحظه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "d82914606441cea6",
+      "created_at": "2026-12-13T23:38:47Z"
     }
   ],
   "per_channel_counts": {
@@ -4293,10 +4453,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 63,
-    "ch2_bayn_alawalim": 32,
+    "ch2_bayn_alawalim": 36,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 20,
+    "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 17
   }
 }
