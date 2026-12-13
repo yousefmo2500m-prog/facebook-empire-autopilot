@@ -42,109 +42,34 @@ jobs:
       - name: 🔑 HF / ZeroGPU capacity report (يعمل في كل تشغيل)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_11 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_12 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_13 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_14 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_15 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_16 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_17 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_18 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_19 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_20 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_21 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_22 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_23 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_24 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_25 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_26 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_27 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_28 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_29 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_30 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_31 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_32 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_33 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_34 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_35 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_36 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_37 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_38 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_39 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_40 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_41 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_42 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_43 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_44 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_45 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_46 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_47 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_48 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_49 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_50 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_51 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_52 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_53 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_54 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_55 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_56 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_57 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_58 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_59 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_60 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_61 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_62 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_63 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_64 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_65 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_66 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_67 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_68 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_69 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_70 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_71 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_72 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_73 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_74 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_75 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_76 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_77 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_78 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_79 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_80 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_81 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_82 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_83 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_84 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_85 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_86 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_87 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_88 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_89 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_90 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_91 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_92 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_93 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_94 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_95 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_96 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_97 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_98 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_99 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_100 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FISH_KEY_1: ${{ secrets.FISH_KEY_1 }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           python -u hf_fabric.py --probe || true
           python -u hf_fabric.py --verdict || true
+          echo "🔎 [PREFLIGHT] فحص أن كل الأسرار المطلوبة موجودة فعلاً قبل أي إنتاج:"
+          python -u - <<'PYEOF'
+          import os
+          required = ["FB_PAGE_ACCESS_TOKEN","YOUTUBE_CLIENT_ID","YOUTUBE_CLIENT_SECRET",
+                      "GEMINI_API_KEY","GROQ_API_KEY","HF_TOKEN_1","FISH_KEY_1","PIXABAY_API_KEY"]
+          missing = [k for k in required if not os.environ.get(k,"").strip()]
+          hf = [k for k in os.environ if k.startswith("HF_TOKEN_") and os.environ[k].strip()]
+          print(f"   أسرار ناقصة: {missing if missing else 'لا شيء ✅'}")
+          import _env_loader  # يوسّع HF_TOKENS_BULK إلى HF_TOKEN_n
+          hf = [k for k in os.environ if k.startswith("HF_TOKEN_") and os.environ[k].strip() and os.environ[k].startswith("hf_")]
+          print(f"   توكنات HF الحقيقية المتاحة: {len(hf)} (منها {os.environ.get('_HF_BULK_COUNT','0')} من الحزمة المجمّعة)")
+          if len(hf) == 0:
+              raise SystemExit("❌ مفيش أي توكن HuggingFace — الإنتاج هيستخدم احتياطي ثابت الجودة")
+          PYEOF
+
+          echo "🔎 [PREFLIGHT] استيراد كل وحدات خط الإنتاج (يكشف أخطاء زي NameError قبل صرف أي GPU):"
+          python -u -c "import run_facebook_empire; print('   كل الوحدات استوردت بنجاح ✅')"
         continue-on-error: true
 
       - name: Run 24/7 Autonomous Stagnation Detector, Scene Re-Director & Continuous Learning
@@ -196,7 +121,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
-          git add state/quality_gate_report.json state/analytics_loop.json state/winning_dna_auto.json || true
+          for f in state/quality_gate_report.json state/analytics_loop.json state/winning_dna_directives.json; do [ -f "$f" ] && git add "$f" || true; done
           if ! git diff --staged --quiet; then
             git commit -m "🧠 chore: sync continuous learning memory & autonomous scene optimizations"
             git pull --rebase --autostash -X theirs origin main && git push origin main || true
@@ -230,6 +155,26 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
 
+      - name: 🧪 Import smoke test (يمنع إنتاج بلا كود صالح — بدونه فضل الفشل مخفي 5 أيام)
+        run: |
+          python -u - <<'PYEOF'
+          import importlib, traceback
+          mods = ["run_facebook_empire", "story_brain", "voice_studio", "visual_engine",
+                  "cinema_renderer", "direct_empire_publisher", "smart_director", "quality_gate", "hf_fabric"]
+          bad = []
+          for m in mods:
+              try:
+                  importlib.import_module(m)
+                  print(f"   ✅ {m}")
+              except Exception as e:
+                  bad.append((m, e))
+                  print(f"   ❌ {m}: {type(e).__name__}: {e}")
+                  traceback.print_exc()
+          if bad:
+              raise SystemExit(f"❌ {len(bad)} وحدة فشلت في الاستيراد — الإنتاج ملغي لحماية حصتك")
+          print("🧪 الاستيراد سليم — نكمل للإنتاج")
+          PYEOF
+
       - name: 🔒 Quality Gate self-test (hook / proof / cast / sentence)
         run: |
           python -u -c "
@@ -244,106 +189,7 @@ jobs:
       - name: 🔑 HF / ZeroGPU preflight (حصة حقيقية لا تخمين)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_11 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_12 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_13 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_14 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_15 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_16 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_17 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_18 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_19 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_20 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_21 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_22 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_23 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_24 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_25 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_26 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_27 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_28 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_29 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_30 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_31 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_32 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_33 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_34 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_35 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_36 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_37 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_38 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_39 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_40 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_41 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_42 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_43 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_44 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_45 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_46 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_47 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_48 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_49 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_50 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_51 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_52 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_53 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_54 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_55 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_56 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_57 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_58 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_59 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_60 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_61 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_62 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_63 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_64 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_65 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_66 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_67 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_68 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_69 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_70 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_71 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_72 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_73 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_74 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_75 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_76 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_77 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_78 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_79 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_80 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_81 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_82 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_83 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_84 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_85 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_86 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_87 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_88 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_89 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_90 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_91 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_92 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_93 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_94 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_95 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_96 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_97 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_98 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_99 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_100 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
         run: |
           python -u hf_fabric.py --probe || true
           python -u hf_fabric.py --zerogpu || true
@@ -402,106 +248,7 @@ jobs:
           FISH_KEY_9: ${{ secrets.FISH_KEY_9 }}
           FISH_KEY_10: ${{ secrets.FISH_KEY_10 }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
-          HF_TOKEN_11: ${{ secrets.HF_TOKEN_11 }}
-          HF_TOKEN_12: ${{ secrets.HF_TOKEN_12 }}
-          HF_TOKEN_13: ${{ secrets.HF_TOKEN_13 }}
-          HF_TOKEN_14: ${{ secrets.HF_TOKEN_14 }}
-          HF_TOKEN_15: ${{ secrets.HF_TOKEN_15 }}
-          HF_TOKEN_16: ${{ secrets.HF_TOKEN_16 }}
-          HF_TOKEN_17: ${{ secrets.HF_TOKEN_17 }}
-          HF_TOKEN_18: ${{ secrets.HF_TOKEN_18 }}
-          HF_TOKEN_19: ${{ secrets.HF_TOKEN_19 }}
-          HF_TOKEN_20: ${{ secrets.HF_TOKEN_20 }}
-          HF_TOKEN_21: ${{ secrets.HF_TOKEN_21 }}
-          HF_TOKEN_22: ${{ secrets.HF_TOKEN_22 }}
-          HF_TOKEN_23: ${{ secrets.HF_TOKEN_23 }}
-          HF_TOKEN_24: ${{ secrets.HF_TOKEN_24 }}
-          HF_TOKEN_25: ${{ secrets.HF_TOKEN_25 }}
-          HF_TOKEN_26: ${{ secrets.HF_TOKEN_26 }}
-          HF_TOKEN_27: ${{ secrets.HF_TOKEN_27 }}
-          HF_TOKEN_28: ${{ secrets.HF_TOKEN_28 }}
-          HF_TOKEN_29: ${{ secrets.HF_TOKEN_29 }}
-          HF_TOKEN_30: ${{ secrets.HF_TOKEN_30 }}
-          HF_TOKEN_31: ${{ secrets.HF_TOKEN_31 }}
-          HF_TOKEN_32: ${{ secrets.HF_TOKEN_32 }}
-          HF_TOKEN_33: ${{ secrets.HF_TOKEN_33 }}
-          HF_TOKEN_34: ${{ secrets.HF_TOKEN_34 }}
-          HF_TOKEN_35: ${{ secrets.HF_TOKEN_35 }}
-          HF_TOKEN_36: ${{ secrets.HF_TOKEN_36 }}
-          HF_TOKEN_37: ${{ secrets.HF_TOKEN_37 }}
-          HF_TOKEN_38: ${{ secrets.HF_TOKEN_38 }}
-          HF_TOKEN_39: ${{ secrets.HF_TOKEN_39 }}
-          HF_TOKEN_40: ${{ secrets.HF_TOKEN_40 }}
-          HF_TOKEN_41: ${{ secrets.HF_TOKEN_41 }}
-          HF_TOKEN_42: ${{ secrets.HF_TOKEN_42 }}
-          HF_TOKEN_43: ${{ secrets.HF_TOKEN_43 }}
-          HF_TOKEN_44: ${{ secrets.HF_TOKEN_44 }}
-          HF_TOKEN_45: ${{ secrets.HF_TOKEN_45 }}
-          HF_TOKEN_46: ${{ secrets.HF_TOKEN_46 }}
-          HF_TOKEN_47: ${{ secrets.HF_TOKEN_47 }}
-          HF_TOKEN_48: ${{ secrets.HF_TOKEN_48 }}
-          HF_TOKEN_49: ${{ secrets.HF_TOKEN_49 }}
-          HF_TOKEN_50: ${{ secrets.HF_TOKEN_50 }}
-          HF_TOKEN_51: ${{ secrets.HF_TOKEN_51 }}
-          HF_TOKEN_52: ${{ secrets.HF_TOKEN_52 }}
-          HF_TOKEN_53: ${{ secrets.HF_TOKEN_53 }}
-          HF_TOKEN_54: ${{ secrets.HF_TOKEN_54 }}
-          HF_TOKEN_55: ${{ secrets.HF_TOKEN_55 }}
-          HF_TOKEN_56: ${{ secrets.HF_TOKEN_56 }}
-          HF_TOKEN_57: ${{ secrets.HF_TOKEN_57 }}
-          HF_TOKEN_58: ${{ secrets.HF_TOKEN_58 }}
-          HF_TOKEN_59: ${{ secrets.HF_TOKEN_59 }}
-          HF_TOKEN_60: ${{ secrets.HF_TOKEN_60 }}
-          HF_TOKEN_61: ${{ secrets.HF_TOKEN_61 }}
-          HF_TOKEN_62: ${{ secrets.HF_TOKEN_62 }}
-          HF_TOKEN_63: ${{ secrets.HF_TOKEN_63 }}
-          HF_TOKEN_64: ${{ secrets.HF_TOKEN_64 }}
-          HF_TOKEN_65: ${{ secrets.HF_TOKEN_65 }}
-          HF_TOKEN_66: ${{ secrets.HF_TOKEN_66 }}
-          HF_TOKEN_67: ${{ secrets.HF_TOKEN_67 }}
-          HF_TOKEN_68: ${{ secrets.HF_TOKEN_68 }}
-          HF_TOKEN_69: ${{ secrets.HF_TOKEN_69 }}
-          HF_TOKEN_70: ${{ secrets.HF_TOKEN_70 }}
-          HF_TOKEN_71: ${{ secrets.HF_TOKEN_71 }}
-          HF_TOKEN_72: ${{ secrets.HF_TOKEN_72 }}
-          HF_TOKEN_73: ${{ secrets.HF_TOKEN_73 }}
-          HF_TOKEN_74: ${{ secrets.HF_TOKEN_74 }}
-          HF_TOKEN_75: ${{ secrets.HF_TOKEN_75 }}
-          HF_TOKEN_76: ${{ secrets.HF_TOKEN_76 }}
-          HF_TOKEN_77: ${{ secrets.HF_TOKEN_77 }}
-          HF_TOKEN_78: ${{ secrets.HF_TOKEN_78 }}
-          HF_TOKEN_79: ${{ secrets.HF_TOKEN_79 }}
-          HF_TOKEN_80: ${{ secrets.HF_TOKEN_80 }}
-          HF_TOKEN_81: ${{ secrets.HF_TOKEN_81 }}
-          HF_TOKEN_82: ${{ secrets.HF_TOKEN_82 }}
-          HF_TOKEN_83: ${{ secrets.HF_TOKEN_83 }}
-          HF_TOKEN_84: ${{ secrets.HF_TOKEN_84 }}
-          HF_TOKEN_85: ${{ secrets.HF_TOKEN_85 }}
-          HF_TOKEN_86: ${{ secrets.HF_TOKEN_86 }}
-          HF_TOKEN_87: ${{ secrets.HF_TOKEN_87 }}
-          HF_TOKEN_88: ${{ secrets.HF_TOKEN_88 }}
-          HF_TOKEN_89: ${{ secrets.HF_TOKEN_89 }}
-          HF_TOKEN_90: ${{ secrets.HF_TOKEN_90 }}
-          HF_TOKEN_91: ${{ secrets.HF_TOKEN_91 }}
-          HF_TOKEN_92: ${{ secrets.HF_TOKEN_92 }}
-          HF_TOKEN_93: ${{ secrets.HF_TOKEN_93 }}
-          HF_TOKEN_94: ${{ secrets.HF_TOKEN_94 }}
-          HF_TOKEN_95: ${{ secrets.HF_TOKEN_95 }}
-          HF_TOKEN_96: ${{ secrets.HF_TOKEN_96 }}
-          HF_TOKEN_97: ${{ secrets.HF_TOKEN_97 }}
-          HF_TOKEN_98: ${{ secrets.HF_TOKEN_98 }}
-          HF_TOKEN_99: ${{ secrets.HF_TOKEN_99 }}
-          HF_TOKEN_100: ${{ secrets.HF_TOKEN_100 }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
           KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
           KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
           KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
@@ -603,7 +350,6 @@ jobs:
           files = sorted([p for p in out.glob("*.mp4")] + [p for p in out.glob("*.png")])
           if not files:
               print("[release] لا ملفات لنشرها"); raise SystemExit(0)
-          if not token:
               print("[release] لا يوجد MASTERS_RELEASE_PAT — تخطّي (الماسترات مرفوعة كـ artifact بحسب السطر السابق)"); raise SystemExit(0)
 
           tag = f"run-{os.environ.get('GITHUB_RUN_ID','local')}"
@@ -612,7 +358,6 @@ jobs:
 
           def curl(args):
               r = subprocess.run(["curl", "-sS", *hdr, *args], capture_output=True, text=True)
-              try: return json.loads(r.stdout or "{}")
               except Exception: return {}
 
           rel = curl(["-X", "POST", api, "-d", json.dumps({
@@ -662,16 +407,13 @@ jobs:
           out = Path("output"); idx = Path("state/produced_masters_index.json")
           data = {"updated": int(time.time()), "run_id": os.environ.get("GITHUB_RUN_ID"),
                   "pair": os.environ.get("EQ_PAIR_NUM"), "masters": []}
-          try:
               if idx.exists(): data.update(json.loads(idx.read_text(encoding="utf-8"))); data["updated"]=int(time.time()); data["run_id"]=os.environ.get("GITHUB_RUN_ID")
-          except Exception: pass
           data.setdefault("masters", [])
           known = {m.get("path") for m in data["masters"]}
           for f in sorted(out.glob("*.mp4")):
               rel = str(f)
               if rel in known: continue
               data["masters"].append({"path": rel, "mb": round(f.stat().st_size/1e6,1),
-                                      "pair": os.environ.get("EQ_PAIR_NUM"),
                                       "run_id": os.environ.get("GITHUB_RUN_ID"),
                                       "artifact": f"masters-pair-{os.environ.get('EQ_PAIR_NUM')}-{os.environ.get('GITHUB_RUN_ID')}",
                                       "ts": int(time.time())})
@@ -686,7 +428,7 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state/ corporate_reports/ || true
-          git add state/quality_gate_report.json state/analytics_loop.json state/winning_dna_auto.json || true
+          for f in state/quality_gate_report.json state/analytics_loop.json state/winning_dna_directives.json; do [ -f "$f" ] && git add "$f" || true; done
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync pair ${{ matrix.pair_num }} state & executive dashboard"
             for i in 1 2 3; do
