@@ -2688,168 +2688,48 @@
       "created_at": "2026-12-13T13:21:19Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_144_76404",
-      "title": "قوة خرافية في جزيرة نائية: الثمن بيبقى دموع!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_144_76574",
+      "title": "العد التنازلي بدأ.. بطل الأمريكتين يلاقي مفتاح الأحلام ينقذ حبه!",
       "core_entities": [
-        "خرافيه",
-        "جزيره",
-        "نائيه",
-        "الثمن",
-        "بيبقي",
-        "دموع",
-        "اكتشاف",
-        "قدره"
-      ],
-      "motif": "كشف_هوية",
-      "lang": "ar",
-      "fingerprint": "d2a8639e5808b206",
-      "created_at": "2026-12-13T15:40:15Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_146_76511",
-      "title": "الظاهرة الغريبة في القرية بتقلب كل حاجة – إيه السر؟!",
-      "core_entities": [
-        "الظاهره",
-        "الغريبه",
-        "القريه",
-        "بتقلب",
-        "حاجه",
-        "السر؟",
-        "كائن",
-        "ظاهره"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "14dc2f9cb887969a",
-      "created_at": "2026-12-13T15:42:01Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_147_76847",
-      "title": "إزاي اكتشفت إن حياتي مبرمجة ومفتاح الأكوان الموازية غير كل حاجة!",
-      "core_entities": [
-        "ازاي",
-        "اكتشفت",
-        "حياتي",
-        "مبرمجه",
-        "ومفتاح",
-        "الاكوان",
-        "الموازيه",
-        "حاجه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "9593a69d99303a62",
-      "created_at": "2026-12-13T15:19:44Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_150_76370",
-      "title": "البطل صحى في مكان غريب يلاقي خزانة سحرية وشريط أسطوري يغيّر حياته!",
-      "core_entities": [
-        "البطل",
-        "مكان",
-        "غريب",
+        "العد",
+        "التنازلي",
+        "الامريكتين",
         "يلاقي",
-        "خزانه",
-        "سحريه",
-        "وشريط",
-        "اسطوري"
+        "مفتاح",
+        "الاحلام",
+        "ينقذ",
+        "رحله"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "4e2e9348ea07c134",
-      "created_at": "2026-12-13T15:39:42Z"
+      "fingerprint": "077ff16c012cac10",
+      "created_at": "2026-12-13T15:43:06Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_152_76488",
-      "title": "صحى فجأة في جزيرة غامضة ولازم يجمع ذكرياته من الصفر!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_146_77179",
+      "title": "البوابة السحرية بتاخدك لعالم تاني والعودة بتكلفك اختيارات صعبة!",
       "core_entities": [
-        "فجاه",
-        "جزيره",
-        "غامضه",
-        "ولازم",
-        "يجمع",
-        "ذكرياته",
-        "الصفر",
-        "بيصحي"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "b45d7a0bd1331755",
-      "created_at": "2026-12-13T15:41:41Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_154_76596",
-      "title": "القوة الغريبة ظهرت في أمريكا! والسر اللي هيدفعك تبص!",
-      "core_entities": [
-        "القوه",
-        "الغريبه",
-        "ظهرت",
-        "امريكا",
-        "والسر",
-        "اللي",
-        "هيدفعك",
-        "اكتشاف"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ab44458520a41006",
-      "created_at": "2026-12-13T15:43:28Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_156_76705",
-      "title": "السر الصيني القديم ظهر فجأة قدام بطلنا الهندي وتغير حياته للأبد!",
-      "core_entities": [
-        "السر",
-        "الصيني",
-        "القديم",
-        "فجاه",
-        "قدام",
-        "بطلنا",
-        "الهندي",
-        "وتغير"
+        "البوابه",
+        "السحريه",
+        "بتاخدك",
+        "لعالم",
+        "تاني",
+        "والعوده",
+        "بتكلفك",
+        "اختيارات"
       ],
       "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "d3d1053a1c3a2da7",
-      "created_at": "2026-12-13T15:45:20Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_155_77113",
-      "title": "غيرت قرار من زمان وبقالي فاتورة خرافية! رحلة مصرية مع الآلهة",
-      "core_entities": [
-        "غيرت",
-        "قرار",
-        "زمان",
-        "وبقالي",
-        "فاتوره",
-        "خرافيه",
-        "رحله",
-        "مصريه"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "2bf6d9f9be032802",
-      "created_at": "2026-12-13T15:52:05Z"
+      "fingerprint": "3b95f1d40684e01d",
+      "created_at": "2026-12-13T15:53:09Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 15,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 32,
