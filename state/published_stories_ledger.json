@@ -2628,50 +2628,50 @@
       "created_at": "2026-12-13T12:24:38Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_70024",
-      "title": "المفتاح اللي يلمع في 1939.. والسر اللي ماحدش يعرفه",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_144_69196",
+      "title": "يا سلام يا جماعة شوفوا المفتاح ده!",
       "core_entities": [
+        "سلام",
+        "جماعه",
+        "شوفوا",
         "المفتاح",
-        "اللي",
-        "يلمع",
-        "1939",
-        "والسر",
-        "اللي",
-        "ماحدش",
-        "يعرفه"
+        "تحقيق",
+        "اسرار",
+        "مباني",
+        "وحضارات"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "862cb9bd369adbd0",
-      "created_at": "2026-12-13T13:53:54Z"
+      "fingerprint": "5c62749527d6ff29",
+      "created_at": "2026-12-13T13:40:06Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_149_70503",
-      "title": "أمسك الوثيقة اللي مفقودة 30 سنة، وشفّرت أمريكا!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_146_69697",
+      "title": "الورقة اللي فتحت ملف سرقة أثري ضخم في أوروبا بعد 80 سنة",
       "core_entities": [
-        "امسك",
-        "الوثيقه",
+        "الورقه",
         "اللي",
-        "مفقوده",
-        "سنه،",
-        "وشفرت",
-        "امريكا",
-        "قضيه"
+        "فتحت",
+        "سرقه",
+        "اثري",
+        "اوروبا",
+        "قضيه",
+        "اكتشافات"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "91b6f8e098e0cdf0",
-      "created_at": "2026-12-13T14:01:55Z"
+      "fingerprint": "5dffe2ffa6dc3d09",
+      "created_at": "2026-12-13T13:48:32Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 10,
-    "ch7_aldalil_alakhir": 21,
-    "ch3_zakirat_alard": 24,
+    "ch6_daftar_rawi": 13,
+    "ch7_aldalil_alakhir": 16,
+    "ch3_zakirat_alard": 26,
     "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 12,
     "ch4_malafat_serriya": 29,
