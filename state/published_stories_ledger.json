@@ -3086,6 +3086,146 @@
       "lang": "en",
       "fingerprint": "96db570f09b91818",
       "created_at": "2026-12-13T17:09:04Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_161_83325",
+      "title": "إزاي بطلنا وخصمه القديم يتحدوا باب عالم تاني في أمريكا!",
+      "core_entities": [
+        "ازاي",
+        "بطلنا",
+        "وخصمه",
+        "القديم",
+        "يتحدوا",
+        "عالم",
+        "تاني",
+        "امريكا"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "ffbe97558fa382d7",
+      "created_at": "2026-12-13T17:35:38Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_163_83419",
+      "title": "مفتاح أمريكا اللي بيشع كأنو بيقولك: إنت جاهز؟",
+      "core_entities": [
+        "مفتاح",
+        "امريكا",
+        "اللي",
+        "بيشع",
+        "كانو",
+        "بيقولك",
+        "جاهز؟",
+        "مدخل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "80e3b0f34130d8e7",
+      "created_at": "2026-12-13T17:37:09Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_165_83501",
+      "title": "شوف المفتاح ده حكاية كده؟ بطل من الشرق يكتشف بواب عوالم موازية!",
+      "core_entities": [
+        "المفتاح",
+        "حكايه",
+        "كده؟",
+        "الشرق",
+        "يكتشف",
+        "بواب",
+        "عوالم",
+        "موازيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4bbba9f918ca80a4",
+      "created_at": "2026-12-13T17:38:31Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_167_83607",
+      "title": "كائن غامض بيوصل من عالم تاني، والكل بيهز دماغه!",
+      "core_entities": [
+        "كائن",
+        "غامض",
+        "بيوصل",
+        "عالم",
+        "تاني،",
+        "والكل",
+        "بيهز",
+        "دماغه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "6ec06624f3b7c507",
+      "created_at": "2026-12-13T17:40:17Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_locked_attic_iron_chest_grandfather_will",
+      "title": "The Chained Iron Chest in the Attic and the Warning in Grandfather's Final ",
+      "core_entities": [
+        "chained",
+        "iron",
+        "chest",
+        "attic",
+        "warning",
+        "grandfather",
+        "final",
+        "chained"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "4884b4335ace2d2a",
+      "created_at": "2026-12-13T17:47:37Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_172_84111",
+      "title": "I Was Banned From Opening This... Until I Saw Her Face",
+      "core_entities": [
+        "banned",
+        "from",
+        "opening",
+        "this",
+        "until",
+        "face",
+        "مهمه",
+        "ممنوعه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "655ba11320402400",
+      "created_at": "2026-12-13T17:48:43Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_176_84255",
+      "title": "I Found The Door That Costs Your Soul (Asia's Forbidden Secret)",
+      "core_entities": [
+        "found",
+        "door",
+        "that",
+        "costs",
+        "your",
+        "soul",
+        "asia",
+        "forbidden"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "7cbc3e017baaa588",
+      "created_at": "2026-12-13T17:51:04Z"
     }
   ],
   "per_channel_counts": {
@@ -3093,10 +3233,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 31,
-    "ch2_bayn_alawalim": 24,
+    "ch2_bayn_alawalim": 28,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 8,
+    "ch9_between_worlds_en": 12,
     "ch8_mythic_vault_en": 5
   }
 }
