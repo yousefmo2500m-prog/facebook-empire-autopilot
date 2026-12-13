@@ -1502,6 +1502,13 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     # تخصص القناة — بيمنع إن كل القنوات تطلع نفس الفكرة (ملف سري/قنبلة/اختراق)
     domain_lane_ar = domain_hint_for(channel_info, "ar")
 
+    # دروس المنافسين — بتتحدث تلقائياً من وكيل التحليل (competitor_agent.py)
+    try:
+        from competitor_agent import directives_for as _comp_directives
+        competitor_lessons_ar = _comp_directives(channel_info)
+    except Exception:
+        competitor_lessons_ar = ""
+
     # ملاحظات محاولة فاشلة سابقة — بنرجّعها للموديل عشان يصلّح نفسه
     feedback_block = ""
     if gate_feedback:
@@ -1540,6 +1547,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 0. 🔴🔴 أهم قاعدة — نوع المحتوى (اقراها الأول):
 {mode_rules_ar}
 {domain_lane_ar}
+{competitor_lessons_ar}
 
 1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
    - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').

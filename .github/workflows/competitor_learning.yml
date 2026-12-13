@@ -1,0 +1,32 @@
+name: Competitor Learning (الأحد وال星期三)
+# يحلل شغل المنافسين تلقائياً ويحدّث القواعد اللي المحرك بيتعلم منها
+on:
+  schedule:
+    - cron: '0 6 * * 0,3'   # كل أحد وأربع = 8 صباحاً القاهرة
+  workflow_dispatch: {}
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q requests
+      - name: Analyze competitors
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: python -u competitor_agent.py || true
+      - name: Commit learned rules
+        run: |
+          git config user.name  "competitor-agent[bot]"
+          git config user.email "competitor-agent@users.noreply.github.com"
+          git add state/competitor_directives.json state/تقرير_تحليل_المنافسين.md 2>/dev/null || true
+          git diff --quiet && git diff --cached --quiet && echo "لا تغييرات" && exit 0
+          git commit -m "🧠 تحديث قواعد التعلم من المنافسين [automated]"
+          git push || true
