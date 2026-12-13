@@ -37,10 +37,16 @@
       "video_file": "fb_ch1_mythic_lore_reel.mp4"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "video_sha": "1f91793f5225b3e4ca04",
-      "norm_title": "إزاي بطل من جزيرة نائية يفتح باب الماضي ويخسر كل قرش!",
-      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "f105aecec0a32b1e4fcb",
+      "norm_title": "إزاي توقف على حجر في ليلة مشمسة وتخلي الروح تروح؟ اكتشف السر دلوقتي!",
+      "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "video_sha": "48f8fcccb6e0f7b71847",
+      "norm_title": "the midnight passenger: platform 4’s vanishing mystery",
+      "video_file": "fb_ch7_between_worlds_en_reel.mp4"
     }
   ]
 }

@@ -2928,175 +2928,175 @@
       "created_at": "2026-12-13T16:31:54Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_156_80774",
-      "title": "إزاي بطل من جزيرة نائية يفتح باب الماضي ويخسر كل قرش!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_57e50797be",
+      "title": "إزاي توقف على حجر في ليلة مشمسة وتخلي الروح تروح؟ اكتشف السر دلوقتي!",
       "core_entities": [
         "ازاي",
-        "جزيره",
-        "نائيه",
-        "يفتح",
-        "الماضي",
-        "ويخسر",
-        "بيحاول",
-        "يغير"
+        "توقف",
+        "ليله",
+        "مشمسه",
+        "وتخلي",
+        "الروح",
+        "تروح؟",
+        "اكتشف"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "571af7fa7dd968eb",
-      "created_at": "2026-12-13T16:53:05Z"
+      "fingerprint": "8eb9e96d6f39fece",
+      "created_at": "2026-12-13T16:53:56Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_158_80853",
-      "title": "إزاي بطلنا وخصمه القديم يتحدوا لعنة الصحراء في أفريقيا!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_155_80909",
+      "title": "سرّ المفتاح المضيء يغيّر مصيري في صحراء أفريقيا المظلمة!",
       "core_entities": [
-        "ازاي",
-        "بطلنا",
-        "وخصمه",
-        "القديم",
-        "يتحدوا",
-        "لعنه",
-        "الصحراء",
-        "افريقيا"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "eaa7a76bd738e3f4",
-      "created_at": "2026-12-13T16:54:22Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_160_80944",
-      "title": "ورقة قديمة في بكين كشفت لغز غريب بيحدد مين اللي هينقذ في 72 ساعة!",
-      "core_entities": [
-        "ورقه",
-        "قديمه",
-        "بكين",
-        "كشفت",
-        "غريب",
-        "بيحدد",
-        "اللي",
-        "هينقذ"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "0b31520e48dfb901",
-      "created_at": "2026-12-13T16:55:56Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_162_81046",
-      "title": "بطل بريطاني اكتشف إن حكايات جده هي المفتاح اللي بيغيّر كل حاجة!",
-      "core_entities": [
-        "بريطاني",
-        "اكتشف",
-        "حكايات",
         "المفتاح",
-        "اللي",
-        "بيغير",
-        "حاجه",
+        "المضيء",
+        "يغير",
+        "مصيري",
+        "صحراء",
+        "افريقيا",
+        "المظلمه",
         "مهمه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "28e7da2130f366bf",
-      "created_at": "2026-12-13T16:57:40Z"
+      "fingerprint": "44aeb45c2b07df9f",
+      "created_at": "2026-12-13T16:55:24Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_gilgamesh_dilmun_trench_secret",
-      "title": "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea ",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_157_81000",
+      "title": "فتح باب للفضاء واللي هيدفعه؟",
       "core_entities": [
+        "للفضاء",
+        "واللي",
+        "هيدفعه؟",
+        "مدخل",
+        "بيوصل",
+        "لعالم",
+        "تاني",
+        "والرجوع"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "be78c6a834cffe72",
+      "created_at": "2026-12-13T16:56:51Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_159_81085",
+      "title": "المنافسة القاسية اللي هتفتح سر بطل أمريكا",
+      "core_entities": [
+        "المنافسه",
+        "القاسيه",
+        "اللي",
+        "هتفتح",
+        "امريكا",
+        "منافسه",
+        "اختبار",
+        "قاسي"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "8349d2d6f608b6ca",
+      "created_at": "2026-12-13T16:58:15Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_platform_4_midnight_train_passenger",
+      "title": "The Midnight Passenger: Platform 4’s Vanishing Mystery",
+      "core_entities": [
+        "midnight",
+        "passenger",
+        "platform",
+        "vanishing",
+        "mystery",
+        "midnight",
+        "passenger",
+        "platform"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "9d4cfedceec3efea",
+      "created_at": "2026-12-13T17:07:29Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_covered_mirror_in_sealed_guest_room",
+      "title": "The 40-Year Secret: Why This Mirror Was Covered in Black Velvet",
+      "core_entities": [
+        "year",
+        "secret",
+        "this",
+        "mirror",
+        "covered",
+        "black",
+        "velvet",
+        "mirror"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "72d9f657f0f219ab",
+      "created_at": "2026-12-13T17:07:37Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_6e8943324a",
+      "title": "The Tailor Who Lost His Shadow in 1842",
+      "core_entities": [
+        "tailor",
         "lost",
-        "expedition",
-        "dilmun",
-        "ancient",
-        "artifact",
-        "pulled",
-        "from",
-        "lost"
+        "shadow",
+        "1842",
+        "الخياط",
+        "الذي",
+        "كفنا",
+        "لظله"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "1a90b3065606529d",
-      "created_at": "2026-12-13T17:04:12Z"
+      "fingerprint": "24f549216b34b39c",
+      "created_at": "2026-12-13T17:07:47Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_aa99363683",
-      "title": "The 1942 Pilot Who Saw Time Break: The Copper City in the Egyptian Desert",
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_168_81736",
+      "title": "I Woke Up With No Memory... This Object Changed Everything",
       "core_entities": [
-        "1942",
-        "pilot",
-        "time",
-        "break",
-        "copper",
-        "city",
-        "egyptian",
-        "desert"
+        "woke",
+        "with",
+        "memory",
+        "this",
+        "object",
+        "changed",
+        "everything",
+        "بيصحي"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "4e1f0fb1f9917e65",
-      "created_at": "2026-12-13T17:04:25Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_165_81560",
-      "title": "Investigation of مخطوطات مفقودة in آسيا (الصين، الهند، اليابان، جنوب شرق آس",
-      "core_entities": [
-        "investigation",
-        "مخطوطات",
-        "مفقوده",
-        "اسيا",
-        "الصين،",
-        "الهند،",
-        "اليابان،",
-        "جنوب"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "47cad4423262380f",
-      "created_at": "2026-12-13T17:06:05Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_167_81637",
-      "title": "Unveiling the Desert God: Glowing Relic Caught on Camera!",
-      "core_entities": [
-        "unveiling",
-        "desert",
-        "glowing",
-        "relic",
-        "caught",
-        "camera",
-        "investigation",
-        "مخلوقات"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "79a7edb43dd00ef5",
-      "created_at": "2026-12-13T17:07:28Z"
+      "fingerprint": "96db570f09b91818",
+      "created_at": "2026-12-13T17:09:04Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 35,
-    "ch2_bayn_alawalim": 20,
+    "ch1_serdab_alasateer": 31,
+    "ch2_bayn_alawalim": 24,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 4,
-    "ch8_mythic_vault_en": 9
+    "ch9_between_worlds_en": 8,
+    "ch8_mythic_vault_en": 5
   }
 }
