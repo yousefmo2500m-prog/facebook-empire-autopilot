@@ -2688,104 +2688,64 @@
       "created_at": "2026-12-13T13:21:19Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_73932",
-      "title": "اكتشفوا الكنز اللي غير التاريخ في 1939!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_144_76404",
+      "title": "قوة خرافية في جزيرة نائية: الثمن بيبقى دموع!",
       "core_entities": [
-        "اكتشفوا",
-        "الكنز",
-        "اللي",
-        "التاريخ",
-        "1939",
-        "تحقيق",
-        "ملفات",
-        "رسميه"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "09d7423836076a3a",
-      "created_at": "2026-12-13T14:59:01Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_149_74008",
-      "title": "الوثيقة اللي خفتها أمريكا! سرقة كبرى اتقفلت غلط",
-      "core_entities": [
-        "الوثيقه",
-        "اللي",
-        "خفتها",
-        "امريكا",
-        "سرقه",
-        "كبري",
-        "اتقفلت",
-        "قضيه"
-      ],
-      "motif": "ملف_سري",
-      "lang": "ar",
-      "fingerprint": "d4f2c5f79de09b0a",
-      "created_at": "2026-12-13T15:00:17Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_151_74099",
-      "title": "شوفوا إيه لقيت في جزيرة مهجورة.. دليل سرق ملفات الحكومة!",
-      "core_entities": [
-        "شوفوا",
-        "لقيت",
+        "خرافيه",
         "جزيره",
-        "مهجوره",
-        "دليل",
-        "ملفات",
-        "الحكومه",
-        "بعثه"
+        "نائيه",
+        "الثمن",
+        "بيبقي",
+        "دموع",
+        "اكتشاف",
+        "قدره"
       ],
-      "motif": "كشف_اثري",
+      "motif": "كشف_هوية",
       "lang": "ar",
-      "fingerprint": "69ce4f14deca95e5",
-      "created_at": "2026-12-13T15:01:51Z"
+      "fingerprint": "d2a8639e5808b206",
+      "created_at": "2026-12-13T15:40:15Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_153_74179",
-      "title": "إيه السر اللي خلى الفضاء يسرق ملفات 1981 بالكاسيت الأحمر المضيء؟!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_146_76511",
+      "title": "الظاهرة الغريبة في القرية بتقلب كل حاجة – إيه السر؟!",
       "core_entities": [
-        "السر",
-        "اللي",
-        "الفضاء",
-        "يسرق",
-        "ملفات",
-        "1981",
-        "بالكاسيت",
-        "الاحمر"
+        "الظاهره",
+        "الغريبه",
+        "القريه",
+        "بتقلب",
+        "حاجه",
+        "السر؟",
+        "كائن",
+        "ظاهره"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "3fe5d14c6d939bd7",
-      "created_at": "2026-12-13T15:03:15Z"
+      "fingerprint": "14dc2f9cb887969a",
+      "created_at": "2026-12-13T15:42:01Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_152_74751",
-      "title": "الوثيقة الضايعة من القفل في القاهرة إزاي لقيتها في الخزنة السريّة!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_147_76847",
+      "title": "إزاي اكتشفت إن حياتي مبرمجة ومفتاح الأكوان الموازية غير كل حاجة!",
       "core_entities": [
-        "الوثيقه",
-        "الضايعه",
-        "القفل",
-        "القاهره",
         "ازاي",
-        "لقيتها",
-        "الخزنه",
-        "السريه"
+        "اكتشفت",
+        "حياتي",
+        "مبرمجه",
+        "ومفتاح",
+        "الاكوان",
+        "الموازيه",
+        "حاجه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "48f7f7661d76468f",
-      "created_at": "2026-12-13T15:12:42Z"
+      "fingerprint": "4ffc8d6bd34ac408",
+      "created_at": "2026-12-13T15:47:39Z"
     }
   ],
   "per_channel_counts": {
@@ -2794,9 +2754,9 @@
     "ch3_zakirat_alard": 29,
     "ch1_serdab_alasateer": 24,
     "ch2_bayn_alawalim": 12,
-    "ch4_malafat_serriya": 32,
-    "ch5_shifrat_alkawn": 15,
-    "ch9_between_worlds_en": 9,
+    "ch4_malafat_serriya": 27,
+    "ch5_shifrat_alkawn": 18,
+    "ch9_between_worlds_en": 4,
     "ch8_mythic_vault_en": 1
   }
 }
