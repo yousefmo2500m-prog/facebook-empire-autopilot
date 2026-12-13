@@ -693,7 +693,7 @@ def render_v14_glassmorphic_master_reel(
                     t_end = sc_dur + 0.05
                 global_w_idx += 1
 
-                inputs.extend(["-i", str(png_path)])
+                inputs.extend(["-loop", "1", "-i", str(png_path)])
                 next_v = f"v{ov_counter}"
                 filter_steps.append(
                     f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{t_start:.3f},{t_end:.3f})'[{next_v}]"
@@ -1277,7 +1277,7 @@ def render_horizontal_documentary(
                     t_end = sc_dur + 0.05
                 global_w_idx += 1
 
-                inputs.extend(["-i", str(png_path)])
+                inputs.extend(["-loop", "1", "-i", str(png_path)])
                 next_v = f"v{ov_counter}"
                 filter_steps.append(
                     f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{t_start:.3f},{t_end:.3f})'[{next_v}]"
@@ -1303,7 +1303,7 @@ def render_horizontal_documentary(
                 if cover_png.exists():
                     from PIL import Image
                     Image.open(cover_png).convert("RGBA").resize((1920, 1080)).save(cover_1080p, "PNG")
-                    inputs.extend(["-i", str(cover_1080p)])
+                    inputs.extend(["-loop", "1", "-i", str(cover_1080p)])
                     next_v = f"v{ov_counter}"
                     filter_steps.append(
                         f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,0.00,0.04)'[{next_v}]"
@@ -1344,7 +1344,16 @@ def render_horizontal_documentary(
                 str(sc_subbed)
             ]
         )
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _r = subprocess.run(cmd, capture_output=True, text=True)
+        if _r.returncode != 0 or not sc_subbed.exists() or sc_subbed.stat().st_size < 20000:
+            _e = (_r.stderr or "").strip().splitlines()
+            print(f"   [!] تراكب النص فشل للمشهد {idx}: {_e[-1] if _e else 'unknown'}")
+            try:
+                import shutil as _sh
+                _sh.copyfile(base_clip, sc_subbed)
+                print(f"   [i] استُخدم الكادر بدون نص للمشهد {idx}")
+            except Exception as _e2:
+                print(f"   [x] فشل نسخ الكادر: {_e2}")
         subbed_clips.append(sc_subbed)
 
     v_concat = work_dir / "v14_hsubbed_concat.txt"
