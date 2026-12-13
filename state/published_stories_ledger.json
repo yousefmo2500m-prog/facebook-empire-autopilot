@@ -2688,189 +2688,109 @@
       "created_at": "2026-12-13T13:21:19Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_144_76574",
-      "title": "العد التنازلي بدأ.. بطل الأمريكتين يلاقي مفتاح الأحلام ينقذ حبه!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_147_78314",
+      "title": "السر اللي غير قضية الـFBI في 1939 ومحدش شافه قبل كده!",
       "core_entities": [
-        "العد",
-        "التنازلي",
-        "الامريكتين",
-        "يلاقي",
-        "مفتاح",
-        "الاحلام",
-        "ينقذ",
-        "رحله"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "077ff16c012cac10",
-      "created_at": "2026-12-13T15:43:06Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_146_77179",
-      "title": "البوابة السحرية بتاخدك لعالم تاني والعودة بتكلفك اختيارات صعبة!",
-      "core_entities": [
-        "البوابه",
-        "السحريه",
-        "بتاخدك",
-        "لعالم",
-        "تاني",
-        "والعوده",
-        "بتكلفك",
-        "اختيارات"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "862b039b01813364",
-      "created_at": "2026-12-13T15:11:47Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_146_74780",
-      "title": "إزاي بطلنا وخصمه يتحدوا عشان يوقفوا الظلام في الشرق الأوسط!",
-      "core_entities": [
-        "ازاي",
-        "بطلنا",
-        "وخصمه",
-        "يتحدوا",
-        "عشان",
-        "يوقفوا",
-        "الظلام",
-        "الشرق"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "6032f5f4c43e1d1a",
-      "created_at": "2026-12-13T15:13:11Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_147_75173",
-      "title": "إزاي المفتاح الروحاني قلب حياتي في كوكب مجهول!",
-      "core_entities": [
-        "ازاي",
-        "المفتاح",
-        "الروحاني",
-        "حياتي",
-        "كوكب",
-        "مجهول",
-        "رحله",
-        "استكشاف"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "9593a69d99303a62",
-      "created_at": "2026-12-13T15:19:44Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_147_76419",
-      "title": "اكتشف إن حياتي مبرمجة! المفتاح الأشباح الصينية في خزانة سرية!",
-      "core_entities": [
-        "اكتشف",
-        "حياتي",
-        "مبرمجه",
-        "المفتاح",
-        "الاشباح",
-        "الصينيه",
-        "خزانه",
-        "سريه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "94982659c1e95c58",
-      "created_at": "2026-12-13T15:40:31Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_149_76523",
-      "title": "صحيت فجأة في صحراء غريبة ولازم أرجّع ذاكرتي من أول وجديد!",
-      "core_entities": [
-        "صحيت",
-        "فجاه",
-        "صحراء",
-        "غريبه",
-        "ولازم",
-        "ارجع",
-        "ذاكرتي",
-        "وجديد"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "7c3adebb1f83706b",
-      "created_at": "2026-12-13T15:42:17Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_151_76614",
-      "title": "البطل وخصمه يفتحوا الخزانة الغامضة قبل ما ييجي الخطر الأكبر!",
-      "core_entities": [
-        "البطل",
-        "وخصمه",
-        "يفتحوا",
-        "الخزانه",
-        "الغامضه",
-        "ييجي",
-        "الخطر",
-        "الاكبر"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ce1f7f2caadd44cc",
-      "created_at": "2026-12-13T15:43:53Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_153_76728",
-      "title": "مهمة مستحيلة ولازم أقبلها… سرّ القوة اللي غير حياتي",
-      "core_entities": [
-        "مهمه",
-        "مستحيله",
-        "ولازم",
-        "اقبلها",
-        "القوه",
+        "السر",
         "اللي",
-        "حياتي",
-        "مهمه"
+        "قضيه",
+        "الfbi",
+        "1939",
+        "ومحدش",
+        "شافه",
+        "تحقيق"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "0b19f4855e8349b4",
+      "created_at": "2026-12-13T16:12:04Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_149_78404",
+      "title": "الملف السري اللي خلى FBI يغلط في العراق والشام!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "اللي",
+        "يغلط",
+        "العراق",
+        "والشام",
+        "قضيه",
+        "قضايا"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "2a1736d41eeb1356",
+      "created_at": "2026-12-13T16:13:38Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_151_78523",
+      "title": "لقينا دليل سري في لندن وفرنسا يفضح أسرار FBI المتقلبة!",
+      "core_entities": [
+        "لقينا",
+        "دليل",
+        "لندن",
+        "وفرنسا",
+        "يفضح",
+        "اسرار",
+        "المتقلبه",
+        "بعثه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "1b0d08846fcff64a",
-      "created_at": "2026-12-13T15:45:40Z"
+      "fingerprint": "7b9affc894776ca6",
+      "created_at": "2026-12-13T16:15:34Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_152_77497",
-      "title": "إزاي بطلنا وخصمه القديم اتحدوا في الصين عشان يوقفوا الأرواح الملعونة!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_153_78642",
+      "title": "إزاي FBI كشف أسرار صينية سريّة في 1981 من خلال شريط كاسيت أحمر!",
       "core_entities": [
         "ازاي",
-        "بطلنا",
-        "وخصمه",
-        "القديم",
-        "اتحدوا",
-        "الصين",
-        "عشان",
-        "يوقفوا"
+        "اسرار",
+        "صينيه",
+        "سريه",
+        "1981",
+        "خلال",
+        "شريط",
+        "كاسيت"
       ],
-      "motif": "ظاهرة_خارقة",
+      "motif": "",
       "lang": "ar",
-      "fingerprint": "33711d2b242302b2",
-      "created_at": "2026-12-13T15:58:29Z"
+      "fingerprint": "1301d1b56e0036eb",
+      "created_at": "2026-12-13T16:17:36Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_d061cd256c",
+      "title": "يا لهوي! إيه السر ورا ياقوت تاج مالى 1324؟",
+      "core_entities": [
+        "لهوي",
+        "السر",
+        "ياقوت",
+        "مالي",
+        "1324؟",
+        "سرقه",
+        "التاج",
+        "المفقود"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "e571352be5c69d9b",
+      "created_at": "2026-12-13T16:27:17Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 15,
-    "ch7_aldalil_alakhir": 16,
+    "ch6_daftar_rawi": 13,
+    "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 27,
     "ch2_bayn_alawalim": 20,
