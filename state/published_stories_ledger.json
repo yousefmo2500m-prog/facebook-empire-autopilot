@@ -2608,52 +2608,72 @@
       "created_at": "2026-12-13T10:44:30Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_137_60243",
-      "title": "البطل وخصمه القديم يتحدوا خطر البحر الملعون بمفتاح سحري يفتح بوابة الأشباح!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_140_60449",
+      "title": "قوة غريبة في دماغه وسعرها غالي! رحلة الشرق الأوسط للسر الملعون",
       "core_entities": [
-        "البطل",
-        "وخصمه",
-        "القديم",
-        "يتحدوا",
-        "البحر",
-        "الملعون",
-        "بمفتاح",
-        "سحري"
+        "غريبه",
+        "دماغه",
+        "وسعرها",
+        "غالي",
+        "رحله",
+        "الشرق",
+        "الاوسط",
+        "للسر"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "9f2d0c38daf3bff6",
-      "created_at": "2026-12-13T11:10:59Z"
+      "fingerprint": "611add002c410585",
+      "created_at": "2026-12-13T11:14:25Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_139_60620",
-      "title": "البطل يفتح الصندوق المشع ويكتشف سر السفر بين العوالم في أوروبا!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_0535155f58",
+      "title": "عمر صحصح في صحراء سيوة ومقابلته لقوة الرمل اللي بتخده!",
       "core_entities": [
-        "البطل",
-        "يفتح",
-        "الصندوق",
-        "المشع",
-        "ويكتشف",
-        "السفر",
-        "العوالم",
-        "اوروبا"
+        "صحصح",
+        "صحراء",
+        "سيوه",
+        "ومقابلته",
+        "لقوه",
+        "الرمل",
+        "اللي",
+        "بتخده"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "21aeb2b17bfa3cd7",
-      "created_at": "2026-12-13T11:17:16Z"
+      "fingerprint": "3b08b8ec9f4783ae",
+      "created_at": "2026-12-13T11:16:30Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_143_61088",
+      "title": "قوة سحرية في الصين ولازم تدفع تمنها – أسرار بتقلب الدنيا!",
+      "core_entities": [
+        "سحريه",
+        "الصين",
+        "ولازم",
+        "تدفع",
+        "تمنها",
+        "اسرار",
+        "بتقلب",
+        "الدنيا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "0d74908b05576a71",
+      "created_at": "2026-12-13T11:25:23Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 10,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 19,
-    "ch1_serdab_alasateer": 20,
-    "ch2_bayn_alawalim": 12,
+    "ch1_serdab_alasateer": 23,
+    "ch2_bayn_alawalim": 10,
     "ch4_malafat_serriya": 22,
     "ch5_shifrat_alkawn": 15
   }
