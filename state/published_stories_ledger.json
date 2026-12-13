@@ -2644,92 +2644,72 @@
       ],
       "motif": "كشف_اثري",
       "lang": "ar",
-      "fingerprint": "9a13d8fe0b2fb792",
-      "created_at": "2026-12-13T12:53:29Z"
+      "fingerprint": "9688f9aeb9061c11",
+      "created_at": "2026-12-13T11:54:06Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_147_66438",
-      "title": "قوة سحرية من مخطوطات ضايعة تغير حياة البطل المصري للأبد!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_144_67604",
+      "title": "بطل مصري بيحاول يغيّر ماضيه وكل تغيير بيكلّفه حياته",
       "core_entities": [
-        "سحريه",
-        "مخطوطات",
-        "ضايعه",
-        "تغير",
-        "حياه",
-        "البطل",
-        "المصري",
-        "للابد"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "679c3c23714647b0",
-      "created_at": "2026-12-13T12:54:11Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_149_66491",
-      "title": "أول مرة شاف المفتاح اللي حطّه في كفّيه، وده غير كل حاجة",
-      "core_entities": [
-        "المفتاح",
-        "اللي",
-        "كفيه،",
-        "حاجه",
-        "بيكتشف",
+        "مصري",
+        "بيحاول",
+        "يغير",
+        "ماضيه",
+        "تغيير",
+        "بيكلفه",
         "حياته",
+        "بيحاول"
+      ],
+      "motif": "كشف_هوية",
+      "lang": "ar",
+      "fingerprint": "b1d1a7b8239e9381",
+      "created_at": "2026-12-13T13:13:37Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_146_67642",
+      "title": "كشفت إن حياتي كلها كانت مبرمجة لحد ما لقيت الخطة مكتوبة بخط إيدي",
+      "core_entities": [
+        "كشفت",
+        "حياتي",
         "كلها",
-        "كانت"
+        "كانت",
+        "مبرمجه",
+        "لقيت",
+        "الخطه",
+        "مكتوبه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "b53ff04528161ee4",
-      "created_at": "2026-12-13T12:55:05Z"
+      "fingerprint": "fc03e45caddafc2d",
+      "created_at": "2026-12-13T13:14:13Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_149_66902",
-      "title": "فتحت الصندوق اللي وعدوني بيه بعد 30 سنة، وقلت الحياة دي مش زي اللي قبلها",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_147_68064",
+      "title": "كل الناس شايفين الكائن ده بس أنا سمعت التليفون القديم بيرن في مدينتي الصغيرة",
       "core_entities": [
-        "فتحت",
-        "الصندوق",
-        "اللي",
-        "وعدوني",
-        "سنه،",
-        "وقلت",
-        "الحياه",
-        "اللي"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "a0c61e473ea6ce6d",
-      "created_at": "2026-12-13T13:01:58Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_gilgamesh_dilmun_trench_secret",
-      "title": "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea ",
-      "core_entities": [
-        "lost",
-        "expedition",
-        "dilmun",
-        "ancient",
-        "artifact",
-        "pulled",
-        "from",
-        "lost"
+        "الناس",
+        "شايفين",
+        "الكائن",
+        "سمعت",
+        "التليفون",
+        "القديم",
+        "بيرن",
+        "مدينتي"
       ],
       "motif": "",
-      "lang": "en",
-      "fingerprint": "c6979c4ef830d044",
-      "created_at": "2026-12-13T13:29:13Z"
+      "lang": "ar",
+      "fingerprint": "eb5b368fa326c578",
+      "created_at": "2026-12-13T13:21:19Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 15,
+    "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 24,
