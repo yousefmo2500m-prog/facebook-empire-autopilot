@@ -58,6 +58,7 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
         # مش بنقطع الصوت، بس بنمنع الفيديو يفضل واقف بعد آخر كلمة.
         raise RuntimeError(
             f"Short duration {vd:.2f}s is outside 50-60s; rewrite, never speed up/cut")
+    # ملاحظة: التسامح مطبّق فوق في الشرط (SHORT_MAX_S + EQ_SHORT_TOL_SEC)
     if is_long and vd < 360:
         raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
     aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
@@ -236,6 +237,14 @@ def produce_long_documentary(
     cands = []
     try:
         from packaging_council import render_ab_thumbnail_candidates
+        # حماية: أحياناً الـ LLM بيرجّع string بدل dict — بنمارشال قبل .get
+        if isinstance(pkg_bundle, str):
+            try:
+                pkg_bundle = json.loads(pkg_bundle)
+            except Exception:
+                pkg_bundle = {}
+        if not isinstance(pkg_bundle, dict):
+            pkg_bundle = {}
         cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
         if pkg_bundle.get("winner_title"):
             doc_title = pkg_bundle["winner_title"]
@@ -432,6 +441,44 @@ def execute_channel_pipeline(
     if narration_sec > 64.0:
         print(f"[!] تحذير: {narration_sec:.2f}ث أطول من المثالي (60) — الريندر هيكمل")
 
+    # 🔁 حلقة تصحيح المدة: الكلام الصوتي الحقيقي هو الحكم، مش التقدير.
+    # معدل النطق بيختلف من قناة لقناة (1.83 → 2.46 كلمة/ث) فالتقدير لوحده
+    # بيطلع مرة 63ث ومرة 46ث. هنا بنقيس الصوت الفعلي ونعيد ضبط عدد الكلمات
+    # ثم نولّد الصوت تاني — قبل توليد الصور (رخيص جداً مقارنة بالصور).
+    _dmin = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
+    _dmax = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
+    for _fix in range(3):
+        if _dmin <= narration_sec <= _dmax:
+            print(f"[✓] مدة الكلام داخل النطاق: {narration_sec:.2f}ث")
+            break
+        _words = sum(len(str(x.get("dialogue", "")).split()) for x in scenes) or 1
+        _rate = _words / max(0.5, narration_sec)
+        _want = (_dmin + _dmax) / 2.0
+        _target = int(round(_want * _rate))
+        print(f"[⟳] مدة {narration_sec:.2f}ث خارج {_dmin:.0f}-{_dmax:.0f} "
+              f"(معدل مقيس {_rate:.2f} ك/ث) → إعادة ضبط إلى {_target} كلمة")
+        try:
+            from script_quality_gate import tighten_script as _tighten2
+            _llm2 = None
+            try:
+                from story_brain import _try_gemini as _g2, _try_groq as _q2
+                _llm2 = lambda _p: (_g2(_p) or _q2(_p) or {})
+            except Exception:
+                pass
+            if _llm2 is None:
+                break
+            story = _tighten2(story, _llm2, lang=lang,
+                              target_min=max(60, _target - 4),
+                              target_max=_target + 4)
+            scenes = story.get("scenes", [])
+            audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
+                                                       lang=lang, channel_id=ch_id)
+            narration_sec = get_audio_duration(audio_path)
+            print(f"[✓] إعادة توليد الصوت: {narration_sec:.2f}ث")
+        except Exception as _e:
+            print(f"[!] تعذّر ضبط المدة: {_e}")
+            break
+
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
@@ -562,6 +609,13 @@ def execute_channel_pipeline(
         try:
             from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
             pkg_bundle = story.get("packaging_bundle") or {}
+            if isinstance(pkg_bundle, str):
+                try:
+                    pkg_bundle = json.loads(pkg_bundle)
+                except Exception:
+                    pkg_bundle = {}
+            if not isinstance(pkg_bundle, dict):
+                pkg_bundle = {}
             ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
             if ab_candidates and Path(ab_candidates[0].get("thumbnail_9x16_path", "")).exists():
                 best_thumb_path = Path(ab_candidates[0]["thumbnail_9x16_path"])
