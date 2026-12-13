@@ -3,57 +3,44 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1796907830,
-      "fixes": [
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (46.5 → 52.5)",
-        "proof_line_added",
-        "multi_actor_cast(elder,entity,female_lead,hero,narrator)"
-      ],
+      "ts": 1797123857,
+      "fixes": [],
       "hook_before": {
-        "total": 46.5,
-        "specificity": 0,
-        "stakes": 70,
-        "curiosity": 70,
+        "total": 39.0,
+        "specificity": 80,
+        "stakes": 0,
+        "curiosity": 0,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
       "hook_after": {
-        "total": 52.5,
-        "specificity": 0,
-        "stakes": 70,
-        "curiosity": 100,
+        "total": 39.0,
+        "specificity": 80,
+        "stakes": 0,
+        "curiosity": 0,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
-      "proof_density": 0.2,
+      "proof_density": 0.07,
       "voice_roles": [
-        "elder",
-        "entity",
-        "female_lead",
-        "hero",
         "narrator"
       ],
       "lint": {
-        "sentences": 25,
-        "avg_words": 10.2,
-        "long": 0,
+        "sentences": 96,
+        "avg_words": 15.2,
+        "long": 23,
         "banned": []
       },
       "gates": {
-        "G1_hook": false,
-        "G2_proof": false,
+        "G1_hook": true,
+        "G2_proof": true,
         "G3_sentence": true,
         "G4_cast": true
       },
-      "pass": true
+      "pass": true,
+      "needs_facts": false
     },
     "t1": {
       "channel_id": "t1",
@@ -102,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797122751,
+      "ts": 1797122760,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -145,58 +132,44 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1796909321,
-      "fixes": [
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (11.2 → 31.2)",
-        "proof_line_added"
-      ],
+      "ts": 1797123783,
+      "fixes": [],
       "hook_before": {
-        "total": 11.2,
-        "specificity": 0,
-        "stakes": 0,
-        "curiosity": 0,
+        "total": 66.8,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 70,
         "brevity": 75,
         "address": 0,
-        "words": 11
+        "words": 14
       },
       "hook_after": {
-        "total": 31.2,
-        "specificity": 0,
-        "stakes": 0,
-        "curiosity": 85,
-        "brevity": 95,
+        "total": 66.8,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 70,
+        "brevity": 75,
         "address": 0,
-        "words": 6
+        "words": 14
       },
-      "proof_density": 0.09,
+      "proof_density": 0.35,
       "voice_roles": [
-        "narrator"
+        "narrator_en"
       ],
       "lint": {
-        "sentences": 26,
-        "avg_words": 10.3,
+        "sentences": 12,
+        "avg_words": 12.2,
         "long": 0,
         "banned": []
       },
       "gates": {
-        "G1_hook": false,
-        "G2_proof": false,
+        "G1_hook": true,
+        "G2_proof": true,
         "G3_sentence": true,
-        "G4_cast": false
+        "G4_cast": true
       },
-      "pass": false
+      "pass": true,
+      "needs_facts": false
     },
     "ch6_daftar_rawi": {
       "channel_id": "ch6_daftar_rawi",

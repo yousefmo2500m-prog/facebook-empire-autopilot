@@ -398,40 +398,40 @@
       "created_at": "2026-12-11T15:42:45Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_23_23014",
-      "title": "شوفوا الورقة اللي حطت رقم 23_23014 على جثة اللي لسه ماموتش!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_23_23033",
+      "title": "كده يا جماعة، كاتب الأساطير يفتح خزنة مفقودة 23_23033!",
       "core_entities": [
-        "شوفوا",
-        "الورقه",
-        "اللي",
-        "23_23014",
-        "اللي",
-        "ماموتش",
-        "جديد",
-        "العوالم"
+        "جماعه،",
+        "كاتب",
+        "الاساطير",
+        "يفتح",
+        "خزنه",
+        "مفقوده",
+        "23_23033",
+        "جديد"
       ],
-      "fingerprint": "18dba6f4ca394bab",
-      "created_at": "2026-12-13T00:50:30Z"
+      "fingerprint": "8787a1323ebd99e7",
+      "created_at": "2026-12-13T00:50:43Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_25_23297",
-      "title": "ملف 25_23297 يفتح باب الأسرار في فيلم رعب نفسي مصري!",
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
+      "title": "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed The",
       "core_entities": [
-        "25_23297",
-        "يفتح",
-        "الاسرار",
-        "فيلم",
-        "نفسي",
-        "مصري",
-        "جديد",
-        "العوالم"
+        "level",
+        "underground",
+        "city",
+        "derinkuyu",
+        "people",
+        "sealed",
+        "level",
+        "underground"
       ],
-      "fingerprint": "11fce15aa0317936",
-      "created_at": "2026-12-13T00:55:09Z"
+      "fingerprint": "5570f9824fd06117",
+      "created_at": "2026-12-13T01:03:03Z"
     }
   ]
 }
