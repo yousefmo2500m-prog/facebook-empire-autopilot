@@ -398,40 +398,40 @@
       "created_at": "2026-12-11T15:42:45Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_23_23009",
-      "title": "الملف السري 23_23009: إيه السر اللي جواه؟ شوفوا الدليل المضيء!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "hidden_room_behind_new_apartment_wall_cairo",
+      "title": "شقة فخمة في التجمع.. كسر الحيطة ولقى أوضة سرية بشاشات لايف!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "23_23009",
-        "السر",
-        "اللي",
-        "جواه؟",
-        "شوفوا",
-        "الدليل"
+        "فخمه",
+        "التجمع",
+        "الحيطه",
+        "ولقي",
+        "اوضه",
+        "سريه",
+        "بشاشات",
+        "لايف"
       ],
-      "fingerprint": "3c525f13153a6a52",
-      "created_at": "2026-12-13T00:50:21Z"
+      "fingerprint": "443486556b86c5a2",
+      "created_at": "2026-12-13T00:49:09Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_25_23258",
-      "title": "ملف سري 25_23258 يفتح باب الأسرار في رحلة الماضي - اكتشفوا الحقيقة دلوقتي!",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
+      "title": "$3M Penthouse Secret: Live Spy Room Hidden Behind the Wall!",
       "core_entities": [
-        "25_23258",
-        "يفتح",
-        "الاسرار",
-        "رحله",
-        "الماضي",
-        "اكتشفوا",
-        "الحقيقه",
-        "دلوقتي"
+        "penthouse",
+        "secret",
+        "live",
+        "room",
+        "hidden",
+        "behind",
+        "wall",
+        "bought"
       ],
-      "fingerprint": "75adacc34bb35973",
-      "created_at": "2026-12-13T00:54:29Z"
+      "fingerprint": "3689489ab7c3d9a4",
+      "created_at": "2026-12-13T01:00:46Z"
     }
   ]
 }
