@@ -26,6 +26,9 @@ from direct_empire_publisher import publish_empire_content_direct
 from smart_director import SmartEmpireDirector
 from quality_gate import enforce as enforce_quality_gate
 
+# جدار الحقيقة: أي فشل في أي زوج لازم يخلّي التشغيل أحمر (كان بيفضل أخضر قبل كده ومحدش ياخد باله)
+FAILURES: List[Dict[str, Any]] = []
+
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 TEMP_ROOT = Path("/tmp/empire_autopilot_work")
@@ -532,6 +535,7 @@ def execute_twin_pair_pipeline(
                     mp4_p.unlink(missing_ok=True)
     except Exception as e:
         print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
+        FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
 
     # ثانياً: الفيديو الطويل (16:9) بعزل تام 100% بين القنوات (36 مشهداً عريضاً أصلياً 16:9 + منطقة الـ 45 ثانية الذهبية + نداءات التفاعل)
     if include_long:
@@ -564,6 +568,7 @@ def execute_twin_pair_pipeline(
                         mp4_p.unlink(missing_ok=True)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Long-Form pipeline: {e}")
+            FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
 
     if res_short_ar and res_short_ar.get("temp_dir"):
         shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
@@ -636,6 +641,15 @@ def main():
 
     if not args.no_publish:
         director.generate_dashboard_report()
+
+    if FAILURES:
+        print("\n" + "="*70)
+        print(f"❌ فشل {len(FAILURES)} مرحلة في {len({f['pair'] for f in FAILURES})} زوج — التفاصيل:")
+        for f in FAILURES:
+            print(f"   • الزوج #{f['pair']} [{f['stage']}] → {f['error']}")
+        print("="*70)
+        raise SystemExit(1)
+    print("\n✅ كل الأزواج المستهدفة خلّصت إنتاجها بنجاح")
 
 
 if __name__ == "__main__":

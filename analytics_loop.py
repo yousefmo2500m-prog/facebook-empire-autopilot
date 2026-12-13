@@ -26,10 +26,19 @@ YT_ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
 YT_DATA = "https://www.googleapis.com/youtube/v3"
 
 CHANNEL_REFRESH_ENV = {
-    "ch6_daftar_rawi": ["YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi", "YOUTUBE_REFRESH_TOKEN_CH6"],
-    "ch7_aldalil_alakhir": ["YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir", "YOUTUBE_REFRESH_TOKEN_CH7"],
-    "ch13_storytellers_ledger_en": ["YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en", "YOUTUBE_REFRESH_TOKEN_CH13"],
-    "ch14_the_final_clue_en": ["YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en", "YOUTUBE_REFRESH_TOKEN_CH14"],
+    "ch6_daftar_rawi": ["YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi", "YOUTUBE_REFRESH_TOKEN_CH6", "YOUTUBE_REFRESH_TOKEN_1"],
+    "ch7_aldalil_alakhir": ["YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir", "YOUTUBE_REFRESH_TOKEN_CH7", "YOUTUBE_REFRESH_TOKEN_2"],
+    "ch13_storytellers_ledger_en": ["YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en", "YOUTUBE_REFRESH_TOKEN_CH13", "YOUTUBE_REFRESH_TOKEN_3"],
+    "ch14_the_final_clue_en": ["YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en", "YOUTUBE_REFRESH_TOKEN_CH14", "YOUTUBE_REFRESH_TOKEN_4"],
+    # الأزواج 1-3 (6 قنوات) كانوا مش موجودين خالص في الحلقة → المدير الذكي كان أعمى عنهم
+    "ch1_serdab_alasateer": ["YOUTUBE_REFRESH_TOKEN_1"],
+    "ch2_between_worlds": ["YOUTUBE_REFRESH_TOKEN_2"],
+    "ch3_memory_of_earth": ["YOUTUBE_REFRESH_TOKEN_3"],
+    "ch4_classified_files": ["YOUTUBE_REFRESH_TOKEN_4"],
+    "ch5_cosmic_code": ["YOUTUBE_REFRESH_TOKEN_5"],
+    "ch8_mythic_vault_en": ["YOUTUBE_REFRESH_TOKEN_5", "YOUTUBE_REFRESH_TOKEN_6"],
+    "ch9_between_worlds_en": ["YOUTUBE_REFRESH_TOKEN_6", "YOUTUBE_REFRESH_TOKEN_7"],
+    "ch10_lost_epochs_en": ["YOUTUBE_REFRESH_TOKEN_7"],
 }
 
 
