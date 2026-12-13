@@ -1,15 +1,10 @@
 {
-  "release": "https://github.com/yousefmo2500m-prog/empire-masters/releases/tag/v1",
-  "tag": "v1",
-  "repo": "yousefmo2500m-prog/empire-masters",
-  "note": "روابط تنزيل مباشرة بدون تسجيل دخول (مستودع عام). التشغيلات القادمة تنشر إصداراً جديداً تلقائياً.",
+  "release": "https://github.com/yousefmo2500m-prog/facebook-empire-autopilot/releases/tag/run-49125644916",
+  "tag": "run-49125644916",
+  "updated": 1797175990,
   "links": {
-    "CH06_daftar_rawi_VERTICAL_640.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH06_daftar_rawi_VERTICAL_640.mp4",
-    "CH07_aldalil_alakhir_VERTICAL_640.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH07_aldalil_alakhir_VERTICAL_640.mp4",
-    "CH08_MythicVault_EN_VERTICAL_640.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH08_MythicVault_EN_VERTICAL_640.mp4",
-    "CH06_daftar_rawi_DOCUMENTARY_16x9_AI_MOTION.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH06_daftar_rawi_DOCUMENTARY_16x9_AI_MOTION.mp4",
-    "CH06_daftar_rawi_DOC_640.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH06_daftar_rawi_DOC_640.mp4",
-    "CH13_VelvetTales_EN_DOCUMENTARY_16x9_AI_MOTION.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH13_VelvetTales_EN_DOCUMENTARY_16x9_AI_MOTION.mp4",
-    "CH13_VelvetTales_EN_DOC_640.mp4": "https://github.com/yousefmo2500m-prog/empire-masters/releases/download/v1/CH13_VelvetTales_EN_DOC_640.mp4"
+    "cover_16x9_fb_ch1_mythic_lore_reel.png": "https://github.com/yousefmo2500m-prog/facebook-empire-autopilot/releases/download/run-49125644916/cover_16x9_fb_ch1_mythic_lore_reel.png",
+    "cover_9x16_fb_ch1_mythic_lore_reel.png": "https://github.com/yousefmo2500m-prog/facebook-empire-autopilot/releases/download/run-49125644916/cover_9x16_fb_ch1_mythic_lore_reel.png",
+    "fb_ch1_mythic_lore_reel.mp4": "https://github.com/yousefmo2500m-prog/facebook-empire-autopilot/releases/download/run-49125644916/fb_ch1_mythic_lore_reel.mp4"
   }
 }

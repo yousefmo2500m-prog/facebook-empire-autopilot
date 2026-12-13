@@ -2746,13 +2746,53 @@
       "lang": "ar",
       "fingerprint": "497a462ac94de427",
       "created_at": "2026-12-13T14:12:30Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_147_74691",
+      "title": "صحيت في مكان غريب ولاقيت صندوق سحري يفتح سر ماضي!",
+      "core_entities": [
+        "صحيت",
+        "مكان",
+        "غريب",
+        "ولاقيت",
+        "صندوق",
+        "سحري",
+        "يفتح",
+        "ماضي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "a295654bed471295",
+      "created_at": "2026-12-13T15:11:42Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_149_75298",
+      "title": "قوة غريبة بتقلب حياتي في القاهرة… الثمن صعب!",
+      "core_entities": [
+        "غريبه",
+        "بتقلب",
+        "حياتي",
+        "القاهره",
+        "الثمن",
+        "اكتشاف",
+        "قدره",
+        "غريبه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "dac7b1eed29632e2",
+      "created_at": "2026-12-13T15:21:50Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 27,
+    "ch1_serdab_alasateer": 29,
     "ch2_bayn_alawalim": 12,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 15,
