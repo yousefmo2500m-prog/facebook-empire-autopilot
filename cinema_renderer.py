@@ -779,10 +779,24 @@ def render_v14_glassmorphic_master_reel(
         for p in subbed_clips:
             f.write(f"file '{p.resolve()}'\n")
     visual_master = work_dir / "v14_visual_master.mp4"
-    subprocess.run([
+    # concat بالنسخ بيفشل لو المشاهد مش متطابقة في الترميز/الدقة،
+    # وده كان بيرمي الفيلم الطويل كله. لو فشل نعيد الترميز الموحّد.
+    _cat = subprocess.run([
         FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(v_concat),
         "-c", "copy", str(visual_master)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ], capture_output=True, text=True)
+    if _cat.returncode != 0 or not visual_master.exists() or visual_master.stat().st_size < 50000:
+        print(f"   [i] concat بالنسخ فشل — إعادة ترميز موحّدة لـ {len(subbed_clips)} مشهد")
+        _cat2 = subprocess.run([
+            FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(v_concat),
+            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+                   "crop=1920:1080,fps=30,setsar=1,format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+            str(visual_master)
+        ], capture_output=True, text=True)
+        if _cat2.returncode != 0 or not visual_master.exists():
+            _ee = (_cat2.stderr or "").strip().splitlines()
+            print(f"   [!] concat الموحّد فشل كمان: {_ee[-1] if _ee else 'unknown'}")
     vid_dur = get_audio_duration(visual_master)
     voice_dur = get_audio_duration(Path(audio_path))
     if voice_dur <= 0 or vid_dur + 0.20 < voice_dur:
