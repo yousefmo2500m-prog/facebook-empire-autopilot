@@ -2608,210 +2608,70 @@
       "created_at": "2026-12-13T10:44:30Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_139_64043",
-      "title": "مكالمات من بعد الغلاف الجوي.. هل الباب بيدفع ثمن؟! تفاصيل صادمة",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_142_65824",
+      "title": "شوفوا إيه لقينا في محطة الفضاء بعد ما حُبسونا!",
       "core_entities": [
-        "مكالمات",
-        "الغلاف",
-        "الجوي",
-        "الباب",
-        "بيدفع",
-        "ثمن؟",
-        "تفاصيل",
-        "صادمه"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "d2e2285b5256600d",
-      "created_at": "2026-12-13T12:14:19Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_141_64214",
-      "title": "باب لعالم تاني والرجوع فيه تمن.. إزاي صدف يغير حياتك!",
-      "core_entities": [
-        "لعالم",
-        "تاني",
-        "والرجوع",
-        "ازاي",
-        "يغير",
-        "حياتك",
-        "مدخل",
-        "بيوصل"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "d38f240a951a33a1",
-      "created_at": "2026-12-13T12:17:31Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_143_64280",
-      "title": "السر الغامض ظهر في بلدتنا ومحدش فاهمه!",
-      "core_entities": [
-        "السر",
-        "الغامض",
-        "بلدتنا",
-        "ومحدش",
-        "فاهمه",
-        "كائن",
-        "ظاهره",
-        "غريبه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "99733e064f56bcad",
-      "created_at": "2026-12-13T12:18:13Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_145_64331",
-      "title": "إيه الصدف الغريبة؟! رحلة إنقاذ قبل ما العد يخلص في آسيا",
-      "core_entities": [
-        "الصدف",
-        "الغريبه؟",
-        "رحله",
-        "انقاذ",
-        "العد",
-        "يخلص",
-        "اسيا",
-        "رحله"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ea16b64ab8ea9c79",
-      "created_at": "2026-12-13T12:19:06Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_144_64659",
-      "title": "طيار سوري بيسابق الزمن في الفضاء عشان ينقذ أخوه وفجأة!",
-      "core_entities": [
-        "طيار",
-        "سوري",
-        "بيسابق",
-        "الزمن",
-        "الفضاء",
-        "عشان",
-        "ينقذ",
-        "اخوه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "58dcff212c111687",
-      "created_at": "2026-12-13T11:47:55Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_62833",
-      "title": "الملف السري 1939 يكشف سر سرقة القطرية الكبيرة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "1939",
-        "يكشف",
-        "سرقه",
-        "القطريه",
-        "الكبيره",
-        "تحقيق"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "9688f9aeb9061c11",
-      "created_at": "2026-12-13T11:54:06Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_144_65895",
-      "title": "مفتاح 1918 اللي غير التاريخ كله في الشرق الأوسط",
-      "core_entities": [
-        "مفتاح",
-        "1918",
-        "اللي",
-        "التاريخ",
-        "الشرق",
-        "الاوسط",
-        "تحقيق",
-        "اسرار"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "870a904cbafa12ad",
-      "created_at": "2026-12-13T12:45:10Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_146_65943",
-      "title": "الوثيقة المخفية في بريطانيا اتفتحت فجأة.. إيه السر اللي وراها؟",
-      "core_entities": [
-        "الوثيقه",
-        "المخفيه",
-        "بريطانيا",
-        "اتفتحت",
-        "فجاه",
-        "السر",
-        "اللي",
-        "وراها؟"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "f6a1f30c62fdfcde",
-      "created_at": "2026-12-13T12:45:53Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_148_65993",
-      "title": "إحنا لقينا دليل سري في الصين يفتح باب الحضارات المفقودة!",
-      "core_entities": [
-        "احنا",
-        "لقينا",
-        "دليل",
-        "الصين",
-        "يفتح",
-        "الحضارات",
-        "المفقوده",
-        "بعثه"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "96016c044610dd8b",
-      "created_at": "2026-12-13T12:46:50Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_148_66443",
-      "title": "يا جماعة شوفوا المفتاح اللي جاب التاريخ من تحت الرمال!",
-      "core_entities": [
-        "جماعه",
         "شوفوا",
-        "المفتاح",
-        "اللي",
-        "التاريخ",
-        "الرمال",
+        "لقينا",
+        "محطه",
+        "الفضاء",
+        "حبسونا",
         "بعثه",
-        "افريقيا"
+        "الفضاء",
+        "الغلاف"
       ],
-      "motif": "كشف_اثري",
+      "motif": "",
       "lang": "ar",
-      "fingerprint": "aea47046470744b9",
-      "created_at": "2026-12-13T12:54:15Z"
+      "fingerprint": "017dcb5fc87dbc12",
+      "created_at": "2026-12-13T12:43:55Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_144_65867",
+      "title": "المفتاح ده فتح باب سري في 1918 وغيّر كل اللي فاكرينه عن الجرائم",
+      "core_entities": [
+        "المفتاح",
+        "1918",
+        "وغير",
+        "اللي",
+        "فاكرينه",
+        "الجرائم",
+        "تحقيق",
+        "وثائقي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "12ef91f894a6506d",
+      "created_at": "2026-12-13T12:44:41Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_145_66297",
+      "title": "لقيت دليل FBI في العراق وممنوع أتكلم – السر اللي هيفكك التاريخ!",
+      "core_entities": [
+        "لقيت",
+        "دليل",
+        "العراق",
+        "وممنوع",
+        "اتكلم",
+        "السر",
+        "اللي",
+        "هيفكك"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "e4b4e1d31fda4048",
+      "created_at": "2026-12-13T12:51:48Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 15,
-    "ch7_aldalil_alakhir": 16,
-    "ch3_zakirat_alard": 28,
+    "ch6_daftar_rawi": 10,
+    "ch7_aldalil_alakhir": 19,
+    "ch3_zakirat_alard": 19,
     "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 10,
     "ch4_malafat_serriya": 29,
