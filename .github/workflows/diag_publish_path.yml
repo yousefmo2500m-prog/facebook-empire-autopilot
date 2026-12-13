@@ -1,0 +1,9 @@
+name: diag publish path
+on: {workflow_dispatch: {}}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {MASTER_ENV_BUNDLE: '${{ secrets.MASTER_ENV_BUNDLE }}'}
+        run: python -u verify_publish_path.py
