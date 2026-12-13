@@ -615,126 +615,6 @@ def animate_image_to_hd_video(
         return False
 
 
-
-# ══════════════════════════════════════════════════════════════════
-# احتياطي حقيقي مجاني: Pixabay (فيديو + صورة)
-# المشكلة اللي بيحلها: لما حصة FLUX ZeroGPU تخلص، كان الكود بيرجع لنفس
-# دالة FLUX تاني (fetch_real_stock_video_clip → generate_flux_motion_clip)
-# فمفيش أي احتياطي فعلي، والكليب مبيتولدش والرندر بيخرج تالف.
-# ══════════════════════════════════════════════════════════════════
-
-def _pixabay_key() -> str:
-    return (os.environ.get("PIXABAY_API_KEY") or "").strip()
-
-
-def _stock_query_from_prompt(prompt: str) -> str:
-    """يحوّل برومبت سينمائي طويل لاستعلام بحث قصير تنفع في Pixabay."""
-    import re as _re
-    p = str(prompt or "")
-    # شيل أي كلام عن الكاميرا/الجودة/الإضاءة — مش مفيد في البحث
-    for junk in ("35mm", "cinematic", "photorealistic", "8k", "4k", "imax", "bokeh",
-                 "depth of field", "lens", "lighting", "rim light", "shot", "footage",
-                 "ultra", "hyper", "detailed", "high contrast", "dramatic"):
-        p = _re.sub(junk, " ", p, flags=_re.I)
-    p = _re.sub(r"[^\w\s\u0600-\u06FF]", " ", p)
-    words = [w for w in p.split() if len(w) > 2]
-    # خد أهم 6 كلمات إنجليزي/عربي — الأسماء بتوصل الأول
-    return " ".join(words[:6]) if words else "cinematic landscape"
-
-
-def fetch_pixabay_video(query: str, out_mp4: Path, is_vertical: bool = True,
-                        duration_sec: float = 5.0, call_idx: int = 0) -> bool:
-    """ينزّل فيديو HD حقيقي مجاني من Pixabay ويقصّه للمدة المطلوبة بالبعد الصح."""
-    key = _pixabay_key()
-    if not key:
-        return False
-    try:
-        import requests as _rq
-        q = _stock_query_from_prompt(query)
-        res = _rq.get("https://pixabay.com/api/videos/",
-                      params={"key": key, "q": q, "per_page": 12, "safesearch": "true"},
-                      timeout=30)
-        if res.status_code != 200:
-            print(f"[!] Pixabay video HTTP {res.status_code}")
-            return False
-        hits = (res.json() or {}).get("hits") or []
-        if not hits:
-            print(f"[!] Pixabay: مفيش نتايج لـ '{q}'")
-            return False
-        src = None
-        for h in hits:
-            vids = h.get("videos") or {}
-            for qn in ("large", "medium", "small"):
-                v = vids.get(qn) or {}
-                if v.get("url"):
-                    src = v["url"]; break
-            if src:
-                break
-        if not src:
-            return False
-        out_mp4 = Path(out_mp4); out_mp4.parent.mkdir(parents=True, exist_ok=True)
-        raw = out_mp4.parent / f"_px_raw_{call_idx:02d}.mp4"
-        with _rq.get(src, stream=True, timeout=120) as r:
-            r.raise_for_status()
-            with open(raw, "wb") as f:
-                for chunk in r.iter_content(262144):
-                    if chunk:
-                        f.write(chunk)
-        if not raw.exists() or raw.stat().st_size < 30000:
-            return False
-        from cinema_renderer import FFMPEG_BIN
-        import subprocess as _sp
-        W, H = (1080, 1920) if is_vertical else (1920, 1080)
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={W}:{H},fps=30,format=yuv420p")
-        rc = _sp.run([FFMPEG_BIN, "-y", "-stream_loop", "-1", "-i", str(raw),
-                      "-t", f"{float(duration_sec):.2f}", "-vf", vf,
-                      "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an",
-                      str(out_mp4)],
-                     stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=600).returncode
-        raw.unlink(missing_ok=True)
-        if rc == 0 and out_mp4.exists() and out_mp4.stat().st_size > 30000:
-            print(f"[✓] Pixabay video fallback ok ({q})")
-            return True
-    except Exception as e:
-        print(f"[!] Pixabay video fallback error: {e}")
-    return False
-
-
-def fetch_pixabay_image(query: str, out_jpg: Path, is_vertical: bool = True,
-                        call_idx: int = 0) -> bool:
-    """ينزّل صورة HD مجانية من Pixabay (تُستخدم ككادر لما الصور التوليدية تفشل)."""
-    key = _pixabay_key()
-    if not key:
-        return False
-    try:
-        import requests as _rq
-        q = _stock_query_from_prompt(query)
-        res = _rq.get("https://pixabay.com/api/",
-                      params={"key": key, "q": q, "per_page": 12,
-                              "image_type": "photo", "orientation": "vertical" if is_vertical else "horizontal",
-                              "safesearch": "true"},
-                      timeout=30)
-        hits = (res.json() or {}).get("hits") or [] if res.status_code == 200 else []
-        if not hits:
-            res = _rq.get("https://pixabay.com/api/",
-                          params={"key": key, "q": q, "per_page": 12, "safesearch": "true"}, timeout=30)
-            hits = (res.json() or {}).get("hits") or [] if res.status_code == 200 else []
-        for h in hits:
-            url = h.get("largeImageURL") or h.get("webformatURL")
-            if not url:
-                continue
-            out_jpg = Path(out_jpg); out_jpg.parent.mkdir(parents=True, exist_ok=True)
-            with _rq.get(url, timeout=60) as r:
-                if r.status_code == 200 and len(r.content) > 15000:
-                    out_jpg.write_bytes(r.content)
-                    print(f"[✓] Pixabay image fallback ok ({q})")
-                    return True
-    except Exception as e:
-        print(f"[!] Pixabay image fallback error: {e}")
-    return False
-
-
 def generate_flux_motion_clip(
     prompt: str,
     out_mp4: Path,
@@ -752,31 +632,18 @@ def generate_flux_motion_clip(
     if not img_a.exists() or img_a.stat().st_size < 12000:
         generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
-    # احتياطي ١: صورة مجانية حقيقية من Pixabay (لما حصة FLUX تخلص)
-    if not img_a.exists() or img_a.stat().st_size < 12000:
-        fetch_pixabay_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx)
-
     if not img_a.exists() or img_a.stat().st_size < 12000:
         return False
 
-    ok = False
-    try:
-        ok = animate_image_to_hd_video(
-            img_path=img_a,
-            motion_prompt=prompt,
-            out_mp4=out_mp4,
-            is_vertical=is_vertical,
-            duration_sec=duration_sec,
-            call_idx=call_idx,
-            prefer_wan=prefer_wan
-        )
-    except Exception as e:
-        print(f"[!] I2V failed idx={call_idx}: {e}")
-
-    # احتياطي ٢: فيديو HD حقيقي مجاني من Pixabay — بدل ما الكليب يفضل ناقص
-    if not ok or not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 30000:
-        ok = fetch_pixabay_video(prompt, out_mp4, is_vertical=is_vertical,
-                                 duration_sec=duration_sec, call_idx=call_idx)
+    ok = animate_image_to_hd_video(
+        img_path=img_a,
+        motion_prompt=prompt,
+        out_mp4=out_mp4,
+        is_vertical=is_vertical,
+        duration_sec=duration_sec,
+        call_idx=call_idx,
+        prefer_wan=prefer_wan
+    )
     return ok
 
 
@@ -805,17 +672,13 @@ def fetch_real_stock_video_clip(
     call_idx: int = 0,
     **kwargs
 ) -> bool:
-    """فيديو ستوك حقيقي (Pixabay) — **مش** FLUX تاني.
-
-    قبل كده الدالة دي كانت بتنادي generate_flux_motion_clip، يعني "الاحتياطي"
-    كان بيرجع لنفس المحرك اللي فشل → مفيش احتياطي فعلي خالص.
-    """
-    if fetch_pixabay_video(query, out_mp4, is_vertical=is_vertical,
-                           duration_sec=duration_sec, call_idx=call_idx):
-        return True
     return generate_flux_motion_clip(
-        prompt=query, out_mp4=out_mp4, is_vertical=is_vertical,
-        duration_sec=duration_sec, call_idx=call_idx)
+        prompt=query,
+        out_mp4=out_mp4,
+        is_vertical=is_vertical,
+        duration_sec=duration_sec,
+        call_idx=call_idx
+    )
 
 
 if __name__ == "__main__":
