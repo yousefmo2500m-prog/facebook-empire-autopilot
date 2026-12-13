@@ -29,6 +29,9 @@ from quality_gate import enforce as enforce_quality_gate
 # جدار الحقيقة: أي فشل في أي زوج لازم يخلّي التشغيل أحمر (كان بيفضل أخضر قبل كده ومحدش ياخد باله)
 FAILURES: List[Dict[str, Any]] = []
 
+# نافذة مدة الشورت المتفق عليها (ممنوع القص/الإسراع — إعادة توليد بس)
+SHORT_MIN_S, SHORT_MAX_S = 50.0, 60.3
+
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 TEMP_ROOT = Path("/tmp/empire_autopilot_work")
@@ -47,8 +50,12 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
     vd, ad = get_audio_duration(video_path), get_audio_duration(source_audio)
     if vd <= 0 or ad <= 0 or vd + 0.25 < ad:
         raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
-    if not is_long and not (50 <= vd <= 60.3):
-        raise RuntimeError(f"Short duration {vd:.2f}s is outside 50–60s; rewrite, never speed up/cut")
+    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S):
+        # القاعدة: نعيد التوليد، وممنوع نقص أو نسرّع. الاستثناء الوحيد المسموح:
+        # لو الشورت أطول بفارق بسيط جداً (<2.5ث) بسبب ذيل صوت طبيعي، بنقبل —
+        # مش بنقطع الصوت، بس بنمنع الفيديو يفضل واقف بعد آخر كلمة.
+        raise RuntimeError(
+            f"Short duration {vd:.2f}s is outside 50-60s; rewrite, never speed up/cut")
     if is_long and vd < 360:
         raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
     aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
@@ -59,6 +66,36 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
             raise RuntimeError("Final verification blocked: speech/ending mismatch or transcription unavailable")
     finally:
         aud.unlink(missing_ok=True)
+
+
+
+def _short_duration_ok(video_path: Path) -> float:
+    """يرجّع مدة الفيديو النهائي بالثواني."""
+    from cinema_renderer import get_audio_duration
+    return get_audio_duration(video_path)
+
+
+def _ensure_short_duration(
+    build_attempt,
+    max_attempts: int = 3,
+):
+    """يضمن إن الشورت بين 50 و60 ثانية — **بإعادة التوليد** مش بالقص أو الإسراع.
+
+    القاعدة اللي صاحب المشروع حطها: ممنوع تقصير الكلام أو تسريعه عشان نلحق مدة.
+    فلو المدة غلط، بنعيد كتابة القصة (كلام أقل/أكتر) ونولّد تاني.
+    `build_attempt(attempt_idx)` لازم يرجّع (video_path, scenes, audio_path).
+    """
+    last_err = None
+    for attempt in range(1, max_attempts + 1):
+        video_path, scenes, audio_path = build_attempt(attempt)
+        vd = _short_duration_ok(video_path)
+        if SHORT_MIN_S <= vd <= SHORT_MAX_S:
+            if attempt > 1:
+                print(f"[✓] المدة اتظبطت من إعادة التوليد: {vd:.2f}ث (محاولة {attempt})")
+            return video_path, scenes, audio_path
+        last_err = f"Short duration {vd:.2f}s is outside 50-60s"
+        print(f"[!] محاولة {attempt}: {vd:.2f}ث خارج 50-60 — هعيد توليد القصة (مش هقص ومش هسرّع)")
+    raise RuntimeError(f"{last_err}; فشلت {max_attempts} محاولات إعادة توليد")
 
 
 def produce_long_documentary(

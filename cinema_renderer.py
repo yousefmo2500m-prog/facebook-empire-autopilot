@@ -208,19 +208,41 @@ def _fmt_ts(sec: float) -> str:
 
 
 def _resolve_scene_timings(scenes: List[Dict[str, Any]], total_dur: float) -> List[Dict[str, float]]:
+    """يرجّع توقيت كل مشهد **مضبوط على مجموع الصوت الفعلي**.
+
+    المشكلة اللي الدالة دي بتحلها: `audio_duration` لكل مشهد كانت بتتحسب كسر
+    مستقل، فمجموعها يطلع أكبر من مدة الراوي الحقيقية بـ 4-6 ثواني (فرق
+    توقيت/صمت بين المقاطع). النتيجة: تايم لاين بصري 65ث لكلام 60ث →
+    الفيديو يخرج طويل والبوابة ترفضه.
+
+    الحل: نوزّع مدة الراوي على المشاهد بنسبة أوزانها، فالمجموع = مدة الراوي بالظبط.
+    """
     num_scenes = max(1, len(scenes))
-    has_exact = all("audio_duration" in sc for sc in scenes)
-    timings = []
-    if has_exact:
-        curr = 0.0
-        for sc in scenes:
-            d = float(sc.get("audio_duration", total_dur / num_scenes))
-            timings.append({"start": curr, "end": curr + d, "dur": d})
-            curr += d
-    else:
-        step = total_dur / num_scenes
-        for i in range(num_scenes):
-            timings.append({"start": i * step, "end": (i + 1) * step, "dur": step})
+    raw = []
+    for sc in scenes:
+        try:
+            raw.append(max(0.4, float(sc.get("audio_duration", 0) or 0)))
+        except (TypeError, ValueError):
+            raw.append(0.0)
+    total_raw = sum(raw)
+
+    # لو مفيش أوزان معقولة → توزيع متساوي
+    if total_raw <= 0.1 or total_dur <= 0.1:
+        step = max(0.4, (total_dur or num_scenes * 4.0) / num_scenes)
+        return [{"start": i * step, "end": (i + 1) * step, "dur": step} for i in range(num_scenes)]
+
+    # لو مجموع الأوزان أكبر من الصوت الحقيقي بفرق واضح → نعيد التوزيع بالتناسب
+    drift = total_raw - total_dur
+    if drift > 0.30:
+        scale = total_dur / total_raw
+        print(f"[✓] تعديل توقيت المشاهد: مجموع الكادرات {total_raw:.2f}ث → {total_dur:.2f}ث "
+              f"(فرق {drift:.2f}ث اتعالج بالتوزيع النسبي، من غير قص كلام)")
+        raw = [d * scale for d in raw]
+
+    timings, curr = [], 0.0
+    for d in raw:
+        timings.append({"start": curr, "end": curr + d, "dur": d})
+        curr += d
     return timings
 
 
@@ -517,6 +539,28 @@ def _build_interactive_cta_badge_png(
     img.save(out_png, "PNG")
 
 
+
+def _safe_retime(src, dst, vf, dur) -> bool:
+    """يعيد توقيت/تحجيم كليب. يرجّع False بدل ما يرمي استثناء يقفل الرندر كله.
+
+    المشكلة اللي بيحلها: setpts على كليب ناقص/تالف كان بيرجّع ffmpeg exit 254
+    ويرمي CalledProcessError → الجوب كله يفشل والفيديو يتضيع بعد ما اتعمل رندر كامل.
+    """
+    try:
+        r = subprocess.run(
+            [FFMPEG_BIN, "-y", "-threads", "4", "-i", str(src),
+             "-vf", vf, "-t", f"{float(dur):.3f}",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(dst)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=600)
+        if r.returncode == 0 and Path(dst).exists() and Path(dst).stat().st_size > 1024:
+            return True
+        tail = (r.stderr or b"").decode("utf-8", "ignore").strip().splitlines()[-3:]
+        print(f"[!] retime failed rc={r.returncode} {Path(src).name}: {' | '.join(tail)}")
+    except Exception as e:
+        print(f"[!] retime exception {Path(src).name}: {e}")
+    return False
+
+
 def render_v14_glassmorphic_master_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -569,11 +613,14 @@ def render_v14_glassmorphic_master_reel(
             vf1 = "setpts=1.08*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p"
             vf2 = "setpts=1.08*PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,fps=30,format=yuv420p"
             for sp, vd, vff in ((vsub1, d1, vf1), (vsub2, d2, vf2)):
-                subprocess.run([
-                    FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
-                    "-vf", vff, "-t", f"{vd:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
-                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                _ok = _safe_retime(raw_vp, sp, vff, vd)
+                if not _ok:
+                    # لو حتى الفلتر البسيط فشل، استخدم نسخة بدون setpts
+                    _ok = _safe_retime(raw_vp, sp,
+                                       "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+                                       "crop=1080:1920,fps=30,format=yuv420p", vd)
+                if not _ok:
+                    raise RuntimeError(f"تعذّر تجهيز الكادر {raw_vp.name} (حتى بدون setpts) — الملف الخام تالف")
             vsub_list = work_dir / f"v14_vsub_list_{idx:02d}.txt"
             vsub_list.write_text(f"file '{vsub1.resolve()}'\nfile '{vsub2.resolve()}'\n", encoding="utf-8")
             subprocess.run([
@@ -588,12 +635,13 @@ def render_v14_glassmorphic_master_reel(
                 "crop=1080:1920,"
                 "fps=30,format=yuv420p"
             )
-            subprocess.run([
-                FFMPEG_BIN, "-y", "-threads", "4", "-i", str(raw_vp),
-                "-vf", vf, "-t", f"{sc_dur:.3f}",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-                str(base_clip)
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            _ok = _safe_retime(raw_vp, base_clip, vf, sc_dur)
+            if not _ok:
+                _ok = _safe_retime(raw_vp, base_clip,
+                                   "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+                                   "crop=1080:1920,fps=30,format=yuv420p", sc_dur)
+            if not _ok:
+                raise RuntimeError(f"تعذّر تجهيز الكادر {raw_vp.name} (حتى بدون setpts) — الملف الخام تالف")
 
         dialogue = (
             sc.get("dialogue")
@@ -792,17 +840,22 @@ def render_v14_glassmorphic_master_reel(
         str(master_audio)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    # ⚠️ المدة النهائية = مدة الراوي (+0.35 ثانية ذيل) مش مجموع الكادرات.
+    # قبل كده كان بياخد vid_dur (المجموع) فالفيديو يخرج 64-66ث بينما الكلام 60ث
+    # والبوابة ترفضه. ده مش قص للكلام — ده منع الفيديو إنه يفضل واقف بعد آخر كلمة.
+    out_dur = min(vid_dur, voice_dur + 0.35)
     subprocess.run([
         FFMPEG_BIN, "-y",
         "-i", str(visual_master),
         "-i", str(master_audio),
-        "-t", f"{vid_dur:.3f}",
+        "-t", f"{out_dur:.3f}",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart",
         str(out_mp4)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(f"[✓] مدة الماستر {out_dur:.2f}ث (كلام {voice_dur:.2f}ث | تايم لاين بصري {vid_dur:.2f}ث)")
 
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
 
@@ -1293,7 +1346,7 @@ def render_horizontal_documentary(
         FFMPEG_BIN, "-y",
         "-i", str(visual_master),
         "-i", str(master_audio),
-        "-t", f"{vid_dur:.3f}",
+        "-t", f"{min(vid_dur, voice_dur + 0.35):.3f}",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k",
