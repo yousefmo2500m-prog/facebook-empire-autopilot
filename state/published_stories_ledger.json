@@ -4126,6 +4126,146 @@
       "lang": "ar",
       "fingerprint": "fa9c2b2a1d9c1430",
       "created_at": "2026-12-13T22:14:47Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_213_1595",
+      "title": "السر القديم بيتحقق: بطل بريطاني يكتشف قدرة غريبة وتفتح الخزنة الحمراء!",
+      "core_entities": [
+        "السر",
+        "القديم",
+        "بيتحقق",
+        "بريطاني",
+        "يكتشف",
+        "قدره",
+        "غريبه",
+        "وتفتح"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "0db1e5164130ae5b",
+      "created_at": "2026-12-13T22:40:06Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_215_1658",
+      "title": "كده يا جماعة شوفوا المفتاح اللي لاقاه في الغابة دي!",
+      "core_entities": [
+        "جماعه",
+        "شوفوا",
+        "المفتاح",
+        "اللي",
+        "لاقاه",
+        "الغابه",
+        "رحله",
+        "لانقاذ"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "fab5e7a1ed883968",
+      "created_at": "2026-12-13T22:41:13Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_217_1732",
+      "title": "شفت شبح حقيقي في الفضاء وأنا في مهمة سرية محدش عارفها",
+      "core_entities": [
+        "حقيقي",
+        "الفضاء",
+        "وانا",
+        "مهمه",
+        "سريه",
+        "محدش",
+        "عارفها",
+        "مهمه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "90b76b8c80891b9c",
+      "created_at": "2026-12-13T22:42:25Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_219_1797",
+      "title": "مفتاح بين العوالم في اليابان يغيّر كل حاجة!",
+      "core_entities": [
+        "مفتاح",
+        "العوالم",
+        "اليابان",
+        "يغير",
+        "حاجه",
+        "مدخل",
+        "بيوصل",
+        "لعالم"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "4775a4eb97ad37f4",
+      "created_at": "2026-12-13T22:43:29Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_224_2334",
+      "title": "A اكتشاف قدرة غريبة عند البطل وثمن استخدامها (قوة وعبء) set in أفريقيا جنوب",
+      "core_entities": [
+        "اكتشاف",
+        "قدره",
+        "غريبه",
+        "البطل",
+        "وثمن",
+        "استخدامها",
+        "وعبء",
+        "افريقيا"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "3622ef0222a27ce8",
+      "created_at": "2026-12-13T22:52:19Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_225_2379",
+      "title": "We Found the Parallel World in Asia: The CCTV Footage That Proves It",
+      "core_entities": [
+        "found",
+        "parallel",
+        "world",
+        "asia",
+        "cctv",
+        "footage",
+        "that",
+        "proves"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "b1cf3220fb6c4233",
+      "created_at": "2026-12-13T22:53:08Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_227_2439",
+      "title": "Investigation of أشباح/أرواح in الشرق الأوسط (العراق، الشام، الجزيرة العربي",
+      "core_entities": [
+        "investigation",
+        "اشباح",
+        "ارواح",
+        "الشرق",
+        "الاوسط",
+        "العراق،",
+        "الشام،",
+        "الجزيره"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "1fa89f6e0937f34e",
+      "created_at": "2026-12-13T22:54:06Z"
     }
   ],
   "per_channel_counts": {
@@ -4133,10 +4273,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 59,
-    "ch2_bayn_alawalim": 32,
+    "ch2_bayn_alawalim": 36,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 20,
+    "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 13
   }
 }
