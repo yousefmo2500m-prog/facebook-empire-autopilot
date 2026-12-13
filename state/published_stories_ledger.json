@@ -2706,13 +2706,73 @@
       "lang": "ar",
       "fingerprint": "9688f9aeb9061c11",
       "created_at": "2026-12-13T11:54:06Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_145_64242",
+      "title": "حاجة خرافية في قرية اليابان! الناس بتهزر والكل بيهزر!",
+      "core_entities": [
+        "حاجه",
+        "خرافيه",
+        "قريه",
+        "اليابان",
+        "الناس",
+        "بتهزر",
+        "والكل",
+        "بيهزر"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "2aa262cd5aa358c6",
+      "created_at": "2026-12-13T12:17:32Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_147_64287",
+      "title": "مهمة مستحيلة ما تقدرش تقول لا… سر المخطوطات يغير حياته!",
+      "core_entities": [
+        "مهمه",
+        "مستحيله",
+        "تقدرش",
+        "تقول",
+        "المخطوطات",
+        "يغير",
+        "حياته",
+        "مهمه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d2288fe404558450",
+      "created_at": "2026-12-13T12:18:18Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_148_64681",
+      "title": "باب في خريطة قديمة بيورينا عالم تاني والرجوع ليه تمن",
+      "core_entities": [
+        "خريطه",
+        "قديمه",
+        "بيورينا",
+        "عالم",
+        "تاني",
+        "والرجوع",
+        "مدخل",
+        "بيوصل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "389d0c01a7a839a7",
+      "created_at": "2026-12-13T12:24:53Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 10,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 20,
+    "ch1_serdab_alasateer": 23,
     "ch2_bayn_alawalim": 10,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 15
