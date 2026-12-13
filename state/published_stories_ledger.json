@@ -2926,17 +2926,177 @@
       "lang": "en",
       "fingerprint": "b2c7aa9e492ac6e3",
       "created_at": "2026-12-13T16:31:54Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_156_80774",
+      "title": "إزاي بطل من جزيرة نائية يفتح باب الماضي ويخسر كل قرش!",
+      "core_entities": [
+        "ازاي",
+        "جزيره",
+        "نائيه",
+        "يفتح",
+        "الماضي",
+        "ويخسر",
+        "بيحاول",
+        "يغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "571af7fa7dd968eb",
+      "created_at": "2026-12-13T16:53:05Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_158_80853",
+      "title": "إزاي بطلنا وخصمه القديم يتحدوا لعنة الصحراء في أفريقيا!",
+      "core_entities": [
+        "ازاي",
+        "بطلنا",
+        "وخصمه",
+        "القديم",
+        "يتحدوا",
+        "لعنه",
+        "الصحراء",
+        "افريقيا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "eaa7a76bd738e3f4",
+      "created_at": "2026-12-13T16:54:22Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_160_80944",
+      "title": "ورقة قديمة في بكين كشفت لغز غريب بيحدد مين اللي هينقذ في 72 ساعة!",
+      "core_entities": [
+        "ورقه",
+        "قديمه",
+        "بكين",
+        "كشفت",
+        "غريب",
+        "بيحدد",
+        "اللي",
+        "هينقذ"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "0b31520e48dfb901",
+      "created_at": "2026-12-13T16:55:56Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_162_81046",
+      "title": "بطل بريطاني اكتشف إن حكايات جده هي المفتاح اللي بيغيّر كل حاجة!",
+      "core_entities": [
+        "بريطاني",
+        "اكتشف",
+        "حكايات",
+        "المفتاح",
+        "اللي",
+        "بيغير",
+        "حاجه",
+        "مهمه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "28e7da2130f366bf",
+      "created_at": "2026-12-13T16:57:40Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "en_gilgamesh_dilmun_trench_secret",
+      "title": "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea ",
+      "core_entities": [
+        "lost",
+        "expedition",
+        "dilmun",
+        "ancient",
+        "artifact",
+        "pulled",
+        "from",
+        "lost"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "1a90b3065606529d",
+      "created_at": "2026-12-13T17:04:12Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_aa99363683",
+      "title": "The 1942 Pilot Who Saw Time Break: The Copper City in the Egyptian Desert",
+      "core_entities": [
+        "1942",
+        "pilot",
+        "time",
+        "break",
+        "copper",
+        "city",
+        "egyptian",
+        "desert"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "4e1f0fb1f9917e65",
+      "created_at": "2026-12-13T17:04:25Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_165_81560",
+      "title": "Investigation of مخطوطات مفقودة in آسيا (الصين، الهند، اليابان، جنوب شرق آس",
+      "core_entities": [
+        "investigation",
+        "مخطوطات",
+        "مفقوده",
+        "اسيا",
+        "الصين،",
+        "الهند،",
+        "اليابان،",
+        "جنوب"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "47cad4423262380f",
+      "created_at": "2026-12-13T17:06:05Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_167_81637",
+      "title": "Unveiling the Desert God: Glowing Relic Caught on Camera!",
+      "core_entities": [
+        "unveiling",
+        "desert",
+        "glowing",
+        "relic",
+        "caught",
+        "camera",
+        "investigation",
+        "مخلوقات"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "79a7edb43dd00ef5",
+      "created_at": "2026-12-13T17:07:28Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 31,
+    "ch1_serdab_alasateer": 35,
     "ch2_bayn_alawalim": 20,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
     "ch9_between_worlds_en": 4,
-    "ch8_mythic_vault_en": 5
+    "ch8_mythic_vault_en": 9
   }
 }

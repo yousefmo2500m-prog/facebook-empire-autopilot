@@ -3,7 +3,7 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797179587,
+      "ts": 1797181939,
       "fixes": [],
       "hook_before": {
         "total": 56.2,
@@ -12,7 +12,7 @@
         "curiosity": 100,
         "brevity": 75,
         "address": 0,
-        "words": 12
+        "words": 11
       },
       "hook_after": {
         "total": 56.2,
@@ -21,16 +21,16 @@
         "curiosity": 100,
         "brevity": 75,
         "address": 0,
-        "words": 12
+        "words": 11
       },
       "proof_density": 0.02,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 45,
-        "avg_words": 31.8,
-        "long": 27,
+        "sentences": 75,
+        "avg_words": 20.3,
+        "long": 24,
         "banned": []
       },
       "gates": {
@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797180437,
+      "ts": 1797180601,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -132,33 +132,33 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1797179399,
+      "ts": 1797181452,
       "fixes": [],
       "hook_before": {
-        "total": 66.8,
-        "specificity": 80,
+        "total": 36.2,
+        "specificity": 25,
         "stakes": 70,
-        "curiosity": 70,
+        "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 14
+        "words": 13
       },
       "hook_after": {
-        "total": 66.8,
-        "specificity": 80,
+        "total": 36.2,
+        "specificity": 25,
         "stakes": 70,
-        "curiosity": 70,
+        "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 14
+        "words": 13
       },
-      "proof_density": 0.0,
+      "proof_density": 0.19,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 15,
-        "avg_words": 7.5,
+        "sentences": 17,
+        "avg_words": 8.0,
         "long": 0,
         "banned": []
       },

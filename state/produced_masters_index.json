@@ -1,6 +1,6 @@
 {
-  "updated": 1797180508,
-  "run_id": "49132348241",
+  "updated": 1797182912,
+  "run_id": "49136405802",
   "pair": null,
   "masters": [
     {
@@ -84,6 +84,13 @@
       "run_id": "49128531353",
       "artifact": "masters-pair-None-49128531353",
       "ts": 1797178232
+    },
+    {
+      "path": "output/fb_ch6_mythic_vault_en_reel.mp4",
+      "mb": 21.9,
+      "run_id": "49136405802",
+      "artifact": "masters-pair-None-49136405802",
+      "ts": 1797182912
     }
   ]
 }
