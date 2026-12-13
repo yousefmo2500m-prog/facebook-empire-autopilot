@@ -3706,6 +3706,166 @@
       "lang": "en",
       "fingerprint": "b7ae1e8303fb8c30",
       "created_at": "2026-12-13T20:02:29Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_192_93485",
+      "title": "قوة الأرواح تقلب حياتي… السعر غالي أوي!",
+      "core_entities": [
+        "الارواح",
+        "تقلب",
+        "حياتي",
+        "السعر",
+        "غالي",
+        "اكتشاف",
+        "قدره",
+        "غريبه"
+      ],
+      "motif": "كشف_هوية",
+      "lang": "ar",
+      "fingerprint": "db9106fff83ec586",
+      "created_at": "2026-12-13T20:24:56Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_194_93549",
+      "title": "مفتاح السري يفتح باب الفضاء.. البطل ما يقدرش يرفض القرار!",
+      "core_entities": [
+        "مفتاح",
+        "السري",
+        "يفتح",
+        "الفضاء",
+        "البطل",
+        "يقدرش",
+        "يرفض",
+        "القرار"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "c29a00d2c76291c9",
+      "created_at": "2026-12-13T20:26:00Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_196_93618",
+      "title": "الاختيار الصعب: باب سحري في أفريقيا يهدد كل حاجة حوالينا!",
+      "core_entities": [
+        "الاختيار",
+        "الصعب",
+        "سحري",
+        "افريقيا",
+        "يهدد",
+        "حاجه",
+        "حوالينا",
+        "مهمه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "718620bb8dd943c1",
+      "created_at": "2026-12-13T20:27:09Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_198_93693",
+      "title": "السر القديم بيتحقق: بطل أمريكا يفتح الصندوق ويقلب حياته!",
+      "core_entities": [
+        "السر",
+        "القديم",
+        "بيتحقق",
+        "امريكا",
+        "يفتح",
+        "الصندوق",
+        "ويقلب",
+        "حياته"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7d08bf1b12bc3689",
+      "created_at": "2026-12-13T20:28:24Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_65dfe67232",
+      "title": "⚔️ The Blacksmith's Curse: Every Sword Screams a Baby's Cry!",
+      "core_entities": [
+        "blacksmith",
+        "curse",
+        "every",
+        "sword",
+        "screams",
+        "baby",
+        "الحداد",
+        "الياس"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "6fbe1fa1290766df",
+      "created_at": "2026-12-13T20:34:00Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_203_94113",
+      "title": "The Space Signal That Knows Your Name (Parallel Universe Proof)",
+      "core_entities": [
+        "space",
+        "signal",
+        "that",
+        "knows",
+        "your",
+        "name",
+        "parallel",
+        "universe"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "932502fa3cfcb95e",
+      "created_at": "2026-12-13T20:35:20Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_e3ef58177b",
+      "title": "Dive Into the Dark: The Black Sea Mystery Unveiled",
+      "core_entities": [
+        "dive",
+        "into",
+        "dark",
+        "black",
+        "mystery",
+        "unveiled",
+        "البحر",
+        "الاسود"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "ea14e621d3b1b40e",
+      "created_at": "2026-12-13T20:35:30Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_cdb2cfa656",
+      "title": "صوت زيد يسبق صوته: بوابة الضوء التي تهدد قبيلته!",
+      "core_entities": [
+        "يسبق",
+        "صوته",
+        "بوابه",
+        "الضوء",
+        "التي",
+        "تهدد",
+        "قبيلته",
+        "الراعي"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "490f0e0816615148",
+      "created_at": "2026-12-13T20:35:41Z"
     }
   ],
   "per_channel_counts": {
@@ -3713,10 +3873,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 50,
-    "ch2_bayn_alawalim": 28,
+    "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 16,
+    "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 9
   }
 }
