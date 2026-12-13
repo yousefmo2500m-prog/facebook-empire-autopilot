@@ -3546,6 +3546,166 @@
       "lang": "ar",
       "fingerprint": "f62845ae5661de7b",
       "created_at": "2026-12-13T19:27:06Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_184_91084",
+      "title": "تحدي صعب في لندن يفضح سر ماضي البطل وتظهر بوابة بين العوالم!",
+      "core_entities": [
+        "تحدي",
+        "لندن",
+        "يفضح",
+        "ماضي",
+        "البطل",
+        "وتظهر",
+        "بوابه",
+        "العوالم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d81812192f3d22e8",
+      "created_at": "2026-12-13T19:44:55Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_186_91183",
+      "title": "أنقذ حبيبي قبل ما العداد يخلص – المفتاح السحري يفتح باب تاني!",
+      "core_entities": [
+        "انقذ",
+        "حبيبي",
+        "العداد",
+        "يخلص",
+        "المفتاح",
+        "السحري",
+        "يفتح",
+        "تاني"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "f318d1ec1e6394b1",
+      "created_at": "2026-12-13T19:46:35Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_188_91265",
+      "title": "مهمة سرية ولازم أروح الصين أفتح الصندوق الغامض قبل ما يختفي السر!",
+      "core_entities": [
+        "مهمه",
+        "سريه",
+        "ولازم",
+        "اروح",
+        "الصين",
+        "افتح",
+        "الصندوق",
+        "الغامض"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "f216146901c1d7aa",
+      "created_at": "2026-12-13T19:47:57Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_190_91363",
+      "title": "الساعة بتعدي! بننقذ صاحبنا قبل ما الظاهرة تبتدي في الصحراء!",
+      "core_entities": [
+        "الساعه",
+        "بتعدي",
+        "بننقذ",
+        "صاحبنا",
+        "الظاهره",
+        "تبتدي",
+        "الصحراء",
+        "رحله"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7b4863a57d7e171e",
+      "created_at": "2026-12-13T19:49:34Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_6679e27f57",
+      "title": "In 1974, a sound engineer in Havana realizes that a specific frequency reco",
+      "core_entities": [
+        "1974",
+        "sound",
+        "engineer",
+        "havana",
+        "realizes",
+        "that",
+        "specific",
+        "frequency"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "09d0c350402f38e4",
+      "created_at": "2026-12-13T19:57:01Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_f8bb10ce03",
+      "title": "In the pre-Columbian highlands of a fictional Andean empire, a young architect named Kael, aged 28, discovers a hidden door behind a tapestry in his master’s estate that leads to a parallel realm where time flows backward. To return to his own world, he must sacrifice his ability to speak, leaving him mute in a society that worships the voice, forcing him to communicate through intricate hand gestures while his family believes he has gone mad",
+      "core_entities": [
+        "columbian",
+        "highlands",
+        "fictional",
+        "andean",
+        "empire",
+        "young",
+        "architect",
+        "named"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "e5049fa4f2cbc0fb",
+      "created_at": "2026-12-13T19:57:16Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_197_91912",
+      "title": "Spirits of the Desert: The Lost Artifact Revealed!",
+      "core_entities": [
+        "spirits",
+        "desert",
+        "lost",
+        "artifact",
+        "revealed",
+        "investigation",
+        "اشباح",
+        "ارواح"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "ee66c657ccd02904",
+      "created_at": "2026-12-13T19:58:40Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_ffbf111873",
+      "title": "Painter's Curse: Erasing Love With Chalk Dust!",
+      "core_entities": [
+        "painter",
+        "curse",
+        "erasing",
+        "love",
+        "with",
+        "chalk",
+        "dust",
+        "الرسام"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "55958db74a4d054f",
+      "created_at": "2026-12-13T19:58:50Z"
     }
   ],
   "per_channel_counts": {
@@ -3553,10 +3713,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 46,
-    "ch2_bayn_alawalim": 28,
+    "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 16,
+    "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 5
   }
 }
