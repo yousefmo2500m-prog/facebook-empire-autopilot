@@ -1,0 +1,46 @@
+name: Engine Watchdog (self-healing)
+# يشغّل المحرك تلقائياً لو مفيش تشغيل ناجح خلال آخر 8 ساعات
+# يعني لو GitHub عطّل الـ schedule أو التشغيل فشل، ده بيصحّح نفسه لوحده.
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  check-and-heal:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: هل فيه تشغيل ناجح حديث؟
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          echo "🔍 فحص آخر تشغيلات محرك الإنتاج..."
+          RUNS=$(curl -s -H "Authorization: token $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/facebook_empire.yml/runs?per_page=10")
+          OK=$(echo "$RUNS" | python3 -c "
+import json,sys,datetime
+d=json.load(sys.stdin)
+now=datetime.datetime.now(datetime.timezone.utc)
+best=None
+for r in d.get('workflow_runs',[]):
+    if r.get('conclusion')=='success' and r.get('event')!='workflow_dispatch':
+        t=datetime.datetime.fromisoformat(r['created_at'].replace('Z','+00:00'))
+        age=(now-t).total_seconds()/3600
+        best=age if best is None else min(best,age)
+print(f'{best:.1f}' if best is not None else '999')
+")
+          echo "⏱️  آخر تشغيل ناجح مجدول: منذ $OK ساعة"
+          if python3 -c "import sys; sys.exit(0 if float('$OK') > 8 else 1)"; then
+            echo "⚠️ مفيش تشغيل ناجح من أكتر من 8 ساعات — هشغّل المحرك دلوقتي"
+            curl -s -X POST -H "Authorization: token $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/facebook_empire.yml/dispatches" \
+              -d '{"ref":"main"}'
+            echo "✅ اتشغّل"
+          else
+            echo "✅ المحرك شغال عادي — مش محتاج تدخل"
+          fi
