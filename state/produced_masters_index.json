@@ -1,5 +1,5 @@
 {
-  "updated": 1797176198,
+  "updated": 1797176211,
   "run_id": "49117523883",
   "pair": null,
   "masters": [
@@ -72,11 +72,11 @@
       "ts": 1797168921
     },
     {
-      "path": "output/fb_ch3_lost_epochs_documentary_16x9.mp4",
-      "mb": 327.6,
+      "path": "output/fb_ch4_classified_files_reel.mp4",
+      "mb": 41.8,
       "run_id": "49117523883",
       "artifact": "masters-pair-None-49117523883",
-      "ts": 1797176198
+      "ts": 1797176211
     }
   ]
 }
