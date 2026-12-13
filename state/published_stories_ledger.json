@@ -2748,52 +2748,72 @@
       "created_at": "2026-12-13T14:12:30Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_147_74691",
-      "title": "صحيت في مكان غريب ولاقيت صندوق سحري يفتح سر ماضي!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_144_74693",
+      "title": "الباب السحري اللي هياخدك لعالم تاني.. والرجوع فيه تمن!",
       "core_entities": [
-        "صحيت",
-        "مكان",
-        "غريب",
-        "ولاقيت",
-        "صندوق",
-        "سحري",
-        "يفتح",
-        "ماضي"
+        "الباب",
+        "السحري",
+        "اللي",
+        "هياخدك",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "مدخل"
       ],
-      "motif": "",
+      "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "a295654bed471295",
-      "created_at": "2026-12-13T15:11:42Z"
+      "fingerprint": "862b039b01813364",
+      "created_at": "2026-12-13T15:11:47Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_149_75298",
-      "title": "قوة غريبة بتقلب حياتي في القاهرة… الثمن صعب!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_146_74780",
+      "title": "إزاي بطلنا وخصمه يتحدوا عشان يوقفوا الظلام في الشرق الأوسط!",
       "core_entities": [
-        "غريبه",
-        "بتقلب",
-        "حياتي",
-        "القاهره",
-        "الثمن",
-        "اكتشاف",
-        "قدره",
-        "غريبه"
+        "ازاي",
+        "بطلنا",
+        "وخصمه",
+        "يتحدوا",
+        "عشان",
+        "يوقفوا",
+        "الظلام",
+        "الشرق"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "dac7b1eed29632e2",
-      "created_at": "2026-12-13T15:21:50Z"
+      "fingerprint": "6032f5f4c43e1d1a",
+      "created_at": "2026-12-13T15:13:11Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_147_75173",
+      "title": "إزاي المفتاح الروحاني قلب حياتي في كوكب مجهول!",
+      "core_entities": [
+        "ازاي",
+        "المفتاح",
+        "الروحاني",
+        "حياتي",
+        "كوكب",
+        "مجهول",
+        "رحله",
+        "استكشاف"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "9593a69d99303a62",
+      "created_at": "2026-12-13T15:19:44Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 29,
-    "ch2_bayn_alawalim": 12,
+    "ch1_serdab_alasateer": 27,
+    "ch2_bayn_alawalim": 15,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 15,
     "ch9_between_worlds_en": 9,
