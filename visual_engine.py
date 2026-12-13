@@ -57,7 +57,7 @@ import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
 MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "20"))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "200"))
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "600"))
 
 
 def _quota_guard(kind: str) -> bool:
@@ -396,7 +396,7 @@ def animate_image_to_hd_video(
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
     req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
-    ltx_tries = 2 if (not prefer_wan and len(_EXHAUSTED_LTX_TOKENS) < 15) else 0
+    ltx_tries = min(24, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
     for attempt in range(ltx_tries):
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
         if not tok:

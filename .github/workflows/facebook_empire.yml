@@ -137,6 +137,10 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
+      # 🔒 مهم: 7 أزواج بالتوازي = حرق حصة ZeroGPU المجانية لكل الحسابات فوراً
+      # (120 ثانية مطلوبة مقابل رصيد سالب) فيموت الإنتاج. التوازي 2 هو أقصى
+      # ما تتحمله الحسابات المجانية، مع بقاء كل زوج يعمل بنفس الجودة.
+      max-parallel: 2
       matrix:
         pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
 
@@ -350,7 +354,8 @@ jobs:
           files = sorted([p for p in out.glob("*.mp4")] + [p for p in out.glob("*.png")])
           if not files:
               print("[release] لا ملفات لنشرها"); raise SystemExit(0)
-              print("[release] لا يوجد MASTERS_RELEASE_PAT — تخطّي (الماسترات مرفوعة كـ artifact بحسب السطر السابق)"); raise SystemExit(0)
+          if not token:
+              print("[release] لا يوجد توكن نشر — الماسترات مرفوعة كـ artifact"); raise SystemExit(0)
 
           tag = f"run-{os.environ.get('GITHUB_RUN_ID','local')}"
           api = f"https://api.github.com/repos/{repo}/releases"
@@ -358,7 +363,10 @@ jobs:
 
           def curl(args):
               r = subprocess.run(["curl", "-sS", *hdr, *args], capture_output=True, text=True)
-              except Exception: return {}
+              try:
+                  return json.loads(r.stdout or "{}")
+              except Exception:
+                  return {}
 
           rel = curl(["-X", "POST", api, "-d", json.dumps({
               "tag_name": tag,
@@ -407,7 +415,9 @@ jobs:
           out = Path("output"); idx = Path("state/produced_masters_index.json")
           data = {"updated": int(time.time()), "run_id": os.environ.get("GITHUB_RUN_ID"),
                   "pair": os.environ.get("EQ_PAIR_NUM"), "masters": []}
-              if idx.exists(): data.update(json.loads(idx.read_text(encoding="utf-8"))); data["updated"]=int(time.time()); data["run_id"]=os.environ.get("GITHUB_RUN_ID")
+          if idx.exists():
+              data.update(json.loads(idx.read_text(encoding="utf-8")))
+              data["updated"]=int(time.time()); data["run_id"]=os.environ.get("GITHUB_RUN_ID")
           data.setdefault("masters", [])
           known = {m.get("path") for m in data["masters"]}
           for f in sorted(out.glob("*.mp4")):

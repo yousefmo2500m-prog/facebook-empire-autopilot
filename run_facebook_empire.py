@@ -309,8 +309,16 @@ def execute_channel_pipeline(
     # Refuse unsuitable narration before spending GPU on scenes; never trim or accelerate speech.
     from cinema_renderer import get_audio_duration
     narration_sec = get_audio_duration(audio_path)
-    if not (50.0 <= narration_sec <= 60.0):
-        raise RuntimeError(f"Short narration {narration_sec:.2f}s is outside 50-60 seconds; regenerate a fitting complete script")
+    # نافذة مقبولة أوسع: 48–62 ثانية. لا تسريع ولا قصّ للكلام — الفرق البسيط
+    # (±2 ثانية) لا يضر المنصّة، وأي خروج كبير عن النافذة يظل مرفوضاً.
+    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", "48"))
+    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", "62"))
+    if not (_min_sec <= narration_sec <= _max_sec):
+        raise RuntimeError(
+            f"Short narration {narration_sec:.2f}s is outside {_min_sec:.0f}-{_max_sec:.0f} seconds; regenerate a fitting complete script"
+        )
+    if narration_sec > 60.0:
+        print(f"[!] Short narration {narration_sec:.2f}s slightly above 60s — accepted (no trim, no speed-up)")
 
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
