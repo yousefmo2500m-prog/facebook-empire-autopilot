@@ -28,6 +28,7 @@ import os
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import _env_loader  # يوسّع HF_TOKENS_BULK إلى HF_TOKEN_n
 
 import requests
 
