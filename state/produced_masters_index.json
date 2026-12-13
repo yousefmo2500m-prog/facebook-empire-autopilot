@@ -1,6 +1,6 @@
 {
-  "updated": 1797176058,
-  "run_id": "49125644916",
+  "updated": 1797176198,
+  "run_id": "49117523883",
   "pair": null,
   "masters": [
     {
@@ -72,11 +72,11 @@
       "ts": 1797168921
     },
     {
-      "path": "output/fb_ch2_between_worlds_documentary_16x9.mp4",
-      "mb": 311.6,
+      "path": "output/fb_ch3_lost_epochs_documentary_16x9.mp4",
+      "mb": 327.6,
       "run_id": "49117523883",
       "artifact": "masters-pair-None-49117523883",
-      "ts": 1797173469
+      "ts": 1797176198
     }
   ]
 }
