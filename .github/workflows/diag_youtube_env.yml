@@ -1,0 +1,22 @@
+name: diag youtube env
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dump YouTube env key names
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_1: ${{ secrets.YOUTUBE_REFRESH_TOKEN_1 }}
+          YOUTUBE_REFRESH_TOKEN_2: ${{ secrets.YOUTUBE_REFRESH_TOKEN_2 }}
+          YOUTUBE_REFRESH_TOKEN_3: ${{ secrets.YOUTUBE_REFRESH_TOKEN_3 }}
+          YOUTUBE_REFRESH_TOKEN_4: ${{ secrets.YOUTUBE_REFRESH_TOKEN_4 }}
+          YOUTUBE_REFRESH_TOKEN_CH6: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH6 }}
+          YOUTUBE_REFRESH_TOKEN_CH7: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH7 }}
+          YOUTUBE_REFRESH_TOKEN_CH13: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH13 }}
+          YOUTUBE_REFRESH_TOKEN_CH14: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CH14 }}
+        run: python -u dump_env_keys.py
