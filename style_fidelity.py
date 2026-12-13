@@ -220,7 +220,17 @@ def judge(script: Dict[str, Any], channel: str) -> Dict[str, Any]:
     data = json.loads(DNA_FILE.read_text(encoding="utf-8"))
     prof = data.get(channel) or data.get(channel.replace("www.facebook.com/", ""))
     if not prof:
-        raise RuntimeError(f"مفيش بصمة لـ {channel}. المتاح: {list(data)}")
+        # قناة ملهاش مرجع خارجي (محتواها من تأليف صاحب المشروع) —
+        # مينفعش نحاسبها على "قرب من قناة ملهِمة" لأن مفيش قناة أصلاً.
+        return {
+            "score": None,
+            "verdict": "مفيش قناة ملهِمة — القناة دي تأليف خاص",
+            "gaps": [],
+            "fixes": [],
+            "note": (f"مفيش بصمة أسلوب محفوظة لـ '{channel}'. القنوات 5/6/7 محتواها "
+                     f"من تأليف صاحب المشروع، فالتقييم بيتحول لفحص الجودة الداخلي "
+                     f"(قصة/إيقاع/إخراج) بدل مقارنة بقناة مرجعية."),
+        }
 
     scenes = script.get("scenes") or []
     script_txt = "العنوان: " + str(script.get("hook_title", "")) + "\n" + "\n".join(

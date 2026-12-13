@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 FILLER_PATTERNS = [
     r"بعدين\s+حصل", r"وبعدها\s+حصل", r"وفي\s+النهاية", r"كما\s+نعلم",
@@ -34,11 +34,18 @@ def _ar_words(t: str) -> int:
     return len([w for w in re.split(r"\s+", (t or "").strip()) if w])
 
 
-def check_script(story: Dict[str, Any], lang: str = "ar") -> Tuple[bool, List[str], Dict[str, Any]]:
+def check_script(story: Dict[str, Any], lang: str = "ar",
+                 channel: Optional[Dict[str, Any]] = None) -> Tuple[bool, List[str], Dict[str, Any]]:
     """يرجع (ناجح؟, قائمة المشاكل, إحصائيات)"""
     problems: List[str] = []
     scenes = story.get("scenes") or []
-    stats: Dict[str, Any] = {"scenes": len(scenes)}
+    stats: Dict[str, Any] = {"scenes": len(scenes), "content_mode": ""}
+    if channel is not None:
+        try:
+            from inspiration_policy import content_mode_for
+            stats["content_mode"] = content_mode_for(channel)
+        except Exception:
+            pass
 
     if len(scenes) != 14:
         problems.append(f"عدد المشاهد {len(scenes)} بدل 14 — القصة مش مكتملة")
@@ -106,8 +113,9 @@ def check_script(story: Dict[str, Any], lang: str = "ar") -> Tuple[bool, List[st
     if empty_vp:
         problems.append(f"مشاهد بدون وصف بصري كافي: {empty_vp}")
 
-    # ⑨ وثائقي حقيقي: لازم سنة + مكان + رقم موثق (القناة المرجعية وثائقية)
-    if lang == "ar":
+    # ⑨ فحص نوع المحتوى — بيتغير حسب القناة (وثائقي ولا خيال)
+    _mode = str(stats.get("content_mode") or "").strip()
+    if lang == "ar" and _mode == "documentary":
         blob_ar = " ".join(str(x.get("dialogue", "")) for x in scenes)
         has_year = bool(re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b|سنة\s+[أ-ي]+", blob_ar))
         has_number = bool(re.search(r"\b\d+\b|مليون|ألف|مية|تلات|عشر", blob_ar))
@@ -128,17 +136,51 @@ def check_script(story: Dict[str, Any], lang: str = "ar") -> Tuple[bool, List[st
         if missing:
             problems.append(f"مش وثائقي كفاية — ناقص: {', '.join(missing)}")
 
+    if lang == "ar" and _mode == "fiction":
+        # القناة خيال: ممنوع تدّعي إنها واقعة موثقة (مصداقية + حقوق)
+        blob_f = " ".join(str(x.get("dialogue", "")) for x in scenes)
+        FAKE_CLAIM = ["وثيقة رسمية", "ملف سري حقيقي", "أكدت المصادر", "سجل تاريخي موثق",
+                      "حسب الوثائق", "بريطانيا وثقت", "الحكومة اعترفت"]
+        false = [w for w in FAKE_CLAIM if w in blob_f]
+        if false:
+            problems.append(f"قناة خيال بس السكربت بيدّعي توثيق: {', '.join(false[:3])}")
+
     return (len(problems) == 0), problems, stats
 
 
+# كلمات لو الجملة خلصت بيها تبقى مقطوعة ومش مفهومة
+DANGLING = {
+    "عن", "في", "من", "إلى", "على", "مع", "بس", "و", "أو", "اللي", "إن", "أن",
+    "كان", "كانت", "ده", "دي", "هو", "هي", "مش", "ولا", "لحد", "حتى", "كإن",
+    "جوه", "عشان", "علشان", "لأن", "زي", "بعد", "قبل", "عند", "لدى", "بين",
+}
+
+
 def trim_words(dialogue: str, max_words: int = 11) -> str:
-    """يقصّ الجملة لعدد كلمات معقول من غير ما يقطع المعنى (بحد أقصى)."""
+    """يقصّر الجملة عند حد معنى كامل — مش عند عدد كلمات أعمى."""
     d = str(dialogue or "").strip()
     ws = d.split()
     if len(ws) <= max_words:
         return d
-    cut = " ".join(ws[:max_words]).rstrip(" .،,؛:!?…-")
-    return cut + "."
+
+    # جرّب نقاط القطع الطبيعية الأول (فاصلة/شرطة) بعد 7 كلمات على الأقل
+    for sep in ("،", "؛", ",", " - ", ".."):
+        idx = d.find(sep)
+        while idx != -1:
+            head = d[:idx].strip()
+            if 7 <= len(head.split()) <= max_words + 2:
+                return head.rstrip(" .،,؛:!?…-") + "."
+            idx = d.find(sep, idx + 1)
+
+    # وإلا: اقصر تدريجياً لحد ما آخر كلمة تبقى كلمة معنى كامل
+    n = min(max_words + 2, len(ws))
+    while n >= 6:
+        cand = ws[:n]
+        last = cand[-1].strip(" .،,؛:!?…-")
+        if last and last not in DANGLING:
+            return " ".join(cand).rstrip(" .،,؛:!?…-") + "."
+        n -= 1
+    return " ".join(ws[:7]).rstrip(" .،,؛:!?…-") + "."
 
 
 CTA_WORDS = ["اعمل لايك", "اعملوا لايك", "اشترك", "اشتركوا", "سجّل", "سجل",
@@ -183,9 +225,12 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
             d = re.sub(r"\s+(مش|ولا|و|في|على|من|إلى|عن|مع)\s*\.?$", "", d).rstrip(" .،") + "."
         if d.count(".") > 1 and d.endswith("!."):
             d = d[:-1]
-        # جملة مقطوعة في الآخر من غير معنى (زي: "لمكان مش م.")
-        if re.search(r"\s[\u0621-\u064A]{1,2}\.$", d) and not re.search(r"\s(دي|في|هو|هي|مش)\s[\u0621-\u064A]{2,}", d):
-            d = re.sub(r"\s[\u0621-\u064A]{1,2}\.$", ".", d)
+        # جملة مقطوعة في الآخر: نشيل آخر كلمة/كلمتين لحد ما المعنى يكتمل
+        _ws = d.split()
+        while len(_ws) > 5 and _ws[-1].strip(" .،,؛:!?…-") in DANGLING:
+            _ws.pop()
+        if len(_ws) >= 5:
+            d = " ".join(_ws).rstrip(" .،,؛:!?…-") + "."
         if len(d.split()) >= 5:
             sc_.setdefault("_orig_dialogue", sc_.get("dialogue"))
             sc_["dialogue"] = d + "."

@@ -388,6 +388,8 @@ def run(channel_key: str, count: int) -> int:
     prof = consensus(name, per_video, measurements, keys)
     prof["pair_id"] = info["pair"]
     prof["source_url"] = url
+    # نوع محتوى القناة المرجعية نفسها: القنوات دي بتبني على أساطير/خيال
+    prof["reference_content_mode"] = "fiction"
     prof["videos"] = [{"id": v["id"], "title": v["title"], "duration": v.get("duration")} for v in vids]
     p = save(name, prof)
     print(f"  ✅ البصمة اتحفظت: {p}")

@@ -1190,7 +1190,8 @@ def expand_story_to_long_documentary(
             long_story["packaging_bundle"]["winner_thumb_3words"] = _enforce_pure_egyptian_colloquial(str(res_p1["winner_thumb_3words"]).strip())
     return long_story
 
-def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_format: str = "short") -> Dict[str, Any]:
+def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_format: str = "short",
+                        gate_feedback: Optional[List[str]] = None) -> Dict[str, Any]:
     """
     يولد اسكريبت سينمائي احترافي (شورتس 50-60 ثانية من 10 مشاهد متصلة أو فيلم طويل 5.5-6.5+ دقائق من 24 مشهداً متصلاً) بالعامية المصرية أو الإنجليزية:
     - جميع المشاهد مترابطة كفيلم سينمائي واحد متصل (Movie Visual Continuity) يترجم الكلام المنطوق إلى أحداث حقيقية تجري أمام المشاهد.
@@ -1371,6 +1372,19 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
 
+    # نوع المحتوى: وثائقي حقيقي أم خيال — بيتحدد لكل قناة على حدة
+    from inspiration_policy import mode_rules_for as _mode_rules
+    mode_rules_ar = _mode_rules(channel_info, lang=lang)
+
+    # ملاحظات محاولة فاشلة سابقة — بنرجّعها للموديل عشان يصلّح نفسه
+    feedback_block = ""
+    if gate_feedback:
+        feedback_block = (
+            "\n❌ محاولة سابقة اترفضت بسبب:\n"
+            + "\n".join(f"   - {x}" for x in gate_feedback)
+            + "\nلازم تصلّح النقاط دي بالظبط في النسخة الجديدة، وإلا هترفض تاني.\n"
+        )
+
     # شرائح التنويع بتوصل لبرومبت الكتابة نفسه (شكل القصة/الحقبة/المكان)
     try:
         _vf, _ve, _vg = _pick_variety_slots(channel_info, _load_story_ledger())
@@ -1393,17 +1407,12 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 {inspiration_guidance(channel_info)}
 {packaging_mandate_str}{learning_hint}
 {style_brief_for_channel(channel_info)}
-الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}{variety_directive_ar}
+{feedback_block}الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}{variety_directive_ar}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
 🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard V28.0):
-0. 🔴🔴 أهم قاعدة على الإطلاق — وثائقي حقيقي مش خيال (اقراها الأول):
-   القناة المرجعية بتاعة القناة دي **وثائقية تاريخية**. يعني القصة لازم تكون **مبنية على واقعة حقيقية موثقة**:
-   - **لازم** يبقى فيها: سنة محددة (مثلاً 1904 أو 1938) + اسم مكان حقيقي (سيوة، أنتويرب، ديرينكويو، الأقصر) + اسم شخص حقيقي أو بعثة/شركة بالاسم + رقم موثق (عدد الضحايا/المسافة/الوزن/السنة).
-   - **ممنوع تماماً** الخيال الشخصي: «أنا لقيت»، «صاحبي خانني»، «حبسني جوه المكان»، «هربت في اللحظة الأخيرة». دي حكاية خيالية ومرفوضة.
-   - الراوي بيحكي **عن** واقعة حصلت، مش **بطل** بيعيش جواها.
-   - ممنوع أي حوار متخيل بين أشخاص. لو فيه كلام، يبقى نقلاً عن وثيقة أو شاهد موثق.
-   - لو الموضوع المستلم خيالي، حوّله لواقعة حقيقية في نفس المجال. الجمهور لازم يحس إن ده حصل فعلاً ويقدر يدوّر عليه.
+0. 🔴🔴 أهم قاعدة — نوع المحتوى (اقراها الأول):
+{mode_rules_ar}
 
 1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
    - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').
@@ -1481,7 +1490,7 @@ Niche & Theme: {c_theme}
 Tone & Style: {c_style}
 {inspiration_guidance(channel_info)}
 {packaging_mandate_str}
-Exclusive Topic to Write Today: {assigned_unique_topic}{variety_directive_en}
+{feedback_block}Exclusive Topic to Write Today: {assigned_unique_topic}{variety_directive_en}
 
 Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, 6-8 words per scene):
 1. Gripping True-to-Life Storytelling: Build the script on concrete facts, specific names, dates, a baffling physical clue, a false lead, and a jaw-dropping reveal. Zero generic filler.

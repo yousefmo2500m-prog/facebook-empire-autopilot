@@ -810,15 +810,159 @@
       ],
       "fingerprint": "8d334cbdb09ecbc4",
       "created_at": "2026-12-13T03:24:09Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_47_55896",
+      "title": "دي الحقيقة ورا لغز اللي خبوها سنين عن الناس!",
+      "core_entities": [
+        "الحقيقه",
+        "اللي",
+        "خبوها",
+        "سنين",
+        "الناس",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "d9169a120c15b098",
+      "created_at": "2026-12-13T09:58:58Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_48_55957",
+      "title": "لغز الملف 48 اللي جنن الكل.. أخيراً عرفنا إيه اللي كان مستخبي!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الكل",
+        "اخيرا",
+        "عرفنا",
+        "اللي",
+        "مستخبي",
+        "جديد"
+      ],
+      "fingerprint": "1cfff7455ebcc422",
+      "created_at": "2026-12-13T09:59:48Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_50_56025",
+      "title": "الملف اللي قلب الدنيا.. ليه خبوا الشرايط دي كل ده؟",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الدنيا",
+        "خبوا",
+        "الشرايط",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "aab89a9fb653596a",
+      "created_at": "2026-12-13T10:01:04Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_51_56095",
+      "title": "كشفنا المستور في ملف اللي حير العالم كله!",
+      "core_entities": [
+        "كشفنا",
+        "المستور",
+        "اللي",
+        "العالم",
+        "جديد",
+        "ملفات",
+        "سريه",
+        "الاكتشاف"
+      ],
+      "fingerprint": "83972fab82277b7e",
+      "created_at": "2026-12-13T10:02:01Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_50_56144",
+      "title": "غلطة تافهة كشفت لغز المفقود.. الحقيقة طلعت مرعبة بجد",
+      "core_entities": [
+        "غلطه",
+        "تافهه",
+        "كشفت",
+        "المفقود",
+        "الحقيقه",
+        "طلعت",
+        "مرعبه",
+        "جديد"
+      ],
+      "fingerprint": "bf6d0e2add9ee16d",
+      "created_at": "2026-12-13T10:02:46Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_52_56177",
+      "title": "سر الملف اللي قلب تاريخ العالم في لحظة!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "تاريخ",
+        "العالم",
+        "لحظه",
+        "جديد",
+        "ملفات",
+        "سريه"
+      ],
+      "fingerprint": "d5fb8b8f448274e9",
+      "created_at": "2026-12-13T10:03:17Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_54_56205",
+      "title": "الاكتشاف اللي العالم كله خباه طلع حقيقي في الخزنة دي!",
+      "core_entities": [
+        "الاكتشاف",
+        "اللي",
+        "العالم",
+        "خباه",
+        "حقيقي",
+        "الخزنه",
+        "جديد",
+        "ملفات"
+      ],
+      "fingerprint": "892738f4b4268d44",
+      "created_at": "2026-12-13T10:04:03Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_56_56256",
+      "title": "أخيراً اتفتح صندوق اللغز والمفاجأة قلبت الموازين!",
+      "core_entities": [
+        "اخيرا",
+        "اتفتح",
+        "صندوق",
+        "اللغز",
+        "والمفاجاه",
+        "قلبت",
+        "الموازين",
+        "جديد"
+      ],
+      "fingerprint": "d7ece42660b2c048",
+      "created_at": "2026-12-13T10:04:48Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 2,
     "ch7_aldalil_alakhir": 3,
-    "ch3_zakirat_alard": 6,
-    "ch1_serdab_alasateer": 6,
-    "ch2_bayn_alawalim": 2,
-    "ch4_malafat_serriya": 1,
+    "ch3_zakirat_alard": 7,
+    "ch1_serdab_alasateer": 7,
+    "ch2_bayn_alawalim": 3,
+    "ch4_malafat_serriya": 6,
     "ch5_shifrat_alkawn": 1
   }
 }

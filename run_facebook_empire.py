@@ -333,18 +333,21 @@ def execute_channel_pipeline(
     try:
         from script_quality_gate import check_script as _check_story, autofix_script as _autofix
         story = _autofix(story)
-        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang)
+        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
         _retry = 0
         while not _st_ok and _retry < 3:
             _retry += 1
             print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
-            _alt = generate_reel_story(channel, call_idx=_retry, video_format="short")
-            _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang)
+            _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
+                                       gate_feedback=_st_probs)
+            _alt = _autofix(_alt)
+            _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
             if _alt_ok:
                 story, _st_ok, _st_probs, _st_stats = _alt, True, [], _alt_stats
                 print(f"[ScriptGate] ✅ اتقبلت بعد {_retry} محاولة — {_alt_stats}")
             else:
                 _st_probs = _alt_probs
+                print(f"[ScriptGate] ✗ محاولة {_retry} لسه مرفوضة: {_alt_probs}")
         if not _st_ok:
             # محاولة أخيرة: قصّر الكلام للميزانية (مش رمي الشغل)
             try:
@@ -360,7 +363,7 @@ def execute_channel_pipeline(
                     story = _tighten(story, _llm, lang=lang)
                     _after = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
                     story = _autofix(story)
-                    _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang)
+                    _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
                     print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
             except Exception as _e:
                 print(f"[ScriptGate] تعذّر الضغط: {_e}")

@@ -180,10 +180,77 @@ def style_brief_for_channel(channel):
         lines.append("- قواعد إلزامية مشتركة بين المحللين:")
         for r in dna["replication_rules"]:
             lines.append(f"    • {r}")
-    lines.append(
-        "\n⚠️ تنبيه مهم جداً: القناة المرجعية **وثائقية تاريخية** — يعني كل قصة لازم تكون "
-        "**مبنية على واقعة/مكان/تاريخ حقيقي**، ممنوع الخيال الشخصي أو الحوار المتخيل. "
-        "المتفرج لازم يحس إن ده حصل فعلاً."
-    )
+    # التنبيه بيتحدد حسب نوع محتوى قناتنا (مش نوع القناة المرجعية)
+    mode = content_mode_for(channel)
+    if mode == "documentary":
+        lines.append(
+            "\n⚠️ تنبيه: قناتنا **وثائقية** — كل قصة لازم تكون مبنية على واقعة/مكان/تاريخ حقيقي، "
+            "ممنوع الخيال الشخصي أو الحوار المتخيل."
+        )
+    else:
+        lines.append(
+            "\n⚠️ تنبيه: قناتنا **خيال وتأليف** — خد من المرجع **الإيقاع وطريقة الفتح وبناء التوتر** "
+            "بس، واستخدمهم في حكاية من تأليفك. ممنوع تقول إنها واقعة حقيقية موثقة."
+        )
     lines.append("⚠️ دي الشكل والإيقاع. القصص والأسماء لازم تكون من عندنا 100%.")
     return "\n".join(lines)
+
+
+# ══════════════════════════════════════════════════════════════════
+# نوع المحتوى لكل قناة: وثائقي حقيقي (TRUE) أم خيال/تأليف (FICTION)
+# ══════════════════════════════════════════════════════════════════
+# صاحب المشروع أوضح:
+# - سرداب الأساطير (@d.m007) وبين العوالم (@mohyabozaid) = **خيال** (مؤلفين)
+# - ذاكرة الأرض (@رحلهفيالماضي) وملفات سرية (@HistoryMysteries) = **وثائقي حقيقي**
+# - شفرة الكون / دفتر راوي / الدليل الأخير = محتوى صاحب المشروع نفسه (مؤلفهم
+#   بدون قنوات مرجعية) → خيال/تأليف
+CONTENT_MODE = {
+    1: "fiction",     # سرداب الأساطير — خيال
+    2: "fiction",     # بين العوالم — خيال
+    3: "documentary",  # ذاكرة الأرض — وثائقي حقيقي
+    4: "documentary",  # ملفات سرية — وثائقي حقيقي
+    5: "fiction",     # شفرة الكون — تأليف المالك (علمي متخيل مقبول)
+    6: "fiction",     # دفتر راوي — تأليف المالك
+    7: "fiction",     # الدليل الأخير — تأليف المالك
+}
+
+
+def content_mode_for(channel) -> str:
+    """يرجّع 'documentary' أو 'fiction' للقناة."""
+    try:
+        pair = int(channel.get("pair_id") or 0)
+    except (TypeError, ValueError):
+        pair = 0
+    return CONTENT_MODE.get(pair, "fiction")
+
+
+def mode_rules_for(channel, lang: str = "ar") -> str:
+    """قواعد الكتابة حسب نوع المحتوى — بتتحقن في البرومبت."""
+    mode = content_mode_for(channel)
+    if lang != "ar":
+        if mode == "documentary":
+            return ("\nCONTENT MODE: TRUE DOCUMENTARY. Every story must be built on a real, "
+                    "verifiable event: real year, real place name, real people/expedition names, "
+                    "real numbers. NO invented dialogue, NO fictional first-person hero. "
+                    "The narrator reports; he does not live the story.")
+        return ("\nCONTENT MODE: ORIGINAL FICTION. Invent your own characters, places and events; "
+                "you may use a first-person or character-driven narrative. "
+                "Do NOT present invented events as real history, and do not claim verified sources. "
+                "The goal is emotional, cinematic storytelling — not a documentary.")
+
+    if mode == "documentary":
+        return (
+            "\n🔴 نوع المحتوى لهذه القناة: **وثائقي حقيقي** (TRUE DOCUMENTARY).\n"
+            "- كل قصة مبنية على واقعة حقيقية موثقة: سنة محددة + اسم مكان حقيقي + اسم شخص/بعثة/شركة + رقم موثق.\n"
+            "- ممنوع الحوار المتخيل، وممنوع بطل خيالي بضمير المتكلم ('أنا لقيت / حبسني / هربت').\n"
+            "- الراوي بيحكي **عن** الواقعة، مش بيعيشها."
+        )
+
+    return (
+        "\n🟢 نوع المحتوى لهذه القناة: **خيال وتأليف** (ORIGINAL FICTION).\n"
+        "- عندك حرية كاملة تخترع الشخصيات والأماكن والأحداث، وتستخدم راوي أو حوار درامي.\n"
+        "- **ممنوع** تدّعي إن القصة واقعة حقيقية أو إنها موثقة بسنة ومرجع — لأنها تأليف.\n"
+        "- الهدف: حكاية سينمائية تخلّي المتفرج يعيشها ويتفاعل معاها عاطفياً.\n"
+        "- ممكن تستخدم تفاصيل واقعية حسّية (مكان مصري حقيقي، مهنة، طقس) عشان القصة تبقى قابلة للتصديق، "
+        "بس من غير ما تقول إنها حصلت فعلاً."
+    )
