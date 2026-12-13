@@ -1,5 +1,5 @@
 {
-  "ts": 1797066466,
+  "ts": 1797121394,
   "channels": {
     "ch6_daftar_rawi": {
       "status": "no_refresh_token"
@@ -11,6 +11,30 @@
       "status": "no_refresh_token"
     },
     "ch14_the_final_clue_en": {
+      "status": "no_refresh_token"
+    },
+    "ch1_serdab_alasateer": {
+      "status": "no_refresh_token"
+    },
+    "ch2_between_worlds": {
+      "status": "no_refresh_token"
+    },
+    "ch3_memory_of_earth": {
+      "status": "no_refresh_token"
+    },
+    "ch4_classified_files": {
+      "status": "no_refresh_token"
+    },
+    "ch5_cosmic_code": {
+      "status": "no_refresh_token"
+    },
+    "ch8_mythic_vault_en": {
+      "status": "no_refresh_token"
+    },
+    "ch9_between_worlds_en": {
+      "status": "no_refresh_token"
+    },
+    "ch10_lost_epochs_en": {
       "status": "no_refresh_token"
     }
   },
