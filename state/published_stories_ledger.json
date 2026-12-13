@@ -2664,18 +2664,179 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "5dffe2ffa6dc3d09",
-      "created_at": "2026-12-13T13:48:32Z"
+      "fingerprint": "fc03e45caddafc2d",
+      "created_at": "2026-12-13T13:14:13Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_147_68064",
+      "title": "كل الناس شايفين الكائن ده بس أنا سمعت التليفون القديم بيرن في مدينتي الصغيرة",
+      "core_entities": [
+        "الناس",
+        "شايفين",
+        "الكائن",
+        "سمعت",
+        "التليفون",
+        "القديم",
+        "بيرن",
+        "مدينتي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "eb5b368fa326c578",
+      "created_at": "2026-12-13T13:21:19Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_142_69940",
+      "title": "مفتاح المدينة المظلمة يفتح سر الغموض في أجواء شبحية!",
+      "core_entities": [
+        "مفتاح",
+        "المدينه",
+        "المظلمه",
+        "يفتح",
+        "الغموض",
+        "اجواء",
+        "شبحيه",
+        "كائن"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "c08416accef1fcfb",
+      "created_at": "2026-12-13T13:52:33Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_144_69984",
+      "title": "يحيى رجع بالزمن يغير غلطته.. بس التمن كان حياته!",
+      "core_entities": [
+        "يحيي",
+        "بالزمن",
+        "يغير",
+        "غلطته",
+        "التمن",
+        "حياته",
+        "بيحاول",
+        "يغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "448ce554168af632",
+      "created_at": "2026-12-13T13:53:14Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_platform_4_midnight_train_passenger",
+      "title": "The Midnight Passenger at Platform 4 Who Steps Off the Train Every Night an",
+      "core_entities": [
+        "midnight",
+        "passenger",
+        "platform",
+        "steps",
+        "train",
+        "every",
+        "night",
+        "midnight"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "8c233e6de664122b",
+      "created_at": "2026-12-13T14:00:26Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_covered_mirror_in_sealed_guest_room",
+      "title": "The 40-Year Secret: Why This Mirror Was Covered",
+      "core_entities": [
+        "year",
+        "secret",
+        "this",
+        "mirror",
+        "covered",
+        "mirror",
+        "sealed",
+        "guest"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "237c707c86dab922",
+      "created_at": "2026-12-13T14:00:34Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fb_153_70550",
+      "title": "The Glowing Gateway: Europe’s Hidden Parallel Worlds",
+      "core_entities": [
+        "glowing",
+        "gateway",
+        "europe",
+        "hidden",
+        "parallel",
+        "worlds",
+        "investigation",
+        "قدرات"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "f9992e610df8a0f8",
+      "created_at": "2026-12-13T14:02:37Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_9afc0d17b8",
+      "title": "She Listens to the Ocean’s Lost Souls",
+      "core_entities": [
+        "listens",
+        "ocean",
+        "lost",
+        "souls",
+        "المراه",
+        "التي",
+        "تسمع",
+        "اصوات"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "c4ff6ba8d8993b44",
+      "created_at": "2026-12-13T14:02:50Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_abandoned_lighthouse_lantern_at_3am",
+      "title": "The Lantern That Lights Up by Itself on the Top Floor of the Abandoned Coas",
+      "core_entities": [
+        "lantern",
+        "that",
+        "lights",
+        "itself",
+        "floor",
+        "abandoned",
+        "coas",
+        "lantern"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "4d7300f7e858ff73",
+      "created_at": "2026-12-13T14:41:55Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 16,
-    "ch3_zakirat_alard": 26,
-    "ch1_serdab_alasateer": 20,
-    "ch2_bayn_alawalim": 12,
-    "ch4_malafat_serriya": 29,
+    "ch3_zakirat_alard": 24,
+    "ch1_serdab_alasateer": 24,
+    "ch2_bayn_alawalim": 14,
+    "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 15,
-    "ch9_between_worlds_en": 5
+    "ch9_between_worlds_en": 9,
+    "ch8_mythic_vault_en": 1
   }
 }
