@@ -670,46 +670,154 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_38_29495",
-      "title": "الملف السري يفضح سر الأساطير المفقودة للباحثين!",
+      "topic_key": "ch1_serdab_alasateer_inf_39_30093",
+      "title": "فتحت الملف الممنوع وماكنتش متخيل إن الكلام ده يطلع حقيقي!",
       "core_entities": [
+        "فتحت",
         "الملف",
-        "السري",
-        "يفضح",
-        "الاساطير",
-        "المفقوده",
-        "للباحثين",
-        "جديد",
-        "سرداب"
+        "الممنوع",
+        "وماكنتش",
+        "متخيل",
+        "الكلام",
+        "يطلع",
+        "حقيقي"
       ],
-      "fingerprint": "9988f5194c97e55e",
-      "created_at": "2026-12-13T02:38:25Z"
+      "fingerprint": "80b11c5b58e2ee9e",
+      "created_at": "2026-12-13T02:48:30Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_40_29824",
-      "title": "الملف السري اللي هيفكّ لغز في سِـرداب الأسـاطـيـر!",
+      "topic_key": "ch1_serdab_alasateer_inf_40_32056",
+      "title": "ملف سري جديد في سِـرداب الأسـاطـيـر: لغز الاكتشاف المفقود رقم 40_32056 اللي",
       "core_entities": [
+        "جديد",
+        "سرداب",
+        "الاساطير",
+        "الاكتشاف",
+        "المفقود",
+        "40_32056",
+        "اللي",
+        "جديد"
+      ],
+      "fingerprint": "71c880d73431f294",
+      "created_at": "2026-12-13T03:21:03Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_41_32067",
+      "title": "ملف سري جديد في بَـيـن الـعَـوالِـم: لغز الاكتشاف المفقود رقم 41_32067 اللي",
+      "core_entities": [
+        "جديد",
+        "العوالم",
+        "الاكتشاف",
+        "المفقود",
+        "41_32067",
+        "اللي",
+        "جديد",
+        "العوالم"
+      ],
+      "fingerprint": "f6e1fc9aaaeef5a7",
+      "created_at": "2026-12-13T03:21:15Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_43_32091",
+      "title": "فتحنا ملف السري والنتيجة صدمت كل الباحثين!",
+      "core_entities": [
+        "فتحنا",
+        "السري",
+        "والنتيجه",
+        "صدمت",
+        "الباحثين",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "88f338260f136c5c",
+      "created_at": "2026-12-13T03:21:46Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_45_32127",
+      "title": "فتحنا الملف السري اللي العالم كله خايف منه!",
+      "core_entities": [
+        "فتحنا",
         "الملف",
         "السري",
         "اللي",
-        "هيفك",
-        "سرداب",
-        "الاساطير",
+        "العالم",
+        "خايف",
         "جديد",
         "سرداب"
       ],
-      "fingerprint": "7217d2e766654b7d",
-      "created_at": "2026-12-13T02:44:06Z"
+      "fingerprint": "298d289bc2bfbc6b",
+      "created_at": "2026-12-13T03:22:23Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_47_32161",
+      "title": "سر الملف اللي حاولوا يخبوه عن الناس سنين!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "حاولوا",
+        "يخبوه",
+        "الناس",
+        "سنين",
+        "جديد",
+        "سرداب"
+      ],
+      "fingerprint": "4b6b3d8218fc8df9",
+      "created_at": "2026-12-13T03:23:01Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_44_32202",
+      "title": "لغز الملف.. اكتشاف قلب موازين التاريخ وغير كل التوقعات!",
+      "core_entities": [
+        "الملف",
+        "اكتشاف",
+        "موازين",
+        "التاريخ",
+        "وغير",
+        "التوقعات",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "4a80c21ac41c5393",
+      "created_at": "2026-12-13T03:23:39Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_46_32231",
+      "title": "فضيحة الملف اللي حاولوا يخبوه عننا سنين!",
+      "core_entities": [
+        "فضيحه",
+        "الملف",
+        "اللي",
+        "حاولوا",
+        "يخبوه",
+        "عننا",
+        "سنين",
+        "جديد"
+      ],
+      "fingerprint": "8d334cbdb09ecbc4",
+      "created_at": "2026-12-13T03:24:09Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 2,
     "ch7_aldalil_alakhir": 3,
-    "ch3_zakirat_alard": 4,
-    "ch1_serdab_alasateer": 3,
-    "ch2_bayn_alawalim": 1,
+    "ch3_zakirat_alard": 6,
+    "ch1_serdab_alasateer": 6,
+    "ch2_bayn_alawalim": 2,
     "ch4_malafat_serriya": 1,
     "ch5_shifrat_alkawn": 1
   }

@@ -106,6 +106,28 @@ def check_script(story: Dict[str, Any], lang: str = "ar") -> Tuple[bool, List[st
     if empty_vp:
         problems.append(f"مشاهد بدون وصف بصري كافي: {empty_vp}")
 
+    # ⑨ وثائقي حقيقي: لازم سنة + مكان + رقم موثق (القناة المرجعية وثائقية)
+    if lang == "ar":
+        blob_ar = " ".join(str(x.get("dialogue", "")) for x in scenes)
+        has_year = bool(re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b|سنة\s+[أ-ي]+", blob_ar))
+        has_number = bool(re.search(r"\b\d+\b|مليون|ألف|مية|تلات|عشر", blob_ar))
+        REAL_PLACES = ["مصر", "سيوة", "الأقصر", "أسوان", "الإسكندرية", "بابل", "أنتويرب", "لندن",
+                       "باريس", "روما", "الصين", "الهند", "العراق", "سوريا", "تركيا", "اليونان",
+                       "إيطاليا", "فرنسا", "ألمانيا", "أمريكا", "السودان", "ليبيا", "فلسطين",
+                       "ديرينكويو", "كابادوكيا", "أثينا", "اليمن", "مأرب", "طليطلة", "الفاتيكان",
+                       "برلين", "موسكو", "طوكيو", "أنغكور", "البحر الميت", "النيل", "الصحرا"]
+        has_place = any(pl in blob_ar for pl in REAL_PLACES)
+        stats.update(has_year=has_year, has_number=has_number, has_place=has_place)
+        missing = []
+        if not has_year:
+            missing.append("سنة محددة")
+        if not has_place:
+            missing.append("مكان حقيقي بالاسم")
+        if not has_number:
+            missing.append("رقم موثق")
+        if missing:
+            problems.append(f"مش وثائقي كفاية — ناقص: {', '.join(missing)}")
+
     return (len(problems) == 0), problems, stats
 
 
@@ -156,6 +178,14 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
         d = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", d)     # 30093 / 27-28533
         d = re.sub(r"\b\d{5,}\b", "", d)                    # أرقام طويلة بلا معنى
         d = re.sub(r"\s{2,}", " ", d).strip(" .،")
+        # جملة مقطوعة في آخرها = مرفوضة، نشيل آخر جزء ناقص
+        if re.search(r"\s+(مش|ولا|و|في|على|من|إلى|عن|مع)\s*\.?$", d):
+            d = re.sub(r"\s+(مش|ولا|و|في|على|من|إلى|عن|مع)\s*\.?$", "", d).rstrip(" .،") + "."
+        if d.count(".") > 1 and d.endswith("!."):
+            d = d[:-1]
+        # جملة مقطوعة في الآخر من غير معنى (زي: "لمكان مش م.")
+        if re.search(r"\s[\u0621-\u064A]{1,2}\.$", d) and not re.search(r"\s(دي|في|هو|هي|مش)\s[\u0621-\u064A]{2,}", d):
+            d = re.sub(r"\s[\u0621-\u064A]{1,2}\.$", ".", d)
         if len(d.split()) >= 5:
             sc_.setdefault("_orig_dialogue", sc_.get("dialogue"))
             sc_["dialogue"] = d + "."
@@ -174,16 +204,36 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
             # الجملة كلها كانت طلب — خليها سطر من الحكاية
             sc_["dialogue"] = "والخطر بقى قريب جداً ومحدش عارف اللي جاي."
         moved = True
-    if moved:
-        last = scenes[-1]
-        ld = str(last.get("dialogue", "")).rstrip(".؟! ")
-        if not any(c in ld for c in CTA_WORDS):
-            last["dialogue"] = ld + ".. رأيك إيه؟ اكتبه واشترك."
+    # المشهد الأخير دايماً: نشيل تكرار الدعوة/السؤال ونخلي واحد بس
+    last = scenes[-1]
+    ld = str(last.get("dialogue", "")).strip()
+    # اقسم على علامات الجملة وشيل أي جزء مكرر فيه دعوة/سؤال
+    chunks = [c.strip() for c in re.split(r"(?<=[.!؟])\s+|\.\.+", ld) if c.strip()]
+    seen_q = seen_c = False
+    kept = []
+    for c in chunks:
+        is_c = any(w in c for w in CTA_WORDS)
+        is_q = ("تفتكر" in c) or ("رأيك" in c) or c.rstrip().endswith("؟")
+        if is_c and seen_c:
+            continue
+        if is_q and seen_q and not is_c:
+            continue
+        seen_c = seen_c or is_c
+        seen_q = seen_q or is_q
+        kept.append(c)
+    ld2 = " ".join(kept).strip(" .،!؟")
+    # رجّع الترقيم بشكل صحيح
+    ld2 = ld2.replace("..", ".").strip()
+    if not any(w in ld2 for w in CTA_WORDS):
+        ld2 = ld2.rstrip("؟?!. ") + ".. قولوا رأيكم في التعليقات واشتركوا."
+    elif not ld2.endswith(("؟", "!", ".")):
+        ld2 += "."
+    last["dialogue"] = ld2
 
     # ①ب ضغط حتمي: لو الكلام لسه طويل، قصّر أطول الجمل
     total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)
     if total > 145:
-        order = sorted(range(len(scenes)), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
+        order = sorted(range(len(scenes) - 1), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
         for i in order:
             if total <= 142:
                 break

@@ -128,7 +128,20 @@ def learned_dna_for_channel(channel):
     except Exception:
         return {}
     url = reference_for_channel(channel) or ""
-    for k in (str(channel.get("pair_id")), channel.get("slug", ""), url, url.replace("https://www.facebook.com/", "")):
+    # 1) بالرقم (pair_id) — أدق طريقة
+    for k, v in data.items():
+        try:
+            if v.get("pair_id") and int(v["pair_id"]) == int(channel.get("pair_id") or -1):
+                return v
+        except (TypeError, ValueError):
+            continue
+    # 2) بالاسم الرسمي للقناة
+    name = str(channel.get("name", ""))
+    if name and name in data:
+        return data[name]
+    # 3) بالمفاتيح القديمة
+    for k in (str(channel.get("pair_id")), channel.get("slug", ""), url,
+              url.replace("https://www.facebook.com/", "")):
         if k and k in data:
             return data[k]
     return {}
@@ -155,6 +168,22 @@ def style_brief_for_channel(channel):
         if dna.get(k):
             lines.append(f"- {label}: {dna[k]}")
     if dna.get("words_per_second"):
-        lines.append(f"- سرعة الكلام: {dna['words_per_second']} كلمة/ثانية")
+        wps = float(dna["words_per_second"])
+        lines.append(f"- سرعة الكلام: {wps} كلمة/ثانية (يعني 14 مشهد × 10 كلمات ≈ 56 ثانية — مناسب)")
+    if dna.get("scenes_per_15s"):
+        lines.append(f"- عدد تغييرات المشاهد: {dna['scenes_per_15s']} كل 15 ثانية")
+    if dna.get("story_structure"):
+        lines.append("- بنية القصة بالترتيب: " + " → ".join(str(x) for x in dna["story_structure"]))
+    if dna.get("retention_trick"):
+        lines.append(f"- سر الإمساك بالمشاهد: {dna['retention_trick']}")
+    if dna.get("replication_rules"):
+        lines.append("- قواعد إلزامية مشتركة بين المحللين:")
+        for r in dna["replication_rules"]:
+            lines.append(f"    • {r}")
+    lines.append(
+        "\n⚠️ تنبيه مهم جداً: القناة المرجعية **وثائقية تاريخية** — يعني كل قصة لازم تكون "
+        "**مبنية على واقعة/مكان/تاريخ حقيقي**، ممنوع الخيال الشخصي أو الحوار المتخيل. "
+        "المتفرج لازم يحس إن ده حصل فعلاً."
+    )
     lines.append("⚠️ دي الشكل والإيقاع. القصص والأسماء لازم تكون من عندنا 100%.")
     return "\n".join(lines)

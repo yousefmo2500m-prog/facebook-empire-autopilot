@@ -751,8 +751,39 @@ def _finalize_story(
             if thumb_vp and thumb_vp[:35] not in sc0_vp:
                 scenes[0]["visual_prompt"] = f"{thumb_vp} — {sc0_vp}" if sc0_vp else thumb_vp
 
+    # العنوان لازم يكون من قلب القصة (اسم البطل/المكان/المفارقة) مش من قالب
+    if lang == "ar":
+        _core = res.get("story_core") or {}
+        _cur = str(res.get("hook_title", ""))
+        _is_template = any(b in _cur for b in ("ملف سري", "ملف جديد", "الاكتشاف المفقود", "لغز رقم"))
+        if _core and (_is_template or len(_cur) < 25):
+            _p = str(_core.get("protagonist", "")).split("،")[0].split(",")[0].strip()
+            _turn = str(_core.get("turn", "")).strip().rstrip(".!؟ ")
+            _want = str(_core.get("want", "")).strip().rstrip(".!؟ ")
+            _cands = []
+            if _turn and len(_turn) > 15:
+                _cands.append(_turn[:65])
+            if _p and _want:
+                _cands.append(f"{_p} {_want}"[:65])
+            for _c in _cands:
+                if len(_c) >= 20:
+                    res["hook_title"] = _c + ("؟" if not _c.endswith(("؟", "!")) else "")
+                    break
+
     if lang == "ar" and res.get("hook_title"):
         res["hook_title"] = _enforce_pure_egyptian_colloquial(str(res["hook_title"]))
+        # شيل قوالب العنوان المكررة وأي أرقام عشوائية زي 40_32056
+        import re as _re
+        _t = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", str(res["hook_title"]))
+        _t = re.sub(r"\b\d{5,}\b", "", _t)
+        _t = _re.sub(r"\s{2,}", " ", _t).strip(" _-:،.")
+        for _bad in ("ملف سري جديد في", "ملف جديد في", "لغز الاكتشاف المفقود"):
+            if _bad in _t:
+                _t = _re.sub(r"^[^:]*ملف سري جديد في [^:]+:\s*", "", _t)
+                _t = _t.replace("لغز الاكتشاف المفقود", "").strip(" :،.")
+                break
+        if len(_t) >= 20:
+            res["hook_title"] = _t
     if lang == "ar" and res.get("pinned_comment"):
         res["pinned_comment"] = _enforce_pure_egyptian_colloquial(str(res["pinned_comment"]))
 
@@ -1366,6 +1397,14 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
 🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard V28.0):
+0. 🔴🔴 أهم قاعدة على الإطلاق — وثائقي حقيقي مش خيال (اقراها الأول):
+   القناة المرجعية بتاعة القناة دي **وثائقية تاريخية**. يعني القصة لازم تكون **مبنية على واقعة حقيقية موثقة**:
+   - **لازم** يبقى فيها: سنة محددة (مثلاً 1904 أو 1938) + اسم مكان حقيقي (سيوة، أنتويرب، ديرينكويو، الأقصر) + اسم شخص حقيقي أو بعثة/شركة بالاسم + رقم موثق (عدد الضحايا/المسافة/الوزن/السنة).
+   - **ممنوع تماماً** الخيال الشخصي: «أنا لقيت»، «صاحبي خانني»، «حبسني جوه المكان»، «هربت في اللحظة الأخيرة». دي حكاية خيالية ومرفوضة.
+   - الراوي بيحكي **عن** واقعة حصلت، مش **بطل** بيعيش جواها.
+   - ممنوع أي حوار متخيل بين أشخاص. لو فيه كلام، يبقى نقلاً عن وثيقة أو شاهد موثق.
+   - لو الموضوع المستلم خيالي، حوّله لواقعة حقيقية في نفس المجال. الجمهور لازم يحس إن ده حصل فعلاً ويقدر يدوّر عليه.
+
 1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
    - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').
    - المشهد رقم 1 (أول 3 ثوانٍ) لازم يبدأ في قلب الصدمة والذروة فوراً بجملة خاطفة (8-11 كلمة) تكشف الدليل المستحيل أو المفاجأة مباشرة (مثال: 'البالطو القديم ده لما فتحوا بطانته لقوا جواه دبلة دهب واعتراف خطير!' أو 'الساعة دي وقفت عند ٣:١٤ الفجر وهي اللي كشفت القاتل الحقيقي!').
