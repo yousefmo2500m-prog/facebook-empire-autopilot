@@ -2628,124 +2628,44 @@
       "created_at": "2026-12-13T12:24:38Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_142_66505",
-      "title": "الخصم القديم ساعدني أهرب من فتحة الأشباح في سيوة!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_147_70024",
+      "title": "المفتاح اللي يلمع في 1939.. والسر اللي ماحدش يعرفه",
       "core_entities": [
-        "الخصم",
-        "القديم",
-        "ساعدني",
-        "اهرب",
-        "فتحه",
-        "الاشباح",
-        "سيوه",
-        "اتحاد"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "9688f9aeb9061c11",
-      "created_at": "2026-12-13T11:54:06Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_147_69076",
-      "title": "ورقة FBI سرية كشفت لغز الفضاء اللي مخبي من 1939 لحد النهاردة",
-      "core_entities": [
-        "ورقه",
-        "سريه",
-        "كشفت",
-        "الفضاء",
+        "المفتاح",
         "اللي",
-        "مخبي",
+        "يلمع",
         "1939",
-        "النهارده"
-      ],
-      "motif": "مخابرات",
-      "lang": "ar",
-      "fingerprint": "f19ac36ff69d7941",
-      "created_at": "2026-12-13T13:38:09Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_149_69123",
-      "title": "الغلطة اللي FBI عملها في مصر ومحدش افتكرها لحد النهاردة",
-      "core_entities": [
-        "الغلطه",
+        "والسر",
         "اللي",
-        "عملها",
-        "ومحدش",
-        "افتكرها",
-        "النهارده",
-        "قضيه",
-        "قضايا"
-      ],
-      "motif": "مخابرات",
-      "lang": "ar",
-      "fingerprint": "f1575d522b63bf9d",
-      "created_at": "2026-12-13T13:39:00Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_151_69182",
-      "title": "فيديو كحبة شغلة من العراق وتركيا تكشف سر FBI المفقود",
-      "core_entities": [
-        "فيديو",
-        "كحبه",
-        "شغله",
-        "العراق",
-        "وتركيا",
-        "تكشف",
-        "المفقود",
-        "بعثه"
-      ],
-      "motif": "مخابرات",
-      "lang": "ar",
-      "fingerprint": "73d6af45059a2d8a",
-      "created_at": "2026-12-13T13:39:53Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_153_69228",
-      "title": "مفتاح 1981 اللي هيفك كل أسرار FBI",
-      "core_entities": [
-        "مفتاح",
-        "1981",
-        "اللي",
-        "هيفك",
-        "اسرار",
-        "تحقيق",
-        "قضايا",
-        "فعليه"
+        "ماحدش",
+        "يعرفه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "0c942adda804db28",
-      "created_at": "2026-12-13T13:40:40Z"
+      "fingerprint": "862cb9bd369adbd0",
+      "created_at": "2026-12-13T13:53:54Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_152_69721",
-      "title": "الوثيقة السايبة في الصين اتقفل بالغلط.. وشوفوا إيه اللي ظهر!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_149_70503",
+      "title": "أمسك الوثيقة اللي مفقودة 30 سنة، وشفّرت أمريكا!",
       "core_entities": [
+        "امسك",
         "الوثيقه",
-        "السايبه",
-        "الصين",
-        "اتقفل",
-        "بالغلط",
-        "وشوفوا",
         "اللي",
+        "مفقوده",
+        "سنه،",
+        "وشفرت",
+        "امريكا",
         "قضيه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "20041bc396c4f028",
-      "created_at": "2026-12-13T13:48:52Z"
+      "fingerprint": "91b6f8e098e0cdf0",
+      "created_at": "2026-12-13T14:01:55Z"
     }
   ],
   "per_channel_counts": {
@@ -2753,8 +2673,8 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 20,
-    "ch2_bayn_alawalim": 14,
-    "ch4_malafat_serriya": 27,
+    "ch2_bayn_alawalim": 12,
+    "ch4_malafat_serriya": 29,
     "ch5_shifrat_alkawn": 15,
     "ch9_between_worlds_en": 5
   }
