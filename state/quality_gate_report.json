@@ -3,24 +3,24 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797190035,
+      "ts": 1797192599,
       "fixes": [],
       "hook_before": {
-        "total": 42.5,
+        "total": 29.5,
         "specificity": 25,
         "stakes": 0,
-        "curiosity": 100,
+        "curiosity": 0,
         "brevity": 100,
-        "address": 0,
+        "address": 70,
         "words": 8
       },
       "hook_after": {
-        "total": 42.5,
+        "total": 29.5,
         "specificity": 25,
         "stakes": 0,
-        "curiosity": 100,
+        "curiosity": 0,
         "brevity": 100,
-        "address": 0,
+        "address": 70,
         "words": 8
       },
       "proof_density": 0.06,
@@ -28,9 +28,9 @@
         "narrator"
       ],
       "lint": {
-        "sentences": 83,
-        "avg_words": 15.0,
-        "long": 22,
+        "sentences": 68,
+        "avg_words": 18.6,
+        "long": 26,
         "banned": []
       },
       "gates": {
@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797193192,
+      "ts": 1797190852,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -132,33 +132,33 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1797188259,
+      "ts": 1797191990,
       "fixes": [],
       "hook_before": {
-        "total": 36.2,
+        "total": 38.8,
         "specificity": 25,
         "stakes": 70,
         "curiosity": 0,
-        "brevity": 75,
+        "brevity": 92,
         "address": 0,
-        "words": 13
+        "words": 15
       },
       "hook_after": {
-        "total": 36.2,
+        "total": 38.8,
         "specificity": 25,
         "stakes": 70,
         "curiosity": 0,
-        "brevity": 75,
+        "brevity": 92,
         "address": 0,
-        "words": 13
+        "words": 15
       },
-      "proof_density": 0.21,
+      "proof_density": 0.17,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 17,
-        "avg_words": 7.1,
+        "sentences": 15,
+        "avg_words": 10.3,
         "long": 0,
         "banned": []
       },
