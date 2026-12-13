@@ -145,6 +145,42 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
         if false:
             problems.append(f"قناة خيال بس السكربت بيدّعي توثيق: {', '.join(false[:3])}")
 
+    # ⑨ب المشهد الأخير لازم يقفل القصة (حل واضح) مش يسيب سؤال مفتوح بس
+    if scenes:
+        _lres, _lq = resolution_and_cta(scenes[-1].get("dialogue", ""))
+        stats["ending_resolution_words"] = _ar_words(_lres)
+        if _ar_words(_lres) < 6:
+            problems.append("المشهد الأخير مفيهوش حل للقصة — لازم الحل يبان في آخر سطرين وبعدها سؤال التعليقات")
+        if CLIFFHANGER_RE.search(" ".join(str(x.get("dialogue", "")) for x in scenes)):
+            problems.append("فيه جملة بتأجل الحل للحلقة الجاية — القصة لازم تخلص بحل كامل في الحلقة دي")
+
+    # ⑩ القناة خرجت عن تخصصها (مثلاً سرداب الأساطير بقى تقرير مخابرات)
+    if channel is not None:
+        try:
+            from inspiration_policy import out_of_lane_motifs, lane_for
+            _hits = out_of_lane_motifs(channel, blob if lang == "ar" else "")
+            stats["lane"] = lane_for(channel)
+            stats["off_lane"] = _hits
+            if _hits:
+                problems.append(
+                    "القناة خرجت عن تخصصها — الكلام فيه: " + ", ".join(_hits[:3])
+                    + f" (القناة المفروض في مجال: {lane_for(channel)})"
+                )
+        except Exception:
+            pass
+
+        # ⑪ نفس الفكرة (موتيف) اتاخدت في آخر 6 حلقات
+        try:
+            from story_brain import recent_motifs, motif_of
+            _mo = motif_of(story)
+            stats["motif"] = _mo
+            _rec = recent_motifs(channel)
+            stats["recent_motifs"] = _rec
+            if _mo and _mo in _rec:
+                problems.append(f"نفس فكرة الحلقة اتاخدت قبل كده ({_mo}) — مطلوب فكرة جديدة")
+        except Exception:
+            pass
+
     return (len(problems) == 0), problems, stats
 
 
@@ -185,6 +221,61 @@ def trim_words(dialogue: str, max_words: int = 11) -> str:
 
 CTA_WORDS = ["اعمل لايك", "اعملوا لايك", "اشترك", "اشتركوا", "سجّل", "سجل",
              "subscribe", "like and", "follow us", "تابعونا", "تابعوا"]
+
+# صيغ سؤال التفاعل اللي بتيجي في آخر مشهد
+_QUESTION_RE = re.compile(r"(تفتكر|تفتكروا|إيه رأيك|ايه رايك|رأيك إيه|مين فيكم|قولوا|قولولي|شاركونا|اتوقع|تتوقع|خمن|خمنوا)")
+_CTA_FRAG_RE = re.compile(
+    r"(اكتب(\s+لينا)?\s+(تعليق|رأيك|رايك)[^.؟!]*|"
+    r"(اعمل|اعملوا)\s+لايك[^.؟!]*|"
+    r"(اشترك|اشتركوا|تابعونا|اعمل\s+متابعة)[^.؟!]*|"
+    r"قولوا\s+رأيكم\s+في\s+التعليقات[^.؟!]*|"
+    r"في\s+التعليقات[^.؟!]*|"
+    r"لايك\s+و?\s*اشترك[^.؟!]*)",
+    re.I,
+)
+
+
+# وعود "الحلقة الجاية" = ممنوع: القصة لازم تخلص بحل، مش تعلّق المتفرج
+CLIFFHANGER_RE = re.compile(
+    r"((ال|لل|ب|و)?حلقة\s*(ال)?(الجاية|القادمة|اللي\s+جاية)|"
+    r"الرحلة\s+الجاية|تابعنا\s+للرحلة|تابعونا\s+في|"
+    r"هتعرف(وا)?\s+(الباقي\s+)?في\s+الحلقة|استنوا\s+الحلقة|"
+    r"تعرف\s+(إيه\s+)?الباقي|الباقي\s+في\s+الحلقة|"
+    r"بكرة\s+هتعرف|اعرف\s+الباقي|مستنينا\s+ورا|"
+    r"اللي\s+مستنينا|هيحصل\s+بعد\s+كده|لسه\s+هتشوف|"
+    r"لسه\s+بتبدأ|لسه\s+في\s+البداية|كانت\s+مجرد\s+بداية|"
+    r"هي\s+مجرد\s+البداية|دي\s+كانت\s+البداية|لسه\s+مستمرة)", re.I)
+
+
+def strip_cliffhanger(dialogue: str) -> str:
+    """يشيل أي جملة بتوعد بحلقة جاية أو بتأجل الحل."""
+    d = str(dialogue or "")
+    out = []
+    for sent in re.split(r"(?<=[.!؟])\s+|\n+", d):
+        if sent and CLIFFHANGER_RE.search(sent):
+            continue
+        out.append(sent)
+    return " ".join(x for x in out if x).strip()
+
+
+def resolution_and_cta(dialogue: str) -> tuple:
+    """يفصل آخر مشهد إلى (حل القصة, سؤال تفاعل).
+
+    المشكلة اللي الدالة دي بتحلها: الموديل كان بيلزق 'اكتب تعليق' في نص الحكاية
+    وبيسيب آخر جملة سؤال مفتوح من غير أي حل — والمطلوب إن القصة تخلص بحل واضح،
+    وبعدها سؤال، وبعدها دعوة واحدة بس.
+    """
+    d = strip_cliffhanger(dialogue)
+    d = _CTA_FRAG_RE.sub(" ", d)
+    d = re.sub(r"\s{2,}", " ", d).strip(" .،,؛:-")
+    parts = [x.strip(" .،,؛:-") for x in re.split(r"(?<=[.!؟])\s+|\.\.+|\n", d) if x.strip(" .،,؛:-")]
+    body, tail = [], ""
+    for pt in parts:
+        if _QUESTION_RE.search(pt) or pt.endswith("؟"):
+            tail = pt
+        else:
+            body.append(pt)
+    return " ".join(body).strip(" .،,؛:-"), tail.strip(" .،,؛:-")
 def _cuta_cta_sentence(dialogue: str):
     """يشيل جملة طلب اللايك من نهاية الجملة، ويرجّع الباقي (أو None لو مفيش)."""
     d = str(dialogue or "")
@@ -207,6 +298,40 @@ def _cuta_cta_sentence(dialogue: str):
 FILLER_RE = re.compile(r"(شوفوا\s+الصورة|على\s+الشاشة|في\s+هذا\s+الفيديو|أهلاً\s+بكم|مرحباً\s+بكم|كما\s+نعلم)[،,\s]*")
 
 
+def finalize_endings(story: Dict[str, Any]) -> Dict[str, Any]:
+    """يظبط المشهد الأخير بس: حل القصة + سؤال + دعوة واحدة (بدون مسح مشاهد)."""
+    scenes = story.get("scenes") or []
+    if not scenes:
+        return story
+    last = scenes[-1]
+    _res, _q = resolution_and_cta(last.get("dialogue", ""))
+    if _ar_words(_res) < 6 and len(scenes) > 1:
+        # المشهد 14 سؤال بس: ننقل جملة الحل من 13 ليه (نقل مش تكرار)
+        _p_res, _p_q = resolution_and_cta(scenes[-2].get("dialogue", ""))
+        _p_sents = [x.strip(" .،,؛:-") for x in re.split(r"(?<=[.!؟])\s+|\n+", _p_res) if x.strip(" .،,؛:-")]
+        if _p_sents and _ar_words(_p_sents[-1]) >= 6:
+            _res = _p_sents[-1]
+            _q = _q or _p_q
+            _rest = " ".join(_p_sents[:-1]).rstrip(" .،,؛:-")
+            # لو مشهد 13 كله كان الحل، نبدّله بمشهد انتقال قصير بدل ما يفضل فاضي
+            scenes[-2]["dialogue"] = (_rest + "." if _rest else
+                                      "وكل الخيوط اللي كانت متفرقة بدأت تتجمع في نقطة واحدة.")
+    if _ar_words(_res) >= 6:
+        _q = (_q or "").strip()
+        # سؤال التفاعل لازم يكون سؤال حقيقي، مش كلمة عامة زي «شاركونا؟»
+        if _ar_words(_q) < 3 or _q.strip(" .،,؛:-؟?!") in ("شاركونا", "قولوا", "رأيك", "رأيكم", "إيه رأيك"):
+            _q = "إيه رأيك في اللي شفته ده"
+        _q = _q.rstrip(" .،,؛:-؟?!")
+        last["dialogue"] = (_res.rstrip(" .،,؛:-") + ".\n" + _q + "؟\n"
+                            + "اكتب رأيك في التعليقات واشترك في القناة.")
+    else:
+        last["dialogue"] = (
+            (_q.rstrip(" .،,؛:-؟?!") + "؟\n" if _q else "")
+            + "اكتب رأيك في التعليقات واشترك في القناة.")
+    story["scenes"] = scenes
+    return story
+
+
 def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
     """إصلاحات حتمية على السكربت: اللايك + الوش القريب + الحشو + الأرقام العشوائية."""
     scenes = story.get("scenes") or []
@@ -217,15 +342,13 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
     for sc_ in scenes:
         d = str(sc_.get("dialogue", ""))
         d = FILLER_RE.sub("", d).strip()
-        d = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", d)     # 30093 / 27-28533
-        d = re.sub(r"\b\d{5,}\b", "", d)                    # أرقام طويلة بلا معنى
+        d = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", d)
+        d = re.sub(r"\b\d{5,}\b", "", d)
         d = re.sub(r"\s{2,}", " ", d).strip(" .،")
-        # جملة مقطوعة في آخرها = مرفوضة، نشيل آخر جزء ناقص
         if re.search(r"\s+(مش|ولا|و|في|على|من|إلى|عن|مع)\s*\.?$", d):
             d = re.sub(r"\s+(مش|ولا|و|في|على|من|إلى|عن|مع)\s*\.?$", "", d).rstrip(" .،") + "."
         if d.count(".") > 1 and d.endswith("!."):
             d = d[:-1]
-        # جملة مقطوعة في الآخر: نشيل آخر كلمة/كلمتين لحد ما المعنى يكتمل
         _ws = d.split()
         while len(_ws) > 5 and _ws[-1].strip(" .،,؛:!?…-") in DANGLING:
             _ws.pop()
@@ -233,47 +356,18 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
             d = " ".join(_ws).rstrip(" .،,؛:!?…-") + "."
         if len(d.split()) >= 5:
             sc_.setdefault("_orig_dialogue", sc_.get("dialogue"))
-            sc_["dialogue"] = d + "."
+            sc_["dialogue"] = d
     story["scenes"] = scenes
 
-    # ① طلب اللايك/الاشتراك: يتشال من أي مشهد قبل الأخير ويندمج في الأخير
-    moved = False
+    # ① الدعوة للاشتراك: تتشال من أي مشهد قبل الأخير
     for i, sc_ in enumerate(scenes[:-1]):
         d = str(sc_.get("dialogue", ""))
         if not any(c in d for c in CTA_WORDS):
             continue
         cleaned = _cuta_cta_sentence(d)
-        if cleaned and _ar_words(cleaned) >= 6:
-            sc_["dialogue"] = cleaned
-        else:
-            # الجملة كلها كانت طلب — خليها سطر من الحكاية
-            sc_["dialogue"] = "والخطر بقى قريب جداً ومحدش عارف اللي جاي."
-        moved = True
-    # المشهد الأخير دايماً: نشيل تكرار الدعوة/السؤال ونخلي واحد بس
-    last = scenes[-1]
-    ld = str(last.get("dialogue", "")).strip()
-    # اقسم على علامات الجملة وشيل أي جزء مكرر فيه دعوة/سؤال
-    chunks = [c.strip() for c in re.split(r"(?<=[.!؟])\s+|\.\.+", ld) if c.strip()]
-    seen_q = seen_c = False
-    kept = []
-    for c in chunks:
-        is_c = any(w in c for w in CTA_WORDS)
-        is_q = ("تفتكر" in c) or ("رأيك" in c) or c.rstrip().endswith("؟")
-        if is_c and seen_c:
-            continue
-        if is_q and seen_q and not is_c:
-            continue
-        seen_c = seen_c or is_c
-        seen_q = seen_q or is_q
-        kept.append(c)
-    ld2 = " ".join(kept).strip(" .،!؟")
-    # رجّع الترقيم بشكل صحيح
-    ld2 = ld2.replace("..", ".").strip()
-    if not any(w in ld2 for w in CTA_WORDS):
-        ld2 = ld2.rstrip("؟?!. ") + ".. قولوا رأيكم في التعليقات واشتركوا."
-    elif not ld2.endswith(("؟", "!", ".")):
-        ld2 += "."
-    last["dialogue"] = ld2
+        sc_["dialogue"] = cleaned if (cleaned and _ar_words(cleaned) >= 6) else "والخطر بقى قريب جداً ومحدش عارف اللي جاي."
+    story["scenes"] = scenes
+    finalize_endings(story)
 
     # ①ب ضغط حتمي: لو الكلام لسه طويل، قصّر أطول الجمل
     total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)

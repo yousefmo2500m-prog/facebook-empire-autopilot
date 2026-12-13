@@ -954,15 +954,1667 @@
       ],
       "fingerprint": "d7ece42660b2c048",
       "created_at": "2026-12-13T10:04:48Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_54_56331",
+      "title": "الرقم طلع حقيقي وده اللي اكتشفناه في الملف السري!",
+      "core_entities": [
+        "الرقم",
+        "حقيقي",
+        "اللي",
+        "اكتشفناه",
+        "الملف",
+        "السري",
+        "جديد",
+        "شفره"
+      ],
+      "fingerprint": "2bed5828397b11bc",
+      "created_at": "2026-12-13T10:05:43Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_55_56355",
+      "title": "فتحنا الملف السري اللي قلب الدنيا وكلنا اتصدمنا!",
+      "core_entities": [
+        "فتحنا",
+        "الملف",
+        "السري",
+        "اللي",
+        "الدنيا",
+        "وكلنا",
+        "اتصدمنا",
+        "جديد"
+      ],
+      "fingerprint": "dcc395074b38179b",
+      "created_at": "2026-12-13T10:06:06Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_56_56656",
+      "title": "فتحنا الملف الممنوع.. الاكتشاف ده غير كل التوقعات!",
+      "core_entities": [
+        "فتحنا",
+        "الملف",
+        "الممنوع",
+        "الاكتشاف",
+        "التوقعات",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "c9fe358774ea9065",
+      "created_at": "2026-12-13T10:11:14Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ai_voice_call_at_3am_saved_entire_building",
+      "title": "مكالمة من ابني المسافر ٣ الفجر.. ولما رديت كانت الصدمة!",
+      "core_entities": [
+        "مكالمه",
+        "ابني",
+        "المسافر",
+        "الفجر",
+        "ولما",
+        "رديت",
+        "كانت",
+        "الصدمه"
+      ],
+      "fingerprint": "43fc762d55de0bc3",
+      "created_at": "2026-12-13T10:11:29Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_58_56734",
+      "title": "فتحنا الملف السري رقم اللي دوخ كل الباحثين!",
+      "core_entities": [
+        "فتحنا",
+        "الملف",
+        "السري",
+        "اللي",
+        "الباحثين",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c8e4809d9cffa308",
+      "created_at": "2026-12-13T10:12:29Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_59_56755",
+      "title": "اتكشف المستور.. سر الملف اللي غير مجرى الأحداث!",
+      "core_entities": [
+        "اتكشف",
+        "المستور",
+        "الملف",
+        "اللي",
+        "مجري",
+        "الاحداث",
+        "جديد",
+        "العوالم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "8b606ee30dd010ad",
+      "created_at": "2026-12-13T10:12:50Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_60_56774",
+      "title": "سر الملف اللي حير الباحثين وكل الناس اتخدعت فيه!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الباحثين",
+        "الناس",
+        "اتخدعت",
+        "جديد",
+        "ذاكره",
+        "الارض"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "63c8abca5e395ff0",
+      "created_at": "2026-12-13T10:13:11Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_3b2555e678",
+      "title": "تسونامي في قلب الجبل! سر بحيرة تاهو اللي الكل بيحاول يخفيه",
+      "core_entities": [
+        "تسونامي",
+        "الجبل",
+        "بحيره",
+        "تاهو",
+        "اللي",
+        "الكل",
+        "بيحاول",
+        "يخفيه"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "96a769a14e773831",
+      "created_at": "2026-12-13T10:13:28Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_64_56811",
+      "title": "كشفنا لغز الملف اللي الباحثين مقدروش يفسروه لحد النهاردة",
+      "core_entities": [
+        "كشفنا",
+        "الملف",
+        "اللي",
+        "الباحثين",
+        "مقدروش",
+        "يفسروه",
+        "النهارده",
+        "جديد"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "57c69b229862186b",
+      "created_at": "2026-12-13T10:13:49Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_63_56832",
+      "title": "الملف ظهر أخيراً.. غلطة واحدة فضحت كل اللي حصل!",
+      "core_entities": [
+        "الملف",
+        "اخيرا",
+        "غلطه",
+        "واحده",
+        "فضحت",
+        "اللي",
+        "جديد",
+        "ملفات"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c19f921f8338e985",
+      "created_at": "2026-12-13T10:14:04Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_65_56847",
+      "title": "فتحنا الملف الممنوع رقم وده اللي لقيناه جوه الصندوق!",
+      "core_entities": [
+        "فتحنا",
+        "الملف",
+        "الممنوع",
+        "اللي",
+        "لقيناه",
+        "الصندوق",
+        "جديد",
+        "ملفات"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d752a0fe579f7db7",
+      "created_at": "2026-12-13T10:14:23Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_67_56865",
+      "title": "العثور على صندوق معدني مدفون تحت صخور بركانية؟",
+      "core_entities": [
+        "العثور",
+        "صندوق",
+        "معدني",
+        "مدفون",
+        "صخور",
+        "بركانيه؟",
+        "جديد",
+        "ملفات"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "8d1e28f7fe61d2cd",
+      "created_at": "2026-12-13T10:14:43Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_66_56886",
+      "title": "سر الملف.. غلطة واحدة كشفت كل المستور!",
+      "core_entities": [
+        "الملف",
+        "غلطه",
+        "واحده",
+        "كشفت",
+        "المستور",
+        "جديد",
+        "شفره",
+        "الكون"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c796b3bf369930c8",
+      "created_at": "2026-12-13T10:15:06Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_343c2a1376",
+      "title": "ليلى اكتشفت حقيقتها: برنامج بيمسح التاريخ البشري!",
+      "core_entities": [
+        "ليلي",
+        "اكتشفت",
+        "حقيقتها",
+        "برنامج",
+        "بيمسح",
+        "التاريخ",
+        "البشري",
+        "رائده"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "1ed3d00175381e74",
+      "created_at": "2026-12-13T10:15:25Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_70_56930",
+      "title": "الملف طلع حقيقي.. لغز الكون اللي مرعب العلماء!",
+      "core_entities": [
+        "الملف",
+        "حقيقي",
+        "الكون",
+        "اللي",
+        "مرعب",
+        "العلماء",
+        "جديد",
+        "شفره"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "075dc3285f40811b",
+      "created_at": "2026-12-13T10:15:42Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_69_56945",
+      "title": "السر اللي خبوه سنين في ملف ظهر أخيراً",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "خبوه",
+        "سنين",
+        "اخيرا",
+        "جديد",
+        "دفتر",
+        "راوي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4f1dd620bc3739b2",
+      "created_at": "2026-12-13T10:15:57Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_71_56965",
+      "title": "كشفنا سر الملف اللي الكل كان بيحاول يخبيه علينا",
+      "core_entities": [
+        "كشفنا",
+        "الملف",
+        "اللي",
+        "الكل",
+        "بيحاول",
+        "يخبيه",
+        "علينا",
+        "جديد"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d7198fba51ea7a01",
+      "created_at": "2026-12-13T10:16:25Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_71_56988",
+      "title": "فتحت الملف اللي حير العالم ولقيت جواه كارثة حقيقية!",
+      "core_entities": [
+        "فتحت",
+        "الملف",
+        "اللي",
+        "العالم",
+        "ولقيت",
+        "جواه",
+        "كارثه",
+        "حقيقيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "cdb78acaf1673462",
+      "created_at": "2026-12-13T10:16:45Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_73_57008",
+      "title": "فتحنا ملف الممنوع واللى شفناه جوه صدم الكل!",
+      "core_entities": [
+        "فتحنا",
+        "الممنوع",
+        "واللي",
+        "شفناه",
+        "الكل",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "51fcd61f8f9e3d35",
+      "created_at": "2026-12-13T10:17:03Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_76_57058",
+      "title": "رجعت من الصحراء ومعايا حاجة مش من كوكبنا خالص!",
+      "core_entities": [
+        "رجعت",
+        "الصحراء",
+        "ومعايا",
+        "حاجه",
+        "كوكبنا",
+        "خالص",
+        "رحله",
+        "استكشاف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "58ffbc397fda2053",
+      "created_at": "2026-12-13T10:17:58Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_78_57082",
+      "title": "لقيت السر اللي هينقذ حياته قبل ما الوقت يخلص في سيوة!",
+      "core_entities": [
+        "لقيت",
+        "السر",
+        "اللي",
+        "هينقذ",
+        "حياته",
+        "الوقت",
+        "يخلص",
+        "سيوه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "baffd394138f2313",
+      "created_at": "2026-12-13T10:18:17Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_80_57101",
+      "title": "لمست القطعة دي وحياتي اتدمرت.. لعنة بتطاردني في شوارع أوروبا!",
+      "core_entities": [
+        "لمست",
+        "القطعه",
+        "وحياتي",
+        "اتدمرت",
+        "لعنه",
+        "بتطاردني",
+        "شوارع",
+        "اوروبا"
+      ],
+      "motif": "كشف_هوية",
+      "lang": "ar",
+      "fingerprint": "134e16eed0d898e6",
+      "created_at": "2026-12-13T10:18:43Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_76_57126",
+      "title": "أخطر تحالف في التاريخ: عدوي القديم بيفتح معايا بوابات الفضاء!",
+      "core_entities": [
+        "اخطر",
+        "تحالف",
+        "التاريخ",
+        "عدوي",
+        "القديم",
+        "بيفتح",
+        "معايا",
+        "بوابات"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "356c617b8dba4256",
+      "created_at": "2026-12-13T10:19:06Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_78_57148",
+      "title": "عدوي بقى شريكي عشان ننجو من الكارثة اللي جاية علينا!",
+      "core_entities": [
+        "عدوي",
+        "شريكي",
+        "عشان",
+        "ننجو",
+        "الكارثه",
+        "اللي",
+        "جايه",
+        "علينا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "e334076471a44124",
+      "created_at": "2026-12-13T10:19:22Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_80_57165",
+      "title": "اكتشفت إن حياتي كلها فيلم مبرمج من سنين!",
+      "core_entities": [
+        "اكتشفت",
+        "حياتي",
+        "كلها",
+        "فيلم",
+        "مبرمج",
+        "سنين",
+        "بيكتشف",
+        "حياته"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "8cfc598e8321b3c5",
+      "created_at": "2026-12-13T10:19:38Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_2ec00c9134",
+      "title": "لغز حجر المنتزه: جاسوس استخدم أثر فرعوني لنقل أسرار الجيش!",
+      "core_entities": [
+        "المنتزه",
+        "جاسوس",
+        "استخدم",
+        "فرعوني",
+        "لنقل",
+        "اسرار",
+        "الجيش",
+        "حادثه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "13e8b42cf907fa7d",
+      "created_at": "2026-12-13T10:19:55Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_85_57220",
+      "title": "البعثة رجعت من الفضاء ومعاهم دليل السرقة اللي حاولوا يدفنوه!",
+      "core_entities": [
+        "البعثه",
+        "رجعت",
+        "الفضاء",
+        "ومعاهم",
+        "دليل",
+        "السرقه",
+        "اللي",
+        "حاولوا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5d15f5f01f25135e",
+      "created_at": "2026-12-13T10:20:36Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_87_57239",
+      "title": "ملفات 1959 المسربة: سرقة مصر اللي محدش عرفها لحد النهاردة!",
+      "core_entities": [
+        "ملفات",
+        "1959",
+        "المسربه",
+        "سرقه",
+        "اللي",
+        "محدش",
+        "عرفها",
+        "النهارده"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "869b4ee5772d6366",
+      "created_at": "2026-12-13T10:20:56Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_89_57260",
+      "title": "السر اللي حاولوا يدفنوه: أكبر سرقات الشرق الأوسط اتقفلت ليه؟",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "حاولوا",
+        "يدفنوه",
+        "اكبر",
+        "سرقات",
+        "الشرق",
+        "الاوسط"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "adee118e6258e10f",
+      "created_at": "2026-12-13T10:21:17Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_ec448f9980",
+      "title": "قائد روماني محبوس في الفضاء: ابنه بيبعتله رسايل من المستقبل!",
+      "core_entities": [
+        "قائد",
+        "روماني",
+        "محبوس",
+        "الفضاء",
+        "ابنه",
+        "بيبعتله",
+        "رسايل",
+        "المستقبل"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7fe037c42f23333d",
+      "created_at": "2026-12-13T10:21:34Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_87_57299",
+      "title": "صحيت في لندن ومعايا مفتاح لعالم تاني.. حياتي طلعت كذبة!",
+      "core_entities": [
+        "صحيت",
+        "لندن",
+        "ومعايا",
+        "مفتاح",
+        "لعالم",
+        "تاني",
+        "حياتي",
+        "طلعت"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c7e5a6df88343c1a",
+      "created_at": "2026-12-13T10:21:58Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_89_57338",
+      "title": "الوعد القديم اتنفذ أخيراً: سر أوروبا اللي قلب حياتنا وبدأ رحلة الفضاء!",
+      "core_entities": [
+        "الوعد",
+        "القديم",
+        "اتنفذ",
+        "اخيرا",
+        "اوروبا",
+        "اللي",
+        "حياتنا",
+        "وبدا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "eec6d94f4f81f2ac",
+      "created_at": "2026-12-13T10:22:31Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_88_57355",
+      "title": "الوثيقة اللي بتظهر في أحلام الناس والكل خايف يفتحها!",
+      "core_entities": [
+        "الوثيقه",
+        "اللي",
+        "بتظهر",
+        "احلام",
+        "الناس",
+        "والكل",
+        "خايف",
+        "يفتحها"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5151637b17dc2f2f",
+      "created_at": "2026-12-13T10:22:54Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_92_57377",
+      "title": "عدوي بقى شريكي! أغرب تحالف عشان نكشف سر الأرض اللي محدش يعرفه",
+      "core_entities": [
+        "عدوي",
+        "شريكي",
+        "اغرب",
+        "تحالف",
+        "عشان",
+        "نكشف",
+        "الارض",
+        "اللي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "f927676565c11306",
+      "created_at": "2026-12-13T10:23:10Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_94_57403",
+      "title": "صحيت في سيوة ومعايا مفتاح بيفتح صندوق ذكرياتي الممسوحة!",
+      "core_entities": [
+        "صحيت",
+        "سيوه",
+        "ومعايا",
+        "مفتاح",
+        "بيفتح",
+        "صندوق",
+        "ذكرياتي",
+        "الممسوحه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "20b9bf506962bd2b",
+      "created_at": "2026-12-13T10:23:37Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_96_57420",
+      "title": "المدينة دي بتكدب علينا.. لقيت المفتاح اللي بيغير كل حاجة!",
+      "core_entities": [
+        "المدينه",
+        "بتكدب",
+        "علينا",
+        "لقيت",
+        "المفتاح",
+        "اللي",
+        "بيغير",
+        "حاجه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c61021b9f8bb4b96",
+      "created_at": "2026-12-13T10:23:56Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_93_57474",
+      "title": "العد التنازلي بدأ.. مخطوطة فضائية هي الحل الوحيد لإنقاذه!",
+      "core_entities": [
+        "العد",
+        "التنازلي",
+        "مخطوطه",
+        "فضائيه",
+        "الحل",
+        "الوحيد",
+        "لانقاذه",
+        "رحله"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "fc446d401807f1da",
+      "created_at": "2026-12-13T10:24:49Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_95_57492",
+      "title": "قوة مرعبة غيرت حياتي.. رحلة في الأمريكتين كشفت المستور!",
+      "core_entities": [
+        "مرعبه",
+        "غيرت",
+        "حياتي",
+        "رحله",
+        "الامريكتين",
+        "كشفت",
+        "المستور",
+        "اكتشاف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4bc15220e9613a91",
+      "created_at": "2026-12-13T10:25:05Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_97_57508",
+      "title": "خديعة الآلهة: ليه حياتي كلها كانت مجرد تجربة؟",
+      "core_entities": [
+        "خديعه",
+        "الالهه",
+        "حياتي",
+        "كلها",
+        "كانت",
+        "مجرد",
+        "تجربه؟",
+        "بيكتشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "40ef901af48353c8",
+      "created_at": "2026-12-13T10:25:22Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_99_57544",
+      "title": "فتحت المخطوطة القديمة وحصلت لي حاجة غيرت كل حياتي!",
+      "core_entities": [
+        "فتحت",
+        "المخطوطه",
+        "القديمه",
+        "وحصلت",
+        "حاجه",
+        "غيرت",
+        "حياتي",
+        "اكتشاف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5d7b9febed6d8e16",
+      "created_at": "2026-12-13T10:26:16Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_94_57578",
+      "title": "لقيت حاجة في آسيا بتفتح بوابات تانية والضريبة مرعبة!",
+      "core_entities": [
+        "لقيت",
+        "حاجه",
+        "اسيا",
+        "بتفتح",
+        "بوابات",
+        "تانيه",
+        "والضريبه",
+        "مرعبه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "6eb37294e1b2b55e",
+      "created_at": "2026-12-13T10:26:31Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_97_57593",
+      "title": "السر اللي اتمسح من التاريخ: لقوا مدن تحت الرمل وممنوع الكلام!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "اتمسح",
+        "التاريخ",
+        "لقوا",
+        "الرمل",
+        "وممنوع",
+        "الكلام"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "2af188a014206a13",
+      "created_at": "2026-12-13T10:26:48Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_f72faf1ff5",
+      "title": "خمسين إنسان تبخروا في لحظة: لغز بيوت سكارا براي المقفولة!",
+      "core_entities": [
+        "خمسين",
+        "انسان",
+        "تبخروا",
+        "لحظه",
+        "بيوت",
+        "سكارا",
+        "براي",
+        "المقفوله"
+      ],
+      "motif": "اختفاء_جماعي",
+      "lang": "ar",
+      "fingerprint": "64e9dbaf698958bd",
+      "created_at": "2026-12-13T10:27:09Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_101_57633",
+      "title": "اكتشافات آسيا الممنوعة: وثيقة سرية فضلت مخبية سنين وطلعت كارثة!",
+      "core_entities": [
+        "اكتشافات",
+        "اسيا",
+        "الممنوعه",
+        "وثيقه",
+        "سريه",
+        "فضلت",
+        "مخبيه",
+        "سنين"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "99db8c294116260b",
+      "created_at": "2026-12-13T10:27:36Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_d220db994d",
+      "title": "ميناء إغريقي في قلب النيجر؟ الدليل اللي التاريخ خايف منه!",
+      "core_entities": [
+        "ميناء",
+        "اغريقي",
+        "النيجر؟",
+        "الدليل",
+        "اللي",
+        "التاريخ",
+        "خايف",
+        "مواجهه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "ccfd18ab91bdd5d2",
+      "created_at": "2026-12-13T10:28:02Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_3fed5ef597",
+      "title": "لقوا 12 جثة في غرفة مقفولة.. سر جبل غاردين اللي ملوش تفسير!",
+      "core_entities": [
+        "لقوا",
+        "غرفه",
+        "مقفوله",
+        "غاردين",
+        "اللي",
+        "ملوش",
+        "تفسير",
+        "1922،"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5b81bc48101b4874",
+      "created_at": "2026-12-13T10:28:24Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_c83a674978",
+      "title": "سرداب كارناق المحرم: ليه دفنوه بالخرسانة ومنعوا الاقتراب منه؟",
+      "core_entities": [
+        "سرداب",
+        "كارناق",
+        "المحرم",
+        "دفنوه",
+        "بالخرسانه",
+        "ومنعوا",
+        "الاقتراب",
+        "منه؟"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "a5e48b25d029f465",
+      "created_at": "2026-12-13T10:28:40Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_108_57724",
+      "title": "سر اختفاءات أفريقيا 96 اللي الـ FBI حاولوا يمسحوه من التاريخ!",
+      "core_entities": [
+        "اختفاءات",
+        "افريقيا",
+        "اللي",
+        "حاولوا",
+        "يمسحوه",
+        "التاريخ",
+        "تحقيق",
+        "اختفاءات"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "0797379c378cd1b7",
+      "created_at": "2026-12-13T10:29:05Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_110_57750",
+      "title": "الوثيقة اللي الـ FBI خبّوها سنين: قضية الأمريكتين اتقفلت غلط!",
+      "core_entities": [
+        "الوثيقه",
+        "اللي",
+        "خبوها",
+        "سنين",
+        "قضيه",
+        "الامريكتين",
+        "اتقفلت",
+        "قضيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c20d228be72b32be",
+      "created_at": "2026-12-13T10:29:50Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_105_57794",
+      "title": "عدوي بقى شريكي.. سر الخزنة اللي بيغير مسار الأكوان!",
+      "core_entities": [
+        "عدوي",
+        "شريكي",
+        "الخزنه",
+        "اللي",
+        "بيغير",
+        "مسار",
+        "الاكوان",
+        "اتحاد"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "42eddb32dcbf8546",
+      "created_at": "2026-12-13T10:30:08Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_107_57813",
+      "title": "السر اللي غير حياتي: اختبار الفضاء كشف حقيقة ماضي!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "حياتي",
+        "اختبار",
+        "الفضاء",
+        "حقيقه",
+        "ماضي",
+        "منافسه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "f3a28bb3b8d6edf5",
+      "created_at": "2026-12-13T10:30:26Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_109_57829",
+      "title": "صلحت غلطة الماضي فدفعنا تمن من الفضاء السحيق!",
+      "core_entities": [
+        "صلحت",
+        "غلطه",
+        "الماضي",
+        "فدفعنا",
+        "الفضاء",
+        "السحيق",
+        "بيحاول",
+        "يغير"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "e7ab930370542cd2",
+      "created_at": "2026-12-13T10:30:45Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_111_57850",
+      "title": "لقيت مفتاح الأكوان الموازية والضريبة كانت مرعبة!",
+      "core_entities": [
+        "لقيت",
+        "مفتاح",
+        "الاكوان",
+        "الموازيه",
+        "والضريبه",
+        "كانت",
+        "مرعبه",
+        "اكتشاف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "b049703cb6c946ae",
+      "created_at": "2026-12-13T10:31:04Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_109_57868",
+      "title": "الصدف دي مش من كوكبنا.. والمدينة كلها بتكذب!",
+      "core_entities": [
+        "الصدف",
+        "كوكبنا",
+        "والمدينه",
+        "كلها",
+        "بتكذب",
+        "كائن",
+        "ظاهره",
+        "غريبه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "21e079478c3a13c4",
+      "created_at": "2026-12-13T10:31:32Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_111_57896",
+      "title": "مكالمات من عالم تاني.. الرد عليها تمنه حياتك كلها!",
+      "core_entities": [
+        "مكالمات",
+        "عالم",
+        "تاني",
+        "الرد",
+        "عليها",
+        "تمنه",
+        "حياتك",
+        "كلها"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "e05b7e88cae75c11",
+      "created_at": "2026-12-13T10:31:56Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_113_57919",
+      "title": "فتحت باب ممنوع في آسيا.. والرجوع كان تمنه حياتي!",
+      "core_entities": [
+        "فتحت",
+        "ممنوع",
+        "اسيا",
+        "والرجوع",
+        "تمنه",
+        "حياتي",
+        "مدخل",
+        "بيوصل"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "22ca795eb86a5e5d",
+      "created_at": "2026-12-13T10:32:16Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_115_57941",
+      "title": "المدينة كلها بتنكر اللي بيحصل فوقنا في السما والسر ده اتكشف!",
+      "core_entities": [
+        "المدينه",
+        "كلها",
+        "بتنكر",
+        "اللي",
+        "بيحصل",
+        "فوقنا",
+        "السما",
+        "والسر"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "eece872c89efd5cc",
+      "created_at": "2026-12-13T10:32:38Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_117_57964",
+      "title": "اتحديت مع عدوي القديم عشان نفتح الصندوق اللي بيغير التاريخ!",
+      "core_entities": [
+        "اتحديت",
+        "عدوي",
+        "القديم",
+        "عشان",
+        "نفتح",
+        "الصندوق",
+        "اللي",
+        "بيغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "dc1f153780188cab",
+      "created_at": "2026-12-13T10:32:59Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_119_57982",
+      "title": "فتحت الصندوق ولقيت قدرة مرعبة.. والضريبة كانت حياتي!",
+      "core_entities": [
+        "فتحت",
+        "الصندوق",
+        "ولقيت",
+        "قدره",
+        "مرعبه",
+        "والضريبه",
+        "كانت",
+        "حياتي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "f6fe111a1e7176d8",
+      "created_at": "2026-12-13T10:33:24Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_121_58009",
+      "title": "العدو بقى حليفي عشان نفتح الصندوق اللي ظهر في الصحراء!",
+      "core_entities": [
+        "العدو",
+        "حليفي",
+        "عشان",
+        "نفتح",
+        "الصندوق",
+        "اللي",
+        "الصحراء",
+        "اتحاد"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "445974940571489b",
+      "created_at": "2026-12-13T10:33:53Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_117_58049",
+      "title": "فتحت المخطوطة ولقيت بوابة لعالم تاني.. وتمن الرجوع صدمة!",
+      "core_entities": [
+        "فتحت",
+        "المخطوطه",
+        "ولقيت",
+        "بوابه",
+        "لعالم",
+        "تاني",
+        "وتمن",
+        "الرجوع"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "dd4a271b369dacc2",
+      "created_at": "2026-12-13T10:34:55Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_119_58098",
+      "title": "اكتشفت قوة مرعبة في أمريكا.. بس الثمن كان حياتي!",
+      "core_entities": [
+        "اكتشفت",
+        "مرعبه",
+        "امريكا",
+        "الثمن",
+        "حياتي",
+        "اكتشاف",
+        "قدره",
+        "غريبه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "418390bb21fd4ec5",
+      "created_at": "2026-12-13T10:35:17Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_121_58120",
+      "title": "الوعد القديم اتفتح أخيراً والآلهة بدأت تنتقم من اللي عاشوا اللحظة!",
+      "core_entities": [
+        "الوعد",
+        "القديم",
+        "اتفتح",
+        "اخيرا",
+        "والالهه",
+        "بدات",
+        "تنتقم",
+        "اللي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5e9e1c3a7f8b7284",
+      "created_at": "2026-12-13T10:35:36Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_122_58139",
+      "title": "ملفات الـ FBI الممنوعة اللي اتقفلت في أماكن محدش يعرفها!",
+      "core_entities": [
+        "ملفات",
+        "الممنوعه",
+        "اللي",
+        "اتقفلت",
+        "اماكن",
+        "محدش",
+        "يعرفها",
+        "قضيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "835223251d0a04fc",
+      "created_at": "2026-12-13T10:35:54Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_124_58157",
+      "title": "بعثة الفضاء اللي الـ FBI خبوا دليل اختفائها عن العالم!",
+      "core_entities": [
+        "بعثه",
+        "الفضاء",
+        "اللي",
+        "خبوا",
+        "دليل",
+        "اختفائها",
+        "العالم",
+        "بعثه"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "cc60fce340c46200",
+      "created_at": "2026-12-13T10:37:31Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_126_58254",
+      "title": "ملفات الـ FBI في مصر: اكتشاف غير تاريخ الاختفاءات الغامضة!",
+      "core_entities": [
+        "ملفات",
+        "اكتشاف",
+        "تاريخ",
+        "الاختفاءات",
+        "الغامضه",
+        "تحقيق",
+        "تحقيقات",
+        "القاهره،"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "5c0ea729afedd837",
+      "created_at": "2026-12-13T10:37:48Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_122_58272",
+      "title": "رجعت بالزمن أصلح غلطة عمري.. لقيت ذكاء اصطناعي بيراقبني!",
+      "core_entities": [
+        "رجعت",
+        "بالزمن",
+        "اصلح",
+        "غلطه",
+        "عمري",
+        "لقيت",
+        "ذكاء",
+        "اصطناعي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "42e6bcbd4e306922",
+      "created_at": "2026-12-13T10:38:08Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_124_58293",
+      "title": "الذكاء الاصطناعي فتح الخزنة وطلع سر أبوه المدفون من سنين!",
+      "core_entities": [
+        "الذكاء",
+        "الاصطناعي",
+        "الخزنه",
+        "وطلع",
+        "ابوه",
+        "المدفون",
+        "سنين",
+        "منافسه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "29f1c2fa04cabc34",
+      "created_at": "2026-12-13T10:38:29Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_127_58312",
+      "title": "لقى حاجة في الفضاء غيرت حياته.. بس الثمن كان مرعب!",
+      "core_entities": [
+        "حاجه",
+        "الفضاء",
+        "غيرت",
+        "حياته",
+        "الثمن",
+        "مرعب",
+        "اكتشاف",
+        "قدره"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "609e8aa5bb057fcc",
+      "created_at": "2026-12-13T10:38:47Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_129_58333",
+      "title": "حياتي طلعت مبرمجة.. والمفتاح ده كشف الحقيقة اللي مخبينها!",
+      "core_entities": [
+        "حياتي",
+        "طلعت",
+        "مبرمجه",
+        "والمفتاح",
+        "الحقيقه",
+        "اللي",
+        "مخبينها",
+        "بيكتشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "3f8e7c76227f8273",
+      "created_at": "2026-12-13T10:39:08Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_127_58362",
+      "title": "الوقت بيخلص والسر ده في قاع البحر هيغير كل حاجة!",
+      "core_entities": [
+        "الوقت",
+        "بيخلص",
+        "والسر",
+        "البحر",
+        "هيغير",
+        "حاجه",
+        "رحله",
+        "لانقاذ"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "6256140d58a10fdb",
+      "created_at": "2026-12-13T10:39:38Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_125_58380",
+      "title": "فتحت باب لعالم تاني.. والرجوع منه كلفني أغلى ما عندي!",
+      "core_entities": [
+        "فتحت",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "كلفني",
+        "اغلي",
+        "عندي",
+        "مدخل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "99e18d731b4b66f2",
+      "created_at": "2026-12-13T10:40:02Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_127_58406",
+      "title": "لمست الخاتم وشفتهم! سر أرواح آسيا اللي محدش عايزك تعرفه",
+      "core_entities": [
+        "لمست",
+        "الخاتم",
+        "وشفتهم",
+        "ارواح",
+        "اسيا",
+        "اللي",
+        "محدش",
+        "عايزك"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4d28f64fade521b9",
+      "created_at": "2026-12-13T10:40:26Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_129_58429",
+      "title": "اكتشاف 1923 اللي غير تاريخ الأمريكتين والسر اللي مخبيينه علينا!",
+      "core_entities": [
+        "اكتشاف",
+        "1923",
+        "اللي",
+        "تاريخ",
+        "الامريكتين",
+        "والسر",
+        "اللي",
+        "مخبيينه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c91610ae24c4a15d",
+      "created_at": "2026-12-13T10:40:47Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_131_58450",
+      "title": "اكتشافات أثرية اتدفنت بالسر.. والوثيقة دي فضحت كل حاجة!",
+      "core_entities": [
+        "اكتشافات",
+        "اثريه",
+        "اتدفنت",
+        "بالسر",
+        "والوثيقه",
+        "فضحت",
+        "حاجه",
+        "قضيه"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "d401e17f41154dd9",
+      "created_at": "2026-12-13T10:41:22Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_133_58484",
+      "title": "البعثة الفضائية اللي اكتشفت أصلنا واتمنعوا من الكلام!",
+      "core_entities": [
+        "البعثه",
+        "الفضائيه",
+        "اللي",
+        "اكتشفت",
+        "اصلنا",
+        "واتمنعوا",
+        "الكلام",
+        "بعثه"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "4806d8a924f7048d",
+      "created_at": "2026-12-13T10:41:39Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_135_58503",
+      "title": "لقوا كنز في رمل سيوة سنة 1965 والسر ده اتخبى سنين!",
+      "core_entities": [
+        "لقوا",
+        "سيوه",
+        "1965",
+        "والسر",
+        "اتخبي",
+        "سنين",
+        "تحقيق",
+        "تاريخ"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "e013c2cc090861cc",
+      "created_at": "2026-12-13T10:41:58Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_136_58521",
+      "title": "الـ FBI منعوا الكلام عن بعثة الشرق الأوسط ليه؟",
+      "core_entities": [
+        "منعوا",
+        "الكلام",
+        "بعثه",
+        "الشرق",
+        "الاوسط",
+        "ليه؟",
+        "بعثه",
+        "الشرق"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "3af4bf53d033891a",
+      "created_at": "2026-12-13T10:42:33Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_138_58556",
+      "title": "ملفات FBI في أوروبا سنة 86: اكتشاف غير تاريخ الاختفاءات!",
+      "core_entities": [
+        "ملفات",
+        "اوروبا",
+        "اكتشاف",
+        "تاريخ",
+        "الاختفاءات",
+        "تحقيق",
+        "تحقيقات",
+        "اوروبا"
+      ],
+      "motif": "مخابرات",
+      "lang": "ar",
+      "fingerprint": "85cd026fdee10d96",
+      "created_at": "2026-12-13T10:43:06Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_140_58592",
+      "title": "وثيقة آسيا الممنوعة: الحقيقة اللي حاولوا يدفنوها سنين!",
+      "core_entities": [
+        "وثيقه",
+        "اسيا",
+        "الممنوعه",
+        "الحقيقه",
+        "اللي",
+        "حاولوا",
+        "يدفنوها",
+        "سنين"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "564b593b39c2f7ef",
+      "created_at": "2026-12-13T10:43:24Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_136_58607",
+      "title": "المدينة دي بتخبي سر مرعب والذكاء الاصطناعي فضحهم أخيراً!",
+      "core_entities": [
+        "المدينه",
+        "بتخبي",
+        "مرعب",
+        "والذكاء",
+        "الاصطناعي",
+        "فضحهم",
+        "اخيرا",
+        "كائن"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4f7c16fce1fb5dfe",
+      "created_at": "2026-12-13T10:43:42Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_137_58625",
+      "title": "حياتي طلعت متبرمجة: فتحت الصندوق ولقيت الكارثة اللي غيرت كل حاجة!",
+      "core_entities": [
+        "حياتي",
+        "طلعت",
+        "متبرمجه",
+        "فتحت",
+        "الصندوق",
+        "ولقيت",
+        "الكارثه",
+        "اللي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "a72c44468c5f4a36",
+      "created_at": "2026-12-13T10:44:01Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_141_58652",
+      "title": "وعد قديم اتنسى ظهر النهاردة وقلب حياة الراجل ده بالكامل!",
+      "core_entities": [
+        "قديم",
+        "اتنسي",
+        "النهارده",
+        "وقلب",
+        "حياه",
+        "الراجل",
+        "بالكامل",
+        "قديم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d51660eaeaffed77",
+      "created_at": "2026-12-13T10:44:30Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 2,
-    "ch7_aldalil_alakhir": 3,
-    "ch3_zakirat_alard": 7,
-    "ch1_serdab_alasateer": 7,
-    "ch2_bayn_alawalim": 3,
-    "ch4_malafat_serriya": 6,
-    "ch5_shifrat_alkawn": 1
+    "ch6_daftar_rawi": 10,
+    "ch7_aldalil_alakhir": 16,
+    "ch3_zakirat_alard": 19,
+    "ch1_serdab_alasateer": 20,
+    "ch2_bayn_alawalim": 10,
+    "ch4_malafat_serriya": 22,
+    "ch5_shifrat_alkawn": 15
   }
 }
