@@ -1,0 +1,87 @@
+name: DIAG - فحص ربط المنصات (بدون نشر)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+      HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install
+        run: pip install -q requests
+      - name: DIAG
+        run: |
+          python -u - <<'PYEOF'
+          import os, json, requests, _env_loader
+          env = os.environ
+          def names(prefix): return sorted(k for k in env if k.startswith(prefix) and env[k].strip())
+          print("== KEYS SEEN (names only) ==")
+          for p in ["YOUTUBE","YT_","FB_PAGE_TOKEN","GEMINI","GROQ","FISH","ZERNIO","CH"]:
+              v = names(p); print(f"  {p:14s} {len(v):3d}  {v[:6]}{'...' if len(v)>6 else ''}")
+          cid, csec = env.get("YOUTUBE_CLIENT_ID","").strip(), env.get("YOUTUBE_CLIENT_SECRET","").strip()
+          print(f"  YOUTUBE_CLIENT_ID present={bool(cid)} len={len(cid)} | SECRET present={bool(csec)} len={len(csec)}")
+          print("\n== YOUTUBE CHANNELS (live check) ==")
+          rts = [k for k in env if ("REFRESH" in k.upper() and env[k].strip())]
+          print("  refresh-token vars:", rts)
+          ok = 0
+          for k in rts:
+              rt = env[k].strip()
+              try:
+                  r = requests.post("https://oauth2.googleapis.com/token", data={
+                      "client_id": cid, "client_secret": csec,
+                      "refresh_token": rt, "grant_type": "refresh_token"}, timeout=25)
+                  if r.status_code != 200:
+                      print(f"  {k:38s} ❌ token {r.status_code} {r.text[:70]}"); continue
+                  at = r.json()["access_token"]
+                  c = requests.get("https://www.googleapis.com/youtube/v3/channels",
+                      params={"part":"snippet,statistics","mine":"true"},
+                      headers={"Authorization":"Bearer "+at}, timeout=25)
+                  if c.status_code != 200:
+                      print(f"  {k:38s} ⚠️ token OK / channels {c.status_code}"); continue
+                  for it in c.json().get("items",[]):
+                      st = it.get("statistics",{})
+                      print(f"  {k:38s} ✅ {it['snippet']['title']} | id={it['id']} | subs={st.get('subscriberCount','?')} | videos={st.get('videoCount','?')}")
+                      ok += 1
+              except Exception as e:
+                  print(f"  {k:38s} EXC {type(e).__name__}")
+          print(f"  => working youtube channels: {ok}")
+          print("\n== FACEBOOK PAGES (live check) ==")
+          good=0
+          for k in names("FB_PAGE_TOKEN_"):
+              try:
+                  r = requests.get("https://graph.facebook.com/v21.0/me",
+                      params={"access_token":env[k],"fields":"id,name"},timeout=20)
+                  j=r.json()
+                  if "error" in j: print(f"  {k:34s} ❌ {j['error'].get('message','')[:50]}")
+                  else: good+=1; print(f"  {k:34s} ✅ {j.get('name')} ({j.get('id')})")
+              except Exception as e: print(f"  {k:34s} EXC {type(e).__name__}")
+          print(f"  => working pages: {good}/{len(names('FB_PAGE_TOKEN_'))}")
+          print("\n== TIKTOK via Zernio (live check) ==")
+          for k in names("ZERNIO_KEY_"):
+              try:
+                  r=requests.post("https://zernio.com/api/v1/media/presign",
+                      json={"filename":"probe.mp4","contentType":"video/mp4"},
+                      headers={"Authorization":"Bearer "+env[k]},timeout=20)
+                  print(f"  {k:16s} {'✅' if r.status_code==200 else '❌'} {r.status_code}")
+              except Exception as e: print(f"  {k:16s} EXC {type(e).__name__}")
+          print("\n== AI PROVIDERS ==")
+          for k in names("GEMINI_API_KEY")[:2]:
+              r=requests.get("https://generativelanguage.googleapis.com/v1beta/models",params={"key":env[k]},timeout=20)
+              print(f"  {k:20s} {r.status_code}")
+          for k in names("GROQ_API_KEY")[:2]:
+              r=requests.get("https://api.groq.com/openai/v1/models",headers={"Authorization":"Bearer "+env[k]},timeout=20)
+              print(f"  {k:20s} {r.status_code}")
+          for k in names("FISH_KEY_")[:2]:
+              r=requests.get("https://api.fish.audio/model",headers={"Authorization":"Bearer "+env[k]},timeout=20)
+              print(f"  {k:20s} {r.status_code}")
+          hf=[k for k in env if k.startswith("HF_TOKEN") and env[k].strip().startswith("hf_")]
+          print(f"  HF real tokens: {len(hf)}")
+          PYEOF
