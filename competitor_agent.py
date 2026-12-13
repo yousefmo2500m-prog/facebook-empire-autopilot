@@ -117,6 +117,23 @@ def analyze_channel(ch: Dict[str, str], theme: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+# ⛔ قواعد المنافسين اللي بتتعارض مع ثوابتنا — نرفضها
+_FORBIDDEN = (
+    "سؤال", "اسأل", "اسألهم", "يفتح باب النقاش", "خليهم يستنوا",
+    "الحلقة الجاية", "الجزء التاني", "cliffhanger", "next episode",
+    "مقدمة", "ترحيب", "اشترك", "subscribe",
+)
+
+
+def _is_safe_rule(rule: str) -> bool:
+    """نرفض أي قاعدة تدعو لنهاية مفتوحة أو سؤال أو مقدمة — ثوابتنا: نهاية مقفولة."""
+    r = (rule or "").strip()
+    if len(r) < 12:
+        return False
+    low = r.lower()
+    return not any(bad in low for bad in _FORBIDDEN)
+
+
 def build_directives(results: Dict[int, List[Dict[str, Any]]]) -> Dict[str, Any]:
     """يحوّل نتائج التحليل لقواعد مقروءة آلياً في story_brain."""
     out: Dict[str, Any] = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -127,7 +144,7 @@ def build_directives(results: Dict[int, List[Dict[str, Any]]]) -> Dict[str, Any]
             continue
         rules: List[str] = []
         for r in rows:
-            rules.extend([str(x) for x in (r.get("actionable_rules") or [])][:3])
+            rules.extend([str(x) for x in (r.get("actionable_rules") or []) if _is_safe_rule(str(x))][:3])
         # ناخد أقوى 6 قواعد غير مكررة
         seen, uniq = set(), []
         for x in rules:
