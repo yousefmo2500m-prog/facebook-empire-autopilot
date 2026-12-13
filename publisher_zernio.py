@@ -67,8 +67,33 @@ def publish_channel_reel(channel_info: dict, video_path: str, caption: str, firs
     api_key = env_map.get(key_var) or os.getenv(key_var)
 
     if not api_key:
-        print(f"[!] API key {key_var} not found in environment!")
-        return {"status": "error", "error": f"Missing {key_var}"}
+        # ── احتياطي بتكلفة صفر: النشر المباشر عبر Meta Graph API ──
+        # القنوات 6 و7 معندهاش مفاتيح Zernio، لكن عندها توكن صفحة فيسبوك شغّال.
+        # النشر المباشر مجاني تماماً ومش محتاج أي وسيط.
+        print(f"[!] {key_var} مش موجود — بنحوّل للنشر المباشر على Meta Graph API")
+        try:
+            from facebook_direct_publisher import (get_fb_token_for_channel,
+                                                   publish_reel_meta_direct)
+            _tok = get_fb_token_for_channel(channel_info)
+            _pid = str(channel_info.get("page_id") or "").strip()
+            if _tok and _pid:
+                _r = publish_reel_meta_direct(
+                    page_id=_pid,
+                    video_path=Path(video_path),
+                    caption=caption,
+                    access_token=_tok,
+                    first_comment=first_comment,
+                )
+                _r = dict(_r or {})
+                _r.setdefault("status", "success")
+                _r["via"] = "meta_direct_fallback"
+                print(f"[✓] اتنشر مباشرة على فيسبوك (بدون Zernio): {_r.get('status')}")
+                return _r
+            print("[!] مفيش توكن صفحة أو page_id — مش هينفع النشر المباشر كمان")
+        except Exception as e:
+            print(f"[!] النشر المباشر فشل: {e}")
+        return {"status": "error", "error": f"Missing {key_var}",
+                "hint": "ضيف ZERNIO_KEY للقناة دي، أو اتأكد من FB_PAGE_TOKEN_<page_id>"}
 
     account_id = channel_info.get("account_id")
     if not account_id:
