@@ -91,16 +91,16 @@
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "video_sha": "08f2544ec1f838af4c41",
-      "norm_title": "أهوّقك إزاي أرجع الزمن وأدفع الثمن في بغداد!",
-      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "e324d29e1c19e3f6a123",
+      "norm_title": "مفيش حد يعرف إيه اللي جوا القصر؟",
+      "video_file": "fb_ch2_between_worlds_reel.mp4"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "video_sha": "920d3603946228584822",
-      "norm_title": "a منافسة/اختبار قاسي بيفتح سر عن ماضي البطل (صعود + ثمن) set in مصر (القاهر",
-      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+      "channel_id": "fb_ch7_between_worlds_en",
+      "video_sha": "029a35560f206b85725c",
+      "norm_title": "i found the door in siwa that shouldn't exist",
+      "video_file": "fb_ch7_between_worlds_en_reel.mp4"
     }
   ]
 }
