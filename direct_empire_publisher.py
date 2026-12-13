@@ -212,10 +212,25 @@ def publish_empire_content_direct(
         yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{ch_slug}")
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
         yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET")
+        # ترتيب البحث: slug → رقم القناة → الاسم الرسمي في أسرار المحادثة (CH6/CH7/CH13/CH14)
         yt_refresh_token = (
             os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}")
             or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{ch_num}")
+            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_{str(ch_slug).upper()}")
+            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{str(ch_slug).upper()}")
         )
+        # خرائط بديلة للأسماء الشائعة (ch6_daftar_rawi / CH6 / _1..4)
+        _YT_ALIASES = {
+            "ch6_daftar_rawi": ["ch6_daftar_rawi", "CH6", "1"],
+            "ch7_aldalil_alakhir": ["ch7_aldalil_alakhir", "CH7", "2"],
+            "ch13_storytellers_ledger_en": ["ch13_storytellers_ledger_en", "CH13", "3"],
+            "ch14_the_final_clue_en": ["ch14_the_final_clue_en", "CH14", "4"],
+        }
+        if not yt_refresh_token:
+            for alias in _YT_ALIASES.get(str(ch_slug), []):
+                yt_refresh_token = os.getenv(f"YOUTUBE_REFRESH_TOKEN_{alias}")
+                if yt_refresh_token:
+                    break
 
         if not yt_access_token and yt_client_id and yt_client_secret and yt_refresh_token:
             yt_access_token = get_youtube_access_token(yt_client_id, yt_client_secret, yt_refresh_token)
