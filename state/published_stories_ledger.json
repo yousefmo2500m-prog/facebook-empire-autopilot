@@ -3708,175 +3708,175 @@
       "created_at": "2026-12-13T20:02:29Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_192_93485",
-      "title": "قوة الأرواح تقلب حياتي… السعر غالي أوي!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_195_93654",
+      "title": "المفتاح الضايع يفتح سرّ ماضيه.. انتقام ولا وفاء؟!",
       "core_entities": [
-        "الارواح",
-        "تقلب",
-        "حياتي",
-        "السعر",
-        "غالي",
-        "اكتشاف",
-        "قدره",
-        "غريبه"
-      ],
-      "motif": "كشف_هوية",
-      "lang": "ar",
-      "fingerprint": "db9106fff83ec586",
-      "created_at": "2026-12-13T20:24:56Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_194_93549",
-      "title": "مفتاح السري يفتح باب الفضاء.. البطل ما يقدرش يرفض القرار!",
-      "core_entities": [
-        "مفتاح",
-        "السري",
+        "المفتاح",
+        "الضايع",
         "يفتح",
-        "الفضاء",
-        "البطل",
-        "يقدرش",
-        "يرفض",
-        "القرار"
+        "ماضيه",
+        "انتقام",
+        "وفاء؟",
+        "قديم",
+        "بيتحقق"
       ],
-      "motif": "ظاهرة_خارقة",
+      "motif": "",
       "lang": "ar",
-      "fingerprint": "c29a00d2c76291c9",
-      "created_at": "2026-12-13T20:26:00Z"
+      "fingerprint": "2c3642ab165b1342",
+      "created_at": "2026-12-13T20:27:44Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_196_93618",
-      "title": "الاختيار الصعب: باب سحري في أفريقيا يهدد كل حاجة حوالينا!",
-      "core_entities": [
-        "الاختيار",
-        "الصعب",
-        "سحري",
-        "افريقيا",
-        "يهدد",
-        "حاجه",
-        "حوالينا",
-        "مهمه"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "718620bb8dd943c1",
-      "created_at": "2026-12-13T20:27:09Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_198_93693",
-      "title": "السر القديم بيتحقق: بطل أمريكا يفتح الصندوق ويقلب حياته!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_197_93722",
+      "title": "السر الممنوع يبان! من وادي الموت للآلهة في جنوب أفريقيا وإنتقام قديم",
       "core_entities": [
         "السر",
-        "القديم",
-        "بيتحقق",
-        "امريكا",
-        "يفتح",
-        "الصندوق",
-        "ويقلب",
-        "حياته"
+        "الممنوع",
+        "يبان",
+        "وادي",
+        "الموت",
+        "للالهه",
+        "جنوب",
+        "افريقيا"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "7d08bf1b12bc3689",
-      "created_at": "2026-12-13T20:28:24Z"
+      "fingerprint": "139226b2d39a00f0",
+      "created_at": "2026-12-13T20:28:52Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_65dfe67232",
-      "title": "⚔️ The Blacksmith's Curse: Every Sword Screams a Baby's Cry!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_199_93788",
+      "title": "اختبار فضائي صعب يكشف سر بطلي وتكلفة صعوده في الفضاء!",
       "core_entities": [
-        "blacksmith",
-        "curse",
-        "every",
-        "sword",
-        "screams",
-        "baby",
-        "الحداد",
-        "الياس"
+        "اختبار",
+        "فضائي",
+        "يكشف",
+        "بطلي",
+        "وتكلفه",
+        "صعوده",
+        "الفضاء",
+        "منافسه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "82c2ddff3b403998",
+      "created_at": "2026-12-13T20:29:59Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_201_93852",
+      "title": "العد التنازلي بدأ! بطل الجبال يلاقي مخطوطات سحرية تنقذ صاحب القلب",
+      "core_entities": [
+        "العد",
+        "التنازلي",
+        "الجبال",
+        "يلاقي",
+        "مخطوطات",
+        "سحريه",
+        "تنقذ",
+        "صاحب"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "ebe30252b34339c0",
+      "created_at": "2026-12-13T20:31:05Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_200_94475",
+      "title": "A وعد قديم بيتحقق بعد سنين وبيقلب حياة كل اللي عاشوا اللحظة دي (انتقام/وفاء",
+      "core_entities": [
+        "قديم",
+        "بيتحقق",
+        "سنين",
+        "وبيقلب",
+        "حياه",
+        "اللي",
+        "عاشوا",
+        "اللحظه"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "6fbe1fa1290766df",
-      "created_at": "2026-12-13T20:34:00Z"
+      "fingerprint": "14c647cee4a1c384",
+      "created_at": "2026-12-13T20:41:23Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_fb_203_94113",
-      "title": "The Space Signal That Knows Your Name (Parallel Universe Proof)",
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_87ef1cc24d",
+      "title": "قبو المخطوطات المغمور في الإسكندرية: غواص استخبارات يستيقظ في غرفة تحت سطح ",
       "core_entities": [
-        "space",
-        "signal",
-        "that",
-        "knows",
-        "your",
-        "name",
-        "parallel",
-        "universe"
+        "المخطوطات",
+        "المغمور",
+        "الاسكندريه",
+        "غواص",
+        "استخبارات",
+        "يستيقظ",
+        "غرفه",
+        "المخطوطات"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "932502fa3cfcb95e",
-      "created_at": "2026-12-13T20:35:20Z"
+      "fingerprint": "4be1b2466bf0ad6a",
+      "created_at": "2026-12-13T20:41:32Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_e3ef58177b",
-      "title": "Dive Into the Dark: The Black Sea Mystery Unveiled",
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_494ee3a168",
+      "title": "THEY ARE COMING BACK: The 10,000 Year Countdown Starts",
       "core_entities": [
-        "dive",
+        "they",
+        "coming",
+        "back",
+        "year",
+        "countdown",
+        "starts",
+        "ethereal",
+        "observatory"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "7ef25d98a325704f",
+      "created_at": "2026-12-13T20:41:43Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_ede72779fe",
+      "title": "I Bit Into Stone: The Curse That Saved My Life",
+      "core_entities": [
         "into",
-        "dark",
-        "black",
-        "mystery",
-        "unveiled",
-        "البحر",
-        "الاسود"
+        "stone",
+        "curse",
+        "that",
+        "saved",
+        "life",
+        "1981",
+        "okavango"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "ea14e621d3b1b40e",
-      "created_at": "2026-12-13T20:35:30Z"
-    },
-    {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_cdb2cfa656",
-      "title": "صوت زيد يسبق صوته: بوابة الضوء التي تهدد قبيلته!",
-      "core_entities": [
-        "يسبق",
-        "صوته",
-        "بوابه",
-        "الضوء",
-        "التي",
-        "تهدد",
-        "قبيلته",
-        "الراعي"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "490f0e0816615148",
-      "created_at": "2026-12-13T20:35:41Z"
+      "fingerprint": "1d5348530cc013ee",
+      "created_at": "2026-12-13T20:41:55Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 50,
-    "ch2_bayn_alawalim": 32,
+    "ch1_serdab_alasateer": 54,
+    "ch2_bayn_alawalim": 28,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 20,
-    "ch8_mythic_vault_en": 9
+    "ch9_between_worlds_en": 16,
+    "ch8_mythic_vault_en": 13
   }
 }

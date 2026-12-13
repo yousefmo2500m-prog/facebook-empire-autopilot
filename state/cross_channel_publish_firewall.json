@@ -79,16 +79,16 @@
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "video_sha": "46af347ca6e9372f9268",
-      "norm_title": "قوة الأرواح تقلب حياتي… السعر غالي أوي!",
-      "video_file": "fb_ch2_between_worlds_reel.mp4"
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "7c408e800dab271d8f91",
+      "norm_title": "المفتاح الضايع يفتح سرّ ماضيه.. انتقام ولا وفاء؟!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "video_sha": "4474ed0062cde38a8135",
-      "norm_title": "⚔️ the blacksmith's curse: every sword screams a baby's cry!",
-      "video_file": "fb_ch7_between_worlds_en_reel.mp4"
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "0b30639f2b6d0923f051",
+      "norm_title": "a وعد قديم بيتحقق بعد سنين وبيقلب حياة كل اللي عاشوا اللحظة دي (انتقام/وفاء",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }

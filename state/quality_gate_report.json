@@ -3,34 +3,34 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797192599,
+      "ts": 1797194773,
       "fixes": [],
       "hook_before": {
-        "total": 29.5,
+        "total": 52.8,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 0,
-        "brevity": 100,
-        "address": 70,
-        "words": 8
+        "stakes": 100,
+        "curiosity": 45,
+        "brevity": 75,
+        "address": 0,
+        "words": 11
       },
       "hook_after": {
-        "total": 29.5,
+        "total": 52.8,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 0,
-        "brevity": 100,
-        "address": 70,
-        "words": 8
+        "stakes": 100,
+        "curiosity": 45,
+        "brevity": 75,
+        "address": 0,
+        "words": 11
       },
-      "proof_density": 0.06,
+      "proof_density": 0.07,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 68,
-        "avg_words": 18.6,
-        "long": 26,
+        "sentences": 154,
+        "avg_words": 10.0,
+        "long": 22,
         "banned": []
       },
       "gates": {
@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797195275,
+      "ts": 1797193375,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -132,33 +132,33 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1797191990,
+      "ts": 1797194483,
       "fixes": [],
       "hook_before": {
-        "total": 38.8,
+        "total": 28.3,
         "specificity": 25,
-        "stakes": 70,
+        "stakes": 0,
         "curiosity": 0,
         "brevity": 92,
-        "address": 0,
+        "address": 70,
         "words": 15
       },
       "hook_after": {
-        "total": 38.8,
+        "total": 28.3,
         "specificity": 25,
-        "stakes": 70,
+        "stakes": 0,
         "curiosity": 0,
         "brevity": 92,
-        "address": 0,
+        "address": 70,
         "words": 15
       },
-      "proof_density": 0.17,
+      "proof_density": 0.25,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 15,
-        "avg_words": 10.3,
+        "sentences": 16,
+        "avg_words": 6.6,
         "long": 0,
         "banned": []
       },
