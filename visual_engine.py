@@ -406,7 +406,9 @@ def animate_image_to_hd_video(
     is_vertical: bool = True,
     duration_sec: float = 5.5,
     call_idx: int = 0,
-    prefer_wan: bool = False,
+    # افتراضياً Wan 2.2 أولاً: بياخد ~3.5ث من الحصة مقابل 120ث لـ LTX.
+    # LTX كان بيطلب 120ث من حساب ليه ~60ث/يوم → فشل مضمون وحرق كل التوكنات.
+    prefer_wan: bool = True,
     driving_audio_path: Optional[Path] = None
 ) -> bool:
     """
@@ -459,7 +461,9 @@ def animate_image_to_hd_video(
         return None
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
-    req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
+    # المدة لازم تغطي التعليق الفعلي: 14 مشهد × 5ث = 70ث ≈ كفاية لـ60ث+.
+    # 3.5ث كانت بتعمل 49ث بس → فيديو مثبت في آخره (يكسر "كله متحرك").
+    req_dur = max(5.0, min(6.0, round(float(duration_sec) + 0.4, 1)))
     ltx_tries = min(24, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
     for attempt in range(ltx_tries):
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
@@ -516,7 +520,7 @@ def animate_image_to_hd_video(
                 if not tok:
                     break
             sp_name = wan_cluster[(call_idx + attempt) % len(wan_cluster)]
-            dur_w = 3.5 if attempt < 20 else 3.0
+            dur_w = 5.0 if attempt < 20 else 4.0
             steps_w = 4
             neg_w = "low quality, static, blurry, distorted, watermark, text, floating particles, green smoke, cartoon, anime"
             try:
@@ -675,7 +679,7 @@ def generate_flux_motion_clip(
     duration_sec: float = 5.0,
     call_idx: int = 0,
     existing_img: Optional[Path] = None,
-    prefer_wan: bool = False
+    prefer_wan: bool = True
 ) -> bool:
     """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024)."""
     out_mp4 = Path(out_mp4)

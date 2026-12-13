@@ -4,6 +4,7 @@
 تُفحص 5 حاجات حقيقية، ولو فيه مشكلة السكربت يترفض ويتعاد توليده.
 """
 from __future__ import annotations
+import os
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -52,10 +53,17 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
 
     # ① مدة الكلام التقديرية
     total_words = sum(_ar_words(s.get("dialogue", "")) for s in scenes)
-    est_sec = total_words / 2.55  # سرعة راوي عربي طبيعية
+    # 🔴 معدل التقدير لازم يطابق الصوت الحقيقي. اتقاس فعلياً من الرندر:
+    # 149 كلمة → 64.12 ثانية = 2.32 كلمة/ثانية (مش 2.55).
+    # التقدير القديم كان بيعدّي قصص 58ث تقديري اللي بتطلع 64ث حقيقي → فشل البوابة.
+    _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "2.32"))
+    est_sec = total_words / max(1.8, _wps)
     stats.update(words=total_words, est_seconds=round(est_sec, 1))
-    if not (48 <= est_sec <= 62):
-        problems.append(f"طول الكلام التقديري {est_sec:.0f} ثانية خارج نطاق 48-62")
+    # النطاق مربوط بحدود بوابة الطول النهائية (50–60.3) + هامش أمان
+    _gmin = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5"))
+    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "59.0"))
+    if not (_gmin <= est_sec <= _gmax):
+        problems.append(f"طول الكلام التقديري {est_sec:.0f} ثانية خارج نطاق {_gmin:.0f}-{_gmax:.0f}")
 
     # ② قصة مش ملخص: لازم يكون فيه بطل/هدف/عقبة/تحوّل
     core = story.get("story_core") or {}
