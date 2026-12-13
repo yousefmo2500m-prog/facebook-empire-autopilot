@@ -2704,8 +2704,148 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "728cc8e42a42f934",
-      "created_at": "2026-12-13T12:24:38Z"
+      "fingerprint": "58dcff212c111687",
+      "created_at": "2026-12-13T11:47:55Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_147_62833",
+      "title": "الملف السري 1939 يكشف سر سرقة القطرية الكبيرة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "1939",
+        "يكشف",
+        "سرقه",
+        "القطريه",
+        "الكبيره",
+        "تحقيق"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "9688f9aeb9061c11",
+      "created_at": "2026-12-13T11:54:06Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_147_65848",
+      "title": "إيه السر اللي خلى ملفات 1939 تنقلب فوق تحت في الشرق الأوسط!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "ملفات",
+        "1939",
+        "تنقلب",
+        "الشرق",
+        "الاوسط",
+        "تحقيق"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "9859dc84b0ebce16",
+      "created_at": "2026-12-13T12:44:17Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_149_65887",
+      "title": "السر اللي خلى أوروبا تقفل بابها: وثيقة مخبية من سنين!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "اوروبا",
+        "تقفل",
+        "بابها",
+        "وثيقه",
+        "مخبيه",
+        "سنين"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "50c7504ccf453e77",
+      "created_at": "2026-12-13T12:44:56Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_flannan_isles_three_vanished_keepers",
+      "title": "The Three Lighthouse Keepers of Flannan Isles Who Vanished as Every Clock S",
+      "core_entities": [
+        "three",
+        "lighthouse",
+        "keepers",
+        "flannan",
+        "isles",
+        "vanished",
+        "every",
+        "clock"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "ef4ba486d8863b11",
+      "created_at": "2026-12-13T12:50:54Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_dead_sea_copper_scroll_64_treasures",
+      "title": "The Dead Sea Copper Scroll That Mapped 64 Hidden Ancient Treasures",
+      "core_entities": [
+        "dead",
+        "copper",
+        "scroll",
+        "that",
+        "mapped",
+        "hidden",
+        "ancient",
+        "treasures"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "096a9fc945ba1b25",
+      "created_at": "2026-12-13T12:50:59Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_59c70fcd7a",
+      "title": "Case File 1954: The 'Cairo Cipher' Trial – The 1954 forensic audit of the E",
+      "core_entities": [
+        "case",
+        "file",
+        "1954",
+        "cairo",
+        "cipher",
+        "trial",
+        "1954",
+        "forensic"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "1d122ca96bfb5e68",
+      "created_at": "2026-12-13T12:51:14Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_151_66301",
+      "title": "Investigation of ملفات رسمية in الشرق الأوسط (العراق، الشام، الجزيرة العربي",
+      "core_entities": [
+        "investigation",
+        "ملفات",
+        "رسميه",
+        "الشرق",
+        "الاوسط",
+        "العراق،",
+        "الشام،",
+        "الجزيره"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "en",
+      "fingerprint": "929014796ecc442b",
+      "created_at": "2026-12-13T12:51:49Z"
     }
   ],
   "per_channel_counts": {
@@ -2713,9 +2853,9 @@
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 20,
-    "ch2_bayn_alawalim": 12,
-    "ch4_malafat_serriya": 27,
+    "ch2_bayn_alawalim": 10,
+    "ch4_malafat_serriya": 29,
     "ch5_shifrat_alkawn": 15,
-    "ch9_between_worlds_en": 4
+    "ch11_classified_files_en": 4
   }
 }
