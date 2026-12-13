@@ -1,5 +1,5 @@
 {
-  "updated": 1797178227,
+  "updated": 1797178232,
   "run_id": "49128531353",
   "pair": null,
   "masters": [
@@ -76,7 +76,14 @@
       "mb": 41.8,
       "run_id": "49117523883",
       "artifact": "masters-pair-None-49117523883",
-      "ts": 1797176211
+      "ts": 1797173469
+    },
+    {
+      "path": "output/fb_ch2_between_worlds_reel.mp4",
+      "mb": 24.3,
+      "run_id": "49128531353",
+      "artifact": "masters-pair-None-49128531353",
+      "ts": 1797178232
     }
   ]
 }
