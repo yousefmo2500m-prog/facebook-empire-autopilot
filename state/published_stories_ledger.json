@@ -3186,6 +3186,106 @@
       "lang": "ar",
       "fingerprint": "ab6e1022eb5917f6",
       "created_at": "2026-12-13T17:50:21Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_166_84955",
+      "title": "المفتاح اللي هيفك أسرار أوروبا في 3 ثواني!",
+      "core_entities": [
+        "المفتاح",
+        "اللي",
+        "هيفك",
+        "اسرار",
+        "اوروبا",
+        "ثواني",
+        "قديم",
+        "بيتحقق"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "a97d2f7e07be3e8a",
+      "created_at": "2026-12-13T18:02:48Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_168_85083",
+      "title": "مفاجأة! شريط كاسيت احمر في قفل حديدي، البطل يكتشف قدراته الغريبة",
+      "core_entities": [
+        "مفاجاه",
+        "شريط",
+        "كاسيت",
+        "احمر",
+        "حديدي،",
+        "البطل",
+        "يكتشف",
+        "قدراته"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "eee039524866cfbb",
+      "created_at": "2026-12-13T18:04:55Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_170_85200",
+      "title": "يا حكاية! البطل يفتح قفل القدرات، والروح تطلب الثمن!",
+      "core_entities": [
+        "حكايه",
+        "البطل",
+        "يفتح",
+        "القدرات،",
+        "والروح",
+        "تطلب",
+        "الثمن",
+        "اكتشاف"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "86fd267b8601f47a",
+      "created_at": "2026-12-13T18:06:50Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_172_85298",
+      "title": "مفتاح القفل اللي بيضيء في الليل؟ شوفوا اللي حصل!",
+      "core_entities": [
+        "مفتاح",
+        "القفل",
+        "اللي",
+        "بيضيء",
+        "الليل؟",
+        "شوفوا",
+        "اللي",
+        "قديم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4c81eb903caf6ce8",
+      "created_at": "2026-12-13T18:08:29Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_171_85956",
+      "title": "الباب السحري في جزيرة النُّصُب يفتح عالم تاني وتكلفة الرجوع صدمة!",
+      "core_entities": [
+        "الباب",
+        "السحري",
+        "جزيره",
+        "النصب",
+        "يفتح",
+        "عالم",
+        "تاني",
+        "وتكلفه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "548d093d47a6309b",
+      "created_at": "2026-12-13T18:19:28Z"
     }
   ],
   "per_channel_counts": {
@@ -3193,7 +3293,7 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 36,
-    "ch2_bayn_alawalim": 24,
+    "ch2_bayn_alawalim": 29,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
     "ch9_between_worlds_en": 12,
