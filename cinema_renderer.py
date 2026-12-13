@@ -761,7 +761,17 @@ def render_v14_glassmorphic_master_reel(
                 str(sc_subbed)
             ]
         )
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _r = subprocess.run(cmd, capture_output=True, text=True)
+        if _r.returncode != 0 or not sc_subbed.exists() or sc_subbed.stat().st_size < 20000:
+            _e = (_r.stderr or "").strip().splitlines()
+            print(f"   [!] تراكب النص فشل للمشهد {idx}: {_e[-1] if _e else 'unknown'}")
+            # بدل ما نرمي الزوج كله: استخدم الكادر الأساسي بدون تراكب نص
+            try:
+                import shutil as _sh
+                _sh.copyfile(base_clip, sc_subbed)
+                print(f"   [i] استُخدم الكادر بدون نص للمشهد {idx}")
+            except Exception as _e2:
+                print(f"   [x] فشل نسخ الكادر: {_e2}")
         subbed_clips.append(sc_subbed)
 
     v_concat = work_dir / "v14_subbed_concat.txt"
