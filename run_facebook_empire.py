@@ -233,7 +233,7 @@ def produce_long_documentary(
 
     # 4. توليد وتحكيم الصور المصغرة الثلاث عبر 4 قضاة ذكاء اصطناعي (FLUX + Llama-4-Scout Vision + GPT-OSS-120B + Qwen3) قبل الرندرة
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
-    pkg_bundle = story.get("packaging_bundle") or {}
+    pkg_bundle = _as_dict(story.get("packaging_bundle"))
     cands = []
     try:
         from packaging_council import render_ab_thumbnail_candidates
@@ -253,7 +253,7 @@ def produce_long_documentary(
         print(f"[!] 4-AI Thumbnail Jury notice: {th_e}")
 
     hook_3w = str(pkg_bundle.get("winner_thumb_3words") or clean_title[:22]).strip()
-    hook_badge = story.get("hook_badge") or ch_name
+    hook_badge = str(story.get("hook_badge") or ch_name)
     render_horizontal_documentary(
         video_clips=video_clips,
         audio_path=audio_p,
@@ -540,7 +540,7 @@ def execute_channel_pipeline(
             video_clips = [clip_map[i] for i in range(len(scenes))]
 
         out_mp4 = OUTPUT_DIR / f"{ch_id}_reel.mp4"
-        pkg_bundle_pre = story.get("packaging_bundle") or {}
+        pkg_bundle_pre = _as_dict(story.get("packaging_bundle"))
         try:
             from packaging_council import render_ab_thumbnail_candidates
             pre_cands = render_ab_thumbnail_candidates(out_mp4, pkg_bundle_pre, temp_dir, channel_badge=ch_name)
@@ -608,7 +608,7 @@ def execute_channel_pipeline(
         ab_candidates = []
         try:
             from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
-            pkg_bundle = story.get("packaging_bundle") or {}
+            pkg_bundle = _as_dict(story.get("packaging_bundle"))
             if isinstance(pkg_bundle, str):
                 try:
                     pkg_bundle = json.loads(pkg_bundle)
@@ -709,6 +709,7 @@ def execute_twin_pair_pipeline(
                     mp4_p.unlink(missing_ok=True)
     except Exception as e:
         print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
+        import traceback as _tb; _tb.print_exc()
         FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
 
     # ثانياً: الفيديو الطويل (16:9) بعزل تام 100% بين القنوات (36 مشهداً عريضاً أصلياً 16:9 + منطقة الـ 45 ثانية الذهبية + نداءات التفاعل)
@@ -742,6 +743,7 @@ def execute_twin_pair_pipeline(
                         mp4_p.unlink(missing_ok=True)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Long-Form pipeline: {e}")
+            import traceback as _tb; _tb.print_exc()
             FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
 
     if res_short_ar and res_short_ar.get("temp_dir"):
