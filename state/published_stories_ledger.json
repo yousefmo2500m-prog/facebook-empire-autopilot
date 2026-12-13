@@ -2628,95 +2628,74 @@
       "created_at": "2026-12-13T12:24:38Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_145_66398",
-      "title": "إيه اللي لقيته في الصندوق الغامض جنوب الصحراء!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_142_66505",
+      "title": "الخصم القديم ساعدني أهرب من فتحة الأشباح في سيوة!",
       "core_entities": [
-        "اللي",
-        "لقيته",
-        "الصندوق",
-        "الغامض",
-        "جنوب",
-        "الصحراء",
-        "رحله",
-        "استكشاف"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "9688f9aeb9061c11",
-      "created_at": "2026-12-13T11:54:06Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_144_67604",
-      "title": "بطل مصري بيحاول يغيّر ماضيه وكل تغيير بيكلّفه حياته",
-      "core_entities": [
-        "مصري",
-        "بيحاول",
-        "يغير",
-        "ماضيه",
-        "تغيير",
-        "بيكلفه",
-        "حياته",
-        "بيحاول"
-      ],
-      "motif": "كشف_هوية",
-      "lang": "ar",
-      "fingerprint": "b1d1a7b8239e9381",
-      "created_at": "2026-12-13T13:13:37Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_146_67642",
-      "title": "كشفت إن حياتي كلها كانت مبرمجة لحد ما لقيت الخطة مكتوبة بخط إيدي",
-      "core_entities": [
-        "كشفت",
-        "حياتي",
-        "كلها",
-        "كانت",
-        "مبرمجه",
-        "لقيت",
-        "الخطه",
-        "مكتوبه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "fc03e45caddafc2d",
-      "created_at": "2026-12-13T13:14:13Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_147_68064",
-      "title": "كل الناس شايفين الكائن ده بس أنا سمعت التليفون القديم بيرن في مدينتي الصغيرة",
-      "core_entities": [
-        "الناس",
-        "شايفين",
-        "الكائن",
-        "سمعت",
-        "التليفون",
+        "الخصم",
         "القديم",
-        "بيرن",
-        "مدينتي"
+        "ساعدني",
+        "اهرب",
+        "فتحه",
+        "الاشباح",
+        "سيوه",
+        "اتحاد"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "eb5b368fa326c578",
-      "created_at": "2026-12-13T13:21:19Z"
+      "fingerprint": "94545979f907d329",
+      "created_at": "2026-12-13T12:55:21Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_144_67087",
+      "title": "بطل أمريكي يكتشف إن خصمه هو المفتاح لتهديد الكون كله",
+      "core_entities": [
+        "امريكي",
+        "يكتشف",
+        "خصمه",
+        "المفتاح",
+        "لتهديد",
+        "الكون",
+        "اتحاد",
+        "مضطر"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "0c43703f3d0da174",
+      "created_at": "2026-12-13T13:04:57Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_locked_attic_iron_chest_grandfather_will",
+      "title": "The Chained Iron Chest in the Attic and the Warning in Grandfather's Final ",
+      "core_entities": [
+        "chained",
+        "iron",
+        "chest",
+        "attic",
+        "warning",
+        "grandfather",
+        "final",
+        "chained"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "2d26a6a7c0ae988d",
+      "created_at": "2026-12-13T13:42:49Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 16,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 24,
-    "ch2_bayn_alawalim": 12,
+    "ch1_serdab_alasateer": 20,
+    "ch2_bayn_alawalim": 14,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 15,
-    "ch9_between_worlds_en": 4,
-    "ch8_mythic_vault_en": 1
+    "ch9_between_worlds_en": 5
   }
 }

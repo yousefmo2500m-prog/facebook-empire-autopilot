@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797167490,
+      "ts": 1797166237,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -544,36 +544,36 @@
     },
     "fb_ch2_between_worlds": {
       "channel_id": "fb_ch2_between_worlds",
-      "ts": 1797164760,
+      "ts": 1797167106,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 22.5,
+        "total": 18.8,
         "specificity": 25,
         "stakes": 0,
         "curiosity": 0,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 7
+        "words": 11
       },
       "hook_after": {
-        "total": 22.5,
+        "total": 18.8,
         "specificity": 25,
         "stakes": 0,
         "curiosity": 0,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 7
+        "words": 11
       },
-      "proof_density": 0.02,
+      "proof_density": 0.0,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 66,
-        "avg_words": 25.2,
-        "long": 35,
+        "sentences": 52,
+        "avg_words": 27.6,
+        "long": 25,
         "banned": []
       },
       "gates": {
@@ -587,34 +587,34 @@
     },
     "fb_ch7_between_worlds_en": {
       "channel_id": "fb_ch7_between_worlds_en",
-      "ts": 1797164632,
+      "ts": 1797169378,
       "fixes": [],
       "hook_before": {
-        "total": 32.8,
+        "total": 61.8,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 70,
-        "brevity": 75,
+        "stakes": 100,
+        "curiosity": 75,
+        "brevity": 95,
         "address": 0,
-        "words": 14
+        "words": 6
       },
       "hook_after": {
-        "total": 32.8,
+        "total": 61.8,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 70,
-        "brevity": 75,
+        "stakes": 100,
+        "curiosity": 75,
+        "brevity": 95,
         "address": 0,
-        "words": 14
+        "words": 6
       },
-      "proof_density": 0.0,
+      "proof_density": 0.02,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 14,
-        "avg_words": 8.1,
-        "long": 0,
+        "sentences": 73,
+        "avg_words": 17.7,
+        "long": 24,
         "banned": []
       },
       "gates": {
