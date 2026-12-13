@@ -188,6 +188,31 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     dialogue_blob = " ".join(sc.get("dialogue", "") for sc in candidate.get("scenes", []))
     fp = hashlib.sha256(_normalize_ar_en(f"{title} {dialogue_blob}").encode("utf-8")).hexdigest()[:16]
     words = [w for w in _normalize_ar_en(f"{title} {topic_desc}").split() if len(w) >= 4][:8]
+    slug = channel_info.get("slug", "")
+
+    # ── منع التكرار: نفس الـ fingerprint أو نفس الـ topic_key = مرفوض (مش بيتسجل أصلاً) ──
+    for e in ledger.get("published_stories", []):
+        if e.get("fingerprint") == fp:
+            print(f"   [Ledger] ⏭️ نفس القصة اتسجلت قبل كده ({fp}) — مش هتتسجل تاني")
+            return
+        if topic_key and e.get("topic_key") == topic_key and e.get("slug") == slug:
+            print(f"   [Ledger] ⏭️ نفس الموضوع اتسجل قبل كده على نفس القناة ({topic_key})")
+            return
+
+    # ── تنظيف فوري: التكرار الحرفي في السجل القديم بيتشال ──
+    seen_fp, seen_titles, clean = set(), set(), []
+    for e in ledger.get("published_stories", []):
+        f = e.get("fingerprint") or ""
+        t = _normalize_ar_en(str(e.get("title", "")))[:60]
+        if (f and f in seen_fp) or (t and t in seen_titles):
+            continue
+        if f:
+            seen_fp.add(f)
+        if t:
+            seen_titles.add(t)
+        clean.append(e)
+    ledger["published_stories"] = clean
+
     ledger.setdefault("published_stories", []).append({
         "channel_id": channel_info.get("id", ""),
         "slug": channel_info.get("slug", ""),
@@ -197,9 +222,73 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
         "fingerprint": fp,
         "created_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     })
+    # عدّاد لكل قناة — بيمنع قناة واحدة تبلع كل القصص (والمولّد بيقرأه)
+    cnt = ledger.setdefault("per_channel_counts", {})
+    cnt[slug] = cnt.get(slug, 0) + 1
     _save_story_ledger(ledger)
 
 from inspiration_policy import inspiration_guidance
+
+
+
+# ══════ محرك التنويع السردي (يمنع إن كل الحلقات تبقى نفس الشكل) ══════
+STORY_FORMS = [
+    "جريمة سرقة محكمة الخطة (خطة → تنفيذ → غلطة صغيرة → كشف)",
+    "اختفاء جماعي غامض (ناس موجودين في مكان مقفول ومسابوش أثر)",
+    "اكتشاف أثري ممنوع (بعثة بتلاقي حاجة كان لازم تفضل مدفونة)",
+    "محاكمة أو مواجهة أخيرة (متهم واقف قصاد دليل ما يقدرش ينكره)",
+    "رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع)",
+    "خيانة من أقرب شخص (الشخص اللي وثق فيه كان هو السبب)",
+    "وثيقة سرية بتتكشف بعد سنين (ملف مقفول بيتفتح بالصدفة)",
+    "لغز هندسي مستحيل (بناية/آلة اتعملت بطريقة مستحيلة على زمانها)",
+    "صفقة تجسس وانقلاب (عميل مزدوج ولعبة مصالح)",
+    "كارثة طبيعية غيّرت مسار تاريخ (مدينة/جيش اتبلع)",
+    "اكتشاف طبي أو علمي مرعب (تجربة خرجت عن السيطرة)",
+    "قضية جنائية حقيقية محلولة بأدلة صغيرة (شعرة/بصمة/فاتورة)",
+]
+ERA_BUCKETS = [
+    "ما قبل التاريخ والفجر الأول للحضارات",
+    "مصر القديمة والفراعنة",
+    "الإمبراطوريات القديمة (رومانية/فارسية/إغريقية)",
+    "العصور الوسطى والحملات الصليبية",
+    "القرن 19 والاستكشافات الكبرى",
+    "الحرب العالمية الأولى والثانية",
+    "الحرب الباردة والتجسس (1945-1991)",
+    "السنوات الأخيرة 1990-2025",
+]
+GEO_BUCKETS = [
+    "مصر (القاهرة، الصعيد، الإسكندرية، سيوة، الصحرا الغربية)",
+    "الشرق الأوسط (العراق، الشام، الجزيرة العربية، تركيا)",
+    "أوروبا (بريطانيا، فرنسا، إيطاليا، ألمانيا، الشرق الأوروبي)",
+    "آسيا (الصين، الهند، اليابان، جنوب شرق آسيا)",
+    "أفريقيا جنوب الصحرا",
+    "الأمريكتين (أمريكا الشمالية واللاتينية)",
+    "أماكن نائية (جزر، أعالي جبال، أعماق بحار، صحاري)",
+    "الفضاء وما بعد الغلاف الجوي (للقنوات العلمية)",
+]
+
+
+def _pick_variety_slots(channel_info: Dict[str, Any], ledger: Dict[str, Any]) -> tuple[str, str, str]:
+    """يختار شكل قصة + حقبة + جغرافيا لم تتكرر في آخر 6 حلقات للقناة."""
+    slug = channel_info.get("slug", "")
+    published = [e for e in ledger.get("published_stories", []) if e.get("slug") == slug]
+    n = len(published)
+    used_forms = {(e.get("story_form") or "") for e in published[-6:]}
+    used_eras = {(e.get("era") or "") for e in published[-6:]}
+    used_geos = {(e.get("geo") or "") for e in published[-6:]}
+
+    def _pick(pool, used, offset):
+        start = (n + offset) % len(pool)
+        for i in range(len(pool)):
+            cand = pool[(start + i) % len(pool)]
+            if cand not in used:
+                return cand
+        return pool[start]
+
+    form = _pick(STORY_FORMS, used_forms, 0)
+    era = _pick(ERA_BUCKETS, used_eras, 3)
+    geo = _pick(GEO_BUCKETS, used_geos, 5)
+    return form, era, geo
 
 
 def _generate_infinite_non_repeating_topic_seed(
@@ -231,6 +320,8 @@ def _generate_infinite_non_repeating_topic_seed(
     examples_str = "\n".join(f"- {ex}" for ex in queue_examples) if queue_examples else f"- {c_theme}"
     forbidden_blob = " | ".join((ch_past_titles[-30:] + all_past_titles[-20:])) or "None"
 
+    _v_form, _v_era, _v_geo = _pick_variety_slots(channel_info, ledger)
+
     if lang == "ar":
         seed_prompt = f"""أنت كبير الباحثين والمؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
 مهمتك ابتكار 3 بذور قصصية/وثائقية جديدة كلياً وغير مسبوقة لم تُطرح أبداً في القناة من قبل، على نفس مستوى قوة ودقة هذه الأمثلة المرجعية للقناة:
@@ -239,10 +330,18 @@ def _generate_infinite_non_repeating_topic_seed(
 ⛔ قائمة القصص والمواضيع المحظور تكرارها أو الاقتراب من فكرتها أو أماكنها نهائياً:
 [{forbidden_blob}]
 
+⚖️ قيود التنويع الإلزامية لهذه الحلقة (مهمة جداً — الجمهور مبقاش يفرق بين الحلقات):
+- شكل القصة: {_v_form}
+- الحقبة الزمنية: {_v_era}
+- المنطقة الجغرافية: {_v_geo}
+ممنوع تغيّر التلاتة دول. وممنوع تكرر الشكل اللي اتعمل في آخر 6 حلقات (شوف المحظور فوق).
+القيود دي بتضمن إن الحلقة دي مختلفة في الروح والمكان والزمان عن كل اللي فات.
+
 الشروط الإلزامية لكل بذرة قصة جديدة:
 1. مكتوبة بالعامية المصرية الصافية (بدون أي فصحى مثل الذي/التي/لماذا/كيف).
 2. تتضمن اسم مكان حقيقي أو قضية/حادثة محددة وتاريخ أو رقم موثق ولغز مركزي صادم ومكتمل الأركان.
 3. مختلفة بنسبة 100% عن كل القصص السابقة وعن الأمثلة المرجعية.
+4. **ممنوع** تبدأ البذرة بـ «شخص لقي حاجة غامضة» — دي الحلقة اللي اتعملت 12 مرة.
 
 أخرج JSON فقط بهذا الشكل:
 {{"candidates": ["وصف القصة الجديدة الأولى بالتفصيل...", "وصف القصة الجديدة الثانية بالتفصيل...", "وصف القصة الجديدة الثالثة بالتفصيل..."]}}"""
@@ -399,31 +498,38 @@ def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
     if not keys:
         return None
 
+    # ملاحظة: سكربت 14 مشهد = رد كبير، فالمهلة 14 ثانية كانت بتفشل بصمت
+    # وترمي الخط الإنتاج كله على القالب الاحتياطي. المهلة بقت 90 ثانية،
+    # وthinkingBudget بيتشال تلقائياً لو الموديل رفضه.
     for key in keys[:2]:
-        for model in GEMINI_MODELS[:1]:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-                r = requests.post(
-                    url,
-                    headers={"Content-Type": "application/json"},
-                    json={
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {
-                            "responseMimeType": "application/json",
-                            "temperature": 0.7,
-                            "thinkingConfig": {"thinkingBudget": 0},
-                        }
-                    },
-                    timeout=14
-                )
-                if r.status_code == 200:
-                    raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    parsed = _clean_json_text(raw)
-                    if parsed:
-                        print(f"   [StoryBrain] Story generated via Gemini ({model})")
-                        return parsed
-            except Exception:
-                continue
+        for model in GEMINI_MODELS:   # كان [:1] — يعني لو الموديل الأول مزدحم (429) الخط كله يفشل
+            for use_thinking_flag in (True, False):
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                    cfg = {
+                        "responseMimeType": "application/json",
+                        "temperature": 0.7,
+                        "maxOutputTokens": 8192,
+                    }
+                    if use_thinking_flag:
+                        cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                    r = requests.post(
+                        url,
+                        headers={"Content-Type": "application/json"},
+                        json={"contents": [{"parts": [{"text": prompt}]}],
+                              "generationConfig": cfg},
+                        timeout=90,
+                    )
+                    if r.status_code == 200:
+                        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                        parsed = _clean_json_text(raw)
+                        if parsed:
+                            print(f"   [StoryBrain] Story generated via Gemini ({model})")
+                            return parsed
+                    elif r.status_code == 400 and use_thinking_flag:
+                        continue  # الموديل رفض الإعداد — جرّب من غيره
+                except Exception:
+                    continue
     return None
 
 def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
@@ -1229,10 +1335,24 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     )
 
     num_target_scenes = 14
-    words_per_scene_ar = "من **6 إلى 8 كلمات** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.8-4.2 ثانية)"
+    words_per_scene_ar = "من **9 إلى 11 كلمة** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 4.2-4.6 ثانية)"
     end_screen_rule_ar = "3. ممنوع منعاً باتاً ذكر شاشة النهاية كمشهد داخل الحوار أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد الأخير."
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
+
+    # شرائح التنويع بتوصل لبرومبت الكتابة نفسه (شكل القصة/الحقبة/المكان)
+    try:
+        _vf, _ve, _vg = _pick_variety_slots(channel_info, _load_story_ledger())
+    except Exception:
+        _vf, _ve, _vg = "", "", ""
+    variety_directive_ar = (
+        f"\n⚖️ قيود تنويع إلزامية لهذه الحلقة (عشان الجمهور ميفرقش بين الحلقات):\n"
+        f"- شكل القصة: {_vf}\n- الحقبة الزمنية: {_ve}\n- المنطقة الجغرافية: {_vg}\n"
+        f"احترم التلاتة دول في القصة والعنوان والأماكن."
+    ) if _vf else ""
+    variety_directive_en = (
+        f"\nVARIETY LOCK (avoid sameness): story form = {_vf}; era = {_ve}; geography = {_vg}."
+    ) if _vf else ""
 
     if lang == "ar":
         system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في كتابة القصص والوثائقيات الفيروسية التي تحبس الأنفاس لقناة '{c_name}'.
@@ -1241,7 +1361,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 {channel_specific_rules}
 {inspiration_guidance(channel_info)}
 {packaging_mandate_str}{learning_hint}
-الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}
+الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}{variety_directive_ar}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 
 🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard V28.0):
@@ -1250,12 +1370,34 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
    - المشهد رقم 1 (أول 3 ثوانٍ) لازم يبدأ في قلب الصدمة والذروة فوراً بجملة خاطفة (8-11 كلمة) تكشف الدليل المستحيل أو المفاجأة مباشرة (مثال: 'البالطو القديم ده لما فتحوا بطانته لقوا جواه دبلة دهب واعتراف خطير!' أو 'الساعة دي وقفت عند ٣:١٤ الفجر وهي اللي كشفت القاتل الحقيقي!').
    - المشهد 2 و3 (من الثانية 4 إلى 12): اكشف فوراً التناقض المستحيل اللي يخلي عقل المشاهد مستحيل يسيب الفيديو!
    - نهاية كل مشهد لازم تفتح فضول المشهد اللي بعده كحلقة متصلة (Open Loop) تخلي المشاهد مشدود لآخر ثانية.
-   - في المشهد 9 (ذروة الاحتفاظ قبل كشف السر) والمشهد 14 (النهاية): اطلب اللايك والاشتراك والتعليق بأسلوب طبيعي مدمج في التشويق.
-2. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشهداً يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
+   - **ممنوع طلب لايك/اشتراك/تعليق في أي مشهد من 1 إلى 13.** الطلب مرة واحدة بس في المشهد 14 (النهاية) وبأسلوب طبيعي مدمج، لأن الطلب المتكرر بيقطع القصة وبيقلل الاحتراف.
+2. ⏱️ ميزانية الطول (حرجة): **إجمالي كلام الحلقة كلها من 128 إلى 145 كلمة** بالظبط (14 مشهد × 9-10 كلمات). أقل من 128 = الحلقة قصيرة، وأكتر من 145 = الحلقة طويلة ومرفوضة. عدّ الكلمات قبل ما تخرج النتيجة.
+2ب. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشهداً يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
 {end_screen_rule_ar}
-4. ترابط المشاهد كفيلم سينمائي واحد متصل ({num_target_scenes} Connected Movie Scenes — ممنوع المشاهد العابرة العشوائية):
-   - حدد في `movie_visual_bible` وصفاً ثابتاً بالإنجليزية للبطل/المحقق (`protagonist_anchor_en`: الملامح، العمر، الملابس الثابتة طوال الفيلم) ولبيئة وإضاءة الفيلم (`world_setting_anchor_en`).
-   - كل `visual_prompt` في الـ {num_target_scenes} مشهداً يجب أن يصور **نفس البطل في نفس المكان وهو يعيش وينفذ الحدث الذي يُحكى في جملة المشهد حرفياً أمام المشاهد كفيلم سينمائي متصل** (مع حركة تمثيلية وحركة كاميرا واضحة وبدون أي نصوص مكتوبة no text, no letters, no numbers).
+4. ⛔ أخطر قاعدة — الفرق بين «قصة» و«فهرس أحداث» (اقراها كويس):
+   النسخ القديمة كانت بتطلع **ملخص أحداث مش قصة**: «راجل وقف قدام الحصن / راقب الكاميرات / دخل / خد الألماس / خرج».
+   ده فهرس، والمتفرج بيسمع تعليق بيوصف حاجة، مش بيعيش حكاية. **ده مرفوض تماماً.**
+
+   ✅ القصة الكاملة لازم يكون فيها الأركان الأربعة:
+   - **بداية (مشهد 1-3):** بطل محدد بالاسم والملامح في موقف محدد. المتفرج يفهم في 10 ثواني: مين البطل، عايز إيه، وإيه اللي بيمنعه.
+   - **وسط (مشهد 4-9):** الخطة بتتحرك خطوة خطوة، وبعدها **حاجة تتعقد** — مش كل حاجة تمشي زي ما هي عايزة. لازم لحظة "الغلطة" أو العقبة أو الخطر.
+   - **ذروة (مشهد 10-12):** لحظة القرار/المواجهة/الكشف. أعلى نقطة توتر.
+   - **نهاية (مشهد 13-14):** النتيجة الحقيقية + السؤال اللي يفضل في دماغ المتفرج.
+   وقاعدة إلزامية: **لو شلت أي مشهد من الـ14، القصة تبقى ناقصة.** لو مشهد ينفع يتمسح من غير ما القصة تضر → ده مشهد ملخص ومرفوض.
+   - ممنوع التلخيص: «بعدين حصل كذا» — لأ، احكي المشهد نفسه كإنك واقف فيه.
+
+5. 🎥 الإخراج البصري — الحدث مش وش البطل (أهم تعديل):
+   المشكلة الكبرى في النسخ القديمة: **كل مشهد كان وش البطل في كادر قريب**. المتفرج مش عايز يشوف راجل 14 مرة، عايز يشوف الحكاية بتحصل قصاده.
+   - **تنويع إجباري في حجم اللقطة**: wide establishing / medium action / close on OBJECT / hands detail / over-the-shoulder / POV / low angle / drone / macro insert.
+   - **ممنوع أكتر من مشهدين فيهم وش البطل قريب** في الـ{num_target_scenes} كلهم.
+   - كل مشهد لازم يورّي **الحدث نفسه** مش اللي بيحكي عنه:
+     لو الحكاية «فتحوا الخزنة» → اللقطة **عن الخزنة والتروس وهي بتتحرك**، مش وش الراجل وهو ماسك حاجة.
+     لو الحكاية «المية كانت بتغرق النفق» → اللقطة **عن المية جوه النفق**.
+     لو الحكاية «الكاميرا صورت الرقم» → اللقطة **عن شاشة الكاميرا**.
+   - حط في الكادر التفاصيل اللي بتثبت الحكاية: الأجهزة، الأدوات، الشاشات، اللوحات، الخرايط، الملفات، البيئة الحقيقية للمكان.
+   - البيئة والمكان يتغيروا مع تغيّر الحدث (بره، جوه، نفق، غرفة تحكم) — مش نفس اللوكيشن لكل حاجة.
+   - ممنوع أي نصوص أو حروف أو أرقام في الصورة (no text, no letters, no numbers).
+   - حدد في `movie_visual_bible` وصفاً ثابتاً بالإنجليزية للبطل (`protagonist_anchor_en`) ولبيئة الفيلم (`world_setting_anchor_en`) حتى يبقى البطل ثابت الملامح **لو** ظهر.
 {actor_mode_rule_ar}
 5. تحديد مؤثر فولي صوتي حرفي مختلف لكل لقطة بدون تكرار: (door_padlock, footsteps_stone, page_turn, clock_ticking, electric_spark, stone_slide, police_siren, mechanical_gears, thunder_crack, portal_slam, glass_shatter, heartbeat_pounding, rock_collapse, wind_storm).
 
@@ -1269,21 +1411,28 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     "protagonist_anchor_en": "38-year-old Egyptian protagonist with expressive realistic facial features",
     "world_setting_anchor_en": "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors"
   }},
+  "story_core": {{
+    "protagonist": "اسم البطل + عمره + شكل واحد ثابت له",
+    "want": "عايز إيه بالظبط",
+    "obstacle": "إيه اللي واقف في طريقه",
+    "turn": "اللحظة اللي الحكاية اتقلبت فيها",
+    "ending": "الحكاية انتهت بإيه"
+  }},
   "scenes": [
-    {{"shot_number": 1, "shot_type": "shock_cold_open_closeup", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous IMAX 70mm dramatic close-up push-in shot of the protagonist's stunned face holding the glowing central mystery evidence right in front of the camera..."}},
-    {{"shot_number": 2, "shot_type": "medium_tracking", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "footsteps_stone", "visual_prompt": "Continuous 35mm movie tracking shot of the same investigator stepping inside and shining a flashlight on..."}},
-    {{"shot_number": 3, "shot_type": "closeup_action", "character_name": "الراوي", "voice_role": "{'female_lead' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "page_turn", "visual_prompt": "Continuous 35mm movie close-up shot of the same investigator's hands opening..."}},
-    {{"shot_number": 4, "shot_type": "over_the_shoulder", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "clock_ticking", "visual_prompt": "Continuous 35mm movie over-the-shoulder shot of the same investigator examining..."}},
-    {{"shot_number": 5, "shot_type": "low_angle_discovery", "character_name": "الراوي", "voice_role": "{'hero' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "mechanical_gears", "visual_prompt": "Continuous 35mm movie low-angle shot of the same investigator uncovering..."}},
-    {{"shot_number": 6, "shot_type": "wide_revelation", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "electric_spark", "visual_prompt": "Continuous 35mm movie wide shot of the same investigator reacting in shock as..."}},
-    {{"shot_number": 7, "shot_type": "closeup_evidence", "character_name": "الراوي", "voice_role": "{'entity' if is_multi_actor else 'narrator'}", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "Continuous 35mm movie 85mm close-up shot of the physical evidence held by the same investigator..."}},
-    {{"shot_number": 8, "shot_type": "dolly_push_in", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "police_siren", "visual_prompt": "Continuous 35mm movie dolly push-in shot of the same investigator discovering the hidden mechanism..."}},
-    {{"shot_number": 9, "shot_type": "extreme_closeup_detail", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "glass_shatter", "visual_prompt": "Continuous 35mm movie macro close-up shot of the crucial detail on the evidence..."}},
-    {{"shot_number": 10, "shot_type": "cinematic_two_shot", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "Continuous 35mm movie dramatic shot of the false lead collapsing..."}},
-    {{"shot_number": 11, "shot_type": "action_climax", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "thunder_crack", "visual_prompt": "Continuous 35mm movie intense dramatic shot of the decisive turning point..."}},
-    {{"shot_number": 12, "shot_type": "over_shoulder_reveal", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_storm", "visual_prompt": "Continuous 35mm movie over-the-shoulder reveal of the true culprit or secret..."}},
-    {{"shot_number": 13, "shot_type": "moody_aftermath", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "Continuous 35mm movie shot of the final truth revealed in front of the investigator..."}},
-    {{"shot_number": 14, "shot_type": "closeup_final_relic", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_pounding", "visual_prompt": "Continuous 35mm movie final shot of the investigator looking at the decisive clue under warm rim lighting"}}
+    {{"shot_number": 1, "beat": "opening", "shot_type": "wide_establishing", "camera": "drone_wide_or_dolly_in", "subject": "المكان/الحدث اللي بيفتح الحكاية (مش وش البطل)", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "wind_storm", "visual_prompt": "English: wide establishing shot of [the real location and what is happening there], [specific physical details], [camera move], cinematic 35mm lighting, no faces, no text"}},
+    {{"shot_number": 2, "beat": "setup", "shot_type": "medium_action", "camera": "tracking_follow", "subject": "البطل بيعمل الحاجة الأولى", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "footsteps_stone", "visual_prompt": "English: tracking shot of the protagonist [doing the specific action from the dialogue], environment [location], motion, no text"}},
+    {{"shot_number": 3, "beat": "setup", "shot_type": "close_on_object", "camera": "slow_push_in", "subject": "شيء مادي مهم للحكاية (جهاز/خريطة/وثيقة/باب)", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "page_turn", "visual_prompt": "English: close shot of [the specific object/tool from the dialogue] with [texture details], hands only if needed, no faces, no text"}},
+    {{"shot_number": 4, "beat": "plan", "shot_type": "low_angle_action", "camera": "handheld_low_angle", "subject": "خطوة من الخطة بتتنفذ", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "electric_spark", "visual_prompt": "English: low-angle shot of [the plan step actually happening], [equipment/setting], dynamic motion, no text"}},
+    {{"shot_number": 5, "beat": "plan", "shot_type": "macro_detail", "camera": "macro", "subject": "تفصيلة صغيرة بتقلب الموازين", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "mechanical_gears", "visual_prompt": "English: extreme macro shot of [small decisive detail], shallow depth of field, no text"}},
+    {{"shot_number": 6, "beat": "plan", "shot_type": "pov_shot", "camera": "pov", "subject": "اللي البطل شايفه بعينه", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "stone_slide", "visual_prompt": "English: POV shot of what the protagonist sees — [the view/scene], no faces, no text"}},
+    {{"shot_number": 7, "beat": "complication", "shot_type": "over_the_shoulder", "camera": "ots_tracking", "subject": "أول عقبة بتظهر", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "clock_ticking", "visual_prompt": "English: over-the-shoulder shot of [the obstacle appearing], [environment details], rising tension, no text"}},
+    {{"shot_number": 8, "beat": "complication", "shot_type": "hands_detail", "camera": "close_hands", "subject": "إيد بتعمل حاجة حرجة", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "door_padlock", "visual_prompt": "English: tight shot of hands [performing the critical action], [object details], tension, no faces, no text"}},
+    {{"shot_number": 9, "beat": "escalation", "shot_type": "wide_action", "camera": "crane_or_drone", "subject": "الخطر بيكبر", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "rock_collapse", "visual_prompt": "English: wide dramatic shot of [the danger escalating across the location], scale and motion, no text"}},
+    {{"shot_number": 10, "beat": "climax", "shot_type": "moment_of_truth", "camera": "fast_push_in", "subject": "لحظة الحقيقة/الكشف", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "glass_shatter", "visual_prompt": "English: dramatic shot of the decisive moment — [the reveal happening physically in frame], no text"}},
+    {{"shot_number": 11, "beat": "climax", "shot_type": "aftermath_action", "camera": "slow_dolly", "subject": "نتيجة الذروة", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "police_siren", "visual_prompt": "English: aftermath shot of [the consequence in the physical world], moody lighting, no text"}},
+    {{"shot_number": 12, "beat": "resolution", "shot_type": "evidence_insert", "camera": "insert_macro", "subject": "الدليل المادي اللي فضل", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "page_turn", "visual_prompt": "English: insert shot of [the surviving physical evidence/object], forensic realism, no text"}},
+    {{"shot_number": 13, "beat": "ending", "shot_type": "wide_epilogue", "camera": "wide_static_or_slow_pan", "subject": "المكان بعد ما كل حاجة خلصت", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "heartbeat_pounding", "visual_prompt": "English: wide epilogue shot of [the place now, after everything], quiet and haunting, no text"}},
+    {{"shot_number": 14, "beat": "question", "shot_type": "symbolic_final", "camera": "slow_pull_out", "subject": "الرمز اللي يخلي المتفرج يفكر", "character_name": "الراوي", "voice_role": "narrator", "dialogue": "...", "foley_sfx": "portal_slam", "visual_prompt": "English: final symbolic shot of [the lingering object/place that carries the question], cinematic pull-out, no text"}}
   ]
 }}"""
     else:
@@ -1292,7 +1441,7 @@ Niche & Theme: {c_theme}
 Tone & Style: {c_style}
 {inspiration_guidance(channel_info)}
 {packaging_mandate_str}
-Exclusive Topic to Write Today: {assigned_unique_topic}
+Exclusive Topic to Write Today: {assigned_unique_topic}{variety_directive_en}
 
 Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, 6-8 words per scene):
 1. Gripping True-to-Life Storytelling: Build the script on concrete facts, specific names, dates, a baffling physical clue, a false lead, and a jaw-dropping reveal. Zero generic filler.

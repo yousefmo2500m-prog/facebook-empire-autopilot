@@ -54,6 +54,55 @@ def _strip_forbidden_series_badges(title_text: str, is_serialized_drama: bool = 
     return cleaned
 
 
+
+TITLE_CLICHE_PATTERNS = [
+    r"لقينا\s+الملف", r"الملف\s+رقم", r"لقينا\s+السر", r"أخيراً\s+لقينا",
+    r"الصندوق\s+ده", r"اللي\s+حيرهم", r"سر\s+مخفي\s+دلوقتي",
+]
+
+
+GENERIC_TITLE_WORDS = {
+    "ملف", "ملفات", "سري", "سرية", "جديد", "جديدة", "لغز", "اللغز", "اكتشاف",
+    "مفقود", "المفقود", "الصندوق", "صندوق", "حقيقة", "الحقيقة", "سر", "السر",
+    "أخيراً", "محدش", "عارف", "اللي", "حيرهم", "ده", "دي", "جوه", "كان",
+}
+
+
+def _is_cliche_title(t: str) -> bool:
+    return any(re.search(p, str(t or "")) for p in TITLE_CLICHE_PATTERNS)
+
+
+def enforce_unique_title(title: str, topic_seed: str, lang: str = "ar") -> str:
+    """لو العنوان وقع في قالب مكرر، ابنِ عنوان من الكلمات المميزة في بذرة الموضوع."""
+    t = str(title or "").strip()
+    if not _is_cliche_title(t):
+        return t
+    seed = _strip_forbidden_series_badges(topic_seed or "")
+    seed = re.sub(r"[«»\"'،,:؛.!؟?\-\(\)\[\]]+", " ", seed)
+    # خد الكلمات اللي بتميّز القصة فعلاً (أسماء الأماكن/الأشخاص/الأرقام)
+    words = [w for w in re.split(r"\s+", seed) if w and w not in GENERIC_TITLE_WORDS and len(w) >= 3]
+    if len(words) < 3:
+        return t
+    core = " ".join(words[:8]).strip(" .،")
+    if len(core) > 58:
+        core = core[:56].rsplit(" ", 1)[0]
+    return core + ("؟" if lang == "ar" else "?")
+
+
+
+def strip_random_ids(title: str) -> str:
+    """يشيل الأرقام العشوائية الزيادة (زي 34_28755) اللي بتطلع في العنوان وتبان غلط."""
+    t = str(title or "")
+    # 34_28755 / 27-28533 / رقم_12345
+    t = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", t)
+    # أرقام طويلة لوحدها (أكتر من 4 خانات) مفيهاش معنى للجمهور
+    t = re.sub(r"\b\d{5,}\b", "", t)
+    t = re.sub(r"\s{2,}", " ", t)
+    t = re.sub(r"\s+([،,.!؟?])", r"\1", t)
+    t = t.strip(" _-،.")
+    # لو العنوان بقى قصير جداً بعد الحذف، رجّع الأصلي بدون أرقام طويلة بس
+    return t if len(t) >= 20 else str(title or "").strip()
+
 def _extract_fallback_3words(title_text: str, topic_seed: str, lang: str = "ar") -> str:
     """استخراج 3 كلمات صدمة قوية تلقائياً مرتبطة حصرياً بموضوع الحلقة (بدون أي جملة ثابتة مكررة)."""
     src = _strip_forbidden_series_badges(title_text or topic_seed)
@@ -287,7 +336,7 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
         raw_t = str(v.get("final_title") or v.get("title") or "").strip()
         if not raw_t or raw_t == "..." or len(raw_t) < 8:
             raw_t = topic_seed
-        v["final_title"] = _strip_forbidden_series_badges(raw_t, is_serialized_drama)
+        v["final_title"] = strip_random_ids(_strip_forbidden_series_badges(raw_t, is_serialized_drama))
 
         raw_3w = str(
             v.get("thumb_text_3words")
@@ -345,7 +394,21 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
             win_obj = v
             break
 
-    res["winner_title"] = _strip_forbidden_series_badges(win_obj.get("final_title", topic_seed[:75]), is_serialized_drama)
+    _raw_title = _strip_forbidden_series_badges(win_obj.get("final_title", topic_seed[:75]), is_serialized_drama)
+    if _is_cliche_title(_raw_title):
+        # جرّب باقي الفاريانتس — غالباً واحد منهم بعيد عن القالب
+        _alt = ""
+        for v in res.get("variants", []):
+            if str(v.get("id", "")).upper() == str(win_id).upper():
+                continue
+            cand = _strip_forbidden_series_badges(v.get("final_title", ""), is_serialized_drama)
+            if cand and not _is_cliche_title(cand) and len(cand) >= 25:
+                _alt = cand
+                break
+        res["winner_title"] = _alt or enforce_unique_title(_raw_title, topic_seed, lang=lang)
+        print(f"   [Packaging] 🔄 عنوان قالب مكرر — اتغيّر لـ: «{res['winner_title']}»")
+    else:
+        res["winner_title"] = _raw_title
     res["winner_thumb_3words"] = win_obj.get("thumb_text_3words", _extract_fallback_3words(res["winner_title"], topic_seed, lang=lang))
     res["winner_thumb_prompt"] = win_obj.get("thumb_visual_prompt", "")
     if not res.get("first_scene_visual_prompt_en"):
