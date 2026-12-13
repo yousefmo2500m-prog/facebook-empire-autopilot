@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797165677,
+      "ts": 1797167471,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -296,11 +296,11 @@
     },
     "fb_ch5_cosmic_code": {
       "channel_id": "fb_ch5_cosmic_code",
-      "ts": 1797164639,
+      "ts": 1797167945,
       "fixes": [],
       "hook_before": {
-        "total": 56.5,
-        "specificity": 50,
+        "total": 49.0,
+        "specificity": 25,
         "stakes": 70,
         "curiosity": 45,
         "brevity": 100,
@@ -308,22 +308,22 @@
         "words": 9
       },
       "hook_after": {
-        "total": 56.5,
-        "specificity": 50,
+        "total": 49.0,
+        "specificity": 25,
         "stakes": 70,
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
         "words": 9
       },
-      "proof_density": 0.07,
+      "proof_density": 0.16,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 122,
-        "avg_words": 13.0,
-        "long": 23,
+        "sentences": 43,
+        "avg_words": 31.0,
+        "long": 25,
         "banned": []
       },
       "gates": {

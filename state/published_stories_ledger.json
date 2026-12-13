@@ -2664,8 +2664,68 @@
       ],
       "motif": "مخابرات",
       "lang": "ar",
-      "fingerprint": "e4b4e1d31fda4048",
-      "created_at": "2026-12-13T12:51:48Z"
+      "fingerprint": "58dcff212c111687",
+      "created_at": "2026-12-13T11:47:55Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_147_62833",
+      "title": "الملف السري 1939 يكشف سر سرقة القطرية الكبيرة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "1939",
+        "يكشف",
+        "سرقه",
+        "القطريه",
+        "الكبيره",
+        "تحقيق"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "9688f9aeb9061c11",
+      "created_at": "2026-12-13T11:54:06Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_144_67570",
+      "title": "مهمة سرية ولازم أقبلها – المفتاح اللي غير حياتي!",
+      "core_entities": [
+        "مهمه",
+        "سريه",
+        "ولازم",
+        "اقبلها",
+        "المفتاح",
+        "اللي",
+        "حياتي",
+        "مهمه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4c6ae5d20e4aea0e",
+      "created_at": "2026-12-13T13:13:00Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_146_67914",
+      "title": "مهمة مرفوضة؟ بطلنا يفتح السر اللي بيشعل الذكاء الاصطناعي",
+      "core_entities": [
+        "مهمه",
+        "مرفوضه؟",
+        "بطلنا",
+        "يفتح",
+        "السر",
+        "اللي",
+        "بيشعل",
+        "الذكاء"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "e1ad8e943914a2e6",
+      "created_at": "2026-12-13T13:18:54Z"
     }
   ],
   "per_channel_counts": {
@@ -2674,8 +2734,7 @@
     "ch3_zakirat_alard": 19,
     "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 10,
-    "ch4_malafat_serriya": 29,
-    "ch5_shifrat_alkawn": 15,
-    "ch11_classified_files_en": 4
+    "ch4_malafat_serriya": 27,
+    "ch5_shifrat_alkawn": 17
   }
 }
