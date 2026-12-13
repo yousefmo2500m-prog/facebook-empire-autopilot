@@ -42,16 +42,6 @@ jobs:
       - name: 🔑 HF / ZeroGPU capacity report (يعمل في كل تشغيل)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
           HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
         run: |
           python -u hf_fabric.py --probe || true
@@ -192,16 +182,6 @@ jobs:
       - name: 🔑 HF / ZeroGPU preflight (حصة حقيقية لا تخمين)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
           HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
         run: |
           python -u hf_fabric.py --probe || true
@@ -261,16 +241,6 @@ jobs:
           FISH_KEY_9: ${{ secrets.FISH_KEY_9 }}
           FISH_KEY_10: ${{ secrets.FISH_KEY_10 }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_1: ${{ secrets.HF_TOKEN_1 }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          HF_TOKEN_6: ${{ secrets.HF_TOKEN_6 }}
-          HF_TOKEN_7: ${{ secrets.HF_TOKEN_7 }}
-          HF_TOKEN_8: ${{ secrets.HF_TOKEN_8 }}
-          HF_TOKEN_9: ${{ secrets.HF_TOKEN_9 }}
-          HF_TOKEN_10: ${{ secrets.HF_TOKEN_10 }}
           HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
           KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
           KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
