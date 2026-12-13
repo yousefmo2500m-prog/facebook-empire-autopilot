@@ -3,34 +3,34 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797181939,
+      "ts": 1797184236,
       "fixes": [],
       "hook_before": {
-        "total": 56.2,
+        "total": 18.8,
         "specificity": 25,
-        "stakes": 70,
-        "curiosity": 100,
+        "stakes": 0,
+        "curiosity": 0,
         "brevity": 75,
         "address": 0,
         "words": 11
       },
       "hook_after": {
-        "total": 56.2,
+        "total": 18.8,
         "specificity": 25,
-        "stakes": 70,
-        "curiosity": 100,
+        "stakes": 0,
+        "curiosity": 0,
         "brevity": 75,
         "address": 0,
         "words": 11
       },
-      "proof_density": 0.02,
+      "proof_density": 0.0,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 75,
-        "avg_words": 20.3,
-        "long": 24,
+        "sentences": 48,
+        "avg_words": 28.8,
+        "long": 36,
         "banned": []
       },
       "gates": {
@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797184499,
+      "ts": 1797183102,
       "fixes": [
         "removed_banned_filler"
       ],
