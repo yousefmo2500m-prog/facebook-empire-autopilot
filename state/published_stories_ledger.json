@@ -2764,28 +2764,168 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "1301d1b56e0036eb",
-      "created_at": "2026-12-13T16:17:36Z"
+      "fingerprint": "33711d2b242302b2",
+      "created_at": "2026-12-13T15:58:29Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_d061cd256c",
-      "title": "يا لهوي! إيه السر ورا ياقوت تاج مالى 1324؟",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_150_78614",
+      "title": "الزعيم الصيني يتحد مع خصمه المصري لإنقاذ أبعاد موازية!",
       "core_entities": [
-        "لهوي",
-        "السر",
-        "ياقوت",
-        "مالي",
-        "1324؟",
-        "سرقه",
-        "التاج",
-        "المفقود"
+        "الزعيم",
+        "الصيني",
+        "يتحد",
+        "خصمه",
+        "المصري",
+        "لانقاذ",
+        "ابعاد",
+        "موازيه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "e571352be5c69d9b",
-      "created_at": "2026-12-13T16:27:17Z"
+      "fingerprint": "7141f53fd51ed873",
+      "created_at": "2026-12-13T16:17:12Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_152_78710",
+      "title": "إزاي بطلنا يفتح الخزنة ويلاقي سر الأشباح اللي بيكلفه كل مرة أكتر!",
+      "core_entities": [
+        "ازاي",
+        "بطلنا",
+        "يفتح",
+        "الخزنه",
+        "ويلاقي",
+        "الاشباح",
+        "اللي",
+        "بيكلفه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "5587d3bad7116151",
+      "created_at": "2026-12-13T16:18:42Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_154_78814",
+      "title": "السر الصيني ظهر فجأة يخلّي حياتنا تتقلب تماماً!",
+      "core_entities": [
+        "السر",
+        "الصيني",
+        "فجاه",
+        "يخلي",
+        "حياتنا",
+        "تتقلب",
+        "تماما",
+        "قديم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "b6ce3006fce044bf",
+      "created_at": "2026-12-13T16:20:24Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_156_78929",
+      "title": "الوعد القديم بيتحقق! بطل من جزيرة يفتح باب لعالم تاني",
+      "core_entities": [
+        "الوعد",
+        "القديم",
+        "بيتحقق",
+        "جزيره",
+        "يفتح",
+        "لعالم",
+        "تاني",
+        "قديم"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "f531867197f80ae0",
+      "created_at": "2026-12-13T16:22:20Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_platform_4_midnight_train_passenger",
+      "title": "The Midnight Passenger at Platform 4 Who Steps Off the Train Every Night an",
+      "core_entities": [
+        "midnight",
+        "passenger",
+        "platform",
+        "steps",
+        "train",
+        "every",
+        "night",
+        "midnight"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "6f2f43a00835685b",
+      "created_at": "2026-12-13T16:29:52Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "en_covered_mirror_in_sealed_guest_room",
+      "title": "The 40 Year Secret Behind the Black Velvet Mirror",
+      "core_entities": [
+        "year",
+        "secret",
+        "behind",
+        "black",
+        "velvet",
+        "mirror",
+        "mirror",
+        "sealed"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "2b3ee2e5311343db",
+      "created_at": "2026-12-13T16:30:01Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_fbec53b343",
+      "title": "The Cosmonaut who returned from the 1968 secret mission to the Lunar dark s",
+      "core_entities": [
+        "cosmonaut",
+        "returned",
+        "from",
+        "1968",
+        "secret",
+        "mission",
+        "lunar",
+        "dark"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "30f21bbbbc68ae02",
+      "created_at": "2026-12-13T16:30:07Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch9_between_worlds_en_inf_f52c7d8e57",
+      "title": "Golden Thread of Doom: Salma’s Vision Triggers an Ancient Monster!",
+      "core_entities": [
+        "golden",
+        "thread",
+        "doom",
+        "salma",
+        "vision",
+        "triggers",
+        "ancient",
+        "monster"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "707f9a4338e2cf12",
+      "created_at": "2026-12-13T16:30:17Z"
     }
   ],
   "per_channel_counts": {
@@ -2793,10 +2933,10 @@
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 27,
-    "ch2_bayn_alawalim": 20,
+    "ch2_bayn_alawalim": 24,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 4,
+    "ch9_between_worlds_en": 8,
     "ch8_mythic_vault_en": 1
   }
 }
