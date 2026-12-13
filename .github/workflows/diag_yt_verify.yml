@@ -1,0 +1,14 @@
+name: diag youtube verify
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the 4 YouTube channels
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          python -m pip install -q requests
+          python -u verify_youtube.py
