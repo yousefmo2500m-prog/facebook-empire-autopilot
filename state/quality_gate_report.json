@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797122760,
+      "ts": 1797122757,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -415,36 +415,34 @@
     },
     "fb_ch3_lost_epochs": {
       "channel_id": "fb_ch3_lost_epochs",
-      "ts": 1797003765,
-      "fixes": [
-        "removed_banned_filler"
-      ],
+      "ts": 1797123287,
+      "fixes": [],
       "hook_before": {
-        "total": 48.5,
-        "specificity": 45,
-        "stakes": 0,
-        "curiosity": 100,
+        "total": 65.5,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
         "address": 0,
         "words": 10
       },
       "hook_after": {
-        "total": 48.5,
-        "specificity": 45,
-        "stakes": 0,
-        "curiosity": 100,
+        "total": 65.5,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
         "address": 0,
         "words": 10
       },
-      "proof_density": 0.28,
+      "proof_density": 0.17,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 19,
-        "avg_words": 9.7,
-        "long": 0,
+        "sentences": 55,
+        "avg_words": 27.3,
+        "long": 35,
         "banned": []
       },
       "gates": {

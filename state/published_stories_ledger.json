@@ -398,40 +398,40 @@
       "created_at": "2026-12-11T15:42:45Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_23_23033",
-      "title": "كده يا جماعة، كاتب الأساطير يفتح خزنة مفقودة 23_23033!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_23_23009",
+      "title": "الملف السري 23_23009: إيه السر اللي جواه؟ شوفوا الدليل المضيء!",
       "core_entities": [
-        "جماعه،",
-        "كاتب",
-        "الاساطير",
-        "يفتح",
-        "خزنه",
-        "مفقوده",
-        "23_23033",
-        "جديد"
+        "الملف",
+        "السري",
+        "23_23009",
+        "السر",
+        "اللي",
+        "جواه؟",
+        "شوفوا",
+        "الدليل"
       ],
-      "fingerprint": "8787a1323ebd99e7",
-      "created_at": "2026-12-13T00:50:43Z"
+      "fingerprint": "3c525f13153a6a52",
+      "created_at": "2026-12-13T00:50:21Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "en_derinkuyu_18_levels_underground_megacity",
-      "title": "The 18-Level Underground City of Derinkuyu and Why 20,000 People Sealed The",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_25_23258",
+      "title": "ملف سري 25_23258 يفتح باب الأسرار في رحلة الماضي - اكتشفوا الحقيقة دلوقتي!",
       "core_entities": [
-        "level",
-        "underground",
-        "city",
-        "derinkuyu",
-        "people",
-        "sealed",
-        "level",
-        "underground"
+        "25_23258",
+        "يفتح",
+        "الاسرار",
+        "رحله",
+        "الماضي",
+        "اكتشفوا",
+        "الحقيقه",
+        "دلوقتي"
       ],
-      "fingerprint": "5570f9824fd06117",
-      "created_at": "2026-12-13T01:03:03Z"
+      "fingerprint": "75adacc34bb35973",
+      "created_at": "2026-12-13T00:54:29Z"
     }
   ]
 }
