@@ -7,10 +7,16 @@
       "video_file": "ch6_daftar_rawi_reel.mp4"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "video_sha": "829aa0037d14e01009ef",
-      "norm_title": "السر اللي خلى أوروبا تقفل بابها: وثيقة مخبية من سنين!",
-      "video_file": "fb_ch4_classified_files_reel.mp4"
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "68eb0717ad60c42cea75",
+      "norm_title": "مفتاح الجبال اللي بيغيّر حياتك!",
+      "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "d49c8ff724c3db61dbbe",
+      "norm_title": "فتحت الصندوق اللي وعدوني بيه بعد 30 سنة، وحكتلك إزاي الدنيا اتغيرت",
+      "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "updated": 1797168858,
-  "run_id": "49108058478",
+  "updated": 1797168921,
+  "run_id": "49111494276",
   "pair": null,
   "masters": [
     {
@@ -48,7 +48,28 @@
       "mb": 22.1,
       "run_id": "49101917889",
       "artifact": "masters-pair-None-49101917889",
-      "ts": 1797167718
+      "ts": 1797163820
+    },
+    {
+      "path": "output/fb_ch2_between_worlds_reel.mp4",
+      "mb": 19.4,
+      "run_id": "49108058478",
+      "artifact": "masters-pair-None-49108058478",
+      "ts": 1797165703
+    },
+    {
+      "path": "output/fb_ch1_mythic_lore_documentary_16x9.mp4",
+      "mb": 292.6,
+      "run_id": "49111494276",
+      "artifact": "masters-pair-None-49111494276",
+      "ts": 1797168921
+    },
+    {
+      "path": "output/fb_ch1_mythic_lore_reel.mp4",
+      "mb": 27.5,
+      "run_id": "49111494276",
+      "artifact": "masters-pair-None-49111494276",
+      "ts": 1797168921
     }
   ]
 }

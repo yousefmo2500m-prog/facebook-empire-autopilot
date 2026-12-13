@@ -2624,117 +2624,119 @@
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "017dcb5fc87dbc12",
-      "created_at": "2026-12-13T12:43:55Z"
+      "fingerprint": "728cc8e42a42f934",
+      "created_at": "2026-12-13T12:24:38Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_144_65867",
-      "title": "المفتاح ده فتح باب سري في 1918 وغيّر كل اللي فاكرينه عن الجرائم",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_145_66398",
+      "title": "إيه اللي لقيته في الصندوق الغامض جنوب الصحراء!",
       "core_entities": [
-        "المفتاح",
-        "1918",
-        "وغير",
         "اللي",
-        "فاكرينه",
-        "الجرائم",
-        "تحقيق",
-        "وثائقي"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "12ef91f894a6506d",
-      "created_at": "2026-12-13T12:44:41Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_fb_145_66297",
-      "title": "لقيت دليل FBI في العراق وممنوع أتكلم – السر اللي هيفكك التاريخ!",
-      "core_entities": [
-        "لقيت",
-        "دليل",
-        "العراق",
-        "وممنوع",
-        "اتكلم",
-        "السر",
-        "اللي",
-        "هيفكك"
-      ],
-      "motif": "مخابرات",
-      "lang": "ar",
-      "fingerprint": "58dcff212c111687",
-      "created_at": "2026-12-13T11:47:55Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_62833",
-      "title": "الملف السري 1939 يكشف سر سرقة القطرية الكبيرة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "1939",
-        "يكشف",
-        "سرقه",
-        "القطريه",
-        "الكبيره",
-        "تحقيق"
+        "لقيته",
+        "الصندوق",
+        "الغامض",
+        "جنوب",
+        "الصحراء",
+        "رحله",
+        "استكشاف"
       ],
       "motif": "كشف_اثري",
       "lang": "ar",
-      "fingerprint": "9688f9aeb9061c11",
-      "created_at": "2026-12-13T11:54:06Z"
+      "fingerprint": "9a13d8fe0b2fb792",
+      "created_at": "2026-12-13T12:53:29Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_144_67570",
-      "title": "مهمة سرية ولازم أقبلها – المفتاح اللي غير حياتي!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_147_66438",
+      "title": "قوة سحرية من مخطوطات ضايعة تغير حياة البطل المصري للأبد!",
       "core_entities": [
-        "مهمه",
-        "سريه",
-        "ولازم",
-        "اقبلها",
+        "سحريه",
+        "مخطوطات",
+        "ضايعه",
+        "تغير",
+        "حياه",
+        "البطل",
+        "المصري",
+        "للابد"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "679c3c23714647b0",
+      "created_at": "2026-12-13T12:54:11Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_149_66491",
+      "title": "أول مرة شاف المفتاح اللي حطّه في كفّيه، وده غير كل حاجة",
+      "core_entities": [
         "المفتاح",
         "اللي",
-        "حياتي",
-        "مهمه"
+        "كفيه،",
+        "حاجه",
+        "بيكتشف",
+        "حياته",
+        "كلها",
+        "كانت"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "4c6ae5d20e4aea0e",
-      "created_at": "2026-12-13T13:13:00Z"
+      "fingerprint": "b53ff04528161ee4",
+      "created_at": "2026-12-13T12:55:05Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_146_67914",
-      "title": "مهمة مرفوضة؟ بطلنا يفتح السر اللي بيشعل الذكاء الاصطناعي",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_149_66902",
+      "title": "فتحت الصندوق اللي وعدوني بيه بعد 30 سنة، وقلت الحياة دي مش زي اللي قبلها",
       "core_entities": [
-        "مهمه",
-        "مرفوضه؟",
-        "بطلنا",
-        "يفتح",
-        "السر",
+        "فتحت",
+        "الصندوق",
         "اللي",
-        "بيشعل",
-        "الذكاء"
+        "وعدوني",
+        "سنه،",
+        "وقلت",
+        "الحياه",
+        "اللي"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "a0c61e473ea6ce6d",
+      "created_at": "2026-12-13T13:01:58Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "en_gilgamesh_dilmun_trench_secret",
+      "title": "The Lost Expedition to Dilmun and the Ancient Artifact Pulled from the Sea ",
+      "core_entities": [
+        "lost",
+        "expedition",
+        "dilmun",
+        "ancient",
+        "artifact",
+        "pulled",
+        "from",
+        "lost"
       ],
       "motif": "",
-      "lang": "ar",
-      "fingerprint": "e1ad8e943914a2e6",
-      "created_at": "2026-12-13T13:18:54Z"
+      "lang": "en",
+      "fingerprint": "c6979c4ef830d044",
+      "created_at": "2026-12-13T13:29:13Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 10,
-    "ch7_aldalil_alakhir": 19,
-    "ch3_zakirat_alard": 19,
-    "ch1_serdab_alasateer": 20,
-    "ch2_bayn_alawalim": 10,
+    "ch6_daftar_rawi": 15,
+    "ch7_aldalil_alakhir": 16,
+    "ch3_zakirat_alard": 24,
+    "ch1_serdab_alasateer": 24,
+    "ch2_bayn_alawalim": 12,
     "ch4_malafat_serriya": 27,
-    "ch5_shifrat_alkawn": 17
+    "ch5_shifrat_alkawn": 15,
+    "ch9_between_worlds_en": 4,
+    "ch8_mythic_vault_en": 1
   }
 }
