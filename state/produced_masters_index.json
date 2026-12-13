@@ -1,5 +1,5 @@
 {
-  "updated": 1797167423,
+  "updated": 1797167443,
   "run_id": "49108058478",
   "pair": null,
   "masters": [
@@ -51,11 +51,11 @@
       "ts": 1797163820
     },
     {
-      "path": "output/fb_ch2_between_worlds_reel.mp4",
-      "mb": 19.4,
+      "path": "output/fb_ch3_lost_epochs_reel.mp4",
+      "mb": 21.0,
       "run_id": "49108058478",
       "artifact": "masters-pair-None-49108058478",
-      "ts": 1797165703
+      "ts": 1797167443
     }
   ]
 }

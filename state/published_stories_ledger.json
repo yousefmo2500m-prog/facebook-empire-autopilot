@@ -2728,130 +2728,90 @@
       "created_at": "2026-12-13T11:54:06Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_65848",
-      "title": "إيه السر اللي خلى ملفات 1939 تنقلب فوق تحت في الشرق الأوسط!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_144_65895",
+      "title": "مفتاح 1918 اللي غير التاريخ كله في الشرق الأوسط",
       "core_entities": [
-        "السر",
+        "مفتاح",
+        "1918",
         "اللي",
-        "ملفات",
-        "1939",
-        "تنقلب",
+        "التاريخ",
         "الشرق",
         "الاوسط",
-        "تحقيق"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "9859dc84b0ebce16",
-      "created_at": "2026-12-13T12:44:17Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_149_65887",
-      "title": "السر اللي خلى أوروبا تقفل بابها: وثيقة مخبية من سنين!",
-      "core_entities": [
-        "السر",
-        "اللي",
-        "اوروبا",
-        "تقفل",
-        "بابها",
-        "وثيقه",
-        "مخبيه",
-        "سنين"
+        "تحقيق",
+        "اسرار"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "50c7504ccf453e77",
-      "created_at": "2026-12-13T12:44:56Z"
+      "fingerprint": "870a904cbafa12ad",
+      "created_at": "2026-12-13T12:45:10Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "en_flannan_isles_three_vanished_keepers",
-      "title": "The Three Lighthouse Keepers of Flannan Isles Who Vanished as Every Clock S",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_146_65943",
+      "title": "الوثيقة المخفية في بريطانيا اتفتحت فجأة.. إيه السر اللي وراها؟",
       "core_entities": [
-        "three",
-        "lighthouse",
-        "keepers",
-        "flannan",
-        "isles",
-        "vanished",
-        "every",
-        "clock"
+        "الوثيقه",
+        "المخفيه",
+        "بريطانيا",
+        "اتفتحت",
+        "فجاه",
+        "السر",
+        "اللي",
+        "وراها؟"
       ],
       "motif": "",
-      "lang": "en",
-      "fingerprint": "ef4ba486d8863b11",
-      "created_at": "2026-12-13T12:50:54Z"
+      "lang": "ar",
+      "fingerprint": "f6a1f30c62fdfcde",
+      "created_at": "2026-12-13T12:45:53Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "en_dead_sea_copper_scroll_64_treasures",
-      "title": "The Dead Sea Copper Scroll That Mapped 64 Hidden Ancient Treasures",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_148_65993",
+      "title": "إحنا لقينا دليل سري في الصين يفتح باب الحضارات المفقودة!",
       "core_entities": [
-        "dead",
-        "copper",
-        "scroll",
-        "that",
-        "mapped",
-        "hidden",
-        "ancient",
-        "treasures"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "096a9fc945ba1b25",
-      "created_at": "2026-12-13T12:50:59Z"
-    },
-    {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_59c70fcd7a",
-      "title": "Case File 1954: The 'Cairo Cipher' Trial – The 1954 forensic audit of the E",
-      "core_entities": [
-        "case",
-        "file",
-        "1954",
-        "cairo",
-        "cipher",
-        "trial",
-        "1954",
-        "forensic"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "1d122ca96bfb5e68",
-      "created_at": "2026-12-13T12:51:14Z"
-    },
-    {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_fb_151_66301",
-      "title": "Investigation of ملفات رسمية in الشرق الأوسط (العراق، الشام، الجزيرة العربي",
-      "core_entities": [
-        "investigation",
-        "ملفات",
-        "رسميه",
-        "الشرق",
-        "الاوسط",
-        "العراق،",
-        "الشام،",
-        "الجزيره"
+        "احنا",
+        "لقينا",
+        "دليل",
+        "الصين",
+        "يفتح",
+        "الحضارات",
+        "المفقوده",
+        "بعثه"
       ],
       "motif": "كشف_اثري",
-      "lang": "en",
-      "fingerprint": "929014796ecc442b",
-      "created_at": "2026-12-13T12:51:49Z"
+      "lang": "ar",
+      "fingerprint": "96016c044610dd8b",
+      "created_at": "2026-12-13T12:46:50Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_148_66443",
+      "title": "يا جماعة شوفوا المفتاح اللي جاب التاريخ من تحت الرمال!",
+      "core_entities": [
+        "جماعه",
+        "شوفوا",
+        "المفتاح",
+        "اللي",
+        "التاريخ",
+        "الرمال",
+        "بعثه",
+        "افريقيا"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "aea47046470744b9",
+      "created_at": "2026-12-13T12:54:15Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 15,
     "ch7_aldalil_alakhir": 16,
-    "ch3_zakirat_alard": 24,
+    "ch3_zakirat_alard": 28,
     "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 10,
     "ch4_malafat_serriya": 29,
