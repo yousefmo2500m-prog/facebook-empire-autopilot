@@ -116,3 +116,45 @@ def _pair_of(channel):
         return int(channel.get('pair_id') or 0)
     except (TypeError, ValueError):
         return 0
+
+
+def learned_dna_for_channel(channel):
+    """يقرأ بصمة الأسلوب الحقيقية اللي اتعلمناها من عينة القناة الملهِمة."""
+    p = Path(__file__).resolve().parent / "state" / "inspiration_style_dna.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    url = reference_for_channel(channel) or ""
+    for k in (str(channel.get("pair_id")), channel.get("slug", ""), url, url.replace("https://www.facebook.com/", "")):
+        if k and k in data:
+            return data[k]
+    return {}
+
+
+def style_brief_for_channel(channel):
+    """يرجّع بصمة الأسلوب كلامياً جاهزاً للحقن في برومبت الكتابة."""
+    dna = learned_dna_for_channel(channel)
+    if not dna:
+        return ""
+    lines = ["\n🎯 بصمة أسلوب القناة الملهِمة (اتعلمناها من محتواها الحقيقي — التزم بيها حرفياً):"]
+    mapping = [
+        ("hook_style", "أول 3 ثواني"),
+        ("pacing", "الإيقاع"),
+        ("tone", "نبرة الصوت"),
+        ("sentence_shape", "شكل الجمل"),
+        ("scene_rhythm", "إيقاع المشاهد"),
+        ("visual_type", "نوع التصوير"),
+        ("ending_style", "طريقة النهاية"),
+        ("title_shape", "شكل العنوان"),
+        ("signature", "البصمة المميزة"),
+    ]
+    for k, label in mapping:
+        if dna.get(k):
+            lines.append(f"- {label}: {dna[k]}")
+    if dna.get("words_per_second"):
+        lines.append(f"- سرعة الكلام: {dna['words_per_second']} كلمة/ثانية")
+    lines.append("⚠️ دي الشكل والإيقاع. القصص والأسماء لازم تكون من عندنا 100%.")
+    return "\n".join(lines)

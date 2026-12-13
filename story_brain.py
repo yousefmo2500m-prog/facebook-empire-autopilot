@@ -227,7 +227,7 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     cnt[slug] = cnt.get(slug, 0) + 1
     _save_story_ledger(ledger)
 
-from inspiration_policy import inspiration_guidance
+from inspiration_policy import inspiration_guidance, style_brief_for_channel
 
 
 
@@ -1361,6 +1361,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 {channel_specific_rules}
 {inspiration_guidance(channel_info)}
 {packaging_mandate_str}{learning_hint}
+{style_brief_for_channel(channel_info)}
 الموضوع الحصري المطلوب كتابته في هذه الحلقة (جديد كلياً): {assigned_unique_topic}{variety_directive_ar}
 ممنوع نهائياً تكرار أو الاقتراب من أي من هذه القصص التي تم نشرها سابقاً في الشبكة: [{forbidden_str}]
 

@@ -109,6 +109,16 @@ def check_script(story: Dict[str, Any], lang: str = "ar") -> Tuple[bool, List[st
     return (len(problems) == 0), problems, stats
 
 
+def trim_words(dialogue: str, max_words: int = 11) -> str:
+    """يقصّ الجملة لعدد كلمات معقول من غير ما يقطع المعنى (بحد أقصى)."""
+    d = str(dialogue or "").strip()
+    ws = d.split()
+    if len(ws) <= max_words:
+        return d
+    cut = " ".join(ws[:max_words]).rstrip(" .،,؛:!?…-")
+    return cut + "."
+
+
 CTA_WORDS = ["اعمل لايك", "اعملوا لايك", "اشترك", "اشتركوا", "سجّل", "سجل",
              "subscribe", "like and", "follow us", "تابعونا", "تابعوا"]
 def _cuta_cta_sentence(dialogue: str):
@@ -130,11 +140,26 @@ def _cuta_cta_sentence(dialogue: str):
     return None
 
 
+FILLER_RE = re.compile(r"(شوفوا\s+الصورة|على\s+الشاشة|في\s+هذا\s+الفيديو|أهلاً\s+بكم|مرحباً\s+بكم|كما\s+نعلم)[،,\s]*")
+
+
 def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
-    """إصلاحات حتمية على السكربت: طلب اللايك + تكرار الوش القريب."""
+    """إصلاحات حتمية على السكربت: اللايك + الوش القريب + الحشو + الأرقام العشوائية."""
     scenes = story.get("scenes") or []
     if not scenes:
         return story
+
+    # ⓪ تنظيف كل جملة: حشو + أرقام عشوائية طويلة
+    for sc_ in scenes:
+        d = str(sc_.get("dialogue", ""))
+        d = FILLER_RE.sub("", d).strip()
+        d = re.sub(r"\b\d{1,3}[_\-]\d{3,6}\b", "", d)     # 30093 / 27-28533
+        d = re.sub(r"\b\d{5,}\b", "", d)                    # أرقام طويلة بلا معنى
+        d = re.sub(r"\s{2,}", " ", d).strip(" .،")
+        if len(d.split()) >= 5:
+            sc_.setdefault("_orig_dialogue", sc_.get("dialogue"))
+            sc_["dialogue"] = d + "."
+    story["scenes"] = scenes
 
     # ① طلب اللايك/الاشتراك: يتشال من أي مشهد قبل الأخير ويندمج في الأخير
     moved = False
@@ -154,6 +179,17 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
         ld = str(last.get("dialogue", "")).rstrip(".؟! ")
         if not any(c in ld for c in CTA_WORDS):
             last["dialogue"] = ld + ".. رأيك إيه؟ اكتبه واشترك."
+
+    # ①ب ضغط حتمي: لو الكلام لسه طويل، قصّر أطول الجمل
+    total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)
+    if total > 145:
+        order = sorted(range(len(scenes)), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
+        for i in order:
+            if total <= 142:
+                break
+            before = _ar_words(scenes[i].get("dialogue", ""))
+            scenes[i]["dialogue"] = trim_words(scenes[i].get("dialogue", ""), 10)
+            total -= before - _ar_words(scenes[i]["dialogue"])
 
     # ② تكرار الوش القريب: أي مشهد زيادة بيتحول للحدث/الشيء
     face_idx = []
