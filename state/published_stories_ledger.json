@@ -2608,164 +2608,84 @@
       "created_at": "2026-12-13T10:44:30Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_142_62304",
-      "title": "إيه القصة؟ مهمة صحراء جنوب أفريقيا لقت خزانة سريّة وFBI حابسين الكلام!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_139_63990",
+      "title": "إيه ده؟ كوكب غامض ومفتاح فضائي بيقلب حياة البطل للأبد!",
       "core_entities": [
-        "القصه؟",
-        "مهمه",
-        "صحراء",
-        "جنوب",
-        "افريقيا",
-        "خزانه",
-        "سريه",
-        "وfbi"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "935d3a7c8044d03e",
-      "created_at": "2026-12-13T11:45:21Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_144_62361",
-      "title": "الملف السري 1918 كشف أسرار الاختفاء في الأمريكتين!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "1918",
-        "اسرار",
-        "الاختفاء",
-        "الامريكتين",
-        "تحقيق",
-        "اختفاءات"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ee2253bdfef7c6ae",
-      "created_at": "2026-12-13T11:46:18Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_146_62406",
-      "title": "الوثيقة السرية اتقفلت غلط على جزيرة نائية.. المفتاح الذهبي بيكشف كل حاجة!",
-      "core_entities": [
-        "الوثيقه",
-        "السريه",
-        "اتقفلت",
-        "جزيره",
-        "نائيه",
-        "المفتاح",
-        "الذهبي",
-        "بيكشف"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ab4a36b90c5e4848",
-      "created_at": "2026-12-13T11:47:01Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_148_62459",
-      "title": "لقيت دليل غامض في الفضاء وممنوع الكلام! FBI لسة مش عارفين",
-      "core_entities": [
-        "لقيت",
-        "دليل",
+        "كوكب",
         "غامض",
-        "الفضاء",
-        "وممنوع",
-        "الكلام",
-        "عارفين",
-        "بعثه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "58dcff212c111687",
-      "created_at": "2026-12-13T11:47:55Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_147_62833",
-      "title": "الملف السري 1939 يكشف سر سرقة القطرية الكبيرة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "1939",
-        "يكشف",
-        "سرقه",
-        "القطريه",
-        "الكبيره",
-        "تحقيق"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "9688f9aeb9061c11",
-      "created_at": "2026-12-13T11:54:06Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_145_64242",
-      "title": "حاجة خرافية في قرية اليابان! الناس بتهزر والكل بيهزر!",
-      "core_entities": [
-        "حاجه",
-        "خرافيه",
-        "قريه",
-        "اليابان",
-        "الناس",
-        "بتهزر",
-        "والكل",
-        "بيهزر"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "2aa262cd5aa358c6",
-      "created_at": "2026-12-13T12:17:32Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_147_64287",
-      "title": "مهمة مستحيلة ما تقدرش تقول لا… سر المخطوطات يغير حياته!",
-      "core_entities": [
-        "مهمه",
-        "مستحيله",
-        "تقدرش",
-        "تقول",
-        "المخطوطات",
-        "يغير",
-        "حياته",
-        "مهمه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "d2288fe404558450",
-      "created_at": "2026-12-13T12:18:18Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_148_64681",
-      "title": "باب في خريطة قديمة بيورينا عالم تاني والرجوع ليه تمن",
-      "core_entities": [
-        "خريطه",
-        "قديمه",
-        "بيورينا",
-        "عالم",
-        "تاني",
-        "والرجوع",
-        "مدخل",
-        "بيوصل"
+        "ومفتاح",
+        "فضائي",
+        "بيقلب",
+        "حياه",
+        "البطل",
+        "للابد"
       ],
       "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "389d0c01a7a839a7",
-      "created_at": "2026-12-13T12:24:53Z"
+      "fingerprint": "5485bf6376e2f63e",
+      "created_at": "2026-12-13T12:13:20Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_141_64080",
+      "title": "الشرير القديم بيتحد معاك علشان يوقف المخلوق المتعدد الأكوان!",
+      "core_entities": [
+        "الشرير",
+        "القديم",
+        "بيتحد",
+        "معاك",
+        "علشان",
+        "يوقف",
+        "المخلوق",
+        "المتعدد"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "93c55b777c177142",
+      "created_at": "2026-12-13T12:14:56Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_143_64219",
+      "title": "البطل يكتشف مفتاح الأسرار الفضائية في صندوق حديدي مشع!",
+      "core_entities": [
+        "البطل",
+        "يكتشف",
+        "مفتاح",
+        "الاسرار",
+        "الفضائيه",
+        "صندوق",
+        "حديدي",
+        "بيكتشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7c913cdb33c051f7",
+      "created_at": "2026-12-13T12:17:11Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_143_64613",
+      "title": "الظاهرة الغريبة في قرية صغيرة تقلب أوروبا – إيه السرّ اللي وراها؟",
+      "core_entities": [
+        "الظاهره",
+        "الغريبه",
+        "قريه",
+        "صغيره",
+        "تقلب",
+        "اوروبا",
+        "السر",
+        "اللي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7b386e1c62308251",
+      "created_at": "2026-12-13T12:23:43Z"
     }
   ],
   "per_channel_counts": {
@@ -2774,7 +2694,7 @@
     "ch3_zakirat_alard": 24,
     "ch1_serdab_alasateer": 23,
     "ch2_bayn_alawalim": 10,
-    "ch4_malafat_serriya": 27,
-    "ch5_shifrat_alkawn": 15
+    "ch4_malafat_serriya": 22,
+    "ch5_shifrat_alkawn": 19
   }
 }
