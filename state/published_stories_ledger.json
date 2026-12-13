@@ -2608,71 +2608,111 @@
       "created_at": "2026-12-13T10:44:30Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_140_60449",
-      "title": "قوة غريبة في دماغه وسعرها غالي! رحلة الشرق الأوسط للسر الملعون",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_139_61887",
+      "title": "لقيت صندوق سري في بغداد ومفيش حد عارف سرّه ولا يقدر يشرحه!",
       "core_entities": [
-        "غريبه",
-        "دماغه",
-        "وسعرها",
-        "غالي",
-        "رحله",
-        "الشرق",
-        "الاوسط",
-        "للسر"
+        "لقيت",
+        "صندوق",
+        "بغداد",
+        "ومفيش",
+        "عارف",
+        "يقدر",
+        "يشرحه",
+        "بعثه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "611add002c410585",
-      "created_at": "2026-12-13T11:14:25Z"
+      "fingerprint": "6557b99a3d86a6b8",
+      "created_at": "2026-12-13T11:38:23Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_0535155f58",
-      "title": "عمر صحصح في صحراء سيوة ومقابلته لقوة الرمل اللي بتخده!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_141_61975",
+      "title": "إيه السر اللي قلب حفر أوروبا 2007 وخلى كلنا نعيد التفكير!",
       "core_entities": [
-        "صحصح",
-        "صحراء",
-        "سيوه",
-        "ومقابلته",
-        "لقوه",
-        "الرمل",
+        "السر",
         "اللي",
-        "بتخده"
+        "اوروبا",
+        "2007",
+        "وخلي",
+        "كلنا",
+        "نعيد",
+        "التفكير"
       ],
-      "motif": "",
+      "motif": "كشف_اثري",
       "lang": "ar",
-      "fingerprint": "3b08b8ec9f4783ae",
-      "created_at": "2026-12-13T11:16:30Z"
+      "fingerprint": "fa03d543f06da0c9",
+      "created_at": "2026-12-13T11:39:50Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_143_61088",
-      "title": "قوة سحرية في الصين ولازم تدفع تمنها – أسرار بتقلب الدنيا!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_143_62027",
+      "title": "الوثيقة المخفية وفضيحة الحفر في الصين والهند واليابان – سرّ السنين!",
       "core_entities": [
-        "سحريه",
+        "الوثيقه",
+        "المخفيه",
+        "وفضيحه",
+        "الحفر",
         "الصين",
-        "ولازم",
-        "تدفع",
-        "تمنها",
-        "اسرار",
-        "بتقلب",
-        "الدنيا"
+        "والهند",
+        "واليابان",
+        "السنين"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "e743809a4ac704f5",
+      "created_at": "2026-12-13T11:40:41Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_145_62152",
+      "title": "دليل سري من صحراء أفريقيا جنوبية يثبت حضارة منسية – ما حد يصدق!",
+      "core_entities": [
+        "دليل",
+        "صحراء",
+        "افريقيا",
+        "جنوبيه",
+        "يثبت",
+        "حضاره",
+        "منسيه",
+        "يصدق"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "0d74908b05576a71",
-      "created_at": "2026-12-13T11:25:23Z"
+      "fingerprint": "ad31334dbc42ac3f",
+      "created_at": "2026-12-13T11:42:48Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_144_62577",
+      "title": "إزاي اكتشفوا سر مباني أمريكا 1918 غير كل اللي فاكرينه!",
+      "core_entities": [
+        "ازاي",
+        "اكتشفوا",
+        "مباني",
+        "امريكا",
+        "1918",
+        "اللي",
+        "فاكرينه",
+        "تحقيق"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "116460031e36addc",
+      "created_at": "2026-12-13T11:49:51Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 10,
     "ch7_aldalil_alakhir": 16,
-    "ch3_zakirat_alard": 19,
-    "ch1_serdab_alasateer": 23,
+    "ch3_zakirat_alard": 24,
+    "ch1_serdab_alasateer": 20,
     "ch2_bayn_alawalim": 10,
     "ch4_malafat_serriya": 22,
     "ch5_shifrat_alkawn": 15
