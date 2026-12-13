@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797122752,
+      "ts": 1797122760,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -296,115 +296,84 @@
     },
     "fb_ch5_cosmic_code": {
       "channel_id": "fb_ch5_cosmic_code",
-      "ts": 1796965926,
-      "fixes": [
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (43.8 → 60.0)",
-        "proof_line_added",
-        "multi_actor_cast(elder,entity,female_lead,hero,narrator)"
-      ],
+      "ts": 1797125181,
+      "fixes": [],
       "hook_before": {
-        "total": 43.8,
-        "specificity": 25,
-        "stakes": 100,
+        "total": 61.8,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
+        "brevity": 75,
+        "address": 0,
+        "words": 11
+      },
+      "hook_after": {
+        "total": 61.8,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
+        "brevity": 75,
+        "address": 0,
+        "words": 11
+      },
+      "proof_density": 0.11,
+      "voice_roles": [
+        "narrator"
+      ],
+      "lint": {
+        "sentences": 91,
+        "avg_words": 16.1,
+        "long": 19,
+        "banned": []
+      },
+      "gates": {
+        "G1_hook": true,
+        "G2_proof": true,
+        "G3_sentence": true,
+        "G4_cast": true
+      },
+      "pass": true,
+      "needs_facts": false
+    },
+    "fb_ch10_cosmic_code_en": {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "ts": 1797123910,
+      "fixes": [],
+      "hook_before": {
+        "total": 35.2,
+        "specificity": 80,
+        "stakes": 0,
         "curiosity": 0,
         "brevity": 75,
         "address": 0,
         "words": 12
       },
       "hook_after": {
-        "total": 60.0,
-        "specificity": 25,
-        "stakes": 70,
-        "curiosity": 100,
-        "brevity": 100,
-        "address": 0,
-        "words": 7
-      },
-      "proof_density": 0.16,
-      "voice_roles": [
-        "elder",
-        "entity",
-        "female_lead",
-        "hero",
-        "narrator"
-      ],
-      "lint": {
-        "sentences": 28,
-        "avg_words": 11.6,
-        "long": 0,
-        "banned": []
-      },
-      "gates": {
-        "G1_hook": false,
-        "G2_proof": false,
-        "G3_sentence": true,
-        "G4_cast": true
-      },
-      "pass": false,
-      "needs_facts": true
-    },
-    "fb_ch10_cosmic_code_en": {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "ts": 1796966659,
-      "fixes": [
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "scrub_filler_or_split",
-        "hook_rebuilt (60.0 → 72.8)",
-        "proof_line_added",
-        "multi_actor_cast(hero,narrator_en)"
-      ],
-      "hook_before": {
-        "total": 60.0,
-        "specificity": 25,
-        "stakes": 70,
-        "curiosity": 100,
-        "brevity": 100,
-        "address": 0,
-        "words": 10
-      },
-      "hook_after": {
-        "total": 72.8,
+        "total": 35.2,
         "specificity": 80,
-        "stakes": 70,
-        "curiosity": 100,
+        "stakes": 0,
+        "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 11
+        "words": 12
       },
-      "proof_density": 0.3,
+      "proof_density": 0.4,
       "voice_roles": [
-        "hero",
         "narrator_en"
       ],
       "lint": {
-        "sentences": 26,
-        "avg_words": 9.8,
+        "sentences": 15,
+        "avg_words": 8.6,
         "long": 0,
         "banned": []
       },
       "gates": {
-        "G1_hook": false,
-        "G2_proof": false,
+        "G1_hook": true,
+        "G2_proof": true,
         "G3_sentence": true,
         "G4_cast": true
       },
-      "pass": false,
+      "pass": true,
       "needs_facts": false
     },
     "fb_ch3_lost_epochs": {

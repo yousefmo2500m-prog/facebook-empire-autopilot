@@ -398,40 +398,40 @@
       "created_at": "2026-12-11T15:42:45Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_23_23021",
-      "title": "يا جماعة شوفوا المفتاح اللي لاقيه في القفل القديم!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_23_23224",
+      "title": "الملف السري 23_23224 يفتح باب الغموض في شَـفـرَة الـكَـون بلمسة سحرية",
       "core_entities": [
-        "جماعه",
-        "شوفوا",
-        "المفتاح",
-        "اللي",
-        "لاقيه",
-        "القفل",
-        "القديم",
-        "جديد"
+        "الملف",
+        "السري",
+        "23_23224",
+        "يفتح",
+        "الغموض",
+        "شفره",
+        "الكون",
+        "بلمسه"
       ],
-      "fingerprint": "307c372fd3922fa6",
-      "created_at": "2026-12-13T00:50:31Z"
+      "fingerprint": "705610b800e70ff2",
+      "created_at": "2026-12-13T00:53:55Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "en_voynich_manuscript_yale_vault_cipher",
-      "title": "The Unbreakable Voynich Manuscript in Yale's Vault and Plants That Don't Ex",
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "en_wow_signal_72_second_sagittarius_transmission",
+      "title": "The 72-Second Wow! Signal From Sagittarius That Scientists Still Cannot Exp",
       "core_entities": [
-        "unbreakable",
-        "voynich",
-        "manuscript",
-        "yale",
-        "vault",
-        "plants",
+        "second",
+        "signal",
+        "from",
+        "sagittarius",
         "that",
-        "unbreakable"
+        "scientists",
+        "still",
+        "cannot"
       ],
-      "fingerprint": "72ca3311dff303ae",
-      "created_at": "2026-12-13T01:03:00Z"
+      "fingerprint": "dc7857bd0980058b",
+      "created_at": "2026-12-13T01:05:10Z"
     }
   ]
 }
