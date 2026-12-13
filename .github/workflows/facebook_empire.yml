@@ -140,7 +140,6 @@ jobs:
       # 🔒 مهم: 7 أزواج بالتوازي = حرق حصة ZeroGPU المجانية لكل الحسابات فوراً
       # (120 ثانية مطلوبة مقابل رصيد سالب) فيموت الإنتاج. التوازي 2 هو أقصى
       # ما تتحمله الحسابات المجانية، مع بقاء كل زوج يعمل بنفس الجودة.
-      max-parallel: 2
       matrix:
         pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
 
