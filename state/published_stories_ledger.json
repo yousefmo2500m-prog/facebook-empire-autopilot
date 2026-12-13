@@ -398,40 +398,40 @@
       "created_at": "2026-12-11T15:42:45Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_23_23010",
-      "title": "المفتاح الأحمر في الخزنة: سرّ ملف 23_23010 اللي هينهز FBI!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_23_23014",
+      "title": "شوفوا الورقة اللي حطت رقم 23_23014 على جثة اللي لسه ماموتش!",
       "core_entities": [
-        "المفتاح",
-        "الاحمر",
-        "الخزنه",
-        "23_23010",
+        "شوفوا",
+        "الورقه",
         "اللي",
-        "هينهز",
+        "23_23014",
+        "اللي",
+        "ماموتش",
         "جديد",
-        "الدليل"
+        "العوالم"
       ],
-      "fingerprint": "294ad72e637cd99d",
-      "created_at": "2026-12-13T00:50:23Z"
+      "fingerprint": "18dba6f4ca394bab",
+      "created_at": "2026-12-13T00:50:30Z"
     },
     {
-      "channel_id": "fb_ch12_the_final_clue_en",
-      "slug": "ch14_the_final_clue_en",
-      "topic_key": "en_db_cooper_boeing_727_parachute_fbi_case",
-      "title": "The $200K Glowing Clue That Outsmarted the FBI – D.B. Cooper’s Stormy Escape",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_25_23297",
+      "title": "ملف 25_23297 يفتح باب الأسرار في فيلم رعب نفسي مصري!",
       "core_entities": [
-        "200k",
-        "glowing",
-        "clue",
-        "that",
-        "outsmarted",
-        "cooper",
-        "stormy",
-        "escape"
+        "25_23297",
+        "يفتح",
+        "الاسرار",
+        "فيلم",
+        "نفسي",
+        "مصري",
+        "جديد",
+        "العوالم"
       ],
-      "fingerprint": "b5b5bde484b7f97d",
-      "created_at": "2026-12-13T01:02:21Z"
+      "fingerprint": "11fce15aa0317936",
+      "created_at": "2026-12-13T00:55:09Z"
     }
   ]
 }
