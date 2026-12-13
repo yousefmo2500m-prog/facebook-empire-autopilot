@@ -103,10 +103,16 @@
       "video_file": "fb_ch7_between_worlds_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "video_sha": "a9e3e99706ad7971b32b",
-      "norm_title": "السر القديم بيتحقق: بطل بريطاني يكتشف قدرة غريبة وتفتح الخزنة الحمراء!",
-      "video_file": "fb_ch2_between_worlds_reel.mp4"
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "195b7ff85f78f77d2c5b",
+      "norm_title": "المفتاح الأسطوري يغيّر قراره… كل تعديل يكلفه أكتر!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "67487a7251f305c54596",
+      "norm_title": "the lens that erases: andes mystery",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }
