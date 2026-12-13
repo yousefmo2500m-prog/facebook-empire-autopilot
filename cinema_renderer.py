@@ -1192,12 +1192,28 @@ def render_horizontal_documentary(
             vf_s1 = "setpts=1.10*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,format=yuv420p"
             vf_s2 = "setpts=1.10*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,fps=30,format=yuv420p"
             vf_s3 = "setpts=1.10*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,fps=30,format=yuv420p"
+            _multi_ok = True
             for sp, vd, vff in ((sub1, d1, vf_s1), (sub2, d2, vf_s2), (sub3, d3, vf_s3)):
-                subprocess.run([
+                _rr = subprocess.run([
                     FFMPEG_BIN, "-y", "-threads", "2", "-stream_loop", "-1", "-i", str(raw_vp),
-                    "-vf", vff, "-t", f"{vd:.3f}",
+                    "-t", f"{vd:.3f}", "-vf", vff,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(sp)
-                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                ], capture_output=True, text=True)
+                if _rr.returncode != 0 or not sp.exists() or sp.stat().st_size < 10000:
+                    _ee = (_rr.stderr or "").strip().splitlines()
+                    print(f"   [!] زاوية متعددة فشلت ({sp.name}): {_ee[-1] if _ee else 'unknown'}")
+                    _multi_ok = False
+                    break
+            if not _multi_ok:
+                # ارجع للمسار البسيط بدل ما نرمي الزوج
+                subprocess.run([
+                    FFMPEG_BIN, "-y", "-threads", "4", "-stream_loop", "-1", "-i", str(raw_vp),
+                    "-t", f"{sc_dur:.3f}",
+                    "-vf", "setpts=PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(base_clip)
+                ], capture_output=True, text=True)
+                print(f"   [i] مشهد {idx}: مسار بسيط بدل الزوايا المتعددة")
+                continue
             sub_list = work_dir / f"v14_hsub_list_{idx:02d}.txt"
             sub_list.write_text(f"file '{sub1.resolve()}'\nfile '{sub2.resolve()}'\nfile '{sub3.resolve()}'\n", encoding="utf-8")
             subprocess.run([
