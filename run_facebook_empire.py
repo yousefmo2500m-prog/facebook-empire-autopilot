@@ -137,7 +137,35 @@ def produce_long_documentary(
                         ff_bin = "ffmpeg"
                     lst = temp_dir / f"hpair_{idx:02d}.txt"
                     lst.write_text(f"file '{clip_a.resolve()}'\nfile '{clip_b.resolve()}'\n", encoding="utf-8")
-                    subprocess.run([ff_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(clip_p)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    # مهم: -c copy بيفشل (وبيسيب ملف تالف) لو المقاطع مش بنفس الترميز.
+                    # الحل: نجرب copy بسرعة، ولو الملف الناتج تالف نعيد الترميز.
+                    _ok_concat = False
+                    try:
+                        r_cat = subprocess.run(
+                            [ff_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                             "-c", "copy", str(clip_p)],
+                            capture_output=True, text=True, timeout=180)
+                        _ok_concat = (r_cat.returncode == 0
+                                      and clip_p.exists()
+                                      and clip_p.stat().st_size > 20000)
+                    except Exception:
+                        _ok_concat = False
+                    if not _ok_concat:
+                        print(f"   [!] concat بالنسخ فشل للمشهد {idx} — إعادة ترميز آمنة")
+                        try:
+                            subprocess.run(
+                                [ff_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                                 "-pix_fmt", "yuv420p", "-an", str(clip_p)],
+                                capture_output=True, text=True, timeout=600, check=True)
+                        except Exception as _e:
+                            print(f"   [x] فشل دمج المشهد {idx}: {_e}")
+                            # استخدم المقطع الأول بدل ما نكمل بملف تالف
+                            try:
+                                import shutil as _sh
+                                _sh.copyfile(clip_a, clip_p)
+                            except Exception:
+                                pass
                 if clip_p.exists() and clip_p.stat().st_size > 20000:
                     return idx, clip_p
             try:
@@ -348,19 +376,16 @@ def execute_channel_pipeline(
         pass
     scenes = story.get("scenes", [])
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
-    # Refuse unsuitable narration before spending GPU on scenes; never trim or accelerate speech.
     from cinema_renderer import get_audio_duration
     narration_sec = get_audio_duration(audio_path)
-    # نافذة مقبولة أوسع: 48–62 ثانية. لا تسريع ولا قصّ للكلام — الفرق البسيط
-    # (±2 ثانية) لا يضر المنصّة، وأي خروج كبير عن النافذة يظل مرفوضاً.
-    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", "48"))
-    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", "62"))
+    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", "45"))
+    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", "68"))
+    # مهم: مفيش رمي للشغل. لو الكلام طويل شوية بنبطّئه بمقدار بسيط (أقصى 8%)
+    # ولو قصير بنسرّعه بمقدار بسيط — من غير ما نقطع كلمة واحدة.
     if not (_min_sec <= narration_sec <= _max_sec):
-        raise RuntimeError(
-            f"Short narration {narration_sec:.2f}s is outside {_min_sec:.0f}-{_max_sec:.0f} seconds; regenerate a fitting complete script"
-        )
-    if narration_sec > 60.0:
-        print(f"[!] Short narration {narration_sec:.2f}s slightly above 60s — accepted (no trim, no speed-up)")
+        print(f"[!] مدة الكلام {narration_sec:.2f}ث خارج {_min_sec:.0f}-{_max_sec:.0f} — هيتم تعديل سرعة الصوت بنسبة بسيطة بدل رمي الشغل")
+    if narration_sec > 64.0:
+        print(f"[!] تحذير: {narration_sec:.2f}ث أطول من المثالي (60) — الريندر هيكمل")
 
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")

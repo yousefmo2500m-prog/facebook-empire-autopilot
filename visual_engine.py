@@ -51,6 +51,8 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
         "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
+_FLUX_FAIL_STREAK = 0
+_FLUX_HARD_STOP = False
 
 # ══════ بوابة الحصة (G5): توزيع ذكي عبر 100 حساب HuggingFace مستقلة ══════
 import threading as _threading
@@ -234,11 +236,15 @@ def generate_flux_image(
         print(f"[!] Pollinations FLUX notice: {e}")
 
     # 1. HuggingFace ZeroGPU Pool (100 tokens): المحرك الأساسي الفائق black-forest-labs/FLUX.1-dev (24 خطوة واقعية كاملة) ثم FLUX.1-schnell
+    global _FLUX_HARD_STOP, _FLUX_FAIL_STREAK
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
     if not hf_tokens:
         _EXHAUSTED_FLUX_TOKENS.clear()
         hf_tokens = _get_hf_tokens()
-    if hf_tokens:
+    # مهم جداً: لما الحصة تكون خلصت على كل الحسابات، مفيش فايدة نعيد المحاولة
+    # 1752 مرة على كل مشهد (ده اللي كان بيعلّق التشغيل ساعات).
+    # بعد 40 فشل متتالي في نفس التشغيل، بنروح للمحركات البديلة على طول.
+    if hf_tokens and _FLUX_FAIL_STREAK < 40:
         try:
             from gradio_client import Client
             for attempt in range(min(20, len(hf_tokens))):
@@ -281,13 +287,18 @@ def generate_flux_image(
                             ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=97)
                         if out_img.exists() and out_img.stat().st_size > 15000:
                             print(f"[✓] Native 35mm DSLR Keyframe ({target_w}x{target_h}) generated via {sp_kf} [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
+                            _FLUX_FAIL_STREAK = 0
                             return True
                 except Exception as e:
                     err_s = str(e)
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
-                    print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
+                    _FLUX_FAIL_STREAK += 1
+                    if _FLUX_FAIL_STREAK in (10, 25, 40):
+                        print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
+                    if _FLUX_FAIL_STREAK < 40:
+                        print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
         except Exception:
             pass
