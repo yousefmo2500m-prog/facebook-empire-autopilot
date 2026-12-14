@@ -4828,258 +4828,168 @@
       "created_at": "2026-12-14T04:57:26Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_250_43122",
-      "title": "مهمة ممنوعة موكلة لبطل ما يقدرش يرفضها في أوروبا والـ AI بيهددها",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_250_43743",
+      "title": "اتحاد غير متوقع بين البطل وخصمه عشان يوقفوا إشارة الغامضة على الجزيرة!",
       "core_entities": [
-        "مهمه",
-        "ممنوعه",
-        "موكله",
-        "لبطل",
-        "يقدرش",
-        "يرفضها",
-        "اوروبا",
-        "بيهددها"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "3412b4ae052384fc",
-      "created_at": "2026-12-14T10:12:20Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_252_43246",
-      "title": "العدو القديم بيتحد معاكوا عشان يوقفوا الفوضى الفضائية!",
-      "core_entities": [
-        "العدو",
-        "القديم",
-        "بيتحد",
-        "معاكوا",
+        "اتحاد",
+        "متوقع",
+        "البطل",
+        "وخصمه",
         "عشان",
         "يوقفوا",
-        "الفوضي",
-        "الفضائيه"
-      ],
-      "motif": "فضاء",
-      "lang": "ar",
-      "fingerprint": "ab37564c9e620add",
-      "created_at": "2026-12-14T10:14:23Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_254_43336",
-      "title": "بطلنا فايق في سرّ غامض، يلاقي صندوق سحري في أوروبا!",
-      "core_entities": [
-        "بطلنا",
-        "فايق",
-        "غامض،",
-        "يلاقي",
-        "صندوق",
-        "سحري",
-        "اوروبا",
-        "بيصحي"
+        "اشاره",
+        "الغامضه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "dac9070516e19ae2",
-      "created_at": "2026-12-14T10:16:12Z"
+      "fingerprint": "01737b6b336bf6d6",
+      "created_at": "2026-12-14T10:22:36Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_256_43469",
-      "title": "إيه اللي ظهر في البُعد المجهول؟ البطل بيتحول للأبد!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_252_43807",
+      "title": "المفتاح السحري يفتح سر ماضي البطل الصيني بعد اختبار مرعب!",
       "core_entities": [
-        "اللي",
-        "البعد",
-        "المجهول؟",
+        "المفتاح",
+        "السحري",
+        "يفتح",
+        "ماضي",
         "البطل",
-        "بيتحول",
-        "للابد",
-        "رحله",
-        "استكشاف"
+        "الصيني",
+        "اختبار",
+        "مرعب"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "792fe96b06db8458",
-      "created_at": "2026-12-14T10:18:01Z"
+      "fingerprint": "cd9a518203b93d9f",
+      "created_at": "2026-12-14T10:23:40Z"
     },
     {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "slug": "ch12_cosmic_code_en",
-      "topic_key": "en_tabbys_star_megastructure_dimming_anomaly",
-      "title": "The Mysterious Megastructure Blocking 22% of Light From Star KIC 8462852",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_254_43872",
+      "title": "لقيت سر حياتي في الخزنة: رحلة كشف الحقيقة من القاهرة للصحرا!",
       "core_entities": [
-        "mysterious",
-        "megastructure",
-        "blocking",
-        "light",
-        "from",
-        "star",
-        "8462852",
-        "mysterious"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "78b907f77d16e04a",
-      "created_at": "2026-12-14T10:24:25Z"
-    },
-    {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "slug": "ch12_cosmic_code_en",
-      "topic_key": "en_titan_liquid_methane_seas_submarine",
-      "title": "NASA Found This Structure In Titan's Methane Seas",
-      "core_entities": [
-        "nasa",
-        "found",
-        "this",
-        "structure",
-        "titan",
-        "methane",
-        "seas",
-        "what"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "28aab52152665dac",
-      "created_at": "2026-12-14T10:24:37Z"
-    },
-    {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "slug": "ch12_cosmic_code_en",
-      "topic_key": "ch12_cosmic_code_en_inf_fb_261_43961",
-      "title": "The Americas Are Leaking Into Another Dimension (Proof Inside)",
-      "core_entities": [
-        "americas",
-        "leaking",
-        "into",
-        "another",
-        "dimension",
-        "proof",
-        "inside",
-        "investigation"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "ff89631412f277fb",
-      "created_at": "2026-12-14T10:26:12Z"
-    },
-    {
-      "channel_id": "fb_ch10_cosmic_code_en",
-      "slug": "ch12_cosmic_code_en",
-      "topic_key": "ch12_cosmic_code_en_inf_de0fad8081",
-      "title": "TIME‑SHATTERED: The Mariana Trench’s Deadliest Secret!",
-      "core_entities": [
-        "time",
-        "shattered",
-        "mariana",
-        "trench",
-        "deadliest",
-        "secret",
-        "deep",
-        "mariana"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "e01673575dd1e57c",
-      "created_at": "2026-12-14T09:53:01Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_256_44711",
-      "title": "المفتاح الضوئي في الخزنة: سر رقم يخلّف الصدمة!",
-      "core_entities": [
-        "المفتاح",
-        "الضوئي",
+        "لقيت",
+        "حياتي",
         "الخزنه",
-        "يخلف",
-        "الصدمه",
-        "جديد",
-        "العوالم",
-        "الاكتشاف"
+        "رحله",
+        "الحقيقه",
+        "القاهره",
+        "للصحرا",
+        "بيكتشف"
       ],
-      "fingerprint": "44a302af52dac375",
-      "created_at": "2026-12-14T10:38:46Z"
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "1e3a6a04d7cf2c53",
+      "created_at": "2026-12-14T10:24:45Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_258_44847",
-      "title": "اكتشاف إن الرقم هو تاريخ ميلاد شخص لم يولد بعد؟",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_256_43957",
+      "title": "قوة البطل في الفضاء: الأحلام بتظهر والسعر غالي!",
       "core_entities": [
+        "البطل",
+        "الفضاء",
+        "الاحلام",
+        "بتظهر",
+        "والسعر",
+        "غالي",
         "اكتشاف",
-        "الرقم",
-        "تاريخ",
-        "ميلاد",
-        "يولد",
-        "بعد؟",
-        "جديد",
-        "العوالم"
+        "قدره"
       ],
-      "fingerprint": "b5e2d018a6d181fd",
-      "created_at": "2026-12-14T10:41:04Z"
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d09b8346f7539952",
+      "created_at": "2026-12-14T10:26:10Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_260_45006",
-      "title": "مفتاح الغامض يطلع من القفل؟",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
+      "title": "$3M Penthouse Mystery: Secret Surveillance Room Found Behind the Wall!",
       "core_entities": [
-        "مفتاح",
-        "الغامض",
-        "يطلع",
-        "القفل؟",
-        "جديد",
-        "العوالم",
-        "الاكتشاف",
-        "المفقود"
+        "penthouse",
+        "mystery",
+        "secret",
+        "surveillance",
+        "room",
+        "found",
+        "behind",
+        "wall"
       ],
-      "fingerprint": "81c6f99b1c86bdb4",
-      "created_at": "2026-12-14T10:43:38Z"
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "f513dfbc39e9c70f",
+      "created_at": "2026-12-14T10:34:24Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_262_45129",
-      "title": "مفاجأة! المفتاح الأحمر اللي حير العالمين في ملف",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_biometric_safe_opened_only_for_the_nurses_daughter",
+      "title": "The Tycoon’s Safe Rejects Every Heir—Except the Quiet Girl!",
       "core_entities": [
-        "مفاجاه",
-        "المفتاح",
-        "الاحمر",
-        "اللي",
-        "العالمين",
-        "جديد",
-        "العوالم",
-        "الاكتشاف"
+        "tycoon",
+        "safe",
+        "rejects",
+        "every",
+        "heir",
+        "except",
+        "quiet",
+        "girl"
       ],
-      "fingerprint": "6270d25eec6e394d",
-      "created_at": "2026-12-14T10:45:44Z"
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "59f141eb2b3dbe8d",
+      "created_at": "2026-12-14T10:34:35Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_261_45983",
-      "title": "مفتاح يشتعل! وشوفوا اللي جواه!",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_fb_256_44536",
+      "title": "A باب/مدخل بيوصل لعالم تاني والرجوع منه ليه تمن (اختيار صعب) set in الشرق ا",
       "core_entities": [
-        "مفتاح",
-        "يشتعل",
-        "وشوفوا",
-        "اللي",
-        "جواه",
-        "جديد",
-        "العوالم",
-        "الاكتشاف"
+        "مدخل",
+        "بيوصل",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "اختيار",
+        "الشرق",
+        "مدخل"
       ],
-      "fingerprint": "a961ce4eb14f8c09",
-      "created_at": "2026-12-14T10:59:57Z"
+      "motif": "ظاهرة_خارقة",
+      "lang": "en",
+      "fingerprint": "ede70d4b47808a00",
+      "created_at": "2026-12-14T10:35:45Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_fb_258_44606",
+      "title": "The Door That Takes Your Soul (Europe's Darkest Secret)",
+      "core_entities": [
+        "door",
+        "that",
+        "takes",
+        "your",
+        "soul",
+        "europe",
+        "darkest",
+        "secret"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "82e865f8b4fbac95",
+      "created_at": "2026-12-14T10:36:56Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 17,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 32,
     "ch1_serdab_alasateer": 67,
@@ -5090,6 +5000,6 @@
     "ch8_mythic_vault_en": 21,
     "ch11_classified_files_en": 4,
     "ch14_the_final_clue_en": 4,
-    "ch12_cosmic_code_en": 4
+    "ch13_storytellers_ledger_en": 4
   }
 }
