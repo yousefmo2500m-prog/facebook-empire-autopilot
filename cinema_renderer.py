@@ -1403,7 +1403,17 @@ def render_horizontal_documentary(
                 print(f"   [x] فشل نسخ الكادر: {_e2}")
         subbed_clips.append(sc_subbed)
 
-    subbed_clips = _sanitize_clip_list(subbed_clips, fallbacks=video_clips) or list(video_clips)
+    subbed_clips = _sanitize_clip_list(subbed_clips, fallbacks=video_clips)
+    if not subbed_clips:
+        # شبكة أمان أخيرة: كل المقاطع ناقصة → مقاطع محلية بنفس مدد المشاهد
+        # بدل كتابة مسارات مش موجودة في قائمة الـ concat (سبب فشل "Error opening input files")
+        print("[!] كل مقاطع الفيديو الطويل ناقصة — توليد مقاطع محلية احتياطية بنفس التوقيتات")
+        subbed_clips = []
+        for _i in range(len(scenes)):
+            _pc = work_dir / f"v14_hproc_{_i:02d}.mp4"
+            _pdur = float(timings[_i]["dur"]) if _i < len(timings) else max(3.0, total_dur / max(1, len(scenes)))
+            _generate_procedural_segment(_pc, is_vertical=False, duration_sec=_pdur)
+            subbed_clips.append(_pc)
     print(f"[i] مشاهد مدمجة: {len(subbed_clips)}")
     v_concat = work_dir / "v14_hsubbed_concat.txt"
     with open(v_concat, "w", encoding="utf-8") as f:

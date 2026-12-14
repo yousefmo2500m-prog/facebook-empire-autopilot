@@ -205,6 +205,7 @@ jobs:
           EQ_MAX_I2V_ATTEMPTS: "4"
           EQ_MAX_I2V_FAILURES: "12"
           EQ_ZEROGPU_BUDGET_SEC: "300"
+          EQ_FLUX_MAX_TRY: "30"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -318,6 +319,9 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
             python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            # جدولة يومية: الشورتس لكل الأزواج، والطويل كل 3 أيام بالتقسيمة 2+2+3
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --long-rotation
           else
             python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
           fi

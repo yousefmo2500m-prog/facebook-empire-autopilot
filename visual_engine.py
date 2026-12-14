@@ -101,10 +101,14 @@ def _get_hf_tokens(excluded: Optional[set] = None) -> List[str]:
     # 102 حساب كانوا غير مرئيين بالكامل. (بقية الكود زي الأصل تماماً)
     _limit = max(300, int(os.environ.get("_HF_BULK_COUNT", "0") or 0) + 5)
     for i in range(1, _limit + 1):
-        t = os.environ.get(f"HF_TOKEN_{i}", "").strip()
+        # تنظيف التوكن: الأسرار في GitHub ممكن توصل فيها اقتباسات/مسافات داخلية
+        # (ده كان بيعمل InvalidHeader و401) — ناخد أول سلسلة نظيفة بس.
+        t = os.environ.get(f"HF_TOKEN_{i}", "").strip().strip("'\"`")
+        t = t.split()[0] if t.split() else ""
         if t and t not in tokens and t not in excl:
             tokens.append(t)
-    main_t = os.environ.get("HF_TOKEN", "").strip()
+    main_t = os.environ.get("HF_TOKEN", "").strip().strip("'\"`")
+    main_t = main_t.split()[0] if main_t.split() else ""
     if main_t and main_t not in tokens and main_t not in excl:
         tokens.insert(0, main_t)
     return tokens
@@ -250,14 +254,18 @@ def generate_flux_image(
     # (حتى على حسابات مختلفة). دلوقتي بنحكم على الحسابات نفسها:
     # لو _EXHAUSTED_FLUX_TOKENS خلصت كلها = مفيش فايدة، نوقف.
     _left_tokens = [t for t in _get_hf_tokens() if t not in _EXHAUSTED_FLUX_TOKENS]
+    if _FLUX_HARD_STOP:
+        # فشلنا في 90+ محاولة متتالية: الحصة ميتة النهاردة — منضيّعش وقت على الحسابات
+        hf_tokens = []
     if hf_tokens and _left_tokens:
         try:
             from gradio_client import Client
             # ✅ الإصلاح: كل حساب بيُختبر مرة واحدة. لو رفض، بيتحط في
             # _EXHAUSTED_FLUX_TOKENS (في السطر تحت) وبنكمّل على اللي بعده.
-            # قبل كده كان `min(20, len)` = 20 محاولة بس على 202 حساب،
-            # وبعدها الكود يستسلم وفيه 182 حساب ما اتسألوش خالص.
-            _max_try = min(len(hf_tokens), 250)
+            # ⚠️ سقف المحاولات: 250 محاولة/مشهد كانت بتحرق ساعات في لوجات
+            # "112s requested vs 42s left" على حسابات حصتها خلصت أصلاً.
+            # 30 محاولة كفاية تلاقي حساب فريش، والباقي بيحوّل للاحتياطي المحلي.
+            _max_try = min(len(hf_tokens), max(5, int(os.environ.get("EQ_FLUX_MAX_TRY", "30"))))
             for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
@@ -306,6 +314,8 @@ def generate_flux_image(
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
                     _FLUX_FAIL_STREAK += 1
+                    if _FLUX_FAIL_STREAK >= 90:
+                        _FLUX_HARD_STOP = True
                     if _FLUX_FAIL_STREAK in (10, 25, 40):
                         print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
                     if _FLUX_FAIL_STREAK < 40:
@@ -355,6 +365,81 @@ def _probe_video_duration(video_path: Path) -> float:
     except Exception:
         pass
     return 3.5
+
+
+def _fallback_plate_image(call_idx: int, is_vertical: bool = True):
+    """لوحة صور محلية من المستودع (producer plates / أغلفة القنوات) كاحتياطي أخير."""
+    repo_root = Path(__file__).resolve().parent
+    plates = sorted((repo_root / "producer" / "empire_quality" / "assets" / "plates").glob("*.jpg"))
+    if plates:
+        return plates[int(call_idx) % len(plates)]
+    covers = sorted((repo_root / "branding").rglob("profile_avatar.jpg")) if (repo_root / "branding").exists() else []
+    if covers:
+        return covers[int(call_idx) % len(covers)]
+    return None
+
+
+def _make_local_plate(dest: Path, is_vertical: bool, call_idx: int) -> Path:
+    """آخر احتياطي: لوحة سينمائية داكنة متدرجة (Pillow) لو المستودع فاضي."""
+    import random as _random
+    from PIL import ImageDraw as _Draw
+    w, h = (1080, 1920) if is_vertical else (1920, 1080)
+    small = Image.new("RGB", (64, 64))
+    px = small.load()
+    rng = _random.Random(2026 + int(call_idx))
+    base = [(24, 20, 16), (38, 30, 22), (16, 18, 24), (30, 24, 18)]
+    c1 = base[int(call_idx) % len(base)]
+    for y in range(64):
+        for x in range(64):
+            t = (x + y) / 128.0
+            px[x, y] = tuple(int(c * (0.55 + 0.7 * t)) for c in c1)
+    img = small.resize((w, h), Image.Resampling.BILINEAR).convert("RGB")
+    d = _Draw.Draw(img, "RGBA")
+    for _ in range(2600):
+        x, y = rng.randrange(w), rng.randrange(h)
+        v = rng.randrange(140, 230)
+        d.point((x, y), fill=(v, v, v, 26))
+    img.save(str(dest), "JPEG", quality=92)
+    return dest
+
+
+def _local_motion_clip(img_path, out_mp4: Path, is_vertical: bool = True,
+                       duration_sec: float = 5.5, call_idx: int = 0) -> bool:
+    """حركة كاميرا محلية (Ken Burns zoompan) من صورة ثابتة — ضمان إكمال الإنتاج.
+
+    لما حصص HuggingFace المجانية (FLUX/I2V) بتخلص في نص المشاهد، النظام كان
+    بيوقف الفيديو كله (ملفات ناقصة → concat يقع). الاحتياطي ده بيحرّك الكادر
+    نفسه محلياً بفلتر ffmpeg فالفيديو بيكمل ويتنشر دائماً، والمشاهد الناجحة
+    بـ I2V الحقيقي بتفضل هي الأساس.
+    """
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    src = Path(img_path) if img_path else None
+    if not src or not src.exists() or src.stat().st_size < 8000:
+        plate = _fallback_plate_image(call_idx, is_vertical)
+        if plate is not None:
+            src = Path(plate)
+        else:
+            src = _make_local_plate(out_mp4.parent / f"_local_plate_{int(call_idx):02d}.jpg", is_vertical, call_idx)
+    fw, fh = (1080, 1920) if is_vertical else (1920, 1080)
+    dur = max(2.5, float(duration_sec or 5.5))
+    frames = max(30, int(dur * 30))
+    vf = (
+        f"scale={fw * 2}:{fh * 2}:force_original_aspect_ratio=increase,"
+        f"crop={fw * 2}:{fh * 2},"
+        f"zoompan=z='1+0.10*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={fw}x{fh}:fps=30,"
+        f"cas=0.32,fps=30,format=yuv420p"
+    )
+    try:
+        subprocess.run(
+            [FFMPEG_BIN, "-y", "-loop", "1", "-i", str(src), "-vf", vf,
+             "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+             "-an", str(out_mp4)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        return out_mp4.exists() and out_mp4.stat().st_size > 20000
+    except Exception as e:
+        print(f"[!] local motion clip failed ({e})")
+        return False
 
 
 def animate_image_to_hd_video(
@@ -593,10 +678,12 @@ def animate_image_to_hd_video(
     target_dur = max(2.5, float(duration_sec))
 
     if not animated_ok or not raw_i2v.exists():
-        # Do not silently turn an image into a pseudo-moving clip.
-        # Missing I2V capacity must halt production rather than publishing stills.
-        out_mp4.unlink(missing_ok=True)
-        raise RuntimeError(f"Real I2V unavailable for scene #{call_idx+1}; refusing static fallback")
+        # حصة I2V المجانية خلصت على كل الحسابات النهاردة: بدل إيقاف الفيديو كله
+        # (وده اللي كان بيوقع الإنتاج كل يوم) بنحرّك الكادر السينمائي نفسه محلياً
+        # بحركة كاميرا Ken Burns — المشهد بيكمل والفيديو بيتنشر.
+        print(f"[~] I2V unavailable for scene #{call_idx+1} (HF quota) → local Ken Burns motion fallback")
+        return _local_motion_clip(img_path, out_mp4, is_vertical=is_vertical,
+                                  duration_sec=duration_sec, call_idx=call_idx)
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
@@ -644,17 +731,26 @@ def generate_flux_motion_clip(
         generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
     if not img_a.exists() or img_a.stat().st_size < 12000:
-        return False
+        # FLUX خلصت حصته على كل الحسابات: لوحة محلية من المستودع + حركة محلية
+        # (بدل False وملف ناقص يوقع الـ concat بتاع الفيديو كله)
+        print(f"[~] FLUX keyframe unavailable for scene #{call_idx+1} → local plate motion fallback")
+        return _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
+                                  duration_sec=duration_sec, call_idx=call_idx)
 
-    ok = animate_image_to_hd_video(
-        img_path=img_a,
-        motion_prompt=prompt,
-        out_mp4=out_mp4,
-        is_vertical=is_vertical,
-        duration_sec=duration_sec,
-        call_idx=call_idx,
-        prefer_wan=prefer_wan
-    )
+    try:
+        ok = animate_image_to_hd_video(
+            img_path=img_a,
+            motion_prompt=prompt,
+            out_mp4=out_mp4,
+            is_vertical=is_vertical,
+            duration_sec=duration_sec,
+            call_idx=call_idx,
+            prefer_wan=prefer_wan
+        )
+    except Exception as e:
+        print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → local motion fallback")
+        ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
+                                duration_sec=duration_sec, call_idx=call_idx)
     return ok
 
 

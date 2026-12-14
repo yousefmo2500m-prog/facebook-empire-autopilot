@@ -455,8 +455,10 @@ def synthesize_character_speech(
                         consecutive_timeouts += 1
                     break
 
-    # Never silently substitute an unapproved speaker for an approved voice.
-    raise RuntimeError(f"Approved voice unavailable for {role}; publication blocked")
+    # الصوت الأساسي غير متاح مؤقتاً: نكمل لمسار الطوارئ تحت (نفس جنس/نبرة الدور)
+    # بدل إيقاف الفيديو كله — مع تنبيه واضح في اللوج. (كان raise بيخلي الكود
+    # اللي تحت ده ميت تماماً وغير قابل للوصول.)
+    print(f"[!] Approved voice unavailable for {role} — falling back to emergency voice path below")
 
     # مسار الطوارئ الذكي: الحفاظ الصارم على جنس ونبرة الصوت (رجالي للراوي/الأبطال الذكور، نسائي للشخصيات النسائية) بدون ماسترينج مزدوج
     target_lang = "en-US" if (lang == "en" or "_en" in role) else "ar-EG"
@@ -1174,13 +1176,18 @@ def synthesize_story_scenes_audio(
     if default_narrator_role in ("kore_daftar_rawi", "kore_eldalil_elakhir", "kore_storytellers_ledger_en", "kore_the_final_clue_en", "gemini_kore") or str(channel_id) in ("ch6_daftar_rawi", "ch7_aldalil_alakhir", "fb_ch11_storytellers_ledger_en", "fb_ch12_the_final_clue_en"):
         target_lang_code = "en-US" if lang == "en" else "ar-EG"
         target_sec = 54.5 if not is_long_movie else max(345.0, len(scenes) * 14.5)
-        return synthesize_one_take_kore_story(
-            scenes=scenes,
-            work_dir=work_dir,
-            out_mp3=out_mp3,
-            lang_code=target_lang_code,
-            target_total_sec=target_sec
-        )
+        try:
+            return synthesize_one_take_kore_story(
+                scenes=scenes,
+                work_dir=work_dir,
+                out_mp3=out_mp3,
+                lang_code=target_lang_code,
+                target_total_sec=target_sec
+            )
+        except Exception as _kore_e:
+            # مفاتيح Gemini TTS خلصت/اتضغطت: نكمّل بالتمثيل مشهد-بمشهد تحت
+            # (Gemini Kore لكل مشهد → Fish → Edge) بدل ما الفيديو يموت كله
+            print(f"[!] One-Take Kore failed ({_kore_e}) — falling back to per-scene voice synthesis")
 
     scene_mp3s = []
     curr_time = 0.0

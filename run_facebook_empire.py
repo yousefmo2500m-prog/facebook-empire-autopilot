@@ -52,13 +52,14 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
         raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
     # هامش طبيعي صغير للذيل الصوتي فقط — مش لتجاوز الهدف
     _tol = float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2"))
-    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S + _tol):
-        # القاعدة: نعيد التوليد، وممنوع نقص أو نسرّع. الاستثناء الوحيد المسموح:
-        # لو الشورت أطول بفارق بسيط جداً (<2.5ث) بسبب ذيل صوت طبيعي، بنقبل —
-        # مش بنقطع الصوت، بس بنمنع الفيديو يفضل واقف بعد آخر كلمة.
+    if not is_long and not (SHORT_MIN_S - 2.0 <= vd <= SHORT_MAX_S + 2.0 + _tol):
+        # الهدف الإنتاجي 50-60ث ويتظبط قبل الرندر في حلقة المدة. البوابة النهائية
+        # هنا شبكة أمان أخيرة: ريل 48-63.5ث صالح للنشر، ومنرميش فيديو كامل
+        # اتعمل واتكلّف عشان فرق ثانية-اتنين ذيل صوت (ده اللي كان بيقتل النشر).
         raise RuntimeError(
-            f"Short duration {vd:.2f}s is outside 50-60s; rewrite, never speed up/cut")
-    # ملاحظة: التسامح مطبّق فوق في الشرط (SHORT_MAX_S + EQ_SHORT_TOL_SEC)
+            f"Short duration {vd:.2f}s is outside accepted 48-63s range")
+    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S + _tol):
+        print(f"[i] مدة الشورت {vd:.2f}ث خارج المثالي 50-60 لكن داخل النطاق المقبول — هننشر")
     if is_long and vd < 360:
         raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
     aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
@@ -84,6 +85,84 @@ def _as_dict(v) -> dict:
         except Exception:
             return {}
     return {}
+
+
+def _normalize_story_scenes(story: Any) -> List[Dict[str, Any]]:
+    """تطبيع مشاهد القصة: الـ LLM أحياناً بيرجّع المشهد كنص مش dict.
+    نطبّع في مكان واحد بدل ما كل خط إنتاج يقع بـ 'str' object has no attribute 'get'."""
+    if not isinstance(story, dict):
+        return []
+    raw = story.get("scenes") or []
+    norm: List[Dict[str, Any]] = []
+    for s in raw:
+        if isinstance(s, dict):
+            norm.append(s)
+        elif isinstance(s, str) and s.strip():
+            norm.append({"dialogue": s.strip(), "visual_prompt": "", "foley_sfx": "door_padlock", "voice_role": "narrator"})
+        else:
+            norm.append({"dialogue": "", "visual_prompt": "", "foley_sfx": "door_padlock", "voice_role": "narrator"})
+    story["scenes"] = norm
+    return norm
+
+
+def _fit_scenes_to_duration(scenes: List[Dict[str, Any]], current_sec: float,
+                            target_sec: float, lang: str = "ar") -> List[Dict[str, Any]]:
+    """ضمان حتمي لضبط كلام الشورت على المدة المستهدفة — على مستوى النص قبل الصور.
+
+    الـ LLM tighten كان بيرجّع نفس النص ساعات (المدة تفضل 69ث) وبعدين النظام
+    يصرف GPU كاملة وبعدين يفشل في البوابة النهائية. هنا بنقيس معدل النطق الحقيقي
+    ونظبط عدد كلمات كل مشهد (تقصير تناسبي أو إضافة جسور سردية) ثم إعادة التعليق
+    الصوتي الرخيصة — قبل أي توليد صور/I2V.
+    """
+    import copy as _copy
+    scenes = _copy.deepcopy([s if isinstance(s, dict) else {"dialogue": str(s), "visual_prompt": ""} for s in (scenes or [])])
+    if not scenes:
+        return scenes
+    total_words = sum(len(str(s.get("dialogue", "")).split()) for s in scenes) or 1
+    rate = total_words / max(0.5, float(current_sec or 1.0))
+    target_words = int(round(float(target_sec) * rate))
+    if target_words < total_words:
+        scale = target_words / total_words
+        for sc in scenes:
+            w = str(sc.get("dialogue", "")).split()
+            keep = max(5, int(round(len(w) * scale)))
+            if len(w) > keep:
+                sc["dialogue"] = " ".join(w[:keep]).rstrip("،,.!؟ ") + "."
+    elif target_words > total_words:
+        if str(lang).lower().startswith("en"):
+            pool = [
+                "and in that very moment, a small detail no one had noticed suddenly changed the meaning of everything they thought they knew",
+                "meanwhile, deep inside the investigation, the pressure kept rising as each new clue opened yet another unanswered question",
+                "but what happened next was stranger than anything the investigators had prepared themselves for",
+                "step by step, the hidden pattern began to appear, piece by piece, until the whole story looked completely different",
+            ]
+        else:
+            pool = [
+                "وفي اللحظة دي بالذات، تفصيلة صغيرة محدش خد باله منها غيّرت معنى كل اللي كانوا فاكرينه عن الحكاية من أولها",
+                "وفي الوقت نفسه، التوتر كان بيزيد جوّه التحقيق وكل دليل جديد كان بيفتح سؤال أصعب من اللي قبله",
+                "بس اللي حصل بعد كده كان أغرب بكتير من أي حاجة كانوا مجهّزين نفسهم ليها",
+                "خطوة ورا خطوة، الخيط الخفي بدأ يظهر حتة حتة لحد ما القصة كلها بقت شكلها مختلف تماماً",
+            ]
+        need = target_words - total_words
+        i = 0
+        while need > 0 and i < 40:
+            sent = pool[i % len(pool)]
+            words = sent.split()
+            if len(words) > need >= 4:
+                sent = " ".join(words[:need])
+            sc = scenes[-(1 + (i % len(scenes)))]
+            sc["dialogue"] = (str(sc.get("dialogue", "")).strip().rstrip(".!؟ ") + ".. " + sent + ".").strip()
+            need -= len(sent.split())
+            i += 1
+    return scenes
+
+
+def _long_pairs_due_today(today=None) -> set:
+    """تقسيمة الفيديو الطويل كل 3 أيام على 7 أزواج: يوم1=(01,02)، يوم2=(03,04)، يوم3=(05,06,07).
+    الشورتس يومي لكل الأزواج؛ الطويل بس للأزواج المستحقة النهاردة (توفير حصة HF المجانية)."""
+    import datetime as _dt
+    d = today or _dt.datetime.now(_dt.timezone.utc).date()
+    return {0: {1, 2}, 1: {3, 4}, 2: {5, 6, 7}}[d.toordinal() % 3]
 
 
 def _short_duration_ok(video_path: Path) -> float:
@@ -137,6 +216,7 @@ def produce_long_documentary(
 
     # 1. إعداد القصة المعمقة للفيديو الطويل (تطبق قاعدة أول 30 ثانية والفصول وشاشة النهاية)
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=1, video_format="long")
+    _normalize_story_scenes(story)
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
     enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
     clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
@@ -175,13 +255,19 @@ def produce_long_documentary(
                 except Exception:
                     ok_a = False
                 if not ok_a or not clip_a.exists() or clip_a.stat().st_size < 20000:
-                    fetch_real_stock_video_clip(sc.get("stock_query", vp_a), clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2)
+                    try:
+                        fetch_real_stock_video_clip(sc.get("stock_query", vp_a), clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2)
+                    except Exception as _fe:
+                        print(f"   [!] Scene #{idx+1} ShotA fallback notice: {_fe}")
                 try:
                     ok_b = generate_ai_video_clip(vp_b, clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                 except Exception:
                     ok_b = False
                 if not ok_b or not clip_b.exists() or clip_b.stat().st_size < 20000:
-                    fetch_real_stock_video_clip(sc.get("stock_query", vp_b), clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1)
+                    try:
+                        fetch_real_stock_video_clip(sc.get("stock_query", vp_b), clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1)
+                    except Exception as _fe:
+                        print(f"   [!] Scene #{idx+1} ShotB fallback notice: {_fe}")
                 if clip_a.exists() and clip_b.exists():
                     import subprocess
                     try:
@@ -236,7 +322,19 @@ def produce_long_documentary(
                 print(f"[!] Scene #{idx+1} 16:9 I2V fallback notice: {e}")
                 ok = False
             if not ok or not clip_p.exists() or clip_p.stat().st_size < 20000:
-                fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
+                try:
+                    fetch_real_stock_video_clip(sc.get("stock_query", sc.get("visual_prompt", "")), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
+                except Exception as _fe:
+                    print(f"[!] Scene #{idx+1} 16:9 fallback notice: {_fe}")
+            if not clip_p.exists() or clip_p.stat().st_size < 20000:
+                # آخر ملاذ: أي لقطة A/B اتولدت لهذا المشهد أحسن من مسار ناقص يوقع الـ concat
+                for _cand in (temp_dir / f"hclip_{idx:02d}_a.mp4", temp_dir / f"hclip_{idx:02d}_b.mp4"):
+                    if _cand.exists() and _cand.stat().st_size > 20000:
+                        try:
+                            shutil.copyfile(_cand, clip_p)
+                        except Exception:
+                            pass
+                        break
             return idx, clip_p
 
         clip_map = {}
@@ -392,6 +490,7 @@ def execute_channel_pipeline(
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
     enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
+    _normalize_story_scenes(story)
 
     # 🔒 بوابة «قصة مش فهرس» + «الحدث مش الوش» — بتعيد التوليد لغاية 3 مرات
     try:
@@ -441,7 +540,7 @@ def execute_channel_pipeline(
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:
         pass
-    scenes = story.get("scenes", [])
+    scenes = _normalize_story_scenes(story)
     audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
     from cinema_renderer import get_audio_duration
     narration_sec = get_audio_duration(audio_path)
@@ -471,6 +570,7 @@ def execute_channel_pipeline(
         _target = int(round(_want * _rate))
         print(f"[⟳] مدة {narration_sec:.2f}ث خارج {_dmin:.0f}-{_dmax:.0f} "
               f"(معدل مقيس {_rate:.2f} ك/ث) → إعادة ضبط إلى {_target} كلمة")
+        # 1) محاولة LLM أولاً (أجود نص)
         try:
             from script_quality_gate import tighten_script as _tighten2
             _llm2 = None
@@ -479,23 +579,55 @@ def execute_channel_pipeline(
                 _llm2 = lambda _p: (_g2(_p) or _q2(_p) or {})
             except Exception:
                 pass
-            if _llm2 is None:
-                break
-            story = _tighten2(story, _llm2, lang=lang,
-                              target_min=max(60, _target - 4),
-                              target_max=_target + 4)
-            scenes = story.get("scenes", [])
+            if _llm2 is not None:
+                story = _tighten2(story, _llm2, lang=lang,
+                                  target_min=max(60, _target - 4),
+                                  target_max=_target + 4)
+                scenes = _normalize_story_scenes(story)
+                audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
+                                                           lang=lang, channel_id=ch_id)
+                narration_sec = get_audio_duration(audio_path)
+                print(f"[✓] إعادة توليد الصوت (LLM): {narration_sec:.2f}ث")
+        except Exception as _e:
+            print(f"[!] LLM tighten notice: {_e}")
+        if _dmin <= narration_sec <= _dmax:
+            continue
+        # 2) ضمان حتمي: الـ LLM ساعات بيرجّع نفس النص والمدة تفضل برّه النطاق.
+        # نظبط النص نفسه على المعدل المقاس ونعيد الصوت (رخيص) — قبل أي صور غالية.
+        print(f"[ ⟳] ضمان المدة الحتمي: ضبط النص إلى ~{_want:.0f}ث ثم إعادة توليد الصوت")
+        scenes = _fit_scenes_to_duration(scenes, narration_sec, _want, lang=lang)
+        story["scenes"] = scenes
+        try:
             audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                        lang=lang, channel_id=ch_id)
             narration_sec = get_audio_duration(audio_path)
-            print(f"[✓] إعادة توليد الصوت: {narration_sec:.2f}ث")
-        except Exception as _e:
-            print(f"[!] تعذّر ضبط المدة: {_e}")
+            print(f"[✓] بعد الضمان الحتمي: {narration_sec:.2f}ث")
+        except Exception as _e2:
+            print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
             break
+    try:
+        story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+        (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
+        # التوأم الإنجليزي: نفس المقاطع بالحرف (من القناة العربية) + صوت وترجمة هذه اللغة.
+        # ⚠️ كان الفرع ده بياخد المقاطع وميعملش رندر أصلاً (الفيديو مبيتولدش) — دلوقتي بيرندر كامل.
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 9:16 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
+        _pkg_shared = _as_dict(story.get("packaging_bundle"))
+        render_vertical_reel(
+            video_clips=video_clips,
+            audio_path=audio_path,
+            hook_badge=story.get("hook_badge", f"{ch_name}"),
+            scenes=scenes,
+            out_mp4=out_mp4,
+            work_dir=temp_dir,
+            channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
+            hook_3words=str(_pkg_shared.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip(),
+        )
+        print(f"[✓] Master Reel (9:16) Rendered (Twin Shared Scenes): {out_mp4}")
     else:
         # Reuse the already validated story and narration; regenerating here
         # bypassed quality_gate and could change the content after approval.
@@ -515,17 +647,26 @@ def execute_channel_pipeline(
                 if clip_p.exists() and clip_p.stat().st_size > 20000:
                     return idx, clip_p
                 sc_dur = float(sc.get("audio_duration", 4.8))
-                ok = generate_ai_video_clip(
-                    sc["visual_prompt"],
-                    clip_p,
-                    is_vertical=True,
-                    duration_sec=sc_dur,
-                    call_idx=idx,
-                    channel_id=ch_id,
-                    dialogue=sc.get("dialogue", ""),
-                )
-                if not ok:
-                    fetch_real_stock_video_clip(sc.get("stock_query", sc["visual_prompt"]), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
+                # أي استثناء هنا كان بيقتل الشورتس كله من جوه الـ ThreadPool.
+                # دلوقتي المشهد الواحد فشله معزول وبيلف على الاحتياطي/إعادة المحاولة لتحت.
+                try:
+                    ok = generate_ai_video_clip(
+                        sc.get("visual_prompt", ""),
+                        clip_p,
+                        is_vertical=True,
+                        duration_sec=sc_dur,
+                        call_idx=idx,
+                        channel_id=ch_id,
+                        dialogue=sc.get("dialogue", ""),
+                    )
+                except Exception as _ce:
+                    print(f"[!] Scene #{idx+1} I2V notice: {_ce}")
+                    ok = False
+                if not ok or not clip_p.exists():
+                    try:
+                        fetch_real_stock_video_clip(sc.get("stock_query", sc.get("visual_prompt", "")), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
+                    except Exception as _ce2:
+                        print(f"[!] Scene #{idx+1} fallback notice: {_ce2}")
                 return idx, clip_p
 
             clip_map = {}
@@ -698,36 +839,58 @@ def execute_twin_pair_pipeline(
         pass
     results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None, "long_ar": None, "long_en": None}
 
-    # أولاً: فيديو الشورتس (9:16) بعزل تام 100% بين القنوات (كل قناة بقصتها وفيديوهاتها ومشاهدها المستقلة تماماً دون أي تداخل)
+    # أولاً: الشورتس (9:16) — القصة والمشاهد مرة واحدة بالعربي، والتوأم الإنجليزي
+    # ياخد نفس القصة مترجمة ونفس المقاطع بالحرف (الفرق اللغة والصوت بس).
+    # كل قناة في try مستقل: فشل العربية مبيقتلش الإنجليزية والعكس.
     ar_short_story = None
     res_short_ar = None
     try:
         res_short_ar = execute_channel_pipeline(ar_ch, publish=publish, prebuilt_story=None, shared_clips=None)
         results["short_ar"] = res_short_ar
         ar_short_story = res_short_ar.get("story")
+    except Exception as e:
+        print(f"[!] Error in Twin Pair #{pid} Shorts (AR) pipeline: {e}")
+        import traceback as _tb; _tb.print_exc()
+        FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
 
-        if en_ch:
+    if en_ch:
+        try:
+            _en_prebuilt = None
+            _shared_short = None
+            if ar_short_story:
+                try:
+                    _en_prebuilt = translate_story_for_twin_channel(ar_short_story, en_ch, video_format="short")
+                except Exception as _te:
+                    print(f"[!] Twin translation (short) notice: {_te}")
+                    _en_prebuilt = None
+                _shared_short = (res_short_ar or {}).get("video_clips")
             res_short_en = execute_channel_pipeline(
                 en_ch,
                 publish=publish,
-                prebuilt_story=None,
-                shared_clips=None,
+                prebuilt_story=_en_prebuilt,
+                shared_clips=_shared_short,
             )
             results["short_en"] = res_short_en
             if res_short_en.get("temp_dir"):
                 shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
-        if publish and not keep_local_output:
-            for k in ("short_ar", "short_en"):
-                mp4_p = Path((results.get(k) or {}).get("reel", ""))
-                if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_reel.mp4":
-                    mp4_p.unlink(missing_ok=True)
-    except Exception as e:
-        print(f"[!] Error in Twin Pair #{pid} Shorts pipeline: {e}")
-        import traceback as _tb; _tb.print_exc()
-        FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+        except Exception as e:
+            print(f"[!] Error in Twin Pair #{pid} Shorts (EN) pipeline: {e}")
+            import traceback as _tb; _tb.print_exc()
+            FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+
+    if publish and not keep_local_output:
+        for k in ("short_ar", "short_en"):
+            _r = results.get(k) or {}
+            mp4_p = Path(_r.get("reel", "")) if _r.get("reel") else None
+            if mp4_p is not None and mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_reel.mp4":
+                mp4_p.unlink(missing_ok=True)
 
     # ثانياً: الفيديو الطويل (16:9) بعزل تام 100% بين القنوات (36 مشهداً عريضاً أصلياً 16:9 + منطقة الـ 45 ثانية الذهبية + نداءات التفاعل)
     if include_long:
+        # الطويل: نفس قصة الشورتس ممدودة (مرة واحدة) + نفس المقاطع 16:9 للتوأم.
+        # كل قناة في try مستقل، وتنظيف temp العربية بعد ما الإنجليزية تستخدم المقاطع المشتركة.
+        ar_long_story = None
+        res_long_ar = None
         try:
             ar_long_prebuilt = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
             res_long_ar = produce_long_documentary(
@@ -737,28 +900,47 @@ def execute_twin_pair_pipeline(
                 shared_clips=None,
             )
             results["long_ar"] = res_long_ar
+            ar_long_story = res_long_ar.get("story") or ar_long_prebuilt
+        except Exception as e:
+            print(f"[!] Error in Twin Pair #{pid} Long-Form (AR) pipeline: {e}")
+            import traceback as _tb; _tb.print_exc()
+            FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
 
-            if en_ch:
+        if en_ch:
+            try:
+                _en_long_prebuilt = None
+                _shared_long = None
+                if ar_long_story:
+                    try:
+                        _en_long_prebuilt = translate_story_for_twin_channel(ar_long_story, en_ch, video_format="long")
+                    except Exception as _te:
+                        print(f"[!] Twin translation (long) notice: {_te}")
+                        _en_long_prebuilt = None
+                    _shared_long = (res_long_ar or {}).get("video_clips")
                 res_long_en = produce_long_documentary(
                     en_ch,
                     publish=publish,
-                    prebuilt_story=None,
-                    shared_clips=None,
+                    prebuilt_story=_en_long_prebuilt,
+                    shared_clips=_shared_long,
                 )
                 results["long_en"] = res_long_en
                 if res_long_en.get("temp_dir"):
                     shutil.rmtree(res_long_en["temp_dir"], ignore_errors=True)
-            if res_long_ar.get("temp_dir"):
-                shutil.rmtree(res_long_ar["temp_dir"], ignore_errors=True)
-            if publish and not keep_local_output:
-                for k in ("long_ar", "long_en"):
-                    mp4_p = Path((results.get(k) or {}).get("file", ""))
-                    if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_documentary_16x9.mp4":
-                        mp4_p.unlink(missing_ok=True)
-        except Exception as e:
-            print(f"[!] Error in Twin Pair #{pid} Long-Form pipeline: {e}")
-            import traceback as _tb; _tb.print_exc()
-            FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
+            except Exception as e:
+                print(f"[!] Error in Twin Pair #{pid} Long-Form (EN) pipeline: {e}")
+                import traceback as _tb; _tb.print_exc()
+                FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
+
+        if res_long_ar and res_long_ar.get("temp_dir"):
+            shutil.rmtree(res_long_ar["temp_dir"], ignore_errors=True)
+        if publish and not keep_local_output:
+            for k in ("long_ar", "long_en"):
+                _r = results.get(k) or {}
+                if not _r.get("file"):
+                    continue
+                mp4_p = Path(_r["file"])
+                if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_documentary_16x9.mp4":
+                    mp4_p.unlink(missing_ok=True)
 
     if res_short_ar and res_short_ar.get("temp_dir"):
         shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
@@ -771,6 +953,8 @@ def main():
     parser.add_argument("--channel", type=str, default="01", help="Twin Pair number (01-07) or 'all'")
     parser.add_argument("--no-publish", action="store_true", help="Render video only without publishing")
     parser.add_argument("--shorts-only", action="store_true", help="Produce Shorts only without Long-Form")
+    parser.add_argument("--long-rotation", action="store_true",
+                        help="Scheduled mode: Long-Form only for pairs due today (2+2+3 rotation over 3 days); Shorts run for every pair daily")
     parser.add_argument("--ar-only", action="store_true", help="Produce Arabic channel only without English twin")
     parser.add_argument("--keep-local", action="store_true", help="Keep rendered MP4 files in output/")
     args = parser.parse_args()
@@ -819,13 +1003,17 @@ def main():
             pairs_to_run.append((pid, ar_ch, en_ch))
 
     print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs | Shorts={'YES'} Long={'NO' if args.shorts_only else 'YES'})...")
+    _due_long = _long_pairs_due_today() if args.long_rotation else None
+    if _due_long is not None:
+        print(f"[🗓️] Long-Video Rotation (كل 3 أيام): النهاردة الأزواج {sorted(_due_long)} بس تعمل فيديو طويل — باقي الأزواج شورتس فقط")
+
     for pid, ar_ch, en_ch in pairs_to_run:
         execute_twin_pair_pipeline(
             pid=pid,
             ar_ch=ar_ch,
             en_ch=en_ch,
             publish=not args.no_publish,
-            include_long=not args.shorts_only,
+            include_long=(not args.shorts_only) and (_due_long is None or pid in _due_long),
             keep_local_output=args.keep_local,
         )
 

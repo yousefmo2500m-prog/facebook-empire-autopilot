@@ -992,6 +992,16 @@ Return strict JSON only with this exact schema:
     return en_story
 
 
+def _scene_as_dict(sc: Any) -> Dict[str, Any]:
+    """الـ LLM أحياناً بيرجّع المشهد كنص بدل dict — نطبّعه بدل ما نوقع
+    بـ 'str' object has no attribute 'get' (كان بيوقع الفيديو الطويل كله)."""
+    if isinstance(sc, dict):
+        return sc
+    if isinstance(sc, str) and sc.strip():
+        return {"dialogue": sc.strip(), "visual_prompt": "", "foley_sfx": "door_padlock", "voice_role": "narrator"}
+    return {"dialogue": "", "visual_prompt": "", "foley_sfx": "door_padlock", "voice_role": "narrator"}
+
+
 def expand_story_to_long_documentary(
     short_story: Dict[str, Any],
     channel_info: Dict[str, Any],
@@ -1005,7 +1015,7 @@ def expand_story_to_long_documentary(
     import copy
     c_name = channel_info.get("name", "")
     c_slug = channel_info.get("slug", "")
-    short_scenes = short_story.get("scenes") or []
+    short_scenes = [_scene_as_dict(s) for s in (short_story.get("scenes") or [])]
     short_dialogs = [str(s.get("dialogue", "")).strip() for s in short_scenes]
     short_title = str(short_story.get("hook_title", "")).strip()
     vb = short_story.get("movie_visual_bible") or {}
@@ -1044,7 +1054,7 @@ def expand_story_to_long_documentary(
 }}"""
 
     res_p1 = _try_groq(prompt_part1) or _try_gemini(prompt_part1) or _try_xkiro(prompt_part1) or _try_bigmodel(prompt_part1) or {}
-    p1_scenes = res_p1.get("scenes_part1") or []
+    p1_scenes = [_scene_as_dict(s) for s in (res_p1.get("scenes_part1") or [])]
     protag_anchor = str(res_p1.get("protagonist_anchor_en") or protag_anchor).strip()
     world_anchor = str(res_p1.get("world_setting_anchor_en") or world_anchor).strip()
 
@@ -1071,7 +1081,7 @@ def expand_story_to_long_documentary(
 }}"""
 
     res_p2 = _try_groq(prompt_part2) or _try_gemini(prompt_part2) or _try_xkiro(prompt_part2) or _try_bigmodel(prompt_part2) or {}
-    p2_scenes = res_p2.get("scenes_part2") or []
+    p2_scenes = [_scene_as_dict(s) for s in (res_p2.get("scenes_part2") or [])]
     p2_summary = [str(s.get("dialogue", "")).strip() for s in p2_scenes[-4:]] if p2_scenes else p1_summary
 
     prompt_part3 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
@@ -1094,7 +1104,7 @@ def expand_story_to_long_documentary(
 }}"""
 
     res_p3 = _try_groq(prompt_part3) or _try_gemini(prompt_part3) or _try_xkiro(prompt_part3) or _try_bigmodel(prompt_part3) or {}
-    p3_scenes = res_p3.get("scenes_part3") or []
+    p3_scenes = [_scene_as_dict(s) for s in (res_p3.get("scenes_part3") or [])]
 
     combined_raw = list(p1_scenes)[:12] + list(p2_scenes)[:12] + list(p3_scenes)[:12]
     fallback_sfx_cycle = [
@@ -1118,7 +1128,7 @@ def expand_story_to_long_documentary(
     ]
 
     for idx in range(36):
-        src_sc = combined_raw[idx] if idx < len(combined_raw) else (short_scenes[idx % max(1, len(short_scenes))] if short_scenes else {})
+        src_sc = _scene_as_dict(combined_raw[idx] if idx < len(combined_raw) else (short_scenes[idx % max(1, len(short_scenes))] if short_scenes else {}))
         raw_d = str(src_sc.get("dialogue") or "").strip()
         clean_d = _enforce_pure_egyptian_colloquial(raw_d)
         clean_d = re.sub(r"(وشوف القصة التانية على شاشة النهاية!?|اضغط دلوقتي على القصة اللي ظهرت قدامك على شاشة النهاية[^.،!؟]*)", "", clean_d).strip()
