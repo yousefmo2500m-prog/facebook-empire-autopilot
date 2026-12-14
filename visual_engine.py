@@ -334,10 +334,14 @@ def generate_flux_image(
                     _dead = "runs limit" in low
                     if m_left:
                         _left = int(m_left.group(1))
-                        if _left < 10:
+                        # ⚠️ مسبار حقيقي أثبت إن الـ Space بيحجز ~105-112 ثانية
+                        # لكل صورة **بغض النظر** عن الدقة أو الخطوات. يعني أي
+                        # حساب فاضل فيه أقل من 112 ثانية مستحيل ينجح — بنستبعده
+                        # فوراً بدل ما نضيّع عليه محاولات (ده كان بيحرق 60 محاولة/مشهد).
+                        if _left < 115:
                             _dead = True
                         else:
-                            print(f"   [i] حساب عنده {_left}ث فاضلة")
+                            print(f"   [i] حساب عنده {_left}ث فاضلة (كافية)")
                     _FLUX_TOKEN_FAILS[tok] = _FLUX_TOKEN_FAILS.get(tok, 0) + 1
                     if _dead or _FLUX_TOKEN_FAILS[tok] >= TOKEN_MAX_FAILS:
                         _FLUX_TOKEN_DEAD.add(tok)

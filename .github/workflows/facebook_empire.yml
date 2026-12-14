@@ -314,10 +314,17 @@ jobs:
           ZERNIO_KEY_4: ${{ secrets.ZERNIO_KEY_4 }}
           ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
         run: |
+          # ⚠️ الفيديو الطويل (36 مشهد) بيستهلك حصة ZeroGPU كلها ويكمّد التوليد.
+          # الريلز (14 مشهد) هي محتوى القنوات الأساسي — فبنشتغل بيها افتراضياً.
+          EXTRA=""
+          if [ "${EQ_ALLOW_LONG_FORM:-0}" != "1" ]; then
+            EXTRA="--shorts-only"
+            echo "ℹ️ وضع الريلز فقط (الفيديو الطويل متوقف — EQ_ALLOW_LONG_FORM=1 لتشغيله)"
+          fi
           if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish $EXTRA
           else
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" $EXTRA
           fi
 
       - name: 🌍 نشر الماسترات في إصدار عام (روابط تنزيل بضغطة — بدون تسجيل دخول)

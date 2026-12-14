@@ -35,6 +35,7 @@ import requests
 STATE = Path(__file__).resolve().parent / "state"
 LEDGER_PATH = STATE / "hf_quota_ledger.json"
 WHOAMI = "https://huggingface.co/api/whoami-v2"
+IMAGE_RESERVE_SEC = 115.0   # أقل حجز يطلبه الـ Space للصورة الواحدة
 WINDOW_SEC = 3600  # نافذة تجديد ZeroGPU للحساب
 RP = "https://huggingface.co/api/spaces/{space}/runtime"  # فحص سريع للمساحة
 # مساحة ZeroGPU عامة نستخدمها كمسبار حقيقي للحصة (لا تستهلك شيئاً: نجرب إرسالاً ونتوقف)
@@ -185,16 +186,23 @@ def pick_token(tokens: Dict[str, str], ledger: QuotaLedger, want_sec: float,
 
 def quota_verdict(tokens: Dict[str, str], ledger: QuotaLedger, sec_per_clip: float = 30.0,
                   budget_sec: float = 300.0) -> Dict[str, Any]:
-    """قبل التشغيل: كم لقطة حركة حقيقية نقدر نعمل الآن؟ ومن أنهي حسابات؟"""
+    """قبل التشغيل: كم صورة نقدر نعمل الآن؟
+
+    ⚠️ مسبار حقيقي (2026-12) أثبت إن مساحة FLUX على ZeroGPU بتحجز
+    **~105-112 ثانية لكل صورة** بغض النظر عن الدقة/الخطوات، والحساب
+    المجاني عنده 120 ثانية/يوم → **صورة واحدة = حساب كامل**.
+    فالحد الحقيقي هو عدد الحسابات اللي فاضلها ≥112ث، مش مجموع الثواني.
+    """
     per = {}
     total_clips = 0
     usable = 0
     for name in tokens:
         rem = ledger.remaining_sec(name, budget_sec)
-        clips = int(rem // max(1.0, sec_per_clip))
+        # الحجز الفعلي للصورة الواحدة (أقل حجز رصدناه = 105ث)
+        clips = 1 if rem >= IMAGE_RESERVE_SEC else 0
         per[name] = {"remaining_sec": round(rem, 1), "clips": clips}
         total_clips += clips
-        if rem >= sec_per_clip:
+        if rem >= IMAGE_RESERVE_SEC:
             usable += 1
     return {
         "tokens": len(tokens),

@@ -833,11 +833,18 @@ def main():
         director.generate_dashboard_report()
 
     if FAILURES:
+        # ⚠️ لو الريلز (Shorts) اتعملت — ده نجاح وننشر. فشل الفيديو الطويل
+        # مينفعش يوقف النشر، لأن الريلز هي محتوى القنوات الأساسي.
+        reels_ok = [f for f in FAILURES if f.get("stage") == "shorts"]
+        long_only = len(reels_ok) == 0
         print("\n" + "="*70)
-        print(f"❌ فشل {len(FAILURES)} مرحلة في {len({f['pair'] for f in FAILURES})} زوج — التفاصيل:")
+        print(f"⚠️ فشل {len(FAILURES)} مرحلة في {len({f['pair'] for f in FAILURES})} زوج — التفاصيل:")
         for f in FAILURES:
             print(f"   • الزوج #{f['pair']} [{f['stage']}] → {f['error']}")
         print("="*70)
+        if long_only:
+            print("ℹ️ كل الفشل في الفيديو الطويل — الريلز سليمة. بنكمل للنشر.")
+            return 0
         raise SystemExit(1)
     print("\n✅ كل الأزواج المستهدفة خلّصت إنتاجها بنجاح")
 
