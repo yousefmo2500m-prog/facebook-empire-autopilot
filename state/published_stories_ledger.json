@@ -4828,164 +4828,164 @@
       "created_at": "2026-12-14T04:57:26Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_250_40702",
-      "title": "إحنا لقينا دليل سري من حضارات آسيوية قديمة ومحدش عايزنا نحكي!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_253_41150",
+      "title": "لقينا دليل سرقة ضخمة في جزيرة مهجورة وممنوعين يتكلموا!",
       "core_entities": [
-        "احنا",
         "لقينا",
         "دليل",
-        "حضارات",
-        "اسيويه",
-        "قديمه",
-        "ومحدش",
-        "عايزنا"
+        "سرقه",
+        "ضخمه",
+        "جزيره",
+        "مهجوره",
+        "وممنوعين",
+        "يتكلموا"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "d68a43fb5d1d0cca",
-      "created_at": "2026-12-14T09:31:54Z"
+      "fingerprint": "b015f3aa545e445b",
+      "created_at": "2026-12-14T09:39:27Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_252_40749",
-      "title": "إيه السر اللي لقوه في صحراء 1904 غير كل حاجة عن حضارات أفريقيا!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_255_41248",
+      "title": "حكاية 1925: لما اكتشفوا ملف فضائي سرّي وغيّر كل حاجة",
       "core_entities": [
+        "حكايه",
+        "1925",
+        "اكتشفوا",
+        "فضائي",
+        "وغير",
+        "حاجه",
+        "تحقيق",
+        "ملفات"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "109b7d8e320f598e",
+      "created_at": "2026-12-14T09:40:58Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_257_41389",
+      "title": "مفتاح السر اللي اتسرب من خزنة 10 سنين، واللي اتخطى غلط في مصر",
+      "core_entities": [
+        "مفتاح",
         "السر",
         "اللي",
-        "لقوه",
-        "صحراء",
-        "1904",
-        "حاجه",
-        "حضارات",
-        "افريقيا"
+        "اتسرب",
+        "خزنه",
+        "سنين،",
+        "واللي",
+        "اتخطي"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "75ce7042de0434af",
-      "created_at": "2026-12-14T09:32:40Z"
+      "fingerprint": "c529b8e2bea6ddd9",
+      "created_at": "2026-12-14T09:43:23Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_254_40789",
-      "title": "الوثيقة الضايعة في خزانة حديدية بأمريكا اللاتينية هتقلب تاريخ الحضارات!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_52cd85166a",
+      "title": "ده اللي لقيناه في قصر الملك حفر! 8 بطاقات سرية بتكلم عن إعادة بناء دمشق",
+      "core_entities": [
+        "اللي",
+        "لقيناه",
+        "الملك",
+        "بطاقات",
+        "سريه",
+        "بتكلم",
+        "اعاده",
+        "بناء"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "88dfafcee5665e0b",
+      "created_at": "2026-12-14T09:43:47Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_amber_room_konigsberg_1945_disappearance",
+      "title": "The $1 Billion Room That Disappeared in 1945",
+      "core_entities": [
+        "billion",
+        "room",
+        "that",
+        "disappeared",
+        "1945",
+        "gold",
+        "crusted",
+        "amber"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "2418792c5adc44cc",
+      "created_at": "2026-12-14T09:50:06Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_255_41879",
+      "title": "Investigation of ملفات رسمية in آسيا (الصين، الهند، اليابان، جنوب شرق آسيا)",
+      "core_entities": [
+        "investigation",
+        "ملفات",
+        "رسميه",
+        "اسيا",
+        "الصين،",
+        "الهند،",
+        "اليابان،",
+        "جنوب"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "4ed64be24c1b2c3f",
+      "created_at": "2026-12-14T09:51:28Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_4095dc8981",
+      "title": "الوثيقة الرومانية 44-BC: لغز 'الزجاج المرن' (Vitrum Flexile) الذي قُدم للإمبراطور تيبيريوس. ملف جنائي وتقني يستعرض واقعة إعدام صانع زجاج اخترع مادة غير قابلة للكسر يمكن ثنيها وإعادتها لشكلها الأصلي بمطرقة. يتتبع التحقيق اختفاء الصيغة الكيميائية من السجلات الإمبراطورية، وكيف أوقفت روما ثورة صناعية كبرى لحماية قيمة الذهب والعملة الرسمية",
       "core_entities": [
         "الوثيقه",
-        "الضايعه",
-        "خزانه",
-        "حديديه",
-        "بامريكا",
-        "اللاتينيه",
-        "هتقلب",
-        "تاريخ"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "720834d1a93a898b",
-      "created_at": "2026-12-14T09:33:22Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_256_40834",
-      "title": "لقينا صندوق سرّي في جزيرة نائية والسلطات سكتوا!",
-      "core_entities": [
-        "لقينا",
-        "صندوق",
-        "جزيره",
-        "نائيه",
-        "والسلطات",
-        "سكتوا",
-        "بعثه",
-        "اماكن"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "512875aba08e124e",
-      "created_at": "2026-12-14T09:34:07Z"
-    },
-    {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
-      "title": "The Sealed Royal Chamber Beneath Petra's Treasury and Its Impossible Water ",
-      "core_entities": [
-        "sealed",
-        "royal",
-        "chamber",
-        "beneath",
-        "petra",
-        "treasury",
-        "impossible",
-        "water"
+        "الرومانيه",
+        "الزجاج",
+        "المرن",
+        "vitrum",
+        "flexile",
+        "الذي",
+        "للامبراطور"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "23ae67eeb6c36085",
-      "created_at": "2026-12-14T09:43:14Z"
+      "fingerprint": "17a6c49d29041425",
+      "created_at": "2026-12-14T09:51:39Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_gobekli_tepe_deliberately_buried_temple",
-      "title": "They Didn't Destroy It: The Deliberate Burial of Gobekli Tepe",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_259_41969",
+      "title": "The 1998 Vault Heist: Why the Official Files Lie",
       "core_entities": [
-        "they",
-        "didn",
-        "destroy",
-        "deliberate",
-        "burial",
-        "gobekli",
-        "tepe",
-        "stone"
+        "1998",
+        "vault",
+        "heist",
+        "official",
+        "files",
+        "investigation",
+        "ملفات",
+        "رسميه"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "4dcc522a11a32191",
-      "created_at": "2026-12-14T09:43:26Z"
-    },
-    {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_fb_260_41456",
-      "title": "A محاكمة أو مواجهة أخيرة (متهم واقف قصاد دليل ما يقدرش ينكره) set in مصر (القاهرة، الصعيد، الإسكندرية، سيوة، الصحرا الغربية): the protagonist uncovers the truth behind تاريخ وحضارات حقيقية",
-      "core_entities": [
-        "محاكمه",
-        "مواجهه",
-        "اخيره",
-        "متهم",
-        "واقف",
-        "قصاد",
-        "دليل",
-        "يقدرش"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "4e32a2642659b443",
-      "created_at": "2026-12-14T09:44:23Z"
-    },
-    {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_fb_262_41528",
-      "title": "A رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع) set in الشرق الأوسط (العراق، الشام، الجزيرة العربية، تركيا): the protagonist uncovers the truth behind مدن قديمة",
-      "core_entities": [
-        "رحله",
-        "استكشافيه",
-        "ضاعت",
-        "بعثه",
-        "خرجت",
-        "ومحدش",
-        "الشرق",
-        "الاوسط"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "17a41ac9001f0c72",
-      "created_at": "2026-12-14T09:45:34Z"
+      "fingerprint": "e01673575dd1e57c",
+      "created_at": "2026-12-14T09:53:01Z"
     }
   ],
   "per_channel_counts": {
@@ -4993,13 +4993,12 @@
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 32,
     "ch1_serdab_alasateer": 67,
-    "ch2_bayn_alawalim": 36,
-    "ch4_malafat_serriya": 31,
+    "ch2_bayn_alawalim": 32,
+    "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 21,
-    "ch11_classified_files_en": 4,
-    "ch14_the_final_clue_en": 4,
-    "ch10_lost_epochs_en": 4
+    "ch11_classified_files_en": 8,
+    "ch14_the_final_clue_en": 4
   }
 }
