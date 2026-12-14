@@ -40,11 +40,22 @@ CULTURAL_ANCHORS = ("modern luxury interior, polished marble, glass reflection, 
                     "clean architectural lines, crisp optical focus")
 
 def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
-    """يصيغ الوصف كصورة فوتوغرافية وثائقية حقيقية 100% بكاميرا 35mm DSLR بإضاءة طبيعية واقعية بدون أي مظهر كرتوني أو بلاستيكي أو اصفرار."""
+    """يصيغ الوصف كصورة فوتوغرافية وثائقية حقيقية 100% بكاميرا 35mm DSLR بإضاءة طبيعية واقعية بدون أي مظهر كرتوني أو بلاستيكي أو اصفرار.
+
+    🔴 (صاحب المشروع 14-12-2026) ممنوع بطل/ملامح: أي برومبت فيه إِشارة لبشر
+    بيتحوّل للمشهد المادي نفسه. الزوج 1 (سرداب الأساطير) ممنوع فيه أي إنسان خالص.
+    """
     orient = "Vertical 9:16 documentary photograph" if is_vertical else "Wide 16:9 documentary photograph"
     low = prompt.lower()
-    has_person = any(w in low for w in ("man", "woman", "person", "architect", "detective", "investigator", "doctor", "boy", "girl", "father", "mother", "police"))
+    human_words = ("man", "woman", "person", "architect", "detective", "investigator",
+                   "doctor", "boy", "girl", "father", "mother", "police", "protagonist",
+                   "hero", "his face", "her face", "human face", "facial features", "hands")
+    no_people = ("no people" in low or "no human" in low or "no protagonist" in low
+                 or "no faces" in low or "no human silhouette" in low)
+    has_person = any(w in low for w in human_words) and not no_people
     human_clause = "Authentic lifelike human skin texture and natural expression, " if has_person else ""
+    if no_people:
+        human_clause = "Empty frame of people: absolutely no human, no face, no hands, no silhouette. "
     return (
         f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {prompt}. "
         f"{human_clause}true-to-life natural colors, sharp optical focus, real-world textures, "
@@ -428,6 +439,11 @@ def _make_local_plate(dest: Path, is_vertical: bool, call_idx: int) -> Path:
 
 def _local_motion_clip(img_path, out_mp4: Path, is_vertical: bool = True,
                        duration_sec: float = 5.5, call_idx: int = 0) -> bool:
+    # 🔴 بند 2 من ملاحظات صاحب المشروع (14-12-2026): ممنوع الكاميرا الطالعة النازلة
+    # على صورة ثابتة. الدالة دي بقت معطّلة افتراضياً — مفيش مرجع احتياطي ثابت.
+    if os.environ.get("EQ_NO_STATIC_PLATES", "1").strip() not in ("0", "false", "False"):
+        print(f"[✗] Static-plate Ken Burns motion is FORBIDDEN by owner policy — scene #{int(call_idx)+1} will not use a frozen frame.")
+        return False
     """حركة كاميرا محلية (Ken Burns zoompan) من صورة ثابتة — ضمان إكمال الإنتاج.
 
     لما حصص HuggingFace المجانية (FLUX/I2V) بتخلص في نص المشاهد، النظام كان
@@ -708,12 +724,11 @@ def animate_image_to_hd_video(
     target_dur = max(2.5, float(duration_sec))
 
     if not animated_ok or not raw_i2v.exists():
-        # حصة I2V المجانية خلصت على كل الحسابات النهاردة: بدل إيقاف الفيديو كله
-        # (وده اللي كان بيوقع الإنتاج كل يوم) بنحرّك الكادر السينمائي نفسه محلياً
-        # بحركة كاميرا Ken Burns — المشهد بيكمل والفيديو بيتنشر.
-        print(f"[~] I2V unavailable for scene #{call_idx+1} (HF quota) → local Ken Burns motion fallback")
-        return _local_motion_clip(img_path, out_mp4, is_vertical=is_vertical,
-                                  duration_sec=duration_sec, call_idx=call_idx)
+        # 🔴 صاحب المشروع (14-12-2026): ممنوع Ken Burns على صورة ثابتة وممنوع ستوك.
+        # رجوع أخير فقط: لو الكادر نفسه اتولّد بالذكاء الاصطناعي ونجح تاني — وإلا فشل نظيف.
+        print(f"[~] I2V unavailable for scene #{call_idx+1} (HF quota) → NO stock / NO static plate. "
+              f"AI retry with a fresh keyframe is handled by the caller.")
+        return False
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
@@ -770,6 +785,10 @@ def _pixabay_video_clip(query: str, out_mp4: Path, is_vertical: bool = True,
                         duration_sec: float = 5.0, call_idx: int = 0) -> bool:
     """رديف حقيقي بدون أي حصة ZeroGPU: Pixabay Videos (مفتاح مجاني)."""
     out_mp4 = Path(out_mp4)
+    # 🔴 صاحب المشروع (14-12-2026): ممنوع Pixabay/أي ستوك تماماً — كل المشاهد AI-generated.
+    if os.environ.get("EQ_STOCK_VIDEO", "forbidden").strip().lower() != "allowed":
+        print("[✗] Stock/Pixabay video is FORBIDDEN by owner policy — skipping.")
+        return False
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key:
         return False
@@ -805,6 +824,41 @@ def _pixabay_video_clip(query: str, out_mp4: Path, is_vertical: bool = True,
     return False
 
 
+def _ai_motion_retry(prompt: str, img_a: Path, out_mp4: Path, is_vertical: bool,
+                     duration_sec: float, call_idx: int, prefer_wan: bool,
+                     rounds: int = 3) -> bool:
+    """🔁 إعادة محاولة حقيقية بالذكاء الاصطناعي فقط — ممنوع الإنزال للستوك/اللوحة الثابتة.
+
+    كل محاولة بتولّد **كادر جديد** (keyframe) بمود حركة مختلف عن اللي فات،
+    عشان الحصة المجانية المرة قد يكون فاضت بمود معين أو النقطة الواحدة مش فاضية.
+    """
+    motion_modes = [
+        "the object slowly rotates while its surface transforms, camera dolly-in",
+        "camera cranes upward as the material blooms with light, macro detail",
+        "camera orbits around the object, volumetric dust and god-rays, transformation",
+        "extreme macro rack focus as the surface changes state, cinematic light sweep",
+    ]
+    for r in range(max(1, int(rounds))):
+        try:
+            generate_flux_image(prompt, img_a, is_vertical=is_vertical,
+                                call_idx=call_idx * 7 + r + 1, angle_variant="main")
+        except Exception as _e:
+            print(f"[!] keyframe retry {r+1} failed: {_e}")
+        if not img_a.exists() or img_a.stat().st_size < 12000:
+            continue
+        mp = f"{prompt} — camera motion: {motion_modes[r % len(motion_modes)]}"
+        try:
+            if animate_image_to_hd_video(
+                img_path=img_a, motion_prompt=mp, out_mp4=out_mp4,
+                is_vertical=is_vertical, duration_sec=duration_sec,
+                call_idx=call_idx + 40 + r, prefer_wan=prefer_wan
+            ):
+                return True
+        except Exception as _e:
+            print(f"[!] I2V retry {r+1} failed for scene #{call_idx+1}: {_e}")
+    return False
+
+
 def generate_flux_motion_clip(
     prompt: str,
     out_mp4: Path,
@@ -814,7 +868,12 @@ def generate_flux_motion_clip(
     existing_img: Optional[Path] = None,
     prefer_wan: bool = False
 ) -> bool:
-    """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024)."""
+    """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024).
+
+    🔴 ممنوع (صاحب المشروع 14-12-2026): Pixabay أو أي ستوك، وممنوع اللوحة الثابتة
+    بالكاميرا الطالعة النازلة. لو الذكاء الاصطناعي فشل في كل المحاولات، الكادر
+    يولّد تاني بزوايا/حركة مختلفة لحد ما ينجح — أو يفشل المشهد بدون أي ستوك.
+    """
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
@@ -823,14 +882,11 @@ def generate_flux_motion_clip(
         generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
     if not img_a.exists() or img_a.stat().st_size < 12000:
-        # FLUX خلصت حصته على كل الحسابات: نجرّب ستوك فيديو حقيقي (مجاني)،
-        # ولو فشل ننزل للوحة المحلية + حركة محلية (ضمان إكمال الإنتاج).
-        print(f"[~] FLUX keyframe unavailable for scene #{call_idx+1} → stock/local motion fallback")
-        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
-                               duration_sec=duration_sec, call_idx=call_idx):
+        print(f"[{'~'}] FLUX keyframe unavailable for scene #{call_idx+1} → AI retry only (no stock)")
+        if _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
+                            call_idx, prefer_wan):
             return True
-        return _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
-                                  duration_sec=duration_sec, call_idx=call_idx)
+        return False
 
     try:
         ok = animate_image_to_hd_video(
@@ -843,22 +899,13 @@ def generate_flux_motion_clip(
             prefer_wan=prefer_wan
         )
     except Exception as e:
-        print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → stock/local motion fallback")
-        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
-                               duration_sec=duration_sec, call_idx=call_idx):
-            ok = True
-        else:
-            ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
-                                    duration_sec=duration_sec, call_idx=call_idx)
+        print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → AI retry only")
+        ok = False
+
     if not ok:
-        # 🔴 سقف الوقت/الحصة أو فشل المحرك: ناتج مضمون بدل مسار ناقص يوقع الـ concat.
-        print(f"[~] I2V غير متاح للمشهد #{call_idx+1} → ستوك مجاني / لوحة محلية")
-        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
-                               duration_sec=duration_sec, call_idx=call_idx):
-            ok = True
-        else:
-            ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
-                                    duration_sec=duration_sec, call_idx=call_idx)
+        print(f"[~] I2V غير متاح للمشهد #{call_idx+1} → إعادة محاولة بالذكاء الاصطناعي فقط (ممنوع ستوك/لوحة ثابتة)")
+        ok = _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
+                              call_idx, prefer_wan)
     return ok
 
 
@@ -889,21 +936,26 @@ def fetch_real_stock_video_clip(
     call_idx: int = 0,
     **kwargs
 ) -> bool:
-    """🔒 رديف حقيقي بدون أي حصة ZeroGPU: Pixabay Videos (مفتاح مجاني).
+    """🔒 رديف الذكاء الاصطناعي فقط (صاحب المشروع 14-12-2026): ممنوع Pixabay/ستوك.
 
-    قبل كده كانت الدالة بتنادي على نفس محرك HF، فكانت بتحرق الحصة مرتين
-    من غير أي بديل حقيقي. دلوقتي ننزّل فيديو ستوك حقيقي ونقصّه على مدة المشهد،
-    ولو المفتاح مش موجود أو فشل نرجع للمحرك القديم.
+    قبل كده كانت الدالة بتنادي على Pixabay أولاً — دلوقتي الستوك ممنوع نهائياً
+    والمسار كله ذكاء اصطناعي (كادر + I2V) مع إعادة محاولة بزاوية جديدة.
     """
-    if _pixabay_video_clip(query, out_mp4, is_vertical=is_vertical,
-                           duration_sec=duration_sec, call_idx=call_idx):
-        return True
-    return generate_flux_motion_clip(
+    if generate_flux_motion_clip(
         prompt=query,
         out_mp4=out_mp4,
         is_vertical=is_vertical,
         duration_sec=duration_sec,
         call_idx=call_idx
+    ):
+        return True
+    # إعادة محاولة أخيرة بزاوية/حركة مختلفة — من غير أي ستوك
+    return generate_flux_motion_clip(
+        prompt=f"{query} — alternate cinematic angle, moving camera, object transformation",
+        out_mp4=out_mp4,
+        is_vertical=is_vertical,
+        duration_sec=duration_sec,
+        call_idx=call_idx + 5
     )
 
 

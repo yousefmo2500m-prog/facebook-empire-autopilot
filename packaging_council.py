@@ -496,11 +496,18 @@ def _generate_flux_thumbnail_artwork(
         thumb_visual_prompt,
         flags=re.I,
     )
+    # 🧹 بند 5 (صاحب المشروع 14-12-2026): الصورة المصغّرة لازم تكون من الفيديو نفسه —
+    # ممنوع بطل/ملامح في الغلاف، وممنوع ستوك. اللقطة بتؤخذ من كادر الفيديو الفعلي.
+    _no_people = any(k in thumb_visual_prompt.lower() for k in (
+        "no people", "no protagonist", "no faces", "no human", "no hero", "object only"))
     viral_thumb_prompt = (
         f"Documentary photograph taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: "
         f"{clean_p}. "
-        f"Authentic lifelike human skin pores and natural facial expression, true-to-life natural colors, "
-        f"sharp optical focus on the subject and object, zero CGI, zero plastic skin, zero yellow tint, no text, no numbers, no watermark."
+        + ("The subject is the OBJECT / ARTEFACT / PLACE itself. Absolutely no people, no faces, no hands, "
+           "no human silhouette. " if _no_people else
+           "No hero close-up: the subject is the object/event, no face filling the frame. ")
+        + "true-to-life natural colors, sharp optical focus on the subject and object, zero CGI, "
+          "zero plastic skin, zero yellow tint, no text, no numbers, no watermark."
     )
 
     # 1. استدعاء مباشر لمحرك black-forest-labs/FLUX.1-dev (24 خطوة واقعية فائقة) عبر حوض الـ 100 توكن
@@ -901,6 +908,8 @@ def render_ab_thumbnail_candidates(
         if not flux_16x9_jpg.exists():
             _generate_flux_thumbnail_artwork(t_prompt, flux_16x9_jpg, is_vertical=False, seed_idx=idx + 1)
 
+        # 🧹 بند 5: الصورة المصغّرة لازم تكون **من كادر الفيديو نفسه** — لو توليد الغلاف
+        # فشل، نأخذ لقطة حقيقية من الفيديو بدل أي بديل من خارج الفيديو.
         if not flux_16x9_jpg.exists() and video_path and video_path.exists():
             subprocess.run(
                 ["ffmpeg", "-y", "-ss", "0.5", "-i", str(video_path), "-frames:v", "1", "-q:v", "2", str(flux_16x9_jpg)],

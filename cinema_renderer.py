@@ -375,6 +375,11 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
 
 
 def _generate_procedural_segment(seg_path: Path, is_vertical: bool, duration_sec: float) -> bool:
+    # 🔴 بند 2/4 (صاحب المشروع 14-12-2026): ممنوع مقاطع إجرائية رمادية (cellauto) —
+    # دي كانت بتطلع كمقاطع رمادية/سوداء باهتة. بقت معطّلة افتراضياً.
+    if os.environ.get("EQ_NO_PROCEDURAL_FALLBACK", "1").strip() not in ("0", "false", "False"):
+        print("[✗] Procedural grey/cellauto fallback is FORBIDDEN by owner policy — skipping.")
+        return False
     res = "1080x1920" if is_vertical else "1920x1080"
     dur = max(2.0, min(20.0, float(duration_sec)))
     try:
@@ -939,7 +944,20 @@ def render_vertical_reel(
         vp = Path(vp)
         clip_dur = timings[i]["dur"] if i < len(timings) else (total_dur / len(video_clips))
         if not vp.exists() or vp.stat().st_size < 10000:
-            _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
+            # 🔴 بند 2: ممنوع مقاطع إجرائية/لوحة ثابتة — نكرّر أقرب مشهد ناجح بدل أي بديل رمادي
+            _rep = None
+            for _c in video_clips:
+                if Path(_c).exists() and Path(_c).stat().st_size >= 10000:
+                    _rep = Path(_c)
+                    break
+            if _rep is not None:
+                try:
+                    import shutil as _sh0
+                    _sh0.copyfile(_rep, seg)
+                except Exception:
+                    pass
+            else:
+                _generate_procedural_segment(seg, is_vertical=True, duration_sec=clip_dur)
             seg_paths.append(seg)
             continue
 
@@ -973,7 +991,9 @@ def render_vertical_reel(
         if seg_paths and seg_paths[0].exists():
             shutil.copy(seg_paths[0], merged_v)
         else:
-            _generate_procedural_segment(merged_v, is_vertical=True, duration_sec=total_dur)
+            # 🔴 بند 2: ممنوع الإجراء الرمادي — لو مفيش أي مقطع، سيب الملف ناقص
+            # (البوابة النهائية هترفض النشر بدل ما تنشر فيديو رمادي).
+            print("[!] No visual segments available and procedural fallback is forbidden.")
 
     ass_p = work_dir / "subs.ass"
     build_ass_subtitles(scenes, hook_badge, total_dur, ass_p, audio_path=audio_path, is_vertical=True)
@@ -1436,13 +1456,19 @@ def render_horizontal_documentary(
     if not subbed_clips:
         # شبكة أمان أخيرة: كل المقاطع ناقصة → مقاطع محلية بنفس مدد المشاهد
         # بدل كتابة مسارات مش موجودة في قائمة الـ concat (سبب فشل "Error opening input files")
-        print("[!] كل مقاطع الفيديو الطويل ناقصة — توليد مقاطع محلية احتياطية بنفس التوقيتات")
+        print("[!] كل مقاطع الفيديو الطويل ناقصة — إعادة استخدام أي مقطع ناجح (ممنوع مقاطع رمادية)")
         subbed_clips = []
-        for _i in range(len(scenes)):
-            _pc = work_dir / f"v14_hproc_{_i:02d}.mp4"
-            _pdur = float(timings[_i]["dur"]) if _i < len(timings) else max(3.0, total_dur / max(1, len(scenes)))
-            _generate_procedural_segment(_pc, is_vertical=False, duration_sec=_pdur)
-            subbed_clips.append(_pc)
+        _any = None
+        for _c in video_clips:
+            if _c is not None and Path(_c).exists() and Path(_c).stat().st_size > 10000:
+                _any = Path(_c)
+                break
+        if _any is not None:
+            subbed_clips = [_any for _ in range(len(scenes))]
+        else:
+            # مفيش أي مشهد ناجح أصلاً → سيب القايمة فاضية عشان يطلع خطأ واضح
+            # بدل ما ينتج فيلم رمادي من الإجراء الاحتياطي.
+            print("[✗] No valid long-form visual clip exists — refusing to render a grey procedural film.")
     print(f"[i] مشاهد مدمجة: {len(subbed_clips)}")
     v_concat = work_dir / "v14_hsubbed_concat.txt"
     with open(v_concat, "w", encoding="utf-8") as f:

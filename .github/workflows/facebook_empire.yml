@@ -56,8 +56,9 @@ jobs:
           echo "🔎 [PREFLIGHT] فحص أن كل الأسرار المطلوبة موجودة فعلاً قبل أي إنتاج:"
           python -u - <<'PYEOF'
           import os
+          # 🧯 بند 6: لو أي مفتاح/توكن أساسي ناقص، ده يظهر هنا باسمه بالظبط.
           required = ["FB_PAGE_ACCESS_TOKEN","YOUTUBE_CLIENT_ID","YOUTUBE_CLIENT_SECRET",
-                      "GEMINI_API_KEY","GROQ_API_KEY","HF_TOKEN_1","FISH_KEY_1","PIXABAY_API_KEY"]
+                      "GEMINI_API_KEY","GROQ_API_KEY","HF_TOKEN_1","FISH_KEY_1"]
           missing = [k for k in required if not os.environ.get(k,"").strip()]
           hf = [k for k in os.environ if k.startswith("HF_TOKEN_") and os.environ[k].strip()]
           print(f"   أسرار ناقصة: {missing if missing else 'لا شيء ✅'}")
@@ -215,6 +216,10 @@ jobs:
           EQ_LONG_MULTI_ANGLE: "0"
           EQ_FLUX_MAX_TRY: "14"
           EQ_VOICE_PARALLEL: "3"
+          # 🔴 بند 2/4 من ملاحظات صاحب المشروع (14-12-2026): كل المشاهد AI-generated
+          # — ممنوع Pixabay/أي ستوك، وممنوع اللوحة الثابتة بالكاميرا الطالعة النازلة.
+          EQ_STOCK_VIDEO: "forbidden"
+          EQ_NO_STATIC_PLATES: "1"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}

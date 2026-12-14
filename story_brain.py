@@ -817,6 +817,16 @@ def _finalize_story(
         "protagonist_anchor_en": protag_anchor,
         "world_setting_anchor_en": world_anchor,
     }
+    # 🎥 صاحب المشروع (14-12-2026): مفيش بطل/ملامح — دستور الاتصال البصري يبقى «الشيء/الموقف»
+    try:
+        res["movie_visual_bible"]["subject_anchor_en"] = (
+            "the OBJECT / ARTEFACT / PLACE itself as the only subject — never a person's face, "
+            "never hands, never a human silhouette"
+        )
+        protag_anchor = "no protagonist — the subject is the object/event itself"
+        res["movie_visual_bible"]["protagonist_anchor_en"] = protag_anchor
+    except Exception:
+        pass
 
     for idx, sc in enumerate(scenes):
         d_raw = str(sc.get("dialogue", "")).strip()
@@ -828,10 +838,19 @@ def _finalize_story(
 
         # ضمان وصف بصري متصل كفيلم سينمائي واحد يترجم الحدث المنطوق حرفياً أمام المشاهد بدون مشاهد عابرة عشوائية
         vp = str(sc.get("visual_prompt", "")).strip()
-        if protag_anchor[:24].lower() not in vp.lower() and "same protagonist" not in vp.lower():
+        if "no protagonist" in protag_anchor.lower():
+            # 🎥 اتجاه صاحب المشروع: مفيش بطل — الحدث/الشيء هو _subject_
+            vp = ("Cinematic situational shot of the event/object itself, "
+                  "NO people, NO faces, NO hands, NO human silhouette. ") + vp
+        elif protag_anchor[:24].lower() not in vp.lower() and "same protagonist" not in vp.lower():
             vp = f"Continuous 35mm movie scene featuring {protag_anchor} inside {world_anchor}: {vp}"
         if "no text" not in vp.lower():
             vp = f"{vp}, realistic live-action actors and motion, zero text, no letters, no numbers, no watermark"
+        try:
+            from visual_directive import sanitize_visual_prompt as _sanitize
+            vp = _sanitize(vp, channel_info)
+        except Exception:
+            pass
         sc["visual_prompt"] = vp
         sc["continuity_anchor"] = f"{protag_anchor}, {world_anchor}"
 
@@ -1022,7 +1041,19 @@ def expand_story_to_long_documentary(
     protag_anchor = str(vb.get("protagonist_anchor_en") or "Egyptian lead investigator in a dark charcoal coat with expressive realistic face").strip()
     world_anchor = str(vb.get("world_setting_anchor_en") or "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K daylight white balance and vibrant true-to-life colors").strip()
 
-    is_multi_actor = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or "بين العوالم" in c_name
+    # 🎥 صاحب المشروع (14-12-2026): مفيش بطل/ملامح — كل مشهد موقف/شيء مبهر
+    try:
+        from visual_directive import visual_directive as _vd_long
+        _long_visual_ar = _vd_long(channel_info, "ar")
+        _long_visual_en = _vd_long(channel_info, "en")
+        protag_anchor = ("no protagonist, no human face, no hands — the subject is the object, "
+                         "the place or the event itself")
+    except Exception:
+        _long_visual_ar = ""
+        _long_visual_en = ""
+
+    # 🔴 بند 3: راوٍ واحد لكل القنوات — ممنوع بطل/ملامح
+    is_multi_actor = False
 
     # توليد الفيلم الطويل (24 مشهداً متصلاً) على جزأين (كل جزء 12 مشهداً غنياً من 27-33 كلمة للمشهد) لضمان مدة لا تقل عن 5 إلى 6+ دقائق
     prompt_part1 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
@@ -1033,10 +1064,11 @@ def expand_story_to_long_documentary(
 ⚠️ قواعد الاسكريبت والاتصال السينمائي الصارمة:
 1. طول كل مشهد: **من 27 إلى 33 كلمة كاملة** بالعامية المصرية الصافية الساحرة (ممنوع الاختصار نهائياً! كل مشهد يجب أن يكون فقرة سردية درامية مشوقة مدتها 11-14 ثانية من الكلام المتصل).
 2. حبكة تشد المشاهد للنهاية (Zero Fluff): ممنوع الكلام الإنشائي أو العام! اذكر تفاصيل مادية دقيقة (أسماء، تواريخ، أرقام، شكل المكان، الدليل الغريب، الخدعة اللي ضللت الكل، وحلقة تشويق مفتوحة في نهاية كل مشهد تسحب المشاهد للمشهد اللي بعده).
+{_long_visual_ar}
 3. ترابط المشاهد كفيلم سينمائي متصل (`Movie Visual Continuity`):
    - البطل/المحقق الثابت في كل المشاهد: `{protag_anchor}`
    - بيئة وإضاءة الفيلم الثابتة: `{world_anchor}`
-   - كل `visual_prompt` يجب أن يصور نفس البطل في نفس العالم وهو ينفذ الحدث الذي يُحكى في جملة المشهد حرفياً أمام الكاميرا (لقطة متصلة باللقطة السابقة وليست مشاهد عابرة عشوائية).
+   - كل `visual_prompt` يجب أن يصور **الموقف والشيء المادي نفسه** (مش وش بطل) وهو ينفذ الحدث الذي يُحكى في جملة المشهد حرفياً أمام الكاميرا، بلقطة متحركة متصلة باللقطة اللي قبلها (ممنوع زوم ثابت على صورة).
 4. ممنوع الفصحى نهائياً (الذي، التي، لماذا، كيف، هذا، هذه، عندما، لم يكن، الآن، داخل).
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 1 إلى 12):
@@ -1068,7 +1100,7 @@ def expand_story_to_long_documentary(
 ⚠️ القواعد الإلزامية للمشاهد من 13 إلى 24:
 1. طول كل مشهد: **من 27 إلى 33 كلمة كاملة** بالعامية المصرية الصافية (11-14 ثانية لكل مشهد).
 2. تصعيد درامي وتحقيقي عبقري: المشاهد 13-17 تكشف المفاجأة التي قلبت التحقيق رأساً على عقب، المشاهد 18-22 تشرح بالمللي إزاي الحدث تم وإيه الغلطة الصغيرة اللي كشفت كل حاجة، والمشهدان 23-24 يقدمان الذروة النهائية وسؤال النقاش المفتوح للمشاهدين (ممنوع تماماً ذكر عبارة 'شاشة النهاية' كمشهد داخل الحوار).
-3. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات تصور نفس البطل (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يكمل الفعل الدرامي خطوة بخطوة.
+3. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بحركة كاميرا حقيقية.
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 13 إلى 24):
 {{
@@ -1091,7 +1123,7 @@ def expand_story_to_long_documentary(
 
 ⚠️ القواعد الإلزامية للمشاهد من 25 إلى 36:
 1. طول كل مشهد: **من 24 إلى 32 كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100% (بحيث يتكون الفيلم الكامل من **36 مشهداً بصرياً مستقلاً ومتصلاً** مدتها الإجمالية 6 إلى 8+ دقائق).
-2. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات الـ 12 تصور نفس البطل (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يكمل الفعل الدرامي خطوة بخطوة بزاوية تصوير جديدة لكل مشهد.
+2. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات الـ 12 تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بزاوية تصوير وحركة كاميرا جديدة لكل مشهد.
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 25 إلى 36):
 {{
@@ -1364,7 +1396,9 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
 
-    is_multi_actor = c_slug in ("ch2_bayn_alawalim", "ch9_between_worlds_en") or c_id in ("fb_ch2_between_worlds", "fb_ch7_between_worlds_en") or "بين العوالم" in c_name
+    # 🔴 بند 3 من ملاحظات صاحب المشروع (14-12-2026): ممنوع «بطل» ولا ملامح —
+    # الراوي واحد لكل القنوات (حتى بين العوالم): المشاهد للموقف مش لشخص.
+    is_multi_actor = False
     actor_mode_rule_ar = (
         "2. تعدد الشخصيات الحوارية (خاص بقناة بين العوالم): حوار درامي حي بالعامية المصرية يضم الراوي والأبطال (hero, female_lead, elder)."
         if is_multi_actor
@@ -1381,6 +1415,16 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     end_screen_rule_ar = "3. ممنوع منعاً باتاً ذكر شاشة النهاية كمشهد داخل الحوار أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد الأخير."
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
+
+    # 🎥 توجيه الأسلوب البصري لصاحب المشروع (14-12-2026): مفيش بطل/ملامح — مشاهد أشياء ومواقف مبهرة
+    try:
+        from visual_directive import visual_directive as _vd
+        _visual_rule_ar = _vd(channel_info, "ar")
+        _visual_rule_en = _vd(channel_info, "en")
+    except Exception as _vd_e:
+        print(f"   [!] visual_directive notice: {_vd_e}")
+        _visual_rule_ar = ""
+        _visual_rule_en = ""
 
     # نوع المحتوى: وثائقي حقيقي أم خيال — بيتحدد لكل قناة على حدة
     from inspiration_policy import mode_rules_for as _mode_rules
@@ -1411,6 +1455,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 
     if lang == "ar":
         system_prompt = f"""أنت مخرج ومؤلف سينمائي مصري عبقري متخصص في كتابة القصص والوثائقيات الفيروسية التي تحبس الأنفاس لقناة '{c_name}'.
+{_visual_rule_ar}
 التخصص والموضوع: {c_theme}
 الهوية والأسلوب: {c_style}
 {channel_specific_rules}
@@ -1497,6 +1542,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 }}"""
     else:
         system_prompt = f"""You are an elite theatrical mystery director and master screenwriter for '{c_name}'.
+{_visual_rule_en}
 Niche & Theme: {c_theme}
 Tone & Style: {c_style}
 {inspiration_guidance(channel_info)}

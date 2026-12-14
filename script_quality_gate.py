@@ -126,6 +126,24 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
 
     # ⑨ فحص نوع المحتوى — بيتغير حسب القناة (وثائقي ولا خيال)
     _mode = str(stats.get("content_mode") or "").strip()
+    # ⑨أ 🔴 بند 1/2 من ملاحظات صاحب المشروع (14-12-2026): ممنوع أي بطل/ملامح في
+    # الوصف البصري نهائياً، وممنوع إيحاء «كاميرا على صورة ثابتة».
+    try:
+        _vd_block = 0
+        for s in scenes:
+            _vp = str(s.get("visual_prompt", "")).lower()
+            if any(h in _vp for h in ("protagonist", "hero face", "his face", "her face",
+                                      "close-up of his face", "expressive face",
+                                      "facial features", "وش البطل", "ملامح البطل")):
+                _vd_block += 1
+        stats["protagonist_shots"] = _vd_block
+        if _vd_block:
+            problems.append(
+                f"{_vd_block} مشاهد فيها بطل/ملامح في الوصف البصري — ممنوع نهائياً: "
+                "الوصف لازم يكون للموقف/الشيء نفسه")
+    except Exception:
+        pass
+
     if lang == "ar" and _mode == "documentary":
         blob_ar = " ".join(str(x.get("dialogue", "")) for x in scenes)
         has_year = bool(re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b|سنة\s+[أ-ي]+", blob_ar))

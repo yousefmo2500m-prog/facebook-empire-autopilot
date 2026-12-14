@@ -311,19 +311,37 @@ def produce_long_documentary(
                 except Exception:
                     ok_a = False
                 if not ok_a or not clip_a.exists() or clip_a.stat().st_size < 20000:
-                    try:
-                        fetch_real_stock_video_clip(sc.get("stock_query", vp_a), clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2)
-                    except Exception as _fe:
-                        print(f"   [!] Scene #{idx+1} ShotA fallback notice: {_fe}")
+                    # 🔴 ممنوع ستوك/Pixabay — إعادة محاولة AI بزاوية/حركة جديدة
+                    for _r in range(3):
+                        try:
+                            ok_a = generate_ai_video_clip(
+                                f"{vp_a} — alternate angle #{_r+1}, camera dolly-in, object transforms",
+                                clip_a, is_vertical=False, duration_sec=dur_a,
+                                call_idx=idx * 2 + 11 + _r, channel_id=ch_id,
+                                dialogue=sc.get("dialogue", ""))
+                        except Exception as _fe:
+                            print(f"   [!] Scene #{idx+1} ShotA AI retry notice: {_fe}")
+                            ok_a = False
+                        if ok_a and clip_a.exists() and clip_a.stat().st_size >= 20000:
+                            break
                 try:
                     ok_b = generate_ai_video_clip(vp_b, clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                 except Exception:
                     ok_b = False
                 if not ok_b or not clip_b.exists() or clip_b.stat().st_size < 20000:
-                    try:
-                        fetch_real_stock_video_clip(sc.get("stock_query", vp_b), clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1)
-                    except Exception as _fe:
-                        print(f"   [!] Scene #{idx+1} ShotB fallback notice: {_fe}")
+                    # 🔴 ممنوع ستوك/Pixabay — إعادة محاولة AI بزاوية/حركة جديدة
+                    for _r in range(3):
+                        try:
+                            ok_b = generate_ai_video_clip(
+                                f"{vp_b} — alternate angle #{_r+1}, camera orbits, state change visible",
+                                clip_b, is_vertical=False, duration_sec=dur_b,
+                                call_idx=idx * 2 + 21 + _r, channel_id=ch_id,
+                                dialogue=sc.get("dialogue", ""))
+                        except Exception as _fe:
+                            print(f"   [!] Scene #{idx+1} ShotB AI retry notice: {_fe}")
+                            ok_b = False
+                        if ok_b and clip_b.exists() and clip_b.stat().st_size >= 20000:
+                            break
                 if clip_a.exists() and clip_b.exists():
                     import subprocess
                     try:
@@ -378,10 +396,19 @@ def produce_long_documentary(
                 print(f"[!] Scene #{idx+1} 16:9 I2V fallback notice: {e}")
                 ok = False
             if not ok or not clip_p.exists() or clip_p.stat().st_size < 20000:
-                try:
-                    fetch_real_stock_video_clip(sc.get("stock_query", sc.get("visual_prompt", "")), clip_p, is_vertical=False, duration_sec=sc_dur, call_idx=idx)
-                except Exception as _fe:
-                    print(f"[!] Scene #{idx+1} 16:9 fallback notice: {_fe}")
+                # 🔴 ممنوع ستوك/Pixabay — إعادة محاولة AI فقط
+                for _r in range(3):
+                    try:
+                        ok = generate_ai_video_clip(
+                            f"{sc.get('visual_prompt', '')} — alternate angle #{_r+1}, moving camera",
+                            clip_p, is_vertical=False, duration_sec=sc_dur,
+                            call_idx=idx * 7 + 3 + _r, channel_id=ch_id,
+                            dialogue=sc.get("dialogue", ""))
+                    except Exception as _fe:
+                        print(f"[!] Scene #{idx+1} 16:9 AI retry notice: {_fe}")
+                        ok = False
+                    if ok and clip_p.exists() and clip_p.stat().st_size >= 20000:
+                        break
             if not clip_p.exists() or clip_p.stat().st_size < 20000:
                 # آخر ملاذ: أي لقطة A/B اتولدت لهذا المشهد أحسن من مسار ناقص يوقع الـ concat
                 for _cand in (temp_dir / f"hclip_{idx:02d}_a.mp4", temp_dir / f"hclip_{idx:02d}_b.mp4"):
@@ -457,26 +484,29 @@ def produce_long_documentary(
             t_cursor += float(sc.get("audio_duration", 5.5))
         chapters_block = "\n".join(chapters_lines)
 
-        if is_en:
-            cliff = story.get("cliffhanger_hook", f"If this documentary gripped you, hit Like and Subscribe to {ch_name} for our next full investigation!")
-            pinned = story.get("pinned_comment", "🔥 After watching the full investigation, what is your theory on the final clue? Write your analysis below 👇")
-            desc = (
-                f"{doc_title} — {cliff}\n\n"
-                f"In this full-length episode of {ch_name}: {full_narration[:700]}...\n\n"
-                f"⏱️ Documentary Chapters:\n{chapters_block}\n\n"
-                f"#Documentary #Mystery #{ch_name.replace(' ', '_')}"
-            )
-            tags = [ch_name, "documentary", "history", "mystery", "investigation", "full episode"]
-        else:
-            cliff = story.get("cliffhanger_hook", f"لو الوثائقي ده شدك اعمل لايك واشترك في قناة «{ch_name}» عشان تتابع التحقيقات والأفلام الجاية!")
-            pinned = story.get("pinned_comment", "🔥 بعد ما شفت التفاصيل الكاملة في الفيديو.. تفتكر إيه السر الحقيقي ورا الدليل الأخير؟ اكتب تحليلك في التعليقات 👇")
-            desc = (
-                f"{doc_title} — {cliff}\n\n"
-                f"في هذه الحلقة الطويلة الكاملة من قناة «{ch_name}»: {full_narration[:700]}...\n\n"
-                f"⏱️ فصول ومحطات الحلقة:\n{chapters_block}\n\n"
-                f"#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_التاريخ #غموض"
-            )
-            tags = [ch_name, "وثائقي", "قصص غموض", "تحقيقات", "أسرار التاريخ", "حلقة كاملة"]
+        # 🧹 بوابة النظافة (صاحب المشروع): وصف/تعليق مثبّت/وسوم مربوطين بالفيديو نفسه
+        try:
+            from content_hygiene import clean_long_packaging
+            doc_title, desc, pinned, tags = clean_long_packaging(
+                story, ch_name, doc_title, full_narration, chapters_block, is_en)
+        except Exception as _hy2:
+            print(f"[!] content_hygiene long notice: {_hy2}")
+            if is_en:
+                cliff = story.get("cliffhanger_hook", f"If this documentary gripped you, hit Like and Subscribe to {ch_name} for our next full investigation!")
+                pinned = story.get("pinned_comment", "🔥 After watching the full investigation, what is your theory on the final clue? Write your analysis below 👇")
+                desc = (f"{doc_title} — {cliff}\n\n"
+                        f"In this full-length episode of {ch_name}: {full_narration[:700]}...\n\n"
+                        f"⏱️ Documentary Chapters:\n{chapters_block}\n\n"
+                        f"#Documentary #Mystery #{ch_name.replace(' ', '_')}")
+                tags = [ch_name, "documentary", "history", "mystery", "investigation", "full episode"]
+            else:
+                cliff = story.get("cliffhanger_hook", f"لو الوثائقي ده شدك اعمل لايك واشترك في قناة «{ch_name}» عشان تتابع التحقيقات والأفلام الجاية!")
+                pinned = story.get("pinned_comment", "🔥 بعد ما شفت التفاصيل الكاملة في الفيديو.. تفتكر إيه السر الحقيقي ورا الدليل الأخير؟ اكتب تحليلك في التعليقات 👇")
+                desc = (f"{doc_title} — {cliff}\n\n"
+                        f"في هذه الحلقة الطويلة الكاملة من قناة «{ch_name}»: {full_narration[:700]}...\n\n"
+                        f"⏱️ فصول ومحطات الحلقة:\n{chapters_block}\n\n"
+                        f"#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_التاريخ #غموض")
+                tags = [ch_name, "وثائقي", "قصص غموض", "تحقيقات", "أسرار التاريخ", "حلقة كاملة"]
 
         pub_res = publish_empire_content_direct(
             channel_info=channel,
@@ -734,11 +764,22 @@ def execute_channel_pipeline(
                 except Exception as _ce:
                     print(f"[!] Scene #{idx+1} I2V notice: {_ce}")
                     ok = False
-                if not ok or not clip_p.exists():
-                    try:
-                        fetch_real_stock_video_clip(sc.get("stock_query", sc.get("visual_prompt", "")), clip_p, is_vertical=True, duration_sec=sc_dur, call_idx=idx)
-                    except Exception as _ce2:
-                        print(f"[!] Scene #{idx+1} fallback notice: {_ce2}")
+                if (not ok or not clip_p.exists() or clip_p.stat().st_size < 20000):
+                    # 🔴 ممنوع ستوك/Pixabay (صاحب المشروع): إعادة محاولة AI بزاوية جديدة بس.
+                    for _r in range(3):
+                        try:
+                            ok2 = generate_ai_video_clip(
+                                sc.get("visual_prompt", ""),
+                                clip_p, is_vertical=True, duration_sec=sc_dur,
+                                call_idx=idx * 5 + _r + 7,
+                                channel_id=ch_id, dialogue=sc.get("dialogue", ""))
+                        except Exception as _ce2:
+                            print(f"[!] Scene #{idx+1} AI retry notice: {_ce2}")
+                            ok2 = False
+                        if ok2 and clip_p.exists() and clip_p.stat().st_size >= 20000:
+                            break
+                    print(f"[{'✓' if clip_p.exists() and clip_p.stat().st_size >= 20000 else '✗'}] "
+                          f"Scene #{idx+1} AI-only retry done (stock/Pixabay forbidden)")
                 return idx, clip_p
 
             clip_map = {}
@@ -810,26 +851,14 @@ def execute_channel_pipeline(
         clean_title = story["hook_title"]
         full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
 
-        if is_en:
-            cliff = story.get("cliffhanger_hook", "If this mystery gripped you, hit Like so it reaches others and Subscribe for a new case every night at 8 PM!")
-            pinned = story.get("pinned_comment", "🔥 What do you think really happened here? Write your full analysis below 👇")
-            caption = f"{clean_title}\n\n{cliff}\n\n#Reels #Mystery #{ch_name.replace(' ', '_')}"
-            yt_seo_desc = (
-                f"{clean_title} — {cliff}\n\n"
-                f"{full_narration[:600]}...\n\n"
-                f"#Shorts #Mystery #{ch_name.replace(' ', '_')}"
-            )
-            tags = [ch_name, "mystery stories", "true crime", "unsolved mysteries", "documentary shorts"]
-        else:
-            cliff = story.get("cliffhanger_hook", "لو القصة شدتك اعمل لايك عشان توصل لغيرك واشترك في القناة لأن عندنا قضية وسر جديد كل يوم الساعة 8 مساءً!")
-            pinned = story.get("pinned_comment", "🔥 لو كنت مكانه في اللحظة دي.. كنت هتتصرف إزاي؟ اكتب رأيك في التعليقات 👇")
-            caption = f"{clean_title}\n\n{cliff}\n\n#ريلز #غموض #{ch_name.replace(' ', '_')}"
-            yt_seo_desc = (
-                f"{clean_title} — {cliff}\n\n"
-                f"{full_narration[:600]}...\n\n"
-                f"#Shorts #غموض #{ch_name.replace(' ', '_')}"
-            )
-            tags = [ch_name, "قصص غموض", "قصص واقعية", "تحقيقات", "ألغاز محيرة", "وثائقي قصير"]
+        # 🧹 بوابة النظافة (صاحب المشروع 14-12-2026): العنوان/الوصف/الكومنت/الصورة
+        # لازم تكون كلها متطابقة مع الفيديو نفسه — ممنوع تعليق من فيديو تاني أو وصف عام.
+        try:
+            from content_hygiene import clean_short_packaging
+            clean_title, caption, pinned, yt_seo_desc, tags = clean_short_packaging(
+                story, ch_name, clean_title, full_narration, is_en)
+        except Exception as _hy:
+            print(f"[!] content_hygiene short notice: {_hy}")
 
         best_thumb_path = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg")
         ab_candidates = []
