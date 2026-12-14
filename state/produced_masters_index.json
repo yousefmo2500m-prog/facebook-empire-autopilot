@@ -1,6 +1,6 @@
 {
-  "updated": 1797268058,
-  "run_id": "49334777327",
+  "updated": 1797271210,
+  "run_id": "49343455412",
   "pair": null,
   "masters": [
     {
@@ -112,6 +112,13 @@
       "run_id": "49265762518",
       "artifact": "masters-pair-None-49265762518",
       "ts": 1797248710
+    },
+    {
+      "path": "output/fb_ch1_mythic_lore_documentary_16x9.mp4",
+      "mb": 99.5,
+      "run_id": "49343455412",
+      "artifact": "masters-pair-None-49343455412",
+      "ts": 1797271210
     }
   ]
 }

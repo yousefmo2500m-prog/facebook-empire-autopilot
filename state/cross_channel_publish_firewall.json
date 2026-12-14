@@ -179,6 +179,30 @@
       "video_sha": "0cf9fe44f190281c69b2",
       "norm_title": "a mysterious secret file in mythic vault unlocks red cassette brain",
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "c3cdb764700ab864e7a9",
+      "norm_title": "ملف سري : السر المفقود اللي هينهز أساطيرنا القديمة!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "34335523cea0e93b4bd4",
+      "norm_title": "secret file: the lost mystery shattering our ancient legends",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "363f66d948975b8e8303",
+      "norm_title": "ملف سري : السر المفقود اللي هينهز أساطيرنا القديمة!",
+      "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "4e1d72848ca9f8d919b7",
+      "norm_title": "secret file: the lost mystery that shakes ancient legends!",
+      "video_file": "fb_ch6_mythic_vault_en_documentary_16x9.mp4"
     }
   ]
 }

@@ -5344,83 +5344,83 @@
       "created_at": "2026-12-14T15:06:01Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_279_60803",
-      "title": "The Unsealed Archive of Mythic Vault: Newly Declassified Investigation #279",
-      "core_entities": [
-        "unsealed",
-        "archive",
-        "mythic",
-        "vault",
-        "newly",
-        "declassified",
-        "investigation",
-        "unsealed"
-      ],
-      "fingerprint": "dde79fe6070d9faa",
-      "created_at": "2026-12-14T14:55:21Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_279_60276",
-      "title": "UNSEALING THE HEART OF ATLANTIS! Glowing Crystal FOUND!",
-      "core_entities": [
-        "unsealing",
-        "heart",
-        "atlantis",
-        "glowing",
-        "crystal",
-        "found",
-        "unsealed",
-        "archive"
-      ],
-      "fingerprint": "a6340aef2265afdb",
-      "created_at": "2026-12-14T14:58:03Z"
-    },
-    {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_276_66094",
-      "title": "الملف السري يفتح باب الأساطير المفقودة!",
+      "topic_key": "ch1_serdab_alasateer_inf_277_68425",
+      "title": "الملف السري بيقلب أساطير زمان!",
       "core_entities": [
         "الملف",
         "السري",
-        "يفتح",
-        "الاساطير",
-        "المفقوده",
+        "بيقلب",
+        "اساطير",
+        "زمان",
         "جديد",
         "سرداب",
         "الاساطير"
       ],
-      "fingerprint": "5b61dea976ad1dbd",
-      "created_at": "2026-12-14T16:35:06Z"
+      "fingerprint": "2135c0017218e808",
+      "created_at": "2026-12-14T17:13:55Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_278_68479",
+      "title": "أخدوا نفس، شوفوا المفتاح اللي بيضيء في يدنا!",
+      "core_entities": [
+        "اخدوا",
+        "نفس،",
+        "شوفوا",
+        "المفتاح",
+        "اللي",
+        "بيضيء",
+        "يدنا",
+        "جديد"
+      ],
+      "fingerprint": "eba676e7c32a6d2b",
+      "created_at": "2026-12-14T17:14:48Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_280_68532",
+      "title": "لما فتح الخزنة ولقى شريط كاسيت ببيانات مش مفهومة؟",
+      "core_entities": [
+        "الخزنه",
+        "ولقي",
+        "شريط",
+        "كاسيت",
+        "ببيانات",
+        "مفهومه؟",
+        "جديد",
+        "سرداب"
+      ],
+      "fingerprint": "536c5091445d61a7",
+      "created_at": "2026-12-14T17:15:43Z"
     },
     {
       "channel_id": "fb_ch6_mythic_vault_en",
       "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch1_serdab_alasateer_inf_276_66094_en",
-      "title": "The Secret File Unlocks the Gate to Lost Ancient Legends!",
+      "topic_key": "ch1_serdab_alasateer_inf_280_68532_en",
+      "title": "Secret File: The Lost Mystery Shattering Our Ancient Legends",
       "core_entities": [
         "secret",
         "file",
-        "unlocks",
-        "gate",
         "lost",
+        "mystery",
+        "shattering",
         "ancient",
         "legends",
         "secret"
       ],
-      "fingerprint": "4ed7f948b2d99589",
-      "created_at": "2026-12-14T16:50:39Z"
+      "fingerprint": "7521b6f503b8c470",
+      "created_at": "2026-12-14T17:25:19Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 77,
+    "ch1_serdab_alasateer": 79,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 28,
