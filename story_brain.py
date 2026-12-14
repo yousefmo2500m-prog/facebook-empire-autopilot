@@ -532,6 +532,14 @@ def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
                     continue
     return None
 
+# موديلات Groq المعتمدة — مصدر حقيقة واحد ( quota_audit بيقرأه من هنا )
+_GROQ_MODELS = [
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+]
+
+
 def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
     """محاولة التوليد عبر Groq Cloud API الفائق السرعة"""
     groq_keys = [f"GROQ_API_KEY_{i}" for i in range(1, 11)] + ["GROQ_API_KEY", "GROQ_KEY"]
@@ -539,11 +547,7 @@ def _try_groq(prompt: str) -> Optional[Dict[str, Any]]:
     if not keys:
         return None
 
-    models = [
-        "qwen/qwen3.8-27b",
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-20b",
-    ]
+    models = list(_GROQ_MODELS)
     for key in keys[:3]:
         for model in models:
             try:

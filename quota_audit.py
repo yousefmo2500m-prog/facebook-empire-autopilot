@@ -120,8 +120,8 @@ def audit_hf() -> dict:
         led = fab.QuotaLedger()
         v = fab.quota_verdict(toks, led, sec_per_clip=30.0,
                               budget_sec=float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "900")))
-        out(f"   • تقدير اللقطات الممكن توليدها دلوقتي: {v['clips_available_now']} لقطة "
-            f"(من {v['tokens']} توكن، بينهم {v['usable_tokens_now']} قابل للاستخدام)")
+        out(f"   • سعة نظرية قصوى (لو كل الحسابات فاضية): {v['clips_available_now']} لقطة "
+            f"من {v['tokens']} توكن — الرقم الحقيقي هو فحص ZeroGPU اللي فوق.")
         clips = int(v["clips_available_now"])
     except Exception as e:
         out(f"   ⚠️ تعذّر حساب التقدير: {e}")
@@ -194,22 +194,38 @@ def audit_llm() -> dict:
         if str(k).strip():
             keys.append(str(k).strip())
     out(f"   • مفاتيح Groq: {len(keys)}")
-    ok = False
-    for k in keys[:2]:
-        try:
-            r = requests.post("https://api.groq.com/openai/v1/chat/completions",
-                              headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"},
-                              json={"model": "llama-3.3-70b-versatile",
-                                    "messages": [{"role": "user", "content": "hi"}], "max_tokens": 1},
-                              timeout=40)
-            if r.status_code == 200:
-                ok = True
-                break
-            out(f"   • مفتاح {_mask(k)} → HTTP {r.status_code} {str(r.text)[:60]}")
-        except Exception as e:
-            out(f"   • مفتاح {_mask(k)} → {type(e).__name__}")
+    # بنجرّب **نفس الموديلات اللي الكود بيستخدمها فعلاً** — عشان التقرير يمشي على الواقع.
+    models = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    try:
+        import story_brain as _sb
+        models = list(getattr(_sb, "_GROQ_MODELS", models))
+    except Exception:
+        pass
+    ok_models = []
+    bad_models = []
+    for m in models:
+        hit = False
+        for k in keys[:3]:
+            try:
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions",
+                                  headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"},
+                                  json={"model": m, "messages": [{"role": "user", "content": "hi"}],
+                                        "max_tokens": 1},
+                                  timeout=40)
+                if r.status_code == 200:
+                    hit = True
+                    break
+                bad_models.append(f"{m}→{r.status_code}")
+            except Exception as e:
+                bad_models.append(f"{m}→{type(e).__name__}")
+        (ok_models if hit else []).append(m)
+    if ok_models:
+        out(f"   • موديلات شغالة: {', '.join(ok_models)} ✅")
+    if bad_models:
+        out(f"   • موديلات مرفوضة: {', '.join(bad_models[:4])}")
+    ok = bool(ok_models)
     out(f"   • فحص حي: {'شغال ✅' if ok else 'فشل ❌'}")
-    return {"groq": ok, "groq_keys": len(keys)}
+    return {"groq": ok, "groq_keys": len(keys), "ok_models": ok_models}
 
 
 # ───────────────────────── 6) فيسبوك ─────────────────────────
@@ -219,7 +235,9 @@ def audit_fb() -> dict:
     out(f"   • توكنات الصفحات: {len(pages)}")
     ok = 0
     bad = []
-    for k, v in list(pages.items())[:14]:
+    checked = 0
+    for k, v in pages.items():
+        checked += 1
         pid = k.replace("FB_PAGE_TOKEN_", "")
         try:
             r = requests.get(f"https://graph.facebook.com/v19.0/{pid}",
@@ -234,10 +252,10 @@ def audit_fb() -> dict:
     if not pages:
         out("   • فحص حي: مفيش توكنات صفحات خالص ❌")
     elif not bad:
-        out(f"   • فحص حي: {ok}/{len(pages)} صفحة توكنها صالح ✅")
+        out(f"   • فحص حي: {ok}/{checked} صفحة توكنها صالح ✅")
     else:
-        out(f"   • فحص حي: {ok}/{len(pages)} صالح — مشكلة في: {', '.join(bad[:6])}")
-    return {"pages": len(pages), "ok": ok, "bad": bad}
+        out(f"   • فحص حي: {ok}/{checked} صالح — توكنات بايظة: {', '.join(bad[:6])}")
+    return {"pages": len(pages), "checked": checked, "ok": ok, "bad": bad}
 
 
 # ───────────────────────── 7) يوتيوب ─────────────────────────
