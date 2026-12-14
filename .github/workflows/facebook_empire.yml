@@ -132,7 +132,10 @@ jobs:
     needs: autonomous-scene-optimizer
     if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id != 'optimize_only') || (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 210
+    # 🔴 210 دقيقة كانت لسه على الحافة: تشخيص 14-12-2026 أظهر إن الرندر كان
+    # بيموت عند 120 دقيقة في منتصف الفيلم الطويل. 240 دقيقة = شبكة أمان مضاعفة
+    # لأي موجة بطء في الحصة المجانية (والمaks المسموح للـ job 6 ساعات).
+    timeout-minutes: 240
     permissions:
       contents: write
     strategy:
@@ -204,7 +207,12 @@ jobs:
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
           EQ_MAX_I2V_ATTEMPTS: "4"
           EQ_MAX_I2V_FAILURES: "12"
-          EQ_ZEROGPU_BUDGET_SEC: "300"
+          EQ_ZEROGPU_BUDGET_SEC: "900"
+          EQ_LONG_TARGET_SEC: "440"
+          EQ_LONG_MAX_SEC: "480"
+          EQ_LONG_MIN_SEC: "330"
+          EQ_LONG_SPLIT_SEC: "16.5"
+          EQ_LONG_MULTI_ANGLE: "0"
           EQ_FLUX_MAX_TRY: "14"
           EQ_VOICE_PARALLEL: "3"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}

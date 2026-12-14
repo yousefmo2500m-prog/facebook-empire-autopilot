@@ -1213,7 +1213,9 @@ def render_horizontal_documentary(
         raw_v_dur = max(1.0, get_audio_duration(raw_vp))
 
         # إذا كان المشهد طويلاً (مثلاً 11-16 ثانية في الفيلم الطويل)، نطبق تقطيعاً سينمائياً متعدد الزوايا (Wide -> Close-Up -> Medium Tracking) بسرعة طبيعية
-        if sc_dur > raw_v_dur * 1.38:
+        # 🔴 الزوايا المتعددة (3 رندرات + concat لكل مشهد) مكلفة جداً في فيلم
+        # 36 مشهد. بقت اختيارية بـ EQ_LONG_MULTI_ANGLE=1 (افتراضي: مسار واحد أسرع).
+        if sc_dur > raw_v_dur * 1.38 and os.environ.get("EQ_LONG_MULTI_ANGLE", "0").strip() == "1":
             d1 = round(sc_dur * 0.36, 3)
             d2 = round(sc_dur * 0.34, 3)
             d3 = round(max(1.0, sc_dur - d1 - d2), 3)
@@ -1460,7 +1462,7 @@ def render_horizontal_documentary(
             FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(v_concat),
             "-vf", "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
                    "crop=1920:1080,fps=30,setsar=1,format=yuv420p",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-an",
             str(visual_master)
         ], capture_output=True, text=True)
         if _cat2.returncode != 0 or not visual_master.exists() or visual_master.stat().st_size < 50000:

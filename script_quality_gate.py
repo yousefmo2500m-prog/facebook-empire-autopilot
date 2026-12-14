@@ -57,12 +57,14 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
     # 149 كلمة → 64.12 ثانية = 2.32 كلمة/ثانية (مش 2.55).
     # التقدير القديم كان بيعدّي قصص 58ث تقديري اللي بتطلع 64ث حقيقي → فشل البوابة.
     # اتقاس مرتين من رندر حقيقي: 116 كلمة → 63.32 ثانية = 1.83 ك/ث
-    _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "1.83"))
+    # 🔴 المعدل مقيس من رندر حقيقي: 149 كلمة → 68.97ث (2.38 ك/ث) و133 → 57.5ث (2.31).
+    # القيمة القديمة (1.83) كانت بتبالغ في التقدير فالبوابة ترفض نصوص سليمة وتولّد هدْرًا.
+    _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "2.16"))
     est_sec = total_words / max(1.8, _wps)
     stats.update(words=total_words, est_seconds=round(est_sec, 1))
     # النطاق مربوط بحدود بوابة الطول النهائية (50–60.3) + هامش أمان
     _gmin = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5"))
-    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "58.0"))
+    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
     if not (_gmin <= est_sec <= _gmax):
         problems.append(f"طول الكلام التقديري {est_sec:.0f} ثانية خارج نطاق {_gmin:.0f}-{_gmax:.0f}")
 

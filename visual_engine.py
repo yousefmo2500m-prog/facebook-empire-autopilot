@@ -58,14 +58,26 @@ _FLUX_HARD_STOP = False
 import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
-MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "20"))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "600"))
+MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "4"))
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "12"))
+
+# 🔴 سقف زمني إجمالي لمحركات ZeroGPU على مدار الدورة كلها.
+# تشخيص 14-12-2026: موجات «112ث مطلوبة مقابل 42ث متبقية» كانت بتعيد المحاولة
+# بسرعة من غير ما توقف المحرك، فالوقت بيتاكل والرندر بيموت في التايم آوت.
+# هنا بنقيس الوقت الفعلي: أول ما نعدّي السقف نوقف I2V ونحوّل الباقي للستوك المجاني.
+_I2V_BUDGET_SEC = float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "900"))
+_I2V_DEADLINE = time.monotonic() + _I2V_BUDGET_SEC
 
 
 def _quota_guard(kind: str) -> bool:
     """يسمح بالمحاولة أو يوقفها قبل أن تُحرق حصة المشروع كله."""
     with _QUOTA_LOCK:
         if _QUOTA_STATE["hard_stop"]:
+            return False
+        if time.monotonic() > _I2V_DEADLINE:
+            _QUOTA_STATE["hard_stop"] = True
+            print(f"[⏱ QUOTA-GUARD] سقف الوقت {_I2V_BUDGET_SEC:.0f}ث انتهى — إيقاف {kind} "
+                  f"وتحويل الباقي للستوك المجاني")
             return False
         _QUOTA_STATE["attempts"] += 1
         if _QUOTA_STATE["failures"] >= MAX_FAILURES_PER_RUN:
@@ -500,6 +512,10 @@ def animate_image_to_hd_video(
 
     animated_ok = False
 
+    if time.monotonic() > _I2V_DEADLINE:
+        print(f"[⏱] سقف I2V الزمني انتهى ({_I2V_BUDGET_SEC:.0f}ث) → ستوك/لوحة محلية للمشهد #{call_idx+1}")
+        return False
+
     def _extract_vp(res_obj):
         if isinstance(res_obj, str):
             return res_obj
@@ -647,6 +663,8 @@ def animate_image_to_hd_video(
         req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
         # كان 15 محاولة ثابتة بتتجاهل EQ_MAX_I2V_ATTEMPTS — دلوقتي نحترم سقف المحاولات
         for attempt in range(min(15, MAX_ATTEMPTS_PER_SCENE)):
+            if not _quota_guard("LTX-Video"):
+                break
             tok = _next_hf_token(call_idx * 7 + attempt + 55, excluded=_EXHAUSTED_LTX_TOKENS)
             if not tok:
                 _EXHAUSTED_LTX_TOKENS.clear()
@@ -826,6 +844,15 @@ def generate_flux_motion_clip(
         )
     except Exception as e:
         print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → stock/local motion fallback")
+        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
+                               duration_sec=duration_sec, call_idx=call_idx):
+            ok = True
+        else:
+            ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
+                                    duration_sec=duration_sec, call_idx=call_idx)
+    if not ok:
+        # 🔴 سقف الوقت/الحصة أو فشل المحرك: ناتج مضمون بدل مسار ناقص يوقع الـ concat.
+        print(f"[~] I2V غير متاح للمشهد #{call_idx+1} → ستوك مجاني / لوحة محلية")
         if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
                                duration_sec=duration_sec, call_idx=call_idx):
             ok = True

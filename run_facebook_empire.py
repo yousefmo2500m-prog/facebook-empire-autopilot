@@ -157,6 +157,39 @@ def _fit_scenes_to_duration(scenes: List[Dict[str, Any]], current_sec: float,
     return scenes
 
 
+def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None):
+    """🔴 ميزانية كلام الفيلم الطويل: 5-8 دقايق (هدف افتراضي ~7.3 دقيقة).
+
+    العناية بالبداية والخاتمة: أول مشهد فيه الهوك وآخر مشهد فيه الدفع/CTA،
+    فممنوع نقصهم — النقص يتوزّع على مشاهد الوسط بس.
+    """
+    import copy as _copy
+    scenes = _copy.deepcopy([s if isinstance(s, dict) else {"dialogue": str(s)} for s in (scenes or [])])
+    if not scenes:
+        return scenes
+    target = float(target_sec or os.environ.get("EQ_LONG_TARGET_SEC", "440"))
+    wps = float(os.environ.get("EQ_LONG_WORDS_PER_SEC", "2.15"))
+    total = sum(len(str(s.get("dialogue", "")).split()) for s in scenes) or 1
+    if total / wps <= target:
+        return scenes
+    head_idx = {0, len(scenes) - 1} if len(scenes) > 2 else set()
+    protected = sum(len(str(scenes[i].get("dialogue", "")).split()) for i in head_idx)
+    rest_total = total - protected
+    rest_keep = max(len(scenes) * 5 - protected, int(round(target * wps)) - protected)
+    scale = (rest_keep / rest_total) if rest_total > 0 else 1.0
+    for i, sc in enumerate(scenes):
+        if i in head_idx:
+            continue
+        w = str(sc.get("dialogue", "")).split()
+        k = max(5, int(round(len(w) * scale)))
+        if len(w) > k:
+            sc["dialogue"] = " ".join(w[:k]).rstrip("،,.!؟ ") + "."
+    _new = sum(len(str(s.get("dialogue", "")).split()) for s in scenes)
+    print(f"[⏱] ميزانية الفيلم الطويل: {total} → {_new} كلمة "
+          f"(~{_new / wps / 60:.1f} دقيقة بدل ~{total / wps / 60:.1f})")
+    return scenes
+
+
 def _long_pairs_due_today(today=None) -> set:
     """تقسيمة الفيديو الطويل كل 3 أيام على 7 أزواج: يوم1=(01,02)، يوم2=(03,04)، يوم3=(05,06,07).
     الشورتس يومي لكل الأزواج؛ الطويل بس للأزواج المستحقة النهاردة (توفير حصة HF المجانية)."""
@@ -225,11 +258,31 @@ def produce_long_documentary(
 
     temp_dir = TEMP_ROOT / f"temp_{ch_id}_doc"
     temp_dir.mkdir(parents=True, exist_ok=True)
-    scenes = story.get("scenes", [])
+    scenes = _fit_long_documentary_scenes(story.get("scenes", []), lang=lang)
+    story["scenes"] = scenes
 
     # 2. التمثيل الصوتي بالبصمة الصوتية المعتمدة لكل قناة
     audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
     print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
+    # 🔴 حكم الصوت الحقيقي: لو الفيلم عدّى 8 دقايق (أو أقل من 5.5) نعيد ضبط الكلام
+    # ونعيد التعليق الصوتي (رخيص) — قبل أي توليد صور/I2V غالي.
+    try:
+        from cinema_renderer import get_audio_duration as _ga
+        _lmin = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
+        _lmax = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
+        for _try in range(2):
+            _narr = _ga(audio_p)
+            if _lmin <= _narr <= _lmax:
+                print(f"[✓] مدة الفيلم الطويل داخل النطاق: {_narr:.2f}ث")
+                break
+            _target = min(max(400.0, _lmin + 40.0), _lmax - 10.0)
+            print(f"[⟳] مدة الفيلم الطويل {_narr:.2f}ث خارج {_lmin:.0f}-{_lmax:.0f} → إعادة ضبط إلى ~{_target:.0f}ث")
+            scenes = _fit_long_documentary_scenes(scenes, lang=lang, target_sec=_target)
+            story["scenes"] = scenes
+            audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3",
+                                                    lang=lang, channel_id=ch_id)
+    except Exception as _le:
+        print(f"[!] فحص مدة الفيلم الطويل تعذّر: {_le}")
 
     # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
@@ -242,8 +295,11 @@ def produce_long_documentary(
             if clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
             sc_dur = float(sc.get("audio_duration", 6.5))
-            # إذا كان المشهد أطول من 5.8 ثانية، نولد لقطتين سينمائيتين مستقلتين (Shot A + Shot B) بنفس البطل والمكان لمضاعفة المشاهد البصرية
-            if sc_dur > 5.8:
+            # إذا كان المشهد أطول من العتبة، نولّد لقطتين (Shot A + Shot B).
+            # 🔴 الـ 5.8ث كانت بتقسّم كل مشاهد الفيلم الطويل → عشرات اللقطات
+            # الإضافية (وكل لقطة = رندر I2V + تراكب). العتبة بقت 16.5ث قابلة
+            # للضبط بـ EQ_LONG_SPLIT_SEC — أي مشهد أقصر يولّد لقطة واحدة كاملة.
+            if sc_dur > float(os.environ.get("EQ_LONG_SPLIT_SEC", "16.5")):
                 clip_a = temp_dir / f"hclip_{idx:02d}_a.mp4"
                 clip_b = temp_dir / f"hclip_{idx:02d}_b.mp4"
                 dur_a = round(sc_dur * 0.5, 2)
