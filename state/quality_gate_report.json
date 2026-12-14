@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797237775,
+      "ts": 1797240529,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -380,36 +380,34 @@
     },
     "fb_ch3_lost_epochs": {
       "channel_id": "fb_ch3_lost_epochs",
-      "ts": 1797220223,
-      "fixes": [
-        "removed_banned_filler"
-      ],
+      "ts": 1797241879,
+      "fixes": [],
       "hook_before": {
-        "total": 49.0,
+        "total": 52.8,
         "specificity": 25,
-        "stakes": 70,
+        "stakes": 100,
         "curiosity": 45,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 11
       },
       "hook_after": {
-        "total": 49.0,
+        "total": 52.8,
         "specificity": 25,
-        "stakes": 70,
+        "stakes": 100,
         "curiosity": 45,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 11
       },
-      "proof_density": 1.07,
+      "proof_density": 0.02,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 17,
-        "avg_words": 7.2,
-        "long": 0,
+        "sentences": 65,
+        "avg_words": 20.4,
+        "long": 34,
         "banned": []
       },
       "gates": {
@@ -423,7 +421,7 @@
     },
     "fb_ch8_lost_epochs_en": {
       "channel_id": "fb_ch8_lost_epochs_en",
-      "ts": 1797215399,
+      "ts": 1797241394,
       "fixes": [],
       "hook_before": {
         "total": 36.2,
@@ -432,7 +430,7 @@
         "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 11
+        "words": 12
       },
       "hook_after": {
         "total": 36.2,
@@ -441,16 +439,16 @@
         "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 11
+        "words": 12
       },
-      "proof_density": 0.1,
+      "proof_density": 0.22,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 113,
-        "avg_words": 13.5,
-        "long": 15,
+        "sentences": 15,
+        "avg_words": 7.9,
+        "long": 0,
         "banned": []
       },
       "gates": {

@@ -4828,170 +4828,170 @@
       "created_at": "2026-12-14T04:57:26Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_248_38099",
-      "title": "رجعت من رحلة الصحراء وقيتي إني اتغيرت للأبد وشفت أكوان تانية",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_250_40702",
+      "title": "إحنا لقينا دليل سري من حضارات آسيوية قديمة ومحدش عايزنا نحكي!",
       "core_entities": [
-        "رجعت",
-        "رحله",
-        "الصحراء",
-        "وقيتي",
-        "اتغيرت",
-        "للابد",
-        "وشفت",
-        "اكوان"
+        "احنا",
+        "لقينا",
+        "دليل",
+        "حضارات",
+        "اسيويه",
+        "قديمه",
+        "ومحدش",
+        "عايزنا"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "dba9d0038d0ed918",
-      "created_at": "2026-12-14T08:48:36Z"
+      "fingerprint": "d68a43fb5d1d0cca",
+      "created_at": "2026-12-14T09:31:54Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_250_38201",
-      "title": "مفاجأة في القصر: مفتاح ذهبي يفتح سر ماضي البطل",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_252_40749",
+      "title": "إيه السر اللي لقوه في صحراء 1904 غير كل حاجة عن حضارات أفريقيا!",
       "core_entities": [
-        "مفاجاه",
-        "القصر",
-        "مفتاح",
-        "ذهبي",
-        "يفتح",
-        "ماضي",
-        "البطل",
-        "منافسه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "499c58d972813a04",
-      "created_at": "2026-12-14T08:50:43Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_252_38330",
-      "title": "مفتاح كوكب غامض يغير حياتي، يا ريتك تشوفوا!",
-      "core_entities": [
-        "مفتاح",
-        "كوكب",
-        "غامض",
-        "يغير",
-        "حياتي،",
-        "ريتك",
-        "تشوفوا",
-        "رحله"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "312ceb10c1bc6a31",
-      "created_at": "2026-12-14T08:52:27Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_254_38411",
-      "title": "بطلنا يفتح القفل، والكوتر اللي جواه بيديله سر العوالم!",
-      "core_entities": [
-        "بطلنا",
-        "يفتح",
-        "القفل،",
-        "والكوتر",
+        "السر",
         "اللي",
-        "جواه",
-        "بيديله",
-        "العوالم"
+        "لقوه",
+        "صحراء",
+        "1904",
+        "حاجه",
+        "حضارات",
+        "افريقيا"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "b884eb32b0df25e0",
-      "created_at": "2026-12-14T08:53:43Z"
+      "fingerprint": "75ce7042de0434af",
+      "created_at": "2026-12-14T09:32:40Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_16216f720d",
-      "title": "Desert Storm to Alien Heart: The Persian Commander’s Unbelievable Transformation!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_254_40789",
+      "title": "الوثيقة الضايعة في خزانة حديدية بأمريكا اللاتينية هتقلب تاريخ الحضارات!",
       "core_entities": [
-        "desert",
-        "storm",
-        "alien",
-        "heart",
-        "persian",
-        "commander",
-        "unbelievable",
-        "transformation"
+        "الوثيقه",
+        "الضايعه",
+        "خزانه",
+        "حديديه",
+        "بامريكا",
+        "اللاتينيه",
+        "هتقلب",
+        "تاريخ"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "720834d1a93a898b",
+      "created_at": "2026-12-14T09:33:22Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_256_40834",
+      "title": "لقينا صندوق سرّي في جزيرة نائية والسلطات سكتوا!",
+      "core_entities": [
+        "لقينا",
+        "صندوق",
+        "جزيره",
+        "نائيه",
+        "والسلطات",
+        "سكتوا",
+        "بعثه",
+        "اماكن"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "512875aba08e124e",
+      "created_at": "2026-12-14T09:34:07Z"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
+      "title": "The Sealed Royal Chamber Beneath Petra's Treasury and Its Impossible Water ",
+      "core_entities": [
+        "sealed",
+        "royal",
+        "chamber",
+        "beneath",
+        "petra",
+        "treasury",
+        "impossible",
+        "water"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "a987ccb90ee22135",
-      "created_at": "2026-12-14T09:08:35Z"
+      "fingerprint": "23ae67eeb6c36085",
+      "created_at": "2026-12-14T09:43:14Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_6c185305bf",
-      "title": "الرجل الذي يبيع ساعات لا تدق في سوق بغداد عام 1917: 'جدي كان يشتري منه دائم",
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "en_gobekli_tepe_deliberately_buried_temple",
+      "title": "They Didn't Destroy It: The Deliberate Burial of Gobekli Tepe",
       "core_entities": [
-        "الرجل",
-        "الذي",
-        "يبيع",
-        "ساعات",
-        "بغداد",
-        "1917",
-        "يشتري",
-        "دائم"
+        "they",
+        "didn",
+        "destroy",
+        "deliberate",
+        "burial",
+        "gobekli",
+        "tepe",
+        "stone"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "2e0407c6a7c652cc",
-      "created_at": "2026-12-14T09:08:56Z"
+      "fingerprint": "4dcc522a11a32191",
+      "created_at": "2026-12-14T09:43:26Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_fb_261_39401",
-      "title": "Investigation of أبواب لعوالم تانية in أوروبا (بريطانيا، فرنسا، إيطاليا، أل",
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "ch10_lost_epochs_en_inf_fb_260_41456",
+      "title": "A محاكمة أو مواجهة أخيرة (متهم واقف قصاد دليل ما يقدرش ينكره) set in مصر (القاهرة، الصعيد، الإسكندرية، سيوة، الصحرا الغربية): the protagonist uncovers the truth behind تاريخ وحضارات حقيقية",
       "core_entities": [
-        "investigation",
-        "ابواب",
-        "لعوالم",
-        "تانيه",
-        "اوروبا",
-        "بريطانيا،",
-        "فرنسا،",
-        "ايطاليا،"
+        "محاكمه",
+        "مواجهه",
+        "اخيره",
+        "متهم",
+        "واقف",
+        "قصاد",
+        "دليل",
+        "يقدرش"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "ff052cf37070d2a8",
-      "created_at": "2026-12-14T09:10:10Z"
+      "fingerprint": "4e32a2642659b443",
+      "created_at": "2026-12-14T09:44:23Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_6891272a9f",
-      "title": "الراهب 'إلياس' في دير معلق على قمة جبل شاهق بـ 'جبال أطلس' عام 1190، يكتشف ",
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "ch10_lost_epochs_en_inf_fb_262_41528",
+      "title": "A رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع) set in الشرق الأوسط (العراق، الشام، الجزيرة العربية، تركيا): the protagonist uncovers the truth behind مدن قديمة",
       "core_entities": [
-        "الراهب",
-        "الياس",
-        "معلق",
-        "شاهق",
-        "جبال",
-        "اطلس",
-        "1190،",
-        "يكتشف"
+        "رحله",
+        "استكشافيه",
+        "ضاعت",
+        "بعثه",
+        "خرجت",
+        "ومحدش",
+        "الشرق",
+        "الاوسط"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "221e9324c03670ba",
-      "created_at": "2026-12-14T09:10:20Z"
+      "fingerprint": "17a41ac9001f0c72",
+      "created_at": "2026-12-14T09:45:34Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
-    "ch3_zakirat_alard": 28,
+    "ch3_zakirat_alard": 32,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 36,
     "ch4_malafat_serriya": 31,
@@ -4999,6 +4999,7 @@
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 21,
     "ch11_classified_files_en": 4,
-    "ch14_the_final_clue_en": 4
+    "ch14_the_final_clue_en": 4,
+    "ch10_lost_epochs_en": 4
   }
 }
