@@ -246,15 +246,23 @@ def generate_flux_image(
         hf_tokens = _get_hf_tokens()
     # مهم جداً: لما الحصة تكون خلصت على كل الحسابات، مفيش فايدة نعيد المحاولة
     # 1752 مرة على كل مشهد (ده اللي كان بيعلّق التشغيل ساعات).
-    # بعد 40 فشل متتالي في نفس التشغيل، بنروح للمحركات البديلة على طول.
-    if hf_tokens and _FLUX_FAIL_STREAK < 40:
+    # ✅ الإصلاح: العدّاد العام كان بيوقف **كل** الحسابات بعد 40 فشل
+    # (حتى على حسابات مختلفة). دلوقتي بنحكم على الحسابات نفسها:
+    # لو _EXHAUSTED_FLUX_TOKENS خلصت كلها = مفيش فايدة، نوقف.
+    _left_tokens = [t for t in _get_hf_tokens() if t not in _EXHAUSTED_FLUX_TOKENS]
+    if hf_tokens and _left_tokens:
         try:
             from gradio_client import Client
-            for attempt in range(min(20, len(hf_tokens))):
+            # ✅ الإصلاح: كل حساب بيُختبر مرة واحدة. لو رفض، بيتحط في
+            # _EXHAUSTED_FLUX_TOKENS (في السطر تحت) وبنكمّل على اللي بعده.
+            # قبل كده كان `min(20, len)` = 20 محاولة بس على 202 حساب،
+            # وبعدها الكود يستسلم وفيه 182 حساب ما اتسألوش خالص.
+            _max_try = min(len(hf_tokens), 250)
+            for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
-                sp_kf = "black-forest-labs/FLUX.1-dev" if attempt < 12 else "black-forest-labs/FLUX.1-schnell"
+                sp_kf = "black-forest-labs/FLUX.1-dev" if attempt < 60 else "black-forest-labs/FLUX.1-schnell"
                 try:
                     with _HF_ZEROGPU_SEM:
                         client = Client(sp_kf, token=tok, verbose=False)
