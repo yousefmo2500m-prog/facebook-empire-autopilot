@@ -4830,162 +4830,162 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_251_37603",
-      "title": "إحنا في صحراء السافانا لقيت بوابة زمنية وسر الآلهة بين إيدينا!",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_251_37995",
+      "title": "القدرة الغريبة بتقلب الفضاء: تكلفة استخدامها بتخوف!",
       "core_entities": [
-        "احنا",
-        "صحراء",
-        "السافانا",
-        "لقيت",
-        "بوابه",
-        "زمنيه",
-        "الالهه",
-        "ايدينا"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "91c679ccc5882b34",
-      "created_at": "2026-12-14T08:40:19Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_253_37696",
-      "title": "قوة غريبة في الفضاء! البطل يكتشف سر الآلهة وتكلفتها الصادمة",
-      "core_entities": [
-        "غريبه",
+        "القدره",
+        "الغريبه",
+        "بتقلب",
         "الفضاء",
-        "البطل",
-        "يكتشف",
-        "الالهه",
-        "وتكلفتها",
-        "الصادمه",
+        "تكلفه",
+        "استخدامها",
+        "بتخوف",
         "اكتشاف"
       ],
-      "motif": "ظاهرة_خارقة",
+      "motif": "فضاء",
       "lang": "ar",
-      "fingerprint": "d0216733dc2972f7",
-      "created_at": "2026-12-14T08:41:53Z"
+      "fingerprint": "7ef9032f69d990db",
+      "created_at": "2026-12-14T08:46:52Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_255_37805",
-      "title": "الساعة تدق وأنا أفتح الصندوق: المفتاح الضايع اللي يغير حياتي!",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_253_38098",
+      "title": "إزاي لقيت إن حياتي برنامج في الفضاء ومفيش غير كده!",
       "core_entities": [
-        "الساعه",
-        "وانا",
-        "افتح",
-        "الصندوق",
-        "المفتاح",
-        "الضايع",
+        "ازاي",
+        "لقيت",
+        "حياتي",
+        "برنامج",
+        "الفضاء",
+        "ومفيش",
+        "بيكتشف",
+        "حياته"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4bcf3bc3f9ffad38",
+      "created_at": "2026-12-14T08:48:35Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_255_38218",
+      "title": "ورقة قديمة لقت في الكرش وقلب حياتي وحيات كل اللي عرفوني",
+      "core_entities": [
+        "ورقه",
+        "قديمه",
+        "الكرش",
+        "وقلب",
+        "حياتي",
+        "وحيات",
         "اللي",
-        "يغير"
+        "عرفوني"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "527a5c176eda8154",
-      "created_at": "2026-12-14T08:43:41Z"
+      "fingerprint": "1fcc9aa0fa5aac85",
+      "created_at": "2026-12-14T08:50:44Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_257_37892",
-      "title": "اللغز المستحيل يبان قدام عينيك… سر المخلوقات في أمريكا اللاتينية!",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_257_38333",
+      "title": "بطل يفتح المفتاح ويشوف كوكب بعيد كأنه إله، حياتو كلها كود؟",
       "core_entities": [
-        "اللغز",
-        "المستحيل",
-        "يبان",
-        "قدام",
-        "عينيك",
-        "المخلوقات",
-        "امريكا",
-        "اللاتينيه"
+        "يفتح",
+        "المفتاح",
+        "ويشوف",
+        "كوكب",
+        "بعيد",
+        "كانه",
+        "اله،",
+        "حياتو"
       ],
-      "motif": "ظاهرة_خارقة",
+      "motif": "",
       "lang": "ar",
-      "fingerprint": "4811f490da7c448b",
-      "created_at": "2026-12-14T08:45:09Z"
+      "fingerprint": "949c7c726fb753e1",
+      "created_at": "2026-12-14T08:52:26Z"
     },
     {
       "channel_id": "fb_ch6_mythic_vault_en",
       "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_256_38411",
-      "title": "Race Against Time: The Hidden Map Revealed!",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_256_38946",
+      "title": "The Promise That Broke a Nation: The Truth Behind the Legend",
       "core_entities": [
-        "race",
-        "against",
-        "time",
-        "hidden",
-        "revealed",
-        "رحله",
-        "لانقاذ",
-        "عزيز"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "3d1ed3db50a41b2f",
-      "created_at": "2026-12-14T08:53:40Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_c4c27a6cb7",
-      "title": "The Compass That Kills Traitors: 300 Years of Death in One Cove",
-      "core_entities": [
-        "compass",
+        "promise",
         "that",
-        "kills",
-        "traitors",
-        "years",
-        "death",
-        "cove",
-        "disgraced"
+        "broke",
+        "nation",
+        "truth",
+        "behind",
+        "legend",
+        "قديم"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "6c04c476692f63e1",
-      "created_at": "2026-12-14T08:53:59Z"
+      "fingerprint": "03882e519809a53f",
+      "created_at": "2026-12-14T09:02:40Z"
     },
     {
       "channel_id": "fb_ch6_mythic_vault_en",
       "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_260_38526",
-      "title": "Countdown to Rescue: The Curse of the Glowing Relic",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_258_39017",
+      "title": "My Life Was a Script: Ancient Myths Reveal the Real Me!",
       "core_entities": [
-        "countdown",
-        "rescue",
+        "life",
+        "script",
+        "ancient",
+        "myths",
+        "reveal",
+        "real",
+        "بيكتشف",
+        "حياته"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "baf80e5efa7c79f5",
+      "created_at": "2026-12-14T09:03:45Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_260_39103",
+      "title": "I Was Born Programmed: The Cairo Curse That Wasn't",
+      "core_entities": [
+        "born",
+        "programmed",
+        "cairo",
         "curse",
-        "glowing",
-        "relic",
-        "رحله",
-        "لانقاذ",
-        "عزيز"
+        "that",
+        "wasn",
+        "بيكتشف",
+        "حياته"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "288d3160c1b654f6",
-      "created_at": "2026-12-14T08:55:36Z"
+      "fingerprint": "593285d78c5b23a5",
+      "created_at": "2026-12-14T09:05:15Z"
     },
     {
       "channel_id": "fb_ch6_mythic_vault_en",
       "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_fb_262_38594",
-      "title": "A بطل بيصحى في مكان مجهول ولازم يركّب ذكرياته من جديد (لغز الذاكرة) set in ",
+      "topic_key": "ch8_mythic_vault_en_inf_95e2c14ebc",
+      "title": "قبو المرآة الملحية: باب يبتلع الظلال ويعيد سنوات العمر الضائعة!",
       "core_entities": [
-        "بيصحي",
-        "مكان",
-        "مجهول",
-        "ولازم",
-        "يركب",
-        "ذكرياته",
-        "جديد",
-        "الذاكره"
+        "المراه",
+        "الملحيه",
+        "يبتلع",
+        "الظلال",
+        "ويعيد",
+        "سنوات",
+        "العمر",
+        "الضائعه"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "6b6a46a15c1852f8",
-      "created_at": "2026-12-14T08:56:44Z"
+      "fingerprint": "93bc3071f1ebd296",
+      "created_at": "2026-12-14T09:05:25Z"
     }
   ],
   "per_channel_counts": {
