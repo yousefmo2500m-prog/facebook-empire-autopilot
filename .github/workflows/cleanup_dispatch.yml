@@ -1,0 +1,65 @@
+name: Empire Cleanup (delete today's production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: 'أرقام الأزواج مفصولة بفاصلة أو all'
+        default: '1'
+      mode:
+        description: 'list (عرض تجريبي) أو delete (حذف فعلي)'
+        default: 'list'
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q requests
+
+      - name: تنظيف إنتاج اليوم
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN_1502696702921917: ${{ secrets.FB_PAGE_TOKEN_1502696702921917 }}
+          FB_PAGE_TOKEN_1566173123242332: ${{ secrets.FB_PAGE_TOKEN_1566173123242332 }}
+          FB_PAGE_TOKEN_1399731836565751: ${{ secrets.FB_PAGE_TOKEN_1399731836565751 }}
+          FB_PAGE_TOKEN_1484436684754611: ${{ secrets.FB_PAGE_TOKEN_1484436684754611 }}
+          FB_PAGE_TOKEN_1528905610296230: ${{ secrets.FB_PAGE_TOKEN_1528905610296230 }}
+          FB_PAGE_TOKEN_1439823825882075: ${{ secrets.FB_PAGE_TOKEN_1439823825882075 }}
+          FB_PAGE_TOKEN_1490712510790092: ${{ secrets.FB_PAGE_TOKEN_1490712510790092 }}
+          FB_PAGE_TOKEN_1371258942748210: ${{ secrets.FB_PAGE_TOKEN_1371258942748210 }}
+          FB_PAGE_TOKEN_1365949939944203: ${{ secrets.FB_PAGE_TOKEN_1365949939944203 }}
+          FB_PAGE_TOKEN_1552746411247223: ${{ secrets.FB_PAGE_TOKEN_1552746411247223 }}
+          FB_PAGE_TOKEN_1514538728400958: ${{ secrets.FB_PAGE_TOKEN_1514538728400958 }}
+          FB_PAGE_TOKEN_1401932096345522: ${{ secrets.FB_PAGE_TOKEN_1401932096345522 }}
+          FB_PAGE_TOKEN_1436197439584796: ${{ secrets.FB_PAGE_TOKEN_1436197439584796 }}
+          FB_PAGE_TOKEN_1557116124142151: ${{ secrets.FB_PAGE_TOKEN_1557116124142151 }}
+          FB_PAGE_TOKEN_1: ${{ secrets.FB_PAGE_TOKEN_1 }}
+          FB_PAGE_TOKEN_2: ${{ secrets.FB_PAGE_TOKEN_2 }}
+          FB_PAGE_TOKEN_3: ${{ secrets.FB_PAGE_TOKEN_3 }}
+          FB_PAGE_TOKEN_4: ${{ secrets.FB_PAGE_TOKEN_4 }}
+          FB_PAGE_TOKEN_5: ${{ secrets.FB_PAGE_TOKEN_5 }}
+          FB_PAGE_TOKEN_6: ${{ secrets.FB_PAGE_TOKEN_6 }}
+          FB_PAGE_TOKEN_7: ${{ secrets.FB_PAGE_TOKEN_7 }}
+          FB_PAGE_TOKEN_8: ${{ secrets.FB_PAGE_TOKEN_8 }}
+          FB_PAGE_TOKEN_9: ${{ secrets.FB_PAGE_TOKEN_9 }}
+          FB_PAGE_TOKEN_10: ${{ secrets.FB_PAGE_TOKEN_10 }}
+          FB_PAGE_TOKEN_11: ${{ secrets.FB_PAGE_TOKEN_11 }}
+          FB_PAGE_TOKEN_12: ${{ secrets.FB_PAGE_TOKEN_12 }}
+          FB_PAGE_TOKEN_13: ${{ secrets.FB_PAGE_TOKEN_13 }}
+          FB_PAGE_TOKEN_14: ${{ secrets.FB_PAGE_TOKEN_14 }}
+          FB_PAGE_TOKEN_15: ${{ secrets.FB_PAGE_TOKEN_15 }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "delete" ]; then
+            python -u empire_cleanup.py --pairs "${{ github.event.inputs.pairs }}" --delete
+          else
+            python -u empire_cleanup.py --pairs "${{ github.event.inputs.pairs }}"
+          fi
