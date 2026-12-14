@@ -4944,61 +4944,166 @@
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "73ab434f6532c5e0",
-      "created_at": "2026-12-14T11:06:03Z"
+      "fingerprint": "e01673575dd1e57c",
+      "created_at": "2026-12-14T09:53:01Z"
     },
     {
-      "channel_id": "fb_ch12_the_final_clue_en",
-      "slug": "ch14_the_final_clue_en",
-      "topic_key": "ch14_the_final_clue_en_inf_2250c09cb6",
-      "title": "The 1957 Tokyo Sealed Ledger: A Forgotten 17th‑Century Trade Record Exposes the Hidden Smuggling Ring Behind the 1685 Japanese Gold Shipment to the Dutch East India Company",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_256_46305",
+      "title": "مفتاح مفقود! اكتشف سر اللي خبط الباحثين",
       "core_entities": [
-        "1957",
-        "tokyo",
+        "مفتاح",
+        "مفقود",
+        "اكتشف",
+        "اللي",
+        "الباحثين",
+        "جديد",
+        "ذاكره",
+        "الارض"
+      ],
+      "fingerprint": "1936872280f0d44c",
+      "created_at": "2026-12-14T11:05:16Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_258_46420",
+      "title": "الملف السري يفضح سر حضارة ضايعة من زمن بعيد!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفضح",
+        "حضاره",
+        "ضايعه",
+        "بعيد",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "7d18fe08dc8a4e67",
+      "created_at": "2026-12-14T11:07:15Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_260_46514",
+      "title": "ملف ظهر فجأة وإحنا بنكشف أسراره في الخزانة الذهبية!",
+      "core_entities": [
+        "فجاه",
+        "واحنا",
+        "بنكشف",
+        "اسراره",
+        "الخزانه",
+        "الذهبيه",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "85a18d591cce47dc",
+      "created_at": "2026-12-14T11:08:51Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_262_46623",
+      "title": "الملف السري يفضح سر الحضارة المفقودة في رحلة الماضي!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفضح",
+        "الحضاره",
+        "المفقوده",
+        "رحله",
+        "الماضي",
+        "جديد"
+      ],
+      "fingerprint": "c6b6b984e93e8815",
+      "created_at": "2026-12-14T11:10:36Z"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
+      "title": "Petra's Hidden Door: The Water Room That Breaks Physics",
+      "core_entities": [
+        "petra",
+        "hidden",
+        "door",
+        "water",
+        "room",
+        "that",
+        "breaks",
+        "physics"
+      ],
+      "fingerprint": "3144980eacf7c05a",
+      "created_at": "2026-12-14T11:16:16Z"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "en_gobekli_tepe_deliberately_buried_temple",
+      "title": "Why Stone Age Builders Deliberately Buried Gobekli Tepe 12,000 Years Ago",
+      "core_entities": [
+        "stone",
+        "builders",
+        "deliberately",
+        "buried",
+        "gobekli",
+        "tepe",
+        "years",
+        "stone"
+      ],
+      "fingerprint": "7e3b48f73ac9c9e3",
+      "created_at": "2026-12-14T11:16:26Z"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "ch10_lost_epochs_en_inf_264_47074",
+      "title": "The Unsealed Archive of Lost Epochs: Newly Declassified Investigation #264_",
+      "core_entities": [
+        "unsealed",
+        "archive",
+        "lost",
+        "epochs",
+        "newly",
+        "declassified",
+        "investigation",
+        "264_"
+      ],
+      "fingerprint": "9ed4701297785c29",
+      "created_at": "2026-12-14T11:18:02Z"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "slug": "ch10_lost_epochs_en",
+      "topic_key": "ch10_lost_epochs_en_inf_266_47151",
+      "title": "We Found The Sealed Room: File",
+      "core_entities": [
+        "found",
         "sealed",
-        "ledger",
-        "forgotten",
-        "17th",
-        "century",
-        "trade"
+        "room",
+        "file",
+        "unsealed",
+        "archive",
+        "lost",
+        "epochs"
       ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "db5375814493ac4f",
-      "created_at": "2026-12-14T11:06:23Z"
-    },
-    {
-      "channel_id": "fb_ch12_the_final_clue_en",
-      "slug": "ch14_the_final_clue_en",
-      "topic_key": "ch14_the_final_clue_en_inf_bc2af77cdb",
-      "title": "The Impossible Beauty Lab of Kush: 2600-Year-Old Tech Exposed",
-      "core_entities": [
-        "impossible",
-        "beauty",
-        "kush",
-        "2600",
-        "year",
-        "tech",
-        "exposed",
-        "الحديقه"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "2572365fe1f8d876",
-      "created_at": "2026-12-14T11:06:36Z"
+      "fingerprint": "cfd6a3810496954d",
+      "created_at": "2026-12-14T11:19:23Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
-    "ch7_aldalil_alakhir": 29,
-    "ch3_zakirat_alard": 28,
+    "ch7_aldalil_alakhir": 25,
+    "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
-    "ch11_classified_files_en": 4,
-    "ch14_the_final_clue_en": 8
+    "ch11_classified_files_en": 8,
+    "ch14_the_final_clue_en": 4,
+    "ch10_lost_epochs_en": 4
   }
 }

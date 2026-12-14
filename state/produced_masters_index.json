@@ -1,6 +1,6 @@
 {
-  "updated": 1797248172,
-  "run_id": "49246463525",
+  "updated": 1797248710,
+  "run_id": "49265762518",
   "pair": null,
   "masters": [
     {
@@ -105,6 +105,13 @@
       "run_id": "49182150033",
       "artifact": "masters-pair-None-49182150033",
       "ts": 1797216311
+    },
+    {
+      "path": "output/fb_ch8_lost_epochs_en_reel.mp4",
+      "mb": 21.7,
+      "run_id": "49265762518",
+      "artifact": "masters-pair-None-49265762518",
+      "ts": 1797248710
     }
   ]
 }

@@ -151,10 +151,16 @@
       "video_file": "ch7_aldalil_alakhir_reel.mp4"
     },
     {
-      "channel_id": "fb_ch12_the_final_clue_en",
-      "video_sha": "c2da189060663d64e239",
-      "norm_title": "the alcatraz letter they buried for 50 years",
-      "video_file": "fb_ch12_the_final_clue_en_reel.mp4"
+      "channel_id": "fb_ch9_classified_files_en",
+      "video_sha": "fd07192df7c38103fb55",
+      "norm_title": "the $1 billion room that disappeared in 1945",
+      "video_file": "fb_ch9_classified_files_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "video_sha": "eb5e3636eade0022c390",
+      "norm_title": "مفتاح مفقود! اكتشف سر اللي خبط الباحثين",
+      "video_file": "fb_ch3_lost_epochs_reel.mp4"
     }
   ]
 }
