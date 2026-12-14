@@ -1237,12 +1237,21 @@ def synthesize_story_scenes_audio(
     except Exception:
         _voice_workers = 3
     _raw_by_idx = {}
+    def _try_synth_scene_raw(_p):
+        # A provider can rate-limit or fail a single parallel request. Preserve
+        # successful scenes and let the original sequential path retry this one.
+        try:
+            return _synth_scene_raw(_p)
+        except Exception as exc:
+            print(f"[!] Parallel voice scene {_p[0]} failed; retrying sequentially: {exc}")
+            return _p[0], None
+
     if _voice_workers > 1 and len(scenes) > 1:
         from concurrent.futures import ThreadPoolExecutor as _TPE
         with _TPE(max_workers=_voice_workers) as _vex:
-            _raw_by_idx = dict(_vex.map(_synth_scene_raw, list(enumerate(scenes))))
+            _raw_by_idx = dict(_vex.map(_try_synth_scene_raw, enumerate(scenes)))
     else:
-        _raw_by_idx = dict(_synth_scene_raw(_p) for _p in enumerate(scenes))
+        _raw_by_idx = dict(_try_synth_scene_raw(_p) for _p in enumerate(scenes))
 
     for idx, sc in enumerate(scenes):
         line_text = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
@@ -1257,7 +1266,7 @@ def synthesize_story_scenes_audio(
         raw_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}_raw.mp3"
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"
         segs = sc.get("segments")
-        if idx in _raw_by_idx and Path(raw_mp3).exists() and Path(raw_mp3).stat().st_size > 3000:
+        if _raw_by_idx.get(idx) is not None and Path(raw_mp3).exists() and Path(raw_mp3).stat().st_size > 3000:
             pass  # الخام اتولّد بالتوازي فوق — نكمل للقص والتوقيتات
         elif isinstance(segs, list) and len(segs) > 1 and is_multi_actor_channel:
             part_files = []
