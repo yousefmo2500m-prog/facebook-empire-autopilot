@@ -58,8 +58,11 @@ jobs:
           FB_PAGE_TOKEN_14: ${{ secrets.FB_PAGE_TOKEN_14 }}
           FB_PAGE_TOKEN_15: ${{ secrets.FB_PAGE_TOKEN_15 }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "delete" ]; then
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "delete" ]; then
             python -u empire_cleanup.py --pairs "${{ github.event.inputs.pairs }}" --delete
+          elif [ "$MODE" = "probe" ]; then
+            python -u empire_cleanup.py --pairs "${{ github.event.inputs.pairs }}" --probe
           else
             python -u empire_cleanup.py --pairs "${{ github.event.inputs.pairs }}"
           fi

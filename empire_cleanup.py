@@ -72,14 +72,31 @@ def list_channel(ch: dict):
     if not pid or not tok:
         log(f"⚠️  {ch.get('id')} — لا page_id أو لا توكن، تخطّي")
         return {"channel": ch.get("id"), "videos": [], "scheduled": [], "error": "no token/page"}
-    code_v, dv = _get(f"{GRAPH}/{pid}/videos", {
-        "fields": "id,created_time,title,length,status,is_published",
-        "limit": 100, "access_token": tok})
-    code_s, ds = _get(f"{GRAPH}/{pid}/scheduled_posts", {
-        "fields": "id,created_time,scheduled_publish_time",
-        "limit": 100, "access_token": tok})
-    vids = dv.get("data", []) if code_v == 200 else []
-    sched = ds.get("data", []) if code_s == 200 else []
+    # تصفّح كل الصفحات (الفيديوهات ممكن تكون أكتر من 100)
+    vids, url, code_v = [], f"{GRAPH}/{pid}/videos", 0
+    params = {"fields": "id,created_time,title,length,status,is_published",
+              "limit": 100, "access_token": tok}
+    for _ in range(10):
+        code_v, dv = _get(url, params)
+        if code_v != 200:
+            break
+        vids.extend(dv.get("data", []))
+        nxt = (dv.get("paging") or {}).get("next")
+        if not nxt:
+            break
+        url, params = nxt, {}
+    sched, url_s, code_s = [], f"{GRAPH}/{pid}/scheduled_posts", 0
+    params_s = {"fields": "id,created_time,scheduled_publish_time",
+                "limit": 100, "access_token": tok}
+    for _ in range(10):
+        code_s, ds = _get(url_s, params_s)
+        if code_s != 200:
+            break
+        sched.extend(ds.get("data", []))
+        nxt = (ds.get("paging") or {}).get("next")
+        if not nxt:
+            break
+        url_s, params_s = nxt, {}
     if code_v != 200:
         log(f"⚠️  videos لـ {pid}: HTTP {code_v} {str(dv)[:120]}")
     if code_s != 200:
@@ -93,7 +110,27 @@ def main() -> int:
     ap.add_argument("--pairs", default="1", help="رقم الزوج أو all")
     ap.add_argument("--delete", action="store_true", help="حذف فعلي (بدونها = عرض تجريبي فقط)")
     ap.add_argument("--today", default=_dt.datetime.utcnow().strftime("%Y-%m-%d"))
+    ap.add_argument("--probe", action="store_true", help="يفحص الـ known IDs ويطبع حالتها")
     args = ap.parse_args()
+
+    if args.probe:
+        log("🔍 فحص الـ known IDs:")
+        for kid in KNOWN_DELETE:
+            hit = None
+            for ch in bm.MASTER_EMPIRE_CHANNELS:
+                tok = token_for(ch)
+                if not tok:
+                    continue
+                code, j = _get(f"{GRAPH}/{kid}", {
+                    "fields": "id,created_time,title,status,page", "access_token": tok})
+                if code == 200 and j.get("id"):
+                    hit = (ch.get("id"), code, j)
+                    break
+            if hit:
+                log(f"  ✅ {kid} موجود على {hit[0]}: {str(hit[2])[:180]}")
+            else:
+                log(f"  ❌ {kid} مش موجود (أو مش متاح بالتوكن)")
+        return 0
 
     today = args.today
     log(f"اليوم المستهدف: {today} | الوضع: {'حذف فعلي' if args.delete else 'عرض تجريبي'}")
