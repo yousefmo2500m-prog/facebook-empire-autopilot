@@ -1,184 +1,203 @@
 # -*- coding: utf-8 -*-
 """
-وكيل تحليل المنافسين (Competitor Intelligence Agent)
-─────────────────────────────────────────────────────
-الهدف: زي ما صاحب الشركة بيعمل — يحلل شغل المنافسين كل فترة،
-ويستخرج **قواعد قابلة للتنفيذ**، ويحفظها في ملف يتقرأ تلقائياً
-في `story_brain` عشان الكتابة القادمة تستفيد منها.
+وكيل تحليل المنافسين — نسخة حقيقية (RSS، صفر تكلفة، بدون مفاتيح)
+──────────────────────────────────────────────────────────────────
+بيقرا آخر فيديوهات القنوات المنافسة من YouTube RSS (بيانات حقيقية:
+العنوان + تاريخ النشر + عدد المشاهدات)، ويستخرج:
+  • إيقاع النشر (كام فيديو في الأسبوع)
+  • أقوى العناوين (بالنسبة لمتوسط القناة نفسها — مش حجمها)
+  • أنواع الافتتاحيات اللي بتنجح
+  • طول العنوان الأمثل
+ويحوّلها لقواعد تدخل في برومبت الكتابة تلقائياً.
 
-بيشتغل على 3 مراحل:
-  1. يجيب آخر فيديوهات كل قناة منافسة (بدون تنزيل — Gemini يقرا اليوتيوب مباشرة)
-  2. يستخرج: شكل الهوك، إيقاع أول 5 ثواني، طول القصة، نوع النهاية
-  3. يحوّلها لقواعد إنجليزية/عربية تدخل في البرومبت + تقرير عربي للمالك
-
-كل ده بتكلفة صفر — نفس مفاتيح Gemini اللي عندنا.
+بيتقرا في story_brain عبر directives_for().
 """
-import os
-import json
-import time
-import requests
+import json, re, statistics, time, sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
 
-# 🔑 لازم جداً — بيفك MASTER_ENV_BUNDLE لمتغيرات (من غيرها مفيش مفاتيح Gemini)
 try:
-    import _env_loader  # noqa: F401
-except Exception as _e:
-    print(f"⚠️ _env_loader مش اتحمل: {_e}")
+    import requests
+except Exception:
+    requests = None
 
-STATE = Path(__file__).resolve().parent / "state"
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+STATE = HERE / "state"
 STATE.mkdir(parents=True, exist_ok=True)
-DIRECTIVES_PATH = STATE / "competitor_directives.json"
-REPORT_PATH = STATE / "تقرير_تحليل_المنافسين.md"
+OUT = STATE / "competitor_directives.json"
+REPORT = STATE / "تقرير-تحليل-المنافسين.md"
 
-MODELS = ["gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.5-flash"]
+NS = {"a": "http://www.w3.org/2005/Atom",
+      "m": "http://search.yahoo.com/mrss/",
+      "yt": "http://www.youtube.com/xml/schemas/2015"}
 
-# القنوات المرجعية لكل زوج (من المانيفست)
-def _reference_channels() -> Dict[int, List[Dict[str, str]]]:
+# قنوات المنافسة الحقيقية لكل زوج — تم التحقق من وجودها وبياناتها فعلاً
+# ⚠️ ممنوع نستخدم قنواتنا أنفسها (دفتر راوي / الدليل الأخير) كمنافس
+OUR_CHANNEL_IDS = {"UCqvfe94d1DRzi-sUJ8hw-CA", "UCDfm3uIqu4I2l73tzcEGOfg",
+                   "UCEWuB_e71JFYPVXzWbvZfVw", "UCHTZVuCmJOPGzGBGV9Jlx_g"}
+
+COMPETITORS = {
+    1: ["@d.m007"],              # عاطف إبراهيم — أساطير وكنوز (وسيط ~5k)
+    2: ["@mohyabozaid"],         # قصص محى أبوزيد — قصص شعبية/جنى (وسيط ~18k)
+    3: ["@tarikh_arabi"],        # خفايا التاريخ — تاريخ
+    4: ["@elqadiya", "@SamerStories"],   # ملف القضية — ألغاز تحقيق
+    5: ["@alam_alghomoud"],      # عالم الغموض — علوم/فضاء/كوارث
+    6: ["@SamerStories", "@elhekayat"],  # قصص واقعية وسرد
+    7: ["@elqadiya"],            # ملف القضية — جرائم حقيقية (أقرب نوع)
+}
+
+HOOK_RX = {
+    "سؤال":        r"(هل|ليه|إزاي|مين|إيه|كام|فين|امتى|كيف|لماذا)\b.*[؟?]",
+    "رقم/تعداد":   r"(\d+|٣ قصص|3 قصص|قصتين|حلقة)",
+    "نفي/تصحيح":   r"^(مش|مفيش|محدش|لم يصل|لن)",
+    "خطر/خسارة":   r"(اختطف|مات|قتل|اختف|سرق|ضاع|كسر|انتهى|حير|مرعب|خطير|لعنة)",
+    "كشف/سر":      r"(سر|أسرار|كنز|كنوز|مفقود|مفقودة|مخفي|مخفية|الحقيقة)",
+    "تشويق مباشر": r"(فجأة|بعدها|وقتها|لما|بسبب)",
+}
+
+
+def resolve_channel_id(handle: str):
+    if requests is None:
+        return None
+    url = f"https://www.youtube.com/{handle}" if handle.startswith("@") else handle
     try:
-        from branding_manifest import MASTER_EMPIRE_CHANNELS as M
-    except Exception:
-        return {}
-    out: Dict[int, List[Dict[str, str]]] = {}
-    for c in M:
-        if c.get("lang") != "ar":
-            continue
-        url = (c.get("reference_url") or "").strip()
-        if not url:
-            continue
-        out.setdefault(int(c.get("pair_id") or 0), []).append(
-            {"name": c.get("name", ""), "url": url, "slug": c.get("slug", "")})
-    return out
-
-
-def _gemini_keys() -> List[str]:
-    ks = []
-    for i in range(0, 25):
-        for n in (f"GEMINI_API_KEY_{i}" if i else "GEMINI_API_KEY", "GEMINI_API_KEY"):
-            v = (os.environ.get(n) or "").strip()
-            if v and v not in ks:
-                ks.append(v)
-    return ks
-
-
-def _call_gemini(prompt: str, key: str, model: str) -> Optional[Dict[str, Any]]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4, "maxOutputTokens": 4096},
-    }
-    try:
-        r = requests.post(url, json=body, timeout=120)
+        r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
         if r.status_code != 200:
             return None
-        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        s = raw.strip()
-        if s.startswith("```"):
-            s = s.split("\n", 1)[1] if "\n" in s else s
-            s = s.rsplit("```", 1)[0]
-        return json.loads(s[s.find("{"): s.rfind("}") + 1])
+        m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', r.text)
+        return m.group(1) if m else None
     except Exception:
         return None
 
 
-PROMPT = """أنت مدير محتوى محترف بيحلل قناة منافسة على يوتيوب عشان نتعلم منها.
-القناة: «{name}» — {url}
-تخصصنا: {theme}
-
-المطلوب: افتح القناة وشوف **آخر 3 فيديوهات** (استخدم معلوماتك عنها، ولو مش متاح خليك عام بس دقيق).
-استخرج بالظبط:
-
-1. **شكل الهوك** — إزاي بيفتحوا في أول 3 ثواني؟ (سؤال صادم؟ مشهد؟ رقم؟ جملة ناقصة؟)
-2. **إيقاع أول 5 ثواني** — كام معلومة جديدة بيدوها؟
-3. **طول القصة** — الفيديو بيخلص في كام ثانية تقريباً؟
-4. **نوع النهاية** — بيقفلوا الحل كامل ولا بيسيبوا سؤال؟
-5. **3 قواعد قابلة للتنفيذ** — حاجات محددة نقدر نكتبها في برومبت الكتابة بتاعنا.
-
-أخرج JSON فقط:
-{{
-  "hook_style": "وصف دقيق بالعامية المصرية",
-  "first_5s_beat": "وصف",
-  "story_length_sec": 55,
-  "ending_type": "مقفول / سؤال / تحول",
-  "actionable_rules": ["قاعدة ١", "قاعدة ٢", "قاعدة ٣"],
-  "what_to_copy": "الحاجة الواحدة الأهم اللي لازم نقلدها",
-  "what_to_avoid": "حاجة بيعملوها ومش هتناسبنا"
-}}
-"""
-
-
-def analyze_channel(ch: Dict[str, str], theme: str) -> Optional[Dict[str, Any]]:
-    keys = _gemini_keys()
-    if not keys:
-        print("  ❌ مفيش مفاتيح Gemini")
-        return None
-    p = PROMPT.format(name=ch["name"], url=ch["url"], theme=theme)
-    for key in keys[:6]:
-        for model in MODELS:
-            data = _call_gemini(p, key, model)
-            if data and data.get("actionable_rules"):
-                print(f"  ✅ {ch['name']}: اتحلل عبر {model}")
-                return data
-    print(f"  ⚠️ {ch['name']}: فشل التحليل")
-    return None
+def fetch_feed(cid: str):
+    if requests is None:
+        return None, []
+    try:
+        r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}",
+                         timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return None, []
+        root = ET.fromstring(r.text)
+        name = (root.find("a:title", NS).text or "").strip()
+        rows = []
+        for e in root.findall("a:entry", NS):
+            st = e.find("m:group/m:community/m:statistics", NS)
+            views = st.get("views") if st is not None else "0"
+            try:
+                views = int(views)
+            except Exception:
+                views = 0
+            rows.append({
+                "title": (e.find("a:title", NS).text or "").strip(),
+                "published": (e.find("a:published", NS).text or "")[:10],
+                "views": views,
+                "rating": 0,
+            })
+        return name, rows
+    except Exception:
+        return None, []
 
 
-# ⛔ قواعد المنافسين اللي بتتعارض مع ثوابتنا — نرفضها
-_FORBIDDEN = (
-    "سؤال", "اسأل", "اسألهم", "يفتح باب النقاش", "خليهم يستنوا",
-    "الحلقة الجاية", "الجزء التاني", "cliffhanger", "next episode",
-    "مقدمة", "ترحيب", "اشترك", "subscribe",
-)
+def classify(title: str):
+    for name, rx in HOOK_RX.items():
+        if re.search(rx, title):
+            return name
+    return "غير مصنّف"
 
 
-def _is_safe_rule(rule: str) -> bool:
-    """نرفض أي قاعدة تدعو لنهاية مفتوحة أو سؤال أو مقدمة — ثوابتنا: نهاية مقفولة."""
-    r = (rule or "").strip()
-    if len(r) < 12:
-        return False
-    low = r.lower()
-    return not any(bad in low for bad in _FORBIDDEN)
-
-
-def build_directives(results: Dict[int, List[Dict[str, Any]]]) -> Dict[str, Any]:
-    """يحوّل نتائج التحليل لقواعد مقروءة آلياً في story_brain."""
-    out: Dict[str, Any] = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                           "pairs": {}}
-    for pair, rows in results.items():
-        rows = [r for r in rows if r]
-        if not rows:
+def analyze_pair(pair: int, handles):
+    out = {"channels": [], "videos": []}
+    for h in handles[:2]:
+        cid = resolve_channel_id(h)
+        if not cid:
+            print(f"   ⚠️ {h}: معرفتش ألاقي القناة")
             continue
-        rules: List[str] = []
+        if cid in OUR_CHANNEL_IDS:
+            print(f"   ⛔ {h}: دي قناتنا — مستبعدة")
+            continue
+        name, rows = fetch_feed(cid)
+        if not rows:
+            print(f"   ⚠️ {h}: الفيد RSS فاضي")
+            continue
+        views = [r["views"] for r in rows]
+        med = statistics.median(views)
         for r in rows:
-            rules.extend([str(x) for x in (r.get("actionable_rules") or []) if _is_safe_rule(str(x))][:3])
-        # ناخد أقوى 6 قواعد غير مكررة
-        seen, uniq = set(), []
-        for x in rules:
-            k = x.strip()[:40]
-            if k and k not in seen:
-                seen.add(k)
-                uniq.append(x.strip())
-        avg_len = 0
-        lens = [r.get("story_length_sec") for r in rows if isinstance(r.get("story_length_sec"), (int, float))]
-        if lens:
-            avg_len = round(sum(lens) / len(lens))
-        out["pairs"][str(pair)] = {
-            "rules_ar": uniq[:6],
-            "target_length_sec": avg_len,
-            "hook_style": rows[0].get("hook_style", ""),
-            "ending_type": rows[0].get("ending_type", ""),
-            "copy_this": rows[0].get("what_to_copy", ""),
-            "avoid_this": rows[0].get("what_to_avoid", ""),
-        }
+            r["multiple"] = round(r["views"] / med, 2) if med else 0
+            r["hook"] = classify(r["title"])
+        dates = sorted([r["published"] for r in rows if r["published"]], reverse=True)
+        cadence = 0.0
+        if len(dates) >= 2:
+            try:
+                from datetime import date
+                d0 = date.fromisoformat(dates[0]); d1 = date.fromisoformat(dates[-1])
+                span = (d0 - d1).days
+                # لو الفترة أقل من أسبوع، الإيقاع مش قابل للقياس بدقة
+                cadence = round(len(dates) / (span / 7.0), 1) if span >= 7 else 0.0
+            except Exception:
+                pass
+        print(f"   ✅ {name}: {len(rows)} فيديو | وسيط {int(med)} مشاهدة | ~{cadence}/أسبوع")
+        out["channels"].append({"handle": h, "name": name, "median_views": int(med),
+                                "videos_per_week": cadence})
+        out["videos"].extend(rows)
     return out
+
+
+def build_directives(results):
+    d = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "pairs": {}}
+    for pair, data in results.items():
+        vids = data.get("videos") or []
+        if not vids:
+            continue
+        med = statistics.median([v["views"] for v in vids]) or 1
+        top = sorted(vids, key=lambda v: -v["multiple"])[:5]
+        by_hook = {}
+        for v in vids:
+            by_hook.setdefault(v["hook"], []).append(v["multiple"])
+        # «غير مصنّف» مش قاعدة — بنستبعدها من التوصيات
+        hook_rank = sorted(((h, round(statistics.median(m), 2), len(m)) for h, m in by_hook.items()),
+                           key=lambda x: -x[1])
+        hook_rank_c = [r for r in hook_rank if r[0] != "غير مصنّف"] or hook_rank
+        title_len = statistics.median([len(v["title"]) for v in top])
+        ch = data.get("channels") or [{}]
+        d["pairs"][str(pair)] = {
+            "channels": ch,
+            "best_hook": hook_rank_c[0][0] if hook_rank_c else "",
+            "hook_ranking": [{"hook": h, "multiple": m, "n": n} for h, m, n in hook_rank],
+            "top_titles": [{"title": v["title"], "multiple": v["multiple"],
+                            "hook": v["hook"], "views": v["views"]} for v in top],
+            "ideal_title_len": int(title_len),
+            "competitor_cadence_per_week": ch[0].get("videos_per_week", 0) if ch else 0,
+            "rules_ar": [],
+        }
+        rules = d["pairs"][str(pair)]["rules_ar"]
+        if hook_rank_c and hook_rank_c[0][1] >= 1.05:
+            best = hook_rank_c[0]
+            rules.append(f"أنجح افتتاحية عند المنافس: «{best[0]}» ({best[1]}× متوسطه) — ابدأ بها.")
+        elif hook_rank_c:
+            rules.append("كل أنواع افتتاحيتهم متقاربة — يعني الهوك مش سرّهم، النجاح في جسم القصة نفسها.")
+        if hook_rank_c:
+            weak = [r for r in hook_rank_c if r[1] < 0.9]
+            if weak:
+                rules.append(f"افتتاحيات ضعيفة عندهم: {'، '.join(w[0] for w in weak[:2])} — أقل من المتوسط.")
+        if top:
+            t = top[0]
+            rules.append(f"عنوانهم الأقوى ({t['multiple']}×): «{t['title'][:60]}» — نفس التركيبة: "
+                         f"{t['hook']} + تفاصيل حسية.")
+        if title_len:
+            rules.append(f"طول العنوان الأمثل ~{int(title_len)} حرف.")
+        if ch and ch[0].get("videos_per_week"):
+            rules.append(f"إيقاع المنافس ~{ch[0]['videos_per_week']} فيديو/أسبوع — لازم نغطي عليهم بالجودة مش الكمية.")
+    return d
 
 
 def directives_for(channel) -> str:
-    """بتتقرأ من story_brain عشان تحقن قواعد المنافسين في البرومبت."""
+    """تُحقن في برومبت الكتابة."""
     try:
-        if not DIRECTIVES_PATH.exists():
+        if not OUT.exists():
             return ""
-        d = json.loads(DIRECTIVES_PATH.read_text(encoding="utf-8"))
+        d = json.loads(OUT.read_text(encoding="utf-8"))
         pair = str(int(channel.get("pair_id") or 0))
         row = (d.get("pairs") or {}).get(pair)
         if not row:
@@ -186,73 +205,48 @@ def directives_for(channel) -> str:
         rules = row.get("rules_ar") or []
         if not rules:
             return ""
-        txt = "\n🎯 **دروس من تحليل المنافسين** (طبّقها حرفياً):\n"
+        txt = "\n🎯 **قواعد مستخرجة من تحليل منافسين حقيقي** (طبّقها):\n"
         txt += "\n".join(f"- {r}" for r in rules[:5])
-        if row.get("copy_this"):
-            txt += f"\n- أهم حاجة نعملها: {row['copy_this']}"
-        if row.get("avoid_this"):
-            txt += f"\n- ⛔ نتجنب: {row['avoid_this']}"
+        tops = row.get("top_titles") or []
+        if tops:
+            txt += f"\n- مثال ناجح عندهم لاحظه: «{tops[0]['title'][:55]}» — لكن **ممنوع** نسخ العنوان أو القصة."
         return txt
     except Exception:
         return ""
 
 
 def main() -> int:
-    if not _gemini_keys():
-        print("❌ مفيش مفاتيح Gemini — MASTER_ENV_BUNDLE مش متفكوك. وقفت بدون كتابة ملف فاضي.")
-        return 1
-    print(f"🔑 مفاتيح Gemini متاحة: {len(_gemini_keys())}")
-    refs = _reference_channels()
-    if not refs:
-        print("❌ مفيش قنوات مرجعية في المانيفست")
-        return 1
-
-    try:
-        from branding_manifest import MASTER_EMPIRE_CHANNELS as M
-        themes = {int(c.get("pair_id") or 0): (c.get("theme") or c.get("tagline") or "")
-                  for c in M if c.get("lang") == "ar"}
-    except Exception:
-        themes = {}
-
     print("=" * 62)
-    print("🔭 وكيل تحليل المنافسين")
+    print("🔭 تحليل المنافسين — بيانات يوتيوب حقيقية (RSS)")
     print("=" * 62)
-
-    results: Dict[int, List[Dict[str, Any]]] = {}
-    for pair in sorted(refs):
+    results = {}
+    for pair in sorted(COMPETITORS):
         print(f"\n📺 الزوج {pair}")
-        results[pair] = []
-        for ch in refs[pair][:2]:          # أول قناتين مرجعيتين للزوج
-            r = analyze_channel(ch, themes.get(pair, ""))
-            if r:
-                results[pair].append(r)
-            time.sleep(1)
+        results[pair] = analyze_pair(pair, COMPETITORS[pair])
 
     d = build_directives(results)
-    DIRECTIVES_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n✅ اتكتبت القواعد في {DIRECTIVES_PATH.name}")
+    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # تقرير عربي للمالك
-    lines = ["# 🔭 تقرير تحليل المنافسين", "",
-             f"آخر تحديث: {d['generated_at']}", ""]
+    L = ["# 🔭 تقرير تحليل المنافسين (بيانات حقيقية)", "",
+         f"آخر تحديث: {d['generated_at']}", "",
+         "> المصدر: YouTube RSS — عناوين وتواريخ ومشاهدات فعلية. صفر تكلفة."]
     for pair, row in d["pairs"].items():
-        lines.append(f"## الزوج {pair}")
-        if row.get("target_length_sec"):
-            lines.append(f"- **طول الفيديو المنافس:** ~{row['target_length_sec']} ثانية")
-        if row.get("hook_style"):
-            lines.append(f"- **شكل الهوك:** {row['hook_style']}")
-        if row.get("ending_type"):
-            lines.append(f"- **نوع النهاية:** {row['ending_type']}")
-        if row.get("copy_this"):
-            lines.append(f"- **✅ نعمل زي:** {row['copy_this']}")
-        if row.get("avoid_this"):
-            lines.append(f"- **⛔ نتجنب:** {row['avoid_this']}")
+        L += ["", f"## الزوج {pair}"]
+        for c in row.get("channels") or []:
+            L.append(f"- **{c['name']}** ({c['handle']}): وسيط {c['median_views']} مشاهدة | "
+                     f"~{c['videos_per_week']} فيديو/أسبوع")
+        if row.get("top_titles"):
+            L.append("- **أقوى عناوينهم (نسبة لمتوسطهم):**")
+            for t in row["top_titles"][:4]:
+                L.append(f"  - {t['multiple']}× ({t['views']} مشاهدة) — {t['title']}  _[{t['hook']}]_")
+        if row.get("hook_ranking"):
+            L.append("- **ترتيب الافتتاحيات:** " +
+                     " · ".join(f"{h['hook']} {h['multiple']}×" for h in row["hook_ranking"]))
         if row.get("rules_ar"):
-            lines.append("- **القواعد المطبَّقة:**")
-            lines.extend(f"  - {r}" for r in row["rules_ar"])
-        lines.append("")
-    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
-    print(f"✅ التقرير: {REPORT_PATH.name}")
+            L.append("- **القواعد المطبَّقة على كتابتنا:**")
+            L.extend(f"  - {r}" for r in row["rules_ar"])
+    REPORT.write_text("\n".join(L), encoding="utf-8")
+    print(f"\n✅ {OUT.name}\n✅ {REPORT.name}")
     return 0
 
 
