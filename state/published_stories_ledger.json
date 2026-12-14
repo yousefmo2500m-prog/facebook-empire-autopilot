@@ -4548,114 +4548,114 @@
       "created_at": "2026-12-14T01:06:54Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_240_18578",
-      "title": "أفتح الصندوق وأكتشف إن الأساطير هي سر ذاكرتي المفقودة!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_237_18557",
+      "title": "بطلنا الصيني يلاقي روح، والخصم القديم يجي يساعد!؟",
       "core_entities": [
-        "افتح",
-        "الصندوق",
-        "واكتشف",
-        "الاساطير",
-        "ذاكرتي",
-        "المفقوده",
-        "بيصحي",
-        "مكان"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "b737a52a1350b4ac",
-      "created_at": "2026-12-14T03:23:11Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_242_18659",
-      "title": "لقيت سر حياتي في خزنة سحرية بالعراق.. الحقيقة صادمة!",
-      "core_entities": [
-        "لقيت",
-        "حياتي",
-        "خزنه",
-        "سحريه",
-        "بالعراق",
-        "الحقيقه",
-        "صادمه",
-        "بيكتشف"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "e2e60f554717d445",
-      "created_at": "2026-12-14T03:24:32Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_244_18740",
-      "title": "اللي ظهر فجأة في قرية الصعيد ومحدش يقدر يفسره!",
-      "core_entities": [
-        "اللي",
-        "فجاه",
-        "قريه",
-        "الصعيد",
-        "ومحدش",
-        "يقدر",
-        "يفسره",
-        "كائن"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "e6431457632a466d",
-      "created_at": "2026-12-14T03:25:53Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_246_18817",
-      "title": "باب سحري يوديك لعالم تاني.. الاختيار صعب! بطل سواحيلا يكتشف سر الأساطير",
-      "core_entities": [
-        "سحري",
-        "يوديك",
-        "لعالم",
-        "تاني",
-        "الاختيار",
-        "سواحيلا",
-        "يكتشف",
-        "الاساطير"
+        "بطلنا",
+        "الصيني",
+        "يلاقي",
+        "روح،",
+        "والخصم",
+        "القديم",
+        "يساعد",
+        "اتحاد"
       ],
       "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "e2361820de449e62",
-      "created_at": "2026-12-14T03:27:12Z"
+      "fingerprint": "e4b7592654a9057a",
+      "created_at": "2026-12-14T03:22:49Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_fb_245_19220",
-      "title": "الظاهرة الغريبة في قرية صعيدية.. دليل ساطع يفضح سر الآلهة الآسيوية!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_239_18676",
+      "title": "المفتاح الناري يفتح بوابات سحرية في الصحراء والجبال!",
       "core_entities": [
-        "الظاهره",
-        "الغريبه",
-        "قريه",
-        "صعيديه",
-        "دليل",
-        "ساطع",
-        "يفضح",
-        "الالهه"
+        "المفتاح",
+        "الناري",
+        "يفتح",
+        "بوابات",
+        "سحريه",
+        "الصحراء",
+        "والجبال",
+        "اكتشاف"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "b4a15ae4049496d9",
-      "created_at": "2026-12-14T03:33:54Z"
+      "fingerprint": "0b261390a6928038",
+      "created_at": "2026-12-14T03:24:49Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_241_18779",
+      "title": "اكتشفنا إن حياتنا مبرمجة من باب سري في الصين!",
+      "core_entities": [
+        "اكتشفنا",
+        "حياتنا",
+        "مبرمجه",
+        "الصين",
+        "بيكتشف",
+        "حياته",
+        "كلها",
+        "كانت"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "8fcb11c5a48df847",
+      "created_at": "2026-12-14T03:26:43Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_243_18870",
+      "title": "السر اللي اتخبّى من سنين بيتنقّص فجأة والهوى يغيّر حياتنا!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "اتخبي",
+        "سنين",
+        "بيتنقص",
+        "فجاه",
+        "والهوي",
+        "يغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "a53daed64c14bbd5",
+      "created_at": "2026-12-14T03:28:04Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_fb_242_19156",
+      "title": "إحنا في كوكب عجيب، رجعت وأنا مش زي قبل!",
+      "core_entities": [
+        "احنا",
+        "كوكب",
+        "عجيب،",
+        "رجعت",
+        "وانا",
+        "رحله",
+        "استكشاف",
+        "لكوكب"
+      ],
+      "motif": "فضاء",
+      "lang": "ar",
+      "fingerprint": "5a4474d8fd51a258",
+      "created_at": "2026-12-14T03:33:07Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 17,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 28,
-    "ch1_serdab_alasateer": 72,
-    "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 27,
-    "ch5_shifrat_alkawn": 22,
+    "ch1_serdab_alasateer": 67,
+    "ch2_bayn_alawalim": 37,
+    "ch4_malafat_serriya": 31,
+    "ch5_shifrat_alkawn": 18,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
     "ch13_storytellers_ledger_en": 4

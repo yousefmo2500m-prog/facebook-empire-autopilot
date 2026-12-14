@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797218349,
+      "ts": 1797218352,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -542,34 +542,34 @@
     },
     "fb_ch2_between_worlds": {
       "channel_id": "fb_ch2_between_worlds",
-      "ts": 1797207865,
+      "ts": 1797219202,
       "fixes": [],
       "hook_before": {
-        "total": 42.5,
+        "total": 40.0,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 100,
+        "stakes": 70,
+        "curiosity": 0,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
       "hook_after": {
-        "total": 42.5,
+        "total": 40.0,
         "specificity": 25,
-        "stakes": 0,
-        "curiosity": 100,
+        "stakes": 70,
+        "curiosity": 0,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
-      "proof_density": 0.03,
+      "proof_density": 0.18,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 61,
-        "avg_words": 25.3,
-        "long": 34,
+        "sentences": 69,
+        "avg_words": 20.8,
+        "long": 35,
         "banned": []
       },
       "gates": {
