@@ -127,16 +127,22 @@
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "video_sha": "aac8d49ae06d2d64d1e0",
-      "norm_title": "قوة غريبة في الصحراء: البطل يكتشف سرّ الألغاز والثمن اللي هيدفعه!",
-      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+      "channel_id": "fb_ch3_lost_epochs",
+      "video_sha": "68822f2133e2e452e03e",
+      "norm_title": "إزاي اكتشاف 1977 قلب حفر آسيا رأسًا على عقب!",
+      "video_file": "fb_ch3_lost_epochs_reel.mp4"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "video_sha": "d08fc33a6088e0aad991",
-      "norm_title": "الكهف المظلم تحت دير الأندلس: المعبر الحجري الذي قاد راهباً صليبياً إلى مدي",
-      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "video_sha": "f1aa4cefc15c7127ec40",
+      "norm_title": "the sealed royal chamber beneath petra's treasury and its impossible water",
+      "video_file": "fb_ch8_lost_epochs_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "video_sha": "13a4f4fecf32be22cbf9",
+      "norm_title": "إزاي اكتشاف 1977 قلب حفر آسيا رأسًا على عقب!",
+      "video_file": "fb_ch3_lost_epochs_documentary_16x9.mp4"
     }
   ]
 }
