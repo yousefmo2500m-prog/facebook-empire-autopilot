@@ -145,28 +145,16 @@
       "video_file": "fb_ch12_the_final_clue_en_reel.mp4"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "video_sha": "f8d6070ed48453525df8",
-      "norm_title": "اتحاد غير متوقع بين البطل وخصمه عشان يوقفوا إشارة الغامضة على الجزيرة!",
-      "video_file": "ch6_daftar_rawi_reel.mp4"
+      "channel_id": "ch7_aldalil_alakhir",
+      "video_sha": "bcf01b07e0c6c44ef4e8",
+      "norm_title": "العميل المزدوج سِرّ القلعة بفلوريدا كشفها للإنجليز!",
+      "video_file": "ch7_aldalil_alakhir_reel.mp4"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "video_sha": "fd07192df7c38103fb55",
-      "norm_title": "the $1 billion room that disappeared in 1945",
-      "video_file": "fb_ch9_classified_files_en_reel.mp4"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "video_sha": "48539f8b102bb9ba42d8",
-      "norm_title": "لما فتح الصندوق ولقى خريطة لآثار فرعونية في قلب آسيا؟",
-      "video_file": "fb_ch1_mythic_lore_reel.mp4"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "video_sha": "381ac497c07624517f5c",
-      "norm_title": "file #260: the artifact that should not exist",
-      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "video_sha": "c2da189060663d64e239",
+      "norm_title": "the alcatraz letter they buried for 50 years",
+      "video_file": "fb_ch12_the_final_clue_en_reel.mp4"
     }
   ]
 }

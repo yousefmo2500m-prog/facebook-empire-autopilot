@@ -4828,381 +4828,177 @@
       "created_at": "2026-12-14T04:57:26Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_250_43743",
-      "title": "اتحاد غير متوقع بين البطل وخصمه عشان يوقفوا إشارة الغامضة على الجزيرة!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_2ed794f25b",
+      "title": "العميل المزدوج سِرّ القلعة بفلوريدا كشفها للإنجليز!",
       "core_entities": [
-        "اتحاد",
-        "متوقع",
-        "البطل",
-        "وخصمه",
-        "عشان",
-        "يوقفوا",
-        "اشاره",
-        "الغامضه"
+        "العميل",
+        "المزدوج",
+        "القلعه",
+        "بفلوريدا",
+        "كشفها",
+        "للانجليز",
+        "خيانه",
+        "ماركوس"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "01737b6b336bf6d6",
-      "created_at": "2026-12-14T10:22:36Z"
+      "fingerprint": "219edbe4efc1ab26",
+      "created_at": "2026-12-14T10:51:28Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_252_43807",
-      "title": "المفتاح السحري يفتح سر ماضي البطل الصيني بعد اختبار مرعب!",
-      "core_entities": [
-        "المفتاح",
-        "السحري",
-        "يفتح",
-        "ماضي",
-        "البطل",
-        "الصيني",
-        "اختبار",
-        "مرعب"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "cd9a518203b93d9f",
-      "created_at": "2026-12-14T10:23:40Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_254_43872",
-      "title": "لقيت سر حياتي في الخزنة: رحلة كشف الحقيقة من القاهرة للصحرا!",
-      "core_entities": [
-        "لقيت",
-        "حياتي",
-        "الخزنه",
-        "رحله",
-        "الحقيقه",
-        "القاهره",
-        "للصحرا",
-        "بيكتشف"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "1e3a6a04d7cf2c53",
-      "created_at": "2026-12-14T10:24:45Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_256_43957",
-      "title": "قوة البطل في الفضاء: الأحلام بتظهر والسعر غالي!",
-      "core_entities": [
-        "البطل",
-        "الفضاء",
-        "الاحلام",
-        "بتظهر",
-        "والسعر",
-        "غالي",
-        "اكتشاف",
-        "قدره"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "d09b8346f7539952",
-      "created_at": "2026-12-14T10:26:10Z"
-    },
-    {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
-      "title": "$3M Penthouse Mystery: Secret Surveillance Room Found Behind the Wall!",
-      "core_entities": [
-        "penthouse",
-        "mystery",
-        "secret",
-        "surveillance",
-        "room",
-        "found",
-        "behind",
-        "wall"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "f513dfbc39e9c70f",
-      "created_at": "2026-12-14T10:34:24Z"
-    },
-    {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "en_biometric_safe_opened_only_for_the_nurses_daughter",
-      "title": "The Tycoon’s Safe Rejects Every Heir—Except the Quiet Girl!",
-      "core_entities": [
-        "tycoon",
-        "safe",
-        "rejects",
-        "every",
-        "heir",
-        "except",
-        "quiet",
-        "girl"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "59f141eb2b3dbe8d",
-      "created_at": "2026-12-14T10:34:35Z"
-    },
-    {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "ch13_storytellers_ledger_en_inf_fb_256_44536",
-      "title": "A باب/مدخل بيوصل لعالم تاني والرجوع منه ليه تمن (اختيار صعب) set in الشرق ا",
-      "core_entities": [
-        "مدخل",
-        "بيوصل",
-        "لعالم",
-        "تاني",
-        "والرجوع",
-        "اختيار",
-        "الشرق",
-        "مدخل"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "en",
-      "fingerprint": "ede70d4b47808a00",
-      "created_at": "2026-12-14T10:35:45Z"
-    },
-    {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "ch13_storytellers_ledger_en_inf_fb_258_44606",
-      "title": "The Door That Takes Your Soul (Europe's Darkest Secret)",
-      "core_entities": [
-        "door",
-        "that",
-        "takes",
-        "your",
-        "soul",
-        "europe",
-        "darkest",
-        "secret"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "2418792c5adc44cc",
-      "created_at": "2026-12-14T09:50:06Z"
-    },
-    {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_fb_255_41879",
-      "title": "Investigation of ملفات رسمية in آسيا (الصين، الهند، اليابان، جنوب شرق آسيا)",
-      "core_entities": [
-        "investigation",
-        "ملفات",
-        "رسميه",
-        "اسيا",
-        "الصين،",
-        "الهند،",
-        "اليابان،",
-        "جنوب"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "4ed64be24c1b2c3f",
-      "created_at": "2026-12-14T09:51:28Z"
-    },
-    {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_4095dc8981",
-      "title": "الوثيقة الرومانية 44-BC: لغز 'الزجاج المرن' (Vitrum Flexile) الذي قُدم للإمبراطور تيبيريوس. ملف جنائي وتقني يستعرض واقعة إعدام صانع زجاج اخترع مادة غير قابلة للكسر يمكن ثنيها وإعادتها لشكلها الأصلي بمطرقة. يتتبع التحقيق اختفاء الصيغة الكيميائية من السجلات الإمبراطورية، وكيف أوقفت روما ثورة صناعية كبرى لحماية قيمة الذهب والعملة الرسمية",
-      "core_entities": [
-        "الوثيقه",
-        "الرومانيه",
-        "الزجاج",
-        "المرن",
-        "vitrum",
-        "flexile",
-        "الذي",
-        "للامبراطور"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "17a6c49d29041425",
-      "created_at": "2026-12-14T09:51:39Z"
-    },
-    {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_fb_259_41969",
-      "title": "The 1998 Vault Heist: Why the Official Files Lie",
-      "core_entities": [
-        "1998",
-        "vault",
-        "heist",
-        "official",
-        "files",
-        "investigation",
-        "ملفات",
-        "رسميه"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "e01673575dd1e57c",
-      "created_at": "2026-12-14T09:53:01Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_256_44649",
-      "title": "لما فتح الصندوق ولقى خريطة لآثار فرعونية في قلب آسيا؟",
-      "core_entities": [
-        "الصندوق",
-        "ولقي",
-        "خريطه",
-        "لاثار",
-        "فرعونيه",
-        "اسيا؟",
-        "جديد",
-        "سرداب"
-      ],
-      "fingerprint": "9853df9d4df90969",
-      "created_at": "2026-12-14T10:37:44Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_258_44803",
-      "title": "الملف السري يفضح سرّ الأساطير المفقودة للباحثين",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "الاساطير",
-        "المفقوده",
-        "للباحثين",
-        "جديد",
-        "سرداب"
-      ],
-      "fingerprint": "afcadc03d498bc2d",
-      "created_at": "2026-12-14T10:40:16Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_260_44960",
-      "title": "الرقم الغامض اللي حير العلماء في سِـرداب الأساطير وارتبط باختفاء 7 باحثين",
-      "core_entities": [
-        "الرقم",
-        "الغامض",
-        "اللي",
-        "العلماء",
-        "سرداب",
-        "الاساطير",
-        "وارتبط",
-        "باختفاء"
-      ],
-      "fingerprint": "a4af710e458ef035",
-      "created_at": "2026-12-14T10:42:54Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_262_45111",
-      "title": "مفتاح سِـرداب الأسـاطـيـر يفتح باب الأسرار",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_255_45546",
+      "title": "مفتاح 1925 اللي غير كل قضية FBI",
       "core_entities": [
         "مفتاح",
-        "سرداب",
-        "الاساطير",
-        "يفتح",
-        "الاسرار",
-        "جديد",
-        "سرداب",
-        "الاساطير"
+        "1925",
+        "اللي",
+        "قضيه",
+        "تحقيق",
+        "الغاز",
+        "تاريخيه",
+        "موثقه"
       ],
-      "fingerprint": "0b1e0c074137ea6e",
-      "created_at": "2026-12-14T10:45:25Z"
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "8823fd4cd6278312",
+      "created_at": "2026-12-14T10:52:38Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_260_45618",
-      "title": "FILE #260: The Artifact That Should Not Exist",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_257_45640",
+      "title": "مستند FBI اللي اتخبط في الفضاء! شافوا كده؟",
       "core_entities": [
-        "file",
-        "artifact",
-        "that",
-        "should",
-        "exist",
-        "unsealed",
-        "archive",
-        "mythic"
+        "مستند",
+        "اللي",
+        "اتخبط",
+        "الفضاء",
+        "شافوا",
+        "كده؟",
+        "قضيه",
+        "قضايا"
       ],
-      "fingerprint": "3432d122e3928482",
-      "created_at": "2026-12-14T10:53:50Z"
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "07f0e11d0c1e36a0",
+      "created_at": "2026-12-14T10:54:11Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_262_45727",
-      "title": "We Broke Into The Forbidden Vault (It Glows)",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_259_45725",
+      "title": "المفتاح اللي حارب FBI في مصر – اكتشف سر القصر المظلم!",
       "core_entities": [
-        "broke",
-        "into",
-        "forbidden",
-        "vault",
-        "glows",
-        "unsealed",
-        "archive",
-        "mythic"
+        "المفتاح",
+        "اللي",
+        "حارب",
+        "اكتشف",
+        "القصر",
+        "المظلم",
+        "بعثه",
+        "القاهره،"
       ],
-      "fingerprint": "5d8636d9038a3188",
-      "created_at": "2026-12-14T10:55:39Z"
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "ba4b32c6116f5726",
+      "created_at": "2026-12-14T10:55:36Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_264_45830",
-      "title": "Unsealed Archive #: The Glowing Relic That Breathed Life",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "en_alcatraz_1962_escape_secret_fbi_letter",
+      "title": "THE ALCATRAZ LETTER THEY BURIED FOR 50 YEARS",
       "core_entities": [
-        "unsealed",
-        "archive",
-        "glowing",
-        "relic",
-        "that",
-        "breathed",
-        "life",
-        "unsealed"
+        "alcatraz",
+        "letter",
+        "they",
+        "buried",
+        "years",
+        "classified",
+        "1962",
+        "alcatraz"
       ],
-      "fingerprint": "d72906d2960ef183",
-      "created_at": "2026-12-14T10:57:18Z"
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "c70e348c83652591",
+      "created_at": "2026-12-14T11:05:48Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_266_45921",
-      "title": "The Unsealed Archive of Mythic Vault: Newly Declassified Investigation #266",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "ch14_the_final_clue_en_inf_e5d313b33b",
+      "title": "The Station Master’s Dark Secret: 1903 Train Heist Exposed!",
       "core_entities": [
-        "unsealed",
-        "archive",
-        "mythic",
-        "vault",
-        "newly",
-        "declassified",
-        "investigation",
-        "unsealed"
+        "station",
+        "master",
+        "dark",
+        "secret",
+        "1903",
+        "train",
+        "heist",
+        "exposed"
       ],
-      "fingerprint": "6ff861893a7aed81",
-      "created_at": "2026-12-14T10:58:47Z"
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "73ab434f6532c5e0",
+      "created_at": "2026-12-14T11:06:03Z"
+    },
+    {
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "ch14_the_final_clue_en_inf_2250c09cb6",
+      "title": "The 1957 Tokyo Sealed Ledger: A Forgotten 17th‑Century Trade Record Exposes the Hidden Smuggling Ring Behind the 1685 Japanese Gold Shipment to the Dutch East India Company",
+      "core_entities": [
+        "1957",
+        "tokyo",
+        "sealed",
+        "ledger",
+        "forgotten",
+        "17th",
+        "century",
+        "trade"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "db5375814493ac4f",
+      "created_at": "2026-12-14T11:06:23Z"
+    },
+    {
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "ch14_the_final_clue_en_inf_bc2af77cdb",
+      "title": "The Impossible Beauty Lab of Kush: 2600-Year-Old Tech Exposed",
+      "core_entities": [
+        "impossible",
+        "beauty",
+        "kush",
+        "2600",
+        "year",
+        "tech",
+        "exposed",
+        "الحديقه"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "2572365fe1f8d876",
+      "created_at": "2026-12-14T11:06:36Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 17,
-    "ch7_aldalil_alakhir": 25,
-    "ch3_zakirat_alard": 32,
-    "ch1_serdab_alasateer": 71,
+    "ch6_daftar_rawi": 13,
+    "ch7_aldalil_alakhir": 29,
+    "ch3_zakirat_alard": 28,
+    "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 23,
-    "ch9_between_worlds_en": 24,
-    "ch8_mythic_vault_en": 25,
-    "ch11_classified_files_en": 8,
-    "ch14_the_final_clue_en": 4
+    "ch9_between_worlds_en": 20,
+    "ch8_mythic_vault_en": 21,
+    "ch11_classified_files_en": 4,
+    "ch14_the_final_clue_en": 8
   }
 }
