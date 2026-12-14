@@ -127,15 +127,21 @@
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     },
     {
+      "channel_id": "fb_ch4_classified_files",
+      "video_sha": "ad3e27547c6d4333926a",
+      "norm_title": "السر اللي غير كل اختفاء في أفريقيا 1998 وإيه fbi لقى!",
+      "video_file": "fb_ch4_classified_files_reel.mp4"
+    },
+    {
       "channel_id": "ch6_daftar_rawi",
-      "video_sha": "97a77a7f19d7bab9651e",
-      "norm_title": "سرّ المفتاح الممنوع يفتح باب مصير بطل من صحراء لا تعرف الرحمة!",
+      "video_sha": "b171dcccd4c57f8092ef",
+      "norm_title": "اتصلت بيه من ١٩٨٥ وأنا في الصحراء، واللي سمعته خلى دمي يتجمد",
       "video_file": "ch6_daftar_rawi_reel.mp4"
     },
     {
       "channel_id": "fb_ch11_storytellers_ledger_en",
-      "video_sha": "7d05c3c7b70d7a151857",
-      "norm_title": "he bought a $3m penthouse and found a live surveillance control room behind",
+      "video_sha": "d46aff411c3c40ac3b79",
+      "norm_title": "$3m penthouse shock: secret surveillance room found behind the wall!",
       "video_file": "fb_ch11_storytellers_ledger_en_reel.mp4"
     }
   ]

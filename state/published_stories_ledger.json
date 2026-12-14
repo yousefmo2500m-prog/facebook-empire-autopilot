@@ -4668,108 +4668,168 @@
       "created_at": "2026-12-14T01:06:54Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_239_21105",
-      "title": "مفتاح الغرائب: اللي يفتح البوابات لكن بياخدك من غير ما تقدر تحكم في نفسك",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_239_22089",
+      "title": "اتصلت بيه من ١٩٨٥ وأنا في الصحراء، واللي سمعته خلى دمي يتجمد",
+      "core_entities": [
+        "اتصلت",
+        "١٩٨٥",
+        "وانا",
+        "الصحراء،",
+        "واللي",
+        "سمعته",
+        "يتجمد",
+        "رحله"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "bbc5e3f34f3af5bb",
+      "created_at": "2026-12-14T04:21:43Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_241_22179",
+      "title": "الصدفة اللي وقفت الساعة في كل مصر ومحدش فاهمها لحد دلوقتي!",
+      "core_entities": [
+        "الصدفه",
+        "اللي",
+        "وقفت",
+        "الساعه",
+        "ومحدش",
+        "فاهمها",
+        "دلوقتي",
+        "رحله"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7567bcf78e55e23e",
+      "created_at": "2026-12-14T04:23:12Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_243_22274",
+      "title": "قفل، رسائل، كنز! بطل مصر بيصحى في مكان مجهول ويشوف الدليل اللي غير حياته",
+      "core_entities": [
+        "قفل،",
+        "رسائل،",
+        "بيصحي",
+        "مكان",
+        "مجهول",
+        "ويشوف",
+        "الدليل",
+        "اللي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "98411385c425f4ee",
+      "created_at": "2026-12-14T04:24:46Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_fb_245_22351",
+      "title": "مفتاح السر اللي بيقلب حياتنا في 30 ثانية",
       "core_entities": [
         "مفتاح",
-        "الغرائب",
+        "السر",
         "اللي",
-        "يفتح",
-        "البوابات",
-        "بياخدك",
-        "تقدر",
-        "تحكم"
+        "بيقلب",
+        "حياتنا",
+        "ثانيه",
+        "قديم",
+        "بيتحقق"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "ec6acd2b2781cd72",
-      "created_at": "2026-12-14T04:05:17Z"
+      "fingerprint": "481564a0bbefbb1e",
+      "created_at": "2026-12-14T04:26:04Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_241_21175",
-      "title": "الباب اللي بيفتح عالم تاني في الهند، والرجوع ليه غالي!",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
+      "title": "$3M Penthouse SHOCK: Secret Surveillance Room FOUND Behind the Wall!",
       "core_entities": [
-        "الباب",
-        "اللي",
-        "بيفتح",
-        "عالم",
-        "تاني",
-        "الهند،",
-        "والرجوع",
-        "غالي"
-      ],
-      "motif": "ظاهرة_خارقة",
-      "lang": "ar",
-      "fingerprint": "c4b317b4329ab816",
-      "created_at": "2026-12-14T04:06:24Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_243_21245",
-      "title": "بطلنا من العراق يفتح خزنة حمراء، والـكاسيت اللي فيها سر الكون كله!",
-      "core_entities": [
-        "بطلنا",
-        "العراق",
-        "يفتح",
-        "خزنه",
-        "حمراء،",
-        "والكاسيت",
-        "اللي",
-        "فيها"
+        "penthouse",
+        "shock",
+        "secret",
+        "surveillance",
+        "room",
+        "found",
+        "behind",
+        "wall"
       ],
       "motif": "",
-      "lang": "ar",
-      "fingerprint": "65499cafdbcd4773",
-      "created_at": "2026-12-14T04:07:35Z"
+      "lang": "en",
+      "fingerprint": "93ba7477380b7ff4",
+      "created_at": "2026-12-14T04:35:28Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_245_21297",
-      "title": "مفتاح الزمان في أمريكا! يا بطل، احنا في عد التنازلي!",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_biometric_safe_opened_only_for_the_nurses_daughter",
+      "title": "The Tycoon's Biometric Safe Rejected Every Heir—Then Opened for the Quiet G",
       "core_entities": [
-        "مفتاح",
-        "الزمان",
-        "امريكا",
-        "بطل،",
-        "احنا",
-        "التنازلي",
-        "رحله",
-        "لانقاذ"
+        "tycoon",
+        "biometric",
+        "safe",
+        "rejected",
+        "every",
+        "heir",
+        "then",
+        "opened"
       ],
       "motif": "",
-      "lang": "ar",
-      "fingerprint": "bc3ee7511ca6e0e9",
-      "created_at": "2026-12-14T04:08:27Z"
+      "lang": "en",
+      "fingerprint": "f39b19fbf992d0a6",
+      "created_at": "2026-12-14T04:35:36Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_fb_244_21684",
-      "title": "بطل آسيا يفتح سر: مفتاح الذكاء الاصطناعي يغيّر قواعد اللعبة!",
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_fb_245_23006",
+      "title": "The 'Accident' That Linked 3 Continents: The Call Logs No One Closed",
       "core_entities": [
-        "اسيا",
-        "يفتح",
-        "مفتاح",
-        "الذكاء",
-        "الاصطناعي",
-        "يغير",
-        "قواعد",
-        "اللعبه"
+        "accident",
+        "that",
+        "linked",
+        "continents",
+        "call",
+        "logs",
+        "closed",
+        "investigation"
       ],
       "motif": "",
-      "lang": "ar",
-      "fingerprint": "2f2f37f1ed1bc89b",
-      "created_at": "2026-12-14T04:14:54Z"
+      "lang": "en",
+      "fingerprint": "758a89698199b1ac",
+      "created_at": "2026-12-14T04:36:56Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_fb_247_23079",
+      "title": "The Desert Phone Mystery: Africa’s Hidden Enigma Revealed!",
+      "core_entities": [
+        "desert",
+        "phone",
+        "mystery",
+        "africa",
+        "hidden",
+        "enigma",
+        "revealed",
+        "investigation"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "c8e72ab19197b300",
+      "created_at": "2026-12-14T04:38:09Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 17,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 33,
     "ch1_serdab_alasateer": 67,
@@ -4778,6 +4838,7 @@
     "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
+    "ch11_classified_files_en": 4,
     "ch13_storytellers_ledger_en": 4
   }
 }
