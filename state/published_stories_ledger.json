@@ -4448,184 +4448,164 @@
       "created_at": "2026-12-13T23:39:54Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_231_9120",
-      "title": "إزاي اكتشاف 1977 قلب حفر آسيا رأسًا على عقب!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_234_9332",
+      "title": "السر اللي غير كل اختفاء في أفريقيا 1998 وإيه FBI لقى!",
       "core_entities": [
-        "ازاي",
-        "اكتشاف",
-        "1977",
-        "اسيا",
-        "راسا",
-        "تحقيق",
-        "اكتشافات",
-        "اثريه"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "722ec1b4f5f14f82",
-      "created_at": "2026-12-14T00:45:31Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_233_9181",
-      "title": "مفتاح البعثات المفقودة… يا سلام عالوثيقة اللي مفيش حد لسه عارفها!",
-      "core_entities": [
-        "مفتاح",
-        "البعثات",
-        "المفقوده",
-        "سلام",
-        "عالوثيقه",
+        "السر",
         "اللي",
-        "مفيش",
-        "عارفها"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "1d74d8eb9177cd1b",
-      "created_at": "2026-12-14T00:46:35Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_235_9255",
-      "title": "لقينا دليل سري في أمريكا الشمالية واللاتينية بيقفل كل الكلام!",
-      "core_entities": [
-        "لقينا",
-        "دليل",
-        "امريكا",
-        "الشماليه",
-        "واللاتينيه",
-        "بيقفل",
-        "الكلام",
-        "بعثه"
+        "اختفاء",
+        "افريقيا",
+        "1998",
+        "وايه",
+        "تحقيق",
+        "تحقيقات"
       ],
       "motif": "كشف_اثري",
       "lang": "ar",
-      "fingerprint": "e9c2b36d168a88d2",
-      "created_at": "2026-12-14T00:47:52Z"
+      "fingerprint": "3f96e8bf0c97bd78",
+      "created_at": "2026-12-14T00:49:06Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_fb_237_9318",
-      "title": "إزاي خزانة حديدية في جزيرة 1909 قلبت كل اللي نعرفه عن الحضارات القديمة!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_236_9402",
+      "title": "الوثيقة الضايعة في أمريكا شمالية ولاطينية اتقفلت غلط!",
       "core_entities": [
-        "ازاي",
-        "خزانه",
-        "حديديه",
-        "جزيره",
-        "1909",
-        "قلبت",
-        "اللي",
-        "نعرفه"
+        "الوثيقه",
+        "الضايعه",
+        "امريكا",
+        "شماليه",
+        "ولاطينيه",
+        "اتقفلت",
+        "قضيه",
+        "اختفاءات"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "69872038d1b0e7b9",
-      "created_at": "2026-12-14T00:49:31Z"
+      "fingerprint": "ba49851399a40aa9",
+      "created_at": "2026-12-14T00:50:16Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
-      "title": "The Sealed Royal Chamber Beneath Petra's Treasury and Its Impossible Water ",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_238_9481",
+      "title": "شوفوا إيه اللي لقيته في جزيرة نائية.. دليل FBI ممنوع يتكلم عنه!",
       "core_entities": [
-        "sealed",
-        "royal",
-        "chamber",
-        "beneath",
-        "petra",
-        "treasury",
-        "impossible",
-        "water"
+        "شوفوا",
+        "اللي",
+        "لقيته",
+        "جزيره",
+        "نائيه",
+        "دليل",
+        "ممنوع",
+        "يتكلم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "19263cc571910fe2",
+      "created_at": "2026-12-14T00:51:51Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_240_9564",
+      "title": "إيه السر اللي خلى الفضاء يختفي في 1930؟ المفتاح الأحمر يكشف كل حاجة!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "الفضاء",
+        "يختفي",
+        "1930؟",
+        "المفتاح",
+        "الاحمر",
+        "يكشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4d89b752a38bb699",
+      "created_at": "2026-12-14T00:53:19Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_flannan_isles_three_vanished_keepers",
+      "title": "The Frozen Clock Mystery: Flannan Keepers Vanish!",
+      "core_entities": [
+        "frozen",
+        "clock",
+        "mystery",
+        "flannan",
+        "keepers",
+        "vanish",
+        "three",
+        "lighthouse"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "47a82162d8e00e7e",
-      "created_at": "2026-12-14T01:01:12Z"
+      "fingerprint": "7ccbfa33036f7f87",
+      "created_at": "2026-12-14T01:04:00Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_gobekli_tepe_deliberately_buried_temple",
-      "title": "They Buried It On Purpose (The 12,000 Year Lie)",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_236_10291",
+      "title": "Forbidden Space Artifact: The Truth Behind the Lost Astronauts",
       "core_entities": [
-        "they",
-        "buried",
-        "purpose",
-        "year",
-        "stone",
-        "builders",
-        "deliberately",
-        "buried"
+        "forbidden",
+        "space",
+        "artifact",
+        "truth",
+        "behind",
+        "lost",
+        "astronauts",
+        "اكتشاف"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "ea9730be61121260",
-      "created_at": "2026-12-14T01:01:53Z"
+      "fingerprint": "41472a0f405469d3",
+      "created_at": "2026-12-14T01:05:41Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_6e8a8287c6",
-      "title": "Egypt 1968: Soviet Radar Found 14km Pharaonic Tunnels",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_32e64028b8",
+      "title": "The Soviet Engineer Who Stole Egypt's Air Defense Secrets",
       "core_entities": [
-        "egypt",
-        "1968",
         "soviet",
-        "radar",
-        "found",
-        "14km",
-        "pharaonic",
-        "tunnels"
+        "engineer",
+        "stole",
+        "egypt",
+        "defense",
+        "secrets",
+        "تحقيق",
+        "استخباري"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "83a56b51e780e936",
-      "created_at": "2026-12-14T01:02:05Z"
+      "fingerprint": "bca36072cc443343",
+      "created_at": "2026-12-14T01:05:58Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_474c7b2a49",
-      "title": "رحلة معهد الآثار الألماني سنة 2018 في قلعة 'حصار تبه' بتركيا: إزاي فكوا شفر",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_240_10397",
+      "title": "A رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع) set in الشرق الأوسط (العراق، ال",
       "core_entities": [
         "رحله",
-        "معهد",
-        "الاثار",
-        "الالماني",
-        "2018",
-        "قلعه",
-        "حصار",
-        "بتركيا"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "en",
-      "fingerprint": "42790fb22ac55921",
-      "created_at": "2026-12-14T01:02:14Z"
-    },
-    {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_first_emperor_tomb_liquid_mercury_rivers",
-      "title": "The Toxic Rivers of Liquid Mercury Inside the Unopened Tomb of China's Firs",
-      "core_entities": [
-        "toxic",
-        "rivers",
-        "liquid",
-        "mercury",
-        "inside",
-        "unopened",
-        "tomb",
-        "china"
+        "استكشافيه",
+        "ضاعت",
+        "بعثه",
+        "خرجت",
+        "ومحدش",
+        "الشرق",
+        "الاوسط"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "904e14d972b23331",
-      "created_at": "2026-12-14T02:29:47Z"
+      "fingerprint": "c5a37942495f7b57",
+      "created_at": "2026-12-14T01:06:54Z"
     }
   ],
   "per_channel_counts": {
@@ -4634,10 +4614,10 @@
     "ch3_zakirat_alard": 28,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 27,
+    "ch4_malafat_serriya": 31,
     "ch5_shifrat_alkawn": 18,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
-    "ch10_lost_epochs_en": 5
+    "ch11_classified_files_en": 4
   }
 }
