@@ -122,14 +122,15 @@ def main() -> int:
                 if not tok:
                     continue
                 code, j = _get(f"{GRAPH}/{kid}", {
-                    "fields": "id,created_time,title,status,page", "access_token": tok})
+                    "fields": "id,created_time,title,status", "access_token": tok})
                 if code == 200 and j.get("id"):
                     hit = (ch.get("id"), code, j)
                     break
+                last = (ch.get("id"), code, str(j)[:120])
             if hit:
                 log(f"  ✅ {kid} موجود على {hit[0]}: {str(hit[2])[:180]}")
             else:
-                log(f"  ❌ {kid} مش موجود (أو مش متاح بالتوكن)")
+                log(f"  ❌ {kid} مش موجود | آخر محاولة {last}")
         return 0
 
     today = args.today
