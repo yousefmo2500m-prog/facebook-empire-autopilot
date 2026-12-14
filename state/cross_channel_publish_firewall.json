@@ -167,6 +167,18 @@
       "video_sha": "e173efd7ac2b46860316",
       "norm_title": "$3m penthouse secret: live surveillance room hidden behind the wall!",
       "video_file": "fb_ch11_storytellers_ledger_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "a89ed58af4838f87fce0",
+      "norm_title": "ملف سري غامض في سِـرداب الأسـاطـيـر يفتح خزانة كاسيت حمراء بدماغك!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "0cf9fe44f190281c69b2",
+      "norm_title": "a mysterious secret file in mythic vault unlocks red cassette brain",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }

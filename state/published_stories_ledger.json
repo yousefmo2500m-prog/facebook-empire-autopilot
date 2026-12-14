@@ -5220,98 +5220,134 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_269_58284",
-      "title": "الملف السري يفتح باب الأساطير ويقلب دماغ الباحثين!",
+      "topic_key": "ch1_serdab_alasateer_inf_269_58925",
+      "title": "الكاسيت اشتغل لثانية واحدة وكشف صوت من حضارة مجهولة؟",
+      "core_entities": [
+        "الكاسيت",
+        "اشتغل",
+        "لثانيه",
+        "واحده",
+        "وكشف",
+        "حضاره",
+        "مجهوله؟",
+        "جديد"
+      ],
+      "fingerprint": "fbecbfd3fb810c93",
+      "created_at": "2026-12-14T14:35:37Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_271_58992",
+      "title": "الملف السري يفتح باب الأساطير في سِـرداب الأسـاطـيـر!",
       "core_entities": [
         "الملف",
         "السري",
         "يفتح",
         "الاساطير",
-        "ويقلب",
-        "دماغ",
-        "الباحثين",
-        "جديد"
-      ],
-      "fingerprint": "fd9a9f71fffdec63",
-      "created_at": "2026-12-14T14:24:59Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_271_58399",
-      "title": "المفتاح اللامع في الخزنة: لغز يخلّي الباحثين يجننوا!",
-      "core_entities": [
-        "المفتاح",
-        "اللامع",
-        "الخزنه",
-        "يخلي",
-        "الباحثين",
-        "يجننوا",
-        "جديد",
-        "سرداب"
-      ],
-      "fingerprint": "0804d788a88b7332",
-      "created_at": "2026-12-14T14:27:04Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_273_58523",
-      "title": "غلطة واحدة في المخطوطة كشفت إن الاكتشاف ده مش خيال!",
-      "core_entities": [
-        "غلطه",
-        "واحده",
-        "المخطوطه",
-        "كشفت",
-        "الاكتشاف",
-        "خيال",
-        "جديد",
-        "سرداب"
-      ],
-      "fingerprint": "4aa1443df5faa8e6",
-      "created_at": "2026-12-14T14:28:57Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_275_58707",
-      "title": "لغز التجربة الملعونة: اكتشاف رقم المرعب!",
-      "core_entities": [
-        "التجربه",
-        "الملعونه",
-        "اكتشاف",
-        "المرعب",
-        "جديد",
         "سرداب",
         "الاساطير",
-        "الاكتشاف"
+        "جديد",
+        "سرداب"
       ],
-      "fingerprint": "12b88f16dfa824b7",
-      "created_at": "2026-12-14T14:31:57Z"
+      "fingerprint": "30f5d1543b482d92",
+      "created_at": "2026-12-14T14:36:47Z"
     },
     {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch1_serdab_alasateer_inf_269_58284_en",
-      "title": "The Classified File That Changes Every Ancient Legend Forever",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_273_59076",
+      "title": "العثور على خريطة ضوئية مخفية جوه شريط كاسيت قديم؟",
       "core_entities": [
-        "classified",
-        "file",
-        "that",
-        "changes",
-        "every",
-        "ancient",
-        "legend",
-        "forever"
+        "العثور",
+        "خريطه",
+        "ضوئيه",
+        "مخفيه",
+        "شريط",
+        "كاسيت",
+        "قديم؟",
+        "جديد"
       ],
-      "fingerprint": "e70369fb93d82fc4",
-      "created_at": "2026-12-14T14:54:05Z"
+      "fingerprint": "07b70893456b7ab9",
+      "created_at": "2026-12-14T14:38:07Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_275_59189",
+      "title": "الملف السري يفتح صندوق الأسرار قدامنا!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفتح",
+        "صندوق",
+        "الاسرار",
+        "قدامنا",
+        "جديد",
+        "سرداب"
+      ],
+      "fingerprint": "1a43e77e314b8b55",
+      "created_at": "2026-12-14T14:40:03Z"
     },
     {
       "channel_id": "fb_ch6_mythic_vault_en",
       "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_275_60111",
-      "title": "The Unsealed Archive of Mythic Vault: Newly Declassified Investigation #275",
+      "topic_key": "ch1_serdab_alasateer_inf_269_58925_en",
+      "title": "A Mysterious Secret File in Mythic Vault Unlocks Red Cassette Brain",
+      "core_entities": [
+        "mysterious",
+        "secret",
+        "file",
+        "mythic",
+        "vault",
+        "unlocks",
+        "cassette",
+        "brain"
+      ],
+      "fingerprint": "3c94657872448cad",
+      "created_at": "2026-12-14T15:04:08Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_275_60699",
+      "title": "\"UNSEALING THE GODS: REAL ANCIENT ARTIFACT FOUND!\"",
+      "core_entities": [
+        "unsealing",
+        "gods",
+        "real",
+        "ancient",
+        "artifact",
+        "found",
+        "unsealed",
+        "archive"
+      ],
+      "fingerprint": "ab2b3e09d0ae66a8",
+      "created_at": "2026-12-14T15:05:08Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_277_60751",
+      "title": "The Unsealed Archive of Mythic Vault: Newly Declassified Investigation # (ancient_myths_and_legends)",
+      "core_entities": [
+        "unsealed",
+        "archive",
+        "mythic",
+        "vault",
+        "newly",
+        "declassified",
+        "investigation",
+        "ancient_myths_and_legends"
+      ],
+      "fingerprint": "f4fc4f288f4027f0",
+      "created_at": "2026-12-14T15:06:01Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_279_60803",
+      "title": "The Unsealed Archive of Mythic Vault: Newly Declassified Investigation #279",
       "core_entities": [
         "unsealed",
         "archive",
@@ -5322,26 +5358,8 @@
         "investigation",
         "unsealed"
       ],
-      "fingerprint": "dde79fe6070d9faa",
-      "created_at": "2026-12-14T14:55:21Z"
-    },
-    {
-      "channel_id": "fb_ch6_mythic_vault_en",
-      "slug": "ch8_mythic_vault_en",
-      "topic_key": "ch8_mythic_vault_en_inf_279_60276",
-      "title": "UNSEALING THE HEART OF ATLANTIS! Glowing Crystal FOUND!",
-      "core_entities": [
-        "unsealing",
-        "heart",
-        "atlantis",
-        "glowing",
-        "crystal",
-        "found",
-        "unsealed",
-        "archive"
-      ],
-      "fingerprint": "a6340aef2265afdb",
-      "created_at": "2026-12-14T14:58:03Z"
+      "fingerprint": "aaabab7462f78c78",
+      "created_at": "2026-12-14T15:06:49Z"
     }
   ],
   "per_channel_counts": {
