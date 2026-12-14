@@ -157,10 +157,16 @@
       "video_file": "fb_ch9_classified_files_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "video_sha": "eb5e3636eade0022c390",
-      "norm_title": "مفتاح مفقود! اكتشف سر اللي خبط الباحثين",
-      "video_file": "fb_ch3_lost_epochs_reel.mp4"
+      "channel_id": "fb_ch4_classified_files",
+      "video_sha": "673acf7efa779163fa98",
+      "norm_title": "اكتشاف أشرطة كاسيت حمراء جوه الخزنة بتكشف خريطة سرية؟",
+      "video_file": "fb_ch4_classified_files_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "video_sha": "1a5275f2a2c2d590ec13",
+      "norm_title": "the unsealed archive of classified files: newly declassified investigation",
+      "video_file": "fb_ch9_classified_files_en_reel.mp4"
     }
   ]
 }

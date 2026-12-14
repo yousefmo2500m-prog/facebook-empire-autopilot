@@ -4948,148 +4948,130 @@
       "created_at": "2026-12-14T09:53:01Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_256_46305",
-      "title": "مفتاح مفقود! اكتشف سر اللي خبط الباحثين",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_256_47751",
+      "title": "اكتشاف أشرطة كاسيت حمراء جوه الخزنة بتكشف خريطة سرية؟",
       "core_entities": [
-        "مفتاح",
-        "مفقود",
-        "اكتشف",
+        "اكتشاف",
+        "اشرطه",
+        "كاسيت",
+        "حمراء",
+        "الخزنه",
+        "بتكشف",
+        "خريطه",
+        "سريه؟"
+      ],
+      "fingerprint": "6352f31ac8a53097",
+      "created_at": "2026-12-14T11:29:25Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_258_47875",
+      "title": "الملف السري : إيه السر الغامض اللي مخفي جوه الخزنة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "السر",
+        "الغامض",
         "اللي",
-        "الباحثين",
-        "جديد",
-        "ذاكره",
-        "الارض"
-      ],
-      "fingerprint": "1936872280f0d44c",
-      "created_at": "2026-12-14T11:05:16Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_258_46420",
-      "title": "الملف السري يفضح سر حضارة ضايعة من زمن بعيد!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "حضاره",
-        "ضايعه",
-        "بعيد",
-        "جديد",
-        "ذاكره"
-      ],
-      "fingerprint": "7d18fe08dc8a4e67",
-      "created_at": "2026-12-14T11:07:15Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_260_46514",
-      "title": "ملف ظهر فجأة وإحنا بنكشف أسراره في الخزانة الذهبية!",
-      "core_entities": [
-        "فجاه",
-        "واحنا",
-        "بنكشف",
-        "اسراره",
-        "الخزانه",
-        "الذهبيه",
-        "جديد",
-        "ذاكره"
-      ],
-      "fingerprint": "85a18d591cce47dc",
-      "created_at": "2026-12-14T11:08:51Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_262_46623",
-      "title": "الملف السري يفضح سر الحضارة المفقودة في رحلة الماضي!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "الحضاره",
-        "المفقوده",
-        "رحله",
-        "الماضي",
+        "مخفي",
+        "الخزنه",
         "جديد"
       ],
-      "fingerprint": "c6b6b984e93e8815",
-      "created_at": "2026-12-14T11:10:36Z"
+      "fingerprint": "f476623a1a4f6a61",
+      "created_at": "2026-12-14T11:31:27Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_petra_sealed_royal_chamber_under_treasury",
-      "title": "Petra's Hidden Door: The Water Room That Breaks Physics",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_260_47991",
+      "title": "الملف السري : إيه السر اللي مخفي في الخزنة الذهبية!",
       "core_entities": [
-        "petra",
-        "hidden",
-        "door",
-        "water",
-        "room",
-        "that",
-        "breaks",
-        "physics"
+        "الملف",
+        "السري",
+        "السر",
+        "اللي",
+        "مخفي",
+        "الخزنه",
+        "الذهبيه",
+        "جديد"
       ],
-      "fingerprint": "3144980eacf7c05a",
-      "created_at": "2026-12-14T11:16:16Z"
+      "fingerprint": "f26f236dfde3b895",
+      "created_at": "2026-12-14T11:33:23Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "en_gobekli_tepe_deliberately_buried_temple",
-      "title": "Why Stone Age Builders Deliberately Buried Gobekli Tepe 12,000 Years Ago",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_262_48132",
+      "title": "اكتشاف ختم شمع أحمر بيغير مجرى التاريخ؟",
       "core_entities": [
-        "stone",
-        "builders",
-        "deliberately",
-        "buried",
-        "gobekli",
-        "tepe",
-        "years",
-        "stone"
+        "اكتشاف",
+        "احمر",
+        "بيغير",
+        "مجري",
+        "التاريخ؟",
+        "جديد",
+        "ملفات",
+        "سريه"
       ],
-      "fingerprint": "7e3b48f73ac9c9e3",
-      "created_at": "2026-12-14T11:16:26Z"
+      "fingerprint": "84845fa4494e8070",
+      "created_at": "2026-12-14T11:35:46Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_264_47074",
-      "title": "The Unsealed Archive of Lost Epochs: Newly Declassified Investigation #264_",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_260_48607",
+      "title": "The Unsealed Archive of Classified Files: Newly Declassified Investigation ",
       "core_entities": [
         "unsealed",
         "archive",
-        "lost",
-        "epochs",
+        "classified",
+        "files",
         "newly",
         "declassified",
         "investigation",
-        "264_"
+        "unsealed"
       ],
-      "fingerprint": "9ed4701297785c29",
-      "created_at": "2026-12-14T11:18:02Z"
+      "fingerprint": "5f43bb34c1e005b0",
+      "created_at": "2026-12-14T11:43:34Z"
     },
     {
-      "channel_id": "fb_ch8_lost_epochs_en",
-      "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch10_lost_epochs_en_inf_266_47151",
-      "title": "We Found The Sealed Room: File",
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_262_48687",
+      "title": "The Impossible Burglary: Case EXPOSED",
       "core_entities": [
-        "found",
-        "sealed",
-        "room",
-        "file",
+        "impossible",
+        "burglary",
+        "case",
+        "exposed",
         "unsealed",
         "archive",
-        "lost",
-        "epochs"
+        "classified",
+        "files"
       ],
-      "fingerprint": "cfd6a3810496954d",
-      "created_at": "2026-12-14T11:19:23Z"
+      "fingerprint": "33813030adf816a6",
+      "created_at": "2026-12-14T11:44:58Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_266_48836",
+      "title": "THEY BANNED THIS FILE: Investigation #266 Unsealed",
+      "core_entities": [
+        "they",
+        "banned",
+        "this",
+        "file",
+        "investigation",
+        "unsealed",
+        "unsealed",
+        "archive"
+      ],
+      "fingerprint": "2c0f4017ae2bb709",
+      "created_at": "2026-12-14T11:47:26Z"
     }
   ],
   "per_channel_counts": {
@@ -5098,12 +5080,11 @@
     "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 35,
+    "ch4_malafat_serriya": 39,
     "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
-    "ch11_classified_files_en": 8,
-    "ch14_the_final_clue_en": 4,
-    "ch10_lost_epochs_en": 4
+    "ch11_classified_files_en": 12,
+    "ch14_the_final_clue_en": 4
   }
 }
