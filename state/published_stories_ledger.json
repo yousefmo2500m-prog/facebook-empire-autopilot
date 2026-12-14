@@ -4448,155 +4448,175 @@
       "created_at": "2026-12-13T23:39:54Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_229_6679",
-      "title": "إزاي اكتشفت إن حياتي مبرمجة في صحراء السافانا!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_232_6827",
+      "title": "قوة غريبة في الصحراء: البطل يكتشف سرّ الألغاز والثمن اللي هيدفعه!",
       "core_entities": [
-        "ازاي",
-        "اكتشفت",
-        "حياتي",
-        "مبرمجه",
-        "صحراء",
-        "السافانا",
-        "بيكتشف",
-        "حياته"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "3179a8cd9754cdec",
-      "created_at": "2026-12-14T00:04:50Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_231_6750",
-      "title": "بطلنا من بغداد يفتح الباب اللي غيره، والسر اللي بيخليه ملك الدنيا!",
-      "core_entities": [
-        "بطلنا",
-        "بغداد",
-        "يفتح",
-        "الباب",
+        "غريبه",
+        "الصحراء",
+        "البطل",
+        "يكتشف",
+        "الالغاز",
+        "والثمن",
         "اللي",
-        "غيره،",
-        "والسر",
-        "اللي"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "8ca3ac21ddf3fc65",
-      "created_at": "2026-12-14T00:06:00Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_233_6824",
-      "title": "وعد من زمان بيتحقق: رحلة العراق والشام للانتقام والوفا!",
-      "core_entities": [
-        "زمان",
-        "بيتحقق",
-        "رحله",
-        "العراق",
-        "والشام",
-        "للانتقام",
-        "والوفا",
-        "قديم"
+        "هيدفعه"
       ],
       "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "ce15728a59cce778",
-      "created_at": "2026-12-14T00:07:18Z"
+      "fingerprint": "8b40d17fef7790de",
+      "created_at": "2026-12-14T00:07:19Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_fb_235_6900",
-      "title": "السر اللي كان مخفي من سنين بيتفجر في الفضاء!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_234_6896",
+      "title": "الباب السحري يفتح لك عالم تاني.. والرجوع فيه تمن صعب!",
       "core_entities": [
-        "السر",
-        "اللي",
-        "مخفي",
-        "سنين",
-        "بيتفجر",
-        "الفضاء",
-        "قديم",
-        "بيتحقق"
+        "الباب",
+        "السحري",
+        "يفتح",
+        "عالم",
+        "تاني",
+        "والرجوع",
+        "مدخل",
+        "بيوصل"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "b752b0e06234583b",
+      "created_at": "2026-12-14T00:09:00Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_236_7005",
+      "title": "إزاي بطلنا وخصمه يفتحوا الصندوق الأحمر في قلب القاهرة ويكشفوا سر اللعنة!",
+      "core_entities": [
+        "ازاي",
+        "بطلنا",
+        "وخصمه",
+        "يفتحوا",
+        "الصندوق",
+        "الاحمر",
+        "القاهره",
+        "ويكشفوا"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "5a108105a44dbe7a",
-      "created_at": "2026-12-14T00:09:07Z"
+      "fingerprint": "44471a72efcdaaea",
+      "created_at": "2026-12-14T00:10:34Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_fb_240_7487",
-      "title": "I Survived The Parallel Universe Test (But Lost Everything)",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_238_7109",
+      "title": "الظاهرة الغريبة اللي ظهرت في قرية أوروبية ومحدش عارف سرها!",
       "core_entities": [
-        "survived",
-        "parallel",
-        "universe",
-        "test",
-        "lost",
-        "everything",
-        "منافسه",
-        "اختبار"
+        "الظاهره",
+        "الغريبه",
+        "اللي",
+        "ظهرت",
+        "قريه",
+        "اوروبيه",
+        "ومحدش",
+        "عارف"
       ],
       "motif": "",
-      "lang": "en",
-      "fingerprint": "6510f4a2d070dac3",
-      "created_at": "2026-12-14T00:18:18Z"
+      "lang": "ar",
+      "fingerprint": "81d5be8149f7cb36",
+      "created_at": "2026-12-14T00:12:01Z"
     },
     {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_c19822be0e",
-      "title": "The Forbidden Body Swap Ritual in the Sinai Desert",
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_96bfe3f46a",
+      "title": "الكهف المظلم تحت دير الأندلس: المعبر الحجري الذي قاد راهباً صليبياً إلى مدي",
       "core_entities": [
-        "forbidden",
-        "body",
-        "swap",
-        "ritual",
-        "sinai",
-        "desert",
-        "الراهب",
-        "المترجم"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "e05ddc997c96f7e4",
-      "created_at": "2026-12-14T00:19:46Z"
-    },
-    {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch9_between_worlds_en_inf_3a51bc1ff7",
-      "title": "الفارس 'جوليان' الذي استيقظ في قبو كنيسة مهجورة بفرنسا عام 1192، ليجد يده ا",
-      "core_entities": [
-        "الفارس",
-        "جوليان",
+        "الكهف",
+        "المظلم",
+        "الاندلس",
+        "المعبر",
+        "الحجري",
         "الذي",
-        "استيقظ",
-        "كنيسه",
-        "مهجوره",
-        "بفرنسا",
-        "1192،"
+        "راهبا",
+        "صليبيا"
       ],
-      "motif": "كشف_اثري",
+      "motif": "مخابرات",
       "lang": "en",
-      "fingerprint": "a75fdbe555e90be5",
-      "created_at": "2026-12-14T00:19:57Z"
+      "fingerprint": "fa54c490ec3e1b1f",
+      "created_at": "2026-12-14T00:21:18Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_0c0060cabc",
+      "title": "I Woke Up With No Memory. This Statue Is My Only Clue",
+      "core_entities": [
+        "woke",
+        "with",
+        "memory",
+        "this",
+        "statue",
+        "only",
+        "clue",
+        "يستيقظ"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "30e451286c7ed951",
+      "created_at": "2026-12-14T00:21:37Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_241_7776",
+      "title": "The Lost Codex of the Gods: A Shocking Revelation",
+      "core_entities": [
+        "lost",
+        "codex",
+        "gods",
+        "shocking",
+        "revelation",
+        "investigation",
+        "الهه",
+        "الامريكتين"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "1a186144373133e4",
+      "created_at": "2026-12-14T00:23:03Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_bf81b12f43",
+      "title": "سر منجم 'إيبال' الملعون في أحراش بونت: عندما اضطر حارس المعبد الفرعوني 'سيم",
+      "core_entities": [
+        "منجم",
+        "ايبال",
+        "الملعون",
+        "احراش",
+        "بونت",
+        "عندما",
+        "اضطر",
+        "حارس"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "c513ec273f06e305",
+      "created_at": "2026-12-14T00:23:49Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 21,
     "ch3_zakirat_alard": 24,
-    "ch1_serdab_alasateer": 67,
-    "ch2_bayn_alawalim": 36,
+    "ch1_serdab_alasateer": 71,
+    "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 27,
     "ch5_shifrat_alkawn": 18,
-    "ch9_between_worlds_en": 24,
-    "ch8_mythic_vault_en": 21
+    "ch9_between_worlds_en": 20,
+    "ch8_mythic_vault_en": 25
   }
 }
