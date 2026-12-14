@@ -168,7 +168,8 @@ jobs:
           python -u - <<'PYEOF'
           import importlib, traceback
           mods = ["run_facebook_empire", "story_brain", "voice_studio", "visual_engine",
-                  "cinema_renderer", "direct_empire_publisher", "smart_director", "quality_gate", "hf_fabric"]
+                  "cinema_renderer", "direct_empire_publisher", "smart_director", "quality_gate", "hf_fabric",
+                  "quota_guard", "pair_resume", "visual_directive", "content_hygiene", "quota_audit"]
           bad = []
           for m in mods:
               try:

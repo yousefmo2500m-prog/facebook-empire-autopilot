@@ -1,0 +1,86 @@
+name: Empire Quota & Token Audit
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q requests gradio_client
+
+      - name: 🔍 تدقيق الحصص والتوكنات
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_13: ${{ secrets.GEMINI_API_KEY_13 }}
+          GEMINI_API_KEY_14: ${{ secrets.GEMINI_API_KEY_14 }}
+          GEMINI_API_KEY_15: ${{ secrets.GEMINI_API_KEY_15 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          FISH_KEY_1: ${{ secrets.FISH_KEY_1 }}
+          FISH_KEY_2: ${{ secrets.FISH_KEY_2 }}
+          FISH_KEY_3: ${{ secrets.FISH_KEY_3 }}
+          FISH_KEY_4: ${{ secrets.FISH_KEY_4 }}
+          FISH_KEY_5: ${{ secrets.FISH_KEY_5 }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_1: ${{ secrets.YOUTUBE_REFRESH_TOKEN_1 }}
+          YOUTUBE_REFRESH_TOKEN_2: ${{ secrets.YOUTUBE_REFRESH_TOKEN_2 }}
+          YOUTUBE_REFRESH_TOKEN_3: ${{ secrets.YOUTUBE_REFRESH_TOKEN_3 }}
+          YOUTUBE_REFRESH_TOKEN_4: ${{ secrets.YOUTUBE_REFRESH_TOKEN_4 }}
+          YOUTUBE_REFRESH_TOKEN_5: ${{ secrets.YOUTUBE_REFRESH_TOKEN_5 }}
+          YOUTUBE_REFRESH_TOKEN_6: ${{ secrets.YOUTUBE_REFRESH_TOKEN_6 }}
+          YOUTUBE_REFRESH_TOKEN_7: ${{ secrets.YOUTUBE_REFRESH_TOKEN_7 }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN_1502696702921917: ${{ secrets.FB_PAGE_TOKEN_1502696702921917 }}
+          FB_PAGE_TOKEN_1566173123242332: ${{ secrets.FB_PAGE_TOKEN_1566173123242332 }}
+          FB_PAGE_TOKEN_1399731836565751: ${{ secrets.FB_PAGE_TOKEN_1399731836565751 }}
+          FB_PAGE_TOKEN_1484436684754611: ${{ secrets.FB_PAGE_TOKEN_1484436684754611 }}
+          FB_PAGE_TOKEN_1528905610296230: ${{ secrets.FB_PAGE_TOKEN_1528905610296230 }}
+          FB_PAGE_TOKEN_1439823825882075: ${{ secrets.FB_PAGE_TOKEN_1439823825882075 }}
+          FB_PAGE_TOKEN_1490712510790092: ${{ secrets.FB_PAGE_TOKEN_1490712510790092 }}
+          FB_PAGE_TOKEN_1371258942748210: ${{ secrets.FB_PAGE_TOKEN_1371258942748210 }}
+          FB_PAGE_TOKEN_1365949939944203: ${{ secrets.FB_PAGE_TOKEN_1365949939944203 }}
+          FB_PAGE_TOKEN_1552746411247223: ${{ secrets.FB_PAGE_TOKEN_1552746411247223 }}
+          FB_PAGE_TOKEN_1514538728400958: ${{ secrets.FB_PAGE_TOKEN_1514538728400958 }}
+          FB_PAGE_TOKEN_1401932096345522: ${{ secrets.FB_PAGE_TOKEN_1401932096345522 }}
+          FB_PAGE_TOKEN_1436197439584796: ${{ secrets.FB_PAGE_TOKEN_1436197439584796 }}
+          FB_PAGE_TOKEN_1557116124142151: ${{ secrets.FB_PAGE_TOKEN_1557116124142151 }}
+        run: |
+          python -u quota_audit.py 2>&1 | tee quota_audit_report.txt
+          echo "---- حفظ التقرير كـ artifact ----"
+      - name: رفع التقرير
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-audit-report
+          path: quota_audit_report.txt
+          if-no-files-found: warn

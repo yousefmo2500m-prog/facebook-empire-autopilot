@@ -922,15 +922,37 @@ def execute_twin_pair_pipeline(
     publish: bool = True,
     include_long: bool = True,
     keep_local_output: bool = False,
+    resume: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     تشغيل الزوج المتطابق بالكامل (القناة العربية + توأمها الإنجليزي):
     1) ينتج الشورتس (9:16) للقناة العربية، ثم يترجم نفس القصة والمشاهد للقناة الإنجليزية التوأم ويجدول الاثنين.
-    2) ينتج الفيديو الطويل (16:9) للقناة العربية (بقاعدة أول 30 ثانية وشاشة النهاية)، ثم يترجم نفس القصة والمشاهد للقناة الإنجليزية التوأم ويجدول الاثنين.
+    2) ينتج الفيديو الطويل (16:9) للقناة العربية، ثم يترجم نفس القصة والمشاهد للقناة الإنجليزية التوأم ويجدول الاثنين.
     3) ينظف ملفات الـ temp تلقائياً لمنع امتلاء المساحة.
+
+    ♻️ `resume`: بيانات الإكمال من state/pair_resume.json — المراحل اللي حالتها done
+    مش بتتولّد تاني، والزوج يكمل من نفس القصة بالحرف.
     """
+    import quota_guard
+    import pair_resume
+
+    resume = resume or {}
+    ck_stages = resume.get("stages") or {}
+    ck_published = resume.get("published") or {}
+
+    def _st(name: str) -> str:
+        return str((ck_stages.get(name) or {}).get("status") or "")
+
+    def _done(name: str) -> bool:
+        return _st(name) == "done"
+
+    def _done_list() -> list:
+        return [k for k, v in ck_stages.items() if str((v or {}).get("status")) == "done"]
+
     print(f"\n{'*'*75}")
     print(f"🔗 [TWIN PAIR #{pid} SYNCHRONIZED STUDIO] {ar_ch['name']} (AR) <===> {en_ch['name'] if en_ch else 'N/A'} (EN)")
+    if resume:
+        print(f"♻️ [RESUME] إكمال من حيث وقف: خلص قبل كده {_done_list() or 'ولا مرحلة'}")
     print(f"{'*'*75}")
     os.environ["EMPIRE_PAIR_ID"] = str(pid)
     try:
@@ -938,46 +960,105 @@ def execute_twin_pair_pipeline(
         visual_engine._HF_ROTATION_IDX = (int(pid) - 1) * 14
     except Exception:
         pass
-    results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None, "long_ar": None, "long_en": None}
+    results: Dict[str, Any] = {"pair_id": pid, "short_ar": None, "short_en": None,
+                               "long_ar": None, "long_en": None}
 
-    # أولاً: الشورتس (9:16) — القصة والمشاهد مرة واحدة بالعربي، والتوأم الإنجليزي
-    # ياخد نفس القصة مترجمة ونفس المقاطع بالحرف (الفرق اللغة والصوت بس).
-    # كل قناة في try مستقل: فشل العربية مبيقتلش الإنجليزية والعكس.
-    ar_short_story = None
+    ar_short_story = resume.get("story_short_ar") if isinstance(resume.get("story_short_ar"), dict) else None
+    ar_long_story = resume.get("story_long_ar") if isinstance(resume.get("story_long_ar"), dict) else None
+    ar_clips = None
+    _published_acc: Dict[str, Any] = dict(ck_published)
+
+    def _record(stage: str, res: Dict[str, Any]) -> None:
+        """يسجّل نجاح مرحلة ويخزّن مخرجاتها للإكمال."""
+        try:
+            pair_resume.mark_stage_done(pid, stage, (res or {}).get("publish"))
+        except Exception as _me:
+            print(f"[!] resume mark notice: {_me}")
+
+    def _blocked(stage: str) -> bool:
+        """لو الحصة خلصت → نُسجّل الزوج واقفًا عند المرحلة دي ونرجع True."""
+        if not quota_guard.is_exhausted():
+            return False
+        try:
+            pair_resume.block_pair(
+                pid, stage, ar_short_story, ar_long_story,
+                quota_guard.reason() or "انتهت الحصة",
+                done=_done_list(), published=_published_acc)
+        except Exception as _be:
+            print(f"[!] resume block notice: {_be}")
+        return True
+
+    # ══════════ أولاً: الشورتس (9:16) ══════════
     res_short_ar = None
-    try:
-        res_short_ar = execute_channel_pipeline(ar_ch, publish=publish, prebuilt_story=None, shared_clips=None)
-        results["short_ar"] = res_short_ar
-        ar_short_story = res_short_ar.get("story")
-    except Exception as e:
-        print(f"[!] Error in Twin Pair #{pid} Shorts (AR) pipeline: {e}")
-        import traceback as _tb; _tb.print_exc()
-        FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+    if _done("short_ar") and (not en_ch or _done("short_en")):
+        print(f"♻️ [RESUME] الزوج #{pid}: short_ar خلصت قبل كده — بنSkipها.")
+        results["short_ar"] = {"status": "success", "resumed": True,
+                               "publish": ck_published.get("short_ar"),
+                               "story": ar_short_story}
+    elif _done("short_ar") and en_ch and not _done("short_en"):
+        # العربية اتنشرت قبل كده لكن التوأم الإنجليزي لسه — محتاجين مقاطعها للمشاركة.
+        # نرندرها تاني **بدون نشر** (عشان ميتنشرش نفس الفيديو مرتين).
+        print(f"♻️ [RESUME] الزوج #{pid}: short_ar منشورة من قبل — رندر بدون نشر لمشاركة المقاطع مع التوأم.")
+        try:
+            res_short_ar = execute_channel_pipeline(
+                ar_ch, publish=False, prebuilt_story=ar_short_story, shared_clips=None)
+            ar_clips = (res_short_ar or {}).get("video_clips")
+            results["short_ar"] = {"status": "success", "resumed": True,
+                                   "publish": ck_published.get("short_ar"),
+                                   "story": ar_short_story}
+        except Exception as e:
+            print(f"[!] Error in Twin Pair #{pid} Shorts (AR re-render) pipeline: {e}")
+            import traceback as _tb; _tb.print_exc()
+            FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+            if _blocked("short_ar"):
+                return results
+    else:
+        try:
+            res_short_ar = execute_channel_pipeline(ar_ch, publish=publish, prebuilt_story=None, shared_clips=None)
+            results["short_ar"] = res_short_ar
+            ar_short_story = res_short_ar.get("story")
+            ar_clips = res_short_ar.get("video_clips")
+            if publish:
+                _record("short_ar", res_short_ar)
+                _published_acc["short_ar"] = (res_short_ar or {}).get("publish")
+        except Exception as e:
+            print(f"[!] Error in Twin Pair #{pid} Shorts (AR) pipeline: {e}")
+            import traceback as _tb; _tb.print_exc()
+            FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+            if _blocked("short_ar"):
+                return results
 
-    if en_ch:
+    if en_ch and not _done("short_en"):
         try:
             _en_prebuilt = None
-            _shared_short = None
             if ar_short_story:
                 try:
                     _en_prebuilt = translate_story_for_twin_channel(ar_short_story, en_ch, video_format="short")
                 except Exception as _te:
                     print(f"[!] Twin translation (short) notice: {_te}")
                     _en_prebuilt = None
-                _shared_short = (res_short_ar or {}).get("video_clips")
             res_short_en = execute_channel_pipeline(
                 en_ch,
                 publish=publish,
                 prebuilt_story=_en_prebuilt,
-                shared_clips=_shared_short,
+                shared_clips=ar_clips,
             )
             results["short_en"] = res_short_en
+            if publish:
+                _record("short_en", res_short_en)
+                _published_acc["short_en"] = (res_short_en or {}).get("publish")
             if res_short_en.get("temp_dir"):
                 shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Shorts (EN) pipeline: {e}")
             import traceback as _tb; _tb.print_exc()
             FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
+            if _blocked("short_en"):
+                return results
+    elif en_ch and _done("short_en"):
+        print(f"♻️ [RESUME] الزوج #{pid}: short_en خلصت قبل كده — بنSkipها.")
+        results["short_en"] = {"status": "success", "resumed": True,
+                               "publish": ck_published.get("short_en")}
 
     if publish and not keep_local_output:
         for k in ("short_ar", "short_en"):
@@ -986,28 +1067,37 @@ def execute_twin_pair_pipeline(
             if mp4_p is not None and mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_reel.mp4":
                 mp4_p.unlink(missing_ok=True)
 
-    # ثانياً: الفيديو الطويل (16:9) بعزل تام 100% بين القنوات (36 مشهداً عريضاً أصلياً 16:9 + منطقة الـ 45 ثانية الذهبية + نداءات التفاعل)
+    # ══════════ ثانياً: الفيديو الطويل (16:9) ══════════
     if include_long:
-        # الطويل: نفس قصة الشورتس ممدودة (مرة واحدة) + نفس المقاطع 16:9 للتوأم.
-        # كل قناة في try مستقل، وتنظيف temp العربية بعد ما الإنجليزية تستخدم المقاطع المشتركة.
-        ar_long_story = None
         res_long_ar = None
-        try:
-            ar_long_prebuilt = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
-            res_long_ar = produce_long_documentary(
-                ar_ch,
-                publish=publish,
-                prebuilt_story=ar_long_prebuilt,
-                shared_clips=None,
-            )
-            results["long_ar"] = res_long_ar
-            ar_long_story = res_long_ar.get("story") or ar_long_prebuilt
-        except Exception as e:
-            print(f"[!] Error in Twin Pair #{pid} Long-Form (AR) pipeline: {e}")
-            import traceback as _tb; _tb.print_exc()
-            FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
+        if _done("long_ar") and (not en_ch or _done("long_en")):
+            print(f"♻️ [RESUME] الزوج #{pid}: long_ar خلص قبل كده — بنSkipه.")
+            results["long_ar"] = {"status": "success", "resumed": True,
+                                  "publish": ck_published.get("long_ar")}
+        else:
+            try:
+                if not ar_long_story:
+                    ar_long_story = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
+                _long_publish = publish and _done("long_ar") is False
+                res_long_ar = produce_long_documentary(
+                    ar_ch,
+                    publish=_long_publish,
+                    prebuilt_story=ar_long_story,
+                    shared_clips=None,
+                )
+                results["long_ar"] = res_long_ar
+                ar_long_story = res_long_ar.get("story") or ar_long_story
+                if _long_publish:
+                    _record("long_ar", res_long_ar)
+                    _published_acc["long_ar"] = (res_long_ar or {}).get("publish")
+            except Exception as e:
+                print(f"[!] Error in Twin Pair #{pid} Long-Form (AR) pipeline: {e}")
+                import traceback as _tb; _tb.print_exc()
+                FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
+                if _blocked("long_ar"):
+                    return results
 
-        if en_ch:
+        if en_ch and not _done("long_en"):
             try:
                 _en_long_prebuilt = None
                 _shared_long = None
@@ -1025,12 +1115,21 @@ def execute_twin_pair_pipeline(
                     shared_clips=_shared_long,
                 )
                 results["long_en"] = res_long_en
+                if publish:
+                    _record("long_en", res_long_en)
+                    _published_acc["long_en"] = (res_long_en or {}).get("publish")
                 if res_long_en.get("temp_dir"):
                     shutil.rmtree(res_long_en["temp_dir"], ignore_errors=True)
             except Exception as e:
                 print(f"[!] Error in Twin Pair #{pid} Long-Form (EN) pipeline: {e}")
                 import traceback as _tb; _tb.print_exc()
                 FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
+                if _blocked("long_en"):
+                    return results
+        elif en_ch and _done("long_en"):
+            print(f"♻️ [RESUME] الزوج #{pid}: long_en خلص قبل كده — بنSkipه.")
+            results["long_en"] = {"status": "success", "resumed": True,
+                                  "publish": ck_published.get("long_en")}
 
         if res_long_ar and res_long_ar.get("temp_dir"):
             shutil.rmtree(res_long_ar["temp_dir"], ignore_errors=True)
@@ -1059,6 +1158,11 @@ def main():
     parser.add_argument("--ar-only", action="store_true", help="Produce Arabic channel only without English twin")
     parser.add_argument("--keep-local", action="store_true", help="Keep rendered MP4 files in output/")
     args = parser.parse_args()
+
+    # 🛡️ حارس الحصة: كل run جديد بيبدأ من الصفر (الحصة بتتجدّد بالساعة/يوميًا).
+    import quota_guard
+    quota_guard.reset()
+    import pair_resume
 
     if not args.no_publish:
         director = SmartEmpireDirector()
@@ -1108,7 +1212,48 @@ def main():
     if _due_long is not None:
         print(f"[🗓️] Long-Video Rotation (كل 3 أيام): النهاردة الأزواج {sorted(_due_long)} بس تعمل فيديو طويل — باقي الأزواج شورتس فقط")
 
+    # ♻️ بند صاحب المشروع: الأزواج اللي وقفت بسبب الحصة بتشتغل **الأول** وتكمل
+    # من نفس القصة — عشان ميكونش الزوج الواقف هو الوحيد اللي مالتشرش له.
+    _resume_infos = pair_resume.blocked_pairs()
+    if _resume_infos:
+        print(f"\n♻️ [RESUME] عندنا {len(_resume_infos)} زوج واقف من تشغيل سابق — بنكملهم الأول:")
+        print("   " + pair_resume.summarize().replace("\n", "\n   "))
+        for info in _resume_infos:
+            try:
+                pid = int(info.get("pair_id"))
+            except (TypeError, ValueError):
+                continue
+            ar_ch = next((c for c in ar_channels if c.get("pair_id") == pid), None)
+            if ar_ch is None:
+                print(f"[!] RESUME: الزوج #{pid} مش موجود في المنيفست — بنشيله من قائمة الإكمال.")
+                pair_resume.clear_pair(pid)
+                continue
+            en_ch = None if args.ar_only else en_by_pair.get(pid)
+            _stages = info.get("stages") or {}
+            _long_pending = str((_stages.get("long_ar") or {}).get("status") or "") != "done"
+            execute_twin_pair_pipeline(
+                pid=pid,
+                ar_ch=ar_ch,
+                en_ch=en_ch,
+                publish=not args.no_publish,
+                include_long=(not args.shorts_only) and _long_pending,
+                keep_local_output=args.keep_local,
+                resume=info,
+            )
+
+    # الأزواج اللي لسه واقفة بعد محاولة الإكمال دي مش بنعيد تشغيلهم في الخطة العادية
+    # (عشان ميتولّدش لهم قصة جديدة غير اللي هيتكملوا بيها في التشغيل الجاي).
+    _still_blocked = set()
+    for _b in pair_resume.blocked_pairs():
+        try:
+            _still_blocked.add(int(_b.get("pair_id")))
+        except (TypeError, ValueError):
+            pass
+
     for pid, ar_ch, en_ch in pairs_to_run:
+        if pid in _still_blocked:
+            print(f"♻️ [RESUME] الزوج #{pid} لسه واقف — بيتكمل في التشغيل الجاي من نفس القصة.")
+            continue
         execute_twin_pair_pipeline(
             pid=pid,
             ar_ch=ar_ch,
@@ -1117,6 +1262,8 @@ def main():
             include_long=(not args.shorts_only) and (_due_long is None or pid in _due_long),
             keep_local_output=args.keep_local,
         )
+
+    print(f"\n♻️ [RESUME] حالة الإكمال بعد التشغيل ده:\n   " + pair_resume.summarize().replace("\n", "\n   "))
 
     if not args.no_publish:
         director.generate_dashboard_report()

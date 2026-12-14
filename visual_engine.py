@@ -81,25 +81,43 @@ _I2V_DEADLINE = time.monotonic() + _I2V_BUDGET_SEC
 
 
 def _quota_guard(kind: str) -> bool:
-    """يسمح بالمحاولة أو يوقفها قبل أن تُحرق حصة المشروع كله."""
+    """يسمح بالمحاولة أو يوقفها قبل أن تُحرق حصة المشروع كله.
+
+    🛡️ بند 6 (صاحب المشروع 14-12-2026): أول ما الحصة تخلص، بنوسّس حارس الحصة
+    العام (`quota_guard`) عشان الزوج اللي واقف يتسجّل ويتكمل من نفس القصة في
+    التشغيل الجاي — من غير أي بديل رديء.
+    """
+    try:
+        import quota_guard as _qg
+    except Exception:
+        _qg = None
     with _QUOTA_LOCK:
         if _QUOTA_STATE["hard_stop"]:
+            if _qg is not None:
+                _qg.mark_exhausted(f"{kind}: الحصة كانت خلصت في هذه الدورة")
             return False
         if time.monotonic() > _I2V_DEADLINE:
             _QUOTA_STATE["hard_stop"] = True
-            print(f"[⏱ QUOTA-GUARD] سقف الوقت {_I2V_BUDGET_SEC:.0f}ث انتهى — إيقاف {kind} "
-                  f"وتحويل الباقي للستوك المجاني")
+            print(f"[⏱ QUOTA-GUARD] سقف الوقت {_I2V_BUDGET_SEC:.0f}ث انتهى — إيقاف {kind}.")
+            if _qg is not None:
+                _qg.mark_exhausted(f"انتهى سقف وقت ZeroGPU ({_I2V_BUDGET_SEC:.0f}ث) أثناء {kind}")
             return False
         _QUOTA_STATE["attempts"] += 1
         if _QUOTA_STATE["failures"] >= MAX_FAILURES_PER_RUN:
             _QUOTA_STATE["hard_stop"] = True
-            print(f"[⛔ QUOTA-GUARD] إيقاف محاولات {kind}: تجاوزنا {MAX_FAILURES_PER_RUN} فشل في هذه الدورة "
-                  f"→ تحويل باقي المشاهد إلى لقطة سينمائية ساكنة بحركة كاميرا (أفضل من لقطة مشوّهة)")
+            print(f"[⛔ QUOTA-GUARD] إيقاف محاولات {kind}: تجاوزنا {MAX_FAILURES_PER_RUN} فشل في هذه الدورة.")
+            if _qg is not None:
+                _qg.mark_exhausted(f"تجاوزنا {MAX_FAILURES_PER_RUN} فشل I2V في هذه الدورة ({kind})")
             return False
         return True
 
 
 def _quota_note_failure(kind: str):
+    try:
+        import quota_guard as _qg_f
+        _qg_f.note_failure()
+    except Exception:
+        pass
     with _QUOTA_LOCK:
         _QUOTA_STATE["failures"] += 1
 
@@ -728,6 +746,12 @@ def animate_image_to_hd_video(
         # رجوع أخير فقط: لو الكادر نفسه اتولّد بالذكاء الاصطناعي ونجح تاني — وإلا فشل نظيف.
         print(f"[~] I2V unavailable for scene #{call_idx+1} (HF quota) → NO stock / NO static plate. "
               f"AI retry with a fresh keyframe is handled by the caller.")
+        try:
+            import quota_guard as _qg0
+            if _qg0.is_exhausted() or time.monotonic() > _I2V_DEADLINE:
+                _qg0.mark_exhausted(f"فشل I2V للمشهد #{call_idx+1} بعد كل المحاولات")
+        except Exception:
+            pass
         return False
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
