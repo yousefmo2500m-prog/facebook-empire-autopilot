@@ -4448,164 +4448,164 @@
       "created_at": "2026-12-13T23:39:54Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_234_9332",
-      "title": "السر اللي غير كل اختفاء في أفريقيا 1998 وإيه FBI لقى!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_231_16298",
+      "title": "العد التنازلي يجرى! بطل من جزيرة نائية يفتح بوابة الأكوان لإنقذ حبيبه",
       "core_entities": [
-        "السر",
-        "اللي",
-        "اختفاء",
-        "افريقيا",
-        "1998",
-        "وايه",
-        "تحقيق",
-        "تحقيقات"
-      ],
-      "motif": "كشف_اثري",
-      "lang": "ar",
-      "fingerprint": "3f96e8bf0c97bd78",
-      "created_at": "2026-12-14T00:49:06Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_236_9402",
-      "title": "الوثيقة الضايعة في أمريكا شمالية ولاطينية اتقفلت غلط!",
-      "core_entities": [
-        "الوثيقه",
-        "الضايعه",
-        "امريكا",
-        "شماليه",
-        "ولاطينيه",
-        "اتقفلت",
-        "قضيه",
-        "اختفاءات"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "ba49851399a40aa9",
-      "created_at": "2026-12-14T00:50:16Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_238_9481",
-      "title": "شوفوا إيه اللي لقيته في جزيرة نائية.. دليل FBI ممنوع يتكلم عنه!",
-      "core_entities": [
-        "شوفوا",
-        "اللي",
-        "لقيته",
+        "العد",
+        "التنازلي",
+        "يجري",
         "جزيره",
         "نائيه",
-        "دليل",
-        "ممنوع",
-        "يتكلم"
+        "يفتح",
+        "بوابه",
+        "الاكوان"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "19263cc571910fe2",
-      "created_at": "2026-12-14T00:51:51Z"
+      "fingerprint": "3bbfbaedfe4d2212",
+      "created_at": "2026-12-14T02:45:09Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_240_9564",
-      "title": "إيه السر اللي خلى الفضاء يختفي في 1930؟ المفتاح الأحمر يكشف كل حاجة!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_233_16365",
+      "title": "عايز تنقذ صاحبك قبل ما الساعة تدق؟ أسرار آسيا الفضائية!",
       "core_entities": [
-        "السر",
-        "اللي",
-        "الفضاء",
-        "يختفي",
-        "1930؟",
+        "عايز",
+        "تنقذ",
+        "صاحبك",
+        "الساعه",
+        "تدق؟",
+        "اسرار",
+        "اسيا",
+        "الفضائيه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "53c74672a9e7aa5e",
+      "created_at": "2026-12-14T02:46:16Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_235_16437",
+      "title": "أول مرة شاف المفتاح اللي يفتح الكون كله!",
+      "core_entities": [
         "المفتاح",
-        "الاحمر",
-        "يكشف"
+        "اللي",
+        "يفتح",
+        "الكون",
+        "بيكتشف",
+        "حياته",
+        "كلها",
+        "كانت"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "4d89b752a38bb699",
-      "created_at": "2026-12-14T00:53:19Z"
+      "fingerprint": "19f5f352215c8fd6",
+      "created_at": "2026-12-14T02:47:27Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "en_flannan_isles_three_vanished_keepers",
-      "title": "The Frozen Clock Mystery: Flannan Keepers Vanish!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_237_16518",
+      "title": "اكتشف إن حياتي كانت لعبة! المفتاح من أكوان موازية يغيّر كل حاجة",
       "core_entities": [
-        "frozen",
-        "clock",
-        "mystery",
-        "flannan",
-        "keepers",
-        "vanish",
-        "three",
-        "lighthouse"
+        "اكتشف",
+        "حياتي",
+        "كانت",
+        "لعبه",
+        "المفتاح",
+        "اكوان",
+        "موازيه",
+        "يغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "bf214c01e0bed872",
+      "created_at": "2026-12-14T02:49:19Z"
+    },
+    {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "en_wow_signal_72_second_sagittarius_transmission",
+      "title": "The 72-Second Wow! Signal From Sagittarius That Scientists Still Cannot Exp",
+      "core_entities": [
+        "second",
+        "signal",
+        "from",
+        "sagittarius",
+        "that",
+        "scientists",
+        "still",
+        "cannot"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "7ccbfa33036f7f87",
-      "created_at": "2026-12-14T01:04:00Z"
+      "fingerprint": "e12ae03204a82df6",
+      "created_at": "2026-12-14T02:59:50Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_fb_236_10291",
-      "title": "Forbidden Space Artifact: The Truth Behind the Lost Astronauts",
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "en_rogue_planet_drifting_without_a_sun",
+      "title": "We Found a Planet With NO Sun... And It Is Moving",
       "core_entities": [
-        "forbidden",
-        "space",
-        "artifact",
-        "truth",
-        "behind",
-        "lost",
-        "astronauts",
-        "اكتشاف"
+        "found",
+        "planet",
+        "with",
+        "moving",
+        "giant",
+        "rogue",
+        "planet",
+        "drifting"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "41472a0f405469d3",
-      "created_at": "2026-12-14T01:05:41Z"
+      "fingerprint": "b777fd26fc3a3c98",
+      "created_at": "2026-12-14T03:00:00Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_32e64028b8",
-      "title": "The Soviet Engineer Who Stole Egypt's Air Defense Secrets",
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "ch12_cosmic_code_en_inf_fb_242_17265",
+      "title": "Cairo’s Secret: The Time‑Travel Promise Unveiled!",
       "core_entities": [
-        "soviet",
-        "engineer",
-        "stole",
-        "egypt",
-        "defense",
-        "secrets",
-        "تحقيق",
-        "استخباري"
+        "cairo",
+        "secret",
+        "time",
+        "travel",
+        "promise",
+        "unveiled",
+        "قديم",
+        "بيتحقق"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "bca36072cc443343",
-      "created_at": "2026-12-14T01:05:58Z"
+      "fingerprint": "0bd4fe0390cea5e0",
+      "created_at": "2026-12-14T03:01:14Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_fb_240_10397",
-      "title": "A رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع) set in الشرق الأوسط (العراق، ال",
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "slug": "ch12_cosmic_code_en",
+      "topic_key": "ch12_cosmic_code_en_inf_fb_244_17346",
+      "title": "A باب/مدخل بيوصل لعالم تاني والرجوع منه ليه تمن (اختيار صعب) set in الفضاء ",
       "core_entities": [
-        "رحله",
-        "استكشافيه",
-        "ضاعت",
-        "بعثه",
-        "خرجت",
-        "ومحدش",
-        "الشرق",
-        "الاوسط"
+        "مدخل",
+        "بيوصل",
+        "لعالم",
+        "تاني",
+        "والرجوع",
+        "اختيار",
+        "الفضاء",
+        "مدخل"
       ],
-      "motif": "",
+      "motif": "ظاهرة_خارقة",
       "lang": "en",
-      "fingerprint": "c5a37942495f7b57",
-      "created_at": "2026-12-14T01:06:54Z"
+      "fingerprint": "74d0d2cc03479583",
+      "created_at": "2026-12-14T03:02:34Z"
     }
   ],
   "per_channel_counts": {
@@ -4614,10 +4614,10 @@
     "ch3_zakirat_alard": 28,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 31,
-    "ch5_shifrat_alkawn": 18,
+    "ch4_malafat_serriya": 27,
+    "ch5_shifrat_alkawn": 22,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
-    "ch11_classified_files_en": 4
+    "ch12_cosmic_code_en": 4
   }
 }

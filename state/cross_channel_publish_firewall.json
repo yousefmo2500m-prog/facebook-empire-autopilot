@@ -127,10 +127,16 @@
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "video_sha": "ad3e27547c6d4333926a",
-      "norm_title": "السر اللي غير كل اختفاء في أفريقيا 1998 وإيه fbi لقى!",
-      "video_file": "fb_ch4_classified_files_reel.mp4"
+      "channel_id": "fb_ch5_cosmic_code",
+      "video_sha": "d17c7801c824340dfeaf",
+      "norm_title": "إنقاذ قبل الفجر! بطل من جبال الألب يفتح بوابة موازية لإنقاذ حبيبه",
+      "video_file": "fb_ch5_cosmic_code_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "video_sha": "7442ce43f8df34630ef4",
+      "norm_title": "the 72-second wow! signal from sagittarius that scientists still cannot exp",
+      "video_file": "fb_ch10_cosmic_code_en_reel.mp4"
     }
   ]
 }
