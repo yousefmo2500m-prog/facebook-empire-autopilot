@@ -155,46 +155,6 @@ def _save_story_ledger(ledger: Dict[str, Any]) -> None:
     LEDGER_FILE.parent.mkdir(parents=True, exist_ok=True)
     LEDGER_FILE.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
 
-MOTIFS = [
-    ("ملف_سري", ["ملف سري", "الملفات السرية", "ملف مقفول", "الملف ده", "وثيقة سرية", "صندوق مقفول"]),
-    ("مخابرات", ["مخابرات", "عميل", "جاسوس", "CIA", "FBI", "بعثة تجسس"]),
-    ("قنبلة_عد_تنازلي", ["قنبلة", "عد تنازلي", "مؤقت", "تفكيك"]),
-    ("كشف_اثري", ["بعثة", "حفر", "مقبرة", "أثرية", "بردية", "ختم فرعوني"]),
-    ("اختفاء_جماعي", ["اختفوا", "اختفى", "مفيش أثر", "غابوا كلهم"]),
-    ("ظاهرة_خارقة", ["شبح", "روح", "قدرة غريبة", "باب", "عالم تاني", "كائن"]),
-    ("فضاء", ["كوكب", "فضاء", "كائنات فضائية", "سفينة فضاء", "مجرة"]),
-    ("خيانة_قريب", ["خان", "اللي وثقت فيه", "صاحبي كان", "أخويا كان"]),
-    ("كشف_هوية", ["مش فاكر", "ذكريات", "هو أنا مين", "حقيقتي"]),
-    ("انقاذ_بوقت", ["لازم أنقذ", "قبل ما الوقت يخلص", "قبل الفجر", "عندي ساعة"]),
-]
-
-
-def motif_of(story: Dict[str, Any]) -> str:
-    """أقرب موتيف (فكرة) للحلقة — بنستخدمه عشان نمنع تكرار نفس الفكرة."""
-    blob = " ".join(
-        [str(story.get("hook_title", ""))]
-        + [str(sc.get("dialogue", "")) for sc in (story.get("scenes") or [])]
-    )
-    best, best_hits = "", 0
-    for name, keys in MOTIFS:
-        hits = sum(1 for k in keys if k in blob)
-        if hits > best_hits:
-            best, best_hits = name, hits
-    return best if best_hits >= 2 else ""
-
-
-def recent_motifs(channel: Dict[str, Any], n: int = 6) -> List[str]:
-    """موتيفات آخر n حلقات في نفس القناة (من سجل النشر)."""
-    slug = channel.get("slug", "")
-    pub = [e for e in _load_story_ledger().get("published_stories", []) if e.get("slug") == slug]
-    out = []
-    for e in pub[-n:]:
-        m = e.get("motif") or ""
-        if m:
-            out.append(m)
-    return out
-
-
 def _is_duplicate_story(candidate: Dict[str, Any], ledger: Dict[str, Any]) -> bool:
     """فحص ثلاثي الطبقات لمنع تكرار أي قصة أو موضوع في نفس القناة أو أي قناة أخرى"""
     cand_title = _normalize_ar_en(candidate.get("hook_title", ""))
@@ -259,8 +219,6 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
         "topic_key": topic_key or f"auto_{fp}",
         "title": title,
         "core_entities": words,
-        "motif": motif_of(candidate),
-        "lang": channel_info.get("lang", "ar"),
         "fingerprint": fp,
         "created_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     })
@@ -269,8 +227,7 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     cnt[slug] = cnt.get(slug, 0) + 1
     _save_story_ledger(ledger)
 
-from inspiration_policy import (inspiration_guidance, style_brief_for_channel, content_mode_for,
-                               mode_rules_for, domain_hint_for)
+from inspiration_policy import inspiration_guidance, style_brief_for_channel
 
 
 
@@ -289,22 +246,6 @@ STORY_FORMS = [
     "اكتشاف طبي أو علمي مرعب (تجربة خرجت عن السيطرة)",
     "قضية جنائية حقيقية محلولة بأدلة صغيرة (شعرة/بصمة/فاتورة)",
 ]
-# أشكال القصص لما القناة تكون خيال/تأليف (مش وثائقي)
-FICTION_STORY_FORMS = [
-    "بطل بيكتشف إن حياته كلها كانت مزروعة/مبرمجة (اكتشاف الهوية الحقيقية)",
-    "رحلة لإنقاذ شخص عزيز قبل فوات وقت محدد (عدّ تنازلي)",
-    "باب/مدخل بيوصل لعالم تاني والرجوع منه ليه تمن (اختيار صعب)",
-    "منافسة/اختبار قاسي بيفتح سر عن ماضي البطل (صعود + ثمن)",
-    "كائن أو ظاهرة غريبة بتظهر في مدينة صغيرة والكل بينكرها (سر جماعي)",
-    "بطل بيصحى في مكان مجهول ولازم يركّب ذكرياته من جديد (لغز الذاكرة)",
-    "مهمة ممنوعة موكلة لبطل ما يقدرش يرفضها (اختيار أخلاقي)",
-    "اتحاد مضطر بين بطل وخصمه القديم لمواجهة خطر أكبر (تحالف غير متوقع)",
-    "وعد قديم بيتحقق بعد سنين وبيقلب حياة كل اللي عاشوا اللحظة دي (انتقام/وفاء)",
-    "اكتشاف قدرة غريبة عند البطل وثمن استخدامها (قوة وعبء)",
-    "رحلة استكشاف لكوكب/بُعد مجهول ورجوع البطل متغيّر للأبد (اكتشاف ذاتي)",
-    "بطل بيحاول يغيّر قرار أخده في الماضي وكل تغيير بيكلّفه أكتر (سبب ونتيجة)",
-]
-
 ERA_BUCKETS = [
     "ما قبل التاريخ والفجر الأول للحضارات",
     "مصر القديمة والفراعنة",
@@ -381,33 +322,12 @@ def _generate_infinite_non_repeating_topic_seed(
 
     _v_form, _v_era, _v_geo = _pick_variety_slots(channel_info, ledger)
 
-    mode = content_mode_for(channel_info)
-    used_fiction_forms = set()
-    if mode == "fiction":
-        used_fiction_forms = {(e.get("story_form") or "") for e in published[-8:]}
-        used_fiction_forms |= set((CHANNEL_UNIQUE_TOPIC_QUEUES.get(slug) and []) or [])
-    _form_pool = FICTION_STORY_FORMS if mode == "fiction" else STORY_FORMS
-    if mode == "fiction":
-        pool_reset = [(f, er, ge) for f in _form_pool for er in ERA_BUCKETS for ge in GEO_BUCKETS
-                      if f not in used_fiction_forms]
-        if pool_reset:
-            import random as _rnd
-            _f, _er, _ge = _rnd.choice(pool_reset)
-            _v_form, _v_era, _v_geo = _f, _er, _ge
-    _mode_block_ar = mode_rules_for(channel_info, "ar")
-    _mode_block_en = mode_rules_for(channel_info, "en")
-
     if lang == "ar":
-        _doc_req = ("2. تتضمن اسم مكان حقيقي أو قضية/حادثة محددة وتاريخ أو رقم موثق ولغز مركزي صادم ومكتمل الأركان."
-                    if mode == "documentary" else
-                    "2. تتضمن بطل باسم + رغبة واضحة + عقبة + مكان وزمان محددين داخل العالم الخيالي للقناة، ولغز مركزي صادم ومكتمل الأركان.")
-        _kind = "وثائقية" if mode == "documentary" else "خيالية/درامية"
-        seed_prompt = f"""أنت كبير المؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
-مهمتك ابتكار 3 بذور {_kind} جديدة كلياً وغير مسبوقة لم تُطرح أبداً في القناة من قبل، على نفس مستوى قوة الأعمال المرجعية دي:
+        seed_prompt = f"""أنت كبير الباحثين والمؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
+مهمتك ابتكار 3 بذور قصصية/وثائقية جديدة كلياً وغير مسبوقة لم تُطرح أبداً في القناة من قبل، على نفس مستوى قوة ودقة هذه الأمثلة المرجعية للقناة:
 {examples_str}
-{_mode_block_ar}
 
-⛔ قائمة المواضيع المحظور تكرارها أو الاقتراب من فكرتها أو أماكنها نهائياً:
+⛔ قائمة القصص والمواضيع المحظور تكرارها أو الاقتراب من فكرتها أو أماكنها نهائياً:
 [{forbidden_blob}]
 
 ⚖️ قيود التنويع الإلزامية لهذه الحلقة (مهمة جداً — الجمهور مبقاش يفرق بين الحلقات):
@@ -415,34 +335,28 @@ def _generate_infinite_non_repeating_topic_seed(
 - الحقبة الزمنية: {_v_era}
 - المنطقة الجغرافية: {_v_geo}
 ممنوع تغيّر التلاتة دول. وممنوع تكرر الشكل اللي اتعمل في آخر 6 حلقات (شوف المحظور فوق).
+القيود دي بتضمن إن الحلقة دي مختلفة في الروح والمكان والزمان عن كل اللي فات.
 
 الشروط الإلزامية لكل بذرة قصة جديدة:
 1. مكتوبة بالعامية المصرية الصافية (بدون أي فصحى مثل الذي/التي/لماذا/كيف).
-{_doc_req}
+2. تتضمن اسم مكان حقيقي أو قضية/حادثة محددة وتاريخ أو رقم موثق ولغز مركزي صادم ومكتمل الأركان.
 3. مختلفة بنسبة 100% عن كل القصص السابقة وعن الأمثلة المرجعية.
-4. **ممنوع** تبدأ البذرة بـ «شخص لقي حاجة غامضة».
+4. **ممنوع** تبدأ البذرة بـ «شخص لقي حاجة غامضة» — دي الحلقة اللي اتعملت 12 مرة.
 
 أخرج JSON فقط بهذا الشكل:
-{{"candidates": ["وصف القصة الجديدة الأولى بالتفصيل...", "وصف القصة الجديدة الثانية...", "وصف القصة الجديدة الثالثة..."]}}"""
+{{"candidates": ["وصف القصة الجديدة الأولى بالتفصيل...", "وصف القصة الجديدة الثانية بالتفصيل...", "وصف القصة الجديدة الثالثة بالتفصيل..."]}}"""
     else:
-        _kind_en = "documentary/mystery" if mode == "documentary" else "original-fiction/drama"
-        seed_prompt = f"""You are the Head Story Author for '{c_name}' (Niche: {c_theme}).
-Invent 3 brand-new, ultra-specific {_kind_en} episode seeds that have NEVER been covered before, matching the quality of these reference works:
+        seed_prompt = f"""You are the Head Story Researcher for '{c_name}' (Niche: {c_theme}).
+Invent 3 brand-new, ultra-specific documentary/mystery episode seeds that have NEVER been covered before, matching the depth and specificity of these channel examples:
 {examples_str}
-{_mode_block_en}
 
-⛔ STRICTLY FORBIDDEN PAST TOPICS (zero overlap in subject, location or entity):
+⛔ STRICTLY FORBIDDEN PAST TOPICS (Zero overlap allowed in subject, location, or entity):
 [{forbidden_blob}]
 
-VARIETY LOCKS for this episode (mandatory):
-- Story form: {_v_form}
-- Era: {_v_era}
-- Geography: {_v_geo}
-
 Return strict JSON only:
-{{"candidates": ["Detailed seed 1...", "Detailed seed 2...", "Detailed seed 3..."]}}"""
+{{"candidates": ["Detailed seed 1 with specific location, year, and central mystery...", "Detailed seed 2...", "Detailed seed 3..."]}}"""
 
-    seed_prompt += "\n\n" + domain_hint_for(channel_info, lang) + "\n\n" + inspiration_guidance(channel_info)
+    seed_prompt += "\n\n" + inspiration_guidance(channel_info)
     for llm_fn in (_try_gemini, _try_groq, _try_xkiro, _try_bigmodel, _try_huggingface):
         try:
             data = llm_fn(seed_prompt)
@@ -464,45 +378,16 @@ Return strict JSON only:
         except Exception:
             continue
 
-    # ── احتياطي أخير: بذرة مبنية على تخصص القناة + شرائح التنويع، مش قالب ثابت ──
-    # (القالب القديم «ملف سري جديد في …» كان بيطلع نفس الافتتاحية على القنوات السبعة)
-    from inspiration_policy import CHANNEL_DOMAIN_HINT
-    try:
-        _pair = int(channel_info.get("pair_id") or 0)
-    except (TypeError, ValueError):
-        _pair = 0
-    lane = (CHANNEL_DOMAIN_HINT.get(_pair, "") or "").split(":")[0].strip()
-    _hint = (CHANNEL_DOMAIN_HINT.get(_pair, "") or "")
-    lane_kw = [
-        w.strip(" .،")
-        for w in re.split(r"[:،,.]", _hint.split("—")[0])
-        if 3 <= len(w.strip(" .،")) <= 22
-    ][:6] or ["حكاية"]
-    # إزاحة ثابتة لكل قناة (من الـ slug) عشان قناتين متجاورتين ما يطلعوش نفس القالب
-    ch_off = sum(ord(c) for c in slug) % 7
-    n = len(published) + attempt_offset + ch_off
-    kw = lane_kw[n % len(lane_kw)]
-    kw2 = lane_kw[(n + 2) % len(lane_kw)]
-    mode_fb = content_mode_for(channel_info)
-    if lang == "ar":
-        if mode_fb == "documentary":
-            _tpls = [
-                f"تحقيق في {kw} حصل في {_v_geo} سنة {1900 + (n * 7) % 110}: اكتشاف غيّر كل اللي فاكرينه عن {kw2}",
-                f"بعثة في {_v_geo} لقيت دليل على {kw} واتمنعوا من الكلام — لغز {kw2} لسه مفتوح",
-                f"قضية {kw} اتقفلت غلط في {_v_geo}: الوثيقة اللي فضلت مخبية سنين",
-            ]
-        else:
-            _tpls = [
-                f"{_v_form} — بطل من {_v_geo} اكتشف إن {kw} هو المفتاح اللي بيغيّر حياته كلها",
-                f"{_v_form}: في {_v_geo}، حاجة غريبة مرتبطة بـ{kw} بتبدأ تظهر ومحدش فاهمها",
-                f"{_v_form} — رحلة في {_v_geo} ورا سر {kw}، وكل خطوة بتكشف {kw2}",
-            ]
-        return (f"{slug}_inf_fb_{n}_{int(time.time()) % 100000}", _tpls[n % len(_tpls)])
-    _tpls_en = [
-        f"A {_v_form} set in {_v_geo}: the protagonist uncovers the truth behind {kw}",
-        f"Investigation of {kw} in {_v_geo} — the {kw2} enigma nobody closed",
-    ]
-    return (f"{slug}_inf_fb_{n}_{int(time.time()) % 100000}", _tpls_en[n % len(_tpls_en)])
+    epoch_tag = f"{len(published) + attempt_offset + 1}_{int(time.time()) % 100000}"
+    if lang == "en":
+        return (
+            f"{slug}_inf_{epoch_tag}",
+            f"The Unsealed Archive of {c_name}: Newly Declassified Investigation #{epoch_tag} ({c_theme})"
+        )
+    return (
+        f"{slug}_inf_{epoch_tag}",
+        f"ملف سري جديد في {c_name}: لغز الاكتشاف المفقود رقم {epoch_tag} اللي حير الباحثين في {c_theme}"
+    )
 
 
 def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 0):
@@ -560,11 +445,9 @@ def _build_clean_constitutional_learning_hint(channel_info: Dict[str, Any]) -> s
 
 
 GEMINI_MODELS = [
-    "gemini-3-flash-preview",          # الأقوى — لكنه بيخلص كوتا بسرعة (429)
-    "gemini-3.1-flash-lite-preview",   # الشغّال الأساسي دلوقتي
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
     "gemini-flash-lite-latest",
-    "gemini-flash-latest",             # احتياطي — مختلف عن اللي فوق
-    "gemini-3.5-flash",                # احتياطي بطيء
 ]
 
 def _collect_keys(prefix_or_names: List[str]) -> List[str]:
@@ -587,34 +470,27 @@ def _get_gemini_keys() -> List[str]:
     return _collect_keys(names)
 
 def _clean_json_text(raw_text: str) -> Optional[Dict[str, Any]]:
-    """استخراج كائن JSON من النص الخام حتى لو احتوى على كتل ماركداون أو نصوص جانبية.
-
-    ملاحظة مهمة: الدالة كانت بترجّع None لأي JSON سليم مفيهوش "scenes" —
-    يعني كل ردود مولّد البذور ({"candidates": [...]}) كانت بتترمي في الزبالة
-    والكود كان بيرجع للقالب الثابت "ملف سري جديد…" كل مرة.
-    دلوقتي بترجّع أي dict سليم، المصبّحات (normalisers) بتحصل بعد كده.
-    """
+    """استخراج كائن JSON من النص الخام حتى لو احتوى على كتل ماركداون أو نصوص جانبية"""
     try:
-        clean = (raw_text or "").strip()
-        clean = re.sub(r"^```(?:json)?\s*", "", clean)
+        clean = re.sub(r"^```(?:json)?\s*", "", raw_text.strip())
         clean = re.sub(r"\s*```$", "", clean).strip()
+        # محاولة البحث عن أول { وآخر }
         start_idx = clean.find("{")
         end_idx = clean.rfind("}")
         if start_idx != -1 and end_idx != -1 and end_idx > start_idx:
             clean = clean[start_idx:end_idx + 1]
         data = json.loads(clean)
-        if not isinstance(data, dict) or not data:
-            return None
-        if "narration_text" not in data and isinstance(data.get("scenes"), list):
-            data["narration_text"] = " ".join(
-                str(sc.get("dialogue", sc.get("narration_part", "")))
-                for sc in data["scenes"] if isinstance(sc, dict)
-            ).strip()
-        return data
+        if isinstance(data, dict) and any(
+            k in data for k in ("scenes", "scenes_part1", "scenes_part2", "scenes_part3", "narration_text", "translated_dialogues")
+        ):
+            if "narration_text" not in data and "scenes" in data:
+                data["narration_text"] = " ".join(
+                    sc.get("dialogue", sc.get("narration_part", "")) for sc in data["scenes"]
+                ).strip()
+            return data
     except Exception:
         pass
     return None
-
 
 def _try_gemini(prompt: str) -> Optional[Dict[str, Any]]:
     """محاولة التوليد عبر مزود Google Gemini (مع تعطيل التفكير المطول لتوليد فوري خلال 3 ثوانٍ)"""
@@ -1462,7 +1338,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 - المشهد 1 (أول 3 ثوانٍ): يجب أن يجسد نفس كادر الصورة المصغرة حرفياً أمام المشاهد ويبدأ بالجملة النارية: «{h_0_5}».
 - المشاهد 2 إلى 5: كشف وتفسير الشيء الصادم الذي رآه المشاهد في الصورة المصغرة والعنوان («{p_5_18}»).
 - المشاهد 6 إلى 13: تصعيد درامي وتحقيقي متلاحق ({r_18_30}) حيث كل مشهد يكشف تفصيلة جديدة ولقطة بصرية متصلة.
-- المشهد 14 (النهاية): **لازم القصة تقفل هنا بالكامل**. اكتب سطرين حقيقيين بيحكوا إيه اللي حصل في الآخر وليه (الحل: مين عمل إيه ولماذا، ومصير البطل والدليل). بعد الحل بس، سؤال تفاعل واحد قصير، وبعده دعوة واحدة للتعليق. ممنوع أي وعد بحلقة جاية أو «تعرف الباقي» أو تأجيل الحل.
+- المشهد 14: القفلة الصادمة وسؤال التفاعل في التعليقات.
 """
                 else:
                     packaging_mandate_str = f"""
@@ -1473,7 +1349,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 - Scene 1 (0-3s): Must visually enact the exact Winning Thumbnail scene and open with: "{h_0_5}".
 - Scenes 2-5: Deliver the immediate payoff promised by the Thumbnail and Title ("{p_5_18}").
 - Scenes 6-13: Rapid-fire connected movie escalation ("{r_18_30}").
-- Scene 14 (ENDING): **the story must fully resolve here**. Two lines stating what actually happened and why (who did what, the protagonist's fate, where the evidence ended up). Only after the resolution: one short engagement question, then one CTA. Never promise a next episode or defer the answer.
+- Scene 14: Shocking final twist + open question for comments.
 """
     except Exception as e:
         print(f"   [PackagingCouncil] Warning: {e}")
@@ -1499,22 +1375,6 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     # نوع المحتوى: وثائقي حقيقي أم خيال — بيتحدد لكل قناة على حدة
     from inspiration_policy import mode_rules_for as _mode_rules
     mode_rules_ar = _mode_rules(channel_info, lang=lang)
-    # تخصص القناة — بيمنع إن كل القنوات تطلع نفس الفكرة (ملف سري/قنبلة/اختراق)
-    domain_lane_ar = domain_hint_for(channel_info, "ar")
-
-    # دروس المنافسين — بتتحدث تلقائياً من وكيل التحليل (competitor_agent.py)
-    try:
-        from competitor_agent import directives_for as _comp_directives
-        competitor_lessons_ar = _comp_directives(channel_info)
-    except Exception:
-        competitor_lessons_ar = ""
-
-    # استراتيجية صاحب الشركة لكل قناة (تتحدث تلقائياً من الأرقام)
-    try:
-        from channel_owner_strategy import strategy_block as _owner_block
-        owner_strategy_ar = _owner_block(channel_info)
-    except Exception:
-        owner_strategy_ar = ""
 
     # ملاحظات محاولة فاشلة سابقة — بنرجّعها للموديل عشان يصلّح نفسه
     feedback_block = ""
@@ -1553,9 +1413,6 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 🔥 دستور قوه الحبكة وترابط المشاهد كفيلم سينمائي متصل (Master Screenplay & Movie Continuity Standard V28.0):
 0. 🔴🔴 أهم قاعدة — نوع المحتوى (اقراها الأول):
 {mode_rules_ar}
-{domain_lane_ar}
-{competitor_lessons_ar}
-{owner_strategy_ar}
 
 1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
    - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').
@@ -1574,10 +1431,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
    - **بداية (مشهد 1-3):** بطل محدد بالاسم والملامح في موقف محدد. المتفرج يفهم في 10 ثواني: مين البطل، عايز إيه، وإيه اللي بيمنعه.
    - **وسط (مشهد 4-9):** الخطة بتتحرك خطوة خطوة، وبعدها **حاجة تتعقد** — مش كل حاجة تمشي زي ما هي عايزة. لازم لحظة "الغلطة" أو العقبة أو الخطر.
    - **ذروة (مشهد 10-12):** لحظة القرار/المواجهة/الكشف. أعلى نقطة توتر.
-   - **نهاية (مشهد 13-14):** النتيجة الحقيقية المقفولة + السؤال اللي يفضل في دماغ المتفرج.
-   - 🔴 **قاعدة النهاية المقفولة:** المشهد 14 لازم يقول **إيه اللي حصل في الآخر فعلاً** (مصير البطل + اللي كان مستخبي + مين كان السبب) في سطرين واضحين. المتفرج لازم يخرج وهو عارف الإجابة.
-     ✅ مثال صح: «الختم طلع بتاع أخو البطل، وكان بيخبي الخريطة عشان يحمي العيلة. البطل رجّع الخريطة للمتحف وسامحه.»
-     ❌ مثال غلط: «السر لسه مستخبي… تابعونا عشان تعرفوا الباقي.» ← ده مرفوض تماماً.
+   - **نهاية (مشهد 13-14):** النتيجة الحقيقية + السؤال اللي يفضل في دماغ المتفرج.
    وقاعدة إلزامية: **لو شلت أي مشهد من الـ14، القصة تبقى ناقصة.** لو مشهد ينفع يتمسح من غير ما القصة تضر → ده مشهد ملخص ومرفوض.
    - ممنوع التلخيص: «بعدين حصل كذا» — لأ، احكي المشهد نفسه كإنك واقف فيه.
 

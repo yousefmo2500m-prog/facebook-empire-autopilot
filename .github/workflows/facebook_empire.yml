@@ -32,6 +32,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -151,6 +152,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -314,17 +316,10 @@ jobs:
           ZERNIO_KEY_4: ${{ secrets.ZERNIO_KEY_4 }}
           ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
         run: |
-          # ⚠️ الفيديو الطويل (36 مشهد) بيستهلك حصة ZeroGPU كلها ويكمّد التوليد.
-          # الريلز (14 مشهد) هي محتوى القنوات الأساسي — فبنشتغل بيها افتراضياً.
-          EXTRA=""
-          if [ "${EQ_ALLOW_LONG_FORM:-0}" != "1" ]; then
-            EXTRA="--shorts-only"
-            echo "ℹ️ وضع الريلز فقط (الفيديو الطويل متوقف — EQ_ALLOW_LONG_FORM=1 لتشغيله)"
-          fi
           if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish $EXTRA
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish
           else
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" $EXTRA
+            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
           fi
 
       - name: 🌍 نشر الماسترات في إصدار عام (روابط تنزيل بضغطة — بدون تسجيل دخول)
@@ -332,16 +327,14 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN_MASTERS: ${{ secrets.MASTERS_RELEASE_PAT }}
-          GH_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MASTERS_REPO: ${{ github.repository }}
+          MASTERS_REPO: yousefmo2500m-prog/empire-masters
         run: |
           python -u - <<'PYEOF'
           import json, os, subprocess, time
           from pathlib import Path
 
           # التوكن يُقرأ من الأسرار أو من الحالة المشفّرة في المستودع (بدل انتظار إضافة سر يدوي)
-          token = (os.environ.get("GH_TOKEN_MASTERS", "").strip()
-                   or os.environ.get("GH_FALLBACK_TOKEN", "").strip())
+          token = os.environ.get("GH_TOKEN_MASTERS", "").strip()
           if not token:
               try:
                   import base64, hashlib

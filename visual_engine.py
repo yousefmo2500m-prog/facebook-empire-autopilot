@@ -51,14 +51,8 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
         "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
-_PICK_SEQ = 0
 _FLUX_FAIL_STREAK = 0
 _FLUX_HARD_STOP = False
-# ⚠️ العدّاد _FLUX_FAIL_STREAK كان عام واحد: 40 فشل (حتى على حسابات مختلفة)
-# كان بيوقف الـ201 توكن كلهم. دلوقتي كل توكن ليه عدّاده.
-_FLUX_TOKEN_FAILS: dict = {}
-_FLUX_TOKEN_DEAD: set = set()
-TOKEN_MAX_FAILS = int(os.environ.get("EQ_TOKEN_MAX_FAILS", "3"))
 
 # ══════ بوابة الحصة (G5): توزيع ذكي عبر 100 حساب HuggingFace مستقلة ══════
 import threading as _threading
@@ -103,9 +97,9 @@ _FORBIDDEN_STYLE_TERMS = (
 def _get_hf_tokens(excluded: Optional[set] = None) -> List[str]:
     excl = excluded or set()
     tokens = []
-    # ⚠️ كان range(1,101) = 100 توكن بس، بينما عندنا 201 في HF_TOKENS_BULK.
-    # نص الحسابات كانت مش شايفها الكود خالص.
-    _limit = max(250, int(os.environ.get("_HF_BULK_COUNT", "0") or 0) + 5)
+    # ✅ التعديل الوحيد المسموح: كل الـ202 توكن كانت الكود بيقرا 100 بس.
+    # 102 حساب كانوا غير مرئيين بالكامل. (بقية الكود زي الأصل تماماً)
+    _limit = max(300, int(os.environ.get("_HF_BULK_COUNT", "0") or 0) + 5)
     for i in range(1, _limit + 1):
         t = os.environ.get(f"HF_TOKEN_{i}", "").strip()
         if t and t not in tokens and t not in excl:
@@ -123,34 +117,15 @@ except Exception:  # pragma: no cover
 
 
 def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: float = 30.0) -> Optional[str]:
-    """دوران حقيقي بين كل الحسابات — كل نداء بيدّي حساب مختلف.
-
-    المشكلة اللي كانت موجودة: `hf_fabric.pick_token` بيرجّع الحساب صاحب
-    أعلى رصيد باستمرار (بيكوّن ledger جديد كل مرة = كل الحسابات متساوية =
-    بيرجّع الأول دايماً). النتيجة: نفس الحساب بيتضرب 20 مرة ورا بعض
-    وبيتحرق، وعندنا 200 حساب واقفين.
-    """
-    global _HF_ROTATION_IDX, _PICK_SEQ
-    _excl = set(excluded or set()) | set(_FLUX_TOKEN_DEAD) | set(_EXHAUSTED_FLUX_TOKENS)
-    tokens = _get_hf_tokens(excluded=_excl)
-    if not tokens:
-        _FLUX_TOKEN_DEAD.clear(); _EXHAUSTED_FLUX_TOKENS.clear()
-        _EXHAUSTED_WAN_TOKENS.clear(); _EXHAUSTED_LTX_TOKENS.clear()
-        tokens = _get_hf_tokens(excluded=set(excluded or set()))
+    """يوزع الطلبات بالتوازي الفعلي عبر 100 حساب HuggingFace مستقل بدون تصادم."""
+    global _HF_ROTATION_IDX
+    tokens = _get_hf_tokens(excluded=excluded)
     if not tokens:
         return None
     with _QUOTA_LOCK:
-        _PICK_SEQ += 1
-        # دوران متسلسل — كل نداء بيحرّك المؤشر خطوة، فمستحيل نفس الحساب يتكرر
-        for _ in range(len(tokens)):
-            idx = (_HF_ROTATION_IDX + _PICK_SEQ + offset) % len(tokens)
-            _HF_ROTATION_IDX = (_HF_ROTATION_IDX + 1) % len(tokens)
-            cand = tokens[idx]
-            if _FLUX_TOKEN_FAILS.get(cand, 0) < TOKEN_MAX_FAILS:
-                return cand
-        # كلهم متعلم عليهم فشل → نصفّر ونبدأ من جديد بدل ما نقول "خلصت"
-        _FLUX_TOKEN_FAILS.clear()
-        return tokens[(_HF_ROTATION_IDX + _PICK_SEQ) % len(tokens)]
+        idx = (_HF_ROTATION_IDX + offset * 7) % len(tokens)
+        _HF_ROTATION_IDX = (_HF_ROTATION_IDX + 1) % len(tokens)
+        return tokens[idx]
 
 
 def _hf_note_spend(token_value: str, sec: float, failed: bool = False, exhausted: bool = False):
@@ -207,16 +182,7 @@ def generate_flux_image(
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
     enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
-    # ⚠️ 768×1344 + 24 خطوة = الـ space بيطلب ~112 ثانية، وكل حساب مجاني
-    # معاه ~35-40 ثانية → الصورة كانت تاكل 3 حسابات.
-    # 576×1024 = ~30 ثانية = حساب واحد للصورة، والجودة شبه نفسها
-    # (بنكبّر بعدها لـ1080p بـ Lanczos + CAS).
-    try:
-        _res = (os.environ.get("EQ_FLUX_RES_V" if is_vertical else "EQ_FLUX_RES_H",
-                              "576x1024" if is_vertical else "1024x576")).lower()
-        target_w, target_h = (int(x) for x in _res.split("x"))
-    except Exception:
-        target_w, target_h = (576, 1024) if is_vertical else (1024, 576)
+    target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
     # 1.5 Cloudflare Workers AI (كاحتياط ثانوي فقط بعد FLUX.1-dev الأصلي)
     if False:
@@ -281,11 +247,10 @@ def generate_flux_image(
     # مهم جداً: لما الحصة تكون خلصت على كل الحسابات، مفيش فايدة نعيد المحاولة
     # 1752 مرة على كل مشهد (ده اللي كان بيعلّق التشغيل ساعات).
     # بعد 40 فشل متتالي في نفس التشغيل، بنروح للمحركات البديلة على طول.
-    _max_try = min(len(hf_tokens), int(os.environ.get("EQ_MAX_FLUX_TRIES", "60")))
-    if hf_tokens and _FLUX_HARD_STOP is False:
+    if hf_tokens and _FLUX_FAIL_STREAK < 40:
         try:
             from gradio_client import Client
-            for attempt in range(_max_try):
+            for attempt in range(min(20, len(hf_tokens))):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
@@ -301,7 +266,7 @@ def generate_flux_image(
                                 width=target_w,
                                 height=target_h,
                                 guidance_scale=3.5,
-                                num_inference_steps=int(os.environ.get("EQ_FLUX_STEPS_DEV", "12")),
+                                num_inference_steps=24,
                                 api_name="/infer"
                             )
                         else:
@@ -330,28 +295,11 @@ def generate_flux_image(
                 except Exception as e:
                     err_s = str(e)
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
-                    low = err_s.lower()
-                    _dead = "runs limit" in low
-                    if m_left:
-                        _left = int(m_left.group(1))
-                        # ⚠️ مسبار حقيقي أثبت إن الـ Space بيحجز ~105-112 ثانية
-                        # لكل صورة **بغض النظر** عن الدقة أو الخطوات. يعني أي
-                        # حساب فاضل فيه أقل من 112 ثانية مستحيل ينجح — بنستبعده
-                        # فوراً بدل ما نضيّع عليه محاولات (ده كان بيحرق 60 محاولة/مشهد).
-                        if _left < 115:
-                            _dead = True
-                        else:
-                            print(f"   [i] حساب عنده {_left}ث فاضلة (كافية)")
-                    _FLUX_TOKEN_FAILS[tok] = _FLUX_TOKEN_FAILS.get(tok, 0) + 1
-                    if _dead or _FLUX_TOKEN_FAILS[tok] >= TOKEN_MAX_FAILS:
-                        _FLUX_TOKEN_DEAD.add(tok)
+                    if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
+                        _EXHAUSTED_FLUX_TOKENS.add(tok)
                     _FLUX_FAIL_STREAK += 1
-                    _alive = len([t for t in hf_tokens if t not in _FLUX_TOKEN_DEAD])
-                    if _alive == 0:
-                        _FLUX_HARD_STOP = True
-                        print(f"[!] كل الـ{len(hf_tokens)} حساب مستنفد فعلاً — بنحوّل للمحركات البديلة")
-                    elif attempt % 10 == 9:
-                        print(f"   [i] تقدّم: {len(hf_tokens)-_alive}/{len(hf_tokens)} مستبعد، {_alive} حساب لسه متاح")
+                    if _FLUX_FAIL_STREAK in (10, 25, 40):
+                        print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
                     if _FLUX_FAIL_STREAK < 40:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
@@ -408,9 +356,7 @@ def animate_image_to_hd_video(
     is_vertical: bool = True,
     duration_sec: float = 5.5,
     call_idx: int = 0,
-    # افتراضياً Wan 2.2 أولاً: بياخد ~3.5ث من الحصة مقابل 120ث لـ LTX.
-    # LTX كان بيطلب 120ث من حساب ليه ~60ث/يوم → فشل مضمون وحرق كل التوكنات.
-    prefer_wan: bool = True,
+    prefer_wan: bool = False,
     driving_audio_path: Optional[Path] = None
 ) -> bool:
     """
@@ -463,9 +409,7 @@ def animate_image_to_hd_video(
         return None
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
-    # المدة لازم تغطي التعليق الفعلي: 14 مشهد × 5ث = 70ث ≈ كفاية لـ60ث+.
-    # 3.5ث كانت بتعمل 49ث بس → فيديو مثبت في آخره (يكسر "كله متحرك").
-    req_dur = max(5.0, min(6.0, round(float(duration_sec) + 0.4, 1)))
+    req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
     ltx_tries = min(24, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
     for attempt in range(ltx_tries):
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
@@ -522,7 +466,7 @@ def animate_image_to_hd_video(
                 if not tok:
                     break
             sp_name = wan_cluster[(call_idx + attempt) % len(wan_cluster)]
-            dur_w = 5.0 if attempt < 20 else 4.0
+            dur_w = 3.5 if attempt < 20 else 3.0
             steps_w = 4
             neg_w = "low quality, static, blurry, distorted, watermark, text, floating particles, green smoke, cartoon, anime"
             try:
@@ -681,7 +625,7 @@ def generate_flux_motion_clip(
     duration_sec: float = 5.0,
     call_idx: int = 0,
     existing_img: Optional[Path] = None,
-    prefer_wan: bool = True
+    prefer_wan: bool = False
 ) -> bool:
     """توليد كادر سينمائي 35mm وتحريكه بالكامل عبر I2V (Wan 2.2 14B + LTX-Video HD 576x1024)."""
     out_mp4 = Path(out_mp4)
