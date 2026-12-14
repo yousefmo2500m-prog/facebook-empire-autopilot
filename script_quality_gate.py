@@ -213,19 +213,21 @@ def trim_words(dialogue: str, max_words: int = 11) -> str:
         idx = d.find(sep)
         while idx != -1:
             head = d[:idx].strip()
-            if 7 <= len(head.split()) <= max_words + 2:
+            if 7 <= len(head.split()) <= max_words:
                 return head.rstrip(" .،,؛:!?…-") + "."
             idx = d.find(sep, idx + 1)
 
-    # وإلا: اقصر تدريجياً لحد ما آخر كلمة تبقى كلمة معنى كامل
-    n = min(max_words + 2, len(ws))
+    # وإلا: اقصر تدريجياً لحد ما آخر كلمة تبقى كلمة معنى كامل.
+    # 🔴 كان بيبدأ من max_words+2 فكان ممكن يرجّع نفس الطول (لا تقدّم = حلقة
+    # لا نهائية في أي دالة ضبط حتمية تعتمد عليه). الحد هنا لازم يكون حاسماً.
+    n = min(max_words, len(ws))
     while n >= 6:
         cand = ws[:n]
         last = cand[-1].strip(" .،,؛:!?…-")
         if last and last not in DANGLING:
             return " ".join(cand).rstrip(" .،,؛:!?…-") + "."
         n -= 1
-    return " ".join(ws[:7]).rstrip(" .،,؛:!?…-") + "."
+    return " ".join(ws[:max(1, min(max_words, 7))]).rstrip(" .،,؛:!?…-") + "."
 
 
 CTA_WORDS = ["اعمل لايك", "اعملوا لايك", "اشترك", "اشتركوا", "سجّل", "سجل",

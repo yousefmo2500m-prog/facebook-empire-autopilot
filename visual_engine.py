@@ -211,21 +211,32 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Cloudflare FLUX notice: {e}")
 
-    # 2. Pollinations FLUX — معطّل نهائياً بقرار الجودة (كان يولّد لقطات رسم/كرتونية)
+    # 2. Pollinations FLUX — المصدر الأساسي المجاني (بدون أي حصة ZeroGPU).
+    #    تشخيص 14-12-2026: الحصة المجانية لا تكفي حجم الإنتاج إطلاقاً
+    #    (200 حساب × ~120ث/ساعة ≈ 200 كادر/ساعة، بينما الـ 7 أزواج تحتاج ~434 كادر).
+    #    فبقى Pollinations هو الأساس، وHF ZeroGPU رديف، واللوحة المحلية آخر الاحتياط.
     try:
-        if os.environ.get("ALLOW_POLLINATIONS", "0") != "1":
-            raise RuntimeError("disabled_by_quality_gate")
+        if os.environ.get("EQ_IMAGE_ORDER", "pollinations").strip().lower() == "hf":
+            raise RuntimeError("hf_preferred_by_env")
         import io
         import urllib.parse
-        short_clean_p = f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting: {prompt[:210]}. No text, no watermark."
+        short_clean_p = (
+            f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting, "
+            f"lifelike skin texture, realistic physics: {enriched_prompt[:300]}. "
+            f"No text, no watermark, no logo."
+        )
         q_enc = urllib.parse.quote(short_clean_p)
+        neg_enc = urllib.parse.quote(QUALITY_NEGATIVE)
         for p_try in range(6):
             seed_val = 2026 + call_idx * 17 + p_try * 101
             mdl = "flux" if p_try < 4 else "turbo"
-            p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}&model={mdl}&nologo=true&seed={seed_val}"
+            p_url = (
+                f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}"
+                f"&model={mdl}&nologo=true&seed={seed_val}&negative_prompt={neg_enc}"
+            )
             with _POLLINATIONS_LOCK:
                 try:
-                    rp = requests.get(p_url, timeout=40)
+                    rp = requests.get(p_url, timeout=45)
                     if rp.status_code == 200 and len(rp.content) > 15000:
                         with Image.open(io.BytesIO(rp.content)) as im:
                             rgb_im = im.convert("RGB")
@@ -234,11 +245,11 @@ def generate_flux_image(
                             cropped = rgb_im.crop((int(cw * 0.03), int(ch * 0.03), int(cw * 0.94), int(ch * 0.94)))
                             ImageOps.fit(cropped, (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
                         print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
-                        time.sleep(0.6)
+                        time.sleep(0.3)
                         return True
                 except Exception:
                     pass
-                time.sleep(1.0)
+                time.sleep(0.6)
     except Exception as e:
         print(f"[!] Pollinations FLUX notice: {e}")
 
@@ -713,6 +724,68 @@ def animate_image_to_hd_video(
         return False
 
 
+def _stock_video_to_clip(src: Path, out_mp4: Path, is_vertical: bool, duration_sec: float) -> bool:
+    """يقصّ مخرج ستوك فيديو حقيقي على مدة المشهد والنسبة المطلوبة تماماً."""
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    tw, th = (1080, 1920) if is_vertical else (1920, 1080)
+    vf = (
+        f"scale={tw}:{th}:force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={tw}:{th},fps=30,format=yuv420p"
+    )
+    try:
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-stream_loop", "-1", "-i", str(src),
+            "-t", f"{max(1.0, float(duration_sec)):.2f}",
+            "-vf", vf, "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            str(out_mp4)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+        return out_mp4.exists() and out_mp4.stat().st_size > 20000
+    except Exception as e:
+        print(f"[!] Stock clip trim failed: {str(e)[:120]}")
+        return False
+
+
+def _pixabay_video_clip(query: str, out_mp4: Path, is_vertical: bool = True,
+                        duration_sec: float = 5.0, call_idx: int = 0) -> bool:
+    """رديف حقيقي بدون أي حصة ZeroGPU: Pixabay Videos (مفتاح مجاني)."""
+    out_mp4 = Path(out_mp4)
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return False
+    try:
+        import requests as _rq
+        r = _rq.get(
+            "https://pixabay.com/api/videos/",
+            params={"key": key, "q": query or "mystery", "per_page": 5, "safesearch": "true"},
+            timeout=25,
+        )
+        hits = (r.json() or {}).get("hits") or []
+        tmp_src = out_mp4.parent / f"_stock_src_{call_idx}.mp4"
+        for h in hits:
+            vids = h.get("videos") or {}
+            v = vids.get("medium") or vids.get("small") or vids.get("tiny") or {}
+            src = v.get("url") if isinstance(v, dict) else None
+            if not src:
+                continue
+            try:
+                rr = _rq.get(src, timeout=60)
+                if rr.status_code != 200 or len(rr.content) < 20000:
+                    continue
+                tmp_src.write_bytes(rr.content)
+            except Exception:
+                continue
+            if _stock_video_to_clip(tmp_src, out_mp4, is_vertical, duration_sec):
+                print(f"[✓] Real stock video clip (Pixabay) for scene #{call_idx+1} ({out_mp4.stat().st_size // 1024} KB)")
+                tmp_src.unlink(missing_ok=True)
+                return True
+        tmp_src.unlink(missing_ok=True)
+    except Exception as e:
+        print(f"[!] Pixabay stock fallback notice: {str(e)[:120]}")
+    return False
+
+
 def generate_flux_motion_clip(
     prompt: str,
     out_mp4: Path,
@@ -731,9 +804,12 @@ def generate_flux_motion_clip(
         generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
     if not img_a.exists() or img_a.stat().st_size < 12000:
-        # FLUX خلصت حصته على كل الحسابات: لوحة محلية من المستودع + حركة محلية
-        # (بدل False وملف ناقص يوقع الـ concat بتاع الفيديو كله)
-        print(f"[~] FLUX keyframe unavailable for scene #{call_idx+1} → local plate motion fallback")
+        # FLUX خلصت حصته على كل الحسابات: نجرّب ستوك فيديو حقيقي (مجاني)،
+        # ولو فشل ننزل للوحة المحلية + حركة محلية (ضمان إكمال الإنتاج).
+        print(f"[~] FLUX keyframe unavailable for scene #{call_idx+1} → stock/local motion fallback")
+        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
+                               duration_sec=duration_sec, call_idx=call_idx):
+            return True
         return _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
                                   duration_sec=duration_sec, call_idx=call_idx)
 
@@ -748,9 +824,13 @@ def generate_flux_motion_clip(
             prefer_wan=prefer_wan
         )
     except Exception as e:
-        print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → local motion fallback")
-        ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
-                                duration_sec=duration_sec, call_idx=call_idx)
+        print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → stock/local motion fallback")
+        if _pixabay_video_clip(prompt, out_mp4, is_vertical=is_vertical,
+                               duration_sec=duration_sec, call_idx=call_idx):
+            ok = True
+        else:
+            ok = _local_motion_clip(img_a, out_mp4, is_vertical=is_vertical,
+                                    duration_sec=duration_sec, call_idx=call_idx)
     return ok
 
 
@@ -771,6 +851,8 @@ def generate_ai_video_clip(
     )
 
 
+
+
 def fetch_real_stock_video_clip(
     query: str,
     out_mp4: Path,
@@ -779,6 +861,15 @@ def fetch_real_stock_video_clip(
     call_idx: int = 0,
     **kwargs
 ) -> bool:
+    """🔒 رديف حقيقي بدون أي حصة ZeroGPU: Pixabay Videos (مفتاح مجاني).
+
+    قبل كده كانت الدالة بتنادي على نفس محرك HF، فكانت بتحرق الحصة مرتين
+    من غير أي بديل حقيقي. دلوقتي ننزّل فيديو ستوك حقيقي ونقصّه على مدة المشهد،
+    ولو المفتاح مش موجود أو فشل نرجع للمحرك القديم.
+    """
+    if _pixabay_video_clip(query, out_mp4, is_vertical=is_vertical,
+                           duration_sec=duration_sec, call_idx=call_idx):
+        return True
     return generate_flux_motion_clip(
         prompt=query,
         out_mp4=out_mp4,
@@ -786,6 +877,7 @@ def fetch_real_stock_video_clip(
         duration_sec=duration_sec,
         call_idx=call_idx
     )
+
 
 
 if __name__ == "__main__":
