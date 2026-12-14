@@ -4668,104 +4668,104 @@
       "created_at": "2026-12-14T01:06:54Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_242_20302",
-      "title": "الوثيقة المخبية في مصر طلعت من علبة FBI السحرية!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_239_21105",
+      "title": "مفتاح الغرائب: اللي يفتح البوابات لكن بياخدك من غير ما تقدر تحكم في نفسك",
       "core_entities": [
-        "الوثيقه",
-        "المخبيه",
-        "طلعت",
-        "علبه",
-        "السحريه",
-        "قضيه",
-        "تحقيقات",
-        "اتقفلت"
-      ],
-      "motif": "مخابرات",
-      "lang": "ar",
-      "fingerprint": "7f4ec59175aa5040",
-      "created_at": "2026-12-14T03:52:41Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_244_20410",
-      "title": "مصرح في بغداد! شوفوا المفتاح اللي يلمع وكشف سر FBI المفقود!",
-      "core_entities": [
-        "مصرح",
-        "بغداد",
-        "شوفوا",
-        "المفتاح",
+        "مفتاح",
+        "الغرائب",
         "اللي",
-        "يلمع",
-        "وكشف",
-        "المفقود"
+        "يفتح",
+        "البوابات",
+        "بياخدك",
+        "تقدر",
+        "تحكم"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "d5cf32865611a63f",
-      "created_at": "2026-12-14T03:53:40Z"
+      "fingerprint": "ec6acd2b2781cd72",
+      "created_at": "2026-12-14T04:05:17Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_246_20478",
-      "title": "مفتاح 1972: اكتشف السر اللي غير مفاهيم اختفاءات أوروبا!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_241_21175",
+      "title": "الباب اللي بيفتح عالم تاني في الهند، والرجوع ليه غالي!",
       "core_entities": [
-        "مفتاح",
-        "1972",
-        "اكتشف",
-        "السر",
+        "الباب",
         "اللي",
-        "مفاهيم",
-        "اختفاءات",
-        "اوروبا"
+        "بيفتح",
+        "عالم",
+        "تاني",
+        "الهند،",
+        "والرجوع",
+        "غالي"
       ],
-      "motif": "كشف_اثري",
+      "motif": "ظاهرة_خارقة",
       "lang": "ar",
-      "fingerprint": "40e4d87444480d3f",
-      "created_at": "2026-12-14T03:54:48Z"
+      "fingerprint": "c4b317b4329ab816",
+      "created_at": "2026-12-14T04:06:24Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_fb_248_20549",
-      "title": "مفتاح المفقودين: الوثيقة اللي خربت كل الأرقام في آسيا",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_243_21245",
+      "title": "بطلنا من العراق يفتح خزنة حمراء، والـكاسيت اللي فيها سر الكون كله!",
+      "core_entities": [
+        "بطلنا",
+        "العراق",
+        "يفتح",
+        "خزنه",
+        "حمراء،",
+        "والكاسيت",
+        "اللي",
+        "فيها"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "65499cafdbcd4773",
+      "created_at": "2026-12-14T04:07:35Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_245_21297",
+      "title": "مفتاح الزمان في أمريكا! يا بطل، احنا في عد التنازلي!",
       "core_entities": [
         "مفتاح",
-        "المفقودين",
-        "الوثيقه",
-        "اللي",
-        "خربت",
-        "الارقام",
+        "الزمان",
+        "امريكا",
+        "بطل،",
+        "احنا",
+        "التنازلي",
+        "رحله",
+        "لانقاذ"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "bc3ee7511ca6e0e9",
+      "created_at": "2026-12-14T04:08:27Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_fb_244_21684",
+      "title": "بطل آسيا يفتح سر: مفتاح الذكاء الاصطناعي يغيّر قواعد اللعبة!",
+      "core_entities": [
         "اسيا",
-        "قضيه"
+        "يفتح",
+        "مفتاح",
+        "الذكاء",
+        "الاصطناعي",
+        "يغير",
+        "قواعد",
+        "اللعبه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "a25c576ba7d213b5",
-      "created_at": "2026-12-14T03:55:58Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_579ff3bffa",
-      "title": "يا جماعة، اكتشفوا حجر الفيل اللي فيه نقوش هندسية مستحيلة!",
-      "core_entities": [
-        "جماعه،",
-        "اكتشفوا",
-        "الفيل",
-        "اللي",
-        "نقوش",
-        "هندسيه",
-        "مستحيله",
-        "1937،"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "fc64092164509cd3",
-      "created_at": "2026-12-14T04:02:37Z"
+      "fingerprint": "2f2f37f1ed1bc89b",
+      "created_at": "2026-12-14T04:14:54Z"
     }
   ],
   "per_channel_counts": {
@@ -4774,8 +4774,8 @@
     "ch3_zakirat_alard": 33,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 36,
-    "ch5_shifrat_alkawn": 18,
+    "ch4_malafat_serriya": 31,
+    "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
     "ch13_storytellers_ledger_en": 4
