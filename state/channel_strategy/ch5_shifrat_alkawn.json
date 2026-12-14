@@ -1,0 +1,11 @@
+{
+  "hook_preference": [
+    "كشف/سر",
+    "خطر/خسارة"
+  ],
+  "title_len_target": 96,
+  "scenes_target": 8,
+  "pace": "سريع — معلومة جديدة كل 4 ثواني",
+  "owner_notes_ar": "",
+  "auto_tuned_at": "2026-12-14T08:37:04Z"
+}

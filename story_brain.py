@@ -1509,6 +1509,13 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     except Exception:
         competitor_lessons_ar = ""
 
+    # استراتيجية صاحب الشركة لكل قناة (تتحدث تلقائياً من الأرقام)
+    try:
+        from channel_owner_strategy import strategy_block as _owner_block
+        owner_strategy_ar = _owner_block(channel_info)
+    except Exception:
+        owner_strategy_ar = ""
+
     # ملاحظات محاولة فاشلة سابقة — بنرجّعها للموديل عشان يصلّح نفسه
     feedback_block = ""
     if gate_feedback:
@@ -1548,6 +1555,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
 {mode_rules_ar}
 {domain_lane_ar}
 {competitor_lessons_ar}
+{owner_strategy_ar}
 
 1. قاعدة أول 3 ثوانٍ النارية (Zero-Boredom Cold Open — In Media Res):
    - ممنوع منعاً باتاً البداية البطيئة أو التمهيد التقليدي (مثل: 'في سنة كذا وصل المحقق...' أو 'في يوم من الأيام...').
