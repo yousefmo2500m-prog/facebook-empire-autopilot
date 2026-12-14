@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797219941,
+      "ts": 1797220014,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -462,34 +462,34 @@
     },
     "fb_ch4_classified_files": {
       "channel_id": "fb_ch4_classified_files",
-      "ts": 1797211420,
+      "ts": 1797220967,
       "fixes": [],
       "hook_before": {
-        "total": 78.8,
-        "specificity": 100,
-        "stakes": 70,
-        "curiosity": 100,
-        "brevity": 75,
+        "total": 22.5,
+        "specificity": 25,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
         "address": 0,
-        "words": 11
+        "words": 10
       },
       "hook_after": {
-        "total": 78.8,
-        "specificity": 100,
-        "stakes": 70,
-        "curiosity": 100,
-        "brevity": 75,
+        "total": 22.5,
+        "specificity": 25,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
         "address": 0,
-        "words": 11
+        "words": 10
       },
-      "proof_density": 0.21,
+      "proof_density": 0.13,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 65,
-        "avg_words": 19.4,
-        "long": 23,
+        "sentences": 67,
+        "avg_words": 20.2,
+        "long": 34,
         "banned": []
       },
       "gates": {
