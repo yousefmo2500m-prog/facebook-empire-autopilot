@@ -27,10 +27,17 @@ jobs:
         run: python -u learning_agent.py || echo "⚠️ تخطي (تحتاج مفاتيح يوتيوب)"
       - name: Commit
         run: |
+          set -o pipefail
           git config user.name  "learning-loop[bot]"
           git config user.email "learning-loop@users.noreply.github.com"
-          git add state/competitor_directives.json state/channel_strategy \
-                  "state/تقرير-تحليل-المنافسين.md" "state/تقرير-التعلم-من-الأرقام.md" 2>/dev/null || true
-          git diff --quiet && git diff --cached --quiet && echo "لا تغييرات" && exit 0
+          git add -A state/ || true
+          if git diff --cached --quiet; then
+            echo "لا تغييرات — مفيش حاجة تتكوميت"
+            exit 0
+          fi
           git commit -m "🧠 تحديث التعلّم: منافسين + استراتيجية القنوات [automated]"
-          git push || true
+          for i in 1 2 3; do
+            git push && break || { echo "push حاول $i — rebase"; git pull --rebase -q origin main; }
+            sleep 3
+          done
+          echo "✅ تم"

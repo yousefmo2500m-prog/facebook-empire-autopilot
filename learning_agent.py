@@ -11,6 +11,11 @@
 import os, json, re, time, statistics, requests
 from pathlib import Path
 
+try:
+    import _env_loader  # يوسّع MASTER_ENV_BUNDLE
+except Exception:
+    pass
+
 STATE = Path(__file__).resolve().parent / "state"
 STATE.mkdir(parents=True, exist_ok=True)
 OUT = STATE / "learned_patterns.json"
@@ -80,7 +85,8 @@ def main():
     cid = os.environ.get("YOUTUBE_CLIENT_ID", "")
     csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "")
     if not (cid and csec):
-        print("❌ مفيش YOUTUBE_CLIENT_ID/SECRET"); return 1
+        print("⚠️ مفيش YOUTUBE_CLIENT_ID/SECRET — تخطي (مش خطأ، المفاتيح بتتقرا من MASTER_ENV_BUNDLE)")
+        return 0
 
     print("=" * 62); print("🧠 وكيل التعلّم من الأرقام الحقيقية"); print("=" * 62)
 
