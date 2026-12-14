@@ -4948,130 +4948,94 @@
       "created_at": "2026-12-14T09:53:01Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_256_47751",
-      "title": "اكتشاف أشرطة كاسيت حمراء جوه الخزنة بتكشف خريطة سرية؟",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_256_48968",
+      "title": "اكتشاف شريط كاسيت أحمر مخبأ جوه خزنة حديدية قديمة؟",
       "core_entities": [
         "اكتشاف",
-        "اشرطه",
+        "شريط",
         "كاسيت",
-        "حمراء",
-        "الخزنه",
-        "بتكشف",
-        "خريطه",
-        "سريه؟"
+        "احمر",
+        "مخبا",
+        "خزنه",
+        "حديديه",
+        "قديمه؟"
       ],
-      "fingerprint": "6352f31ac8a53097",
-      "created_at": "2026-12-14T11:29:25Z"
+      "fingerprint": "f6d471fc438d287a",
+      "created_at": "2026-12-14T11:49:40Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_258_47875",
-      "title": "الملف السري : إيه السر الغامض اللي مخفي جوه الخزنة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "السر",
-        "الغامض",
-        "اللي",
-        "مخفي",
-        "الخزنه",
-        "جديد"
-      ],
-      "fingerprint": "f476623a1a4f6a61",
-      "created_at": "2026-12-14T11:31:27Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_260_47991",
-      "title": "الملف السري : إيه السر اللي مخفي في الخزنة الذهبية!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "السر",
-        "اللي",
-        "مخفي",
-        "الخزنه",
-        "الذهبيه",
-        "جديد"
-      ],
-      "fingerprint": "f26f236dfde3b895",
-      "created_at": "2026-12-14T11:33:23Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_262_48132",
-      "title": "اكتشاف ختم شمع أحمر بيغير مجرى التاريخ؟",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_258_49071",
+      "title": "اكتشاف إن الترددات دي إحداثيات لمكان مش موجود على الخريطة؟",
       "core_entities": [
         "اكتشاف",
-        "احمر",
-        "بيغير",
-        "مجري",
-        "التاريخ؟",
+        "الترددات",
+        "احداثيات",
+        "لمكان",
+        "موجود",
+        "الخريطه؟",
         "جديد",
-        "ملفات",
-        "سريه"
+        "شفره"
       ],
-      "fingerprint": "84845fa4494e8070",
-      "created_at": "2026-12-14T11:35:46Z"
+      "fingerprint": "cc84f9f87872d614",
+      "created_at": "2026-12-14T11:51:35Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_260_48607",
-      "title": "The Unsealed Archive of Classified Files: Newly Declassified Investigation ",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_260_49187",
+      "title": "الملف السري ظهر فجأة في شَـفـرَة الـكَـون! إيه السر؟",
       "core_entities": [
-        "unsealed",
-        "archive",
-        "classified",
-        "files",
-        "newly",
-        "declassified",
-        "investigation",
-        "unsealed"
+        "الملف",
+        "السري",
+        "فجاه",
+        "شفره",
+        "الكون",
+        "السر؟",
+        "جديد",
+        "شفره"
       ],
-      "fingerprint": "5f43bb34c1e005b0",
-      "created_at": "2026-12-14T11:43:34Z"
+      "fingerprint": "0c2215fd679ce350",
+      "created_at": "2026-12-14T11:53:19Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_262_48687",
-      "title": "The Impossible Burglary: Case EXPOSED",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_262_49322",
+      "title": "الملف السري : إيه السر المخفي في شَـفـرَة الـكَـون؟!",
       "core_entities": [
-        "impossible",
-        "burglary",
-        "case",
-        "exposed",
-        "unsealed",
-        "archive",
-        "classified",
-        "files"
+        "الملف",
+        "السري",
+        "السر",
+        "المخفي",
+        "شفره",
+        "الكون؟",
+        "جديد",
+        "شفره"
       ],
-      "fingerprint": "33813030adf816a6",
-      "created_at": "2026-12-14T11:44:58Z"
+      "fingerprint": "01cf1fc00b16ff46",
+      "created_at": "2026-12-14T11:55:33Z"
     },
     {
-      "channel_id": "fb_ch9_classified_files_en",
-      "slug": "ch11_classified_files_en",
-      "topic_key": "ch11_classified_files_en_inf_266_48836",
-      "title": "THEY BANNED THIS FILE: Investigation #266 Unsealed",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_261_50053",
+      "title": "اكتشاف إن المفتاح بيفتح بوابة لأبعاد تانية؟",
       "core_entities": [
-        "they",
-        "banned",
-        "this",
-        "file",
-        "investigation",
-        "unsealed",
-        "unsealed",
-        "archive"
+        "اكتشاف",
+        "المفتاح",
+        "بيفتح",
+        "بوابه",
+        "لابعاد",
+        "تانيه؟",
+        "جديد",
+        "شفره"
       ],
-      "fingerprint": "2c0f4017ae2bb709",
-      "created_at": "2026-12-14T11:47:26Z"
+      "fingerprint": "7d106faabe15487c",
+      "created_at": "2026-12-14T12:07:47Z"
     }
   ],
   "per_channel_counts": {
@@ -5080,9 +5044,9 @@
     "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 39,
-    "ch5_shifrat_alkawn": 23,
-    "ch9_between_worlds_en": 20,
+    "ch4_malafat_serriya": 35,
+    "ch5_shifrat_alkawn": 28,
+    "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 21,
     "ch11_classified_files_en": 12,
     "ch14_the_final_clue_en": 4
