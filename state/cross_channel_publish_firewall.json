@@ -125,6 +125,18 @@
       "video_sha": "faa4f9ebb8ee371aec7b",
       "norm_title": "the lost manuscript that maps a sunken god",
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "26bab843f56876429b13",
+      "norm_title": "إزاي اكتشفت إن حياتي مبرمجة في صحراء السافانا!",
+      "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "video_sha": "8cb3890b6c671b753eda",
+      "norm_title": "a كائن أو ظاهرة غريبة بتظهر في مدينة صغيرة والكل بينكرها (سر جماعي) set in",
+      "video_file": "fb_ch7_between_worlds_en_reel.mp4"
     }
   ]
 }
