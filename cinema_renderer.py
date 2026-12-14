@@ -884,6 +884,23 @@ def render_v14_glassmorphic_master_reel(
     return out_mp4.exists() and out_mp4.stat().st_size > 50000
 
 
+def _sanitize_clip_list(clips, fallbacks=()):
+    """يرجّع قائمة ملفات موجودة فعلاً. أي مشهد ناقص نستعير له أقرب مقطع صالح
+    بدل ما نكتب مسار مش موجود فيسبب فشل concat بـ 254."""
+    good = [p for p in clips if p is not None and Path(p).exists() and Path(p).stat().st_size > 10000]
+    if not good:
+        good = [Path(p) for p in fallbacks if p is not None and Path(p).exists()]
+    if not good:
+        return []
+    out = []
+    for p in clips:
+        if p is not None and Path(p).exists() and Path(p).stat().st_size > 10000:
+            out.append(Path(p))
+        else:
+            out.append(good[-1])
+    return out
+
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -1386,6 +1403,8 @@ def render_horizontal_documentary(
                 print(f"   [x] فشل نسخ الكادر: {_e2}")
         subbed_clips.append(sc_subbed)
 
+    subbed_clips = _sanitize_clip_list(subbed_clips, fallbacks=video_clips) or list(video_clips)
+    print(f"[i] مشاهد مدمجة: {len(subbed_clips)}")
     v_concat = work_dir / "v14_hsubbed_concat.txt"
     with open(v_concat, "w", encoding="utf-8") as f:
         for p in subbed_clips:
