@@ -232,30 +232,39 @@ def audit_llm() -> dict:
 def audit_fb() -> dict:
     out("\n[6] صفحات فيسبوك (14 صفحة):")
     pages = {k: v for k, v in os.environ.items() if k.startswith("FB_PAGE_TOKEN_") and str(v or "").strip()}
-    out(f"   • توكنات الصفحات: {len(pages)}")
+    out(f"   • إجمالي أسرار FB_PAGE_TOKEN_* في البيئة: {len(pages)}")
+    # المطلوب فعلاً = توكن لكل صفحة من صفحات المنيفست (بالـ page_id  full).
+    need = []
+    try:
+        from branding_manifest import MASTER_EMPIRE_CHANNELS
+        need = [str(c.get("page_id")) for c in MASTER_EMPIRE_CHANNELS if c.get("page_id")]
+    except Exception:
+        pass
     ok = 0
     bad = []
-    checked = 0
-    for k, v in pages.items():
-        checked += 1
-        pid = k.replace("FB_PAGE_TOKEN_", "")
+    missing = []
+    for pid in need:
+        tok = pages.get(f"FB_PAGE_TOKEN_{pid}")
+        if not tok:
+            missing.append(pid)
+            continue
         try:
             r = requests.get(f"https://graph.facebook.com/v19.0/{pid}",
-                             params={"fields": "name", "access_token": v}, timeout=20)
+                             params={"fields": "name", "access_token": tok}, timeout=20)
             j = r.json() if r.status_code == 200 else {}
             if r.status_code == 200 and j.get("name"):
                 ok += 1
             else:
-                bad.append(f"{pid}({r.status_code}:{str(j.get('error', {}).get('code') or '')})")
+                bad.append(f"{pid}(HTTP {r.status_code} code {j.get('error', {}).get('code')})")
         except Exception as e:
             bad.append(f"{pid}({type(e).__name__})")
-    if not pages:
-        out("   • فحص حي: مفيش توكنات صفحات خالص ❌")
-    elif not bad:
-        out(f"   • فحص حي: {ok}/{checked} صفحة توكنها صالح ✅")
-    else:
-        out(f"   • فحص حي: {ok}/{checked} صالح — توكنات بايظة: {', '.join(bad[:6])}")
-    return {"pages": len(pages), "checked": checked, "ok": ok, "bad": bad}
+    extras = [k for k in pages if k.replace("FB_PAGE_TOKEN_", "") not in need]
+    out(f"   • فحص حي للصفحات المطلوبة ({len(need)}): {ok}/{len(need)} توكن صالح ✅"
+        if ok == len(need) and not missing else
+        f"   • فحص حي للصفحات المطلوبة ({len(need)}): صالح {ok} — ناقص {missing[:4]} — بايظ {bad[:4]}")
+    if extras:
+        out(f"   • أسرار إضافية قديمة مش مستخدمة ({len(extras)}): {', '.join(extras[:6])} — تسجيل فقط، الكود بيستخدم FB_PAGE_TOKEN_<page_id>.")
+    return {"pages": len(need), "ok": ok, "bad": bad, "missing": missing, "extras": extras}
 
 
 # ───────────────────────── 7) يوتيوب ─────────────────────────
@@ -296,10 +305,10 @@ def main() -> int:
         problems.append("مفيش مفاتيح Groq — كتابة السكربت هيفشل.")
     if not llm.get("groq") and llm.get("groq_keys", 0) > 0:
         problems.append("مفاتيح Groq موجودة بس الطلب مرفوض.")
-    if fb.get("pages", 0) == 0:
-        problems.append("مفيش توكنات صفحات فيسبوك — النشر هيفشل.")
-    elif fb.get("bad"):
-        problems.append(f"فيه صفحات توكنها بايظ: {', '.join(fb['bad'][:4])}")
+    if fb.get("missing"):
+        problems.append(f"صفحات ناقصة التوكن: {', '.join(fb['missing'][:4])}")
+    if fb.get("bad"):
+        problems.append(f"صفحات توكنها بايظ: {', '.join(str(x) for x in fb['bad'][:4])}")
     if not (yt.get("cid") and yt.get("csec")):
         problems.append("بيانات يوتيوب ناقصة.")
     if yt.get("refresh", 0) == 0:
