@@ -4984,8 +4984,98 @@
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "090911c9025011eb",
-      "created_at": "2026-12-14T10:26:27Z"
+      "fingerprint": "e01673575dd1e57c",
+      "created_at": "2026-12-14T09:53:01Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_256_44711",
+      "title": "المفتاح الضوئي في الخزنة: سر رقم يخلّف الصدمة!",
+      "core_entities": [
+        "المفتاح",
+        "الضوئي",
+        "الخزنه",
+        "يخلف",
+        "الصدمه",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "44a302af52dac375",
+      "created_at": "2026-12-14T10:38:46Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_258_44847",
+      "title": "اكتشاف إن الرقم هو تاريخ ميلاد شخص لم يولد بعد؟",
+      "core_entities": [
+        "اكتشاف",
+        "الرقم",
+        "تاريخ",
+        "ميلاد",
+        "يولد",
+        "بعد؟",
+        "جديد",
+        "العوالم"
+      ],
+      "fingerprint": "b5e2d018a6d181fd",
+      "created_at": "2026-12-14T10:41:04Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_260_45006",
+      "title": "مفتاح الغامض يطلع من القفل؟",
+      "core_entities": [
+        "مفتاح",
+        "الغامض",
+        "يطلع",
+        "القفل؟",
+        "جديد",
+        "العوالم",
+        "الاكتشاف",
+        "المفقود"
+      ],
+      "fingerprint": "81c6f99b1c86bdb4",
+      "created_at": "2026-12-14T10:43:38Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_262_45129",
+      "title": "مفاجأة! المفتاح الأحمر اللي حير العالمين في ملف",
+      "core_entities": [
+        "مفاجاه",
+        "المفتاح",
+        "الاحمر",
+        "اللي",
+        "العالمين",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "6270d25eec6e394d",
+      "created_at": "2026-12-14T10:45:44Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_261_45983",
+      "title": "مفتاح يشتعل! وشوفوا اللي جواه!",
+      "core_entities": [
+        "مفتاح",
+        "يشتعل",
+        "وشوفوا",
+        "اللي",
+        "جواه",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "a961ce4eb14f8c09",
+      "created_at": "2026-12-14T10:59:57Z"
     }
   ],
   "per_channel_counts": {
@@ -4993,10 +5083,10 @@
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 32,
     "ch1_serdab_alasateer": 67,
-    "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 31,
-    "ch5_shifrat_alkawn": 27,
-    "ch9_between_worlds_en": 20,
+    "ch2_bayn_alawalim": 37,
+    "ch4_malafat_serriya": 35,
+    "ch5_shifrat_alkawn": 23,
+    "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 21,
     "ch11_classified_files_en": 4,
     "ch14_the_final_clue_en": 4,
