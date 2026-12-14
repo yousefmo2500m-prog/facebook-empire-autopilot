@@ -4544,14 +4544,234 @@
       ],
       "motif": "مخابرات",
       "lang": "ar",
-      "fingerprint": "fa23d0e925148800",
-      "created_at": "2026-12-14T03:44:19Z"
+      "fingerprint": "ba49851399a40aa9",
+      "created_at": "2026-12-14T00:50:16Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_238_9481",
+      "title": "شوفوا إيه اللي لقيته في جزيرة نائية.. دليل FBI ممنوع يتكلم عنه!",
+      "core_entities": [
+        "شوفوا",
+        "اللي",
+        "لقيته",
+        "جزيره",
+        "نائيه",
+        "دليل",
+        "ممنوع",
+        "يتكلم"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "19263cc571910fe2",
+      "created_at": "2026-12-14T00:51:51Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_fb_240_9564",
+      "title": "إيه السر اللي خلى الفضاء يختفي في 1930؟ المفتاح الأحمر يكشف كل حاجة!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "الفضاء",
+        "يختفي",
+        "1930؟",
+        "المفتاح",
+        "الاحمر",
+        "يكشف"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "4d89b752a38bb699",
+      "created_at": "2026-12-14T00:53:19Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "en_flannan_isles_three_vanished_keepers",
+      "title": "The Frozen Clock Mystery: Flannan Keepers Vanish!",
+      "core_entities": [
+        "frozen",
+        "clock",
+        "mystery",
+        "flannan",
+        "keepers",
+        "vanish",
+        "three",
+        "lighthouse"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "7ccbfa33036f7f87",
+      "created_at": "2026-12-14T01:04:00Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_236_10291",
+      "title": "Forbidden Space Artifact: The Truth Behind the Lost Astronauts",
+      "core_entities": [
+        "forbidden",
+        "space",
+        "artifact",
+        "truth",
+        "behind",
+        "lost",
+        "astronauts",
+        "اكتشاف"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "41472a0f405469d3",
+      "created_at": "2026-12-14T01:05:41Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_32e64028b8",
+      "title": "The Soviet Engineer Who Stole Egypt's Air Defense Secrets",
+      "core_entities": [
+        "soviet",
+        "engineer",
+        "stole",
+        "egypt",
+        "defense",
+        "secrets",
+        "تحقيق",
+        "استخباري"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "bca36072cc443343",
+      "created_at": "2026-12-14T01:05:58Z"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "slug": "ch11_classified_files_en",
+      "topic_key": "ch11_classified_files_en_inf_fb_240_10397",
+      "title": "A رحلة استكشافية ضاعت (بعثة خرجت ومحدش رجع) set in الشرق الأوسط (العراق، ال",
+      "core_entities": [
+        "رحله",
+        "استكشافيه",
+        "ضاعت",
+        "بعثه",
+        "خرجت",
+        "ومحدش",
+        "الشرق",
+        "الاوسط"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "c5a37942495f7b57",
+      "created_at": "2026-12-14T01:06:54Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_239_20207",
+      "title": "أول مرة نكشف وثيقة سرية من قفل حديدي في الصين!",
+      "core_entities": [
+        "نكشف",
+        "وثيقه",
+        "سريه",
+        "حديدي",
+        "الصين",
+        "قضيه",
+        "اسرار",
+        "مباني"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "612edf9e81d9ee21",
+      "created_at": "2026-12-14T03:50:23Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_241_20259",
+      "title": "يا جماعة، شوفوا اللي لاقيناه في أفريقيا، ما فيش حد يصدق!",
+      "core_entities": [
+        "جماعه،",
+        "شوفوا",
+        "اللي",
+        "لاقيناه",
+        "افريقيا،",
+        "يصدق",
+        "بعثه",
+        "افريقيا"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "1a08cb2771a38aa6",
+      "created_at": "2026-12-14T03:51:08Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_243_20315",
+      "title": "مصر في أمريكا؟ اكتشاف يجنن!",
+      "core_entities": [
+        "امريكا؟",
+        "اكتشاف",
+        "يجنن",
+        "تحقيق",
+        "بعثات",
+        "الامريكتين",
+        "امريكا",
+        "الشماليه"
+      ],
+      "motif": "كشف_اثري",
+      "lang": "ar",
+      "fingerprint": "3f3e071bbac85b8d",
+      "created_at": "2026-12-14T03:52:06Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_9fb0ebfcf7",
+      "title": "السر الغامض 1872: 7 حراس اختفوا من غير أي سفينة",
+      "core_entities": [
+        "السر",
+        "الغامض",
+        "1872",
+        "حراس",
+        "اختفوا",
+        "سفينه",
+        "1872،",
+        "محطه"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "c420d1540bdd8c79",
+      "created_at": "2026-12-14T03:52:20Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_fb_244_20752",
+      "title": "أول مرة شوفنا مفتاح من فضاء؟ بيكشف سر حضارات مفقودة",
+      "core_entities": [
+        "شوفنا",
+        "مفتاح",
+        "فضاء؟",
+        "بيكشف",
+        "حضارات",
+        "مفقوده",
+        "بعثه",
+        "الفضاء"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "d94989f6bdb69d57",
+      "created_at": "2026-12-14T03:59:23Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
-    "ch7_aldalil_alakhir": 26,
-    "ch3_zakirat_alard": 24,
+    "ch7_aldalil_alakhir": 21,
+    "ch3_zakirat_alard": 33,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 37,
     "ch4_malafat_serriya": 31,
