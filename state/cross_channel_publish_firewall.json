@@ -143,6 +143,18 @@
       "video_sha": "ec7e4cd8a7896bedbff9",
       "norm_title": "the $100m antwerp diamond heist: how thieves bypassed 10 security layers wi",
       "video_file": "fb_ch12_the_final_clue_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "62e75b9620c01bafb983",
+      "norm_title": "إحنا في صحراء السافانا لقيت بوابة زمنية وسر الآلهة بين إيدينا!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "5773be3ce29cc05499d0",
+      "norm_title": "race against time: the hidden map revealed!",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }

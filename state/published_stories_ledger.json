@@ -4826,18 +4826,178 @@
       "lang": "en",
       "fingerprint": "410e421cfc2befa5",
       "created_at": "2026-12-14T04:57:26Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_251_37603",
+      "title": "إحنا في صحراء السافانا لقيت بوابة زمنية وسر الآلهة بين إيدينا!",
+      "core_entities": [
+        "احنا",
+        "صحراء",
+        "السافانا",
+        "لقيت",
+        "بوابه",
+        "زمنيه",
+        "الالهه",
+        "ايدينا"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "91c679ccc5882b34",
+      "created_at": "2026-12-14T08:40:19Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_253_37696",
+      "title": "قوة غريبة في الفضاء! البطل يكتشف سر الآلهة وتكلفتها الصادمة",
+      "core_entities": [
+        "غريبه",
+        "الفضاء",
+        "البطل",
+        "يكتشف",
+        "الالهه",
+        "وتكلفتها",
+        "الصادمه",
+        "اكتشاف"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "d0216733dc2972f7",
+      "created_at": "2026-12-14T08:41:53Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_255_37805",
+      "title": "الساعة تدق وأنا أفتح الصندوق: المفتاح الضايع اللي يغير حياتي!",
+      "core_entities": [
+        "الساعه",
+        "وانا",
+        "افتح",
+        "الصندوق",
+        "المفتاح",
+        "الضايع",
+        "اللي",
+        "يغير"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "527a5c176eda8154",
+      "created_at": "2026-12-14T08:43:41Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_fb_257_37892",
+      "title": "اللغز المستحيل يبان قدام عينيك… سر المخلوقات في أمريكا اللاتينية!",
+      "core_entities": [
+        "اللغز",
+        "المستحيل",
+        "يبان",
+        "قدام",
+        "عينيك",
+        "المخلوقات",
+        "امريكا",
+        "اللاتينيه"
+      ],
+      "motif": "ظاهرة_خارقة",
+      "lang": "ar",
+      "fingerprint": "4811f490da7c448b",
+      "created_at": "2026-12-14T08:45:09Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_256_38411",
+      "title": "Race Against Time: The Hidden Map Revealed!",
+      "core_entities": [
+        "race",
+        "against",
+        "time",
+        "hidden",
+        "revealed",
+        "رحله",
+        "لانقاذ",
+        "عزيز"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "3d1ed3db50a41b2f",
+      "created_at": "2026-12-14T08:53:40Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_c4c27a6cb7",
+      "title": "The Compass That Kills Traitors: 300 Years of Death in One Cove",
+      "core_entities": [
+        "compass",
+        "that",
+        "kills",
+        "traitors",
+        "years",
+        "death",
+        "cove",
+        "disgraced"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "6c04c476692f63e1",
+      "created_at": "2026-12-14T08:53:59Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_260_38526",
+      "title": "Countdown to Rescue: The Curse of the Glowing Relic",
+      "core_entities": [
+        "countdown",
+        "rescue",
+        "curse",
+        "glowing",
+        "relic",
+        "رحله",
+        "لانقاذ",
+        "عزيز"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "288d3160c1b654f6",
+      "created_at": "2026-12-14T08:55:36Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_fb_262_38594",
+      "title": "A بطل بيصحى في مكان مجهول ولازم يركّب ذكرياته من جديد (لغز الذاكرة) set in ",
+      "core_entities": [
+        "بيصحي",
+        "مكان",
+        "مجهول",
+        "ولازم",
+        "يركب",
+        "ذكرياته",
+        "جديد",
+        "الذاكره"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "6b6a46a15c1852f8",
+      "created_at": "2026-12-14T08:56:44Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 28,
-    "ch1_serdab_alasateer": 67,
+    "ch1_serdab_alasateer": 71,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 31,
     "ch5_shifrat_alkawn": 23,
     "ch9_between_worlds_en": 20,
-    "ch8_mythic_vault_en": 21,
+    "ch8_mythic_vault_en": 25,
     "ch11_classified_files_en": 4,
     "ch14_the_final_clue_en": 4
   }
