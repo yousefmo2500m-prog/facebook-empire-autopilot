@@ -34,6 +34,14 @@ _GENERIC_PINNED_EN = [
 ]
 
 
+# كلمات عامة مالهاش لازمة بأحداث القصة — ممنوع تبقى «بؤرة» السؤال
+_STOP_WORDS = {
+    "الراوي", "المعلق", "الحكاية", "القصة", "الفيديو", "القناة", "الصوت", "التعليق",
+    "الناس", "الجميع", "دلوقتي", "عشان", "كده", "كذا", "الثان", "الاول", "narrator",
+    "story", "video", "channel", "comment", "subscribe", "watch", "جزء", "الجزء",
+}
+
+
 def _story_words(story: Dict[str, Any]) -> List[str]:
     """كلمات مفتاحية من حوارات القصة = البصمة الدلالية للفيديو ده."""
     words: List[str] = set()
@@ -89,7 +97,7 @@ def clean_short_packaging(story: Dict[str, Any], ch_name: str, title: str,
     pinned_raw = str(story.get("pinned_comment") or "").strip()
     if not pinned_comment_matches_story(pinned_raw, story, t, "en" if is_en else "ar"):
         # اسم الشيء/الشخصية الأكثر تكراراً في الحوارات = بؤرة السؤال
-        words = [w for w in _story_words(story) if len(w) >= 4]
+        words = [w for w in _story_words(story) if len(w) >= 4 and w not in _STOP_WORDS]
         focus = words[0] if words else (t.split()[0] if t.split() else ch_name)
         if is_en:
             pinned = (f"🔥 About that “{focus}” moment — what do you think really happened? "
@@ -126,7 +134,7 @@ def clean_long_packaging(story: Dict[str, Any], ch_name: str, title: str,
                  f"لو الوثائقي ده شدك اعمل لايك واشترك في قناة «{ch_name}» عشان تتابع التحقيقات والأفلام الجاية!")
     pinned_raw = str(story.get("pinned_comment") or "").strip()
     if not pinned_comment_matches_story(pinned_raw, story, t, "en" if is_en else "ar"):
-        words = [w for w in _story_words(story) if len(w) >= 4]
+        words = [w for w in _story_words(story) if len(w) >= 4 and w not in _STOP_WORDS]
         focus = words[0] if words else (t.split()[0] if t.split() else ch_name)
         pinned = (f"🔥 About the “{focus}” clue — what's your theory on how it really happened? 👇"
                   if is_en else
