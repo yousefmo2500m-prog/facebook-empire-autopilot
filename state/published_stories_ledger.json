@@ -5358,20 +5358,74 @@
         "investigation",
         "unsealed"
       ],
-      "fingerprint": "aaabab7462f78c78",
-      "created_at": "2026-12-14T15:06:49Z"
+      "fingerprint": "dde79fe6070d9faa",
+      "created_at": "2026-12-14T14:55:21Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch8_mythic_vault_en_inf_279_60276",
+      "title": "UNSEALING THE HEART OF ATLANTIS! Glowing Crystal FOUND!",
+      "core_entities": [
+        "unsealing",
+        "heart",
+        "atlantis",
+        "glowing",
+        "crystal",
+        "found",
+        "unsealed",
+        "archive"
+      ],
+      "fingerprint": "a6340aef2265afdb",
+      "created_at": "2026-12-14T14:58:03Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_276_66094",
+      "title": "الملف السري يفتح باب الأساطير المفقودة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفتح",
+        "الاساطير",
+        "المفقوده",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "5b61dea976ad1dbd",
+      "created_at": "2026-12-14T16:35:06Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch1_serdab_alasateer_inf_276_66094_en",
+      "title": "The Secret File Unlocks the Gate to Lost Ancient Legends!",
+      "core_entities": [
+        "secret",
+        "file",
+        "unlocks",
+        "gate",
+        "lost",
+        "ancient",
+        "legends",
+        "secret"
+      ],
+      "fingerprint": "4ed7f948b2d99589",
+      "created_at": "2026-12-14T16:50:39Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 76,
+    "ch1_serdab_alasateer": 77,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 28,
     "ch9_between_worlds_en": 24,
-    "ch8_mythic_vault_en": 25,
+    "ch8_mythic_vault_en": 26,
     "ch11_classified_files_en": 8,
     "ch14_the_final_clue_en": 4,
     "ch13_storytellers_ledger_en": 4
