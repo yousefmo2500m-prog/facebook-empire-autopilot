@@ -151,10 +151,22 @@
       "video_file": "ch6_daftar_rawi_reel.mp4"
     },
     {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "video_sha": "6efc33df88bad4e1b8be",
-      "norm_title": "$3m penthouse mystery: secret surveillance room found behind the wall!",
-      "video_file": "fb_ch11_storytellers_ledger_en_reel.mp4"
+      "channel_id": "fb_ch9_classified_files_en",
+      "video_sha": "fd07192df7c38103fb55",
+      "norm_title": "the $1 billion room that disappeared in 1945",
+      "video_file": "fb_ch9_classified_files_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "48539f8b102bb9ba42d8",
+      "norm_title": "لما فتح الصندوق ولقى خريطة لآثار فرعونية في قلب آسيا؟",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "381ac497c07624517f5c",
+      "norm_title": "file #260: the artifact that should not exist",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }
