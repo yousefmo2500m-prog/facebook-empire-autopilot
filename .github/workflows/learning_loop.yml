@@ -1,0 +1,36 @@
+name: Learning Loop (تحليل منافسين + ضبط استراتيجية القنوات)
+on:
+  schedule:
+    - cron: '0 5 * * *'     # كل يوم 7 صباحاً القاهرة
+  workflow_dispatch: {}
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q requests
+      - name: 1) تحليل المنافسين (RSS حقيقي، صفر تكلفة)
+        run: python -u competitor_agent.py
+      - name: 2) ضبط استراتيجية كل قناة من بياناتها
+        run: python -u channel_owner_strategy.py
+      - name: 3) تعلّم من أداء قنواتنا على يوتيوب
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: python -u learning_agent.py || echo "⚠️ تخطي (تحتاج مفاتيح يوتيوب)"
+      - name: Commit
+        run: |
+          git config user.name  "learning-loop[bot]"
+          git config user.email "learning-loop@users.noreply.github.com"
+          git add state/competitor_directives.json state/channel_strategy \
+                  "state/تقرير-تحليل-المنافسين.md" "state/تقرير-التعلم-من-الأرقام.md" 2>/dev/null || true
+          git diff --quiet && git diff --cached --quiet && echo "لا تغييرات" && exit 0
+          git commit -m "🧠 تحديث التعلّم: منافسين + استراتيجية القنوات [automated]"
+          git push || true
