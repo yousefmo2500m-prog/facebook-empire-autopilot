@@ -62,8 +62,16 @@ def _get(url: str, params: dict):
 
 
 def _delete(node_id: str, tok: str):
-    code, j = _get(f"{GRAPH}/{node_id}", {"access_token": tok})
-    return code, j
+    # ⚠️ لازم DELETE حقيقي — GET كان بيرجّع  object وفيديو يفضل موجود.
+    try:
+        r = requests.delete(f"{GRAPH}/{node_id}", params={"access_token": tok}, timeout=30)
+        try:
+            j = r.json()
+        except Exception:
+            j = {"raw": r.text[:200]}
+        return r.status_code, j
+    except Exception as e:  # noqa: BLE001
+        return -1, {"error": str(e)}
 
 
 def list_channel(ch: dict):
@@ -164,7 +172,11 @@ def main() -> int:
             if args.delete and (is_today or known):
                 code, j = _delete(vid, token_for(ch))
                 log(f"      → حذف: HTTP {code} {str(j)[:100]}")
-                deleted.append({"kind": "video", "id": vid, "channel": ch.get("id"), "http": code})
+                vc, vj = _get(f"{GRAPH}/{vid}", {"fields": "id", "access_token": token_for(ch)})
+                gone = not (vc == 200 and vj.get("id"))
+                log(f"      → التحقق: {'اتحذف فعلاً ✅' if gone else 'لسه موجود ❌ ' + str(vj)[:100]}")
+                deleted.append({"kind": "video", "id": vid, "channel": ch.get("id"),
+                                "http": code, "verified_gone": gone})
 
         # 2) المجدولات النهاردة + الـ known IDs
         for s in info["scheduled"]:
@@ -177,7 +189,11 @@ def main() -> int:
             if args.delete and (is_today or known):
                 code, j = _delete(sid, token_for(ch))
                 log(f"      → حذف: HTTP {code} {str(j)[:100]}")
-                deleted.append({"kind": "scheduled", "id": sid, "channel": ch.get("id"), "http": code})
+                sc, sj = _get(f"{GRAPH}/{sid}", {"fields": "id", "access_token": token_for(ch)})
+                gone = not (sc == 200 and sj.get("id"))
+                log(f"      → التحقق: {'اتحذف فعلاً ✅' if gone else 'لسه موجود ❌ ' + str(sj)[:100]}")
+                deleted.append({"kind": "scheduled", "id": sid, "channel": ch.get("id"),
+                                "http": code, "verified_gone": gone})
 
     # known IDs مش موجودة في القوائم (مثلاً اتحذفت قبل كده)
     if args.delete:
