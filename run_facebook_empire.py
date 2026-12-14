@@ -498,7 +498,13 @@ def execute_channel_pipeline(
         story = _autofix(story)
         _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
         _retry = 0
-        while not _st_ok and _retry < 3:
+        # قصة توأم جاهزة (مترجمة من العربية المعتمدة): إعادة توليدها هنا بتضيّع
+        # دقائق وبتفك التزامن بين التوأمين — الضمان الحتمي للمدة هيظبط الطول بعد قياس الصوت.
+        _is_prebuilt_twin = prebuilt_story is not None
+        while not _st_ok and _retry < 3 and not _is_prebuilt_twin:
+            if _st_probs and all(("طول الكلام" in str(p) or "duration" in str(p).lower()) for p in _st_probs):
+                print(f"[ScriptGate] مشاكل مدة تقديرية فقط — هتتظبط حتمياً بعد قياس الصوت الحقيقي بدون إعادة توليد: {_st_probs}")
+                break
             _retry += 1
             print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
             _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
@@ -560,6 +566,8 @@ def execute_channel_pipeline(
     # ثم نولّد الصوت تاني — قبل توليد الصور (رخيص جداً مقارنة بالصور).
     _dmin = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
     _dmax = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
+    # الضبط الحتمي أولاً على المعدل المقاس الحقيقي (مرة صوت واحدة غالباً تكفي)،
+    # والـ LLM كمحاولة جودة أخيرة بس لو لسه برّه النطاق — كان بيستهلك 3 تمريرات صوت كاملة.
     for _fix in range(3):
         if _dmin <= narration_sec <= _dmax:
             print(f"[✓] مدة الكلام داخل النطاق: {narration_sec:.2f}ث")
@@ -569,8 +577,18 @@ def execute_channel_pipeline(
         _want = (_dmin + _dmax) / 2.0
         _target = int(round(_want * _rate))
         print(f"[⟳] مدة {narration_sec:.2f}ث خارج {_dmin:.0f}-{_dmax:.0f} "
-              f"(معدل مقيس {_rate:.2f} ك/ث) → إعادة ضبط إلى {_target} كلمة")
-        # 1) محاولة LLM أولاً (أجود نص)
+              f"(معدل مقيس {_rate:.2f} ك/ث) → ضبط حتمي إلى {_target} كلمة")
+        scenes = _fit_scenes_to_duration(scenes, narration_sec, _want, lang=lang)
+        story["scenes"] = scenes
+        try:
+            audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
+                                                       lang=lang, channel_id=ch_id)
+            narration_sec = get_audio_duration(audio_path)
+            print(f"[✓] بعد الضبط الحتمي ({_fix+1}): {narration_sec:.2f}ث")
+        except Exception as _e2:
+            print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
+            break
+    if not (_dmin <= narration_sec <= _dmax):
         try:
             from script_quality_gate import tighten_script as _tighten2
             _llm2 = None
@@ -580,31 +598,29 @@ def execute_channel_pipeline(
             except Exception:
                 pass
             if _llm2 is not None:
+                _twords = sum(len(str(x.get("dialogue", "")).split()) for x in scenes) or 1
+                _trate = _twords / max(0.5, narration_sec)
+                _ttarget = int(round(((_dmin + _dmax) / 2.0) * _trate))
                 story = _tighten2(story, _llm2, lang=lang,
-                                  target_min=max(60, _target - 4),
-                                  target_max=_target + 4)
+                                  target_min=max(60, _ttarget - 4),
+                                  target_max=_ttarget + 4)
                 scenes = _normalize_story_scenes(story)
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                            lang=lang, channel_id=ch_id)
                 narration_sec = get_audio_duration(audio_path)
-                print(f"[✓] إعادة توليد الصوت (LLM): {narration_sec:.2f}ث")
+                print(f"[i] بعد محاولة LLM الأخيرة للمدة: {narration_sec:.2f}ث")
         except Exception as _e:
             print(f"[!] LLM tighten notice: {_e}")
-        if _dmin <= narration_sec <= _dmax:
-            continue
-        # 2) ضمان حتمي: الـ LLM ساعات بيرجّع نفس النص والمدة تفضل برّه النطاق.
-        # نظبط النص نفسه على المعدل المقاس ونعيد الصوت (رخيص) — قبل أي صور غالية.
-        print(f"[ ⟳] ضمان المدة الحتمي: ضبط النص إلى ~{_want:.0f}ث ثم إعادة توليد الصوت")
-        scenes = _fit_scenes_to_duration(scenes, narration_sec, _want, lang=lang)
-        story["scenes"] = scenes
-        try:
-            audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
-                                                       lang=lang, channel_id=ch_id)
-            narration_sec = get_audio_duration(audio_path)
-            print(f"[✓] بعد الضمان الحتمي: {narration_sec:.2f}ث")
-        except Exception as _e2:
-            print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
-            break
+        if not (_dmin <= narration_sec <= _dmax):
+            scenes = _fit_scenes_to_duration(scenes, narration_sec, (_dmin + _dmax) / 2.0, lang=lang)
+            story["scenes"] = scenes
+            try:
+                audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
+                                                           lang=lang, channel_id=ch_id)
+                narration_sec = get_audio_duration(audio_path)
+                print(f"[i] مدة نهائية بعد الضمان الأخير: {narration_sec:.2f}ث")
+            except Exception as _e3:
+                print(f"[!] تعذّر الضمان الأخير للمدة: {_e3}")
     try:
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
         (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")

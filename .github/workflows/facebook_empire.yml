@@ -132,7 +132,7 @@ jobs:
     needs: autonomous-scene-optimizer
     if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id != 'optimize_only') || (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 210
     permissions:
       contents: write
     strategy:
@@ -205,7 +205,8 @@ jobs:
           EQ_MAX_I2V_ATTEMPTS: "4"
           EQ_MAX_I2V_FAILURES: "12"
           EQ_ZEROGPU_BUDGET_SEC: "300"
-          EQ_FLUX_MAX_TRY: "30"
+          EQ_FLUX_MAX_TRY: "14"
+          EQ_VOICE_PARALLEL: "3"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}

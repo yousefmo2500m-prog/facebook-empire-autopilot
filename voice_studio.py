@@ -1199,6 +1199,51 @@ def synthesize_story_scenes_audio(
         "-t", f"{pause_sec}", "-c:a", "libmp3lame", "-b:a", "192k", str(silence_p)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    # ⚡ توليد صوت متوازٍ: طلبات Fish/Gemini أغلب زمنها انتظار شبكة — التسلسل الكامل
+    # كان بياخد ~14 دقيقة في فيلم طويل. بنولّد الخام بالتوازي (3 في نفس الوقت)،
+    # والقص/التوقيتات التسلسلية لتحت بتفضل زي ما هي بالترتيب.
+    def _synth_scene_raw(_p):
+        _idx, _sc = _p
+        _line = _sc.get("dialogue") or _sc.get("narration_part") or _sc.get("narration") or ""
+        _raw_role = (_sc.get("voice_role") or "narrator").strip().lower()
+        if not is_multi_actor_channel:
+            _role = default_narrator_role
+        elif _raw_role in ("narrator", "narrator_en", "default", ""):
+            _role = default_narrator_role
+        else:
+            _role = _raw_role if _raw_role in CHARACTER_VOICE_MODELS else default_narrator_role
+        _raw = work_dir / f"scene_voice_{_idx:02d}_{_role}_raw.mp3"
+        _segs = _sc.get("segments")
+        if isinstance(_segs, list) and len(_segs) > 1 and is_multi_actor_channel:
+            _parts = []
+            for _si, (_sr, _stxt) in enumerate(_segs):
+                _pf = work_dir / f"_vpart_{_idx:02d}_{_si}_{_sr}.mp3"
+                synthesize_character_speech(
+                    text=_stxt, out_mp3=_pf,
+                    role=_sr if _sr in CHARACTER_VOICE_MODELS else _role,
+                    lang=lang, call_idx=_idx * 10 + _si)
+                _parts.append(_pf)
+            subprocess.run([
+                ffmpeg_bin, "-y", "-i", str(_parts[0]), "-i", str(_parts[1]),
+                "-filter_complex", "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[a0];[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay=40|40[a1];[a0][a1]concat=n=2:v=0:a=1[aout]",
+                "-map", "[aout]", "-c:a", "libmp3lame", "-b:a", "192k", str(_raw)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            synthesize_character_speech(text=_line, out_mp3=_raw, role=_role, lang=lang, call_idx=_idx)
+        return _idx, _raw
+
+    try:
+        _voice_workers = max(1, int(os.environ.get("EQ_VOICE_PARALLEL", "3")))
+    except Exception:
+        _voice_workers = 3
+    _raw_by_idx = {}
+    if _voice_workers > 1 and len(scenes) > 1:
+        from concurrent.futures import ThreadPoolExecutor as _TPE
+        with _TPE(max_workers=_voice_workers) as _vex:
+            _raw_by_idx = dict(_vex.map(_synth_scene_raw, list(enumerate(scenes))))
+    else:
+        _raw_by_idx = dict(_synth_scene_raw(_p) for _p in enumerate(scenes))
+
     for idx, sc in enumerate(scenes):
         line_text = sc.get("dialogue") or sc.get("narration_part") or sc.get("narration") or ""
         raw_role = (sc.get("voice_role") or "narrator").strip().lower()
@@ -1212,7 +1257,9 @@ def synthesize_story_scenes_audio(
         raw_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}_raw.mp3"
         line_mp3 = work_dir / f"scene_voice_{idx:02d}_{role}.mp3"
         segs = sc.get("segments")
-        if isinstance(segs, list) and len(segs) > 1 and is_multi_actor_channel:
+        if idx in _raw_by_idx and Path(raw_mp3).exists() and Path(raw_mp3).stat().st_size > 3000:
+            pass  # الخام اتولّد بالتوازي فوق — نكمل للقص والتوقيتات
+        elif isinstance(segs, list) and len(segs) > 1 and is_multi_actor_channel:
             part_files = []
             for s_i, (seg_role, seg_txt) in enumerate(segs):
                 pf = work_dir / f"_vpart_{idx:02d}_{s_i}_{seg_role}.mp3"

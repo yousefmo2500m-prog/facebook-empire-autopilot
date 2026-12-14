@@ -276,7 +276,7 @@ def generate_flux_image(
             # ⚠️ سقف المحاولات: 250 محاولة/مشهد كانت بتحرق ساعات في لوجات
             # "112s requested vs 42s left" على حسابات حصتها خلصت أصلاً.
             # 30 محاولة كفاية تلاقي حساب فريش، والباقي بيحوّل للاحتياطي المحلي.
-            _max_try = min(len(hf_tokens), max(5, int(os.environ.get("EQ_FLUX_MAX_TRY", "30"))))
+            _max_try = min(len(hf_tokens), max(5, int(os.environ.get("EQ_FLUX_MAX_TRY", "14"))))
             for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
@@ -645,7 +645,8 @@ def animate_image_to_hd_video(
     # 2. المحرك الرديف السريع: Lightricks/ltx-video-distilled بدقة 576x1024 HD
     if not animated_ok:
         req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
-        for attempt in range(15):
+        # كان 15 محاولة ثابتة بتتجاهل EQ_MAX_I2V_ATTEMPTS — دلوقتي نحترم سقف المحاولات
+        for attempt in range(min(15, MAX_ATTEMPTS_PER_SCENE)):
             tok = _next_hf_token(call_idx * 7 + attempt + 55, excluded=_EXHAUSTED_LTX_TOKENS)
             if not tok:
                 _EXHAUSTED_LTX_TOKENS.clear()

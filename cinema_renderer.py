@@ -1309,20 +1309,47 @@ def render_horizontal_documentary(
         ov_counter = 1
         global_w_idx = 0
 
+        # تسريع الرندر: كلمة-كلمة (PNG لكل كلمة + overlay لكل كلمة) كان بياخد 24+ دقيقة
+        # في فيلم طويل. الطويل (>16 مشهد) بقى كتلة-كتلة: PNG واحد لكل 6 كلمات وoverlay
+        # واحد للكتلة — نفس النص المقروء على الشاشة، بسرعة أضعاف. الشورتس يفضل كلمة-كلمة.
+        _per_word = os.environ.get("EQ_KARAOKE_PER_WORD", "0" if num_scenes > 16 else "1") == "1"
         for c_idx, chunk in enumerate(chunks):
-            for w_idx in range(len(chunk)):
-                png_path = ov_dir / f"hsc{idx:02d}_c{c_idx:02d}_w{w_idx:02d}.png"
-                _build_horizontal_karaoke_png(chunk, w_idx, hook_badge, accent, str(png_path))
-                if global_w_idx < len(word_timings):
-                    t_start = float(word_timings[global_w_idx][0])
-                    t_end = float(word_timings[global_w_idx][1])
+            if _per_word:
+                for w_idx in range(len(chunk)):
+                    png_path = ov_dir / f"hsc{idx:02d}_c{c_idx:02d}_w{w_idx:02d}.png"
+                    _build_horizontal_karaoke_png(chunk, w_idx, hook_badge, accent, str(png_path))
+                    if global_w_idx < len(word_timings):
+                        t_start = float(word_timings[global_w_idx][0])
+                        t_end = float(word_timings[global_w_idx][1])
+                    else:
+                        sec_per_word = sc_dur / total_words
+                        t_start = global_w_idx * sec_per_word
+                        t_end = t_start + sec_per_word
+                    if c_idx == len(chunks) - 1 and w_idx == len(chunk) - 1:
+                        t_end = sc_dur + 0.05
+                    global_w_idx += 1
+
+                    inputs.extend(["-loop", "1", "-i", str(png_path)])
+                    next_v = f"v{ov_counter}"
+                    filter_steps.append(
+                        f"[{last_v}][{ov_counter}:v]overlay=0:0:enable='between(t,{t_start:.3f},{t_end:.3f})'[{next_v}]"
+                    )
+                    last_v = next_v
+                    ov_counter += 1
+            else:
+                png_path = ov_dir / f"hsc{idx:02d}_c{c_idx:02d}_chunk.png"
+                _build_horizontal_karaoke_png(chunk, -1, hook_badge, accent, str(png_path))
+                _wi0 = global_w_idx
+                _wi1 = min(global_w_idx + len(chunk) - 1, len(word_timings) - 1)
+                if 0 <= _wi0 < len(word_timings) and _wi1 >= _wi0:
+                    t_start = float(word_timings[_wi0][0])
+                    t_end = float(word_timings[_wi1][1])
                 else:
-                    sec_per_word = sc_dur / total_words
-                    t_start = global_w_idx * sec_per_word
-                    t_end = t_start + sec_per_word
-                if c_idx == len(chunks) - 1 and w_idx == len(chunk) - 1:
+                    t_start = sc_dur * _wi0 / max(1, total_words)
+                    t_end = sc_dur * (_wi0 + len(chunk)) / max(1, total_words)
+                if c_idx == len(chunks) - 1:
                     t_end = sc_dur + 0.05
-                global_w_idx += 1
+                global_w_idx += len(chunk)
 
                 inputs.extend(["-loop", "1", "-i", str(png_path)])
                 next_v = f"v{ov_counter}"
