@@ -4948,98 +4948,152 @@
       "created_at": "2026-12-14T09:53:01Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_256_48968",
-      "title": "اكتشاف شريط كاسيت أحمر مخبأ جوه خزنة حديدية قديمة؟",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_256_50586",
+      "title": "المفتاح مش مجرد قطعة معدن، ده بيشغل رسالة صوتية؟",
+      "core_entities": [
+        "المفتاح",
+        "مجرد",
+        "قطعه",
+        "معدن،",
+        "بيشغل",
+        "رساله",
+        "صوتيه؟",
+        "جديد"
+      ],
+      "fingerprint": "3919af36e80134e6",
+      "created_at": "2026-12-14T12:16:42Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_258_50743",
+      "title": "اكتشاف شريط كاسيت أحمر جوه خزنة حديدية مغلقة بإحكام؟",
       "core_entities": [
         "اكتشاف",
         "شريط",
         "كاسيت",
         "احمر",
-        "مخبا",
         "خزنه",
         "حديديه",
-        "قديمه؟"
+        "مغلقه",
+        "باحكام؟"
       ],
-      "fingerprint": "f6d471fc438d287a",
-      "created_at": "2026-12-14T11:49:40Z"
+      "fingerprint": "7f35540ecae6ab6d",
+      "created_at": "2026-12-14T12:19:16Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_258_49071",
-      "title": "اكتشاف إن الترددات دي إحداثيات لمكان مش موجود على الخريطة؟",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_260_50876",
+      "title": "ملف : إيه السر اللي مخفي جوه الخزنة الحديدية مع شريط الكاسيت الأحمر!",
       "core_entities": [
-        "اكتشاف",
-        "الترددات",
-        "احداثيات",
-        "لمكان",
-        "موجود",
-        "الخريطه؟",
-        "جديد",
-        "شفره"
-      ],
-      "fingerprint": "cc84f9f87872d614",
-      "created_at": "2026-12-14T11:51:35Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_260_49187",
-      "title": "الملف السري ظهر فجأة في شَـفـرَة الـكَـون! إيه السر؟",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
-        "شفره",
-        "الكون",
-        "السر؟",
-        "جديد",
-        "شفره"
-      ],
-      "fingerprint": "0c2215fd679ce350",
-      "created_at": "2026-12-14T11:53:19Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_262_49322",
-      "title": "الملف السري : إيه السر المخفي في شَـفـرَة الـكَـون؟!",
-      "core_entities": [
-        "الملف",
-        "السري",
         "السر",
-        "المخفي",
-        "شفره",
-        "الكون؟",
-        "جديد",
-        "شفره"
+        "اللي",
+        "مخفي",
+        "الخزنه",
+        "الحديديه",
+        "شريط",
+        "الكاسيت",
+        "الاحمر"
       ],
-      "fingerprint": "01cf1fc00b16ff46",
-      "created_at": "2026-12-14T11:55:33Z"
+      "fingerprint": "6cf525d8f2ef5419",
+      "created_at": "2026-12-14T12:21:30Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_261_50053",
-      "title": "اكتشاف إن المفتاح بيفتح بوابة لأبعاد تانية؟",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_262_51005",
+      "title": "لما الشريط الأحمر اشتغل وطلع صوت مش من الأرض؟",
       "core_entities": [
-        "اكتشاف",
-        "المفتاح",
-        "بيفتح",
-        "بوابه",
-        "لابعاد",
-        "تانيه؟",
+        "الشريط",
+        "الاحمر",
+        "اشتغل",
+        "وطلع",
+        "الارض؟",
         "جديد",
-        "شفره"
+        "دفتر",
+        "راوي"
       ],
-      "fingerprint": "7d106faabe15487c",
-      "created_at": "2026-12-14T12:07:47Z"
+      "fingerprint": "3692cd92e90751f8",
+      "created_at": "2026-12-14T12:23:56Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
+      "title": "$3M Penthouse Secret: Live Surveillance Room Hidden Behind the Wall!",
+      "core_entities": [
+        "penthouse",
+        "secret",
+        "live",
+        "surveillance",
+        "room",
+        "hidden",
+        "behind",
+        "wall"
+      ],
+      "fingerprint": "396c1f97bf1f722b",
+      "created_at": "2026-12-14T12:31:46Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "en_biometric_safe_opened_only_for_the_nurses_daughter",
+      "title": "Heir After Heir Fails: The Safe That Chose the Quiet Girl",
+      "core_entities": [
+        "heir",
+        "after",
+        "heir",
+        "fails",
+        "safe",
+        "that",
+        "chose",
+        "quiet"
+      ],
+      "fingerprint": "a067f3637af2b1aa",
+      "created_at": "2026-12-14T12:31:55Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_264_51599",
+      "title": "The Unsealed Archive of Velvet Tales: Newly Declassified Investigation #264",
+      "core_entities": [
+        "unsealed",
+        "archive",
+        "velvet",
+        "tales",
+        "newly",
+        "declassified",
+        "investigation",
+        "unsealed"
+      ],
+      "fingerprint": "974de9a9fec73d89",
+      "created_at": "2026-12-14T12:33:28Z"
+    },
+    {
+      "channel_id": "fb_ch11_storytellers_ledger_en",
+      "slug": "ch13_storytellers_ledger_en",
+      "topic_key": "ch13_storytellers_ledger_en_inf_266_51703",
+      "title": "The Unsealed Archive of Velvet Tales: Newly Declassified Investigation #266",
+      "core_entities": [
+        "unsealed",
+        "archive",
+        "velvet",
+        "tales",
+        "newly",
+        "declassified",
+        "investigation",
+        "unsealed"
+      ],
+      "fingerprint": "51b8cb53aa56fbb3",
+      "created_at": "2026-12-14T12:35:17Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 17,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 67,
@@ -5048,7 +5102,8 @@
     "ch5_shifrat_alkawn": 28,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 21,
-    "ch11_classified_files_en": 12,
-    "ch14_the_final_clue_en": 4
+    "ch11_classified_files_en": 8,
+    "ch14_the_final_clue_en": 4,
+    "ch13_storytellers_ledger_en": 4
   }
 }
