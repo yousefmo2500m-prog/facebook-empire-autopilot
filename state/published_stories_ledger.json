@@ -4668,170 +4668,170 @@
       "created_at": "2026-12-14T01:06:54Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_239_22089",
-      "title": "اتصلت بيه من ١٩٨٥ وأنا في الصحراء، واللي سمعته خلى دمي يتجمد",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_242_23009",
+      "title": "قضية جنائية اتقفلت غلط في أفريقيا والوثيقة اللي فضلت مخبية سنين",
       "core_entities": [
-        "اتصلت",
-        "١٩٨٥",
-        "وانا",
-        "الصحراء،",
-        "واللي",
-        "سمعته",
-        "يتجمد",
-        "رحله"
-      ],
-      "motif": "",
-      "lang": "ar",
-      "fingerprint": "bbc5e3f34f3af5bb",
-      "created_at": "2026-12-14T04:21:43Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_241_22179",
-      "title": "الصدفة اللي وقفت الساعة في كل مصر ومحدش فاهمها لحد دلوقتي!",
-      "core_entities": [
-        "الصدفه",
+        "قضيه",
+        "جنائيه",
+        "اتقفلت",
+        "افريقيا",
+        "والوثيقه",
         "اللي",
-        "وقفت",
-        "الساعه",
-        "ومحدش",
-        "فاهمها",
-        "دلوقتي",
-        "رحله"
+        "فضلت",
+        "مخبيه"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "7567bcf78e55e23e",
-      "created_at": "2026-12-14T04:23:12Z"
+      "fingerprint": "ca10a74c2c633115",
+      "created_at": "2026-12-14T04:37:01Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_243_22274",
-      "title": "قفل، رسائل، كنز! بطل مصر بيصحى في مكان مجهول ويشوف الدليل اللي غير حياته",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_244_23079",
+      "title": "لقينا دليل سري في أمريكا ولاحدّنا يقدر يشرحه!",
       "core_entities": [
-        "قفل،",
-        "رسائل،",
-        "بيصحي",
-        "مكان",
-        "مجهول",
-        "ويشوف",
-        "الدليل",
-        "اللي"
+        "لقينا",
+        "دليل",
+        "امريكا",
+        "ولاحدنا",
+        "يقدر",
+        "يشرحه",
+        "بعثه",
+        "الامريكتين"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "98411385c425f4ee",
-      "created_at": "2026-12-14T04:24:46Z"
+      "fingerprint": "4830001a6ecbe21b",
+      "created_at": "2026-12-14T04:38:32Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_fb_245_22351",
-      "title": "مفتاح السر اللي بيقلب حياتنا في 30 ثانية",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_246_23196",
+      "title": "مفتاح 1972 اللي بيشع نار في جزيرة نائية، وشوفوا السر اللي هيتفاجأ بيه الكل!",
       "core_entities": [
         "مفتاح",
-        "السر",
+        "1972",
         "اللي",
-        "بيقلب",
-        "حياتنا",
-        "ثانيه",
-        "قديم",
-        "بيتحقق"
+        "بيشع",
+        "جزيره",
+        "نائيه،",
+        "وشوفوا",
+        "السر"
       ],
       "motif": "",
       "lang": "ar",
-      "fingerprint": "481564a0bbefbb1e",
-      "created_at": "2026-12-14T04:26:04Z"
+      "fingerprint": "3795f8143cba7842",
+      "created_at": "2026-12-14T04:41:12Z"
     },
     {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "en_hidden_steel_room_behind_luxury_penthouse_wall",
-      "title": "$3M Penthouse SHOCK: Secret Surveillance Room FOUND Behind the Wall!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_fb_248_23422",
+      "title": "إيه يا جماعة، شوفوا دي! سر الكون اللي كنا بنفتكره نسيان!",
       "core_entities": [
-        "penthouse",
-        "shock",
-        "secret",
-        "surveillance",
-        "room",
-        "found",
-        "behind",
-        "wall"
+        "جماعه،",
+        "شوفوا",
+        "الكون",
+        "اللي",
+        "بنفتكره",
+        "نسيان",
+        "قضيه",
+        "وثائقي"
+      ],
+      "motif": "",
+      "lang": "ar",
+      "fingerprint": "7515e2a220ea6e92",
+      "created_at": "2026-12-14T04:45:32Z"
+    },
+    {
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "en_antwerp_diamond_vault_100_million_heist",
+      "title": "The $100M Antwerp Diamond Heist: How Thieves Bypassed 10 Security Layers Wi",
+      "core_entities": [
+        "100m",
+        "antwerp",
+        "diamond",
+        "heist",
+        "thieves",
+        "bypassed",
+        "security",
+        "layers"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "93ba7477380b7ff4",
-      "created_at": "2026-12-14T04:35:28Z"
+      "fingerprint": "60bad70b33993254",
+      "created_at": "2026-12-14T04:54:46Z"
     },
     {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "en_biometric_safe_opened_only_for_the_nurses_daughter",
-      "title": "The Tycoon's Biometric Safe Rejected Every Heir—Then Opened for the Quiet G",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "en_hatton_garden_london_concrete_vault_heist",
+      "title": "The Hatton Garden Vault Heist: Drilling Through Two Meters of Reinforced Co",
       "core_entities": [
-        "tycoon",
-        "biometric",
-        "safe",
-        "rejected",
-        "every",
-        "heir",
-        "then",
-        "opened"
+        "hatton",
+        "garden",
+        "vault",
+        "heist",
+        "drilling",
+        "through",
+        "meters",
+        "reinforced"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "f39b19fbf992d0a6",
-      "created_at": "2026-12-14T04:35:36Z"
+      "fingerprint": "d7902f861ee68d4e",
+      "created_at": "2026-12-14T04:54:53Z"
     },
     {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "ch13_storytellers_ledger_en_inf_fb_245_23006",
-      "title": "The 'Accident' That Linked 3 Continents: The Call Logs No One Closed",
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "ch14_the_final_clue_en_inf_5e19e9d452",
+      "title": "Silent Signal: The 1918 Zeppelin Mystery That Disappeared From History",
       "core_entities": [
-        "accident",
-        "that",
-        "linked",
-        "continents",
-        "call",
-        "logs",
-        "closed",
-        "investigation"
-      ],
-      "motif": "",
-      "lang": "en",
-      "fingerprint": "758a89698199b1ac",
-      "created_at": "2026-12-14T04:36:56Z"
-    },
-    {
-      "channel_id": "fb_ch11_storytellers_ledger_en",
-      "slug": "ch13_storytellers_ledger_en",
-      "topic_key": "ch13_storytellers_ledger_en_inf_fb_247_23079",
-      "title": "The Desert Phone Mystery: Africa’s Hidden Enigma Revealed!",
-      "core_entities": [
-        "desert",
-        "phone",
+        "silent",
+        "signal",
+        "1918",
+        "zeppelin",
         "mystery",
-        "africa",
-        "hidden",
-        "enigma",
-        "revealed",
-        "investigation"
+        "that",
+        "disappeared",
+        "from"
       ],
       "motif": "",
       "lang": "en",
-      "fingerprint": "c8e72ab19197b300",
-      "created_at": "2026-12-14T04:38:09Z"
+      "fingerprint": "58af0ba61030a010",
+      "created_at": "2026-12-14T04:56:47Z"
+    },
+    {
+      "channel_id": "fb_ch12_the_final_clue_en",
+      "slug": "ch14_the_final_clue_en",
+      "topic_key": "ch14_the_final_clue_en_inf_be8001d401",
+      "title": "The Secret Receipt: How a Torn Note Unlocked an Enigma Machine",
+      "core_entities": [
+        "secret",
+        "receipt",
+        "torn",
+        "note",
+        "unlocked",
+        "enigma",
+        "machine",
+        "1961"
+      ],
+      "motif": "",
+      "lang": "en",
+      "fingerprint": "410e421cfc2befa5",
+      "created_at": "2026-12-14T04:57:26Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 17,
-    "ch7_aldalil_alakhir": 21,
-    "ch3_zakirat_alard": 33,
+    "ch6_daftar_rawi": 13,
+    "ch7_aldalil_alakhir": 25,
+    "ch3_zakirat_alard": 28,
     "ch1_serdab_alasateer": 67,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 31,
@@ -4839,6 +4839,6 @@
     "ch9_between_worlds_en": 20,
     "ch8_mythic_vault_en": 21,
     "ch11_classified_files_en": 4,
-    "ch13_storytellers_ledger_en": 4
+    "ch14_the_final_clue_en": 4
   }
 }
