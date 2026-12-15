@@ -475,10 +475,12 @@ def generate_wan22_clip(
         who = slot["username"] or f"token-slot-{slot['slot']}"
         ref = str(getattr(push, "ref", None) or getattr(push, "url", None)
                   or f"{who}/{KERNEL_SLUG}")
-        # الـ package بيرجع أحيانًا "/code/<user>/<slug>" — لازم نطهّره
-        ref = "/" + ref.strip("/")
-        if ref.startswith("/code/"):
-            ref = ref[len("/code"):]
+        # الـ package بيرجع أحيانًا "/code/<user>/<slug>" أو "/<user>/<slug>"
+        ref = ref.strip()
+        for prefix in ("/code/", "/code"):
+            if ref.startswith(prefix):
+                ref = ref[len(prefix):]
+        ref = ref.strip("/")
         kernel_str = ref
         print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
 
