@@ -5542,22 +5542,76 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_287_30315",
-      "title": "الملف السري يفضح سر الأساطير الضايعة ويقلب موازين البحث!",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_287_33209",
+      "title": "الملف السري يطلع لنا سرّ الكنز المفقود في ملفات سريّة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يطلع",
+        "الكنز",
+        "المفقود",
+        "ملفات",
+        "سريه",
+        "جديد"
+      ],
+      "fingerprint": "526c8f0c638f7195",
+      "created_at": "2026-12-15T11:13:45Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_289_33302",
+      "title": "ظهور إحداثيات فضائية على الجهاز اللي المفروض من الحرب العالمية؟",
+      "core_entities": [
+        "ظهور",
+        "احداثيات",
+        "فضائيه",
+        "الجهاز",
+        "اللي",
+        "المفروض",
+        "الحرب",
+        "العالميه؟"
+      ],
+      "fingerprint": "f23881e049699fe3",
+      "created_at": "2026-12-15T11:15:15Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_291_33369",
+      "title": "الملف السري ظهر فجأة وفتحنا الخزنة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "فجاه",
+        "وفتحنا",
+        "الخزنه",
+        "جديد",
+        "ملفات",
+        "سريه"
+      ],
+      "fingerprint": "9180e3f5300cdff6",
+      "created_at": "2026-12-15T11:16:18Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_293_33435",
+      "title": "الملف السري يفضح سر ضايع من زمان!",
       "core_entities": [
         "الملف",
         "السري",
         "يفضح",
-        "الاساطير",
-        "الضايعه",
-        "ويقلب",
-        "موازين",
-        "البحث"
+        "ضايع",
+        "زمان",
+        "جديد",
+        "ملفات",
+        "سريه"
       ],
-      "fingerprint": "e3b9989a06b66aa2",
-      "created_at": "2026-12-15T10:25:31Z"
+      "fingerprint": "e621ff6ee6ed8b6c",
+      "created_at": "2026-12-15T11:17:28Z"
     }
   ],
   "per_channel_counts": {
@@ -5566,7 +5620,7 @@
     "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 85,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 35,
+    "ch4_malafat_serriya": 39,
     "ch5_shifrat_alkawn": 28,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 28,
