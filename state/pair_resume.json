@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": 1797310912.9435778,
+  "updated": 1797332060.8895447,
   "pairs": {
     "1": {
       "story_short_ar": {
@@ -5478,7 +5478,7 @@
         },
         "topic_key": "ch1_serdab_alasateer_inf_287_3950"
       },
-      "status": "blocked_quota",
+      "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
       "stage": "long_ar",
       "blocked_at": 1797310912.9435546,
@@ -5493,17 +5493,83 @@
           "done_at": 1797311617.6223683
         },
         "long_ar": {
+          "status": "done",
+          "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
+          "done_at": 1797329055.916675
+        },
+        "long_en": {
+          "status": "done",
+          "done_at": 1797329993.8173234
+        }
+      },
+      "published": {
+        "short_ar": null,
+        "short_en": null,
+        "long_ar": {
+          "channel": "سِـرداب الأسـاطـيـر",
+          "channel_id": "fb_ch1_mythic_lore",
+          "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4",
+          "is_long_video": true,
+          "publishing_frozen": false,
+          "scheduled_at_iso": "2026-12-15T17:45:00Z",
+          "scheduled_cairo": "2026-12-15 07:45 PM Cairo Time",
+          "platforms": {
+            "youtube": {
+              "status": "skipped",
+              "reason": "No YouTube token for this channel"
+            },
+            "facebook": {
+              "status": "error",
+              "code": 413,
+              "response": ""
+            }
+          }
+        },
+        "long_en": {
+          "channel": "Mythic Vault",
+          "channel_id": "fb_ch6_mythic_vault_en",
+          "video_file": "fb_ch6_mythic_vault_en_documentary_16x9.mp4",
+          "is_long_video": true,
+          "publishing_frozen": false,
+          "scheduled_at_iso": "2026-12-15T17:45:00Z",
+          "scheduled_cairo": "2026-12-15 07:45 PM Cairo Time",
+          "platforms": {
+            "youtube": {
+              "status": "skipped",
+              "reason": "No YouTube token for this channel"
+            },
+            "facebook": {
+              "status": "error",
+              "code": 413,
+              "response": ""
+            }
+          }
+        }
+      },
+      "completed_at": 1797329993.8173323
+    },
+    "2": {
+      "status": "blocked_quota",
+      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+      "stage": "short_ar",
+      "blocked_at": 1797332060.8895211,
+      "attempts": 1,
+      "stages": {
+        "short_ar": {
           "status": "blocked",
-          "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input"
+          "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
+        },
+        "short_en": {
+          "status": "pending"
+        },
+        "long_ar": {
+          "status": "pending"
         },
         "long_en": {
           "status": "pending"
         }
       },
-      "published": {
-        "short_ar": null,
-        "short_en": null
-      }
+      "published": {}
     }
   }
 }

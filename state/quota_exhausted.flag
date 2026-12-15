@@ -1,0 +1,5 @@
+{
+  "exhausted": true,
+  "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+  "since": 1797331914.390426
+}

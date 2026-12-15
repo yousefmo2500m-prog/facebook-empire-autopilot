@@ -3,7 +3,7 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797304980,
+      "ts": 1797327400,
       "fixes": [],
       "hook_before": {
         "total": 49.0,
@@ -23,14 +23,14 @@
         "address": 0,
         "words": 10
       },
-      "proof_density": 0.04,
+      "proof_density": 0.06,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 102,
-        "avg_words": 18.8,
-        "long": 28,
+        "sentences": 78,
+        "avg_words": 11.8,
+        "long": 3,
         "banned": []
       },
       "gates": {
@@ -89,7 +89,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797303627,
+      "ts": 1797327162,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -132,34 +132,34 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1797304559,
+      "ts": 1797329070,
       "fixes": [],
       "hook_before": {
-        "total": 40.0,
+        "total": 36.2,
         "specificity": 25,
         "stakes": 70,
         "curiosity": 0,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 12
       },
       "hook_after": {
-        "total": 40.0,
+        "total": 36.2,
         "specificity": 25,
         "stakes": 70,
         "curiosity": 0,
-        "brevity": 100,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 12
       },
       "proof_density": 0.0,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 14,
-        "avg_words": 13.0,
-        "long": 0,
+        "sentences": 78,
+        "avg_words": 18.2,
+        "long": 13,
         "banned": []
       },
       "gates": {
@@ -544,38 +544,35 @@
     },
     "fb_ch2_between_worlds": {
       "channel_id": "fb_ch2_between_worlds",
-      "ts": 1797244726,
+      "ts": 1797330090,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 49.0,
+        "total": 60.0,
         "specificity": 25,
         "stakes": 70,
-        "curiosity": 45,
+        "curiosity": 100,
         "brevity": 100,
         "address": 0,
         "words": 8
       },
       "hook_after": {
-        "total": 49.0,
+        "total": 60.0,
         "specificity": 25,
         "stakes": 70,
-        "curiosity": 45,
+        "curiosity": 100,
         "brevity": 100,
         "address": 0,
         "words": 8
       },
-      "proof_density": 0.18,
+      "proof_density": 0.0,
       "voice_roles": [
-        "elder",
-        "female_lead",
-        "friend",
         "narrator"
       ],
       "lint": {
         "sentences": 18,
-        "avg_words": 7.8,
+        "avg_words": 6.8,
         "long": 0,
         "banned": []
       },

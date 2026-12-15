@@ -227,6 +227,18 @@
       "video_sha": "a01d1db943e4a3ba6f21",
       "norm_title": "the forbidden file exposed: our ancient myths are completely wrong!",
       "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "31d4669a26763cd77926",
+      "norm_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
+      "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "90514a9ece6af0177d22",
+      "norm_title": "the secret file that opened the lost temple's map of death",
+      "video_file": "fb_ch6_mythic_vault_en_documentary_16x9.mp4"
     }
   ]
 }
