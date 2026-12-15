@@ -1,1 +1,72 @@
-[]
+[
+ {
+  "name": "KAGGLE_KEY_1",
+  "len": 37,
+  "shape": "KGAT…0a8b(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_10",
+  "len": 37,
+  "shape": "KGAT…408f(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_2",
+  "len": 37,
+  "shape": "KGAT…d987(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_3",
+  "len": 37,
+  "shape": "KGAT…122c(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_4",
+  "len": 37,
+  "shape": "KGAT…0b35(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_5",
+  "len": 37,
+  "shape": "KGAT…69ac(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_6",
+  "len": 37,
+  "shape": "KGAT…0541(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_7",
+  "len": 37,
+  "shape": "KGAT…e9ab(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_8",
+  "len": 37,
+  "shape": "KGAT…dc7f(37)",
+  "http": 404,
+  "usable": true
+ },
+ {
+  "name": "KAGGLE_KEY_9",
+  "len": 37,
+  "shape": "KGAT…8653(37)",
+  "http": 404,
+  "usable": true
+ }
+]
