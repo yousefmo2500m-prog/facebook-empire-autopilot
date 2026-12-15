@@ -106,16 +106,20 @@ def audit_hf() -> dict:
     out(f"   • فحص حي لعدد {len(sample)} توكن: صالح {valid}/{len(sample)} (حسابات مختلفة: {len(accounts)})")
     # ZeroGPU
     free = 0
+    reach = 0
     probed = 0
     for n in names[:8]:
         probed += 1
         try:
             res = fab.probe_zerogpu(toks[n])
+            if res.get("reachable"):
+                reach += 1
             if res.get("quota_free") is True:
                 free += 1
         except Exception:
             pass
-    out(f"   • حصة ZeroGPU المتاحة الآن: {free}/{probed} حسابات فيها رصيد")
+    out(f"   • حسابات المساحة فيها قابلة للوصول: {reach}/{probed} "
+        f"(فحص الحصة الحقيقي بيحصل عند أول استدعاء فعلي — مش من view_api)")
     try:
         led = fab.QuotaLedger()
         v = fab.quota_verdict(toks, led, sec_per_clip=30.0,
@@ -126,12 +130,32 @@ def audit_hf() -> dict:
     except Exception as e:
         out(f"   ⚠️ تعذّر حساب التقدير: {e}")
         clips = 0
-    # هنفحص الرقم مقابل احتياج دورة كاملة
-    need = 14 * 14  # 14 قناة × 14 مشهد شورت ( conservative )
-    out(f"   • احتياج دورة الشورتس فقط ≈ {need} لقطة — "
-        f"{'كافي ✅' if clips >= need else 'أقل من المطلوب ⚠️ (هيتكمل على أكثر من run)'}")
+    out(f"   • السعة النظرية في السجل (ميزانية {900}ث/توكن): {clips} لقطة")
+    # ── ميزانية الحصة الحقيقية: عرض مقابل طلب ──
+    # المصدر الرسمي: حساب ZeroGPU المجاني = 5 دقايق/يوم = 300 ثانية،
+    # بتصفر بعد 24 ساعة من أول استخدام (مش من منتصف الليل).
+    # والتكلفة الحقيقية لللقطة الواحدة ≈ 120 ثانية (المساحات اللي بنستخدمها
+    # معلّنة @spaces.GPU(duration=120/112)) — مش 30 ثانية زي ما الكود كان يفترض.
+    ratio = (len(accounts) / valid) if valid else 1.0
+    distinct = max(1, int(round(len(toks) * ratio)))
+    supply = distinct * 300.0
+    shorts_clips = 14 * 14
+    longs_clips = int(round(36 * 7 / 3.0))
+    demand_clips = shorts_clips + longs_clips
+    demand = demand_clips * 120.0
+    out(f"   • عدد الحسابات الحقيقية المقدّر (من نسبة التكرار في العيّنة): ~{distinct} من {len(toks)} توكن")
+    out(f"   • العرض اليومي: ~{distinct} حساب × 300 ث/يوم = {int(supply):,} ثانية")
+    out(f"   • الطلب اليومي: شورتس {shorts_clips} لقطة + طويل {longs_clips} لقطة = {demand_clips} لقطة × 120 ث = {int(demand):,} ثانية")
+    if supply >= demand:
+        out(f"   • النتيجة: فائض نظري ×{supply/demand:.1f} — بس الران الواحد بيحرق كل الحسابات دفعة واحدة،")
+        out(f"     والحصة بتصفر بعد 24 ساعة من أول استخدام → ترتيب الطلبات هو اللي بيحدد الناتج الفعلي.")
+    else:
+        out(f"   • النتيجة: عجز نظري ×{demand/supply:.1f} — محتاجين حسابات إضافية أو مساحات بمدد GPU أقصر.")
     return {"tokens": len(toks), "valid_sampled": valid, "sample": len(sample),
-            "zerogpu_free": free, "zerogpu_probed": probed, "clips": clips}
+            "accounts_sampled": len(accounts), "distinct_accounts_est": distinct,
+            "zerogpu_reachable": reach, "zerogpu_probed": probed,
+            "supply_sec_per_day": int(supply), "demand_sec_per_day": int(demand),
+            "demand_clips_per_day": demand_clips, "clips": clips}
 
 
 # ───────────────────────── 3) مولّدي الصور/الفيديو ─────────────────────────
