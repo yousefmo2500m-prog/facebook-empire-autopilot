@@ -16,6 +16,10 @@ on:
         description: 'إنتاج ورندرة فقط بدون نشر (true/false)'
         required: false
         default: 'false'
+      pause_publish:
+        description: 'إيقاف النشر بالكامل (true/false) — true يجمّد النشر ويعمل فحص وتجهيز فقط'
+        required: false
+        default: 'false'
 
 jobs:
   # مهمة التحسين التلقائي المستمر وتعديل المشاهد والتعلم الذاتي (تعمل دائماً في البداية وكل 3 ساعات)
@@ -147,6 +151,13 @@ jobs:
       max-parallel: 2
       matrix:
         pair_num: ${{ (github.event.inputs.channel_id == '' || github.event.inputs.channel_id == 'all') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
+
+    # 🔴 مفتاح النشر الموحّد (قرار صاحب المشروع 15-12-2026: «عايزه يشتغل وينشر علطول لوحده»).
+    # البيئة بتتقرأ قبل فرد MASTER_ENV_BUNDLE، فالWorkflow هو صاحب الكلمة الأخيرة هنا:
+    #   • pause_publish = true  → AUTO_PUBLISH_PAUSED=1 → PUBLISHING_FROZEN → فحص وتجهيز بس
+    #   • أي حاجة تانية (بما فيها الـ cron المجدول) → 0 → نشر عادي
+    env:
+      AUTO_PUBLISH_PAUSED: ${{ github.event.inputs.pause_publish == 'true' && '1' || '0' }}
 
     steps:
       - name: Checkout repository
