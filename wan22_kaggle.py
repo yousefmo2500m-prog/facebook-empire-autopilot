@@ -587,10 +587,10 @@ if __name__ == "__main__":
         slot = slots0[(int(a.slot) - 1) % len(slots0)] if int(a.slot) > 0 else slots0[0]
         work = Path(tempfile.mkdtemp(prefix="wan22_diag_"))
         (work / "diag.ipynb").write_text(build_diag_notebook(), encoding="utf-8")
-        (work / "kernel-metadata.json").write_text(json.dumps(
-            _metadata(slot["username"] or "diag", code_file="diag.ipynb",
-                      title="wan22 diag", slug="wan22-diag"), encoding="utf-8"),
-            encoding="utf-8")
+        (work / "kernel-metadata.json").write_text(
+            json.dumps(_metadata(slot["username"] or "diag", code_file="diag.ipynb",
+                                 title="wan22 diag", slug="wan22-diag"),
+                       ensure_ascii=False), encoding="utf-8")
         api = _api(slot["username"], slot["key"])
         push = api.kernels_push(str(work), acc="GPU")
         ref = str(getattr(push, "ref", None) or getattr(push, "url", None) or "")
