@@ -599,6 +599,16 @@ if __name__ == "__main__":
                 ref = ref[len(prefix):]
         ref = ref.strip("/")
         print("diag kernel:", ref)
+        try:
+            pull = work / "pull"
+            pull.mkdir(parents=True, exist_ok=True)
+            api.kernels_pull(ref, str(pull), metadata=True)
+            mf = pull / "kernel-metadata.json"
+            if mf.exists():
+                print("== SAVED METADATA ==")
+                print(mf.read_text(encoding="utf-8")[:900])
+        except Exception as e:
+            print("pull-metadata failed:", repr(e)[:200])
         t0 = time.time()
         last = ""
         while time.time() - t0 < 900:

@@ -137,5 +137,12 @@ try:
     print("hf-http:", (out.stdout or out.stderr).strip()[:200], flush=True)
 except Exception as e:
     print("hf-http failed:", repr(e)[:160], flush=True)
+try:
+    out = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "six"],
+                         capture_output=True, text=True, timeout=120)
+    print("pip-six rc:", out.returncode, "|", (out.stdout or out.stderr).strip()[:200], flush=True)
+except Exception as e:
+    print("pip-six failed:", repr(e)[:160], flush=True)
+print("env proxy:", {k: v for k, v in os.environ.items() if "proxy" in k.lower()}, flush=True)
 print("== DIAG DONE ==", flush=True)
 '''
