@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": 1797332060.8895447,
+  "updated": 1797332140.577585,
   "pairs": {
     "1": {
       "story_short_ar": {
@@ -5478,15 +5478,15 @@
         },
         "topic_key": "ch1_serdab_alasateer_inf_287_3950"
       },
-      "status": "done",
-      "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "stage": "long_ar",
-      "blocked_at": 1797310912.9435546,
-      "attempts": 1,
+      "status": "blocked_quota",
+      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+      "stage": "short_ar",
+      "blocked_at": 1797332140.5775487,
+      "attempts": 2,
       "stages": {
         "short_ar": {
-          "status": "done",
-          "done_at": 1797311617.6223652
+          "status": "blocked",
+          "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
         },
         "short_en": {
           "status": "done",
@@ -5495,11 +5495,11 @@
         "long_ar": {
           "status": "done",
           "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-          "done_at": 1797329055.916675
+          "done_at": 1797329101.2300138
         },
         "long_en": {
           "status": "done",
-          "done_at": 1797329993.8173234
+          "done_at": 1797330250.3187652
         }
       },
       "published": {
@@ -5546,30 +5546,7 @@
           }
         }
       },
-      "completed_at": 1797329993.8173323
-    },
-    "2": {
-      "status": "blocked_quota",
-      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-      "stage": "short_ar",
-      "blocked_at": 1797332060.8895211,
-      "attempts": 1,
-      "stages": {
-        "short_ar": {
-          "status": "blocked",
-          "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
-        },
-        "short_en": {
-          "status": "pending"
-        },
-        "long_ar": {
-          "status": "pending"
-        },
-        "long_en": {
-          "status": "pending"
-        }
-      },
-      "published": {}
+      "completed_at": 1797330250.3187733
     }
   }
 }

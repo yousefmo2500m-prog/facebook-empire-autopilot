@@ -3,8 +3,10 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797327400,
-      "fixes": [],
+      "ts": 1797330331,
+      "fixes": [
+        "removed_banned_filler"
+      ],
       "hook_before": {
         "total": 49.0,
         "specificity": 25,
@@ -12,7 +14,7 @@
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 10
+        "words": 9
       },
       "hook_after": {
         "total": 49.0,
@@ -21,16 +23,16 @@
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 10
+        "words": 9
       },
-      "proof_density": 0.06,
+      "proof_density": 0.2,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 78,
-        "avg_words": 11.8,
-        "long": 3,
+        "sentences": 18,
+        "avg_words": 7.4,
+        "long": 0,
         "banned": []
       },
       "gates": {
@@ -89,7 +91,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797327162,
+      "ts": 1797327169,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -132,7 +134,7 @@
     },
     "fb_ch6_mythic_vault_en": {
       "channel_id": "fb_ch6_mythic_vault_en",
-      "ts": 1797329070,
+      "ts": 1797329122,
       "fixes": [],
       "hook_before": {
         "total": 36.2,
@@ -141,7 +143,7 @@
         "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 12
+        "words": 9
       },
       "hook_after": {
         "total": 36.2,
@@ -150,16 +152,16 @@
         "curiosity": 0,
         "brevity": 75,
         "address": 0,
-        "words": 12
+        "words": 9
       },
       "proof_density": 0.0,
       "voice_roles": [
         "narrator_en"
       ],
       "lint": {
-        "sentences": 78,
-        "avg_words": 18.2,
-        "long": 13,
+        "sentences": 91,
+        "avg_words": 15.5,
+        "long": 9,
         "banned": []
       },
       "gates": {

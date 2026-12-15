@@ -5542,66 +5542,30 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_287_30075",
-      "title": "الملف السري : إيه السر اللي ورا الخزنة الحمراء؟!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "السر",
-        "اللي",
-        "الخزنه",
-        "الحمراء؟",
-        "جديد",
-        "العوالم"
-      ],
-      "fingerprint": "1323cf5c94a6b29a",
-      "created_at": "2026-12-15T10:21:30Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_289_30198",
-      "title": "الملف السري يفضح سر الفلم المصري المظلم!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_287_30315",
+      "title": "الملف السري يفضح سر الأساطير الضايعة ويقلب موازين البحث!",
       "core_entities": [
         "الملف",
         "السري",
         "يفضح",
-        "الفلم",
-        "المصري",
-        "المظلم",
-        "جديد",
-        "العوالم"
+        "الاساطير",
+        "الضايعه",
+        "ويقلب",
+        "موازين",
+        "البحث"
       ],
-      "fingerprint": "3b2e43042d0d184d",
-      "created_at": "2026-12-15T10:24:04Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_291_30318",
-      "title": "الملف السري بين العوالم: إيه السر الغامض!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "العوالم",
-        "السر",
-        "الغامض",
-        "جديد",
-        "العوالم",
-        "الاكتشاف"
-      ],
-      "fingerprint": "95313c9f51366110",
-      "created_at": "2026-12-15T10:25:52Z"
+      "fingerprint": "e3b9989a06b66aa2",
+      "created_at": "2026-12-15T10:25:31Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 84,
-    "ch2_bayn_alawalim": 35,
+    "ch1_serdab_alasateer": 85,
+    "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 28,
     "ch9_between_worlds_en": 24,
