@@ -1036,3 +1036,51 @@ def render_ab_thumbnail_candidates(
                 pass
 
     return candidates_out
+
+
+# ══════════════════════════ تسجيل تجارب الأغلفة A/B ══════════════════════════
+_AB_REGISTRY = Path(__file__).resolve().parent / "state" / "ab_packaging_registry.json"
+
+
+def register_ab_experiment(channel: Dict[str, Any], video_id: str,
+                           packaging_bundle: Dict[str, Any],
+                           candidates: List[Dict[str, Any]]) -> bool:
+    """يسجّل نتيجة تحكيم الأغلفة في state/ab_packaging_registry.json.
+
+    كان الكود بينادي على الدالة دي من غير ما تكون موجودة → كان بيطلع
+    ImportError وكل تسجيل التجارب كان بيضيع. هنا بقت موجودة فعلاً.
+    """
+    try:
+        _AB_REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+        data = {"experiments": []}
+        if _AB_REGISTRY.exists():
+            try:
+                _prev = json.loads(_AB_REGISTRY.read_text(encoding="utf-8"))
+                if isinstance(_prev, dict) and isinstance(_prev.get("experiments"), list):
+                    data = _prev
+            except Exception:
+                pass
+        winner = ""
+        if candidates:
+            _w = candidates[0] or {}
+            winner = str(_w.get("id") or _w.get("variant") or "A").upper()
+        data["experiments"].append({
+            "timestamp": int(time.time()),
+            "channel_id": str(channel.get("id") or ""),
+            "channel_name": str(channel.get("name") or ""),
+            "channel_slug": str(channel.get("slug") or ""),
+            "youtube_video_id": str(video_id or ""),
+            "active_variant": winner,
+            "rotation_step": len(data["experiments"]) % 3,
+            "winner_title": str((packaging_bundle or {}).get("winner_title") or ""),
+            "thumb_3words": str((packaging_bundle or {}).get("winner_thumb_3words") or ""),
+            "candidates_count": len(candidates or []),
+        })
+        # حد أقصى 2000 تجربة عشان الملف مايكبيرش
+        data["experiments"] = data["experiments"][-2000:]
+        _AB_REGISTRY.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[AB-Lab] تم تسجيل تجربة الغلاف للقناة {channel.get('name')} — الفائز {winner}")
+        return True
+    except Exception as e:
+        print(f"[!] تسجيل تجربة الغلاف فشل: {type(e).__name__}: {e}")
+        return False

@@ -368,6 +368,11 @@ def generate_flux_image(
                     _FLUX_FAIL_STREAK += 1
                     if _FLUX_FAIL_STREAK >= 90:
                         _FLUX_HARD_STOP = True
+                        try:
+                            import quota_guard as _qg_flux
+                            _qg_flux.mark_exhausted("حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace")
+                        except Exception:
+                            pass
                     if _FLUX_FAIL_STREAK in (10, 25, 40):
                         print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
                     if _FLUX_FAIL_STREAK < 40:
@@ -864,6 +869,13 @@ def _ai_motion_retry(prompt: str, img_a: Path, out_mp4: Path, is_vertical: bool,
     ]
     for r in range(max(1, int(rounds))):
         try:
+            import quota_guard as _qg_r
+            if _qg_r.is_exhausted():
+                print(f"[🛡️] الحصة خلصت — إيقاف إعادة المحاولة للمشهد #{call_idx+1}.")
+                return False
+        except Exception:
+            pass
+        try:
             generate_flux_image(prompt, img_a, is_vertical=is_vertical,
                                 call_idx=call_idx * 7 + r + 1, angle_variant="main")
         except Exception as _e:
@@ -900,6 +912,16 @@ def generate_flux_motion_clip(
     """
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    # 🛡️ خروج سريع: لو الحصة خلصت، مفيش داعي نحاول مشهد ورا مشهد بتايم-آوت طويل
+    # (ده اللي كان بياخد 3+ ساعات في تشغيل 14-12-2026).
+    try:
+        import quota_guard as _qg_fast
+        if _qg_fast.is_exhausted():
+            print(f"[🛡️] الحصة خلصت — المشهد #{call_idx+1} مش هنتعب له (الزوج هيتسجّل للإكمال).")
+            return False
+    except Exception:
+        pass
 
     img_a = existing_img if (existing_img and existing_img.exists()) else (out_mp4.parent / f"_kf_{call_idx:02d}.jpg")
     if not img_a.exists() or img_a.stat().st_size < 12000:

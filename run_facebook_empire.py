@@ -975,15 +975,18 @@ def execute_twin_pair_pipeline(
         except Exception as _me:
             print(f"[!] resume mark notice: {_me}")
 
-    def _blocked(stage: str) -> bool:
-        """لو الحصة خلصت → نُسجّل الزوج واقفًا عند المرحلة دي ونرجع True."""
-        if not quota_guard.is_exhausted():
-            return False
+    def _blocked(stage: str, err: str = "") -> bool:
+        """يسجّل الزوج واقفًا عند المرحلة دي عشان يكمل من نفس القصة في التشغيل الجاي.
+
+        🔴 طلب صاحب المشروع: الزوج اللي يقف (خصوصًا بسبب الحصة) مبيتنشرش خالص،
+        بس يكمل من حيث وقف أول ما الحصة تتجدّد — عشان ميكونش الزوج الوحيد
+        اللي مالتشرش له. بنسجّله في كل الفشل مش بس فشل الحصة.
+        """
+        _reason = quota_guard.reason() if quota_guard.is_exhausted() else (f"فشل المرحلة: {err}" if err else "فشل غير محدد")
         try:
             pair_resume.block_pair(
                 pid, stage, ar_short_story, ar_long_story,
-                quota_guard.reason() or "انتهت الحصة",
-                done=_done_list(), published=_published_acc)
+                _reason, done=_done_list(), published=_published_acc)
         except Exception as _be:
             print(f"[!] resume block notice: {_be}")
         return True
@@ -1010,7 +1013,7 @@ def execute_twin_pair_pipeline(
             print(f"[!] Error in Twin Pair #{pid} Shorts (AR re-render) pipeline: {e}")
             import traceback as _tb; _tb.print_exc()
             FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
-            if _blocked("short_ar"):
+            if _blocked("short_ar", f"{type(e).__name__}: {e}"):
                 return results
     else:
         try:
@@ -1025,7 +1028,7 @@ def execute_twin_pair_pipeline(
             print(f"[!] Error in Twin Pair #{pid} Shorts (AR) pipeline: {e}")
             import traceback as _tb; _tb.print_exc()
             FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
-            if _blocked("short_ar"):
+            if _blocked("short_ar", f"{type(e).__name__}: {e}"):
                 return results
 
     if en_ch and not _done("short_en"):
@@ -1053,7 +1056,7 @@ def execute_twin_pair_pipeline(
             print(f"[!] Error in Twin Pair #{pid} Shorts (EN) pipeline: {e}")
             import traceback as _tb; _tb.print_exc()
             FAILURES.append({"pair": pid, "stage": "shorts", "error": f"{type(e).__name__}: {e}"})
-            if _blocked("short_en"):
+            if _blocked("short_en", f"{type(e).__name__}: {e}"):
                 return results
     elif en_ch and _done("short_en"):
         print(f"♻️ [RESUME] الزوج #{pid}: short_en خلصت قبل كده — بنSkipها.")
@@ -1094,7 +1097,7 @@ def execute_twin_pair_pipeline(
                 print(f"[!] Error in Twin Pair #{pid} Long-Form (AR) pipeline: {e}")
                 import traceback as _tb; _tb.print_exc()
                 FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
-                if _blocked("long_ar"):
+                if _blocked("long_ar", f"{type(e).__name__}: {e}"):
                     return results
 
         if en_ch and not _done("long_en"):
@@ -1124,7 +1127,7 @@ def execute_twin_pair_pipeline(
                 print(f"[!] Error in Twin Pair #{pid} Long-Form (EN) pipeline: {e}")
                 import traceback as _tb; _tb.print_exc()
                 FAILURES.append({"pair": pid, "stage": "long", "error": f"{type(e).__name__}: {e}"})
-                if _blocked("long_en"):
+                if _blocked("long_en", f"{type(e).__name__}: {e}"):
                     return results
         elif en_ch and _done("long_en"):
             print(f"♻️ [RESUME] الزوج #{pid}: long_en خلص قبل كده — بنSkipه.")
