@@ -70,7 +70,24 @@ import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
 MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "4"))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "4"))
+
+
+def _hf_pool_size() -> int:
+    """عدد توكنات HuggingFace المتاحة — عشان سقف الفشل يكون نسبي مش ثابت."""
+    try:
+        import hf_fabric as _hf
+        return len(_hf.load_tokens())
+    except Exception:
+        return 0
+
+
+# 🔴 سقف الفشل كان 4 ثابت — يعني أول 4 رفض حصة (من 200 توكن!) بيميت الدورة كلها.
+# هنا السقف = ربع حجم المجمع (200 توكن ≈ 50 فشل)، وأقل حاجة 8.
+# لو منت مصدّق إن السقف لازم يفضل صغير، اتحكم بـ EQ_MAX_I2V_FAILURES.
+_HF_POOL = _hf_pool_size()
+DEFAULT_MAX_FAILURES = 4 if _HF_POOL <= 8 else max(8, _HF_POOL // 4)
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", str(DEFAULT_MAX_FAILURES)))
+print(f"[QUOTA-GUARD] مجمع HF = {_HF_POOL} توكن → سقف فشل I2V لهذه الدورة = {MAX_FAILURES_PER_RUN}")
 
 # 🔴 سقف زمني إجمالي لمحركات ZeroGPU على مدار الدورة كلها.
 # تشخيص 14-12-2026: موجات «112ث مطلوبة مقابل 42ث متبقية» كانت بتعيد المحاولة
