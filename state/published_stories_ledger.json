@@ -5742,173 +5742,227 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_298_71821",
-      "title": "اكتشاف إن الرقم إحداثيات لمخزن سري في الصحراء الغربية؟",
+      "topic_key": "ch1_serdab_alasateer_inf_298_72562",
+      "title": "اللي حير الباحثين: اكتشاف مفقود رقم في سِـرداب الأسـاطـيـر",
       "core_entities": [
+        "اللي",
+        "الباحثين",
         "اكتشاف",
-        "الرقم",
-        "احداثيات",
-        "لمخزن",
-        "الصحراء",
-        "الغربيه؟",
+        "مفقود",
+        "سرداب",
+        "الاساطير",
         "جديد",
         "سرداب"
       ],
-      "fingerprint": "99f37823349bd781",
-      "created_at": "2026-12-15T21:57:15Z"
+      "fingerprint": "392008226f1e015c",
+      "created_at": "2026-12-15T22:09:34Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_299_72180",
-      "title": "خاتم صليبي في المكسيك كشف سرقة أكبر كنز تاريخي!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_300_72618",
+      "title": "المفتاح المعدني بدأ ينور ويفتح قفل مستحيل؟",
       "core_entities": [
-        "خاتم",
-        "صليبي",
-        "المكسيك",
-        "سرقه",
-        "اكبر",
-        "تاريخي",
+        "المفتاح",
+        "المعدني",
+        "ينور",
+        "ويفتح",
+        "مستحيل؟",
         "جديد",
-        "الدليل"
+        "سرداب",
+        "الاساطير"
       ],
-      "fingerprint": "7d6234e03abc1593",
-      "created_at": "2026-12-15T22:03:13Z"
+      "fingerprint": "be065f46a0d7b24f",
+      "created_at": "2026-12-15T22:10:28Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_301_72237",
-      "title": "لغز اختفاء بعثة مفقودة في جبال الأنديز عام ١٨٤٢",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_302_72667",
+      "title": "يا سلام! اكتشفنا المفتاح اللي كان مسكر لسنوات!",
       "core_entities": [
-        "اختفاء",
-        "بعثه",
-        "مفقوده",
-        "جبال",
-        "الانديز",
-        "١٨٤٢",
+        "سلام",
+        "اكتشفنا",
+        "المفتاح",
+        "اللي",
+        "مسكر",
+        "لسنوات",
         "جديد",
-        "الدليل"
+        "سرداب"
       ],
-      "fingerprint": "7f0efa59f92cd884",
-      "created_at": "2026-12-15T22:04:06Z"
+      "fingerprint": "65a11cc7b9846cd5",
+      "created_at": "2026-12-15T22:11:17Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_304_72715",
+      "title": "السر المظلم للملف : خزانة حديدية وشرائط حمراء تخطف الأنفاس!",
+      "core_entities": [
+        "السر",
+        "المظلم",
+        "للملف",
+        "خزانه",
+        "حديديه",
+        "وشرائط",
+        "حمراء",
+        "تخطف"
+      ],
+      "fingerprint": "e9b407a52d3676ee",
+      "created_at": "2026-12-15T22:12:09Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_303_72295",
-      "title": "المحقق يكتشف مفتاح الذهب المفقود رقم",
+      "topic_key": "ch7_aldalil_alakhir_inf_302_73070",
+      "title": "المحقق يلاقي شريط سري في الخزنة.. سرّنا المفقود دلوقتي!",
       "core_entities": [
         "المحقق",
-        "يكتشف",
-        "مفتاح",
-        "الذهب",
+        "يلاقي",
+        "شريط",
+        "الخزنه",
+        "سرنا",
         "المفقود",
+        "دلوقتي",
+        "جديد"
+      ],
+      "fingerprint": "9cb8491fe986545d",
+      "created_at": "2026-12-15T22:18:01Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_304_73122",
+      "title": "الملف السري : المفتاح اللي كشف سر الخزنة الضايعة!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "المفتاح",
+        "اللي",
+        "الخزنه",
+        "الضايعه",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "d504037a8441eab2",
+      "created_at": "2026-12-15T22:18:53Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_306_73161",
+      "title": "الملف السري.. إيه اللي مخفي جوه الخزنة؟!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "اللي",
+        "مخفي",
+        "الخزنه؟",
         "جديد",
         "الدليل",
         "الاخير"
       ],
-      "fingerprint": "27bd9a9b6d4be133",
-      "created_at": "2026-12-15T22:05:13Z"
+      "fingerprint": "0ea8bcd8314b1e6f",
+      "created_at": "2026-12-15T22:19:38Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_305_72356",
-      "title": "مفتاح الجيب المفقود هيفاجئك في الدليل السري!",
+      "topic_key": "ch7_aldalil_alakhir_inf_308_73214",
+      "title": "المفتاح الضايع في الخزنة: أسرار الشرائط الحمراء والختام السري!",
       "core_entities": [
-        "مفتاح",
-        "الجيب",
-        "المفقود",
-        "هيفاجئك",
-        "الدليل",
-        "السري",
-        "جديد",
-        "الدليل"
+        "المفتاح",
+        "الضايع",
+        "الخزنه",
+        "اسرار",
+        "الشرائط",
+        "الحمراء",
+        "والختام",
+        "السري"
       ],
-      "fingerprint": "b09d25db97d2c52b",
-      "created_at": "2026-12-15T22:06:12Z"
+      "fingerprint": "9df6f37c79b49869",
+      "created_at": "2026-12-15T22:20:26Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_303_72534",
-      "title": "يا جماعة! خزانة تكشف سر حضارة مفقودة!",
-      "core_entities": [
-        "جماعه",
-        "خزانه",
-        "تكشف",
-        "حضاره",
-        "مفقوده",
-        "جديد",
-        "ذاكره",
-        "الارض"
-      ],
-      "fingerprint": "f11ec38a3ce3d0bd",
-      "created_at": "2026-12-15T22:09:04Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_305_72589",
-      "title": "العثور على مفتاح نحاسي جوه خزانة مهجورة ببعثة؟",
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_306_73437",
+      "title": "العثور على الخزنة رقم فارغة تماماً؟",
       "core_entities": [
         "العثور",
-        "مفتاح",
-        "نحاسي",
-        "خزانه",
-        "مهجوره",
-        "ببعثه؟",
-        "جديد",
-        "ذاكره"
-      ],
-      "fingerprint": "f807efeb7475571a",
-      "created_at": "2026-12-15T22:10:01Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_307_72648",
-      "title": "اختفاء بعثة كاملة في جبال الأنديز.. فين راحوا؟",
-      "core_entities": [
-        "اختفاء",
-        "بعثه",
-        "كامله",
-        "جبال",
-        "الانديز",
-        "راحوا؟",
-        "جديد",
-        "ذاكره"
-      ],
-      "fingerprint": "0bdea9f4b1042b92",
-      "created_at": "2026-12-15T22:10:56Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_309_72697",
-      "title": "المحقق يفتح الخزنة ويلاقي سر المفقود!",
-      "core_entities": [
-        "المحقق",
-        "يفتح",
         "الخزنه",
-        "ويلاقي",
-        "المفقود",
+        "فارغه",
+        "تماما؟",
         "جديد",
-        "ذاكره",
-        "الارض"
+        "ملفات",
+        "سريه",
+        "الاكتشاف"
       ],
-      "fingerprint": "86431bd6e2a0efa1",
-      "created_at": "2026-12-15T22:11:49Z"
+      "fingerprint": "18f28f54d9d7cbcd",
+      "created_at": "2026-12-15T22:24:07Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_308_73484",
+      "title": "إيه السر اللي لقاه المحقق في الخزنة؟ رقم يخلينا نقف! (58 حرف)",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "لقاه",
+        "المحقق",
+        "الخزنه؟",
+        "يخلينا",
+        "جديد",
+        "ملفات"
+      ],
+      "fingerprint": "1e04f02b007952c7",
+      "created_at": "2026-12-15T22:24:57Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_310_73532",
+      "title": "كاشف سر : المفتاح الأحمر اللي غير التاريخ!",
+      "core_entities": [
+        "كاشف",
+        "المفتاح",
+        "الاحمر",
+        "اللي",
+        "التاريخ",
+        "جديد",
+        "ملفات",
+        "سريه"
+      ],
+      "fingerprint": "91a36b6f8188c02b",
+      "created_at": "2026-12-15T22:25:45Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_312_73578",
+      "title": "العثور على صندوق معدني مدفون في رمال متحركة؟",
+      "core_entities": [
+        "العثور",
+        "صندوق",
+        "معدني",
+        "مدفون",
+        "رمال",
+        "متحركه؟",
+        "جديد",
+        "ملفات"
+      ],
+      "fingerprint": "0d116cd029d00fbe",
+      "created_at": "2026-12-15T22:26:29Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 36,
-    "ch3_zakirat_alard": 40,
-    "ch1_serdab_alasateer": 89,
+    "ch3_zakirat_alard": 36,
+    "ch1_serdab_alasateer": 92,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 35,
+    "ch4_malafat_serriya": 39,
     "ch5_shifrat_alkawn": 30,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 28,
