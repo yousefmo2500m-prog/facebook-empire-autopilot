@@ -34,6 +34,8 @@ CELLS_PATH = REPO / "kaggle" / "wan22_cells.py"
 DEFAULT_MODEL_ID = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 KERNEL_SLUG = "wan22-i2v-5b"
 ENABLED_ENV = "EQ_WAN22_ENABLED"
+# أخف نداء على www.kaggle.com بيتفرّق بين «توكن مفيد» و«توكن مرفوض»
+PROBE_URL = "https://www.kaggle.com/api/v1/kernels/status/wan22-i2v-5b"
 # سقف زمني افتراضي لكل مقطع (تحميل الموديل ~5-8 دقايق + التوليد)
 DEFAULT_BUDGET_SEC = 900.0
 
@@ -94,7 +96,7 @@ def load_slots() -> List[Dict[str, str]]:
     return slots
 
 
-def probe_bearer_keys(timeout: int = 25) -> List[Dict[str, Any]]:
+def probe_bearer_keys(timeout: int = 25, url: str = PROBE_URL) -> List[Dict[str, Any]]:
     """فحص حي: مفاتيح KAGGLE_KEY_n (شكل KGAT…) كتوكن Bearer على www.kaggle.com.
 
     بتستخدم /api/v1/kernels/status/{slug} — أخف نداء بيسحب 401 لو التوكن مش مفيد.
@@ -109,14 +111,73 @@ def probe_bearer_keys(timeout: int = 25) -> List[Dict[str, Any]]:
             continue
         try:
             r = requests.get(
-                "https://www.kaggle.com/api/v1/kernels/status/wan22-i2v-5b",
-                headers={"Authorization": f"Bearer {tok}"}, timeout=timeout)
+                url, headers={"Authorization": f"Bearer {tok}"}, timeout=timeout)
             out.append({"name": k, "len": len(tok), "shape": _mask(tok),
                         "http": r.status_code, "usable": r.status_code != 401})
         except Exception as e:
             out.append({"name": k, "len": len(tok), "shape": _mask(tok),
                         "http": None, "usable": False,
                         "error": f"{type(e).__name__}: {str(e)[:120]}"})
+    return out
+
+
+def discover_accounts(timeout: int = 25) -> Dict[str, Any]:
+    """يحاول يلاقي اسم مستخدم صحيح لكل مفتاح من KAGGLE_KEY_n.
+
+    المشكلة: المفاتيح (شكل KGAT…) موجودة بس من غير أسماء مستخدمين، و Kaggle
+    بيسمح بتشغيل نوتبوك باسم المستخدم بس. هنا بنجرّب شوية نداءات خفيفة
+    ممكن ترجع اسم الحساب، ومع كل اسم نعمل فحص «حي» باستخدام kaggle package
+    (ملاحظة: لو المفتاح رجع 401 يبقى مش Kaggle أصلاً ونوقف).
+    """
+    import requests
+    keys = []
+    for k in sorted(os.environ):
+        if re.fullmatch(r"KAGGLE_KEY(?:_\d+)?", k):
+            v = str(os.environ.get(k, ""))
+            if v:
+                keys.append((k, v))
+    out: Dict[str, Any] = {"keys": len(keys), "candidates": [], "verified": [],
+                           "conclusion": ""}
+    for name, tok in keys:
+        rec: Dict[str, Any] = {"name": name, "shape": _mask(tok), "user": None,
+                              "http": None, "note": ""}
+        user = None
+        # 1) من متغيّر بيئة ممكن يكون اتخزّن جنب المفتاح
+        for cand in (f"KAGGLE_USERNAME_{name.split('_')[-1]}" if name[-1].isdigit() else "KAGGLE_USERNAME",
+                     "KAGGLE_USERNAME", "KAGGLE_USER"):
+            v = str(os.environ.get(cand, "")).strip()
+            if v:
+                user = v
+                rec["user_source"] = cand
+                break
+        # 2) تجربة نداء بروفايل — لو رجع اسم ناخده
+        try:
+            r = requests.get("https://www.kaggle.com/api/v1/user/info",
+                             headers={"Authorization": f"Bearer {tok}"}, timeout=timeout)
+            rec["http"] = r.status_code
+            if r.status_code == 200:
+                try:
+                    j = r.json()
+                    user = user or (j.get("username") or j.get("userName") or "").strip() or None
+                except Exception:
+                    pass
+        except Exception as e:
+            rec["note"] = f"{type(e).__name__}: {str(e)[:90]}"
+        rec["user"] = user
+        out["candidates"].append(rec)
+        # 3) فحص حي بالمفتاح + الاسم اللي لاقيناه
+        if user:
+            try:
+                api = _api(user, tok)
+                api.kernels_list(user=user, page_size=1)
+                out["verified"].append({"name": name, "user": user})
+            except Exception as e:
+                rec["live"] = f"{type(e).__name__}: {str(e)[:120]}"
+    usable = [v for v in out["verified"]]
+    out["conclusion"] = (
+        f"{len(usable)}/{len(keys)} مفتاح اتأكد إنه شغال على Kaggle"
+        if usable else
+        "مفيش مفتاح بيتأكد إنه Kaggle — شكل KGAT غالبًا من مزوّد تاني")
     return out
 
 
@@ -366,6 +427,8 @@ def generate_wan22_clip(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--discover", action="store_true",
+                    help="اكتشاف أسماء حسابات Kaggle من المفاتيح + فحص حي")
     ap.add_argument("--probe-keys", action="store_true",
                     help="تجربة مفاتيح KAGGLE_KEY_n كتوكن Bearer على www.kaggle.com")
     ap.add_argument("--verify", action="store_true", help="فحص الحسابات بس")
@@ -377,6 +440,10 @@ if __name__ == "__main__":
     ap.add_argument("--slot", type=int, default=0)
     ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
     a = ap.parse_args()
+
+    if a.discover:
+        print(json.dumps(discover_accounts(), ensure_ascii=False, indent=1))
+        sys.exit(0)
 
     if a.probe_keys:
         print(json.dumps(probe_bearer_keys(), ensure_ascii=False, indent=1))

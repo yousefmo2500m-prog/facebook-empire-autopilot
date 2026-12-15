@@ -63,6 +63,15 @@ jobs:
           python -u wan22_kaggle.py --verify | tee state/wan22_verify.txt
           echo "== تم =="
 
+      - name: 🧭 اكتشاف الحسابات (يكتب أسماء مستخدمين مرشّحة)
+        if: inputs.mode == 'run'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          set -o pipefail
+          python -u wan22_kaggle.py --discover 2>&1 | tee state/wan22_discover.txt
+          echo "== الاكتشاف خلص =="
+
       - name: 🎬 توليد مقطع Wan 2.2 حقيقي على Kaggle
         if: inputs.mode == 'run'
         env:
@@ -96,7 +105,8 @@ jobs:
           mkdir -p state/wan22_probe
           cp state/wan22_verify.txt state/wan22_probe/verify.txt 2>/dev/null || true
           cp state/wan22_keys.txt state/wan22_probe/keys.txt 2>/dev/null || true
-          git add state/wan22_probe state/wan22_verify.txt state/wan22_keys.txt || true
+          cp state/wan22_discover.txt state/wan22_probe/discover.txt 2>/dev/null || true
+          git add state/wan22_probe state/wan22_verify.txt state/wan22_keys.txt state/wan22_discover.txt || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: Wan2.2 Kaggle probe report"
             for i in 1 2 3; do
