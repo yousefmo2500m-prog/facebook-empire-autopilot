@@ -5542,76 +5542,40 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_287_34345",
-      "title": "الملف السري يفضح سرّ حضارة ضايعة في ذاكِرة الأرض!",
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_287_35251",
+      "title": "الملف السري ده يفتح باب غامض مع دليل مش ممكن يتصدق!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفتح",
+        "غامض",
+        "دليل",
+        "ممكن",
+        "يتصدق",
+        "جديد"
+      ],
+      "fingerprint": "0492f1f2d98d4a5c",
+      "created_at": "2026-12-15T11:47:45Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_289_35333",
+      "title": "الملف السري يفضّح سر الكون المفقود ويقلب دماغ الباحثين!",
       "core_entities": [
         "الملف",
         "السري",
         "يفضح",
-        "حضاره",
-        "ضايعه",
-        "ذاكره",
-        "الارض",
-        "جديد"
+        "الكون",
+        "المفقود",
+        "ويقلب",
+        "دماغ",
+        "الباحثين"
       ],
-      "fingerprint": "4a6503d039ca79e5",
-      "created_at": "2026-12-15T11:32:42Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_289_34447",
-      "title": "الملف السري اللي هيفجر دماغك! خزنة حمراء وخرائط ضوئية",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "اللي",
-        "هيفجر",
-        "دماغك",
-        "خزنه",
-        "حمراء",
-        "وخرائط"
-      ],
-      "fingerprint": "a5a0a3831b0a0d30",
-      "created_at": "2026-12-15T11:34:30Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_291_34547",
-      "title": "الملف السري بيقلب موازين رحلة الماضي والحضارات!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "بيقلب",
-        "موازين",
-        "رحله",
-        "الماضي",
-        "والحضارات",
-        "جديد"
-      ],
-      "fingerprint": "edeb20e3a5fd11bb",
-      "created_at": "2026-12-15T11:36:03Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_293_34620",
-      "title": "الملف السري ده هيفك لغز في رحلة الماضي والحضارات!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "هيفك",
-        "رحله",
-        "الماضي",
-        "والحضارات",
-        "جديد",
-        "ذاكره"
-      ],
-      "fingerprint": "923db400e374d348",
-      "created_at": "2026-12-15T11:37:13Z"
+      "fingerprint": "4231ce89fece9bf6",
+      "created_at": "2026-12-15T11:49:08Z"
     }
   ],
   "per_channel_counts": {
@@ -5620,8 +5584,8 @@
     "ch3_zakirat_alard": 40,
     "ch1_serdab_alasateer": 84,
     "ch2_bayn_alawalim": 32,
-    "ch4_malafat_serriya": 39,
-    "ch5_shifrat_alkawn": 28,
+    "ch4_malafat_serriya": 35,
+    "ch5_shifrat_alkawn": 30,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 28,
     "ch11_classified_files_en": 8,

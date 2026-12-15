@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": 1797334729.5092998,
+  "updated": 1797335426.663186,
   "pairs": {
     "1": {
       "story_short_ar": {
@@ -962,170 +962,158 @@
             "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm movie shot of a dusty vintage cassette tape with a red wax seal on a wooden table, the tape mechanism clicking and starting to spin slowly, revealing a mysterious symbol under the wax, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 19.35,
+            "audio_duration": 20.87,
             "start_sec": 0.0,
-            "end_sec": 19.35,
+            "end_sec": 20.87,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.4
+                0.42
               ],
               [
-                0.4,
+                0.42,
                 0.88
               ],
               [
                 0.88,
-                1.22
+                1.24
               ],
               [
-                1.22,
-                1.64
+                1.24,
+                1.68
               ],
               [
-                1.64,
-                2.1
+                1.68,
+                2.16
               ],
               [
-                2.1,
-                2.3
+                2.16,
+                2.36
               ],
               [
-                2.3,
-                2.48
-              ],
-              [
-                2.48,
+                2.36,
                 2.58
               ],
               [
                 2.58,
-                3.13
+                2.7
               ],
               [
-                3.13,
-                3.7
+                2.7,
+                3.4
               ],
               [
-                3.7,
+                3.4,
                 4.08
               ],
               [
                 4.08,
-                4.55
+                4.46
               ],
               [
-                4.55,
-                5.14
+                4.46,
+                5.08
               ],
               [
-                5.14,
-                5.58
+                5.08,
+                5.72
               ],
               [
-                5.58,
-                5.9
+                5.72,
+                6.1
               ],
               [
-                5.9,
-                6.4
+                6.1,
+                6.36
               ],
               [
-                6.4,
-                6.82
+                6.36,
+                6.88
               ],
               [
-                6.82,
-                7.16
+                6.88,
+                7.45
               ],
               [
-                7.16,
-                7.5
+                7.45,
+                7.78
               ],
               [
-                7.5,
-                7.96
+                7.78,
+                8.16
               ],
               [
-                7.96,
-                8.32
+                8.16,
+                8.61
               ],
               [
-                8.32,
-                8.6
+                8.61,
+                8.98
               ],
               [
-                8.6,
-                8.94
+                8.98,
+                9.32
               ],
               [
-                8.94,
-                9.08
+                9.32,
+                9.72
               ],
               [
-                9.08,
-                9.22
+                9.72,
+                9.8
               ],
               [
-                9.22,
-                9.5
-              ],
-              [
-                9.5,
+                9.8,
                 9.96
               ],
               [
                 9.96,
-                10.5
+                10.24
               ],
               [
-                10.5,
-                11.08
+                10.24,
+                10.71
               ],
               [
-                11.08,
-                11.26
+                10.71,
+                11.34
               ],
               [
-                11.26,
-                11.62
+                11.34,
+                11.9
               ],
               [
-                11.62,
-                11.99
+                11.9,
+                12.12
               ],
               [
-                11.99,
-                12.74
+                12.12,
+                12.5
               ],
               [
-                12.74,
-                13.3
+                12.5,
+                12.91
               ],
               [
-                13.3,
-                13.46
+                12.91,
+                13.82
               ],
               [
-                13.46,
-                13.68
+                13.82,
+                14.36
               ],
               [
-                13.68,
-                14.28
+                14.36,
+                14.54
               ],
               [
-                14.28,
-                14.78
+                14.54,
+                14.96
               ],
               [
-                14.78,
-                15.16
-              ],
-              [
-                15.16,
+                14.96,
                 15.52
               ],
               [
@@ -1134,35 +1122,47 @@
               ],
               [
                 16.02,
-                16.52
+                16.42
               ],
               [
-                16.52,
-                16.79
+                16.42,
+                16.82
               ],
               [
-                16.79,
-                17.18
+                16.82,
+                17.3
               ],
               [
-                17.18,
-                17.6
+                17.3,
+                17.72
               ],
               [
-                17.6,
-                17.9
+                17.72,
+                18.09
               ],
               [
-                17.9,
-                18.34
+                18.09,
+                18.6
               ],
               [
-                18.34,
-                18.52
+                18.6,
+                19.02
               ],
               [
-                18.52,
-                19.35
+                19.02,
+                19.34
+              ],
+              [
+                19.34,
+                19.8
+              ],
+              [
+                19.8,
+                20.04
+              ],
+              [
+                20.04,
+                20.87
               ]
             ]
           },
@@ -1176,115 +1176,115 @@
             "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm macro tracking shot of internal cassette gears spinning unnaturally, dust particles swirling in a specific pattern, a blue electric spark jumping between the metal teeth, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 12.41,
-            "start_sec": 19.35,
-            "end_sec": 31.76,
+            "audio_duration": 12.19,
+            "start_sec": 20.87,
+            "end_sec": 33.06,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.41
+                0.39
               ],
               [
-                0.41,
-                0.95
+                0.39,
+                0.93
               ],
               [
-                0.95,
-                1.25
+                0.93,
+                1.21
               ],
               [
-                1.25,
-                1.76
+                1.21,
+                1.74
               ],
               [
-                1.76,
-                2.35
+                1.74,
+                2.29
               ],
               [
-                2.35,
-                2.83
+                2.29,
+                2.77
               ],
               [
-                2.83,
-                3.29
+                2.77,
+                3.23
               ],
               [
-                3.29,
-                3.67
+                3.23,
+                3.68
               ],
               [
-                3.67,
-                4.31
+                3.68,
+                4.27
               ],
               [
-                4.31,
-                4.63
+                4.27,
+                4.59
               ],
               [
-                4.63,
-                4.97
+                4.59,
+                5.1
               ],
               [
-                4.97,
+                5.1,
                 5.67
               ],
               [
                 5.67,
-                5.91
+                5.87
               ],
               [
-                5.91,
-                6.29
+                5.87,
+                6.23
               ],
               [
-                6.29,
-                6.71
+                6.23,
+                6.64
               ],
               [
-                6.71,
-                6.99
+                6.64,
+                6.91
               ],
               [
-                6.99,
-                7.21
+                6.91,
+                7.17
               ],
               [
-                7.21,
-                7.75
+                7.17,
+                7.71
               ],
               [
-                7.75,
-                8.1
+                7.71,
+                8.04
               ],
               [
-                8.1,
-                8.49
+                8.04,
+                8.47
               ],
               [
-                8.49,
-                8.77
+                8.47,
+                8.75
               ],
               [
-                8.77,
-                9.21
+                8.75,
+                9.19
               ],
               [
-                9.21,
-                9.93
+                9.19,
+                9.83
               ],
               [
-                9.93,
-                10.35
+                9.83,
+                10.27
               ],
               [
-                10.35,
-                11.14
+                10.27,
+                10.88
               ],
               [
-                11.14,
-                12.41
+                10.88,
+                12.19
               ]
             ]
           },
@@ -1298,119 +1298,119 @@
             "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm wide shot of a room suddenly filled with intense red ambient light, heat waves distorting the air above the cassette player, the blue spark expanding into a red aura, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 13.94,
-            "start_sec": 31.76,
-            "end_sec": 45.7,
+            "audio_duration": 13.55,
+            "start_sec": 33.06,
+            "end_sec": 46.61,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.56
+                0.54
               ],
               [
-                0.56,
-                0.84
+                0.54,
+                0.88
               ],
               [
-                0.84,
-                1.36
+                0.88,
+                1.4
               ],
               [
-                1.36,
-                1.82
+                1.4,
+                1.9
               ],
               [
-                1.82,
-                2.47
+                1.9,
+                2.52
               ],
               [
-                2.47,
-                3.42
+                2.52,
+                3.3
               ],
               [
-                3.42,
-                3.76
+                3.3,
+                3.66
               ],
               [
-                3.76,
-                4.1
+                3.66,
+                4.02
               ],
               [
-                4.1,
-                4.58
+                4.02,
+                4.26
               ],
               [
-                4.58,
-                5.34
+                4.26,
+                5.28
               ],
               [
-                5.34,
-                5.78
+                5.28,
+                5.72
               ],
               [
-                5.78,
-                6.28
+                5.72,
+                6.22
               ],
               [
-                6.28,
-                6.9
+                6.22,
+                6.8
               ],
               [
-                6.9,
-                7.64
+                6.8,
+                7.5
               ],
               [
-                7.64,
-                8.1
+                7.5,
+                7.98
               ],
               [
-                8.1,
-                8.48
+                7.98,
+                8.38
               ],
               [
-                8.48,
-                8.68
+                8.38,
+                8.58
               ],
               [
-                8.68,
-                9.05
+                8.58,
+                8.94
               ],
               [
-                9.05,
-                9.7
+                8.94,
+                9.4
               ],
               [
-                9.7,
-                10.18
+                9.4,
+                9.88
               ],
               [
-                10.18,
-                10.72
+                9.88,
+                10.44
               ],
               [
-                10.72,
-                11.02
+                10.44,
+                10.74
               ],
               [
-                11.02,
-                11.52
+                10.74,
+                11.2
               ],
               [
-                11.52,
-                11.8
+                11.2,
+                11.7
               ],
               [
-                11.8,
-                12.74
+                11.7,
+                12.32
               ],
               [
-                12.74,
-                13.04
+                12.32,
+                12.62
               ],
               [
-                13.04,
-                13.94
+                12.62,
+                13.55
               ]
             ]
           },
@@ -1424,131 +1424,131 @@
             "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm panning shot of a wall where red shadows transform into a glowing golden map, lines connecting points from Cairo to Asia, the final point pulsing with bright white light, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 13.84,
-            "start_sec": 45.7,
-            "end_sec": 59.54,
+            "audio_duration": 14.04,
+            "start_sec": 46.61,
+            "end_sec": 60.65,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.16
+                0.19
               ],
               [
-                0.16,
-                0.48
+                0.19,
+                0.49
               ],
               [
-                0.48,
-                1.13
+                0.49,
+                1.08
               ],
               [
-                1.13,
-                1.9
+                1.08,
+                1.71
               ],
               [
-                1.9,
-                2.24
+                1.71,
+                2.27
               ],
               [
-                2.24,
-                2.86
+                2.27,
+                2.89
               ],
               [
-                2.86,
-                3.05
+                2.89,
+                3.13
               ],
               [
-                3.05,
-                3.84
+                3.13,
+                3.97
               ],
               [
-                3.84,
-                4.32
+                3.97,
+                4.51
               ],
               [
-                4.32,
-                4.96
+                4.51,
+                5.15
               ],
               [
-                4.96,
-                5.36
+                5.15,
+                5.57
               ],
               [
-                5.36,
-                6.05
+                5.57,
+                6.22
               ],
               [
-                6.05,
-                6.74
+                6.22,
+                6.93
               ],
               [
-                6.74,
-                6.86
+                6.93,
+                7.09
               ],
               [
-                6.86,
-                7.02
+                7.09,
+                7.25
               ],
               [
-                7.02,
-                7.44
+                7.25,
+                7.69
               ],
               [
-                7.44,
-                7.99
+                7.69,
+                8.33
               ],
               [
-                7.99,
-                8.26
+                8.33,
+                8.67
               ],
               [
-                8.26,
-                8.78
+                8.67,
+                9.21
               ],
               [
-                8.78,
-                9.04
+                9.21,
+                9.49
               ],
               [
-                9.04,
-                9.36
+                9.49,
+                9.83
               ],
               [
-                9.36,
-                9.84
+                9.83,
+                10.27
               ],
               [
-                9.84,
-                10.24
+                10.27,
+                10.71
               ],
               [
-                10.24,
-                10.66
+                10.71,
+                11.15
               ],
               [
-                10.66,
-                10.94
+                11.15,
+                11.41
               ],
               [
-                10.94,
-                11.64
+                11.41,
+                11.95
               ],
               [
-                11.64,
-                12.28
+                11.95,
+                12.53
               ],
               [
-                12.28,
-                12.46
+                12.53,
+                12.69
               ],
               [
-                12.46,
-                12.84
+                12.69,
+                13.03
               ],
               [
-                12.84,
-                13.84
+                13.03,
+                14.04
               ]
             ]
           },
@@ -1562,179 +1562,179 @@
             "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm low-angle shot of wooden floorboards cracking open, dust falling in shafts, blue light emanating from the cracks, the camera shaking with the rhythm of the earthquake, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "like_subscribe",
-            "audio_duration": 18.48,
-            "start_sec": 59.54,
-            "end_sec": 78.02,
+            "audio_duration": 19.87,
+            "start_sec": 60.65,
+            "end_sec": 80.52,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.32
+                0.35
               ],
               [
-                0.32,
-                0.8
+                0.35,
+                0.81
               ],
               [
-                0.8,
-                1.24
+                0.81,
+                1.21
               ],
               [
-                1.24,
-                1.52
+                1.21,
+                1.53
               ],
               [
-                1.52,
-                1.89
+                1.53,
+                2.1
               ],
               [
-                1.89,
-                2.5
+                2.1,
+                2.69
               ],
               [
-                2.5,
-                2.76
+                2.69,
+                2.93
               ],
               [
-                2.76,
-                3.12
+                2.93,
+                3.29
               ],
               [
-                3.12,
-                3.53
+                3.29,
+                3.64
               ],
               [
-                3.53,
-                3.9
+                3.64,
+                4.17
               ],
               [
-                3.9,
-                4.34
+                4.17,
+                4.59
               ],
               [
-                4.34,
-                4.93
+                4.59,
+                5.2
               ],
               [
-                4.93,
-                5.36
+                5.2,
+                5.75
               ],
               [
-                5.36,
-                5.76
+                5.75,
+                6.13
               ],
               [
-                5.76,
-                6.3
+                6.13,
+                6.65
               ],
               [
-                6.3,
-                6.78
+                6.65,
+                7.15
               ],
               [
-                6.78,
-                7.08
+                7.15,
+                7.37
               ],
               [
-                7.08,
-                7.77
+                7.37,
+                8.17
               ],
               [
-                7.77,
-                8.44
+                8.17,
+                8.89
               ],
               [
-                8.44,
-                8.72
+                8.89,
+                9.19
               ],
               [
-                8.72,
-                8.88
+                9.19,
+                9.35
               ],
               [
-                8.88,
-                9.32
+                9.35,
+                9.77
               ],
               [
-                9.32,
-                9.46
+                9.77,
+                9.95
               ],
               [
-                9.46,
-                9.72
+                9.95,
+                10.21
               ],
               [
-                9.72,
-                10.24
+                10.21,
+                10.71
               ],
               [
-                10.24,
-                10.77
+                10.71,
+                11.2
               ],
               [
-                10.77,
-                11.08
+                11.2,
+                11.77
               ],
               [
-                11.08,
-                11.54
+                11.77,
+                12.25
               ],
               [
-                11.54,
-                11.8
+                12.25,
+                12.54
               ],
               [
-                11.8,
-                12.76
+                12.54,
+                13.65
               ],
               [
-                12.76,
-                13.32
+                13.65,
+                14.19
               ],
               [
-                13.32,
-                13.7
+                14.19,
+                14.59
               ],
               [
-                13.7,
-                14.24
-              ],
-              [
-                14.24,
-                14.44
-              ],
-              [
-                14.44,
+                14.59,
                 15.11
               ],
               [
                 15.11,
-                15.46
+                15.33
               ],
               [
-                15.46,
-                15.9
+                15.33,
+                16.07
               ],
               [
-                15.9,
-                16.36
+                16.07,
+                16.57
               ],
               [
-                16.36,
-                16.64
+                16.57,
+                17.03
               ],
               [
-                16.64,
-                17.1
+                17.03,
+                17.69
               ],
               [
-                17.1,
-                17.52
+                17.69,
+                17.99
               ],
               [
-                17.52,
-                18.48
+                17.99,
+                18.47
+              ],
+              [
+                18.47,
+                18.89
+              ],
+              [
+                18.89,
+                19.87
               ]
             ]
           },
@@ -1748,131 +1748,131 @@
             "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm dolly-in shot down a glowing blue tunnel, revealing a small green uranium Egyptian statue carved from a single rock, with hollow black eyes and cuneiform script glowing faintly on the surrounding pillars, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 13.07,
-            "start_sec": 78.02,
-            "end_sec": 91.09,
+            "audio_duration": 13.1,
+            "start_sec": 80.52,
+            "end_sec": 93.62,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.28
+                0.3
               ],
               [
-                0.28,
-                0.78
+                0.3,
+                0.8
               ],
               [
-                0.78,
-                0.98
+                0.8,
+                1.04
               ],
               [
-                0.98,
-                1.24
+                1.04,
+                1.28
               ],
               [
-                1.24,
-                1.6
+                1.28,
+                1.72
               ],
               [
-                1.6,
-                2.2
+                1.72,
+                2.35
               ],
               [
-                2.2,
-                2.9
+                2.35,
+                3.0
               ],
               [
-                2.9,
-                3.36
+                3.0,
+                3.48
               ],
               [
-                3.36,
-                3.82
+                3.48,
+                3.94
               ],
               [
-                3.82,
-                4.24
+                3.94,
+                4.32
               ],
               [
-                4.24,
-                4.54
+                4.32,
+                4.77
               ],
               [
-                4.54,
-                4.92
+                4.77,
+                5.06
               ],
               [
-                4.92,
-                5.57
+                5.06,
+                5.55
               ],
               [
-                5.57,
-                5.92
+                5.55,
+                5.86
               ],
               [
-                5.92,
-                6.22
+                5.86,
+                6.14
               ],
               [
-                6.22,
-                6.6
+                6.14,
+                6.56
               ],
               [
-                6.6,
+                6.56,
                 6.82
               ],
               [
                 6.82,
-                7.28
+                7.26
               ],
               [
-                7.28,
-                7.68
+                7.26,
+                7.64
               ],
               [
-                7.68,
-                8.26
+                7.64,
+                8.2
               ],
               [
-                8.26,
-                8.64
+                8.2,
+                8.58
               ],
               [
-                8.64,
-                8.84
+                8.58,
+                8.9
               ],
               [
-                8.84,
-                9.2
+                8.9,
+                9.26
               ],
               [
-                9.2,
-                9.81
+                9.26,
+                9.92
               ],
               [
-                9.81,
-                10.34
+                9.92,
+                10.38
               ],
               [
-                10.34,
-                10.66
+                10.38,
+                10.7
               ],
               [
-                10.66,
-                11.2
+                10.7,
+                11.23
               ],
               [
-                11.2,
+                11.23,
                 11.88
               ],
               [
                 11.88,
-                12.04
+                12.08
               ],
               [
-                12.04,
-                13.07
+                12.08,
+                13.1
               ]
             ]
           },
@@ -1886,131 +1886,131 @@
             "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm macro shot of a green stone statue crumbling and reassembling into the shape of an Asian temple, a yellowed papyrus paper emerging from the stone core, incense smoke rising, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 14.24,
-            "start_sec": 91.09,
-            "end_sec": 105.33,
+            "audio_duration": 14.5,
+            "start_sec": 93.62,
+            "end_sec": 108.12,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.51
+                0.5
               ],
               [
-                0.51,
-                1.15
+                0.5,
+                1.12
               ],
               [
-                1.15,
-                1.53
+                1.12,
+                1.52
               ],
               [
-                1.53,
-                2.05
+                1.52,
+                2.04
               ],
               [
-                2.05,
-                2.51
+                2.04,
+                2.5
               ],
               [
-                2.51,
-                2.81
+                2.5,
+                2.8
               ],
               [
-                2.81,
-                3.03
+                2.8,
+                3.04
               ],
               [
-                3.03,
-                3.89
+                3.04,
+                3.82
               ],
               [
-                3.89,
-                4.37
+                3.82,
+                4.34
               ],
               [
-                4.37,
-                4.83
+                4.34,
+                4.8
               ],
               [
-                4.83,
-                5.43
+                4.8,
+                5.4
               ],
               [
-                5.43,
-                5.91
+                5.4,
+                5.71
               ],
               [
-                5.91,
-                6.27
+                5.71,
+                6.24
               ],
               [
-                6.27,
-                6.63
+                6.24,
+                6.6
               ],
               [
-                6.63,
-                6.77
+                6.6,
+                6.76
               ],
               [
-                6.77,
-                7.17
+                6.76,
+                7.18
               ],
               [
-                7.17,
-                7.7
+                7.18,
+                7.66
               ],
               [
-                7.7,
-                8.35
+                7.66,
+                8.36
               ],
               [
-                8.35,
-                8.85
+                8.36,
+                8.86
               ],
               [
-                8.85,
-                9.31
+                8.86,
+                9.68
               ],
               [
-                9.31,
-                9.73
+                9.68,
+                10.06
               ],
               [
-                9.73,
-                9.85
+                10.06,
+                10.16
               ],
               [
-                9.85,
-                10.07
+                10.16,
+                10.34
               ],
               [
-                10.07,
-                10.56
+                10.34,
+                10.84
               ],
               [
-                10.56,
-                11.05
+                10.84,
+                11.34
               ],
               [
-                11.05,
-                11.47
+                11.34,
+                11.8
               ],
               [
-                11.47,
-                12.01
+                11.8,
+                12.28
               ],
               [
-                12.01,
-                12.45
+                12.28,
+                12.76
               ],
               [
-                12.45,
-                13.25
+                12.76,
+                13.6
               ],
               [
-                13.25,
-                14.24
+                13.6,
+                14.5
               ]
             ]
           },
@@ -2024,139 +2024,139 @@
             "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm top-down shot of a papyrus paper unfolding on a table, golden lines appearing, an astronomical diagram with a moving star orbiting a temple point, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 13.53,
-            "start_sec": 105.33,
-            "end_sec": 118.86,
+            "audio_duration": 13.61,
+            "start_sec": 108.12,
+            "end_sec": 121.73,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.37
+                0.357
               ],
               [
-                0.37,
-                0.95
+                0.357,
+                0.914
               ],
               [
-                0.95,
-                1.57
+                0.914,
+                1.534
               ],
               [
-                1.57,
-                2.07
+                1.534,
+                2.034
               ],
               [
-                2.07,
-                2.268
+                2.034,
+                2.214
               ],
               [
-                2.268,
-                2.685
+                2.214,
+                2.654
               ],
               [
-                2.685,
-                3.165
+                2.654,
+                3.094
               ],
               [
-                3.165,
-                3.485
+                3.094,
+                3.474
               ],
               [
-                3.485,
-                3.805
+                3.474,
+                3.794
               ],
               [
-                3.805,
-                4.465
+                3.794,
+                4.394
               ],
               [
-                4.465,
-                4.905
+                4.394,
+                4.794
               ],
               [
-                4.905,
-                5.305
+                4.794,
+                5.194
               ],
               [
-                5.305,
-                6.125
+                5.194,
+                6.084
               ],
               [
-                6.125,
-                6.765
+                6.084,
+                6.854
               ],
               [
-                6.765,
-                6.905
+                6.854,
+                6.974
               ],
               [
-                6.905,
-                7.165
+                6.974,
+                7.254
               ],
               [
-                7.165,
-                7.305
+                7.254,
+                7.394
               ],
               [
-                7.305,
-                7.665
+                7.394,
+                7.774
               ],
               [
-                7.665,
-                7.945
+                7.774,
+                8.014
               ],
               [
-                7.945,
-                8.025
+                8.014,
+                8.094
               ],
               [
-                8.025,
-                8.685
+                8.094,
+                8.794
               ],
               [
-                8.685,
-                9.125
+                8.794,
+                9.254
               ],
               [
-                9.125,
-                9.505
+                9.254,
+                9.614
               ],
               [
-                9.505,
-                9.725
+                9.614,
+                9.854
               ],
               [
-                9.725,
-                10.125
+                9.854,
+                10.274
               ],
               [
-                10.125,
-                10.365
+                10.274,
+                10.514
               ],
               [
-                10.365,
-                10.865
+                10.514,
+                10.974
               ],
               [
-                10.865,
-                11.305
+                10.974,
+                11.414
               ],
               [
-                11.305,
-                11.845
+                11.414,
+                11.954
               ],
               [
-                11.845,
-                12.245
+                11.954,
+                12.374
               ],
               [
-                12.245,
-                12.685
+                12.374,
+                12.734
               ],
               [
-                12.685,
-                13.53
+                12.734,
+                13.61
               ]
             ]
           },
@@ -2170,143 +2170,143 @@
             "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm close-up of a small white light sphere floating above the papyrus, the cassette gear reversing, the light illuminating every dust particle in the room, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 14.13,
-            "start_sec": 118.86,
-            "end_sec": 132.99,
+            "audio_duration": 14.63,
+            "start_sec": 121.73,
+            "end_sec": 136.36,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.315
+                0.344
               ],
               [
-                0.315,
-                0.855
+                0.344,
+                0.924
               ],
               [
-                0.855,
-                1.195
+                0.924,
+                1.264
               ],
               [
-                1.195,
-                1.295
+                1.264,
+                1.464
               ],
               [
-                1.295,
-                1.775
+                1.464,
+                1.924
               ],
               [
-                1.775,
-                2.345
+                1.924,
+                2.534
               ],
               [
-                2.345,
-                2.875
+                2.534,
+                3.024
               ],
               [
-                2.875,
-                3.435
+                3.024,
+                3.624
               ],
               [
-                3.435,
-                4.205
+                3.624,
+                4.424
               ],
               [
-                4.205,
-                4.815
+                4.424,
+                4.984
               ],
               [
-                4.815,
-                5.415
+                4.984,
+                5.624
               ],
               [
-                5.415,
-                5.555
+                5.624,
+                5.764
               ],
               [
-                5.555,
-                5.855
+                5.764,
+                6.084
               ],
               [
-                5.855,
-                6.395
+                6.084,
+                6.664
               ],
               [
-                6.395,
-                6.595
+                6.664,
+                6.824
               ],
               [
-                6.595,
-                7.035
+                6.824,
+                7.324
               ],
               [
-                7.035,
-                7.655
+                7.324,
+                7.944
               ],
               [
-                7.655,
-                7.915
+                7.944,
+                8.224
               ],
               [
-                7.915,
-                8.235
+                8.224,
+                8.564
               ],
               [
-                8.235,
-                8.675
+                8.564,
+                9.064
               ],
               [
-                8.675,
-                9.195
+                9.064,
+                9.584
               ],
               [
-                9.195,
-                9.435
+                9.584,
+                9.824
               ],
               [
-                9.435,
-                9.895
+                9.824,
+                10.264
               ],
               [
-                9.895,
-                10.415
+                10.264,
+                10.784
               ],
               [
-                10.415,
-                10.575
+                10.784,
+                10.924
               ],
               [
-                10.575,
-                10.875
+                10.924,
+                11.264
               ],
               [
-                10.875,
-                11.215
+                11.264,
+                11.604
               ],
               [
-                11.215,
-                11.515
+                11.604,
+                11.884
               ],
               [
-                11.515,
-                12.045
+                11.884,
+                12.344
               ],
               [
-                12.045,
-                12.535
+                12.344,
+                12.924
               ],
               [
-                12.535,
-                12.695
+                12.924,
+                13.064
               ],
               [
-                12.695,
-                13.115
+                13.064,
+                13.564
               ],
               [
-                13.115,
-                14.13
+                13.564,
+                14.63
               ]
             ]
           },
@@ -2320,135 +2320,135 @@
             "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm time-lapse shot of papyrus turning into golden sand, the sand automatically sculpting into an intricate iron lock with three glowing blue pins, the lock growing to full size on the wall, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 14.02,
-            "start_sec": 132.99,
-            "end_sec": 147.01,
+            "audio_duration": 14.25,
+            "start_sec": 136.36,
+            "end_sec": 150.61,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.365
+                0.354
               ],
               [
-                0.365,
-                0.925
+                0.354,
+                0.874
               ],
               [
-                0.925,
-                1.345
+                0.874,
+                1.294
               ],
               [
-                1.345,
-                1.925
+                1.294,
+                1.774
               ],
               [
-                1.925,
-                2.345
+                1.774,
+                2.274
               ],
               [
-                2.345,
-                2.545
+                2.274,
+                2.494
               ],
               [
-                2.545,
-                3.275
+                2.494,
+                3.214
               ],
               [
-                3.275,
-                3.605
+                3.214,
+                3.594
               ],
               [
-                3.605,
-                4.225
+                3.594,
+                4.214
               ],
               [
-                4.225,
-                4.725
+                4.214,
+                4.714
               ],
               [
-                4.725,
-                5.245
+                4.714,
+                5.254
               ],
               [
-                5.245,
-                5.725
+                5.254,
+                5.684
               ],
               [
-                5.725,
-                6.265
+                5.684,
+                6.254
               ],
               [
-                6.265,
-                6.405
+                6.254,
+                6.414
               ],
               [
-                6.405,
-                6.885
+                6.414,
+                6.894
               ],
               [
-                6.885,
-                7.025
+                6.894,
+                7.054
               ],
               [
-                7.025,
-                7.305
+                7.054,
+                7.334
               ],
               [
-                7.305,
-                7.805
+                7.334,
+                7.844
               ],
               [
-                7.805,
-                8.425
+                7.844,
+                8.434
               ],
               [
-                8.425,
-                8.865
+                8.434,
+                8.874
               ],
               [
-                8.865,
-                9.405
+                8.874,
+                9.434
               ],
               [
-                9.405,
-                9.485
+                9.434,
+                9.534
               ],
               [
-                9.485,
-                9.765
+                9.534,
+                9.794
               ],
               [
-                9.765,
-                10.345
+                9.794,
+                10.364
               ],
               [
-                10.345,
-                10.945
+                10.364,
+                11.174
               ],
               [
-                10.945,
-                11.265
+                11.174,
+                11.514
               ],
               [
-                11.265,
-                11.705
+                11.514,
+                11.934
               ],
               [
-                11.705,
-                12.245
+                11.934,
+                12.414
               ],
               [
-                12.245,
-                12.605
+                12.414,
+                12.794
               ],
               [
-                12.605,
-                12.905
+                12.794,
+                13.154
               ],
               [
-                12.905,
-                14.02
+                13.154,
+                14.25
               ]
             ]
           },
@@ -2462,135 +2462,135 @@
             "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm extreme close-up of red wax melting from a cassette and dripping onto an iron lock, the lock turning into solid gold, the pins moving, a heavy door creaking open, cold mist escaping, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 13.39,
-            "start_sec": 147.01,
-            "end_sec": 160.4,
+            "audio_duration": 13.78,
+            "start_sec": 150.61,
+            "end_sec": 164.39,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.325
+                0.364
               ],
               [
-                0.325,
-                0.825
+                0.364,
+                0.844
               ],
               [
-                0.825,
-                1.285
+                0.844,
+                1.324
               ],
               [
-                1.285,
-                1.505
+                1.324,
+                1.544
               ],
               [
-                1.505,
-                1.755
+                1.544,
+                1.824
               ],
               [
-                1.755,
-                2.525
+                1.824,
+                2.564
               ],
               [
-                2.525,
-                2.905
+                2.564,
+                2.944
               ],
               [
-                2.905,
-                3.065
+                2.944,
+                3.104
               ],
               [
-                3.065,
-                3.475
+                3.104,
+                3.514
               ],
               [
-                3.475,
-                4.005
+                3.514,
+                4.064
               ],
               [
-                4.005,
-                4.465
+                4.064,
+                4.524
               ],
               [
-                4.465,
-                5.045
+                4.524,
+                5.064
               ],
               [
-                5.045,
-                5.525
+                5.064,
+                5.584
               ],
               [
-                5.525,
-                6.235
+                5.584,
+                6.454
               ],
               [
-                6.235,
-                6.945
+                6.454,
+                7.044
               ],
               [
-                6.945,
-                7.185
+                7.044,
+                7.304
               ],
               [
-                7.185,
-                7.545
+                7.304,
+                7.684
               ],
               [
-                7.545,
-                8.025
+                7.684,
+                8.184
               ],
               [
-                8.025,
-                8.165
+                8.184,
+                8.344
               ],
               [
-                8.165,
-                8.775
+                8.344,
+                8.834
               ],
               [
-                8.775,
-                9.085
+                8.834,
+                9.304
               ],
               [
-                9.085,
-                9.445
+                9.304,
+                9.724
               ],
               [
-                9.445,
-                9.565
+                9.724,
+                9.864
               ],
               [
-                9.565,
-                9.845
+                9.864,
+                10.164
               ],
               [
-                9.845,
-                10.085
+                10.164,
+                10.424
               ],
               [
-                10.085,
-                10.465
+                10.424,
+                10.784
               ],
               [
-                10.465,
-                10.725
+                10.784,
+                11.384
               ],
               [
-                10.725,
-                11.665
+                11.384,
+                12.064
               ],
               [
-                11.665,
-                12.065
+                12.064,
+                12.464
               ],
               [
-                12.065,
-                12.445
+                12.464,
+                12.844
               ],
               [
-                12.445,
-                13.39
+                12.844,
+                13.78
               ]
             ]
           },
@@ -2604,131 +2604,131 @@
             "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of cold mist forming a planet-like face, a single glowing green tower on the planet, the tower mirroring the star's orbit, a black void in the center of the tower breathing, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 12.35,
-            "start_sec": 160.4,
-            "end_sec": 172.75,
+            "audio_duration": 12.4,
+            "start_sec": 164.39,
+            "end_sec": 176.79,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.395
+                0.404
               ],
               [
-                0.395,
-                0.555
+                0.404,
+                0.564
               ],
               [
-                0.555,
-                0.995
+                0.564,
+                1.004
               ],
               [
-                0.995,
-                1.115
+                1.004,
+                1.144
               ],
               [
-                1.115,
-                1.505
+                1.144,
+                1.564
               ],
               [
-                1.505,
-                2.215
+                1.564,
+                2.244
               ],
               [
-                2.215,
-                2.435
+                2.244,
+                2.464
               ],
               [
-                2.435,
-                2.675
+                2.464,
+                2.744
               ],
               [
-                2.675,
-                3.075
+                2.744,
+                3.104
               ],
               [
-                3.075,
-                3.435
+                3.104,
+                3.564
               ],
               [
-                3.435,
-                3.675
+                3.564,
+                3.824
               ],
               [
-                3.675,
-                3.935
+                3.824,
+                4.084
               ],
               [
-                3.935,
-                4.445
+                4.084,
+                4.614
               ],
               [
-                4.445,
-                4.775
+                4.614,
+                4.964
               ],
               [
-                4.775,
-                5.135
+                4.964,
+                5.304
               ],
               [
-                5.135,
-                5.875
+                5.304,
+                6.004
               ],
               [
-                5.875,
-                6.655
+                6.004,
+                6.724
               ],
               [
-                6.655,
-                6.815
+                6.724,
+                6.884
               ],
               [
-                6.815,
-                7.055
+                6.884,
+                7.144
               ],
               [
-                7.055,
-                7.535
+                7.144,
+                7.604
               ],
               [
-                7.535,
-                7.895
+                7.604,
+                8.004
               ],
               [
-                7.895,
-                8.445
+                8.004,
+                8.614
               ],
               [
-                8.445,
-                9.095
+                8.614,
+                9.084
               ],
               [
-                9.095,
-                9.535
+                9.084,
+                9.524
               ],
               [
-                9.535,
-                9.895
+                9.524,
+                9.904
               ],
               [
-                9.895,
-                10.095
+                9.904,
+                10.084
               ],
               [
-                10.095,
-                10.335
+                10.084,
+                10.404
               ],
               [
-                10.335,
-                10.735
+                10.404,
+                10.804
               ],
               [
-                10.735,
-                11.155
+                10.804,
+                11.244
               ],
               [
-                11.155,
-                12.35
+                11.244,
+                12.4
               ]
             ]
           },
@@ -2742,103 +2742,103 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.72,
-            "start_sec": 172.75,
-            "end_sec": 183.47,
+            "audio_duration": 11.18,
+            "start_sec": 176.79,
+            "end_sec": 187.97,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.345
+                0.344
               ],
               [
-                0.345,
-                0.805
+                0.344,
+                0.864
               ],
               [
-                0.805,
-                1.365
+                0.864,
+                1.404
               ],
               [
-                1.365,
-                1.705
+                1.404,
+                1.824
               ],
               [
-                1.705,
-                2.065
+                1.824,
+                2.184
               ],
               [
-                2.065,
-                2.305
+                2.184,
+                2.724
               ],
               [
-                2.305,
-                3.125
+                2.724,
+                3.424
               ],
               [
-                3.125,
-                3.665
+                3.424,
+                3.984
               ],
               [
-                3.665,
-                4.225
+                3.984,
+                4.544
               ],
               [
-                4.225,
-                4.545
+                4.544,
+                4.874
               ],
               [
-                4.545,
-                5.405
+                4.874,
+                5.784
               ],
               [
-                5.405,
-                5.845
+                5.784,
+                6.264
               ],
               [
-                5.845,
-                6.425
+                6.264,
+                6.894
               ],
               [
-                6.425,
-                7.025
+                6.894,
+                7.504
               ],
               [
-                7.025,
-                7.645
+                7.504,
+                8.124
               ],
               [
-                7.645,
-                8.105
+                8.124,
+                8.584
               ],
               [
-                8.105,
-                8.485
+                8.584,
+                9.004
               ],
               [
-                8.485,
-                8.845
+                9.004,
+                9.384
               ],
               [
-                8.845,
-                9.205
+                9.384,
+                9.744
               ],
               [
-                9.205,
-                9.365
+                9.744,
+                9.924
               ],
               [
-                9.365,
-                9.705
+                9.924,
+                10.244
               ],
               [
-                9.705,
-                9.805
+                10.244,
+                10.364
               ],
               [
-                9.805,
-                10.72
+                10.364,
+                11.18
               ]
             ]
           },
@@ -2852,95 +2852,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.33,
-            "start_sec": 183.47,
-            "end_sec": 193.8,
+            "audio_duration": 10.45,
+            "start_sec": 187.97,
+            "end_sec": 198.42,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.365
+                0.384
               ],
               [
-                0.365,
-                0.885
+                0.384,
+                0.924
               ],
               [
-                0.885,
-                1.685
+                0.924,
+                1.744
               ],
               [
-                1.685,
-                2.425
+                1.744,
+                2.404
               ],
               [
-                2.425,
-                2.605
+                2.404,
+                2.604
               ],
               [
-                2.605,
-                2.865
+                2.604,
+                3.134
               ],
               [
-                2.865,
-                3.725
+                3.134,
+                3.744
               ],
               [
-                3.725,
-                4.125
+                3.744,
+                4.144
               ],
               [
-                4.125,
-                4.325
+                4.144,
+                4.324
               ],
               [
-                4.325,
-                4.955
+                4.324,
+                4.944
               ],
               [
-                4.955,
-                5.885
+                4.944,
+                5.784
               ],
               [
-                5.885,
-                6.305
+                5.784,
+                6.324
               ],
               [
-                6.305,
-                6.845
+                6.324,
+                6.864
               ],
               [
-                6.845,
-                7.325
+                6.864,
+                7.284
               ],
               [
-                7.325,
-                8.025
+                7.284,
+                7.944
               ],
               [
-                8.025,
-                8.425
+                7.944,
+                8.364
               ],
               [
-                8.425,
-                8.865
+                8.364,
+                8.844
               ],
               [
-                8.865,
-                9.265
+                8.844,
+                9.284
               ],
               [
-                9.265,
-                9.345
+                9.284,
+                9.364
               ],
               [
-                9.345,
-                9.685
+                9.364,
+                9.684
               ],
               [
-                9.685,
-                10.33
+                9.684,
+                10.45
               ]
             ]
           },
@@ -2954,91 +2954,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.36,
-            "start_sec": 193.8,
-            "end_sec": 203.16,
+            "audio_duration": 8.98,
+            "start_sec": 198.42,
+            "end_sec": 207.4,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.395
+                0.374
               ],
               [
-                0.395,
-                0.935
+                0.374,
+                0.994
               ],
               [
-                0.935,
-                1.395
+                0.994,
+                1.434
               ],
               [
-                1.395,
-                2.025
+                1.434,
+                1.994
               ],
               [
-                2.025,
-                2.755
+                1.994,
+                2.694
               ],
               [
-                2.755,
-                3.075
+                2.694,
+                2.994
               ],
               [
-                3.075,
-                3.535
+                2.994,
+                3.434
               ],
               [
-                3.535,
-                3.715
+                3.434,
+                3.614
               ],
               [
-                3.715,
-                4.395
+                3.614,
+                4.254
               ],
               [
-                4.395,
-                4.915
+                4.254,
+                4.814
               ],
               [
-                4.915,
-                5.295
+                4.814,
+                5.334
               ],
               [
-                5.295,
-                5.835
+                5.334,
+                5.914
               ],
               [
-                5.835,
-                6.595
+                5.914,
+                6.534
               ],
               [
-                6.595,
-                7.035
+                6.534,
+                7.014
               ],
               [
-                7.035,
-                7.175
+                7.014,
+                7.154
               ],
               [
-                7.175,
-                7.685
+                7.154,
+                7.614
               ],
               [
-                7.685,
-                8.115
+                7.614,
+                7.774
               ],
               [
-                8.115,
-                8.335
+                7.774,
+                7.974
               ],
               [
-                8.335,
-                8.515
+                7.974,
+                8.194
               ],
               [
-                8.515,
-                9.36
+                8.194,
+                8.98
               ]
             ]
           },
@@ -3053,93 +3053,93 @@
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
             "audio_duration": 9.39,
-            "start_sec": 203.16,
-            "end_sec": 212.55,
+            "start_sec": 207.4,
+            "end_sec": 216.79,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.395
+                0.474
               ],
               [
-                0.395,
-                0.995
+                0.474,
+                0.974
               ],
               [
-                0.995,
-                1.575
+                0.974,
+                1.574
               ],
               [
-                1.575,
-                1.735
+                1.574,
+                1.794
               ],
               [
-                1.735,
-                2.215
+                1.794,
+                2.234
               ],
               [
-                2.215,
-                3.015
+                2.234,
+                3.014
               ],
               [
-                3.015,
-                3.395
+                3.014,
+                3.414
               ],
               [
-                3.395,
-                3.755
+                3.414,
+                3.774
               ],
               [
-                3.755,
-                4.255
+                3.774,
+                4.274
               ],
               [
-                4.255,
-                4.455
+                4.274,
+                4.494
               ],
               [
-                4.455,
-                4.755
+                4.494,
+                4.814
               ],
               [
-                4.755,
-                5.235
+                4.814,
+                5.284
               ],
               [
-                5.235,
-                5.855
+                5.284,
+                5.914
               ],
               [
-                5.855,
-                6.195
+                5.914,
+                6.294
               ],
               [
-                6.195,
-                6.535
+                6.294,
+                6.634
               ],
               [
-                6.535,
-                7.075
+                6.634,
+                7.174
               ],
               [
-                7.075,
-                7.575
+                7.174,
+                7.674
               ],
               [
-                7.575,
-                7.795
+                7.674,
+                7.894
               ],
               [
-                7.795,
-                8.355
+                7.894,
+                8.454
               ],
               [
-                8.355,
-                8.435
+                8.454,
+                8.534
               ],
               [
-                8.435,
+                8.534,
                 9.39
               ]
             ]
@@ -3154,99 +3154,99 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.57,
-            "start_sec": 212.55,
-            "end_sec": 223.12,
+            "audio_duration": 10.22,
+            "start_sec": 216.79,
+            "end_sec": 227.01,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.405
+                0.398
               ],
               [
-                0.405,
-                0.925
+                0.398,
+                0.688
               ],
               [
-                0.925,
-                1.545
+                0.688,
+                1.478
               ],
               [
-                1.545,
-                2.032
+                1.478,
+                1.958
               ],
               [
-                2.032,
-                2.46
+                1.958,
+                2.439
               ],
               [
-                2.46,
-                2.95
+                2.439,
+                3.058
               ],
               [
-                2.95,
-                3.68
+                3.058,
+                3.758
               ],
               [
-                3.68,
-                4.08
+                3.758,
+                4.198
               ],
               [
-                4.08,
-                4.52
+                4.198,
+                4.579
               ],
               [
-                4.52,
-                5.05
+                4.579,
+                5.088
               ],
               [
-                5.05,
-                5.46
+                5.088,
+                5.619
               ],
               [
-                5.46,
-                5.96
+                5.619,
+                6.019
               ],
               [
-                5.96,
-                6.6
+                6.019,
+                6.359
               ],
               [
-                6.6,
-                6.88
+                6.359,
+                6.598
               ],
               [
-                6.88,
-                7.32
+                6.598,
+                7.019
               ],
               [
-                7.32,
-                7.68
+                7.019,
+                7.329
               ],
               [
-                7.68,
-                8.58
+                7.329,
+                8.239
               ],
               [
-                8.58,
-                8.92
+                8.239,
+                8.579
               ],
               [
-                8.92,
-                9.4
+                8.579,
+                9.059
               ],
               [
-                9.4,
-                9.48
+                9.059,
+                9.139
               ],
               [
-                9.48,
-                9.74
+                9.139,
+                9.418
               ],
               [
-                9.74,
-                10.57
+                9.418,
+                10.22
               ]
             ]
           },
@@ -3260,99 +3260,99 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.76,
-            "start_sec": 223.12,
-            "end_sec": 232.88,
+            "audio_duration": 9.66,
+            "start_sec": 227.01,
+            "end_sec": 236.67,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.43
+                0.439
               ],
               [
-                0.43,
-                0.95
+                0.439,
+                0.718
               ],
               [
-                0.95,
-                1.37
+                0.718,
+                1.399
               ],
               [
-                1.37,
-                1.55
+                1.399,
+                1.598
               ],
               [
-                1.55,
-                1.99
+                1.598,
+                2.038
               ],
               [
-                1.99,
-                2.63
+                2.038,
+                2.639
               ],
               [
-                2.63,
-                2.83
+                2.639,
+                2.789
               ],
               [
-                2.83,
-                3.21
+                2.789,
+                3.258
               ],
               [
-                3.21,
-                3.53
+                3.258,
+                3.559
               ],
               [
-                3.53,
-                4.21
+                3.559,
+                4.059
               ],
               [
-                4.21,
-                4.91
+                4.059,
+                4.708
               ],
               [
-                4.91,
-                5.25
+                4.708,
+                5.299
               ],
               [
-                5.25,
-                5.57
+                5.299,
+                5.619
               ],
               [
-                5.57,
-                6.01
+                5.619,
+                6.059
               ],
               [
-                6.01,
-                6.53
+                6.059,
+                6.458
               ],
               [
-                6.53,
-                6.91
+                6.458,
+                6.719
               ],
               [
-                6.91,
-                7.5
+                6.719,
+                7.478
               ],
               [
-                7.5,
-                7.99
+                7.478,
+                7.899
               ],
               [
-                7.99,
-                8.17
+                7.899,
+                8.079
               ],
               [
-                8.17,
-                8.67
+                8.079,
+                8.639
               ],
               [
-                8.67,
-                8.77
+                8.639,
+                8.719
               ],
               [
-                8.77,
-                9.76
+                8.719,
+                9.66
               ]
             ]
           },
@@ -3366,135 +3366,135 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "comment_debate",
-            "audio_duration": 14.57,
-            "start_sec": 232.88,
-            "end_sec": 247.45,
+            "audio_duration": 14.65,
+            "start_sec": 236.67,
+            "end_sec": 251.32,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.41
+                0.438
               ],
               [
-                0.41,
-                0.91
+                0.438,
+                0.999
               ],
               [
-                0.91,
-                1.17
+                0.999,
+                1.079
               ],
               [
-                1.17,
-                1.73
+                1.079,
+                1.779
               ],
               [
-                1.73,
-                2.59
+                1.779,
+                2.639
               ],
               [
-                2.59,
-                2.75
+                2.639,
+                2.859
               ],
               [
-                2.75,
-                3.33
+                2.859,
+                3.139
               ],
               [
-                3.33,
-                3.96
+                3.139,
+                3.899
               ],
               [
-                3.96,
-                4.63
+                3.899,
+                4.759
               ],
               [
-                4.63,
-                4.85
+                4.759,
+                4.998
               ],
               [
-                4.85,
-                5.41
+                4.998,
+                5.518
               ],
               [
-                5.41,
-                5.71
+                5.518,
+                5.759
               ],
               [
-                5.71,
-                6.39
+                5.759,
+                6.438
               ],
               [
-                6.39,
-                6.57
+                6.438,
+                6.639
               ],
               [
-                6.57,
-                7.09
+                6.639,
+                7.139
               ],
               [
-                7.09,
-                7.33
+                7.139,
+                7.339
               ],
               [
-                7.33,
-                7.83
+                7.339,
+                7.869
               ],
               [
-                7.83,
-                8.29
+                7.869,
+                8.339
               ],
               [
-                8.29,
-                8.65
+                8.339,
+                8.739
               ],
               [
-                8.65,
-                9.19
+                8.739,
+                9.299
               ],
               [
-                9.19,
-                9.45
+                9.299,
+                9.419
               ],
               [
-                9.45,
-                9.79
+                9.419,
+                9.879
               ],
               [
-                9.79,
-                10.47
+                9.879,
+                10.579
               ],
               [
-                10.47,
-                11.11
+                10.579,
+                11.199
               ],
               [
-                11.11,
-                11.47
+                11.199,
+                11.279
               ],
               [
-                11.47,
-                11.85
+                11.279,
+                11.759
               ],
               [
-                11.85,
-                12.33
+                11.759,
+                12.179
               ],
               [
-                12.33,
-                12.78
+                12.179,
+                12.668
               ],
               [
-                12.78,
-                13.23
+                12.668,
+                13.279
               ],
               [
-                13.23,
-                13.65
+                13.279,
+                13.658
               ],
               [
-                13.65,
-                14.57
+                13.658,
+                14.65
               ]
             ]
           },
@@ -3508,95 +3508,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.84,
-            "start_sec": 247.45,
-            "end_sec": 257.29,
+            "audio_duration": 9.6,
+            "start_sec": 251.32,
+            "end_sec": 260.92,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.3
+                0.309
               ],
               [
-                0.3,
-                0.78
+                0.309,
+                0.769
               ],
               [
-                0.78,
-                1.48
+                0.769,
+                1.348
               ],
               [
-                1.48,
-                1.66
+                1.348,
+                1.508
               ],
               [
-                1.66,
-                2.41
+                1.508,
+                2.208
               ],
               [
-                2.41,
-                3.06
+                2.208,
+                2.868
               ],
               [
-                3.06,
-                3.56
+                2.868,
+                3.288
               ],
               [
-                3.56,
-                4.19
+                3.288,
+                3.949
               ],
               [
-                4.19,
-                4.92
+                3.949,
+                4.849
               ],
               [
-                4.92,
-                5.16
+                4.849,
+                5.069
               ],
               [
-                5.16,
-                5.62
+                5.069,
+                5.529
               ],
               [
-                5.62,
-                5.84
+                5.529,
+                5.668
               ],
               [
-                5.84,
-                6.36
+                5.668,
+                6.188
               ],
               [
-                6.36,
-                6.96
+                6.188,
+                6.808
               ],
               [
-                6.96,
-                7.2
+                6.808,
+                6.988
               ],
               [
-                7.2,
-                7.68
+                6.988,
+                7.469
               ],
               [
-                7.68,
-                8.1
+                7.469,
+                7.829
               ],
               [
-                8.1,
-                8.4
+                7.829,
+                8.178
               ],
               [
-                8.4,
-                8.8
+                8.178,
+                8.569
               ],
               [
-                8.8,
-                9.0
+                8.569,
+                8.769
               ],
               [
-                9.0,
-                9.84
+                8.769,
+                9.6
               ]
             ]
           },
@@ -3610,103 +3610,103 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.21,
-            "start_sec": 257.29,
-            "end_sec": 267.5,
+            "audio_duration": 10.65,
+            "start_sec": 260.92,
+            "end_sec": 271.57,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.36
+                0.368
               ],
               [
-                0.36,
-                0.99
+                0.368,
+                1.018
               ],
               [
-                0.99,
-                1.64
+                1.018,
+                1.628
               ],
               [
-                1.64,
-                2.02
+                1.628,
+                2.029
               ],
               [
-                2.02,
-                2.44
+                2.029,
+                2.409
               ],
               [
-                2.44,
-                2.92
+                2.409,
+                2.909
               ],
               [
-                2.92,
-                3.94
+                2.909,
+                4.108
               ],
               [
-                3.94,
-                4.29
+                4.108,
+                4.468
               ],
               [
-                4.29,
-                4.84
+                4.468,
+                5.008
               ],
               [
-                4.84,
-                5.14
+                5.008,
+                5.328
               ],
               [
-                5.14,
-                5.68
+                5.328,
+                5.868
               ],
               [
-                5.68,
-                6.12
+                5.868,
+                6.308
               ],
               [
-                6.12,
-                6.64
+                6.308,
+                6.828
               ],
               [
-                6.64,
-                7.12
+                6.828,
+                7.389
               ],
               [
-                7.12,
-                7.58
+                7.389,
+                7.988
               ],
               [
-                7.58,
-                7.76
+                7.988,
+                8.128
               ],
               [
-                7.76,
-                8.14
+                8.128,
+                8.508
               ],
               [
-                8.14,
-                8.3
+                8.508,
+                8.688
               ],
               [
-                8.3,
-                8.54
+                8.688,
+                8.948
               ],
               [
-                8.54,
-                8.96
+                8.948,
+                9.388
               ],
               [
-                8.96,
-                9.36
+                9.388,
+                9.828
               ],
               [
-                9.36,
-                9.48
+                9.828,
+                9.908
               ],
               [
-                9.48,
-                10.21
+                9.908,
+                10.65
               ]
             ]
           },
@@ -3720,95 +3720,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.53,
-            "start_sec": 267.5,
-            "end_sec": 277.03,
+            "audio_duration": 9.8,
+            "start_sec": 271.57,
+            "end_sec": 281.37,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.47
+                0.498
               ],
               [
-                0.47,
-                0.95
+                0.498,
+                0.978
               ],
               [
-                0.95,
-                1.13
+                0.978,
+                1.159
               ],
               [
-                1.13,
-                1.55
+                1.159,
+                1.579
               ],
               [
-                1.55,
-                2.15
+                1.579,
+                2.199
               ],
               [
-                2.15,
-                2.83
+                2.199,
+                2.938
               ],
               [
-                2.83,
-                3.31
+                2.938,
+                3.438
               ],
               [
-                3.31,
-                3.71
+                3.438,
+                3.918
               ],
               [
-                3.71,
-                4.07
+                3.918,
+                4.238
               ],
               [
-                4.07,
-                4.49
+                4.238,
+                4.678
               ],
               [
-                4.49,
-                4.89
+                4.678,
+                5.058
               ],
               [
-                4.89,
-                5.41
+                5.058,
+                5.619
               ],
               [
-                5.41,
-                5.85
+                5.619,
+                6.038
               ],
               [
-                5.85,
-                6.41
+                6.038,
+                6.599
               ],
               [
-                6.41,
-                6.71
+                6.599,
+                6.938
               ],
               [
-                6.71,
-                7.05
+                6.938,
+                7.259
               ],
               [
-                7.05,
-                7.43
+                7.259,
+                7.659
               ],
               [
-                7.43,
-                8.07
+                7.659,
+                8.298
               ],
               [
-                8.07,
-                8.59
+                8.298,
+                8.839
               ],
               [
-                8.59,
-                8.67
+                8.839,
+                8.919
               ],
               [
-                8.67,
-                9.53
+                8.919,
+                9.8
               ]
             ]
           },
@@ -3822,91 +3822,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.15,
-            "start_sec": 277.03,
-            "end_sec": 287.18,
+            "audio_duration": 9.9,
+            "start_sec": 281.37,
+            "end_sec": 291.27,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.08
+                0.118
               ],
               [
-                0.08,
-                0.42
+                0.118,
+                0.478
               ],
               [
-                0.42,
-                1.24
+                0.478,
+                1.279
               ],
               [
-                1.24,
-                1.56
+                1.279,
+                1.618
               ],
               [
-                1.56,
-                2.02
+                1.618,
+                2.099
               ],
               [
-                2.02,
-                2.5
+                2.099,
+                2.618
               ],
               [
-                2.5,
-                3.02
+                2.618,
+                3.159
               ],
               [
-                3.02,
-                3.57
+                3.159,
+                3.648
               ],
               [
-                3.57,
-                4.16
+                3.648,
+                4.279
               ],
               [
-                4.16,
-                4.7
+                4.279,
+                4.818
               ],
               [
-                4.7,
-                5.2
+                4.818,
+                5.279
               ],
               [
-                5.2,
-                5.68
+                5.279,
+                5.758
               ],
               [
-                5.68,
-                5.86
+                5.758,
+                5.938
               ],
               [
-                5.86,
-                6.34
+                5.938,
+                6.408
               ],
               [
-                6.34,
-                7.34
+                6.408,
+                7.359
               ],
               [
-                7.34,
-                7.7
+                7.359,
+                7.779
               ],
               [
-                7.7,
-                8.34
+                7.779,
+                8.378
               ],
               [
-                8.34,
-                8.42
+                8.378,
+                8.458
               ],
               [
-                8.42,
-                8.92
+                8.458,
+                8.938
               ],
               [
-                8.92,
-                10.15
+                8.938,
+                9.9
               ]
             ]
           },
@@ -3920,91 +3920,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.53,
-            "start_sec": 287.18,
-            "end_sec": 296.71,
+            "audio_duration": 9.82,
+            "start_sec": 291.27,
+            "end_sec": 301.09,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.45
+                0.459
               ],
               [
-                0.45,
-                0.89
+                0.459,
+                0.959
               ],
               [
-                0.89,
-                1.21
+                0.959,
+                1.459
               ],
               [
-                1.21,
-                2.11
+                1.459,
+                2.139
               ],
               [
-                2.11,
-                2.57
+                2.139,
+                2.579
               ],
               [
-                2.57,
-                2.97
+                2.579,
+                3.019
               ],
               [
-                2.97,
-                3.49
+                3.019,
+                3.579
               ],
               [
-                3.49,
-                3.89
+                3.579,
+                3.978
               ],
               [
-                3.89,
-                4.6
+                3.978,
+                4.819
               ],
               [
-                4.6,
-                5.27
+                4.819,
+                5.459
               ],
               [
-                5.27,
-                5.67
+                5.459,
+                5.858
               ],
               [
-                5.67,
-                5.99
+                5.858,
+                6.319
               ],
               [
-                5.99,
-                6.33
+                6.319,
+                6.679
               ],
               [
-                6.33,
-                6.69
+                6.679,
+                7.019
               ],
               [
-                6.69,
-                7.11
+                7.019,
+                7.439
               ],
               [
-                7.11,
-                7.73
+                7.439,
+                7.978
               ],
               [
-                7.73,
-                8.05
+                7.978,
+                8.399
               ],
               [
-                8.05,
-                8.41
+                8.399,
+                8.759
               ],
               [
-                8.41,
-                8.53
+                8.759,
+                8.899
               ],
               [
-                8.53,
-                9.53
+                8.899,
+                9.82
               ]
             ]
           },
@@ -4018,99 +4018,99 @@
             "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, camera dolly in, low angle, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.15,
-            "start_sec": 296.71,
-            "end_sec": 306.86,
+            "audio_duration": 10.65,
+            "start_sec": 301.09,
+            "end_sec": 311.74,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.38
+                0.418
               ],
               [
-                0.38,
-                0.8
+                0.418,
+                0.879
               ],
               [
-                0.8,
-                1.4
+                0.879,
+                1.499
               ],
               [
-                1.4,
-                1.96
+                1.499,
+                2.088
               ],
               [
-                1.96,
-                2.7
+                2.088,
+                2.839
               ],
               [
-                2.7,
-                3.22
+                2.839,
+                3.379
               ],
               [
-                3.22,
-                3.82
+                3.379,
+                3.978
               ],
               [
-                3.82,
-                4.1
+                3.978,
+                4.279
               ],
               [
-                4.1,
-                4.54
+                4.279,
+                4.659
               ],
               [
-                4.54,
-                5.05
+                4.659,
+                5.249
               ],
               [
-                5.05,
-                5.48
+                5.249,
+                5.819
               ],
               [
-                5.48,
-                5.94
+                5.819,
+                6.279
               ],
               [
-                5.94,
-                6.36
+                6.279,
+                6.699
               ],
               [
-                6.36,
-                6.76
+                6.699,
+                7.079
               ],
               [
-                6.76,
-                6.94
+                7.079,
+                7.259
               ],
               [
-                6.94,
-                7.42
+                7.259,
+                7.779
               ],
               [
-                7.42,
-                8.12
+                7.779,
+                8.579
               ],
               [
-                8.12,
-                8.62
+                8.579,
+                9.059
               ],
               [
-                8.62,
-                8.78
+                9.059,
+                9.239
               ],
               [
-                8.78,
-                9.2
+                9.239,
+                9.659
               ],
               [
-                9.2,
-                9.3
+                9.659,
+                9.739
               ],
               [
-                9.3,
-                10.15
+                9.739,
+                10.65
               ]
             ]
           },
@@ -4124,95 +4124,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot, rotating around ancient stone statue, no human presence, modern 8K Sony VENICE 2, 5600K balance, vibrant colors, crane upward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.7,
-            "start_sec": 306.86,
-            "end_sec": 316.56,
+            "audio_duration": 10.03,
+            "start_sec": 311.74,
+            "end_sec": 321.77,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.45
+                0.489
               ],
               [
-                0.45,
-                0.83
+                0.489,
+                0.909
               ],
               [
-                0.83,
-                1.15
+                0.909,
+                1.228
               ],
               [
-                1.15,
-                1.59
+                1.228,
+                1.688
               ],
               [
-                1.59,
-                2.06
+                1.688,
+                2.168
               ],
               [
-                2.06,
-                2.75
+                2.168,
+                2.828
               ],
               [
-                2.75,
-                3.27
+                2.828,
+                3.368
               ],
               [
-                3.27,
-                3.67
+                3.368,
+                3.728
               ],
               [
-                3.67,
-                4.23
+                3.728,
+                4.358
               ],
               [
-                4.23,
-                4.85
+                4.358,
+                4.969
               ],
               [
-                4.85,
-                5.29
+                4.969,
+                5.428
               ],
               [
-                5.29,
-                5.69
+                5.428,
+                5.849
               ],
               [
-                5.69,
-                5.89
+                5.849,
+                6.128
               ],
               [
-                5.89,
-                6.27
+                6.128,
+                6.508
               ],
               [
-                6.27,
-                6.73
+                6.508,
+                6.998
               ],
               [
-                6.73,
-                7.51
+                6.998,
+                7.849
               ],
               [
-                7.51,
-                7.71
+                7.849,
+                8.068
               ],
               [
-                7.71,
-                8.05
+                8.068,
+                8.368
               ],
               [
-                8.05,
-                8.69
+                8.368,
+                9.048
               ],
               [
-                8.69,
-                8.77
+                9.048,
+                9.128
               ],
               [
-                8.77,
-                9.7
+                9.128,
+                10.03
               ]
             ]
           },
@@ -4226,91 +4226,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of glowing lines on floor, no humans, modern 8K Sony VENICE 2, neutral white balance, vibrant true-to-life colors, top‑down tilt, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.56,
-            "start_sec": 316.56,
-            "end_sec": 326.12,
+            "audio_duration": 9.3,
+            "start_sec": 321.77,
+            "end_sec": 331.07,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.29
+                0.319
               ],
               [
-                0.29,
-                0.69
+                0.319,
+                0.719
               ],
               [
-                0.69,
-                1.09
+                0.719,
+                1.159
               ],
               [
-                1.09,
-                1.53
+                1.159,
+                1.599
               ],
               [
-                1.53,
-                2.19
+                1.599,
+                2.298
               ],
               [
-                2.19,
-                2.41
+                2.298,
+                2.499
               ],
               [
-                2.41,
-                2.71
+                2.499,
+                2.838
               ],
               [
-                2.71,
-                3.39
+                2.838,
+                3.538
               ],
               [
-                3.39,
-                3.77
+                3.538,
+                3.896
               ],
               [
-                3.77,
-                4.33
+                3.896,
+                4.513
               ],
               [
-                4.33,
-                5.137
+                4.513,
+                5.333
               ],
               [
-                5.137,
-                5.745
+                5.333,
+                5.893
               ],
               [
-                5.745,
-                6.025
+                5.893,
+                6.233
               ],
               [
-                6.025,
-                6.495
+                6.233,
+                6.613
               ],
               [
-                6.495,
-                6.845
+                6.613,
+                6.973
               ],
               [
-                6.845,
-                7.365
+                6.973,
+                7.393
               ],
               [
-                7.365,
-                7.865
+                7.393,
+                7.913
               ],
               [
-                7.865,
-                7.945
+                7.913,
+                7.993
               ],
               [
-                7.945,
-                8.365
+                7.993,
+                8.393
               ],
               [
-                8.365,
-                9.56
+                8.393,
+                9.3
               ]
             ]
           },
@@ -4324,95 +4324,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of ancient metal door opening, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, push‑in, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.22,
-            "start_sec": 326.12,
-            "end_sec": 335.34,
+            "audio_duration": 9.47,
+            "start_sec": 331.07,
+            "end_sec": 340.54,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.445
+                0.493
               ],
               [
-                0.445,
-                0.885
+                0.493,
+                0.953
               ],
               [
-                0.885,
-                1.105
+                0.953,
+                1.173
               ],
               [
-                1.105,
-                1.305
+                1.173,
+                1.413
               ],
               [
-                1.305,
-                1.785
+                1.413,
+                1.873
               ],
               [
-                1.785,
-                2.245
+                1.873,
+                2.373
               ],
               [
-                2.245,
-                2.805
+                2.373,
+                2.913
               ],
               [
-                2.805,
-                3.065
+                2.913,
+                3.473
               ],
               [
-                3.065,
-                3.725
+                3.473,
+                3.893
               ],
               [
-                3.725,
-                4.245
+                3.893,
+                4.393
               ],
               [
-                4.245,
-                4.725
+                4.393,
+                4.893
               ],
               [
-                4.725,
-                4.995
+                4.893,
+                5.353
               ],
               [
-                4.995,
-                5.845
+                5.353,
+                6.013
               ],
               [
-                5.845,
-                6.025
+                6.013,
+                6.193
               ],
               [
-                6.025,
-                6.385
+                6.193,
+                6.573
               ],
               [
-                6.385,
-                6.905
+                6.573,
+                7.093
               ],
               [
-                6.905,
-                7.385
+                7.093,
+                7.593
               ],
               [
-                7.385,
-                7.905
+                7.593,
+                8.113
               ],
               [
-                7.905,
-                7.985
+                8.113,
+                8.193
               ],
               [
-                7.985,
-                8.445
+                8.193,
+                8.693
               ],
               [
-                8.445,
-                9.22
+                8.693,
+                9.47
               ]
             ]
           },
@@ -4426,95 +4426,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of stone table with blood‑red map, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, slow pan, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.39,
-            "start_sec": 335.34,
-            "end_sec": 344.73,
+            "audio_duration": 9.28,
+            "start_sec": 340.54,
+            "end_sec": 349.82,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.365
+                0.383
               ],
               [
-                0.365,
-                0.905
+                0.383,
+                0.943
               ],
               [
-                0.905,
-                1.085
+                0.943,
+                1.143
               ],
               [
-                1.085,
-                1.505
+                1.143,
+                1.503
               ],
               [
-                1.505,
-                1.995
+                1.503,
+                2.013
               ],
               [
-                1.995,
-                2.705
+                2.013,
+                2.703
               ],
               [
-                2.705,
-                3.025
+                2.703,
+                3.023
               ],
               [
-                3.025,
-                3.485
+                3.023,
+                3.423
               ],
               [
-                3.485,
-                4.005
+                3.423,
+                3.983
               ],
               [
-                4.005,
-                4.365
+                3.983,
+                4.263
               ],
               [
-                4.365,
-                5.115
+                4.263,
+                4.623
               ],
               [
-                5.115,
-                5.885
+                4.623,
+                5.763
               ],
               [
-                5.885,
-                6.285
+                5.763,
+                6.123
               ],
               [
-                6.285,
-                6.805
+                6.123,
+                6.663
               ],
               [
-                6.805,
-                7.185
+                6.663,
+                7.083
               ],
               [
-                7.185,
-                7.585
+                7.083,
+                7.503
               ],
               [
-                7.585,
-                7.985
+                7.503,
+                7.903
               ],
               [
-                7.985,
-                8.065
+                7.903,
+                8.083
               ],
               [
-                8.065,
-                8.425
+                8.083,
+                8.323
               ],
               [
-                8.425,
-                8.865
+                8.323,
+                8.743
               ],
               [
-                8.865,
-                9.39
+                8.743,
+                9.28
               ]
             ]
           },
@@ -4528,95 +4528,95 @@
             "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of golden statuette with Arabic inscription, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, dolly left, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.21,
-            "start_sec": 344.73,
-            "end_sec": 353.94,
+            "audio_duration": 9.09,
+            "start_sec": 349.82,
+            "end_sec": 358.91,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.375
+                0.423
               ],
               [
-                0.375,
-                0.915
+                0.423,
+                0.943
               ],
               [
-                0.915,
-                1.335
+                0.943,
+                1.383
               ],
               [
-                1.335,
-                1.735
+                1.383,
+                1.773
               ],
               [
-                1.735,
-                2.415
+                1.773,
+                2.443
               ],
               [
-                2.415,
-                2.595
+                2.443,
+                2.643
               ],
               [
-                2.595,
-                3.035
+                2.643,
+                3.063
               ],
               [
-                3.035,
-                3.475
+                3.063,
+                3.483
               ],
               [
-                3.475,
-                3.695
+                3.483,
+                3.723
               ],
               [
-                3.695,
-                4.245
+                3.723,
+                4.203
               ],
               [
-                4.245,
-                4.835
+                4.203,
+                4.863
               ],
               [
-                4.835,
-                5.055
+                4.863,
+                5.083
               ],
               [
-                5.055,
-                5.455
+                5.083,
+                5.503
               ],
               [
-                5.455,
-                6.235
+                5.503,
+                6.323
               ],
               [
-                6.235,
-                6.935
+                6.323,
+                7.043
               ],
               [
-                6.935,
-                7.255
+                7.043,
+                7.303
               ],
               [
-                7.255,
-                7.635
+                7.303,
+                7.703
               ],
               [
-                7.635,
-                8.075
+                7.703,
+                8.143
               ],
               [
-                8.075,
-                8.195
+                8.143,
+                8.223
               ],
               [
-                8.195,
-                8.515
+                8.223,
+                8.523
               ],
               [
-                8.515,
-                9.21
+                8.523,
+                9.09
               ]
             ]
           },
@@ -4630,91 +4630,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of luminous mist spreading on walls, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, steady cam forward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 10.51,
-            "start_sec": 353.94,
-            "end_sec": 364.45,
+            "audio_duration": 10.05,
+            "start_sec": 358.91,
+            "end_sec": 368.96,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.465
+                0.493
               ],
               [
-                0.465,
-                0.905
+                0.493,
+                0.913
               ],
               [
-                0.905,
-                1.325
+                0.913,
+                1.313
               ],
               [
-                1.325,
-                1.485
+                1.313,
+                1.453
               ],
               [
-                1.485,
-                1.965
+                1.453,
+                1.853
               ],
               [
-                1.965,
-                2.485
+                1.853,
+                2.473
               ],
               [
-                2.485,
-                3.285
+                2.473,
+                3.173
               ],
               [
-                3.285,
-                3.745
+                3.173,
+                3.633
               ],
               [
-                3.745,
-                4.225
+                3.633,
+                4.113
               ],
               [
-                4.225,
-                4.915
+                4.113,
+                4.803
               ],
               [
-                4.915,
-                5.665
+                4.803,
+                5.453
               ],
               [
-                5.665,
-                6.125
+                5.453,
+                5.913
               ],
               [
-                6.125,
-                6.605
+                5.913,
+                6.353
               ],
               [
-                6.605,
-                7.205
+                6.353,
+                6.913
               ],
               [
-                7.205,
-                7.865
+                6.913,
+                7.453
               ],
               [
-                7.865,
-                8.385
+                7.453,
+                7.913
               ],
               [
-                8.385,
-                8.465
+                7.913,
+                7.993
               ],
               [
-                8.465,
-                8.905
+                7.993,
+                8.453
               ],
               [
-                8.905,
-                9.625
+                8.453,
+                9.173
               ],
               [
-                9.625,
-                10.51
+                9.173,
+                10.05
               ]
             ]
           },
@@ -4728,91 +4728,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of unseen mechanism activating, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, close‑up on lock, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.36,
-            "start_sec": 364.45,
-            "end_sec": 373.81,
+            "audio_duration": 9.51,
+            "start_sec": 368.96,
+            "end_sec": 378.47,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.395
+                0.363
               ],
               [
-                0.395,
-                0.815
+                0.363,
+                0.863
               ],
               [
-                0.815,
-                1.235
+                0.863,
+                1.333
               ],
               [
-                1.235,
-                1.715
+                1.333,
+                1.783
               ],
               [
-                1.715,
-                2.195
+                1.783,
+                2.283
               ],
               [
-                2.195,
-                2.575
+                2.283,
+                2.663
               ],
               [
-                2.575,
-                3.075
+                2.663,
+                3.163
               ],
               [
-                3.075,
-                3.735
+                3.163,
+                3.963
               ],
               [
-                3.735,
-                4.155
+                3.963,
+                4.383
               ],
               [
-                4.155,
-                4.675
+                4.383,
+                4.883
               ],
               [
-                4.675,
-                5.075
+                4.883,
+                5.263
               ],
               [
-                5.075,
-                5.575
+                5.263,
+                5.743
               ],
               [
-                5.575,
-                6.195
+                5.743,
+                6.323
               ],
               [
-                6.195,
-                6.495
+                6.323,
+                6.643
               ],
               [
-                6.495,
-                6.975
+                6.643,
+                7.123
               ],
               [
-                6.975,
-                7.475
+                7.123,
+                7.623
               ],
               [
-                7.475,
-                7.555
+                7.623,
+                7.783
               ],
               [
-                7.555,
-                8.035
+                7.783,
+                8.163
               ],
               [
-                8.035,
-                8.395
+                8.163,
+                8.523
               ],
               [
-                8.395,
-                9.36
+                8.523,
+                9.51
               ]
             ]
           },
@@ -4826,91 +4826,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of illuminated corridor leading to final chamber, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, tracking forward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.34,
-            "start_sec": 373.81,
-            "end_sec": 383.15,
+            "audio_duration": 9.07,
+            "start_sec": 378.47,
+            "end_sec": 387.54,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.235
+                0.293
               ],
               [
-                0.235,
-                0.795
+                0.293,
+                0.753
               ],
               [
-                0.795,
-                1.215
+                0.753,
+                1.163
               ],
               [
-                1.215,
-                1.955
+                1.163,
+                1.873
               ],
               [
-                1.955,
-                2.295
+                1.873,
+                2.253
               ],
               [
-                2.295,
-                2.795
+                2.253,
+                2.693
               ],
               [
-                2.795,
-                3.315
+                2.693,
+                3.213
               ],
               [
-                3.315,
-                3.815
+                3.213,
+                3.713
               ],
               [
-                3.815,
-                4.575
+                3.713,
+                4.433
               ],
               [
-                4.575,
-                5.075
+                4.433,
+                4.933
               ],
               [
-                5.075,
-                5.495
+                4.933,
+                5.353
               ],
               [
-                5.495,
-                5.955
+                5.353,
+                5.753
               ],
               [
-                5.955,
-                6.175
+                5.753,
+                5.953
               ],
               [
-                6.175,
-                6.655
+                5.953,
+                6.413
               ],
               [
-                6.655,
-                7.235
+                6.413,
+                6.973
               ],
               [
-                7.235,
-                7.315
+                6.973,
+                7.053
               ],
               [
-                7.315,
-                7.715
+                7.053,
+                7.573
               ],
               [
-                7.715,
-                8.235
+                7.573,
+                8.013
               ],
               [
-                8.235,
-                8.315
+                8.013,
+                8.093
               ],
               [
-                8.315,
-                9.34
+                8.093,
+                9.07
               ]
             ]
           },
@@ -4924,91 +4924,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of glowing wooden box with moving symbols, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, static shot, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.28,
-            "start_sec": 383.15,
-            "end_sec": 392.43,
+            "audio_duration": 9.46,
+            "start_sec": 387.54,
+            "end_sec": 397.0,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.435
+                0.483
               ],
               [
-                0.435,
-                0.875
+                0.483,
+                0.943
               ],
               [
-                0.875,
-                1.555
+                0.943,
+                1.643
               ],
               [
-                1.555,
-                2.075
+                1.643,
+                2.123
               ],
               [
-                2.075,
-                2.565
+                2.123,
+                2.783
               ],
               [
-                2.565,
-                3.275
+                2.783,
+                3.503
               ],
               [
-                3.275,
-                3.455
+                3.503,
+                3.683
               ],
               [
-                3.455,
-                3.675
+                3.683,
+                3.883
               ],
               [
-                3.675,
-                4.275
+                3.883,
+                4.483
               ],
               [
-                4.275,
-                4.955
+                4.483,
+                4.983
               ],
               [
-                4.955,
-                5.255
+                4.983,
+                5.363
               ],
               [
-                5.255,
-                5.575
+                5.363,
+                5.823
               ],
               [
-                5.575,
-                6.155
+                5.823,
+                6.193
               ],
               [
-                6.155,
-                6.535
+                6.193,
+                6.823
               ],
               [
-                6.535,
-                7.035
+                6.823,
+                7.303
               ],
               [
-                7.035,
-                7.595
+                7.303,
+                7.883
               ],
               [
-                7.595,
-                7.855
+                7.883,
+                7.963
               ],
               [
-                7.855,
-                8.115
+                7.963,
+                8.323
               ],
               [
-                8.115,
-                8.415
+                8.323,
+                8.603
               ],
               [
-                8.415,
-                9.28
+                8.603,
+                9.46
               ]
             ]
           },
@@ -5022,91 +5022,91 @@
             "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of ancient parchment emerging, no human hands, modern 8K Sony VENICE 2, neutral balance, vibrant colors, overhead tilt, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "",
-            "audio_duration": 9.64,
-            "start_sec": 392.43,
-            "end_sec": 402.07,
+            "audio_duration": 9.66,
+            "start_sec": 397.0,
+            "end_sec": 406.66,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.295
+                0.303
               ],
               [
-                0.295,
-                0.695
+                0.303,
+                0.683
               ],
               [
-                0.695,
-                1.095
+                0.683,
+                1.063
               ],
               [
-                1.095,
-                1.555
+                1.063,
+                1.543
               ],
               [
-                1.555,
-                1.835
+                1.543,
+                1.803
               ],
               [
-                1.835,
-                2.365
+                1.803,
+                2.323
               ],
               [
-                2.365,
-                3.115
+                2.323,
+                3.083
               ],
               [
-                3.115,
-                3.515
+                3.083,
+                3.483
               ],
               [
-                3.515,
-                3.935
+                3.483,
+                3.943
               ],
               [
-                3.935,
-                4.455
+                3.943,
+                4.413
               ],
               [
-                4.455,
-                5.115
+                4.413,
+                5.063
               ],
               [
-                5.115,
-                5.595
+                5.063,
+                5.543
               ],
               [
-                5.595,
-                6.075
+                5.543,
+                5.783
               ],
               [
-                6.075,
-                6.475
+                5.783,
+                6.423
               ],
               [
-                6.475,
-                6.875
+                6.423,
+                6.883
               ],
               [
-                6.875,
-                7.475
+                6.883,
+                7.463
               ],
               [
-                7.475,
-                7.555
+                7.463,
+                7.543
               ],
               [
-                7.555,
-                8.055
+                7.543,
+                8.063
               ],
               [
-                8.055,
-                8.735
+                8.063,
+                8.763
               ],
               [
-                8.735,
-                9.64
+                8.763,
+                9.66
               ]
             ]
           },
@@ -5120,272 +5120,272 @@
             "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot pulling back to reveal entire chamber full of symbols, no protagonists, modern 8K Sony VENICE 2, 5600K, vibrant colors, wide pull‑out, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
             "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
             "cta_overlay": "comment_subscribe",
-            "audio_duration": 26.94,
-            "start_sec": 402.07,
-            "end_sec": 429.01,
+            "audio_duration": 27.47,
+            "start_sec": 406.66,
+            "end_sec": 434.13,
             "resolved_voice_role": "atef_narrator",
             "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
             "word_timings": [
               [
                 0.0,
-                0.455
+                0.483
               ],
               [
-                0.455,
-                0.855
+                0.483,
+                0.903
               ],
               [
-                0.855,
-                1.385
+                0.903,
+                1.453
               ],
               [
-                1.385,
-                1.955
+                1.453,
+                2.023
               ],
               [
-                1.955,
-                2.335
+                2.023,
+                2.383
               ],
               [
-                2.335,
-                2.795
+                2.383,
+                2.883
               ],
               [
-                2.795,
-                3.295
+                2.883,
+                3.383
               ],
               [
-                3.295,
-                3.785
+                3.383,
+                3.883
               ],
               [
-                3.785,
-                4.455
+                3.883,
+                4.543
               ],
               [
-                4.455,
-                4.885
+                4.543,
+                4.963
               ],
               [
-                4.885,
-                5.215
+                4.963,
+                5.323
               ],
               [
-                5.215,
-                5.575
+                5.323,
+                5.723
               ],
               [
-                5.575,
-                6.055
+                5.723,
+                6.263
               ],
               [
-                6.055,
-                6.675
+                6.263,
+                6.853
               ],
               [
-                6.675,
-                7.215
+                6.853,
+                7.363
               ],
               [
-                7.215,
-                7.595
+                7.363,
+                7.803
               ],
               [
-                7.595,
-                8.235
+                7.803,
+                8.403
               ],
               [
-                8.235,
-                8.315
+                8.403,
+                8.483
               ],
               [
-                8.315,
-                8.695
+                8.483,
+                8.923
               ],
               [
-                8.695,
-                9.055
+                8.923,
+                9.323
               ],
               [
-                9.055,
-                9.395
+                9.323,
+                9.643
               ],
               [
-                9.395,
-                9.975
+                9.643,
+                10.243
               ],
               [
-                9.975,
-                10.535
+                10.243,
+                10.823
               ],
               [
-                10.535,
-                11.285
+                10.823,
+                11.403
               ],
               [
-                11.285,
-                11.955
+                11.403,
+                12.103
               ],
               [
-                11.955,
-                12.315
+                12.103,
+                12.483
               ],
               [
-                12.315,
-                12.795
+                12.483,
+                12.983
               ],
               [
-                12.795,
-                12.895
+                12.983,
+                13.083
               ],
               [
-                12.895,
-                13.535
+                13.083,
+                13.803
               ],
               [
-                13.535,
-                13.655
+                13.803,
+                13.923
               ],
               [
-                13.655,
-                13.955
+                13.923,
+                14.223
               ],
               [
-                13.955,
-                14.395
+                14.223,
+                14.653
               ],
               [
-                14.395,
-                15.035
+                14.653,
+                15.343
               ],
               [
-                15.035,
-                15.415
+                15.343,
+                15.763
               ],
               [
-                15.415,
-                15.775
+                15.763,
+                16.123
               ],
               [
-                15.775,
-                16.195
+                16.123,
+                16.583
               ],
               [
-                16.195,
-                16.775
+                16.583,
+                17.043
               ],
               [
-                16.775,
-                16.875
+                17.043,
+                17.163
               ],
               [
-                16.875,
-                17.155
+                17.163,
+                17.503
               ],
               [
-                17.155,
-                17.575
+                17.503,
+                17.953
               ],
               [
-                17.575,
-                17.955
+                17.953,
+                18.363
               ],
               [
-                17.955,
-                18.175
+                18.363,
+                18.563
               ],
               [
-                18.175,
-                18.495
+                18.563,
+                18.883
               ],
               [
-                18.495,
-                18.925
+                18.883,
+                19.433
               ],
               [
-                18.925,
-                19.335
+                19.433,
+                19.843
               ],
               [
-                19.335,
-                19.655
+                19.843,
+                20.143
               ],
               [
-                19.655,
-                19.835
+                20.143,
+                20.363
               ],
               [
-                19.835,
-                20.215
+                20.363,
+                20.743
               ],
               [
-                20.215,
-                20.855
+                20.743,
+                21.393
               ],
               [
-                20.855,
-                21.375
+                21.393,
+                21.903
               ],
               [
-                21.375,
-                21.695
+                21.903,
+                22.303
               ],
               [
-                21.695,
-                22.095
+                22.303,
+                22.623
               ],
               [
-                22.095,
-                22.715
+                22.623,
+                23.263
               ],
               [
-                22.715,
-                22.875
+                23.263,
+                23.443
               ],
               [
-                22.875,
-                23.565
+                23.443,
+                24.153
               ],
               [
-                23.565,
-                23.935
+                24.153,
+                24.523
               ],
               [
-                23.935,
-                24.075
+                24.523,
+                24.643
               ],
               [
-                24.075,
-                24.675
+                24.643,
+                25.363
               ],
               [
-                24.675,
-                24.995
+                25.363,
+                25.663
               ],
               [
-                24.995,
-                25.395
+                25.663,
+                26.043
               ],
               [
-                25.395,
-                25.935
+                26.043,
+                26.663
               ],
               [
-                25.935,
-                26.94
+                26.663,
+                27.47
               ]
             ]
           }
         ],
         "narration_text": "الشريط القديم بيبقى مفتاح اللغز اللي ضاع من زمان، وقلبه حديد صدئ، وأعلى غلافه ختم شمعي أحمر فيه رمز غريب مش فاهم نجده في أي كتاب قديم. الرقبة بتتقطع مع أول لف، والفرقعة بتسمع في أذنك كأن الدنيا كلها واقفة تستنى الكلمة السر اللي هتفتح الباب الكبير اللي قدامنا. التروس الصغيرة جوه الجهاز بدأت تتحرك بطريقة غريبة، كأنها بتأكل بعضها، والصوت اللي بيصدر منها مش صوت ميكانيكي عادي، فيه نغمة حادة بتخلي العظام بتتألم. الغبار اللي كان متراكم على التروس بدأ يطير في الهواء بنمط دائري محدد، وفي اللحظة دي، شفت إبرة المكبر بتتصاعد فوق الترس الرئيسي، وطلعت شرارة كهربائية زرقاء صغيرة من بين الفجوات. الشرارة الزرقا اتسعت بسرعة خيالية، وحولها هالة حمراء ساطعة بدأت تلتهم الغرفة كلها. الإضاءة الطبيعية اختفت في ثانية، وبقيت الغرفة مغمورة بضوء أحمر دامي يرمي ظلال طويلة على الجدران. التروس استمرت تدور لكن بصمت تام، وكل حركة فيها كانت بتولد موجة حر هوائية بترتفع للأعلى، كأن الجو نفسه بيغلي من شدة الضغط اللي جاي من قلب الجهاز العتيق اللي قدامنا. على جدار المقابل، الظلال الحمراء اتحولت فجأة لنقاط مضيئة متصلة بخطوط ذهبية. الخريطة دي مش مرسومة باليد، هي بتتكون من الضوء نفسه، وكل نقطة فيها بتضوي وتخبى في إيقاع محدد. الخطوط رسمت مسار طويل من القاهرة لحد آسيا، وكل تعرج في الخط بيحاكي شكل نهر قديم جف من آلاف السنين. النقطة الأخيرة في الخريطة كانت بتنبض بنور أبيض ساطع، كأنها قلب بيتكبر ويكبر لحد ما ينفجر. الأرض بدأت تهتز تحت أقدامنا، لكن مش هزة عادية، هي اهتزاز منتظم كأنه قلوب عملاقة بتخفق تحت التراب. الغبار نزل من السقف على شكل أعمدة دقيقة، وفي منتصف الغرفة، الأرضية الخشبية بدأت تتشقق من المنتصف. من الشقوق طلعت رائحة تراب قديم مبلل بالماء، وصوت صفير خافت جاي من عمق الأرض. الشق اتسع لحد ما بقى ممكن نشوف فيه نور أزرق فاتح جاي من تحت، والنور ده كان بيتراقص مع الهزات.. وقبل ما نفتح الفصل الأول ونكشف أول خيط في الحكاية، اضغط لايك للفيديو واشترك في القناة وفعل الجرس عشان متفوتكش أفلامنا الجاية! النور الأزرق من تحت الأرض اتساع، واتحول لممر ضيق يودي لحد مكان مظلم. في نهاية الممر ده، شفت تمثال فرعوني صغير من حجر اليورانيوم، لونه أخضر زجاجي. التمثال ده مش واقف على قاعدة، هو طالع من صخرة واحدة، وعيناه مجوفاة لدرجة إنك بتشوف فيهم فراغ أسود مطلق. العوارض اللي حواله كانت محفورة فيها كتابة مسمارية، وكل حرف فيها كان بيومض بنور خافت حين تقترب منه الكاميرا. التمثال الفرعوني بدأ يتغير شكله قدام عيني. الحجر الأخضر بدأ يتفتت بطيئ، لكن بدل ما يتحول لغبار، حباته الصغيرة اتجمعت تاني في شكل جديد. شكل معبد آسيوي قديم، بأبراجه المدببة وبواباته المفتوحة. التفتت حواله، وطلعت من جوفه ورقة تانية، دي المرة مطبوعة على ورق بردي أصفر من العتيق. الورقة دي كانت متحجرة في الحجر، وطلعت منها رائحة بخور قديم، وعيون التمثال الباقية كانت بتترصدها وهي بتطلع. الورقة البردية اتوسعت لوحدها على الطاولة، وكل خط فيها اتحول لخط ذهبي متوهج. الخريطة اللي كانت على الجدار قبل كده، نفس الخطوط ظهرت هنا، لكن في تفاصيل أدق. شفت أسماء أماكن مش معروفة، وأرقام تواريخ مش موجودة في أي سجل تاريخي. في زاوية الورقة، كان فيه رسم دقيق لجرم سماوي، وخط متصل بينه وبين نقطة المعبد. الرسم ده كان بيتغير، النجمة بتتحرك في مدارها، وكأن الزمن نفسه بيدور على الورقة دي. الخط الذهبي اللي بين النجمة والمعبد، بدأ يهتز ويرتجف. فجأة، النجمة في الرسم طلعت من الورقة، وصارت كرة نور صغيرة عائمة فوق الطاولة. الكرة دي كانت باردة، مش سخنة، وضوئها كان أبيض مطبق ينير كل زاوية في الغرفة. الترس الرئيسي في الكاسيت بدأ يدور عكسي، والصوت اللي كان عالي بدأ ينخفض لحد ما بقى همس. النور الأبيض بدأ يبتلع الظلال، وكل شيء في الغرفة بقى واضح للعين المجردة، حتى أدق تفاصيل الغبار. الورقة البردية بدأت تتسخق، لكن مش بتتحطم، هي بتتحول لرمال ذهبية ناعمة. الرمال دي اتسكبت على سطح الطاولة، وبدأت تتشكل بنفسها في شكل معقد. شكل قفل حديدي قديم، فيه ثلاثة أسافين، وكل مسن فيه كان بيومض بنور أزرق. القفل ده كان بيكبر ويكبر، لحد ما بقى حجمه الحقيقي، وطلع من الجدار اللي وراه. القفل ده بيحرس باب، وباب ده مفتاحه الوحيد هو الختم الشمعي اللي على الكاسيت. الختم الشمعي الأحمر على الكاسيت، بدأ يذوب من نفسه. الشمع الأحمر اتحول لسائل متوهج، وسقط على القفل الحديدي اللي قدامه. في اللحظة اللي لمس فيها الشمع المعدن، القفل كله اتحول لذهب صلب، والأسافين الثلاثة اتحركت لوحدها. صوت قفل قديم اتفتح، لكن الصوت ده كان عالي وضخم، كأنه جاي من مكان بعيد جداً. الباب اللي ورا القفل بدأ يتحرك ببطء، وطلعت منه رائحة هواء بارد جداً، وفيه شوية رطوبة. الضباب اللي طلعه من الباب، اتشكل على شكل وجه، لكن مش وجه إنسان، هو وجه كوكب. الكوكب ده كان مغطى بسحب كثيفة، وفوق السحب كان فيه برج واحد بس، وبرج ده كان بيتوهج بنور أخضر. البرج ده كان بيتحرك في المدار، وبيقلد حركة النجمة اللي على الورقة. في منتصف البرج، كان فيه فراغ أسود، والفراغ ده كان بيتنفس، بيكبر ويصغر، كأنه مستني شي ييجي يدخل جواه. الضوء الأخضر للبرج بقى يلمع أقوى، والرمال الذهبية بتتحرك ببطء لتشكل خريطة قديمة، الخطوط بتتحرك كأنها بتقرا سر مخفي في الظلام .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الختم السائل المتوهج ينساب على القفل، والرموز الزرقاء على الأسافين بتتحول لأحرف عربية قديمة، بتظهر كلمة \"مفتاح\" فوقها .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. الوجه الكوكبي يبتدي يتشقّق، وتظهر منه شظايا من شفافيات زمنية، كل شظية بتعكس مشهد من الماضي اللي فات على القفل .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الضباب يتحول لسلسلة من الأرقام المتوهجة، كل رقم بيقرب من حل اللغز، والهواء البارد يلفّ المشهد بغطاء من الغموض .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. البرج الأخضر يطلق شعاع يلمس القفل، والشعاع يفتح فجوة زمنية، من جواها يطلع صوت صراخ قديم يفضح سر الخدعة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الفتحة الزمنية تكشف عن شريحة ميكروية من معدن غير معروف، بتظهر عليها نقش صغير مكتوب بخط رصاصي: \"خطأ في التوقيت\" .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. الرموز الزرقاء على الأسافين تتحلل إلى جزيئات ضوئية، بتوضح إن التوقيت كان متزامن مع نبضة قلب القفل، وهو الخطأ الصغير .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور.. تفتكروا مين اللي كان بيحرك الخيوط دي كلها في الضلمة؟ اكتب توقعك في التعليقات دلوقتي قبل ما نكشف الدليل القاطع! الضوء الأبيض يتركب على الجزيئات، يخلق نمطًا هندسيًا يوضح إن القفل كان مصمم يتفاعل مع حرارة الشمع بس، مش مع الضوء .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الخطأ الصغير: درجة حرارة الشمع ارتفعت 0.2 درجة، ما يكفي لتفعيل آلية داخلية مخفية، وده كان السبب في فتح القفل فجأة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. المشهد يركز على الفتحة المفتوحة، وينتقل الكاميرا ببطء إلى جوه الغرفة المظلمة، حيث ينتظر شيء غير مرئي يخرج للعلن .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. في الظلام، يبرز ظل ضخم يشبه تمثال قديم، يلفت الأنظار للرمز الأخير على الجدار: \"المفتاح هو الحقيقة\" .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الكاميرا تبتعد ببطء، وتظهر الغرفة كلها مليانة رموز ومفاتيح، والسؤال يبقى: هل نقدر نكشف السر الكامل ولا سيبنا في الغموض؟ .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الظل الضخم يتحرك ببطء، والأنوار الخافتة بتسحبنا جوه الغرفة المظلمة، حيث يتراءى رمز جديد على الحائط يلمع بحروف من فضة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الكاميرا تدور حول تمثال الحجر، وتظهر تفاصيل نقش معقد يروي قصة قديمة عن قوى خفية تتحكم في الزمن والفضاء .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تظهر فجأة خطوط ضوئية تتقاطع على الأرض، كأنها خريطة مفقودة بتتحرك وتحدد مسار جديد جوه المتاهة المظلمة .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. المشهد يركز على باب معدني قديم يفتح ببطء، صوت صريره يخلخل الصمت ويكشف عن غرفة مليانة مخطوطات سحرية .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الضوء يسلط على طاولة حجرية، وتظهر عليها خريطة مرسومة بدماء حمراء، بتوضح مسار المفتاح اللي بيقفل الباب .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. تتحرك الكاميرا بزاوية مائلة لتكشف عن تمثال صغير من الذهب، بيظهر عليه كلمة \"الحقيقة\" مكتوبة بخط عربي قديم .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تتسرب رذاذ ضوئي من الفتحة الخلفية، بيغطي الجدران بنقوش متحركة بتظهر أسرار المعبد المفقود خطوة بخطوة .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الصوت يتعالى فجأة، رنين عميق يملأ المكان، وكأن القفل الداخلي يبتدي يشتغل بالضبط عند لحظة الحقيقة .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. تفتح الفتحة الكبيرة وتظهر ممر مضاء بنيران خافتة، بيقودنا للغرفة الأخيرة اللي فيها الصندوق المرموق .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الصندوق الخشبي يتوهج بوميض أزرق، والرموز اللي عليه بتتحرك كأنها بتقول إن الحقيقة هي المفتاح النهائي .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تظهر فجأة وثيقة قديمة جوه الصندوق، بتوضح خطة الفاعل الأصلي وتكشف الأدلة الأخيرة اللي هتقلب الموازين .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الكاميرا تسحب بعيدًا، تظهر كل الغرفة مليانة أسرار، والسؤال يبقى: هل هنعرف نستخدم الحقيقة علشان نوقف الفاعل؟ .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر.. لو الفيلم ده شدك للآخر متنساش تضغط لايك وتشترك في القناة وتكتبلي في التعليقات إيه أكتر تفصيلة صدمتك!",
         "packaging_bundle": {
-          "winning_variant": "C",
+          "winning_variant": "A",
           "council_consensus_score": 97,
           "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): تجسيد كادر الصورة المصغرة فوراً | المرحلة 2 (5-18ث): كشف تفاصيل العنصر الظاهر في الصورة | المرحلة 3 (18-30ث): المفاجأة الكبرى اللي تشد المشاهد للنهاية",
           "hook_0_to_5s_sentence": "شوفوا إيه اللي لقى المحقق قدامنا في الملف السري 287_3950!",
           "payoff_5_to_18s_summary": "المحقق بيستعرض الخزنة الحديدية المفتوحة، فيها شريط كاسيت أحمر بختم شمع أحمر، وكل تفصيلة بتقربنا من أسطورة مفقودة من ancient_myths_and_legends",
           "rehook_18_to_30s_twist": "فجأة، الضوء الأحمر يطلع من الشريط ويكشف خريطة سرية بتقود لموقع أسطوري ماحدش شافه قبل كده!",
-          "first_scene_visual_prompt_en": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+          "first_scene_visual_prompt_en": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
           "variants": [
             {
               "id": "A",
@@ -5463,25 +5463,25 @@
               "critique_ar": "الملف السري يدمج شخصية واقعية وإثارة بصرية تجذب المشاهد فوراً"
             }
           },
-          "winner_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
-          "winner_thumb_3words": "الوثيقة بتصرخ دلوقتي!",
-          "winner_thumb_prompt": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+          "winner_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
+          "winner_thumb_3words": "سرّنا يلمع دلوقتي!",
+          "winner_thumb_prompt": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
           "vision_jury_verdict": {
-            "winning_variant": "C",
-            "combined_score": 88.11,
-            "vision_judge_score": 90.0,
-            "editorial_score": 90.1,
-            "pixel_score": 80.4,
-            "mean_luminance": 93.3,
-            "vision_judge_summary_ar": "[Qwen3.8-27B Vision]: تتفوق الصورة C بشكل ساحق لأنها تحقق المعادلة الذهبية للصور الفيروسية: ملامح وجه بشري واقعية وواضحة (العينان حادتان وتعبّران عن الصدمة) بجانب عنصر بصري غامض (الوثيقة) يربط مباشرة بموضوع الفيديو. الإضاءة في C متوازنة ومشرقة (Cinematic) تخطف العين فوراً، بينما الصورة A تبدو باهتة ومعتمة قليلاً، والصورة B تفتقر إلى عنصر المفاجأة البصرية المباشر. النص في الصورة C مكتوب بالكامل وواضح داخل إطار لوني (سماوي) يبرز بشكل ممتاز، مما يجعلها الخيار الأمثل لرفع نسبة النقر (CTR). | [Gemini-3-Flash Vision]: تتفوق الصورة C بفضل الإضاءة العالية والتركيز البصري المباشر على الوثيقة، مما يحقق ترابطاً قوياً مع العنوان. نظرة الشخصية الحادة تخلق فضولاً فورياً، والنص المكتوب واضح جداً وسهل القراءة على الأجهزة المحمولة مقارنة بالبقية."
+            "winning_variant": "A",
+            "combined_score": 86.21,
+            "vision_judge_score": 86.0,
+            "editorial_score": 96.3,
+            "pixel_score": 69.01,
+            "mean_luminance": 82.6,
+            "vision_judge_summary_ar": "[Qwen3.8-27B Vision]: تتفوق الصورة A لأنها تحقق التوازن المثالي بين عنصرين أساسيين: الوجه البشري الواضح (الذي يخلق ارتباطاً عاطفياً فورياً) والعنصر الغامض (الضوء الساطع في الخلفية الذي يمثل 'السر'). كما أن النص المكتوب 'سرنا يلمع دلوقتي!' كامل وواضح تماماً، مما يجعلها الخيار الأقوى لرفع نسبة النقر (CTR). في المقابل، الصورة B تفقد جاذبيتها لغياب الوجه البشري، بينما الصورة C جيدة جداً لكنها أقل إقناعاً من A بسبب ضعف وضوح الوجه قليلاً مقارنة بوضوح الصورة الفائزة. | [Gemini-3-Flash Vision]: تتفوق الصورة A بفضل الوضوح العالي لملامح الوجه البشرية والتوازن المثالي بين الإضاءة والنص المكتوب، مما يضمن جذب الانتباه فوراً. الصورة B تفتقر لملامح واضحة، بينما الصورة C تعاني من ضبابية طفيفة في تعابير الوجه مقارنة بالفائزة."
           }
         },
         "topic_key": "ch1_serdab_alasateer_inf_287_3950"
       },
-      "status": "done",
-      "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "stage": "long_ar",
-      "blocked_at": 1797333135.0346923,
+      "status": "blocked_quota",
+      "reason": "فشل I2V للمشهد #60 بعد كل المحاولات",
+      "stage": "long_en",
+      "blocked_at": 1797335169.2496696,
       "attempts": 2,
       "stages": {
         "short_ar": {
@@ -5495,11 +5495,11 @@
         "long_ar": {
           "status": "done",
           "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-          "done_at": 1797333541.6840897
+          "done_at": 1797334883.9836795
         },
         "long_en": {
-          "status": "done",
-          "done_at": 1797334266.9326973
+          "status": "blocked",
+          "reason": "فشل I2V للمشهد #60 بعد كل المحاولات"
         }
       },
       "published": {
@@ -5524,40 +5524,19 @@
               "response": ""
             }
           }
-        },
-        "long_en": {
-          "channel": "Mythic Vault",
-          "channel_id": "fb_ch6_mythic_vault_en",
-          "video_file": "fb_ch6_mythic_vault_en_documentary_16x9.mp4",
-          "is_long_video": true,
-          "publishing_frozen": false,
-          "scheduled_at_iso": "2026-12-15T17:45:00Z",
-          "scheduled_cairo": "2026-12-15 07:45 PM Cairo Time",
-          "platforms": {
-            "youtube": {
-              "status": "skipped",
-              "reason": "No YouTube token for this channel"
-            },
-            "facebook": {
-              "status": "error",
-              "code": 413,
-              "response": ""
-            }
-          }
         }
-      },
-      "completed_at": 1797334266.9327064
+      }
     },
-    "3": {
+    "5": {
       "status": "blocked_quota",
-      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+      "reason": "فشل I2V للمشهد #60 بعد كل المحاولات",
       "stage": "short_ar",
-      "blocked_at": 1797334729.5092578,
+      "blocked_at": 1797335426.6623764,
       "attempts": 1,
       "stages": {
         "short_ar": {
           "status": "blocked",
-          "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
+          "reason": "فشل I2V للمشهد #60 بعد كل المحاولات"
         },
         "short_en": {
           "status": "pending"
@@ -5567,7 +5546,7 @@
         },
         "long_en": {
           "status": "done",
-          "done_at": 1797330250.3187652
+          "done_at": 1797334266.9326973
         }
       },
       "published": {}
