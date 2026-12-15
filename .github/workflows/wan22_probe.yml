@@ -14,6 +14,10 @@ on:
         description: 'verify = فحص الحسابات بس | run = توليد مقطع حقيقي على Kaggle'
         required: true
         default: 'verify'
+      acc:
+        description: 'شكل الماكينة لـ --diag (GPU أو NvidiaTeslaT4)'
+        required: false
+        default: 'GPU'
       kernel:
         description: 'مرجع نوتبوك موجود user/slug (لو mode = logs أو attach)'
         required: false
@@ -82,7 +86,7 @@ jobs:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
         run: |
           mkdir -p state/wan22_probe
-          python -u wan22_kaggle.py --diag --slot "${{ inputs.slot }}" 2>&1 | tee state/wan22_probe/diag.log
+          python -u wan22_kaggle.py --diag --slot "${{ inputs.slot }}" --acc "${{ inputs.acc }}" 2>&1 | tee state/wan22_probe/diag.log
           echo "== التشخيص خلص =="
 
       - name: 📜 لوج نوتبوك موجود (اختياري)

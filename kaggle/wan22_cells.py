@@ -144,5 +144,19 @@ try:
 except Exception as e:
     print("pip-six failed:", repr(e)[:160], flush=True)
 print("env proxy:", {k: v for k, v in os.environ.items() if "proxy" in k.lower()}, flush=True)
+for cmd in (["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "30",
+             "https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers"],
+            ["python3", "-c",
+             "import requests;print(requests.get('https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers',timeout=30).status_code)"]):
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        print("net-test", cmd[0], "rc:", out.returncode, "|", (out.stdout or out.stderr).strip()[:200], flush=True)
+    except Exception as e:
+        print("net-test failed:", repr(e)[:160], flush=True)
+try:
+    out = subprocess.run(["pip", "config", "list"], capture_output=True, text=True, timeout=30)
+    print("pip config:", (out.stdout or out.stderr).strip()[:300], flush=True)
+except Exception as e:
+    print("pip config failed:", repr(e)[:120], flush=True)
 print("== DIAG DONE ==", flush=True)
 '''

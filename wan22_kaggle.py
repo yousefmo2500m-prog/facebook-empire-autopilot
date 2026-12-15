@@ -561,6 +561,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--diag", action="store_true",
                     help="نوتبوك تشخيص صغير: GPU + اتصال + DNS")
+    ap.add_argument("--acc", default="GPU", help="شكل الماكينة المطلوب (GPU / NvidiaTeslaT4)")
     ap.add_argument("--logs", default="", help="إحضار لوج نوتبوك موجود (user/slug)")
     ap.add_argument("--attach", default="", help="تكملة نوتبوك موجود وتنزيل مخرجاته")
     ap.add_argument("--introspect", action="store_true",
@@ -592,7 +593,7 @@ if __name__ == "__main__":
                                  title="wan22 diag", slug="wan22-diag"),
                        ensure_ascii=False), encoding="utf-8")
         api = _api(slot["username"], slot["key"])
-        push = api.kernels_push(str(work), acc="GPU")
+        push = api.kernels_push(str(work), acc=a.acc)
         ref = str(getattr(push, "ref", None) or getattr(push, "url", None) or "")
         for prefix in ("/code/", "/code"):
             if ref.startswith(prefix):
