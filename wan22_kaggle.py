@@ -246,10 +246,17 @@ def _api(username: str, key: str):
     return api
 
 
-def _username_of(api) -> str:
+def _username_of(api, token: str = "") -> str:
     """اسم المستخدم الحقيقي اللي الـ package استخرجه من التوكن."""
     try:
-        return str(api.config_values.get(api.CONFIG_NAME_USER, "") or "")
+        u = str(api.config_values.get(api.CONFIG_NAME_USER, "") or "")
+        if u:
+            return u
+    except Exception:
+        pass
+    # احتياطي: ننداء introspect بنفسنا
+    try:
+        return str(api._introspect_token(token) or "") if token else ""
     except Exception:
         return ""
 
@@ -289,7 +296,7 @@ def slots_with_usernames() -> List[Dict[str, str]]:
         if s.get("bearer") and not s.get("username"):
             try:
                 api = _api("", s["key"])
-                s["username"] = _username_of(api)
+                s["username"] = _username_of(api, s["key"])
             except Exception as e:
                 s["username"] = ""
                 s["username_error"] = f"{type(e).__name__}: {str(e)[:120]}"
