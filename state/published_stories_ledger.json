@@ -5742,171 +5742,189 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_298_73228",
-      "title": "المحقق يفتح الخزنة ويلاقي سر ملف المفقود!",
+      "topic_key": "ch1_serdab_alasateer_inf_298_73911",
+      "title": "مفتاح الأسطورة يطلع في الدفتر المفقود!",
       "core_entities": [
-        "المحقق",
-        "يفتح",
-        "الخزنه",
-        "ويلاقي",
+        "مفتاح",
+        "الاسطوره",
+        "يطلع",
+        "الدفتر",
         "المفقود",
         "جديد",
         "سرداب",
         "الاساطير"
       ],
-      "fingerprint": "be2d2b3647969c81",
-      "created_at": "2026-12-15T22:20:40Z"
+      "fingerprint": "19eaebd305aa6ead",
+      "created_at": "2026-12-15T22:32:15Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_299_73522",
-      "title": "الملف السري : المفتاح الضايع اللي هينهار كل الألغاز!",
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_300_73981",
+      "title": "الملف السري بيقلب موازين الأساطير!",
       "core_entities": [
         "الملف",
         "السري",
-        "المفتاح",
-        "الضايع",
-        "اللي",
-        "هينهار",
-        "الالغاز",
-        "جديد"
+        "بيقلب",
+        "موازين",
+        "الاساطير",
+        "جديد",
+        "سرداب",
+        "الاساطير"
       ],
-      "fingerprint": "49cb8b5df7bb3f8c",
-      "created_at": "2026-12-15T22:25:34Z"
+      "fingerprint": "8b052373385c55c7",
+      "created_at": "2026-12-15T22:33:14Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_302_74039",
+      "title": "الورقة المفقودة رقم 302 اللي حيرت العلماء وفتحت باب الرعب في السراديب",
+      "core_entities": [
+        "الورقه",
+        "المفقوده",
+        "اللي",
+        "حيرت",
+        "العلماء",
+        "وفتحت",
+        "الرعب",
+        "السراديب"
+      ],
+      "fingerprint": "1f4ac60a4c49aeb7",
+      "created_at": "2026-12-15T22:34:11Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_304_74093",
+      "title": "ظهور شريط كاسيت أحمر بختم شمعي جوه الخزنة الفرعونية؟",
+      "core_entities": [
+        "ظهور",
+        "شريط",
+        "كاسيت",
+        "احمر",
+        "بختم",
+        "شمعي",
+        "الخزنه",
+        "الفرعونيه؟"
+      ],
+      "fingerprint": "babc6363375d06cf",
+      "created_at": "2026-12-15T22:35:05Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_301_73570",
-      "title": "مفتاح اللي حير FBI والكل في القناة",
+      "topic_key": "ch7_aldalil_alakhir_inf_302_74426",
+      "title": "مفتاح : اللي حير العلماء!",
       "core_entities": [
         "مفتاح",
-        "اللي",
-        "والكل",
-        "القناه",
-        "جديد",
-        "الدليل",
-        "الاخير",
-        "الاكتشاف"
-      ],
-      "fingerprint": "aa3f58511b636a82",
-      "created_at": "2026-12-15T22:26:22Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_303_73618",
-      "title": "مفتاح يفتح باب الأسرار في الدليل الأخير",
-      "core_entities": [
-        "مفتاح",
-        "يفتح",
-        "الاسرار",
-        "الدليل",
-        "الاخير",
-        "جديد",
-        "الدليل",
-        "الاخير"
-      ],
-      "fingerprint": "70dde006561bc130",
-      "created_at": "2026-12-15T22:27:07Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_305_73664",
-      "title": "حاجة ما شافهاش قبل كده! بتكشف سر القفل الحديدي",
-      "core_entities": [
-        "حاجه",
-        "شافهاش",
-        "بتكشف",
-        "القفل",
-        "الحديدي",
-        "جديد",
-        "الدليل",
-        "الاخير"
-      ],
-      "fingerprint": "f14c6337f0fe757a",
-      "created_at": "2026-12-15T22:27:56Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_303_73878",
-      "title": "يا جماعة، شوفوا يا سلام! اكتشفنا سر اللي حير العلماء",
-      "core_entities": [
-        "جماعه،",
-        "شوفوا",
-        "سلام",
-        "اكتشفنا",
         "اللي",
         "العلماء",
         "جديد",
-        "شفره"
+        "الدليل",
+        "الاخير",
+        "الاكتشاف",
+        "المفقود"
       ],
-      "fingerprint": "6fc71ea00d7face4",
-      "created_at": "2026-12-15T22:31:28Z"
+      "fingerprint": "f461920d261f2cc7",
+      "created_at": "2026-12-15T22:40:37Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_305_73922",
-      "title": "المفتاح فتح بوابة زمنية بدل ما يفتح الخزانة نفسها؟",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_304_74470",
+      "title": "المحقق يكتشف مفتاح حقيقي بداخل خزنة حديدية مفتوحة",
       "core_entities": [
-        "المفتاح",
-        "بوابه",
-        "زمنيه",
-        "يفتح",
-        "الخزانه",
-        "نفسها؟",
-        "جديد",
-        "شفره"
-      ],
-      "fingerprint": "7e6c40c3cf4afab6",
-      "created_at": "2026-12-15T22:32:13Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_307_73978",
-      "title": "مفتاح الكون اللي اكتشفوا!",
-      "core_entities": [
+        "المحقق",
+        "يكتشف",
         "مفتاح",
-        "الكون",
-        "اللي",
-        "اكتشفوا",
-        "جديد",
-        "شفره",
-        "الكون",
-        "الاكتشاف"
+        "حقيقي",
+        "بداخل",
+        "خزنه",
+        "حديديه",
+        "مفتوحه"
       ],
-      "fingerprint": "bff1da160e835095",
-      "created_at": "2026-12-15T22:33:12Z"
+      "fingerprint": "197d8196f00dacfa",
+      "created_at": "2026-12-15T22:41:21Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_309_74032",
-      "title": "الملف السري يفضح سر الكون!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_306_74513",
+      "title": "الملف ظهر قدام الخزنة! إيه السر المظلم؟!",
+      "core_entities": [
+        "الملف",
+        "قدام",
+        "الخزنه",
+        "السر",
+        "المظلم؟",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "fingerprint": "d6d088a31c801229",
+      "created_at": "2026-12-15T22:42:05Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_308_74562",
+      "title": "الملف السري رقم بيقلب موازين التحقيق!",
       "core_entities": [
         "الملف",
         "السري",
-        "يفضح",
-        "الكون",
+        "بيقلب",
+        "موازين",
+        "التحقيق",
         "جديد",
-        "شفره",
-        "الكون",
-        "الاكتشاف"
+        "الدليل",
+        "الاخير"
       ],
-      "fingerprint": "0edf9ff38458c846",
-      "created_at": "2026-12-15T22:34:04Z"
+      "fingerprint": "b3fb454551c8da25",
+      "created_at": "2026-12-15T22:42:55Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_306_74784",
+      "title": "الملف السري ظهر فجأة وإحنا في قلب اللغز!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "فجاه",
+        "واحنا",
+        "اللغز",
+        "جديد",
+        "دفتر",
+        "راوي"
+      ],
+      "fingerprint": "ad7d63d84d347e03",
+      "created_at": "2026-12-15T22:46:34Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_308_74833",
+      "title": "اكتشاف إن الملف مش ورق، ده خريطة محفورة بالدم؟",
+      "core_entities": [
+        "اكتشاف",
+        "الملف",
+        "ورق،",
+        "خريطه",
+        "محفوره",
+        "بالدم؟",
+        "جديد",
+        "دفتر"
+      ],
+      "fingerprint": "430b46b9f934f365",
+      "created_at": "2026-12-15T22:47:26Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 15,
     "ch7_aldalil_alakhir": 36,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 89,
+    "ch1_serdab_alasateer": 92,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 34,
