@@ -17,6 +17,11 @@
 #   • باقي الأزواج (1-5) فيسبوك فقط — مفيش توكن يوتيوب/تيك توك لهم ولا لازم يت Invent.
 # كل قناة مربوطة باسم توكن **صريح** في المنيفست (youtube_token_env /
 # tiktok_zernio_key_env) — مفيش خريطة أسماء بديلة بتخمّن على قنوات ليست بتاعتها.
+#
+# 🔊 الصوت: المصدر الوحيد هو `voice_studio.py`
+#   (`CHANNEL_TO_VOICE_ROLE` + `CHARACTER_VOICE_MODELS` + `MODEL_OWNER_KEY_ENV`).
+#   كان فيه حقول `voice_model_id`/`voice_key_env` هنا بس **صفر قارئ** وأحدها كان
+#   غلط (ch2) — اتشالت عشان مفيش ازدواجية مضللة. أي تغيير في الصوت يتعمل هناك.
 MASTER_EMPIRE_CHANNELS = [
     {
         "id": "fb_ch1_mythic_lore",
@@ -29,8 +34,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "قصص الأولين • ملاحم الحضارات المفقودة • أساطير ما وراء الخيال",
         "bio": "قصص وملاحم أسطورية، خوارق الشعوب القديمة، وأسرار ما قبل الطوفان بالعامية المصرية الدرامية.",
         "voice_style": "atef_narrator",
-        "voice_model_id": "6bbe84ec2319482b967dc793c4a771f1",
-        "voice_key_env": "FISH_KEY_1",
         "visual_style": "35mm_mythic_epic_live_action",
         "theme": "ancient_myths_and_legends",
         "account_id": "6afdcf28c567c48b0ad52b99",
@@ -73,8 +76,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "دراما الواقع الغامض • شخصيات حية وحوارات متفاعلة • تشويق يتفوق على المرجع",
         "bio": "فيلم درامي واقعي حي (Character-Driven Live-Action Dramatic Film) بشخصيات حاضرة تتكلم وتتفاعل وتتحرك داخل المشهد وحوارات مصرية طبيعية مشحونة بالمشاعر والتوتر (للشورتس والفيديوهات الطويلة) — ممنوع أسلوب اللقطات العشوائية (B-Roll) أو الكرتون نهائياً.",
         "voice_style": "mohy_multi_character_cast",
-        "voice_model_id": "d2b86a1cf2d94cb697f914f875f58781",
-        "voice_key_env": "FISH_KEY_2",
         "directing_mode": "CHARACTER_DRIVEN_LIVE_ACTION_DRAMA_FILM",
         "supported_formats": [
             "shorts_vertical_9_16",
@@ -128,8 +129,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "رحلة في أعماق الماضي • حكايات التاريخ المنسية • أسرار الحضارات",
         "bio": "رحلة وثائقية سينمائية في أعماق الماضي، المدن الغارقة، والاكتشافات التاريخية المذهلة بالعامية المصرية.",
         "voice_style": "lost_epochs_narrator",
-        "voice_model_id": "bd2f5485854f495688f65bcabb15b9b5",
-        "voice_key_env": "FISH_KEY_3",
         "visual_style": "35mm_historical_archaeological_documentary",
         "theme": "journey_into_the_past_and_civilizations",
         "account_id": "6af64cad70aaae20bcd6cf27",
@@ -172,8 +171,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "ألغاز التاريخ الغامضة • الجيوش والمخطوطات المفقودة • أسرار عجز عنها العلم",
         "bio": "أعظم ألغاز التاريخ المحيرة، الجيوش المفقودة، المخطوطات السرية، والوقائع التاريخية التي عجز العلماء عن تفسيرها لقرون.",
         "voice_style": "classified_narrator",
-        "voice_model_id": "5d97bfa772364271bedb95cce52f71f7",
-        "voice_key_env": "FISH_KEY_4",
         "visual_style": "100_percent_photorealistic_live_action_historical_mysteries_35mm",
         "theme": "baffling_historical_mysteries_and_lost_history_enigmas",
         "account_id": "6af64d29efd2b6c0405a4142",
@@ -216,8 +213,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "الخيال العلمي بكل أنواعه • السفر عبر الزمن • أسرار الفضاء والمستقبل",
         "bio": "الخيال العلمي بكل أنواعه: الفضاء السحيق، السفر عبر الزمن، الأكوان الموازية، الذكاء الاصطناعي، والحضارات الفضائية.",
         "voice_style": "cosmic_narrator",
-        "voice_model_id": "f643b797ecc748929541542e05c0b4f5",
-        "voice_key_env": "FISH_KEY_5",
         "visual_style": "35mm_imax_scifi_all_subgenres",
         "theme": "all_types_of_science_fiction_and_cosmic_mysteries",
         "account_id": "6af65549147a9f6777bc6b74",
@@ -260,8 +255,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "روايات وقصص بكل أنواعها • واقعية وخيالية • دراما وتشويق",
         "bio": "روايات وقصص مشوقة بكل أنواعها، واقعية وخيالية، بصوت راوٍ واحد ثابت الهوية 100% طوال الفيديو مع ارتفاع وتغير نبرة الصوت والانفعال الدرامي طبيعياً حسب الموقف (بدون تغيير الصوت نفسه).",
         "voice_style": "kore_daftar_rawi_single_voice_dynamic_arc",
-        "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
-        "voice_key_env": "GEMINI_API_KEY_6",
         "single_speaker_lock": True,
         "dynamic_emotion_envelope": True,
         "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
@@ -312,8 +305,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "وثائقي تحقيقي مشوق • تحقيقات FBI وسرقات ضخمة • ألغاز تاريخية وجرائم غامضة",
         "bio": "وثائقي تحقيقي مشوق وسينمائي داكن وواقعي (Dark Realistic Investigative Documentary): ألغاز تاريخية، جرائم معقدة، تحقيقات FBI، وسرقات ضخمة، بهوك صادم في أول 3 ثوانٍ للشورتس أو فصول تحقيقية مشوقة للفيديوهات الطويلة، مع مشاهد ملفات وأدلة وخرائط وإضاءة خافتة وواقعية تحقيقية 100% (ممنوع الكرتون أو الأنمي أو الرسومات الطفولية نهائياً).",
         "voice_style": "kore_eldalil_elakhir_investigative_doc",
-        "voice_model_id": "GEMINI_STUDIO_KORE_AR_EG",
-        "voice_key_env": "GEMINI_API_KEY_11",
         "directing_mode": "DARK_REALISTIC_INVESTIGATIVE_DOCUMENTARY",
         "supported_formats": [
             "shorts_vertical_9_16",
@@ -568,7 +559,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "Gripping Stories • Real & Fictional • Single-Narrator Dramatic Arc",
         "bio": "Captivating real and fictional stories across all genres told by a single consistent human narrator with dynamic emotional intensity.",
         "voice_style": "english_storyteller_dynamic_arc",
-        "voice_model_id": "GEMINI_STUDIO_KORE_EN_US",
         "single_speaker_lock": True,
         "dynamic_emotion_envelope": True,
         "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
@@ -618,7 +608,6 @@ MASTER_EMPIRE_CHANNELS = [
         "tagline": "Dark Investigative Documentary • FBI Dossiers & Massive Heists • Unsolved Mysteries",
         "bio": "Dark realistic investigative documentaries covering FBI cold cases, impossible museum heists, forensic breakthroughs, and historical mysteries.",
         "voice_style": "english_investigative_detective_doc",
-        "voice_model_id": "GEMINI_STUDIO_KORE_EN_US",
         "directing_mode": "DARK_REALISTIC_INVESTIGATIVE_DOCUMENTARY",
         "supported_formats": [
             "shorts_vertical_9_16",

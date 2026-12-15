@@ -92,6 +92,9 @@ CHARACTER_VOICE_MODELS = {
     "kore_daftar_rawi": "GEMINI_STUDIO_KORE_AR_EG",
     "kore_eldalil_elakhir": "GEMINI_STUDIO_KORE_AR_EG",
     "gemini_kore": "GEMINI_STUDIO_KORE_AR_EG",
+    # الأزواج الإنجليزية 6 و7 — نفس صوت Kore بصيغة en-US
+    "kore_storytellers_ledger_en": "GEMINI_STUDIO_KORE_EN_US",
+    "kore_the_final_clue_en": "GEMINI_STUDIO_KORE_EN_US",
 
     # أصوات إنجليزية وثائقية (مرتبطة بموديلات S3 الفعالة متعددة اللغات)
     "narrator_en": "5d97bfa772364271bedb95cce52f71f7",
