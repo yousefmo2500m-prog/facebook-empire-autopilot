@@ -231,8 +231,13 @@ def probe_zerogpu(token: str, space: str = PROBE_SPACE, timeout: int = 25) -> Di
         try:
             c = Client(space, token=token, verbose=False)
             info = c.view_api(return_format="dict", print_info=False)
-            out["quota_free"] = True
-            out["message"] = "المساحة متاحة للحساب (لم يتم استهلاك أي ثانية بعد)"
+            # 🔴 إصلاح (15-12-2026): view_api بيأكد إن المساحة موجودة بس — مش إن
+            # الحصة موجودة. run 49562750397 أبلغ عن «200/202 بحصة متاحة» بينما كل
+            # الطلبات الحقيقية كانت بترفض بـ «exceeded your free ZeroGPU quota».
+            # فبقى المسبار هنا أمانة: reachable=True و quota_free=None (غير مقيس).
+            out["quota_free"] = None
+            out["reachable"] = True
+            out["message"] = "المساحة متاحة للحساب — الحصة غير مقيسة (الفحص الحقيقي بيحصل عند أول استدعاء)"
             out["api_available"] = bool(info)
         except Exception as e:
             msg = str(e)
@@ -265,7 +270,10 @@ if __name__ == "__main__":
                       exhausted=(r.get("quota_free") is False))
             print(f"  {name:14s} quota_free={r.get('quota_free')} account={r.get('account')} {str(r.get('message'))[:60]}")
         free = sum(1 for r in res if r.get("quota_free") is True)
-        print(f"\n[ZeroGPU] حسابات بحصة متاحة الآن: {free}/{len(res)}")
+        reach = sum(1 for r in res if r.get("reachable"))
+        dead = sum(1 for r in res if r.get("quota_free") is False)
+        print(f"\n[ZeroGPU] مساحات قابلة للوصول: {reach}/{len(res)} | حصة مقيسة فاضية: {dead} | حصة مقيسة موجودة: {free}")
+        print("[ZeroGPU] ⚠️ «قابلة للوصول» لا تعني «الحصة موجودة» — الحصة الحقيقية بتُعرف من أول استدعاء فعلي لكل حساب.")
         (STATE / "hf_zerogpu_probe.json").parent.mkdir(parents=True, exist_ok=True)
         (STATE / "hf_zerogpu_probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
         sys.exit(0)
