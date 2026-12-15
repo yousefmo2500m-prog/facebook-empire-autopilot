@@ -109,3 +109,33 @@ print("WAN22_DONE", OUT)
 '''
 
 CELLS = [CONFIG_CELL, INSTALL_CELL, IMAGE_CELL, GEN_CELL, CHECK_CELL]
+
+# خلية تشخيص خفيفة — بتحدد: الـGPU، الاتصال، والـDNS
+DIAG_CELL = '''import os, socket, subprocess, sys
+print("== DIAG ==", flush=True)
+try:
+    import torch
+    print("torch:", torch.__version__, "| cuda:", torch.cuda.is_available(),
+          "|", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no-gpu", flush=True)
+except Exception as e:
+    print("torch import failed:", repr(e)[:200], flush=True)
+for host in ("huggingface.co", "pypi.org", "www.kaggle.com", "cdn-lfs.huggingface.co"):
+    try:
+        print("dns", host, "->", socket.gethostbyname(host), flush=True)
+    except Exception as e:
+        print("dns", host, "FAILED", repr(e)[:120], flush=True)
+try:
+    out = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
+                         capture_output=True, text=True, timeout=30)
+    print("nvidia-smi:", (out.stdout or out.stderr).strip()[:200], flush=True)
+except Exception as e:
+    print("nvidia-smi failed:", repr(e)[:160], flush=True)
+try:
+    out = subprocess.run([sys.executable, "-c",
+                          "import urllib.request;print(urllib.request.urlopen('https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers',timeout=30).status)"],
+                         capture_output=True, text=True, timeout=60)
+    print("hf-http:", (out.stdout or out.stderr).strip()[:200], flush=True)
+except Exception as e:
+    print("hf-http failed:", repr(e)[:160], flush=True)
+print("== DIAG DONE ==", flush=True)
+'''

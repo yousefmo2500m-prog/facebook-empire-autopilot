@@ -353,6 +353,21 @@ def _cells() -> List[str]:
     return list(mod.CELLS)
 
 
+def build_diag_notebook() -> str:
+    """نوتبوك تشخيص صغير — بيقول حالة الـGPU والاتصال والـDNS."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wan22_cells", str(CELLS_PATH))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {},
+                     "outputs": [], "source": [mod.DIAG_CELL]}],
+          "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python",
+                                      "name": "python3"},
+                       "language_info": {"name": "python", "version": "3.10"}},
+          "nbformat": 4, "nbformat_minor": 5}
+    return json.dumps(nb, ensure_ascii=False)
+
+
 def build_notebook(cfg: Dict[str, Any]) -> str:
     """يبني ملف `.ipynb` من الخلايا مع حقن الإعدادات."""
     import json as _json
@@ -379,11 +394,12 @@ def build_notebook(cfg: Dict[str, Any]) -> str:
     return _json.dumps(nb, ensure_ascii=False)
 
 
-def _metadata(username: str) -> Dict[str, Any]:
+def _metadata(username: str, code_file: str = "wan22_i2v.ipynb",
+              title: str = "wan22 i2v 5b", slug: str = "") -> Dict[str, Any]:
     return {
-        "title": "wan22 i2v 5b",
-        "id": f"{username}/{KERNEL_SLUG}",
-        "code_file": "wan22_i2v.ipynb",
+        "title": title,
+        "id": f"{username}/{slug or KERNEL_SLUG}",
+        "code_file": code_file,
         "language": "python",
         "kernel_type": "notebook",
         "enable_gpu": True,
@@ -543,6 +559,8 @@ def generate_wan22_clip(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--diag", action="store_true",
+                    help="نوتبوك تشخيص صغير: GPU + اتصال + DNS")
     ap.add_argument("--logs", default="", help="إحضار لوج نوتبوك موجود (user/slug)")
     ap.add_argument("--attach", default="", help="تكملة نوتبوك موجود وتنزيل مخرجاته")
     ap.add_argument("--introspect", action="store_true",
@@ -560,6 +578,44 @@ if __name__ == "__main__":
     ap.add_argument("--slot", type=int, default=0)
     ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
     a = ap.parse_args()
+
+    if a.diag:
+        os.environ[ENABLED_ENV] = "1"
+        slots0 = slots_with_usernames()
+        if not slots0:
+            raise SystemExit("مفيش حسابات Kaggle")
+        slot = slots0[(int(a.slot) - 1) % len(slots0)] if int(a.slot) > 0 else slots0[0]
+        work = Path(tempfile.mkdtemp(prefix="wan22_diag_"))
+        (work / "diag.ipynb").write_text(build_diag_notebook(), encoding="utf-8")
+        (work / "kernel-metadata.json").write_text(json.dumps(
+            _metadata(slot["username"] or "diag", code_file="diag.ipynb",
+                      title="wan22 diag", slug="wan22-diag"), encoding="utf-8"),
+            encoding="utf-8")
+        api = _api(slot["username"], slot["key"])
+        push = api.kernels_push(str(work), acc="GPU")
+        ref = str(getattr(push, "ref", None) or getattr(push, "url", None) or "")
+        for prefix in ("/code/", "/code"):
+            if ref.startswith(prefix):
+                ref = ref[len(prefix):]
+        ref = ref.strip("/")
+        print("diag kernel:", ref)
+        t0 = time.time()
+        last = ""
+        while time.time() - t0 < 900:
+            time.sleep(15)
+            try:
+                last = _status_text(api.kernels_status(ref))
+            except Exception as e:
+                last = f"status-error: {type(e).__name__}"
+            print("  …", last, f"({time.time()-t0:.0f}s)")
+            if any(x in last.lower() for x in ("complete", "success", "done", "error", "failed")):
+                break
+        print("== LOG ==")
+        try:
+            print(api.kernels_logs(ref))
+        except Exception as e:
+            print("logs failed:", repr(e)[:200])
+        sys.exit(0)
 
     if a.logs:
         slots0 = slots_with_usernames()

@@ -76,6 +76,15 @@ jobs:
           python -u wan22_kaggle.py --verify | tee state/wan22_verify.txt
           echo "== تم =="
 
+      - name: 🩺 تشخيص البيئة (GPU + اتصال + DNS)
+        if: inputs.mode == 'diag'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          mkdir -p state/wan22_probe
+          python -u wan22_kaggle.py --diag --slot "${{ inputs.slot }}" 2>&1 | tee state/wan22_probe/diag.log
+          echo "== التشخيص خلص =="
+
       - name: 📜 لوج نوتبوك موجود (اختياري)
         if: inputs.mode == 'logs'
         env:
@@ -139,6 +148,7 @@ jobs:
           cp state/wan22_keys.txt state/wan22_probe/keys.txt 2>/dev/null || true
           cp state/wan22_discover.txt state/wan22_probe/discover.txt 2>/dev/null || true
           cp state/wan22_introspect.txt state/wan22_probe/introspect.txt 2>/dev/null || true
+          cp state/wan22_probe/diag.log state/wan22_probe/diag_saved.log 2>/dev/null || true
           git add state/wan22_probe state/wan22_verify.txt state/wan22_keys.txt state/wan22_discover.txt state/wan22_introspect.txt || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: Wan2.2 Kaggle probe report"
