@@ -108,7 +108,39 @@ assert os.path.exists(OUT) and os.path.getsize(OUT) > 200_000, "output missing/t
 print("WAN22_DONE", OUT)
 '''
 
-CELLS = [CONFIG_CELL, INSTALL_CELL, IMAGE_CELL, GEN_CELL, CHECK_CELL]
+# خلية 0.5: فحص مسبقة سريع — لو مفيش GPU أو مفيش اتصال نوقف فورًا (بدل ما نضيع 25 دقيقة)
+PREFLIGHT_CELL = """import os, socket, subprocess, sys, time
+t0 = time.time()
+try:
+    import torch
+    has_gpu = bool(torch.cuda.is_available())
+    gpu_name = torch.cuda.get_device_name(0) if has_gpu else "no-gpu"
+    torch_ver = torch.__version__
+except Exception as e:
+    has_gpu, gpu_name, torch_ver = False, f"torch-error:{type(e).__name__}", "?"
+print(f"[PREFLIGHT] torch={torch_ver} gpu={has_gpu} ({gpu_name})", flush=True)
+if not has_gpu:
+    print("[PREFLIGHT] لا يوجد GPU في الجلسة — Kaggle بيطلب تحقق الهاتف للـGPU. أوقف فورًا.", flush=True)
+    raise SystemExit("WAN22_NO_GPU")
+_net = False
+for cmd in (["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "20",
+             "https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers"],
+            [sys.executable, "-m", "pip", "download", "-q", "--no-deps", "-d", "/tmp/_netprobe", "six"]):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            _net = True
+            break
+    except Exception:
+        pass
+print("[PREFLIGHT] internet:", "ON" if _net else "OFF", flush=True)
+if not _net:
+    print("[PREFLIGHT] مفيش اتصال — Kaggle بيطلب تحقق الهاتف للإنترنت. أوقف فورًا.", flush=True)
+    raise SystemExit("WAN22_NO_NET")
+print(f"[PREFLIGHT] البيئة جاهزة ({time.time()-t0:.0f}s)", flush=True)
+"""
+
+CELLS = [CONFIG_CELL, PREFLIGHT_CELL, INSTALL_CELL, IMAGE_CELL, GEN_CELL, CHECK_CELL]
 
 # خلية تشخيص خفيفة — بتحدد: الـGPU، الاتصال، والـDNS
 DIAG_CELL = '''import os, socket, subprocess, sys
