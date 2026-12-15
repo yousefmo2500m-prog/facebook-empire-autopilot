@@ -218,18 +218,21 @@ def _import_kaggle_api():
 def _api(username: str, key: str):
     """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات.
 
-    توكن KGAT (OAuth قصير الأجل) بيتحط في KAGGLE_API_TOKEN + KAGGLE_USERNAME
-    أيًا كان — الـ package بياخده من هناك. ولو مفيش اسم مستخدم بنحط
-    اسم وهمي: التوكن هو اللي بيقرر الحساب الحقيقي.
+    توكن KGAT (OAuth قصير الأجل) بيتحط في `KAGGLE_API_TOKEN`، والـ package
+    بيعمل introspect للتوكن ويطلّع **اسم المستخدم الحقيقي** — يعني من غير
+    ما نخمّن ولا نحط اسم وهمي.
     """
     KaggleApi = _import_kaggle_api()
+    d = Path(tempfile.mkdtemp(prefix="kaggle_"))
     bearer = str(key).lower().startswith("kgat_")
-    d = _config_dir(username or "token-user", key)
+    if bearer:
+        (d / "kaggle.json").write_text(json.dumps({}), encoding="utf-8")
+        os.environ["KAGGLE_API_TOKEN"] = key
+    else:
+        (d / "kaggle.json").write_text(
+            json.dumps({"username": username, "key": key}), encoding="utf-8")
     old = os.environ.get("KAGGLE_CONFIG_DIR")
     os.environ["KAGGLE_CONFIG_DIR"] = str(d)
-    if bearer:
-        os.environ["KAGGLE_API_TOKEN"] = key
-        os.environ.setdefault("KAGGLE_USERNAME", username or "token-user")
     try:
         api = KaggleApi()
         api.authenticate()
@@ -238,7 +241,31 @@ def _api(username: str, key: str):
             os.environ.pop("KAGGLE_CONFIG_DIR", None)
         else:
             os.environ["KAGGLE_CONFIG_DIR"] = old
+        if bearer:
+            os.environ.pop("KAGGLE_API_TOKEN", None)
     return api
+
+
+def _username_of(api) -> str:
+    """اسم المستخدم الحقيقي اللي الـ package استخرجه من التوكن."""
+    try:
+        return str(api.config_values.get(api.CONFIG_NAME_USER, "") or "")
+    except Exception:
+        return ""
+
+
+def slots_with_usernames() -> List[Dict[str, str]]:
+    """نفس `load_slots` بس مع اسم مستخدم حقيقي لكل توكن KGAT (via introspect)."""
+    slots = load_slots()
+    for s in slots:
+        if s.get("bearer") and not s.get("username"):
+            try:
+                api = _api("", s["key"])
+                s["username"] = _username_of(api)
+            except Exception as e:
+                s["username"] = ""
+                s["username_error"] = f"{type(e).__name__}: {str(e)[:120]}"
+    return slots
 
 
 def discover_env() -> List[Dict[str, str]]:
@@ -260,7 +287,7 @@ def discover_env() -> List[Dict[str, str]]:
 def verify_slots(slots: Optional[List[Dict[str, str]]] = None,
                  timeout: int = 30) -> Dict[str, Any]:
     """فحص حي لكل حساب: هل المفتاح صالح وهل الحساب موجود؟"""
-    slots = slots if slots is not None else load_slots()
+    slots = slots if slots is not None else slots_with_usernames()
     out: Dict[str, Any] = {"slots_found": len(slots), "ok": [], "bad": [],
                            "raw": [], "env_discovery": discover_env()}
     for s in slots:
@@ -372,10 +399,10 @@ def generate_wan22_clip(
     if not enabled():
         return {"success": False, "engine": "wan22_kaggle",
                 "reason": f"{ENABLED_ENV} مش مفعّل — المحرك اختياري ومشغّلش في الإنتاج."}
-    slots = load_slots()
+    slots = slots_with_usernames()
     if not slots:
         return {"success": False, "engine": "wan22_kaggle",
-                "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_USERNAME + KAGGLE_KEY_n)."}
+                "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_KEY_n / KAGGLE_API_TOKEN)."}
     slot = slots[slot_idx % len(slots)]
 
     # أبعاد 720p (الموديل بيعتمد مساحة ثابتة 1280*704 / 704*1280)
