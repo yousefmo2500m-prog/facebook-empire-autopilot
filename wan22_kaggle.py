@@ -60,11 +60,16 @@ def _mask(v: str) -> str:
 
 
 def load_slots() -> List[Dict[str, str]]:
-    """يقرا حسابات Kaggle من البيئة: KAGGLE_USERNAME[_n] + KAGGLE_KEY[_n].
+    """يقرا حسابات Kaggle من البيئة.
 
-    بيرجع كمان:
-      · مفتاح فيه `username:key` (لو يكون مخزّن مدمج).
-      · `KAGGLE_USER[_n]` كاسم مستخدم بديل.
+    الشكل الحديث (اللي موجود عندنا فعلاً): `KAGGLE_KEY_n = KGAT_...`
+    ده **توكن OAuth قصير الأجل** بيشتغل كـ `Authorization: Bearer KGAT_...`
+    على www.kaggle.com — من غير اسم مستخدم. والـ kaggle package بيستخدمه
+    كـ `KAGGLE_API_TOKEN` (أو KAGGLE_KEY).
+
+    الشكل القديم: `KAGGLE_USERNAME[_n]` + `KAGGLE_KEY[_n]` (مفتاح دائم).
+
+    كمان بيدعم: مفتاح مدمج `username:key` و`KAGGLE_USER[_n]`.
     """
     users: List[str] = []
     for name in ["KAGGLE_USERNAME"] + [f"KAGGLE_USERNAME_{i}" for i in range(1, 11)]:
@@ -77,22 +82,25 @@ def load_slots() -> List[Dict[str, str]]:
             users.append(v)
 
     raw_keys: List[str] = []
-    for name in ["KAGGLE_KEY"] + [f"KAGGLE_KEY_{i}" for i in range(1, 11)]:
+    for name in ["KAGGLE_API_TOKEN"] + [f"KAGGLE_API_TOKEN_{i}" for i in range(1, 11)] + \
+                 ["KAGGLE_KEY"] + [f"KAGGLE_KEY_{i}" for i in range(1, 11)]:
         v = str(os.environ.get(name, "")).strip()
         if v and v not in raw_keys:
             raw_keys.append(v)
 
     slots: List[Dict[str, str]] = []
     for i, raw in enumerate(raw_keys, start=1):
-        user, key = "", raw
-        if ":" in raw and not raw.lower().startswith(("eyj", "hf_")):
+        user, key, bearer = "", raw, bool(raw.lower().startswith("kgat_"))
+        if ":" in raw and not raw.lower().startswith(("eyj", "hf_", "kgat_")):
             maybe_user, maybe_key = raw.split(":", 1)
             if maybe_user.strip() and maybe_key.strip():
                 user, key = maybe_user.strip(), maybe_key.strip()
         if not user:
             user = users[(i - 1) % len(users)] if users else ""
-        if user and key:
-            slots.append({"slot": str(i), "username": user, "key": key})
+        # التوكن القصير مش محتاج اسم مستخدم للاستعمال عبر الـAPI العلني
+        if key and (user or bearer):
+            slots.append({"slot": str(i), "username": user, "key": key,
+                          "bearer": bearer})
     return slots
 
 
@@ -189,11 +197,20 @@ def _config_dir(username: str, key: str) -> Path:
 
 
 def _api(username: str, key: str):
-    """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات."""
+    """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات.
+
+    توكن KGAT (OAuth قصير الأجل) بيتحط في KAGGLE_API_TOKEN + KAGGLE_USERNAME
+    أيًا كان — الـ package بياخده من هناك. ولو مفيش اسم مستخدم بنحط
+    اسم وهمي: التوكن هو اللي بيقرر الحساب الحقيقي.
+    """
     from kaggle.api.kaggle_api_extended import KaggleApi  # بيّة في الـ workflow
-    d = _config_dir(username, key)
+    bearer = str(key).lower().startswith("kgat_")
+    d = _config_dir(username or "token-user", key)
     old = os.environ.get("KAGGLE_CONFIG_DIR")
     os.environ["KAGGLE_CONFIG_DIR"] = str(d)
+    if bearer:
+        os.environ["KAGGLE_API_TOKEN"] = key
+        os.environ.setdefault("KAGGLE_USERNAME", username or "token-user")
     try:
         api = KaggleApi()
         api.authenticate()
@@ -228,10 +245,13 @@ def verify_slots(slots: Optional[List[Dict[str, str]]] = None,
     out: Dict[str, Any] = {"slots_found": len(slots), "ok": [], "bad": [],
                            "raw": [], "env_discovery": discover_env()}
     for s in slots:
-        rec = {"slot": s["slot"], "username": s["username"], "key": _mask(s["key"])}
+        rec = {"slot": s["slot"], "username": s["username"] or "(bearer)",
+               "key": _mask(s["key"]), "bearer": s.get("bearer", False)}
         try:
             api = _api(s["username"], s["key"])
-            kerns = api.kernels_list(user=s["username"], page_size=1)
+            who = s["username"] or None
+            kerns = api.kernels_list(user=who, page_size=1) if who else \
+                api.kernels_list(mine=True, page_size=1)
             rec["reachable"] = True
             rec["kernels_visible"] = len(kerns or [])
             out["ok"].append(rec)
@@ -362,16 +382,17 @@ def generate_wan22_clip(
     work = Path(tempfile.mkdtemp(prefix="wan22_"))
     try:
         (work / "wan22_i2v.ipynb").write_text(build_notebook(cfg), encoding="utf-8")
-        meta = _metadata(slot["username"])
+        meta = _metadata(slot["username"] or f"token-slot-{slot['slot']}")
         (work / "kernel-metadata.json").write_text(
             json.dumps(meta, ensure_ascii=False), encoding="utf-8")
 
-        print(f"🚀 [WAN22/KAGGLE] slot={slot['slot']} user={slot['username']} "
+        print(f"🚀 [WAN22/KAGGLE] slot={slot['slot']} user={slot['username'] or '(bearer)'} "
               f"{w}x{h} frames={frames_fallbacks[:1]} → {slot['username']}/{KERNEL_SLUG}")
         api = _api(slot["username"], slot["key"])
         t0 = time.time()
         push = api.kernels_push(str(work), acc="GPU")
-        ref = getattr(push, "ref", None) or getattr(push, "url", None) or f"{slot['username']}/{KERNEL_SLUG}"
+        who = slot["username"] or f"token-slot-{slot['slot']}"
+        ref = getattr(push, "ref", None) or getattr(push, "url", None) or f"{who}/{KERNEL_SLUG}"
         kernel_str = str(ref)
         print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
 
