@@ -386,6 +386,30 @@
         }
       ],
       "performance_log": {}
+    },
+    {
+      "timestamp": 1797304556,
+      "channel_id": "fb_ch1_mythic_lore",
+      "channel_name": "سِـرداب الأسـاطـيـر",
+      "channel_slug": "ch1_serdab_alasateer",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 0,
+      "winner_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
+      "thumb_3words": "الوثيقة بتصرخ دلوقتي!",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797304965,
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "channel_name": "Mythic Vault",
+      "channel_slug": "ch8_mythic_vault_en",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 1,
+      "winner_title": "The Forbidden File Exposed: Our Ancient Myths Are Completely Wrong!",
+      "thumb_3words": "THE DOCUMENT SCREAMS!",
+      "candidates_count": 3
     }
   ]
 }
