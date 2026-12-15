@@ -53,6 +53,15 @@ def resolve_youtube_binding(channel_info: Dict[str, Any]):
     slug = str(channel_info.get("slug") or "")
     num = str(channel_info.get("channel_num") or "")
     expected = str(channel_info.get("youtube_channel_id") or "").strip()
+    # احتياطي صريح: أسرار YOUTUBE_CHANNEL_ID_<n> بتتخزن بنفس الترتيب (6/7/13/14 → 1..4).
+    # المانيفست هو الأصل، لكن لو ناقص أو اتغير الرقم ده بيسدّ الفراغ من غير تخمين.
+    if not expected:
+        for cand in (f"YOUTUBE_CHANNEL_ID_{num}", f"YOUTUBE_CHANNEL_ID_{slug}",
+                     f"YOUTUBE_CHANNEL_ID_CH{num}"):
+            v = os.getenv(cand, "").strip()
+            if v:
+                expected = v
+                break
     chain = []
     explicit = str(channel_info.get("youtube_token_env") or "").strip()
     if explicit:
