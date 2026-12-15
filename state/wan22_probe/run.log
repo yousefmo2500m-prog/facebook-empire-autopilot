@@ -1,5 +1,27 @@
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+🚀 [WAN22/KAGGLE] slot=2 user=marslinomunir 704x1280 frames=[121] → marslinomunir/wan22-i2v-5b
+[✓] اتدفع النوتبوك: /code/marslinomunir/wan22-i2v-5b (1s)
+   … status-error: ValueError: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{ver (21s)
 {
  "success": false,
  "engine": "wan22_kaggle",
- "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_USERNAME + KAGGLE_KEY_n)."
+ "reason": "النوتبوك فشل على Kaggle: status-error: ValueError: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{ver",
+ "kernel": "/code/marslinomunir/wan22-i2v-5b"
 }
