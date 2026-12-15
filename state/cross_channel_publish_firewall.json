@@ -203,6 +203,18 @@
       "video_sha": "4e1d72848ca9f8d919b7",
       "norm_title": "secret file: the lost mystery that shakes ancient legends!",
       "video_file": "fb_ch6_mythic_vault_en_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "855950986de9e49e1ae3",
+      "norm_title": "الملف السري يكشف لغز الأساطير المفقود اللي هيفجر دماغك!",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "video_sha": "2a26d8634feba6b0f9be",
+      "norm_title": "the secret file reveals a lost myth that will blow your mind",
+      "video_file": "fb_ch6_mythic_vault_en_reel.mp4"
     }
   ]
 }

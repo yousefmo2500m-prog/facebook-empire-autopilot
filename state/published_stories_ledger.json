@@ -5414,18 +5414,72 @@
       ],
       "fingerprint": "7521b6f503b8c470",
       "created_at": "2026-12-14T17:25:19Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_280_89968",
+      "title": "الختم الأحمر اتكسر وفتح بوابة ضوئية في قلب الغرفة؟",
+      "core_entities": [
+        "الختم",
+        "الاحمر",
+        "اتكسر",
+        "وفتح",
+        "بوابه",
+        "ضوئيه",
+        "الغرفه؟",
+        "جديد"
+      ],
+      "fingerprint": "909cc7ece8d3456c",
+      "created_at": "2026-12-14T23:13:00Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_282_90028",
+      "title": "الملف السري يكشف لغز الأساطير المفقود اللي هيفجر دماغك!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يكشف",
+        "الاساطير",
+        "المفقود",
+        "اللي",
+        "هيفجر",
+        "دماغك"
+      ],
+      "fingerprint": "bb4efbd087288843",
+      "created_at": "2026-12-14T23:14:01Z"
+    },
+    {
+      "channel_id": "fb_ch6_mythic_vault_en",
+      "slug": "ch8_mythic_vault_en",
+      "topic_key": "ch1_serdab_alasateer_inf_282_90028_en",
+      "title": "The Secret File Reveals A Lost Myth That Will Blow Your Mind",
+      "core_entities": [
+        "secret",
+        "file",
+        "reveals",
+        "lost",
+        "myth",
+        "that",
+        "will",
+        "blow"
+      ],
+      "fingerprint": "aace1ff7b8acfd0a",
+      "created_at": "2026-12-14T23:26:24Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 79,
+    "ch1_serdab_alasateer": 81,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 28,
     "ch9_between_worlds_en": 24,
-    "ch8_mythic_vault_en": 26,
+    "ch8_mythic_vault_en": 27,
     "ch11_classified_files_en": 8,
     "ch14_the_final_clue_en": 4,
     "ch13_storytellers_ledger_en": 4
