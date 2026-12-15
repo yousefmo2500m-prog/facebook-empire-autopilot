@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install deps
-        run: pip install -q kaggle requests pillow
+        run: pip install -q kaggle six requests pillow
 
       - name: 🔑 تجربة شكل مفاتيح KAGGLE (حي)
         if: inputs.mode == 'verify'

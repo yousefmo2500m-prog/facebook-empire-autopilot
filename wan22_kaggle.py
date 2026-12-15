@@ -35,7 +35,7 @@ DEFAULT_MODEL_ID = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 KERNEL_SLUG = "wan22-i2v-5b"
 ENABLED_ENV = "EQ_WAN22_ENABLED"
 # أخف نداء على www.kaggle.com بيتفرّق بين «توكن مفيد» و«توكن مرفوض»
-PROBE_URL = "https://www.kaggle.com/api/v1/kernels/status/wan22-i2v-5b"
+PROBE_URL = "https://www.kaggle.com/api/v1/kernels/list?mine=true"
 # سقف زمني افتراضي لكل مقطع (تحميل الموديل ~5-8 دقايق + التوليد)
 DEFAULT_BUDGET_SEC = 900.0
 
@@ -196,6 +196,25 @@ def _config_dir(username: str, key: str) -> Path:
     return d
 
 
+def _import_kaggle_api():
+    """يستورد الـ kaggle package المثبّت حتى لو كان فيه مجلد `kaggle/` في الريبو.
+
+    الريبو فيه `kaggle/wan22_cells.py` — ومجلد من غير `__init__.py` بيشتغل
+    كـ namespace package في Python 3، فيظلّ بدل الـ package المثبّت. هنا بنبعد
+    مسار الريبو مؤقتًا من sys.path عشان الاستيراد ياخد المكتبة الصح.
+    """
+    import sys
+    cwd = os.path.abspath(os.getcwd())
+    saved = list(sys.path)
+    sys.path = [p for p in sys.path
+                if os.path.abspath(p or cwd) != cwd]
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        return KaggleApi
+    finally:
+        sys.path = saved
+
+
 def _api(username: str, key: str):
     """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات.
 
@@ -203,7 +222,7 @@ def _api(username: str, key: str):
     أيًا كان — الـ package بياخده من هناك. ولو مفيش اسم مستخدم بنحط
     اسم وهمي: التوكن هو اللي بيقرر الحساب الحقيقي.
     """
-    from kaggle.api.kaggle_api_extended import KaggleApi  # بيّة في الـ workflow
+    KaggleApi = _import_kaggle_api()
     bearer = str(key).lower().startswith("kgat_")
     d = _config_dir(username or "token-user", key)
     old = os.environ.get("KAGGLE_CONFIG_DIR")
