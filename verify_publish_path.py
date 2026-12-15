@@ -1,41 +1,50 @@
 # -*- coding: utf-8 -*-
-"""يحاكي بالظبط resolver النشر في direct_empire_publisher على الـ14 قناة"""
+"""يتحقق من مسار النشر لكل القنوات الـ14 — باستخدام نفس الـ resolver الموجود في direct_empire_publisher.
+
+🔴 يوتيوب وتيك توك مربوطين لزوجين بس (الأزواج 6 و7 = 4 قنوات لكل منصة) —
+باقي الأزواج فيسبوك فقط. أي قناة ليها `youtube_token_env` في المنيفست هي الوحيدة
+اللي المفروض يُتوقع لها يوتيوب.
+"""
 import os
 import _env_loader
 from branding_manifest import MASTER_EMPIRE_CHANNELS as M
+from direct_empire_publisher import resolve_youtube_binding, verify_youtube_channel, get_youtube_access_token
 
-_YT_ALIASES = {
-    "ch6_daftar_rawi": ["ch6_daftar_rawi", "CH6", "1"],
-    "ch7_aldalil_alakhir": ["ch7_aldalil_alakhir", "CH7", "2"],
-    "ch13_storytellers_ledger_en": ["ch13_storytellers_ledger_en", "CH13", "3"],
-    "ch14_the_final_clue_en": ["ch14_the_final_clue_en", "CH14", "4"],
-}
 
-def resolve(c):
-    slug = c.get("slug", ""); num = c.get("channel_num", "")
-    at = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{slug}")
-    cid, csec = os.getenv("YOUTUBE_CLIENT_ID"), os.getenv("YOUTUBE_CLIENT_SECRET")
-    rt = (os.getenv(f"YOUTUBE_REFRESH_TOKEN_{slug}")
-          or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{num}")
-          or os.getenv(f"YOUTUBE_REFRESH_TOKEN_{str(slug).upper()}")
-          or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{str(slug).upper()}"))
-    if not rt:
-        for a in _YT_ALIASES.get(str(slug), []):
-            rt = os.getenv(f"YOUTUBE_REFRESH_TOKEN_{a}")
-            if rt: break
-    via = "-"
-    if at: via = "ACCESS"
-    elif rt:
-        for cand in [str(slug), f"CH{num}", str(slug).upper()] + _YT_ALIASES.get(str(slug), []):
-            if os.getenv(f"YOUTUBE_REFRESH_TOKEN_{cand}"):
-                via = f"RT_{cand}"; break
-    return bool(at or (cid and csec and rt)), via
+def tiktok_bound(c):
+    return bool(c.get("tiktok_account_id") and c.get("tiktok_zernio_key_env")
+                and os.getenv(c.get("tiktok_zernio_key_env", "")))
 
-print(f"{'pair':5}{'lang':6}{'slug':32}{'token':7}{'via'}")
-found = 0
-for c in sorted(M, key=lambda x: (x.get("pair_id") or 0, x.get("lang"))):
-    ok, via = resolve(c)
-    found += ok
-    print(f"{c.get('pair_id'):<5}{c.get('lang'):<6}{str(c.get('slug'))[:30]:32}{'YES' if ok else '-':7}{via}")
-print(f"\n=== {found}/14 قناة عندها توكن يوتيوب ===")
+
+print(f"{'pair':5}{'lang':6}{'slug':32}{'YT':4}{'via':38}{'TT':4}")
+yt_ok = tt_ok = 0
+for c in sorted(M, key=lambda x: (x.get("pair_id") or 0, x.get("lang") or "")):
+    rt, via, expected = resolve_youtube_binding(c)
+    has_yt = bool(os.getenv("YOUTUBE_CLIENT_ID") and os.getenv("YOUTUBE_CLIENT_SECRET") and rt)
+    has_tt = tiktok_bound(c)
+    yt_ok += has_yt
+    tt_ok += has_tt
+    print(f"{c.get('pair_id'):<5}{c.get('lang'):<6}{str(c.get('slug'))[:30]:32}"
+          f"{'YES' if has_yt else '-':4}{(via or '-')[:36]:38}{'YES' if has_tt else '-':4}")
+
+print(f"\n=== يوتيوب: {yt_ok}/14 قناة | تيك توك: {tt_ok}/14 قناة ===")
 print("client_id:", bool(os.getenv('YOUTUBE_CLIENT_ID')), "| secret:", bool(os.getenv('YOUTUBE_CLIENT_SECRET')))
+
+# فحص حي: كل توكن يوتيوب لازم يخص القناة المكتوبة في المنيفست (منع النشر على قناة تانية)
+print("\n=== فحص تطابق القناة (حي) ===")
+bad = 0
+for c in sorted(M, key=lambda x: (x.get("pair_id") or 0, x.get("lang") or "")):
+    rt, via, expected = resolve_youtube_binding(c)
+    if not rt:
+        continue
+    at = get_youtube_access_token(os.getenv("YOUTUBE_CLIENT_ID"), os.getenv("YOUTUBE_CLIENT_SECRET"), rt)
+    if not at:
+        print(f"  {c.get('slug'):32s} ❌ فشل تجديد التوكن")
+        bad += 1
+        continue
+    ok, actual = verify_youtube_channel(at, expected)
+    mark = "✅" if ok else ("⚠️" if ok is None else "❌")
+    print(f"  {c.get('slug'):32s} {mark} متوقع={expected} فعلي={actual}")
+    if ok is False:
+        bad += 1
+print(f"\n=== قنوات مش مطابقة/معطلة: {bad} ===")

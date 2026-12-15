@@ -99,5 +99,24 @@ CHANNELS = {
     }
 }
 
+# 🔴 مفتاح إيقاف النشر من البيئة (طلب صاحب المشروع 15-12-2026):
+# العلم `AUTO_PUBLISH_PAUSED` كان متسجب `'1'` في البيئة والكود **كان بيتجاهله خالص**
+# (النشر كان شغال رغم إن صاحب المشروع وقّف النشر). بقينا بنقرأه فعلًا.
+# القيم المقبولة للإيقاف: 1 / true / yes / on — أي قيمة تانية = نشر عادي.
+# مفيش فرض من الكود: الافتراضي = نشر عادي إلا لو البيئة قالت إيقاف.
+import os as _os
+
+try:
+    import _env_loader as _env_loader_mod  # يفرّد MASTER_ENV_BUNDLE أولاً
+except Exception:  # pragma: no cover
+    _env_loader_mod = None
+
+_PAUSE_FLAG = str(_os.environ.get("AUTO_PUBLISH_PAUSED", "")).strip().lower()
+
+
+def _flag_on(v: str) -> bool:
+    return v in ("1", "true", "yes", "on", "paused")
+
+
 # LIVE AUTONOMOUS PUBLISHING UNLOCKED BY OWNER (V17.3 - 14 CHANNELS / 7 TWIN PAIRS)
-PUBLISHING_FROZEN = False
+PUBLISHING_FROZEN = _flag_on(_PAUSE_FLAG)

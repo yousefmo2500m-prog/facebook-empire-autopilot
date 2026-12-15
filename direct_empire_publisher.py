@@ -34,6 +34,76 @@ from tiktok_direct_publisher import (
 from publisher_zernio import upload_file_to_zernio
 import requests
 
+# 🔴 خرائط الأسماء البديلة — **للقنوات الأربع الحقيقية بس** (الأزواج 6 و7).
+# مفيش أي قناة من الأزواج 1-5 هنا: هم مفيش عندهم يوتيوب أصلاً، وممنوع نخمّن لهم توكن.
+_YT_ALIASES = {
+    "ch6_daftar_rawi": ["ch6_daftar_rawi", "CH6", "1"],
+    "ch7_aldalil_alakhir": ["ch7_aldalil_alakhir", "CH7", "2"],
+    "ch13_storytellers_ledger_en": ["ch13_storytellers_ledger_en", "CH13", "3"],
+    "ch14_the_final_clue_en": ["ch14_the_final_clue_en", "CH14", "4"],
+}
+
+
+def resolve_youtube_binding(channel_info: Dict[str, Any]):
+    """يرجّع (refresh_token, via, expected_channel_id) — اسم التوكن صريح من المنيفست.
+
+    الترتيب: `youtube_token_env` (الصريح) → slug/رقم القناة → الأسماء البديلة للقنوات الأربع.
+    أي قناة مش مربوطة يوتيوب بترجّع ("", "", "") وبيتسجل skipped — مش بيتعامل مع توكن قناة تانية.
+    """
+    slug = str(channel_info.get("slug") or "")
+    num = str(channel_info.get("channel_num") or "")
+    expected = str(channel_info.get("youtube_channel_id") or "").strip()
+    chain = []
+    explicit = str(channel_info.get("youtube_token_env") or "").strip()
+    if explicit:
+        chain.append(explicit)
+    chain += [
+        f"YOUTUBE_REFRESH_TOKEN_{slug}",
+        f"YOUTUBE_REFRESH_TOKEN_CH{num}",
+        f"YOUTUBE_REFRESH_TOKEN_{slug.upper()}",
+        f"YOUTUBE_REFRESH_TOKEN_CH{slug.upper()}",
+    ]
+    for alias in _YT_ALIASES.get(slug, []):
+        chain.append(f"YOUTUBE_REFRESH_TOKEN_{alias}")
+    for name in chain:
+        val = os.getenv(name, "").strip()
+        if val:
+            return val, name, expected
+    return "", "", expected
+
+
+def verify_youtube_channel(access_token: str, expected_channel_id: str):
+    """يتأكد إن التوكن بيخص القناة المكتوبة في المنيفست. يرجّع (verified, actual_id).
+
+    - لو الـ API فشل (شبكة/صلاحية) → (None, None): تحذير بس ومفيش منع (مش هنوقف النشر
+      بسبب عطل لحظي في جوجل).
+    - لو الرد 200 والقناة مختلفة → (False, actual): منع كامل (نشر على قناة تانية أخطر من التأجيل).
+    - مفيش `expected_channel_id` في المنيفست → (None, actual): لا مقارنة.
+    """
+    if not access_token:
+        return None, None
+    try:
+        r = requests.get(
+            "https://www.googleapis.com/youtube/v3/channels",
+            params={"part": "snippet,id", "mine": "true"},
+            headers={"Authorization": f"Bearer {access_token}"},
+            timeout=20,
+        )
+    except Exception as e:
+        print(f"[!] فحص قناة يوتيوب فشل (شبكة): {e}")
+        return None, None
+    if r.status_code != 200:
+        print(f"[!] فحص قناة يوتيوب HTTP {r.status_code} — بنكمّل من غير منع")
+        return None, None
+    items = (r.json() or {}).get("items") or []
+    actual = str((items[0] or {}).get("id") or "") if items else ""
+    if not expected_channel_id:
+        return None, actual
+    if not actual:
+        return False, actual
+    return (actual == expected_channel_id), actual
+
+
 def compute_prime_time_schedule(channel_info: Dict[str, Any], is_long_video: bool = False) -> Dict[str, Any]:
     """
     حساب موعد الجدولة الذكي في وقت الذروة بتوقيت القاهرة (08:00 إلى 09:30 مساءً = 18:00 إلى 19:30 UTC):
@@ -153,13 +223,14 @@ def publish_empire_content_direct(
             "endpoint": "video_reels" if not is_long_video else "videos"
         }
 
-        # 2. فحص يوتيوب (مخصص للزوج السادس والسابع: 4 قنوات يوتيوب)
-        ch_slug = channel_info.get("slug", "")
+        # 2. فحص يوتيوب (الأزواج 6 و7 فقط: 4 قنوات — الباقي مفيش له يوتيوب)
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
-        yt_refresh = os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}") or os.getenv("YOUTUBE_REFRESH_TOKEN")
+        yt_refresh, yt_via, yt_expected_id = resolve_youtube_binding(channel_info)
         results["platforms"]["youtube"] = {
             "status": "ready_frozen",
             "has_credentials": bool(yt_client_id and yt_refresh),
+            "token_via": yt_via or None,
+            "expected_channel_id": yt_expected_id or None,
             "target": "YouTube Shorts" if not is_long_video else "YouTube Long Video"
         }
 
@@ -205,50 +276,52 @@ def publish_empire_content_direct(
 
     yt_watch_url = None
 
-    # 1. يوتيوب المباشر أولاً (للحصول على رابط المشاهدة ووضعه في أول تعليق على فيسبوك للزوج السادس والسابع)
+    # 1. يوتيوب المباشر أولاً (للحصول على رابط المشاهدة ووضعه في أول تعليق على فيسبوك)
+    # 🔴 ربط صريح لكل قناة (طلب صاحب المشروع 15-12-2026): يوتيوب مربوط لزوجين بس
+    # (6 و7 = 4 قنوات). كل قناة ليها `youtube_token_env` في المنيفست — مفيش تخمين.
     try:
-        ch_slug = channel_info.get("slug", "")
-        ch_num = channel_info.get("channel_num", "")
-        yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{ch_slug}")
+        yt_refresh_token, yt_via, yt_expected_id = resolve_youtube_binding(channel_info)
+        yt_access_token = os.getenv(f"YOUTUBE_ACCESS_TOKEN_{channel_info.get('slug', '')}")
         yt_client_id = os.getenv("YOUTUBE_CLIENT_ID")
         yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET")
-        # ترتيب البحث: slug → رقم القناة → الاسم الرسمي في أسرار المحادثة (CH6/CH7/CH13/CH14)
-        yt_refresh_token = (
-            os.getenv(f"YOUTUBE_REFRESH_TOKEN_{ch_slug}")
-            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{ch_num}")
-            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_{str(ch_slug).upper()}")
-            or os.getenv(f"YOUTUBE_REFRESH_TOKEN_CH{str(ch_slug).upper()}")
-        )
-        # خرائط بديلة للأسماء الشائعة (ch6_daftar_rawi / CH6 / _1..4)
-        _YT_ALIASES = {
-            "ch6_daftar_rawi": ["ch6_daftar_rawi", "CH6", "1"],
-            "ch7_aldalil_alakhir": ["ch7_aldalil_alakhir", "CH7", "2"],
-            "ch13_storytellers_ledger_en": ["ch13_storytellers_ledger_en", "CH13", "3"],
-            "ch14_the_final_clue_en": ["ch14_the_final_clue_en", "CH14", "4"],
-        }
-        if not yt_refresh_token:
-            for alias in _YT_ALIASES.get(str(ch_slug), []):
-                yt_refresh_token = os.getenv(f"YOUTUBE_REFRESH_TOKEN_{alias}")
-                if yt_refresh_token:
-                    break
 
         if not yt_access_token and yt_client_id and yt_client_secret and yt_refresh_token:
             yt_access_token = get_youtube_access_token(yt_client_id, yt_client_secret, yt_refresh_token)
 
         if yt_access_token:
-            yt_desc_final = youtube_seo_description or description
-            res_yt = upload_video_direct_to_youtube(
-                video_path=video_path,
-                title=title if is_long_video else f"{title[:55]} #Shorts",
-                description=yt_desc_final,
-                tags=tags[:8],
-                access_token=yt_access_token,
-                thumbnail_path=thumbnail_path,
-                scheduled_at_iso=scheduled_at_iso
-            )
-            results["platforms"]["youtube"] = res_yt or {"status": "failed"}
-            if isinstance(res_yt, dict) and res_yt.get("watch_url"):
-                yt_watch_url = res_yt.get("watch_url")
+            # 🛡️ بوابة التحقق من القناة: التوكن لازم يخص نفس القناة المكتوبة في المنيفست.
+            # لو مش مطابق → مفيش رفع خالص (يمنع النشر على قناة تانية بالغلط).
+            yt_verified, yt_actual_id = verify_youtube_channel(yt_access_token, yt_expected_id)
+            results["platforms"]["youtube"] = {
+                "token_via": yt_via,
+                "expected_channel_id": yt_expected_id,
+                "actual_channel_id": yt_actual_id,
+                "channel_verified": yt_verified,
+            }
+            if yt_expected_id and not yt_verified:
+                results["platforms"]["youtube"]["status"] = "blocked"
+                results["platforms"]["youtube"]["reason"] = (
+                    f"التوكن بيخص قناة {yt_actual_id or 'غير معروفة'} والمنيفست متوقع {yt_expected_id}"
+                )
+                print(f"🛑 [YOUTUBE-GUARD] {results['platforms']['youtube']['reason']} — مفيش رفع.")
+            else:
+                yt_desc_final = youtube_seo_description or description
+                res_yt = upload_video_direct_to_youtube(
+                    video_path=video_path,
+                    title=title if is_long_video else f"{title[:55]} #Shorts",
+                    description=yt_desc_final,
+                    tags=tags[:8],
+                    access_token=yt_access_token,
+                    thumbnail_path=thumbnail_path,
+                    scheduled_at_iso=scheduled_at_iso
+                )
+                if isinstance(res_yt, dict):
+                    res_yt.update(results["platforms"]["youtube"])
+                    results["platforms"]["youtube"] = res_yt
+                else:
+                    results["platforms"]["youtube"]["status"] = "failed"
+                if isinstance(res_yt, dict) and res_yt.get("watch_url"):
+                    yt_watch_url = res_yt.get("watch_url")
         else:
             results["platforms"]["youtube"] = {"status": "skipped", "reason": "No YouTube token for this channel"}
     except Exception as e:

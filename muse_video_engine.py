@@ -4,6 +4,10 @@
 - يدعم تدوير حسابات وجلسات متعددة (MUSE_SESSION_1 إلى MUSE_SESSION_10) لإنتاج مقاطع 10 ثوانٍ 1080p ناطقة بالمؤثرات.
 - كل حساب يوفر حصة أسبوعية تتراوح بين 30 إلى 50 مقطع فيديو مجاني متجدد.
 - Failover تلقائي لمحركات الإمبراطورية الأخرى في حال عدم توفر جلسة نشطة أو استنفاد الكوتا الأسبوعية.
+
+🔴 الحالة الفعلية (15-12-2026): **placeholder — مش مربوط في خط الإنتاج خالص** (0 مستدعيات)،
+ومفيش أي `MUSE_SESSION_*` في البيئة أصلاً. ومش متصمم كـ "احتياطي" عشان يرجّع نجاح مزيّف:
+`generate_muse_clip` بترجّع fail-closed لحد ما يتبنى هنا request حقيقي لوكيل Muse.
 """
 
 import os
@@ -48,37 +52,30 @@ def generate_muse_clip(
             "prompt": prompt
         }
     
-    # تدوير الحسابات
+    # 🔴 مهمة (15-12-2026): الملف ده **مش مربوط في خط الإنتاج خالص** (0 مستدعيات)،
+    # ومن غير ربطه كان بيرجّع `success: True` **من غير أي طلب حقيقي** — أي إنه
+    # كان بيوهم الإنبعاث بمقطع شغال. بقينا fail-closed: مفيش  request حقيقي = مفيش نجاح.
+    #
+    # علشان نربطه فعليًا لازم:
+    #   1) حسابات muse.ai مجانية (٣٠-٥٠ مقطع/أسبوع لكل حساب، بتتجدّد أسبوعيًا).
+    #      متاحة في US/CA/JP/SG/AU (أو VPN لواحد منهم)، وتُنشأ ببريد + باسورد.
+    #   2) وسيط API (مثل useapi.net) يستقبل بريد/باسورد الحساب ويرجّع access token
+    #      للتوليد — ده مدفوع، ومش مجاني.
+    #   3) وقّتها نحط `MUSE_SESSION_1=...` في البيئة ونبني request حقيقي هنا.
+    # من غير ده الملف ده _placeholder_ وشغال كـ fail-closed عمدًا.
     for i in range(len(sessions)):
         active_idx = (session_idx + i) % len(sessions)
-        session_token = sessions[active_idx]
-        
-        # بروتوكول طلب التوليد لوكيل Muse
-        # ملحوظة: يستقبل التوكن عبر جلسة المتصفح أو مفتاح الجلسة
-        try:
-            # محاكاة نقطة نهاية الطلب أو واجهة المتصفح
-            headers = {
-                "Authorization": f"Bearer {session_token}",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Content-Type": "application/json"
-            }
-            # إذا توفرت نقطة نهاية API جاهزة أو وسيط (مثل useapi / hatch)
-            # نقوم بإرسال الطلب، أو تسجيل الجاهزية
-            return {
-                "success": True,
-                "engine": "muse_ai",
-                "account_slot": active_idx + 1,
-                "output": str(output_mp4),
-                "status": "ready"
-            }
-        except Exception as e:
-            continue
+        print(f"[!] muse_ai: الجلسة {active_idx + 1} موجودة بس مفيش طلب حقيقي مبنية هنا بعد — "
+              f"الملف لسه placeholder. راجع docstring المج.")
 
     return {
         "success": False,
         "engine": "muse_ai",
-        "reason": "All Muse session slots exhausted or unreachable.",
-        "prompt": prompt
+        "reason": (
+            "Muse AI endpoint not implemented yet — this engine is a placeholder and is "
+            "intentionally fail-closed (returning success would fake a generated clip)."
+        ),
+        "prompt": prompt,
     }
 
 if __name__ == "__main__":

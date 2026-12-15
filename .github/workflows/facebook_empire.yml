@@ -163,6 +163,13 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
 
+      - name: 🔎 فحص خريطة ربط المنصات (يوتيوب/تيك توك) — من غير نشر
+        continue-on-error: true
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          python -u verify_publish_path.py 2>&1 | tail -40 || true
+
       - name: 🧪 Import smoke test (يمنع إنتاج بلا كود صالح — بدونه فضل الفشل مخفي 5 أيام)
         run: |
           python -u - <<'PYEOF'

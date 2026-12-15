@@ -11,6 +11,12 @@
 - الزوج 7: الـدَّلِـيـل الأَخِـيـر (1401932096345522) <-> Mindlock (1557116124142151)
 """
 
+# 🔴 حدود المنصات (مؤكّد من صاحب المشروع 15-12-2026):
+#   • يوتيوب: زوجان فقط = الأزواج 6 و7 (4 قنوات: ch6/ch7/ch13/ch14).
+#   • تيك توك: زوجان فقط = الأزواج 6 و7 (4 قنوات، عبر CH1..CH4_TIKTOK_ZERNIO_KEY).
+#   • باقي الأزواج (1-5) فيسبوك فقط — مفيش توكن يوتيوب/تيك توك لهم ولا لازم يت Invent.
+# كل قناة مربوطة باسم توكن **صريح** في المنيفست (youtube_token_env /
+# tiktok_zernio_key_env) — مفيش خريطة أسماء بديلة بتخمّن على قنوات ليست بتاعتها.
 MASTER_EMPIRE_CHANNELS = [
     {
         "id": "fb_ch1_mythic_lore",
@@ -27,7 +33,6 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_key_env": "FISH_KEY_1",
         "visual_style": "35mm_mythic_epic_live_action",
         "theme": "ancient_myths_and_legends",
-        "zernio_key_var": "ZERNIO_KEY_1",
         "account_id": "6afdcf28c567c48b0ad52b99",
         "page_id": "1502696702921917",
         "seasons": [
@@ -83,7 +88,6 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "visual_style": "100_percent_photorealistic_live_action_character_driven_egyptian_drama_film_no_broll_no_cartoon",
         "theme": "character_driven_live_action_egyptian_paranormal_and_psychological_drama_film",
-        "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1092",
         "page_id": "1566173123242332",
         "seasons": [
@@ -128,7 +132,6 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_key_env": "FISH_KEY_3",
         "visual_style": "35mm_historical_archaeological_documentary",
         "theme": "journey_into_the_past_and_civilizations",
-        "zernio_key_var": "ZERNIO_KEY_3",
         "account_id": "6af64cad70aaae20bcd6cf27",
         "page_id": "1399731836565751",
         "seasons": [
@@ -173,7 +176,6 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_key_env": "FISH_KEY_4",
         "visual_style": "100_percent_photorealistic_live_action_historical_mysteries_35mm",
         "theme": "baffling_historical_mysteries_and_lost_history_enigmas",
-        "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d29efd2b6c0405a4142",
         "page_id": "1484436684754611",
         "seasons": [
@@ -218,7 +220,6 @@ MASTER_EMPIRE_CHANNELS = [
         "voice_key_env": "FISH_KEY_5",
         "visual_style": "35mm_imax_scifi_all_subgenres",
         "theme": "all_types_of_science_fiction_and_cosmic_mysteries",
-        "zernio_key_var": "ZERNIO_KEY_5",
         "account_id": "6af65549147a9f6777bc6b74",
         "page_id": "1528905610296230",
         "seasons": [
@@ -265,7 +266,6 @@ MASTER_EMPIRE_CHANNELS = [
         "dynamic_emotion_envelope": True,
         "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
         "theme": "novels_and_stories_real_and_fictional_all_genres",
-        "zernio_key_var": "ZERNIO_KEY_6",
         "account_id": "daftar_rawi_account",
         "page_id": "1514538728400958",
         "seasons": [
@@ -295,6 +295,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "fb_ch11_storytellers_ledger_en",
         "fb_page_name": "دفتر راوي",
         "youtube_channel_id": "UCqvfe94d1DRzi-sUJ8hw-CA",
+        "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_CH6",
         "youtube_handle": "@daftarrawi",
         "tiktok_account_id": "6b0109d545f3a06044979b84",
         "tiktok_username": "@daftarrawi",
@@ -320,7 +321,6 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "visual_style": "100_percent_dark_realistic_investigative_documentary_fbi_files_forensic_evidence_maps_low_key_no_cartoon",
         "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
-        "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "aldalil_alakhir_account",
         "page_id": "1401932096345522",
         "seasons": [
@@ -350,6 +350,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_channel_id": "fb_ch12_the_final_clue_en",
         "fb_page_name": "الدليل الأخير",
         "youtube_channel_id": "UCDfm3uIqu4I2l73tzcEGOfg",
+        "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_CH7",
         "youtube_handle": "@eldalilelakhir",
         "tiktok_account_id": "6b010a62a3ec26568132acb5",
         "tiktok_username": "@eldalilelakheer",
@@ -366,7 +367,6 @@ MASTER_EMPIRE_CHANNELS = [
         "bio": "Unraveling the deepest myths, ancient deities, and legendary sagas of forgotten civilizations.",
         "voice_style": "english_deep_epic_narrator",
         "theme": "ancient_myths_and_legends",
-        "zernio_key_var": "ZERNIO_KEY_1",
         "account_id": "6afdcf28c567c48b0ad52b98",
         "page_id": "1439823825882075",
         "pair_id": 1,
@@ -407,7 +407,6 @@ MASTER_EMPIRE_CHANNELS = [
         "bio": "Astonishing true stories, bizarre anomalies, and mind-bending paradoxes in 60 seconds.",
         "voice_style": "english_fast_curious_narrator",
         "theme": "stranger_than_fiction_and_shocking_paradoxes",
-        "zernio_key_var": "ZERNIO_KEY_2",
         "account_id": "6af64c1267d70b3f5a7f1091",
         "page_id": "1490712510790092",
         "pair_id": 2,
@@ -448,7 +447,6 @@ MASTER_EMPIRE_CHANNELS = [
         "bio": "A cinematic journey into human history, forgotten megalithic empires, and lost ancient civilizations.",
         "voice_style": "english_history_documentary",
         "theme": "journey_into_the_past_and_civilizations",
-        "zernio_key_var": "ZERNIO_KEY_3",
         "account_id": "6af64cac70aaae20bcd6cf26",
         "page_id": "1371258942748210",
         "pair_id": 3,
@@ -489,7 +487,6 @@ MASTER_EMPIRE_CHANNELS = [
         "bio": "Smart forensic criminal investigations, baffling crime scenes, and decisive scientific clues.",
         "voice_style": "english_noir_investigator",
         "theme": "smart_criminal_investigation_and_forensic_dossiers",
-        "zernio_key_var": "ZERNIO_KEY_4",
         "account_id": "6af64d28efd2b6c0405a4141",
         "page_id": "1365949939944203",
         "pair_id": 4,
@@ -530,7 +527,6 @@ MASTER_EMPIRE_CHANNELS = [
         "bio": "Exploring all realms of science fiction, time dilation, extraterrestrial megastructures, and cosmic enigmas.",
         "voice_style": "english_scifi_futuristic",
         "theme": "all_types_of_science_fiction_and_cosmic_mysteries",
-        "zernio_key_var": "ZERNIO_KEY_5",
         "account_id": "6af65548147a9f6777bc6b73",
         "page_id": "1552746411247223",
         "pair_id": 5,
@@ -577,7 +573,6 @@ MASTER_EMPIRE_CHANNELS = [
         "dynamic_emotion_envelope": True,
         "visual_style": "35mm_cinematic_novels_and_stories_all_genres",
         "theme": "novels_and_stories_real_and_fictional_all_genres",
-        "zernio_key_var": "ZERNIO_KEY_6",
         "account_id": "storytellers_ledger_account",
         "page_id": "1436197439584796",
         "seasons": [
@@ -605,6 +600,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_slug": "ch6_daftar_rawi",
         "fb_page_name": "Velvet Tales",
         "youtube_channel_id": "UCEWuB_e71JFYPVXzWbvZfVw",
+        "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_CH13",
         "youtube_handle": "@velvettalesclub",
         "tiktok_account_id": "6b010e0906a30b0ea8c82957",
         "tiktok_username": "@velvettalesclub",
@@ -630,7 +626,6 @@ MASTER_EMPIRE_CHANNELS = [
         ],
         "visual_style": "100_percent_dark_realistic_investigative_documentary_fbi_files_forensic_evidence_maps_low_key_no_cartoon",
         "theme": "investigative_documentary_historical_mysteries_crimes_fbi_investigations_and_massive_heists",
-        "zernio_key_var": "ZERNIO_KEY_7",
         "account_id": "the_final_clue_account",
         "page_id": "1557116124142151",
         "seasons": [
@@ -658,6 +653,7 @@ MASTER_EMPIRE_CHANNELS = [
         "twin_slug": "ch7_aldalil_alakhir",
         "fb_page_name": "Mindlock",
         "youtube_channel_id": "UCHTZVuCmJOPGzGBGV9Jlx_g",
+        "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_CH14",
         "youtube_handle": "@mindlockcases",
         "tiktok_account_id": "6b010d8569dec8bf7030cd4a",
         "tiktok_username": "@mindlockcases",

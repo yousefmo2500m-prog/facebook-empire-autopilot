@@ -25,21 +25,33 @@ YOUTUBE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
 YT_DATA = "https://www.googleapis.com/youtube/v3"
 
-CHANNEL_REFRESH_ENV = {
-    "ch6_daftar_rawi": ["YOUTUBE_REFRESH_TOKEN_ch6_daftar_rawi", "YOUTUBE_REFRESH_TOKEN_CH6", "YOUTUBE_REFRESH_TOKEN_1"],
-    "ch7_aldalil_alakhir": ["YOUTUBE_REFRESH_TOKEN_ch7_aldalil_alakhir", "YOUTUBE_REFRESH_TOKEN_CH7", "YOUTUBE_REFRESH_TOKEN_2"],
-    "ch13_storytellers_ledger_en": ["YOUTUBE_REFRESH_TOKEN_ch13_storytellers_ledger_en", "YOUTUBE_REFRESH_TOKEN_CH13", "YOUTUBE_REFRESH_TOKEN_3"],
-    "ch14_the_final_clue_en": ["YOUTUBE_REFRESH_TOKEN_ch14_the_final_clue_en", "YOUTUBE_REFRESH_TOKEN_CH14", "YOUTUBE_REFRESH_TOKEN_4"],
-    # الأزواج 1-3 (6 قنوات) كانوا مش موجودين خالص في الحلقة → المدير الذكي كان أعمى عنهم
-    "ch1_serdab_alasateer": ["YOUTUBE_REFRESH_TOKEN_1"],
-    "ch2_between_worlds": ["YOUTUBE_REFRESH_TOKEN_2"],
-    "ch3_memory_of_earth": ["YOUTUBE_REFRESH_TOKEN_3"],
-    "ch4_classified_files": ["YOUTUBE_REFRESH_TOKEN_4"],
-    "ch5_cosmic_code": ["YOUTUBE_REFRESH_TOKEN_5"],
-    "ch8_mythic_vault_en": ["YOUTUBE_REFRESH_TOKEN_5", "YOUTUBE_REFRESH_TOKEN_6"],
-    "ch9_between_worlds_en": ["YOUTUBE_REFRESH_TOKEN_6", "YOUTUBE_REFRESH_TOKEN_7"],
-    "ch10_lost_epochs_en": ["YOUTUBE_REFRESH_TOKEN_7"],
-}
+# 🔴 ربط يوتيوب الصحيح (طلب صاحب المشروع 15-12-2026): زوجان بس = الأزواج 6 و7
+# (4 قنوات). النسخة القديمة هنا كانت **بتخمّن** إن YOUTUBE_REFRESH_TOKEN_1..7 تخص
+# الأزواج 1-5 كمان — وده كان بيوهم المدير الذكي إن عنده 14 قناة يوتيوب وهو عنده 4.
+# بقينا بنقرأ الربط من المنيفست (المصدر الوحيد) بدل أي خريطة مكتوبة بالإيد.
+def _youtube_bindings() -> Dict[str, List[str]]:
+    out: Dict[str, List[str]] = {}
+    try:
+        from branding_manifest import MASTER_EMPIRE_CHANNELS as _M
+    except Exception:
+        return out
+    for c in _M:
+        slug = str(c.get("slug") or "")
+        if not slug or not str(c.get("youtube_channel_id") or "").strip():
+            continue
+        names = []
+        env_name = str(c.get("youtube_token_env") or "").strip()
+        if env_name:
+            names.append(env_name)
+        names += [
+            f"YOUTUBE_REFRESH_TOKEN_{slug}",
+            f"YOUTUBE_REFRESH_TOKEN_{slug.upper()}",
+        ]
+        out[slug] = list(dict.fromkeys(names))
+    return out
+
+
+CHANNEL_REFRESH_ENV = _youtube_bindings()
 
 
 def _env_any(names: List[str]) -> str:

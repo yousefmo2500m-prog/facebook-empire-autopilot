@@ -2,6 +2,12 @@
 """
 محرك النشر التلقائي عبر Zernio REST API (Facebook Reels Publisher Engine)
 يدعم الحسابات المتعددة، الرفع السريع عبر Cloudflare R2 Presigned URLs، والنشر كـ Reels مع التعليق الأول.
+
+🔴 (15-12-2026) `publish_channel_reel` **مش مستدعاة من أي مكان** — النشر الفعلي بيتم
+عبر `direct_empire_publisher` (فيسبوك Graph API مباشرة). الملف دا بيستخدم حاليًا بس
+`upload_file_to_zernio` (رفع الوسائط لتيك توك عبر Zernio). مفتاح تيك توك الحقيقي لكل
+قناة هو `tiktok_zernio_key_env` في المنيفست (CH1..CH4_TIKTOK_ZERNIO_KEY) — مش `zernio_key_var`
+(اللي كانت بتربط قنوات مفيش ليها حساب تيك توك خالص).
 """
 
 import os
