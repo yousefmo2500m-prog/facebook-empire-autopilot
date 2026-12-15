@@ -50,38 +50,51 @@ diag kernel: yousef123e/wan22-diag
   … KernelWorkerStatus.RUNNING (167s)
   … KernelWorkerStatus.RUNNING (182s)
   … KernelWorkerStatus.RUNNING (197s)
-  … KernelWorkerStatus.COMPLETE (212s)
+  … KernelWorkerStatus.RUNNING (212s)
+  … KernelWorkerStatus.RUNNING (227s)
+  … KernelWorkerStatus.RUNNING (243s)
+  … KernelWorkerStatus.RUNNING (258s)
+  … KernelWorkerStatus.COMPLETE (273s)
 == LOG ==
-[{"stream_name":"stderr","time":9.170075788,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
-,{"stream_name":"stderr","time":9.17019242,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
-,{"stream_name":"stderr","time":10.537285632,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":10.537328666,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":10.53733444,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":10.537338203000001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":11.430798956,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":11.430838895,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":11.430844642,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":11.430847542,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":12.938663645,"data":"== DIAG ==\n"}
-,{"stream_name":"stdout","time":17.485634136,"data":"torch: 2.11.0+cpu | cuda: False | no-gpu\n"}
-,{"stream_name":"stdout","time":49.531400937,"data":"dns huggingface.co FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
-,{"stream_name":"stdout","time":81.543945133,"data":"dns pypi.org FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
-,{"stream_name":"stdout","time":113.556318865,"data":"dns www.kaggle.com FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
-,{"stream_name":"stdout","time":145.567673565,"data":"dns cdn-lfs.huggingface.co FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
-,{"stream_name":"stdout","time":145.578561954,"data":"nvidia-smi failed: FileNotFoundError(2, 'No such file or directory')\n"}
-,{"stream_name":"stdout","time":177.805494414,"data":"hf-http: Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":177.805526693,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 1331, in do_open\n"}
-,{"stream_name":"stdout","time":177.805531253,"data":"    h.request(req.get_method(), req.selector, req.data, headers,\n"}
-,{"stream_name":"stdout","time":177.805534716,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":181.845685193,"data":"pip-six rc: 0 | \n"}
-,{"stream_name":"stdout","time":181.846325816,"data":"env proxy: {'KAGGLE_DATA_PROXY_TOKEN': 'eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.4VAUJFqs2WIiZh7HsBm5sE_Id1I96HJovrYWtRuTwy49mcdmnppqHw.hisOyC6ADyeTjioFK1mxCg.6Hka6lT0V_JjmdufYguC-qxDPrrkNKDmIKieqcJMWMKvTCnuDOHunnd329BpP4DHCpgnsoo3Y5InAefLo3sPLPiNCC4yYbq-twQo4Cigdm3ljkrDHRoX5VNzH4yFa6zOoSyyHAYZWSVqjem-5cVCvrKrAe_MnUElm0YcswFWOXcuJ9RW3-RNRH8VWYrZexnOzBEUn0rd0vuPmzABaEA5nRh-2H3mm3JsfTsPqOCACBzcn7gW8IueaOhz1u5ePBOVt0CBUMSNokP6UbWIK6pBFSG7MRT_JQl3iXx5hKGznRDGcX70p2-B5Wtj4HGdywjA.wGnW-qSSYiRbb-OfvMJbUg', 'COLAB_KERNEL_MANAGER_PROXY_PORT': '6000', 'KAGGLE_DATA_PROXY_PROJECT': 'kaggle-161607', 'COLAB_LANGUAGE_SERVER_PROXY': '/usr/colab/bin/language_service', 'KAGGLE_GRPC_DATA_PROXY_URL': 'dp.kaggle.net:443', 'KAGGLE_DATA_PROXY_URL': 'https://dp.kaggle.net'}\n"}
-,{"stream_name":"stdout","time":181.847183368,"data":"== DIAG DONE ==\n"}
-,{"stream_name":"stderr","time":185.78721405,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":185.787250949,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":185.994418251,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":185.994495559,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":186.908664672,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":186.998165355,"data":"[NbConvertApp] Writing 5359 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":190.229759174,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":190.882331656,"data":"[NbConvertApp] Writing 285298 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":13.225691,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":13.225775573,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":14.828994047,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.829042649,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.829049072,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.829052346,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.865219034,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":15.865260325,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":15.86526681,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":15.865271075,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.517850721,"data":"== DIAG ==\n"}
+,{"stream_name":"stdout","time":22.489854113,"data":"torch: 2.11.0+cpu | cuda: False | no-gpu\n"}
+,{"stream_name":"stdout","time":54.604591157,"data":"dns huggingface.co FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
+,{"stream_name":"stdout","time":86.616461,"data":"dns pypi.org FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
+,{"stream_name":"stdout","time":118.629983948,"data":"dns www.kaggle.com FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
+,{"stream_name":"stdout","time":150.642440009,"data":"dns cdn-lfs.huggingface.co FAILED gaierror(-3, 'Temporary failure in name resolution')\n"}
+,{"stream_name":"stdout","time":150.650399741,"data":"nvidia-smi failed: FileNotFoundError(2, 'No such file or directory')\n"}
+,{"stream_name":"stdout","time":182.911719555,"data":"hf-http: Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":182.911756933,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 1331, in do_open\n"}
+,{"stream_name":"stdout","time":182.911763343,"data":"    h.request(req.get_method(), req.selector, req.data, headers,\n"}
+,{"stream_name":"stdout","time":182.911768648,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":188.261341585,"data":"pip-six rc: 0 | \n"}
+,{"stream_name":"stdout","time":188.263824421,"data":"env proxy: {'KAGGLE_DATA_PROXY_TOKEN': 'eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.ySjipRH7AFThYAGX38XKiMgV2yS1nF4Y05VgRzEI3FRpDTrKO9qpmg.2jIxIZC3dp1PIo8zErrvVg.x0j9PcLFvhVxU93JktNto6XvxNSz7WkHVnc33l0vDRKUEcXKvG3RxmCGZVRG3k-K9W6y0AtT7X1VHIstMMOau6iZwBZUCpj-6GN9r-KYY17oyj-IW22Q1aGmwXJhuRNM_HvghU01D8wn04nrQgwAvGoDudLdhyJmwGdIiZDPoQ-quO09T65joXdE5Gwj_2y9_5BUJ-GlHKxxSF3OajGEnE27HmGXn-Nzjgo1IUq15DfXZIfWygc5LwH47SRzXlED8LgwdJxdDnn2riR9FYSKr6inSKFUbGsqPbTnCQ4P4P2kFt6_9fL0pFhTPLFik0hA.epyh3x5HAutoIGIsWzde2A', 'COLAB_KERNEL_MANAGER_PROXY_PORT': '6000', 'KAGGLE_DATA_PROXY_PROJECT': 'kaggle-161607', 'COLAB_LANGUAGE_SERVER_PROXY': '/usr/colab/bin/language_service', 'KAGGLE_GRPC_DATA_PROXY_URL': 'dp.kaggle.net:443', 'KAGGLE_DATA_PROXY_URL': 'https://dp.kaggle.net'}\n"}
+,{"stream_name":"stdout","time":218.475950067,"data":"net-test curl rc: 28 | 000\n"}
+,{"stream_name":"stdout","time":250.800099168,"data":"net-test python3 rc: 1 | Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":250.800137602,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connection.py\", line 239, in _new_conn\n"}
+,{"stream_name":"stdout","time":250.800149027,"data":"    sock = connection.create_connection(\n"}
+,{"stream_name":"stdout","time":250.800154137,"data":"        (self._dns_host, self\n"}
+,{"stream_name":"stdout","time":251.195301702,"data":"pip config: global.disable-pip-version-check='True'\n"}
+,{"stream_name":"stdout","time":251.19539163,"data":"global.log='/var/log/pip.log'\n"}
+,{"stream_name":"stdout","time":251.195399108,"data":"global.root-user-action='ignore'\n"}
+,{"stream_name":"stdout","time":251.19540493,"data":"list.format='columns'\n"}
+,{"stream_name":"stdout","time":251.196399839,"data":"== DIAG DONE ==\n"}
+,{"stream_name":"stderr","time":255.82170461,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":255.8217754,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":256.132245633,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":256.132287946,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":257.314423578,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":257.410409938,"data":"[NbConvertApp] Writing 6919 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":260.981638777,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":261.767071955,"data":"[NbConvertApp] Writing 290657 bytes to __results__.html\n"}
 ]
