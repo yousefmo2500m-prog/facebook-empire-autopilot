@@ -5481,9 +5481,9 @@
   "attempts": 3,
   "stages": {
     "short_ar": {
-      "status": "blocked",
-      "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
-      "at": 1797370911.3815014
+      "status": "done",
+      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+      "done_at": 1797371827.353301
     },
     "short_en": {
       "status": "done",
@@ -5523,5 +5523,5 @@
       }
     }
   },
-  "updated": 1797370911.3816311
+  "updated": 1797371827.353321
 }

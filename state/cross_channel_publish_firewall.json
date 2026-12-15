@@ -233,6 +233,12 @@
       "video_sha": "e606f90df7902b01baa5",
       "norm_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
       "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_sha": "c70ad7483b986f6e7ee2",
+      "norm_title": "اللي يفتكر إن الكنز بقى سحري؟ اكتشف المفتاح اللي غير كل حاجة في",
+      "video_file": "fb_ch1_mythic_lore_reel.mp4"
     }
   ]
 }

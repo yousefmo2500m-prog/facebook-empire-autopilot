@@ -5742,164 +5742,110 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_298_70572",
-      "title": "المحقق يفتح الخزنة ويلاقي شريط أحمر سرّنا المفقود دلوقتي!",
+      "topic_key": "ch1_serdab_alasateer_inf_298_71433",
+      "title": "اللي يفتكر إن الكنز بقى سحري؟ اكتشف المفتاح اللي غير كل حاجة في",
       "core_entities": [
-        "المحقق",
-        "يفتح",
-        "الخزنه",
-        "ويلاقي",
-        "شريط",
-        "احمر",
-        "سرنا",
-        "المفقود"
+        "اللي",
+        "يفتكر",
+        "الكنز",
+        "سحري؟",
+        "اكتشف",
+        "المفتاح",
+        "اللي",
+        "حاجه"
       ],
-      "fingerprint": "6b26bcb8824cb5d9",
-      "created_at": "2026-12-15T21:36:22Z"
+      "fingerprint": "507410c42203bfef",
+      "created_at": "2026-12-15T21:50:43Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_300_70620",
-      "title": "الملف السري يفضح لغز الأساطير المفقود ويقلب موازين البحث!",
+      "topic_key": "ch1_serdab_alasateer_inf_300_71496",
+      "title": "سر ملف اللي اختفى من متحف بغداد الوطني",
       "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "الاساطير",
-        "المفقود",
-        "ويقلب",
-        "موازين",
-        "البحث"
-      ],
-      "fingerprint": "9dda0d7293954508",
-      "created_at": "2026-12-15T21:37:10Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_300_70953",
-      "title": "المفتاح الضايع يبان في الخزنة! ملف يفضح أسرار الـ FBI",
-      "core_entities": [
-        "المفتاح",
-        "الضايع",
-        "يبان",
-        "الخزنه",
-        "يفضح",
-        "اسرار",
-        "جديد",
-        "الدليل"
-      ],
-      "fingerprint": "8a5ddd098cb0315b",
-      "created_at": "2026-12-15T21:42:44Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_302_71007",
-      "title": "المفتاح الذهبي وملف يفضح سر السطو الضخم!",
-      "core_entities": [
-        "المفتاح",
-        "الذهبي",
-        "وملف",
-        "يفضح",
-        "السطو",
-        "الضخم",
-        "جديد",
-        "الدليل"
-      ],
-      "fingerprint": "817622122db02c70",
-      "created_at": "2026-12-15T21:43:39Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_304_71062",
-      "title": "الملف السري : المفتاح اللي هيفجر كل الأسرار دلوقتي!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "المفتاح",
         "اللي",
-        "هيفجر",
-        "الاسرار",
-        "دلوقتي",
-        "جديد"
+        "اختفي",
+        "متحف",
+        "بغداد",
+        "الوطني",
+        "جديد",
+        "سرداب",
+        "الاساطير"
       ],
-      "fingerprint": "cd1674429a13b992",
-      "created_at": "2026-12-15T21:44:35Z"
+      "fingerprint": "0f1b2e437e81b552",
+      "created_at": "2026-12-15T21:51:45Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_306_71115",
-      "title": "الملف السري رقم ظهر فجأة.. إيه اللي مخبي؟!",
+      "topic_key": "ch7_aldalil_alakhir_inf_300_71862",
+      "title": "مفتاح الغموض : اكتشفوا اللي بيخفيه FBI!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
+        "مفتاح",
+        "الغموض",
+        "اكتشفوا",
         "اللي",
-        "مخبي؟",
+        "بيخفيه",
         "جديد",
         "الدليل",
         "الاخير"
       ],
-      "fingerprint": "f071d0f4f5119804",
-      "created_at": "2026-12-15T21:45:28Z"
+      "fingerprint": "75dda9f47dd00975",
+      "created_at": "2026-12-15T21:57:53Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_304_71330",
-      "title": "الملف السري ظهر فجأة.. إيه اللي مخبي في الظلام؟!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_302_71915",
+      "title": "اكتشف المفتاح المفقود، اللي حير الباحثين، واللي هتخليكم تتساءل!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
+        "اكتشف",
+        "المفتاح",
+        "المفقود،",
         "اللي",
-        "مخبي",
-        "الظلام؟",
-        "جديد",
-        "العوالم"
+        "الباحثين،",
+        "واللي",
+        "هتخليكم",
+        "تتساءل"
       ],
-      "fingerprint": "00229024cf6c88c6",
-      "created_at": "2026-12-15T21:49:02Z"
+      "fingerprint": "368f0060540ba9f0",
+      "created_at": "2026-12-15T21:58:45Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_306_71389",
-      "title": "أول حاجة شوفوا الخزنة دي؟ شريط كاسيت أحمر و ختم شمع أحمر يفتح أسرار",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_304_71981",
+      "title": "مفتاح اللي هتخليك تبقى في حيرة!",
       "core_entities": [
-        "حاجه",
-        "شوفوا",
-        "الخزنه",
-        "شريط",
-        "كاسيت",
-        "احمر",
-        "احمر",
-        "يفتح"
+        "مفتاح",
+        "اللي",
+        "هتخليك",
+        "تبقي",
+        "حيره",
+        "جديد",
+        "الدليل",
+        "الاخير"
       ],
-      "fingerprint": "d30a43e65bec8bea",
-      "created_at": "2026-12-15T21:49:59Z"
+      "fingerprint": "1504e157f035facf",
+      "created_at": "2026-12-15T21:59:50Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_308_71441",
-      "title": "خروج إشارة ضوئية غير مفهومة من جوه الخزنة؟",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_306_72028",
+      "title": "مفتاح الغموض اللي بيشع ضوء عجيب في ملف",
       "core_entities": [
-        "خروج",
-        "اشاره",
-        "ضوئيه",
-        "مفهومه",
-        "الخزنه؟",
+        "مفتاح",
+        "الغموض",
+        "اللي",
+        "بيشع",
+        "عجيب",
         "جديد",
-        "العوالم",
-        "الاكتشاف"
+        "الدليل",
+        "الاخير"
       ],
-      "fingerprint": "fa7bc9d660e7f2fa",
-      "created_at": "2026-12-15T21:50:52Z"
+      "fingerprint": "1b7dcd3353dd6e16",
+      "created_at": "2026-12-15T22:00:41Z"
     }
   ],
   "per_channel_counts": {
@@ -5907,7 +5853,7 @@
     "ch7_aldalil_alakhir": 36,
     "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 90,
-    "ch2_bayn_alawalim": 35,
+    "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 30,
     "ch9_between_worlds_en": 24,
