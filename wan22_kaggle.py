@@ -473,8 +473,13 @@ def generate_wan22_clip(
         t0 = time.time()
         push = api.kernels_push(str(work), acc="GPU")
         who = slot["username"] or f"token-slot-{slot['slot']}"
-        ref = getattr(push, "ref", None) or getattr(push, "url", None) or f"{who}/{KERNEL_SLUG}"
-        kernel_str = str(ref)
+        ref = str(getattr(push, "ref", None) or getattr(push, "url", None)
+                  or f"{who}/{KERNEL_SLUG}")
+        # الـ package بيرجع أحيانًا "/code/<user>/<slug>" — لازم نطهّره
+        ref = "/" + ref.strip("/")
+        if ref.startswith("/code/"):
+            ref = ref[len("/code"):]
+        kernel_str = ref
         print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
 
         deadline = t0 + max(60.0, float(budget_sec))
@@ -567,6 +572,8 @@ if __name__ == "__main__":
         prompt=a.prompt, out_mp4=Path(a.out),
         image_path=Path(a.image) if a.image else None,
         is_vertical=str(a.vertical).lower() in ("1", "true", "yes"),
-        duration_sec=a.duration, slot_idx=a.slot, budget_sec=a.budget)
+        duration_sec=a.duration,
+        slot_idx=(int(a.slot) - 1) if int(a.slot) > 0 else 0,
+        budget_sec=a.budget)
     print(json.dumps(r, ensure_ascii=False, indent=1))
     sys.exit(0 if r.get("success") else 1)
