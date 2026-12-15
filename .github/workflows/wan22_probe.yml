@@ -50,6 +50,7 @@ jobs:
         env:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
         run: |
+          set -o pipefail
           python -u wan22_kaggle.py --verify | tee state/wan22_verify.txt
           echo "== تم =="
 

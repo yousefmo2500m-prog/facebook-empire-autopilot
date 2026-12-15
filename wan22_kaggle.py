@@ -118,11 +118,28 @@ def _api(username: str, key: str):
     return api
 
 
+def discover_env() -> List[Dict[str, str]]:
+    """تقرير اكتشاف: كل متغيّرات البيئة اللي اسمها فيه KAGGLE (اسم + شكل مقنّع بس).
+
+    السبب: لسه مش معروف شكل مفاتيح Kaggle المخزّنة (مفيش اسم مستخدم واضح).
+    القناع ده بيظهر أول 4 وآخر 4 حروف + الطول — من غير أي قيمة كاملة.
+    """
+    out = []
+    for k in sorted(os.environ):
+        if "KAGGLE" not in k.upper():
+            continue
+        v = str(os.environ.get(k, ""))
+        out.append({"name": k, "len": len(v), "shape": _mask(v),
+                    "has_colon": (":" in v), "looks_jwt": v.lower().startswith("eyj")})
+    return out
+
+
 def verify_slots(slots: Optional[List[Dict[str, str]]] = None,
                  timeout: int = 30) -> Dict[str, Any]:
     """فحص حي لكل حساب: هل المفتاح صالح وهل الحساب موجود؟"""
     slots = slots if slots is not None else load_slots()
-    out: Dict[str, Any] = {"slots_found": len(slots), "ok": [], "bad": [], "raw": []}
+    out: Dict[str, Any] = {"slots_found": len(slots), "ok": [], "bad": [],
+                           "raw": [], "env_discovery": discover_env()}
     for s in slots:
         rec = {"slot": s["slot"], "username": s["username"], "key": _mask(s["key"])}
         try:
