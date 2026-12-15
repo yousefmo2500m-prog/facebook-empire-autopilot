@@ -45,6 +45,24 @@ jobs:
       - name: Install deps
         run: pip install -q kaggle requests pillow
 
+      - name: 🔑 تجربة شكل مفاتيح KAGGLE (حي)
+        if: inputs.mode == 'verify'
+        env:
+          KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
+          KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
+          KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
+          KAGGLE_KEY_4: ${{ secrets.KAGGLE_KEY_4 }}
+          KAGGLE_KEY_5: ${{ secrets.KAGGLE_KEY_5 }}
+          KAGGLE_KEY_6: ${{ secrets.KAGGLE_KEY_6 }}
+          KAGGLE_KEY_7: ${{ secrets.KAGGLE_KEY_7 }}
+          KAGGLE_KEY_8: ${{ secrets.KAGGLE_KEY_8 }}
+          KAGGLE_KEY_9: ${{ secrets.KAGGLE_KEY_9 }}
+          KAGGLE_KEY_10: ${{ secrets.KAGGLE_KEY_10 }}
+        run: |
+          set -o pipefail
+          python -u wan22_kaggle.py --probe-keys | tee state/wan22_keys.txt
+          echo "== المفاتيح اتفحصت =="
+
       - name: 🔎 فحص حسابات Kaggle (من غير توليد)
         if: inputs.mode == 'verify'
         env:
@@ -86,7 +104,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           mkdir -p state/wan22_probe
           cp state/wan22_verify.txt state/wan22_probe/verify.txt 2>/dev/null || true
-          git add state/wan22_probe state/wan22_verify.txt || true
+          cp state/wan22_keys.txt state/wan22_probe/keys.txt 2>/dev/null || true
+          git add state/wan22_probe state/wan22_verify.txt state/wan22_keys.txt || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: Wan2.2 Kaggle probe report"
             for i in 1 2 3; do

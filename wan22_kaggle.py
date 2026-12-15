@@ -94,6 +94,32 @@ def load_slots() -> List[Dict[str, str]]:
     return slots
 
 
+def probe_bearer_keys(timeout: int = 25) -> List[Dict[str, Any]]:
+    """فحص حي: مفاتيح KAGGLE_KEY_n (شكل KGAT…) كتوكن Bearer على www.kaggle.com.
+
+    بتستخدم /api/v1/kernels/status/{slug} — أخف نداء بيسحب 401 لو التوكن مش مفيد.
+    """
+    out: List[Dict[str, Any]] = []
+    import requests
+    candidates = [k for k in sorted(os.environ)
+                  if re.fullmatch(r"KAGGLE_KEY(?:_\d+)?", k)]
+    for k in candidates:
+        tok = str(os.environ.get(k, ""))
+        if not tok:
+            continue
+        try:
+            r = requests.get(
+                "https://www.kaggle.com/api/v1/kernels/status/wan22-i2v-5b",
+                headers={"Authorization": f"Bearer {tok}"}, timeout=timeout)
+            out.append({"name": k, "len": len(tok), "shape": _mask(tok),
+                        "http": r.status_code, "usable": r.status_code != 401})
+        except Exception as e:
+            out.append({"name": k, "len": len(tok), "shape": _mask(tok),
+                        "http": None, "usable": False,
+                        "error": f"{type(e).__name__}: {str(e)[:120]}"})
+    return out
+
+
 def _config_dir(username: str, key: str) -> Path:
     d = Path(tempfile.mkdtemp(prefix=f"kaggle_{username or 'anon'}_"))
     (d / "kaggle.json").write_text(
@@ -340,6 +366,8 @@ def generate_wan22_clip(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--probe-keys", action="store_true",
+                    help="تجربة مفاتيح KAGGLE_KEY_n كتوكن Bearer على www.kaggle.com")
     ap.add_argument("--verify", action="store_true", help="فحص الحسابات بس")
     ap.add_argument("--prompt", default="a cinematic drone shot flying over an ancient desert temple at golden hour, volumetric light")
     ap.add_argument("--image", default="")
@@ -349,6 +377,10 @@ if __name__ == "__main__":
     ap.add_argument("--slot", type=int, default=0)
     ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
     a = ap.parse_args()
+
+    if a.probe_keys:
+        print(json.dumps(probe_bearer_keys(), ensure_ascii=False, indent=1))
+        sys.exit(0)
 
     if a.verify:
         r = verify_slots()
