@@ -5742,189 +5742,117 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_298_73911",
-      "title": "مفتاح الأسطورة يطلع في الدفتر المفقود!",
+      "topic_key": "ch1_serdab_alasateer_inf_298_74437",
+      "title": "أول حاجة شوف المفتاح اللي لامع في يدنا!",
       "core_entities": [
-        "مفتاح",
-        "الاسطوره",
-        "يطلع",
-        "الدفتر",
-        "المفقود",
+        "حاجه",
+        "المفتاح",
+        "اللي",
+        "لامع",
+        "يدنا",
         "جديد",
         "سرداب",
         "الاساطير"
       ],
-      "fingerprint": "19eaebd305aa6ead",
-      "created_at": "2026-12-15T22:32:15Z"
+      "fingerprint": "ad6e875b492dde4d",
+      "created_at": "2026-12-15T22:40:57Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_300_73981",
-      "title": "الملف السري بيقلب موازين الأساطير!",
+      "topic_key": "ch1_serdab_alasateer_inf_300_74512",
+      "title": "اكتشاف إن الملف مش مجرد ورق، ده كود لتشغيل جهاز قديم؟",
       "core_entities": [
+        "اكتشاف",
         "الملف",
-        "السري",
-        "بيقلب",
-        "موازين",
-        "الاساطير",
-        "جديد",
-        "سرداب",
-        "الاساطير"
+        "مجرد",
+        "ورق،",
+        "لتشغيل",
+        "جهاز",
+        "قديم؟",
+        "جديد"
       ],
-      "fingerprint": "8b052373385c55c7",
-      "created_at": "2026-12-15T22:33:14Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_302_74039",
-      "title": "الورقة المفقودة رقم 302 اللي حيرت العلماء وفتحت باب الرعب في السراديب",
-      "core_entities": [
-        "الورقه",
-        "المفقوده",
-        "اللي",
-        "حيرت",
-        "العلماء",
-        "وفتحت",
-        "الرعب",
-        "السراديب"
-      ],
-      "fingerprint": "1f4ac60a4c49aeb7",
-      "created_at": "2026-12-15T22:34:11Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_304_74093",
-      "title": "ظهور شريط كاسيت أحمر بختم شمعي جوه الخزنة الفرعونية؟",
-      "core_entities": [
-        "ظهور",
-        "شريط",
-        "كاسيت",
-        "احمر",
-        "بختم",
-        "شمعي",
-        "الخزنه",
-        "الفرعونيه؟"
-      ],
-      "fingerprint": "babc6363375d06cf",
-      "created_at": "2026-12-15T22:35:05Z"
+      "fingerprint": "3fea463a43960d31",
+      "created_at": "2026-12-15T22:42:06Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_302_74426",
-      "title": "مفتاح : اللي حير العلماء!",
-      "core_entities": [
-        "مفتاح",
-        "اللي",
-        "العلماء",
-        "جديد",
-        "الدليل",
-        "الاخير",
-        "الاكتشاف",
-        "المفقود"
-      ],
-      "fingerprint": "f461920d261f2cc7",
-      "created_at": "2026-12-15T22:40:37Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_304_74470",
-      "title": "المحقق يكتشف مفتاح حقيقي بداخل خزنة حديدية مفتوحة",
-      "core_entities": [
-        "المحقق",
-        "يكتشف",
-        "مفتاح",
-        "حقيقي",
-        "بداخل",
-        "خزنه",
-        "حديديه",
-        "مفتوحه"
-      ],
-      "fingerprint": "197d8196f00dacfa",
-      "created_at": "2026-12-15T22:41:21Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_306_74513",
-      "title": "الملف ظهر قدام الخزنة! إيه السر المظلم؟!",
-      "core_entities": [
-        "الملف",
-        "قدام",
-        "الخزنه",
-        "السر",
-        "المظلم؟",
-        "جديد",
-        "الدليل",
-        "الاخير"
-      ],
-      "fingerprint": "d6d088a31c801229",
-      "created_at": "2026-12-15T22:42:05Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_308_74562",
-      "title": "الملف السري رقم بيقلب موازين التحقيق!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "بيقلب",
-        "موازين",
-        "التحقيق",
-        "جديد",
-        "الدليل",
-        "الاخير"
-      ],
-      "fingerprint": "b3fb454551c8da25",
-      "created_at": "2026-12-15T22:42:55Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_306_74784",
-      "title": "الملف السري ظهر فجأة وإحنا في قلب اللغز!",
+      "topic_key": "ch7_aldalil_alakhir_inf_300_74813",
+      "title": "الملف السري ظهر فجأة.. شوفوا الدليل اللي هينهار بيه كل الأسرار!",
       "core_entities": [
         "الملف",
         "السري",
         "فجاه",
-        "واحنا",
-        "اللغز",
-        "جديد",
-        "دفتر",
-        "راوي"
+        "شوفوا",
+        "الدليل",
+        "اللي",
+        "هينهار",
+        "الاسرار"
       ],
-      "fingerprint": "ad7d63d84d347e03",
-      "created_at": "2026-12-15T22:46:34Z"
+      "fingerprint": "ed45a2c995842fe0",
+      "created_at": "2026-12-15T22:47:04Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_308_74833",
-      "title": "اكتشاف إن الملف مش ورق، ده خريطة محفورة بالدم؟",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_302_74867",
+      "title": "المفتاح الأحمر يطلع من الخزنة.. سر ملف يفضح أسرار FBI!",
       "core_entities": [
-        "اكتشاف",
-        "الملف",
-        "ورق،",
-        "خريطه",
-        "محفوره",
-        "بالدم؟",
+        "المفتاح",
+        "الاحمر",
+        "يطلع",
+        "الخزنه",
+        "يفضح",
+        "اسرار",
         "جديد",
-        "دفتر"
+        "الدليل"
       ],
-      "fingerprint": "430b46b9f934f365",
-      "created_at": "2026-12-15T22:47:26Z"
+      "fingerprint": "5447707309a48bfb",
+      "created_at": "2026-12-15T22:48:14Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_304_74930",
+      "title": "الملف السري ظهر فجأة قدامنا.. إيه السر اللي مخفي!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "فجاه",
+        "قدامنا",
+        "السر",
+        "اللي",
+        "مخفي",
+        "جديد"
+      ],
+      "fingerprint": "72f8aa827d6992f8",
+      "created_at": "2026-12-15T22:49:08Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_306_74989",
+      "title": "العثور على مفتاح ذهبي وسط كاسيتات حمراء جوه الخزانة؟",
+      "core_entities": [
+        "العثور",
+        "مفتاح",
+        "ذهبي",
+        "كاسيتات",
+        "حمراء",
+        "الخزانه؟",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "eab575267a511c03",
+      "created_at": "2026-12-15T22:49:59Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 15,
+    "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 36,
     "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 92,
+    "ch1_serdab_alasateer": 90,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 34,
