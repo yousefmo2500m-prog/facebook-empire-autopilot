@@ -5742,117 +5742,171 @@
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_298_71433",
-      "title": "اللي يفتكر إن الكنز بقى سحري؟ اكتشف المفتاح اللي غير كل حاجة في",
+      "topic_key": "ch1_serdab_alasateer_inf_298_71821",
+      "title": "اكتشاف إن الرقم إحداثيات لمخزن سري في الصحراء الغربية؟",
       "core_entities": [
-        "اللي",
-        "يفتكر",
-        "الكنز",
-        "سحري؟",
-        "اكتشف",
-        "المفتاح",
-        "اللي",
-        "حاجه"
-      ],
-      "fingerprint": "507410c42203bfef",
-      "created_at": "2026-12-15T21:50:43Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_300_71496",
-      "title": "سر ملف اللي اختفى من متحف بغداد الوطني",
-      "core_entities": [
-        "اللي",
-        "اختفي",
-        "متحف",
-        "بغداد",
-        "الوطني",
+        "اكتشاف",
+        "الرقم",
+        "احداثيات",
+        "لمخزن",
+        "الصحراء",
+        "الغربيه؟",
         "جديد",
-        "سرداب",
-        "الاساطير"
+        "سرداب"
       ],
-      "fingerprint": "0f1b2e437e81b552",
-      "created_at": "2026-12-15T21:51:45Z"
+      "fingerprint": "99f37823349bd781",
+      "created_at": "2026-12-15T21:57:15Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_300_71862",
-      "title": "مفتاح الغموض : اكتشفوا اللي بيخفيه FBI!",
+      "topic_key": "ch7_aldalil_alakhir_inf_299_72180",
+      "title": "خاتم صليبي في المكسيك كشف سرقة أكبر كنز تاريخي!",
       "core_entities": [
+        "خاتم",
+        "صليبي",
+        "المكسيك",
+        "سرقه",
+        "اكبر",
+        "تاريخي",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "7d6234e03abc1593",
+      "created_at": "2026-12-15T22:03:13Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_301_72237",
+      "title": "لغز اختفاء بعثة مفقودة في جبال الأنديز عام ١٨٤٢",
+      "core_entities": [
+        "اختفاء",
+        "بعثه",
+        "مفقوده",
+        "جبال",
+        "الانديز",
+        "١٨٤٢",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "7f0efa59f92cd884",
+      "created_at": "2026-12-15T22:04:06Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_303_72295",
+      "title": "المحقق يكتشف مفتاح الذهب المفقود رقم",
+      "core_entities": [
+        "المحقق",
+        "يكتشف",
         "مفتاح",
-        "الغموض",
-        "اكتشفوا",
-        "اللي",
-        "بيخفيه",
+        "الذهب",
+        "المفقود",
         "جديد",
         "الدليل",
         "الاخير"
       ],
-      "fingerprint": "75dda9f47dd00975",
-      "created_at": "2026-12-15T21:57:53Z"
+      "fingerprint": "27bd9a9b6d4be133",
+      "created_at": "2026-12-15T22:05:13Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_302_71915",
-      "title": "اكتشف المفتاح المفقود، اللي حير الباحثين، واللي هتخليكم تتساءل!",
-      "core_entities": [
-        "اكتشف",
-        "المفتاح",
-        "المفقود،",
-        "اللي",
-        "الباحثين،",
-        "واللي",
-        "هتخليكم",
-        "تتساءل"
-      ],
-      "fingerprint": "368f0060540ba9f0",
-      "created_at": "2026-12-15T21:58:45Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_304_71981",
-      "title": "مفتاح اللي هتخليك تبقى في حيرة!",
+      "topic_key": "ch7_aldalil_alakhir_inf_305_72356",
+      "title": "مفتاح الجيب المفقود هيفاجئك في الدليل السري!",
       "core_entities": [
         "مفتاح",
-        "اللي",
-        "هتخليك",
-        "تبقي",
-        "حيره",
-        "جديد",
+        "الجيب",
+        "المفقود",
+        "هيفاجئك",
         "الدليل",
-        "الاخير"
+        "السري",
+        "جديد",
+        "الدليل"
       ],
-      "fingerprint": "1504e157f035facf",
-      "created_at": "2026-12-15T21:59:50Z"
+      "fingerprint": "b09d25db97d2c52b",
+      "created_at": "2026-12-15T22:06:12Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_306_72028",
-      "title": "مفتاح الغموض اللي بيشع ضوء عجيب في ملف",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_303_72534",
+      "title": "يا جماعة! خزانة تكشف سر حضارة مفقودة!",
       "core_entities": [
-        "مفتاح",
-        "الغموض",
-        "اللي",
-        "بيشع",
-        "عجيب",
+        "جماعه",
+        "خزانه",
+        "تكشف",
+        "حضاره",
+        "مفقوده",
         "جديد",
-        "الدليل",
-        "الاخير"
+        "ذاكره",
+        "الارض"
       ],
-      "fingerprint": "1b7dcd3353dd6e16",
-      "created_at": "2026-12-15T22:00:41Z"
+      "fingerprint": "f11ec38a3ce3d0bd",
+      "created_at": "2026-12-15T22:09:04Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_305_72589",
+      "title": "العثور على مفتاح نحاسي جوه خزانة مهجورة ببعثة؟",
+      "core_entities": [
+        "العثور",
+        "مفتاح",
+        "نحاسي",
+        "خزانه",
+        "مهجوره",
+        "ببعثه؟",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "f807efeb7475571a",
+      "created_at": "2026-12-15T22:10:01Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_307_72648",
+      "title": "اختفاء بعثة كاملة في جبال الأنديز.. فين راحوا؟",
+      "core_entities": [
+        "اختفاء",
+        "بعثه",
+        "كامله",
+        "جبال",
+        "الانديز",
+        "راحوا؟",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "0bdea9f4b1042b92",
+      "created_at": "2026-12-15T22:10:56Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_309_72697",
+      "title": "المحقق يفتح الخزنة ويلاقي سر المفقود!",
+      "core_entities": [
+        "المحقق",
+        "يفتح",
+        "الخزنه",
+        "ويلاقي",
+        "المفقود",
+        "جديد",
+        "ذاكره",
+        "الارض"
+      ],
+      "fingerprint": "86431bd6e2a0efa1",
+      "created_at": "2026-12-15T22:11:49Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 36,
-    "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 90,
+    "ch3_zakirat_alard": 40,
+    "ch1_serdab_alasateer": 89,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
     "ch5_shifrat_alkawn": 30,
