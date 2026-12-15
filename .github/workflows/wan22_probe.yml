@@ -14,6 +14,10 @@ on:
         description: 'verify = فحص الحسابات بس | run = توليد مقطع حقيقي على Kaggle'
         required: true
         default: 'verify'
+      kernel:
+        description: 'مرجع نوتبوك موجود user/slug (لو mode = logs أو attach)'
+        required: false
+        default: ''
       prompt:
         description: 'الـ prompt (لو mode = run)'
         required: false
@@ -72,6 +76,24 @@ jobs:
           python -u wan22_kaggle.py --verify | tee state/wan22_verify.txt
           echo "== تم =="
 
+      - name: 📜 لوج نوتبوك موجود (اختياري)
+        if: inputs.mode == 'logs'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          python -u wan22_kaggle.py --logs "${{ inputs.kernel }}" 2>&1 | tee state/wan22_probe/kernel.log
+          echo "== اللوج اتجاب =="
+
+      - name: ♻️ تكملة نوتبوك موجود (اختياري)
+        if: inputs.mode == 'attach'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          mkdir -p state/wan22_probe
+          python -u wan22_kaggle.py --attach "${{ inputs.kernel }}" \
+            --out state/wan22_probe/out.mp4 --budget "${{ inputs.budget }}" 2>&1 | tee state/wan22_probe/attach.log
+          ls -la state/wan22_probe/ || true
+
       - name: 🧭 اكتشاف الحسابات (يكتب أسماء مستخدمين مرشّحة)
         if: inputs.mode == 'run'
         env:
@@ -104,6 +126,7 @@ jobs:
           path: |
             state/wan22_probe/**
             state/wan22_verify.txt
+            state/wan22_keys.txt
           if-no-files-found: warn
 
       - name: 💾 حفظ التقرير في الريبو (مرجع دائم)

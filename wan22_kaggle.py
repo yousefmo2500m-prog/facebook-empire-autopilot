@@ -427,6 +427,7 @@ def generate_wan22_clip(
     steps: int = 20,
     guidance_scale: float = 5.0,
     model_id: str = DEFAULT_MODEL_ID,
+    kernel_ref: str = "",
 ) -> Dict[str, Any]:
     """يولّد مقطع Wan 2.2 عبر Kaggle. بيرجّع dict فيه success + السبب عند الفشل."""
     out_mp4 = Path(out_mp4)
@@ -467,22 +468,28 @@ def generate_wan22_clip(
         (work / "kernel-metadata.json").write_text(
             json.dumps(meta, ensure_ascii=False), encoding="utf-8")
 
-        print(f"🚀 [WAN22/KAGGLE] slot={slot['slot']} user={slot['username'] or '(bearer)'} "
-              f"{w}x{h} frames={frames_fallbacks[:1]} → {slot['username']}/{KERNEL_SLUG}")
         api = _api(slot["username"], slot["key"])
         t0 = time.time()
-        push = api.kernels_push(str(work), acc="GPU")
-        who = slot["username"] or f"token-slot-{slot['slot']}"
-        ref = str(getattr(push, "ref", None) or getattr(push, "url", None)
-                  or f"{who}/{KERNEL_SLUG}")
-        # الـ package بيرجع أحيانًا "/code/<user>/<slug>" أو "/<user>/<slug>"
-        ref = ref.strip()
-        for prefix in ("/code/", "/code"):
-            if ref.startswith(prefix):
-                ref = ref[len(prefix):]
-        ref = ref.strip("/")
-        kernel_str = ref
-        print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
+        if kernel_ref:
+            kernel_str = kernel_ref.strip().strip("/")
+            for prefix in ("/code/", "/code"):
+                if kernel_str.startswith(prefix):
+                    kernel_str = kernel_str[len(prefix):]
+            print(f"♻️  [WAN22/KAGGLE] بنكمل على نوتبوك موجود: {kernel_str}")
+        else:
+            print(f"🚀 [WAN22/KAGGLE] slot={slot['slot']} user={slot['username'] or '(bearer)'} "
+                  f"{w}x{h} frames={frames_fallbacks[:1]} → {slot['username']}/{KERNEL_SLUG}")
+            push = api.kernels_push(str(work), acc="GPU")
+            who = slot["username"] or f"token-slot-{slot['slot']}"
+            ref = str(getattr(push, "ref", None) or getattr(push, "url", None)
+                      or f"{who}/{KERNEL_SLUG}")
+            # الـ package بيرجع أحيانًا "/code/<user>/<slug>" أو "/<user>/<slug>"
+            ref = ref.strip()
+            for prefix in ("/code/", "/code"):
+                if ref.startswith(prefix):
+                    ref = ref[len(prefix):]
+            kernel_str = ref.strip("/")
+            print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
 
         deadline = t0 + max(60.0, float(budget_sec))
         last_status = ""
@@ -536,6 +543,8 @@ def generate_wan22_clip(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--logs", default="", help="إحضار لوج نوتبوك موجود (user/slug)")
+    ap.add_argument("--attach", default="", help="تكملة نوتبوك موجود وتنزيل مخرجاته")
     ap.add_argument("--introspect", action="store_true",
                     help="فحص خام: introspect كل توكن KGAT")
     ap.add_argument("--discover", action="store_true",
@@ -551,6 +560,26 @@ if __name__ == "__main__":
     ap.add_argument("--slot", type=int, default=0)
     ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
     a = ap.parse_args()
+
+    if a.logs:
+        slots0 = slots_with_usernames()
+        api0 = _api(slots0[0]["username"], slots0[0]["key"]) if slots0 else None
+        if not api0:
+            raise SystemExit("مفيش حساب Kaggle للاتصال")
+        txt = api0.kernels_logs(a.logs.strip().strip("/"))
+        Path("state/wan22_probe").mkdir(parents=True, exist_ok=True)
+        Path("state/wan22_probe/kernel.log").write_text(str(txt), encoding="utf-8")
+        print(txt)
+        sys.exit(0)
+
+    if a.attach:
+        os.environ[ENABLED_ENV] = "1"
+        r = generate_wan22_clip(prompt="(attach)", out_mp4=Path(a.out),
+                                is_vertical=True, duration_sec=a.duration,
+                                slot_idx=(int(a.slot) - 1) if int(a.slot) > 0 else 0,
+                                budget_sec=a.budget, kernel_ref=a.attach)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        sys.exit(0 if r.get("success") else 1)
 
     if a.introspect:
         print(json.dumps(introspect_tokens(), ensure_ascii=False, indent=1))
