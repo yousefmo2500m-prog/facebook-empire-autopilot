@@ -5542,28 +5542,64 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_287_36297",
-      "title": "المفتاح القديم بدأ ينور بوميض أزرق غريب فجأة؟",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_287_36272",
+      "title": "الملف السري اللي لقاه المحقق.. شريط كاسيت أحمر وختم شمع! اكتشفوا السر!",
       "core_entities": [
-        "المفتاح",
-        "القديم",
-        "ينور",
-        "بوميض",
-        "ازرق",
-        "غريب",
-        "فجاه؟",
-        "جديد"
+        "الملف",
+        "السري",
+        "اللي",
+        "لقاه",
+        "المحقق",
+        "شريط",
+        "كاسيت",
+        "احمر"
       ],
-      "fingerprint": "d06ee7c3d5d57ad6",
-      "created_at": "2026-12-15T12:05:09Z"
+      "fingerprint": "096ed078a595a714",
+      "created_at": "2026-12-15T12:04:45Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_289_36373",
+      "title": "مفتاح القفل اللي ما حدش يفتح، سر يخلّف الباحثين في صمت!",
+      "core_entities": [
+        "مفتاح",
+        "القفل",
+        "اللي",
+        "يفتح،",
+        "يخلف",
+        "الباحثين",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "d4bb0307a5b33910",
+      "created_at": "2026-12-15T12:06:22Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_291_36426",
+      "title": "يا جماعة شوفوا المفتاح الغامض اللي فتح!",
+      "core_entities": [
+        "جماعه",
+        "شوفوا",
+        "المفتاح",
+        "الغامض",
+        "اللي",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "fingerprint": "45f509b4ee2b1f0f",
+      "created_at": "2026-12-15T12:07:18Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 14,
-    "ch7_aldalil_alakhir": 25,
-    "ch3_zakirat_alard": 40,
+    "ch6_daftar_rawi": 13,
+    "ch7_aldalil_alakhir": 28,
+    "ch3_zakirat_alard": 36,
     "ch1_serdab_alasateer": 84,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 35,
