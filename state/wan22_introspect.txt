@@ -1,0 +1,113 @@
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+{
+ "tokens": 10,
+ "rows": [
+  {
+   "slot": "1",
+   "shape": "KGAT…0a8b(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "yousef123e",
+   "config_token": "KGAT…0a8b(37)",
+   "introspect_username": "yousef123e",
+   "introspect_ok": true
+  },
+  {
+   "slot": "2",
+   "shape": "KGAT…d987(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marslinomunir",
+   "config_token": "KGAT…d987(37)",
+   "introspect_username": "marslinomunir",
+   "introspect_ok": true
+  },
+  {
+   "slot": "3",
+   "shape": "KGAT…122c(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "aaaaaaaa967",
+   "config_token": "KGAT…122c(37)",
+   "introspect_username": "aaaaaaaa967",
+   "introspect_ok": true
+  },
+  {
+   "slot": "4",
+   "shape": "KGAT…0b35(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "hfgjgxgj",
+   "config_token": "KGAT…0b35(37)",
+   "introspect_username": "hfgjgxgj",
+   "introspect_ok": true
+  },
+  {
+   "slot": "5",
+   "shape": "KGAT…69ac(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "pepopepo799",
+   "config_token": "KGAT…69ac(37)",
+   "introspect_username": "pepopepo799",
+   "introspect_ok": true
+  },
+  {
+   "slot": "6",
+   "shape": "KGAT…0541(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marslinomunir9",
+   "config_token": "KGAT…0541(37)",
+   "introspect_username": "marslinomunir9",
+   "introspect_ok": true
+  },
+  {
+   "slot": "7",
+   "shape": "KGAT…e9ab(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marymunir",
+   "config_token": "KGAT…e9ab(37)",
+   "introspect_username": "marymunir",
+   "introspect_ok": true
+  },
+  {
+   "slot": "8",
+   "shape": "KGAT…dc7f(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marslinomunir145",
+   "config_token": "KGAT…dc7f(37)",
+   "introspect_username": "marslinomunir145",
+   "introspect_ok": true
+  },
+  {
+   "slot": "9",
+   "shape": "KGAT…8653(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marslinomunir445",
+   "config_token": "KGAT…8653(37)",
+   "introspect_username": "marslinomunir445",
+   "introspect_ok": true
+  },
+  {
+   "slot": "10",
+   "shape": "KGAT…408f(37)",
+   "auth_method": "ACCESS_TOKEN",
+   "config_user": "marslinomunir1",
+   "config_token": "KGAT…408f(37)",
+   "introspect_username": "marslinomunir1",
+   "introspect_ok": true
+  }
+ ]
+}
