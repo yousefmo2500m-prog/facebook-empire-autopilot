@@ -48,16 +48,7 @@ jobs:
       - name: 🔑 تجربة شكل مفاتيح KAGGLE (حي)
         if: inputs.mode == 'verify'
         env:
-          KAGGLE_KEY_1: ${{ secrets.KAGGLE_KEY_1 }}
-          KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
-          KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
-          KAGGLE_KEY_4: ${{ secrets.KAGGLE_KEY_4 }}
-          KAGGLE_KEY_5: ${{ secrets.KAGGLE_KEY_5 }}
-          KAGGLE_KEY_6: ${{ secrets.KAGGLE_KEY_6 }}
-          KAGGLE_KEY_7: ${{ secrets.KAGGLE_KEY_7 }}
-          KAGGLE_KEY_8: ${{ secrets.KAGGLE_KEY_8 }}
-          KAGGLE_KEY_9: ${{ secrets.KAGGLE_KEY_9 }}
-          KAGGLE_KEY_10: ${{ secrets.KAGGLE_KEY_10 }}
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
         run: |
           set -o pipefail
           python -u wan22_kaggle.py --probe-keys | tee state/wan22_keys.txt
