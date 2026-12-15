@@ -5542,83 +5542,83 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_287_33209",
-      "title": "الملف السري يطلع لنا سرّ الكنز المفقود في ملفات سريّة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يطلع",
-        "الكنز",
-        "المفقود",
-        "ملفات",
-        "سريه",
-        "جديد"
-      ],
-      "fingerprint": "526c8f0c638f7195",
-      "created_at": "2026-12-15T11:13:45Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_289_33302",
-      "title": "ظهور إحداثيات فضائية على الجهاز اللي المفروض من الحرب العالمية؟",
-      "core_entities": [
-        "ظهور",
-        "احداثيات",
-        "فضائيه",
-        "الجهاز",
-        "اللي",
-        "المفروض",
-        "الحرب",
-        "العالميه؟"
-      ],
-      "fingerprint": "f23881e049699fe3",
-      "created_at": "2026-12-15T11:15:15Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_291_33369",
-      "title": "الملف السري ظهر فجأة وفتحنا الخزنة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
-        "وفتحنا",
-        "الخزنه",
-        "جديد",
-        "ملفات",
-        "سريه"
-      ],
-      "fingerprint": "9180e3f5300cdff6",
-      "created_at": "2026-12-15T11:16:18Z"
-    },
-    {
-      "channel_id": "fb_ch4_classified_files",
-      "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_293_33435",
-      "title": "الملف السري يفضح سر ضايع من زمان!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_287_34345",
+      "title": "الملف السري يفضح سرّ حضارة ضايعة في ذاكِرة الأرض!",
       "core_entities": [
         "الملف",
         "السري",
         "يفضح",
-        "ضايع",
-        "زمان",
-        "جديد",
-        "ملفات",
-        "سريه"
+        "حضاره",
+        "ضايعه",
+        "ذاكره",
+        "الارض",
+        "جديد"
       ],
-      "fingerprint": "e621ff6ee6ed8b6c",
-      "created_at": "2026-12-15T11:17:28Z"
+      "fingerprint": "4a6503d039ca79e5",
+      "created_at": "2026-12-15T11:32:42Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_289_34447",
+      "title": "الملف السري اللي هيفجر دماغك! خزنة حمراء وخرائط ضوئية",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "اللي",
+        "هيفجر",
+        "دماغك",
+        "خزنه",
+        "حمراء",
+        "وخرائط"
+      ],
+      "fingerprint": "a5a0a3831b0a0d30",
+      "created_at": "2026-12-15T11:34:30Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_291_34547",
+      "title": "الملف السري بيقلب موازين رحلة الماضي والحضارات!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "بيقلب",
+        "موازين",
+        "رحله",
+        "الماضي",
+        "والحضارات",
+        "جديد"
+      ],
+      "fingerprint": "edeb20e3a5fd11bb",
+      "created_at": "2026-12-15T11:36:03Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_293_34620",
+      "title": "الملف السري ده هيفك لغز في رحلة الماضي والحضارات!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "هيفك",
+        "رحله",
+        "الماضي",
+        "والحضارات",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "923db400e374d348",
+      "created_at": "2026-12-15T11:37:13Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 25,
-    "ch3_zakirat_alard": 36,
-    "ch1_serdab_alasateer": 85,
+    "ch3_zakirat_alard": 40,
+    "ch1_serdab_alasateer": 84,
     "ch2_bayn_alawalim": 32,
     "ch4_malafat_serriya": 39,
     "ch5_shifrat_alkawn": 28,
