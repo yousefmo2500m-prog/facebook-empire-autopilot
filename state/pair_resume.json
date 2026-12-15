@@ -5485,10 +5485,12 @@
       "attempts": 1,
       "stages": {
         "short_ar": {
-          "status": "pending"
+          "status": "done",
+          "done_at": 1797311617.6223652
         },
         "short_en": {
-          "status": "pending"
+          "status": "done",
+          "done_at": 1797311617.6223683
         },
         "long_ar": {
           "status": "blocked",
