@@ -1,0 +1,94 @@
+name: Wan2.2 on Kaggle — probe
+# فحص/تشغيل محرك Wan 2.2 على Kaggle (GPU مجاني) — من غير أي نشر.
+#
+# ليه منفصل؟ المحرك اختياري (EQ_WAN22_ENABLED) ومش بيلمس خط الإنتاج خالص.
+# ده الورك فلو بتاع التجربة: الأول فحص الحسابات، وبعدين توليد مقطع واحد حقيقي.
+#
+# الاستخدام:
+#   mode = verify → يقرا الحسابات من البيئة ويقول كم حساب صالح (من غير توليد).
+#   mode = run    → يولّد مقطع واحد بprompt اللي انت كاتبه ويحفظه كـ artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'verify = فحص الحسابات بس | run = توليد مقطع حقيقي على Kaggle'
+        required: true
+        default: 'verify'
+      prompt:
+        description: 'الـ prompt (لو mode = run)'
+        required: false
+        default: 'cinematic drone shot flying over an ancient desert temple at golden hour, volumetric light, slow camera push-in'
+      duration:
+        description: 'مدة المقطع بالثواني (5 = مقاس مشاهدنا)'
+        required: false
+        default: '5'
+      slot:
+        description: 'رقم حساب Kaggle (1-10) — 0 = أول حساب متاح'
+        required: false
+        default: '0'
+      budget:
+        description: 'أقصى وقت بالثواني لكل مقطع'
+        required: false
+        default: '1500'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q kaggle requests pillow
+
+      - name: 🔎 فحص حسابات Kaggle (من غير توليد)
+        if: inputs.mode == 'verify'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          python -u wan22_kaggle.py --verify | tee state/wan22_verify.txt
+          echo "== تم =="
+
+      - name: 🎬 توليد مقطع Wan 2.2 حقيقي على Kaggle
+        if: inputs.mode == 'run'
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+        run: |
+          mkdir -p state/wan22_probe
+          python -u wan22_kaggle.py \
+            --prompt "${{ inputs.prompt }}" \
+            --duration "${{ inputs.duration }}" \
+            --slot "${{ inputs.slot }}" \
+            --budget "${{ inputs.budget }}" \
+            --out state/wan22_probe/out.mp4 2>&1 | tee state/wan22_probe/run.log
+          echo "--- المخرجات ---"
+          ls -la state/wan22_probe/ || true
+
+      - name: 📦 رفع المقطع + اللوج
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wan22-probe
+          path: |
+            state/wan22_probe/**
+            state/wan22_verify.txt
+          if-no-files-found: warn
+
+      - name: 💾 حفظ التقرير في الريبو (مرجع دائم)
+        if: always()
+        run: |
+          git config user.name "empire-autopilot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          mkdir -p state/wan22_probe
+          cp state/wan22_verify.txt state/wan22_probe/verify.txt 2>/dev/null || true
+          git add state/wan22_probe state/wan22_verify.txt || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: Wan2.2 Kaggle probe report"
+            for i in 1 2 3; do
+              git pull --rebase --autostash -X theirs origin main && git push origin main && break || sleep 3
+            done
+          fi

@@ -763,6 +763,33 @@ def animate_image_to_hd_video(
                 print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
                 time.sleep(0.2)
 
+    # 2b. محرك Wan 2.2 على Kaggle — GPU مجاني مستقل (T4 16GB)، بديل حقيقي عن ZeroGPU.
+    # 🔴 اختياري تمامًا: شغال بس لو EQ_WAN22_ENABLED=1، وبنقط بس لو فاضل time budget
+    # ومن غير ما نخالف حارس الحصة (الزوج اللي يقف بسبب الحصة مبيتنشرش خالص).
+    if not animated_ok:
+        try:
+            import wan22_kaggle as _w22
+            if _w22.enabled() and _quota_guard("Wan22-Kaggle") and time.monotonic() < _I2V_DEADLINE:
+                _budget = max(120.0, (_I2V_DEADLINE - time.monotonic()) * 0.85)
+                _r22 = _w22.generate_wan22_clip(
+                    prompt=clean_motion,
+                    out_mp4=raw_i2v,
+                    image_path=img_path,
+                    is_vertical=is_vertical,
+                    duration_sec=duration_sec,
+                    call_idx=call_idx,
+                    slot_idx=call_idx,
+                    budget_sec=_budget,
+                )
+                if _r22.get("success") and raw_i2v.exists() and raw_i2v.stat().st_size > 50_000:
+                    animated_ok = True
+                    print(f"[✓] Wan 2.2 على Kaggle animated scene #{call_idx+1} "
+                          f"({raw_i2v.stat().st_size // 1024} KB) — {_r22.get('seconds')}s")
+                else:
+                    print(f"[~] Wan 2.2/Kaggle: {_r22.get('reason')}")
+        except Exception as _e22:
+            print(f"[~] Wan 2.2/Kaggle غير متاح للمشهد #{call_idx+1}: {_e22}")
+
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))
 

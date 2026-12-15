@@ -1,0 +1,348 @@
+# -*- coding: utf-8 -*-
+"""🎬 محرك Wan 2.2 على Kaggle — مصدر فيديو إضافي بـ GPU مجاني (T4 16GB).
+
+ليه؟ خط الإنتاج بتاعنا شغال على GitHub Actions (لينكس **من غير GPU**)، وحصة ZeroGPU
+المجانية هي العائق الأصلي. Kaggle بيعطي **GPU مجاني** (T4 × 16GB) لكل حساب، وعندنا
+`KAGGLE_KEY_1..10` في البيئة — يعني 10 مصادر GPU مستقلة.
+
+الموديل: `Wan-AI/Wan2.2-TI2V-5B` — الوحيد من عائلة Wan 2.2 اللي بيدخل في 16GB
+(الـ A14B محتاج 80GB). بيعطي 720p وحتى 5 ثواني — مقاس مشاهدنا بالظبط.
+
+الربط:
+  1) `load_slots()` — يقرا حسابات Kaggle من البيئة.
+  2) `verify_slots()` — فحص حي لكل حساب (من غير أي نشر).
+  3) `generate_wan22_clip()` — يبني نوتبوك بprompt معيّن، يدفعه لـ Kaggle، يستنى، وينزّل الـ mp4.
+
+🔴 هو مُحرك **اختياري** — شغال بس لو `EQ_WAN22_ENABLED=1`، وبنقط بس لما يكون عنده حصّة
+time budget متبقي، وبيحترم `quota_guard` (الزوج اللي يقف بسبب الحصة مبيتنشرش).
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+REPO = Path(__file__).resolve().parent
+CELLS_PATH = REPO / "kaggle" / "wan22_cells.py"
+DEFAULT_MODEL_ID = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+KERNEL_SLUG = "wan22-i2v-5b"
+ENABLED_ENV = "EQ_WAN22_ENABLED"
+# سقف زمني افتراضي لكل مقطع (تحميل الموديل ~5-8 دقايق + التوليد)
+DEFAULT_BUDGET_SEC = 900.0
+
+try:
+    import _env_loader  # يفرّد MASTER_ENV_BUNDLE
+except Exception:  # pragma: no cover
+    pass
+
+
+# ───────────────────────── التفعيل ─────────────────────────
+def enabled() -> bool:
+    v = str(os.environ.get(ENABLED_ENV, "")).strip().lower()
+    return v in ("1", "true", "yes", "on")
+
+
+# ───────────────────────── الحسابات ─────────────────────────
+def _mask(v: str) -> str:
+    v = str(v or "")
+    if len(v) <= 8:
+        return "*" * len(v)
+    return f"{v[:4]}…{v[-4:]}({len(v)})"
+
+
+def load_slots() -> List[Dict[str, str]]:
+    """يقرا حسابات Kaggle من البيئة: KAGGLE_USERNAME[_n] + KAGGLE_KEY[_n].
+
+    بيرجع كمان:
+      · مفتاح فيه `username:key` (لو يكون مخزّن مدمج).
+      · `KAGGLE_USER[_n]` كاسم مستخدم بديل.
+    """
+    users: List[str] = []
+    for name in ["KAGGLE_USERNAME"] + [f"KAGGLE_USERNAME_{i}" for i in range(1, 11)]:
+        v = str(os.environ.get(name, "")).strip()
+        if v and v not in users:
+            users.append(v)
+    for name in ["KAGGLE_USER"] + [f"KAGGLE_USER_{i}" for i in range(1, 11)]:
+        v = str(os.environ.get(name, "")).strip()
+        if v and v not in users:
+            users.append(v)
+
+    raw_keys: List[str] = []
+    for name in ["KAGGLE_KEY"] + [f"KAGGLE_KEY_{i}" for i in range(1, 11)]:
+        v = str(os.environ.get(name, "")).strip()
+        if v and v not in raw_keys:
+            raw_keys.append(v)
+
+    slots: List[Dict[str, str]] = []
+    for i, raw in enumerate(raw_keys, start=1):
+        user, key = "", raw
+        if ":" in raw and not raw.lower().startswith(("eyj", "hf_")):
+            maybe_user, maybe_key = raw.split(":", 1)
+            if maybe_user.strip() and maybe_key.strip():
+                user, key = maybe_user.strip(), maybe_key.strip()
+        if not user:
+            user = users[(i - 1) % len(users)] if users else ""
+        if user and key:
+            slots.append({"slot": str(i), "username": user, "key": key})
+    return slots
+
+
+def _config_dir(username: str, key: str) -> Path:
+    d = Path(tempfile.mkdtemp(prefix=f"kaggle_{username or 'anon'}_"))
+    (d / "kaggle.json").write_text(
+        json.dumps({"username": username, "key": key}), encoding="utf-8")
+    return d
+
+
+def _api(username: str, key: str):
+    """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات."""
+    from kaggle.api.kaggle_api_extended import KaggleApi  # بيّة في الـ workflow
+    d = _config_dir(username, key)
+    old = os.environ.get("KAGGLE_CONFIG_DIR")
+    os.environ["KAGGLE_CONFIG_DIR"] = str(d)
+    try:
+        api = KaggleApi()
+        api.authenticate()
+    finally:
+        if old is None:
+            os.environ.pop("KAGGLE_CONFIG_DIR", None)
+        else:
+            os.environ["KAGGLE_CONFIG_DIR"] = old
+    return api
+
+
+def verify_slots(slots: Optional[List[Dict[str, str]]] = None,
+                 timeout: int = 30) -> Dict[str, Any]:
+    """فحص حي لكل حساب: هل المفتاح صالح وهل الحساب موجود؟"""
+    slots = slots if slots is not None else load_slots()
+    out: Dict[str, Any] = {"slots_found": len(slots), "ok": [], "bad": [], "raw": []}
+    for s in slots:
+        rec = {"slot": s["slot"], "username": s["username"], "key": _mask(s["key"])}
+        try:
+            api = _api(s["username"], s["key"])
+            kerns = api.kernels_list(user=s["username"], page_size=1)
+            rec["reachable"] = True
+            rec["kernels_visible"] = len(kerns or [])
+            out["ok"].append(rec)
+        except Exception as e:
+            rec["reachable"] = False
+            rec["error"] = f"{type(e).__name__}: {str(e)[:180]}"
+            out["bad"].append(rec)
+        out["raw"].append(rec)
+    return out
+
+
+# ───────────────────────── النوتبوك ─────────────────────────
+def _cells() -> List[str]:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wan22_cells", str(CELLS_PATH))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return list(mod.CELLS)
+
+
+def build_notebook(cfg: Dict[str, Any]) -> str:
+    """يبني ملف `.ipynb` من الخلايا مع حقن الإعدادات."""
+    import json as _json
+    cells = _cells()
+    cfg_b64 = base64.b64encode(
+        _json.dumps(cfg, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    rendered = []
+    for i, src in enumerate(cells):
+        if i == 0:
+            src = src.replace("__CONFIG_B64__", cfg_b64)
+        rendered.append(src)
+    nb = {
+        "cells": [
+            {"cell_type": "code", "execution_count": None, "metadata": {},
+             "outputs": [], "source": s.splitlines(keepends=True)}
+            for s in rendered
+        ],
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.11"},
+        },
+        "nbformat": 4, "nbformat_minor": 5,
+    }
+    return _json.dumps(nb, ensure_ascii=False)
+
+
+def _metadata(username: str) -> Dict[str, Any]:
+    return {
+        "title": "wan22 i2v 5b",
+        "id": f"{username}/{KERNEL_SLUG}",
+        "code_file": "wan22_i2v.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "enable_gpu": True,
+        "enable_internet": True,
+        "dataset_sources": [],
+        "kernel_sources": [],
+        "competition_sources": [],
+        "category_ids": [],
+    }
+
+
+def _status_text(resp: Any) -> str:
+    """الزبون الرسمي بيرجّع object — بنحاول كل الأشكال المعروفة."""
+    for attr in ("status", "state", "kernel_state", "status_message"):
+        v = getattr(resp, attr, None)
+        if v:
+            return str(v)
+    d = getattr(resp, "to_dict", None)
+    if callable(d):
+        try:
+            dd = d()
+            for k, v in (dd or {}).items():
+                if "status" in str(k).lower() or "state" in str(k).lower():
+                    if v:
+                        return f"{k}={v}"
+        except Exception:
+            pass
+    return str(resp)[:200]
+
+
+# ───────────────────────── التوليد ─────────────────────────
+def generate_wan22_clip(
+    prompt: str,
+    out_mp4: Path,
+    image_path: Optional[Path] = None,
+    is_vertical: bool = True,
+    duration_sec: float = 5.0,
+    call_idx: int = 0,
+    slot_idx: int = 0,
+    budget_sec: float = DEFAULT_BUDGET_SEC,
+    steps: int = 20,
+    guidance_scale: float = 5.0,
+    model_id: str = DEFAULT_MODEL_ID,
+) -> Dict[str, Any]:
+    """يولّد مقطع Wan 2.2 عبر Kaggle. بيرجّع dict فيه success + السبب عند الفشل."""
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if not enabled():
+        return {"success": False, "engine": "wan22_kaggle",
+                "reason": f"{ENABLED_ENV} مش مفعّل — المحرك اختياري ومشغّلش في الإنتاج."}
+    slots = load_slots()
+    if not slots:
+        return {"success": False, "engine": "wan22_kaggle",
+                "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_USERNAME + KAGGLE_KEY_n)."}
+    slot = slots[slot_idx % len(slots)]
+
+    # أبعاد 720p (الموديل بيعتمد مساحة ثابتة 1280*704 / 704*1280)
+    w, h = (704, 1280) if is_vertical else (1280, 704)
+    frames_by_dur = max(17, min(121, int(round(float(duration_sec) * 24)) | 1))
+    frames_fallbacks = [f for f in (frames_by_dur, 121, 81, 49, 17) if f >= 17]
+
+    cfg: Dict[str, Any] = {
+        "model_id": model_id,
+        "prompt": prompt,
+        "negative_prompt": ("worst quality, inconsistent motion, blurry, jittery, distorted, "
+                            "static image, text, watermark, logo, extra fingers, deformed limbs"),
+        "width": w, "height": h,
+        "frames_fallbacks": frames_fallbacks,
+        "steps": int(steps), "guidance_scale": float(guidance_scale),
+        "out_path": "/kaggle/working/out.mp4",
+        "image_path": "/kaggle/working/input.jpg",
+        "image_b64": "",
+    }
+    if image_path and Path(image_path).exists():
+        cfg["image_b64"] = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
+
+    work = Path(tempfile.mkdtemp(prefix="wan22_"))
+    try:
+        (work / "wan22_i2v.ipynb").write_text(build_notebook(cfg), encoding="utf-8")
+        meta = _metadata(slot["username"])
+        (work / "kernel-metadata.json").write_text(
+            json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+
+        print(f"🚀 [WAN22/KAGGLE] slot={slot['slot']} user={slot['username']} "
+              f"{w}x{h} frames={frames_fallbacks[:1]} → {slot['username']}/{KERNEL_SLUG}")
+        api = _api(slot["username"], slot["key"])
+        t0 = time.time()
+        push = api.kernels_push(str(work), acc="GPU")
+        ref = getattr(push, "ref", None) or getattr(push, "url", None) or f"{slot['username']}/{KERNEL_SLUG}"
+        kernel_str = str(ref)
+        print(f"[✓] اتدفع النوتبوك: {kernel_str} ({time.time()-t0:.0f}s)")
+
+        deadline = t0 + max(60.0, float(budget_sec))
+        last_status = ""
+        while time.time() < deadline:
+            time.sleep(20)
+            try:
+                st = api.kernels_status(kernel_str)
+                last_status = _status_text(st)
+            except Exception as e:
+                last_status = f"status-error: {type(e).__name__}: {str(e)[:100]}"
+            print(f"   … {last_status} ({time.time()-t0:.0f}s)")
+            low = last_status.lower()
+            if any(x in low for x in ("complete", "success", "ok", "finished", "done")):
+                break
+            if any(x in low for x in ("error", "failed", "cancel", "fatal")):
+                return {"success": False, "engine": "wan22_kaggle",
+                        "reason": f"النوتبوك فشل على Kaggle: {last_status}", "kernel": kernel_str}
+
+        outdir = work / "out"
+        outdir.mkdir(parents=True, exist_ok=True)
+        files, _ = api.kernels_output(kernel_str, str(outdir), force=True, quiet=True)
+        got = None
+        for f in files or []:
+            if str(f).lower().endswith(".mp4"):
+                got = Path(f)
+                break
+        if not got or not got.exists():
+            # نحاول أي ملف في المجلد
+            for f in sorted(outdir.rglob("*.mp4")):
+                got = f
+                break
+        if not got or not got.exists():
+            return {"success": False, "engine": "wan22_kaggle",
+                    "reason": f"مفيش out.mp4 في مخرجات Kaggle (status={last_status})",
+                    "kernel": kernel_str, "files": [str(x) for x in (files or [])][:10]}
+        if got.stat().st_size < 200_000:
+            return {"success": False, "engine": "wan22_kaggle",
+                    "reason": f"المخرج صغير جدًا ({got.stat().st_size}B)", "kernel": kernel_str}
+        shutil.copy2(got, out_mp4)
+        return {"success": True, "engine": "wan22_kaggle", "file": str(out_mp4),
+                "bytes": out_mp4.stat().st_size, "kernel": kernel_str,
+                "seconds": round(time.time() - t0, 1), "slot": slot["slot"]}
+    except Exception as e:
+        return {"success": False, "engine": "wan22_kaggle",
+                "reason": f"{type(e).__name__}: {str(e)[:300]}"}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+# ───────────────────────── CLI ─────────────────────────
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verify", action="store_true", help="فحص الحسابات بس")
+    ap.add_argument("--prompt", default="a cinematic drone shot flying over an ancient desert temple at golden hour, volumetric light")
+    ap.add_argument("--image", default="")
+    ap.add_argument("--out", default="state/wan22_probe/out.mp4")
+    ap.add_argument("--vertical", default="1")
+    ap.add_argument("--duration", type=float, default=5.0)
+    ap.add_argument("--slot", type=int, default=0)
+    ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
+    a = ap.parse_args()
+
+    if a.verify:
+        r = verify_slots()
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        sys.exit(0 if r["ok"] else 1)
+
+    os.environ[ENABLED_ENV] = "1"
+    r = generate_wan22_clip(
+        prompt=a.prompt, out_mp4=Path(a.out),
+        image_path=Path(a.image) if a.image else None,
+        is_vertical=str(a.vertical).lower() in ("1", "true", "yes"),
+        duration_sec=a.duration, slot_idx=a.slot, budget_sec=a.budget)
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    sys.exit(0 if r.get("success") else 1)
