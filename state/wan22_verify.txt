@@ -21,7 +21,7 @@ and supply it to the CLI in one of these ways:
  "ok": [
   {
    "slot": "1",
-   "username": "(bearer)",
+   "username": "yousef123e",
    "key": "KGAT…0a8b(37)",
    "bearer": true,
    "reachable": true,
@@ -29,7 +29,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "2",
-   "username": "(bearer)",
+   "username": "marslinomunir",
    "key": "KGAT…d987(37)",
    "bearer": true,
    "reachable": true,
@@ -37,7 +37,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "3",
-   "username": "(bearer)",
+   "username": "aaaaaaaa967",
    "key": "KGAT…122c(37)",
    "bearer": true,
    "reachable": true,
@@ -45,7 +45,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "4",
-   "username": "(bearer)",
+   "username": "hfgjgxgj",
    "key": "KGAT…0b35(37)",
    "bearer": true,
    "reachable": true,
@@ -53,7 +53,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "5",
-   "username": "(bearer)",
+   "username": "pepopepo799",
    "key": "KGAT…69ac(37)",
    "bearer": true,
    "reachable": true,
@@ -61,7 +61,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "6",
-   "username": "(bearer)",
+   "username": "marslinomunir9",
    "key": "KGAT…0541(37)",
    "bearer": true,
    "reachable": true,
@@ -69,7 +69,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "7",
-   "username": "(bearer)",
+   "username": "marymunir",
    "key": "KGAT…e9ab(37)",
    "bearer": true,
    "reachable": true,
@@ -77,7 +77,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "8",
-   "username": "(bearer)",
+   "username": "marslinomunir145",
    "key": "KGAT…dc7f(37)",
    "bearer": true,
    "reachable": true,
@@ -85,7 +85,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "9",
-   "username": "(bearer)",
+   "username": "marslinomunir445",
    "key": "KGAT…8653(37)",
    "bearer": true,
    "reachable": true,
@@ -93,7 +93,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "10",
-   "username": "(bearer)",
+   "username": "marslinomunir1",
    "key": "KGAT…408f(37)",
    "bearer": true,
    "reachable": true,
@@ -104,7 +104,7 @@ and supply it to the CLI in one of these ways:
  "raw": [
   {
    "slot": "1",
-   "username": "(bearer)",
+   "username": "yousef123e",
    "key": "KGAT…0a8b(37)",
    "bearer": true,
    "reachable": true,
@@ -112,7 +112,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "2",
-   "username": "(bearer)",
+   "username": "marslinomunir",
    "key": "KGAT…d987(37)",
    "bearer": true,
    "reachable": true,
@@ -120,7 +120,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "3",
-   "username": "(bearer)",
+   "username": "aaaaaaaa967",
    "key": "KGAT…122c(37)",
    "bearer": true,
    "reachable": true,
@@ -128,7 +128,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "4",
-   "username": "(bearer)",
+   "username": "hfgjgxgj",
    "key": "KGAT…0b35(37)",
    "bearer": true,
    "reachable": true,
@@ -136,7 +136,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "5",
-   "username": "(bearer)",
+   "username": "pepopepo799",
    "key": "KGAT…69ac(37)",
    "bearer": true,
    "reachable": true,
@@ -144,7 +144,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "6",
-   "username": "(bearer)",
+   "username": "marslinomunir9",
    "key": "KGAT…0541(37)",
    "bearer": true,
    "reachable": true,
@@ -152,7 +152,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "7",
-   "username": "(bearer)",
+   "username": "marymunir",
    "key": "KGAT…e9ab(37)",
    "bearer": true,
    "reachable": true,
@@ -160,7 +160,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "8",
-   "username": "(bearer)",
+   "username": "marslinomunir145",
    "key": "KGAT…dc7f(37)",
    "bearer": true,
    "reachable": true,
@@ -168,7 +168,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "9",
-   "username": "(bearer)",
+   "username": "marslinomunir445",
    "key": "KGAT…8653(37)",
    "bearer": true,
    "reachable": true,
@@ -176,7 +176,7 @@ and supply it to the CLI in one of these ways:
   },
   {
    "slot": "10",
-   "username": "(bearer)",
+   "username": "marslinomunir1",
    "key": "KGAT…408f(37)",
    "bearer": true,
    "reachable": true,
