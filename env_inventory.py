@@ -37,6 +37,9 @@ FAMILIES = (
 
 KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]{2,}$")
 
+# أعلام غير سرية — نسجّل قيمها لأنها بتحدد سلوك النظام
+SAFE_FLAGS = ("AUTO_PUBLISH_PAUSED", "HCA_CLOUD_PROVIDER", "EQ_IMAGE_ORDER")
+
 
 def main() -> int:
     keys = sorted(k for k in os.environ if KEY_RE.match(k))
@@ -64,6 +67,9 @@ def main() -> int:
     print(f"   إجمالي المفاتيح: {out['total_keys']} | توكنات HF المفردة: {out['hf_tokens_expanded']}")
     for fam, ks in sorted(fams.items()):
         print(f"   • {fam:12s} = {len(ks)}")
+    print("\n🔑 أعلام السلوك (قيم):")
+    for f in SAFE_FLAGS:
+        print(f"   • {f:24s} = {os.environ.get(f, '<غير موجود>')!r}")
     return 0
 
 

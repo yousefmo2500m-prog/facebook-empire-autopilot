@@ -59,6 +59,11 @@ def load_tokens() -> Dict[str, str]:
         except Exception:
             pass
     for k, v in os.environ.items():
+        # 🔴 HF_TOKENS_BULK ده *مجموعة* توكنات (سطر/فاصلة) مش توكن واحد —
+        # وكان بيتحط كـ"توكن" ويعمل header فاسد: «Invalid leading whitespace,
+        # reserved character». يستنى هنا (هو بيُفرد في _env_loader.expand_hf_bulk).
+        if k == "HF_TOKENS_BULK" or k.endswith("_BULK"):
+            continue
         if k.startswith("HF_TOKEN") and v and v.strip().startswith("hf_"):
             out[k] = v.strip()
     # إزالة التكرار مع الحفاظ على أول اسم لكل توكن
