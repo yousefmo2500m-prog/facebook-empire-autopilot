@@ -3,7 +3,7 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797345171,
+      "ts": 1797370582,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -14,7 +14,7 @@
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
       "hook_after": {
         "total": 49.0,
@@ -23,15 +23,15 @@
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
-      "proof_density": 0.0,
+      "proof_density": 0.21,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
         "sentences": 6,
-        "avg_words": 20.8,
+        "avg_words": 20.3,
         "long": 2,
         "banned": []
       },
@@ -91,7 +91,7 @@
     },
     "selftest": {
       "channel_id": "selftest",
-      "ts": 1797344899,
+      "ts": 1797370307,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -259,35 +259,35 @@
     },
     "ch7_aldalil_alakhir": {
       "channel_id": "ch7_aldalil_alakhir",
-      "ts": 1797345837,
+      "ts": 1797370964,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 29.5,
-        "specificity": 25,
-        "stakes": 0,
-        "curiosity": 0,
+        "total": 41.5,
+        "specificity": 0,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
-        "address": 70,
-        "words": 9
+        "address": 0,
+        "words": 10
       },
       "hook_after": {
-        "total": 29.5,
-        "specificity": 25,
-        "stakes": 0,
-        "curiosity": 0,
+        "total": 41.5,
+        "specificity": 0,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
-        "address": 70,
-        "words": 9
+        "address": 0,
+        "words": 10
       },
-      "proof_density": 0.81,
+      "proof_density": 0.2,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
         "sentences": 17,
-        "avg_words": 7.5,
+        "avg_words": 7.7,
         "long": 0,
         "banned": []
       },
@@ -554,7 +554,7 @@
     },
     "fb_ch2_between_worlds": {
       "channel_id": "fb_ch2_between_worlds",
-      "ts": 1797330090,
+      "ts": 1797371342,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -565,7 +565,7 @@
         "curiosity": 100,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
       "hook_after": {
         "total": 60.0,
@@ -574,15 +574,15 @@
         "curiosity": 100,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 9
       },
       "proof_density": 0.0,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 18,
-        "avg_words": 6.8,
+        "sentences": 16,
+        "avg_words": 7.9,
         "long": 0,
         "banned": []
       },

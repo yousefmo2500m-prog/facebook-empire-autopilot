@@ -5475,23 +5475,24 @@
     "topic_key": "ch1_serdab_alasateer_inf_287_3950"
   },
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #47 بعد كل المحاولات",
-  "stage": "long_en",
-  "blocked_at": 1797336207.0380185,
-  "attempts": 2,
+  "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
+  "stage": "short_ar",
+  "blocked_at": 1797370911.3815916,
+  "attempts": 3,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
+      "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
+      "at": 1797370911.3815014
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797311617.6223683
+      "done_at": 1797370911.3815
     },
     "long_ar": {
       "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "done_at": 1797336008.9974926
+      "done_at": 1797370911.381501
     },
     "long_en": {
       "status": "blocked",
@@ -5521,5 +5522,6 @@
         }
       }
     }
-  }
+  },
+  "updated": 1797370911.3816311
 }
