@@ -16,12 +16,12 @@ and supply it to the CLI in one of these ways:
 
   Option B: API token file
     Save the token to ~/.kaggle/access_token
-🚀 [WAN22/KAGGLE] slot=2 user=marslinomunir 704x1280 frames=[121] → marslinomunir/wan22-i2v-5b
-[✓] اتدفع النوتبوك: /code/marslinomunir/wan22-i2v-5b (1s)
+🚀 [WAN22/KAGGLE] slot=1 user=yousef123e 704x1280 frames=[121] → yousef123e/wan22-i2v-5b
+[✓] اتدفع النوتبوك: /yousef123e/wan22-i2v-5b (1s)
    … status-error: ValueError: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{ver (21s)
 {
  "success": false,
  "engine": "wan22_kaggle",
  "reason": "النوتبوك فشل على Kaggle: status-error: ValueError: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{ver",
- "kernel": "/code/marslinomunir/wan22-i2v-5b"
+ "kernel": "/yousef123e/wan22-i2v-5b"
 }
