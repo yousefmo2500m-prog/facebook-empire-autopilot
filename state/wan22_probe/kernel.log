@@ -1,0 +1,160 @@
+[{"stream_name":"stderr","time":10.286725112,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.286880408,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.812634127,"data":"0.00s - Debugger warning: It seems that frozen[{"stream_name":"stderr","time":10.286725112,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.286880408,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.812634127,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.812680479,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.812687776,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.812693252,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.752707089,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.752968117,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.753006048,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.753010911,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.350303051,"data":"CONFIG: {'model_id': 'Wan-AI/Wan2.2-TI2V-5B-Diffusers', 'prompt': 'cinematic drone shot flying over an ancient desert temple at golden hour, volumetric light, slow camera push-in', 'negative_prompt': 'worst quality, inconsistent motion, blurry, jittery, distorted, static image, text, watermark, logo, extra fingers, deformed limbs', 'width': 704, 'height': 1280, 'frames_fallbacks': [121, 121, 81, 49, 17], 'steps': 20, 'guidance_scale': 5.0, 'out_path': '/kaggle/working/out.mp4', 'image_path': '/kaggle/working/input.jpg', 'image_b64': '\u003c0 chars\u003e'}\n"}
+,{"stream_name":"stdout","time":14.366151533,"data":"[1/4] installing diffusers stack ...\n"}
+,{"stream_name":"stdout","time":1441.683660552,"data":"diffusers 0.42.0 | torch 2.11.0+cpu | cuda False | no-gpu\n"}
+,{"stream_name":"stdout","time":1441.697649118,"data":"[2/4] no input image -\u003e text-to-video mode\n"}
+,{"stream_name":"stdout","time":1458.969618273,"data":"[3/4] loading Wan-AI/Wan2.2-TI2V-5B-Diffusers\n"}
+,{"stream_name":"stderr","time":1523.244437338,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.\n"}
+,{"stream_name":"stderr","time":1523.244579925,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1523.244586534,"data":"\n"}
+,{"stream_name":"stderr","time":1523.244590108,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.\n"}
+,{"stream_name":"stderr","time":1523.244594228,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1587.071730745,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1587.07183515,"data":"\n"}
+,{"stream_name":"stderr","time":1587.071854778,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1587.073514687,"data":"Retrying in 1s [Retry 1/5].\n"}
+,{"stream_name":"stderr","time":1587.073553741,"data":"\n"}
+,{"stream_name":"stderr","time":1587.073560991,"data":"Retrying in 1s [Retry 1/5].\n"}
+,{"stream_name":"stderr","time":1620.121430154,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1620.121469336,"data":"\n"}
+,{"stream_name":"stderr","time":1620.121475882,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1620.122843272,"data":"Retrying in 2s [Retry 2/5].\n"}
+,{"stream_name":"stderr","time":1620.122882366,"data":"\n"}
+,{"stream_name":"stderr","time":1620.122888836,"data":"Retrying in 2s [Retry 2/5].\n"}
+,{"stream_name":"stderr","time":1654.173952481,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1654.173991344,"data":"\n"}
+,{"stream_name":"stderr","time":1654.173998347,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1654.175396474,"data":"Retrying in 4s [Retry 3/5].\n"}
+,{"stream_name":"stderr","time":1654.175430925,"data":"\n"}
+,{"stream_name":"stderr","time":1654.175437025,"data":"Retrying in 4s [Retry 3/5].\n"}
+,{"stream_name":"stderr","time":1690.22783942,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1690.227875313,"data":"\n"}
+,{"stream_name":"stderr","time":1690.227900136,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1690.229215189,"data":"Retrying in 8s [Retry 4/5].\n"}
+,{"stream_name":"stderr","time":1690.229253263,"data":"\n"}
+,{"stream_name":"stderr","time":1690.229259868,"data":"Retrying in 8s [Retry 4/5].\n"}
+,{"stream_name":"stderr","time":1730.283423662,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1730.283490116,"data":"\n"}
+,{"stream_name":"stderr","time":1730.283498559,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1730.284880792,"data":"Retrying in 8s [Retry 5/5].\n"}
+,{"stream_name":"stderr","time":1730.285029457,"data":"\n"}
+,{"stream_name":"stderr","time":1730.285034307,"data":"Retrying in 8s [Retry 5/5].\n"}
+,{"stream_name":"stderr","time":1770.348982515,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1770.349025535,"data":"\n"}
+,{"stream_name":"stderr","time":1770.349032275,"data":"'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/config.json\n"}
+,{"stream_name":"stderr","time":1773.154342872,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1773.156414246,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1773.156457204,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":1773.156463647,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1773.156467215,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1773.156470259,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1773.156472969,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1773.156475712,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1773.156478538,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1773.157079232,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1773.157097608,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1773.157103347,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":1773.157108538,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1773.157113079,"data":"ConnectError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1773.157117573,"data":"ConnectError: [Errno -3] Temporary failure in name resolution\n"}
+,{"stream_name":"stderr","time":1773.157122264,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157145124,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":1773.157149887,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157160808,"data":"ConnectError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1773.157164,"data":"ConnectError: [Errno -3] Temporary failure in name resolution\n"}
+,{"stream_name":"stderr","time":1773.157166744,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157169255,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":1773.157172048,"data":"\n"}
+,{"stream_name":"stderr","time":1773.15717453,"data":"LocalEntryNotFoundError                   Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1773.15717738,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/configuration_utils.py in load_config(cls, pretrained_model_name_or_path, return_unused_kwargs, return_commit_hash, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157180371,"data":"    413                 # Load from URL or cache if already cached\n"}
+,{"stream_name":"stderr","time":1773.157183011,"data":"--\u003e 414                 config_file = hf_hub_download(\n"}
+,{"stream_name":"stderr","time":1773.15718595,"data":"    415                     pretrained_model_name_or_path,\n"}
+,{"stream_name":"stderr","time":1773.157188694,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157191173,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157215105,"data":"     88 \n"}
+,{"stream_name":"stderr","time":1773.157218088,"data":"---\u003e 89         return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157220962,"data":"     90 \n"}
+,{"stream_name":"stderr","time":1773.157223503,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157225978,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py in _inner(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157228695,"data":"    265         try:\n"}
+,{"stream_name":"stderr","time":1773.157231402,"data":"--\u003e 266             return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157234095,"data":"    267         finally:\n"}
+,{"stream_name":"stderr","time":1773.157236686,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157243946,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in hf_hub_download(repo_id, filename, subfolder, repo_type, revision, library_name, library_version, cache_dir, local_dir, user_agent, force_download, etag_timeout, token, local_files_only, headers, endpoint, tqdm_class, dry_run)\n"}
+,{"stream_name":"stderr","time":1773.157248214,"data":"   1046     else:\n"}
+,{"stream_name":"stderr","time":1773.157250802,"data":"-\u003e 1047         return _hf_hub_download_to_cache_dir(\n"}
+,{"stream_name":"stderr","time":1773.157253527,"data":"   1048             # Destination\n"}
+,{"stream_name":"stderr","time":1773.157256134,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157260004,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in _hf_hub_download_to_cache_dir(cache_dir, repo_id, filename, repo_type, revision, endpoint, etag_timeout, headers, token, local_files_only, force_download, tqdm_class, dry_run)\n"}
+,{"stream_name":"stderr","time":1773.15726303,"data":"   1193         if head_call_error is not None:\n"}
+,{"stream_name":"stderr","time":1773.15726564,"data":"-\u003e 1194             _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n"}
+,{"stream_name":"stderr","time":1773.157268418,"data":"   1195 \n"}
+,{"stream_name":"stderr","time":1773.15727105,"data":"\n"}
+,{"stream_name":"stderr","time":1773.15727352,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n"}
+,{"stream_name":"stderr","time":1773.157276405,"data":"   1960         # Otherwise: most likely a connection issue or Hub downtime =\u003e let's warn the user\n"}
+,{"stream_name":"stderr","time":1773.157279187,"data":"-\u003e 1961         raise LocalEntryNotFoundError(\n"}
+,{"stream_name":"stderr","time":1773.157317763,"data":"   1962             \"An error happened while trying to locate the file on the Hub and we cannot find the requested files\"\n"}
+,{"stream_name":"stderr","time":1773.157338413,"data":"\n"}
+,{"stream_name":"stderr","time":1773.15734139,"data":"LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.\n"}
+,{"stream_name":"stderr","time":1773.157344395,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157346887,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":1773.157349571,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157352048,"data":"OSError                                   Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1773.157354819,"data":"/tmp/ipykernel_16/3008688598.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1773.157527593,"data":"      9 t0 = time.time()\n"}
+,{"stream_name":"stderr","time":1773.157629388,"data":"     10 print(\"[3/4] loading\", MODEL_ID, flush=True)\n"}
+,{"stream_name":"stderr","time":1773.157636253,"data":"---\u003e 11 vae = AutoencoderKLWan.from_pretrained(MODEL_ID, subfolder=\"vae\", torch_dtype=torch.float32)\n"}
+,{"stream_name":"stderr","time":1773.157639531,"data":"     12 pipe = WanImageToVideoPipeline.from_pretrained(MODEL_ID, vae=vae, torch_dtype=dtype)\n"}
+,{"stream_name":"stderr","time":1773.15764241,"data":"     13 try:\n"}
+,{"stream_name":"stderr","time":1773.157645028,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157647603,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157650424,"data":"     87         kwargs = smoothly_deprecate_legacy_arguments(fn_name=fn.__name__, kwargs=kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157653162,"data":"     88 \n"}
+,{"stream_name":"stderr","time":1773.157655731,"data":"---\u003e 89         return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157658421,"data":"     90 \n"}
+,{"stream_name":"stderr","time":1773.157661039,"data":"     91     return _inner_fn  # type: ignore\n"}
+,{"stream_name":"stderr","time":1773.157663659,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157666264,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py in from_pretrained(cls, pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.15766956,"data":"   1162 \n"}
+,{"stream_name":"stderr","time":1773.157672259,"data":"   1163         # load config\n"}
+,{"stream_name":"stderr","time":1773.157674886,"data":"-\u003e 1164         config, unused_kwargs, commit_hash = cls.load_config(\n"}
+,{"stream_name":"stderr","time":1773.157677653,"data":"   1165             config_path,\n"}
+,{"stream_name":"stderr","time":1773.157680272,"data":"   1166             cache_dir=cache_dir,\n"}
+,{"stream_name":"stderr","time":1773.157682894,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157687671,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157690737,"data":"     87         kwargs = smoothly_deprecate_legacy_arguments(fn_name=fn.__name__, kwargs=kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157693727,"data":"     88 \n"}
+,{"stream_name":"stderr","time":1773.157697441,"data":"---\u003e 89         return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.1577014,"data":"     90 \n"}
+,{"stream_name":"stderr","time":1773.157705395,"data":"     91     return _inner_fn  # type: ignore\n"}
+,{"stream_name":"stderr","time":1773.157708172,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157710732,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/configuration_utils.py in load_config(cls, pretrained_model_name_or_path, return_unused_kwargs, return_commit_hash, **kwargs)\n"}
+,{"stream_name":"stderr","time":1773.157713666,"data":"    439                 )\n"}
+,{"stream_name":"stderr","time":1773.157716323,"data":"    440             except EntryNotFoundError:\n"}
+,{"stream_name":"stderr","time":1773.157718928,"data":"--\u003e 441                 raise EnvironmentError(\n"}
+,{"stream_name":"stderr","time":1773.157721671,"data":"    442                     f\"{pretrained_model_name_or_path} does not appear to have a file named {cls.config_name}.\"\n"}
+,{"stream_name":"stderr","time":1773.157724707,"data":"    443                 )\n"}
+,{"stream_name":"stderr","time":1773.157736813,"data":"\n"}
+,{"stream_name":"stderr","time":1773.157739499,"data":"OSError: Wan-AI/Wan2.2-TI2V-5B-Diffusers does not appear to have a file named config.json.\n"}
+,{"stream_name":"stderr","time":1773.15774235,"data":"\n"}
+,{"stream_name":"stderr","time":1778.50840736,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1778.508454312,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1778.8688002,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1778.868834781,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1780.506861973,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1780.671950631,"data":"[NbConvertApp] Writing 23495 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1785.685742837,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1786.79238574,"data":"[NbConvertApp] Writing 312334 bytes to __results__.html\n"}
+]
