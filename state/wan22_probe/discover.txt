@@ -1,0 +1,77 @@
+{
+ "keys": 10,
+ "candidates": [
+  {
+   "name": "KAGGLE_KEY_1",
+   "shape": "KGAT…0a8b(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_10",
+   "shape": "KGAT…408f(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_2",
+   "shape": "KGAT…d987(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_3",
+   "shape": "KGAT…122c(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_4",
+   "shape": "KGAT…0b35(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_5",
+   "shape": "KGAT…69ac(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_6",
+   "shape": "KGAT…0541(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_7",
+   "shape": "KGAT…e9ab(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_8",
+   "shape": "KGAT…dc7f(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  },
+  {
+   "name": "KAGGLE_KEY_9",
+   "shape": "KGAT…8653(37)",
+   "user": null,
+   "http": 404,
+   "note": ""
+  }
+ ],
+ "verified": [],
+ "conclusion": "مفيش مفتاح بيتأكد إنه Kaggle — شكل KGAT غالبًا من مزوّد تاني"
+}

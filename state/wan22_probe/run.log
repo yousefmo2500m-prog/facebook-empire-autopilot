@@ -1,0 +1,5 @@
+{
+ "success": false,
+ "engine": "wan22_kaggle",
+ "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_USERNAME + KAGGLE_KEY_n)."
+}
