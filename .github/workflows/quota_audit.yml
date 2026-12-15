@@ -18,6 +18,12 @@ jobs:
       - name: Install deps
         run: pip install -q requests gradio_client
 
+      - name: 🔑 جرد كل مفاتيح البيئة (أسماء فقط — من غير قيم)
+        env:
+          MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+          HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
+        run: python -u env_inventory.py
+
       - name: 🔍 تدقيق الحصص والتوكنات
         env:
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
@@ -93,7 +99,8 @@ jobs:
           git config user.name "empire-autopilot-bot"
           git config user.email "bot@users.noreply.github.com"
           cp quota_audit_report.txt state/quota_audit_report.txt 2>/dev/null || echo "(لا تقرير)" > state/quota_audit_report.txt
-          git add state/quota_audit_report.txt || true
+          cp state/env_key_inventory.json state/env_key_inventory.json 2>/dev/null || true
+          git add state/quota_audit_report.txt state/env_key_inventory.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: quota audit report (chronological record)"
             for i in 1 2 3; do
