@@ -5542,44 +5542,26 @@
       "created_at": "2026-12-15T03:15:59Z"
     },
     {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_287_35251",
-      "title": "الملف السري ده يفتح باب غامض مع دليل مش ممكن يتصدق!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_287_36297",
+      "title": "المفتاح القديم بدأ ينور بوميض أزرق غريب فجأة؟",
       "core_entities": [
-        "الملف",
-        "السري",
-        "يفتح",
-        "غامض",
-        "دليل",
-        "ممكن",
-        "يتصدق",
+        "المفتاح",
+        "القديم",
+        "ينور",
+        "بوميض",
+        "ازرق",
+        "غريب",
+        "فجاه؟",
         "جديد"
       ],
-      "fingerprint": "0492f1f2d98d4a5c",
-      "created_at": "2026-12-15T11:47:45Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_289_35333",
-      "title": "الملف السري يفضّح سر الكون المفقود ويقلب دماغ الباحثين!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "الكون",
-        "المفقود",
-        "ويقلب",
-        "دماغ",
-        "الباحثين"
-      ],
-      "fingerprint": "4231ce89fece9bf6",
-      "created_at": "2026-12-15T11:49:08Z"
+      "fingerprint": "d06ee7c3d5d57ad6",
+      "created_at": "2026-12-15T12:05:09Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
+    "ch6_daftar_rawi": 14,
     "ch7_aldalil_alakhir": 25,
     "ch3_zakirat_alard": 40,
     "ch1_serdab_alasateer": 84,
