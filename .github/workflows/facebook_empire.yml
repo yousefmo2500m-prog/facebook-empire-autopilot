@@ -154,7 +154,7 @@ jobs:
         # `github.event.inputs.channel_id` **null**، والتعبير القديم كان بيرجّع `[""]`
         # → الزوج الوحيد اللي كان بيتنفذ هو الزوج 1 بدل الـ 7 كلهم. بقينا بنsay
         # «كل الأزواج» صراحةً عند الـ schedule، و`all`/الفاضي في الـ dispatch.
-        pair_num: ${{ (github.event.inputs.channel_id == 'all' || github.event.inputs.channel_id == '' || github.event_name == 'schedule') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
+        pair_num: ${{ (github.event_name == 'schedule' || github.event.inputs.channel_id == 'all' || github.event.inputs.channel_id == '') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
 
     # 🔴 مفتاح النشر الموحّد (قرار صاحب المشروع 15-12-2026: «عايزه يشتغل وينشر علطول لوحده»).
     # البيئة بتتقرأ قبل فرد MASTER_ENV_BUNDLE، فالWorkflow هو صاحب الكلمة الأخيرة هنا:
