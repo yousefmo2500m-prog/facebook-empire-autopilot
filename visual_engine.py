@@ -70,7 +70,7 @@ import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
 MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "4"))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "12"))
+MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", "4"))
 
 # 🔴 سقف زمني إجمالي لمحركات ZeroGPU على مدار الدورة كلها.
 # تشخيص 14-12-2026: موجات «112ث مطلوبة مقابل 42ث متبقية» كانت بتعيد المحاولة
@@ -113,11 +113,21 @@ def _quota_guard(kind: str) -> bool:
 
 
 def _quota_note_failure(kind: str):
+    """يسجّل فشلاً في حارس الحصة — ولما يعدّي السقف بيقف كل المحاولات."""
+    with _QUOTA_LOCK:
+        _QUOTA_STATE["failures"] += 1
     try:
         import quota_guard as _qg_f
         _qg_f.note_failure()
     except Exception:
         pass
+
+
+def _is_quota_refusal(err_s: str) -> bool:
+    """هل الرفض سببه الحصة/حد الطلبات؟ (وليس خطأ شبكة أو باراميتر)."""
+    low = str(err_s).lower()
+    return ("zerogpu" in low or "quota" in low or "exceeded" in low
+            or "runs limit" in low or "limit exceeded" in low)
     with _QUOTA_LOCK:
         _QUOTA_STATE["failures"] += 1
 
@@ -317,7 +327,7 @@ def generate_flux_image(
             # ⚠️ سقف المحاولات: 250 محاولة/مشهد كانت بتحرق ساعات في لوجات
             # "112s requested vs 42s left" على حسابات حصتها خلصت أصلاً.
             # 30 محاولة كفاية تلاقي حساب فريش، والباقي بيحوّل للاحتياطي المحلي.
-            _max_try = min(len(hf_tokens), max(5, int(os.environ.get("EQ_FLUX_MAX_TRY", "14"))))
+            _max_try = min(len(hf_tokens), max(3, int(os.environ.get("EQ_FLUX_MAX_TRY", "6"))))
             for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
@@ -366,16 +376,17 @@ def generate_flux_image(
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
                     _FLUX_FAIL_STREAK += 1
-                    if _FLUX_FAIL_STREAK >= 90:
+                    _quota_note_failure("FLUX")
+                    if _FLUX_FAIL_STREAK >= 20:
                         _FLUX_HARD_STOP = True
                         try:
                             import quota_guard as _qg_flux
                             _qg_flux.mark_exhausted("حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace")
                         except Exception:
                             pass
-                    if _FLUX_FAIL_STREAK in (10, 25, 40):
+                    if _FLUX_FAIL_STREAK in (5, 10, 15):
                         print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
-                    if _FLUX_FAIL_STREAK < 40:
+                    if _FLUX_FAIL_STREAK < 20:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
         except Exception:
@@ -569,7 +580,7 @@ def animate_image_to_hd_video(
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
     req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
-    ltx_tries = min(24, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
+    ltx_tries = min(6, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
     for attempt in range(ltx_tries):
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
         if not tok:
@@ -601,9 +612,12 @@ def animate_image_to_hd_video(
                 break
         except Exception as e:
             err_s = str(e)
-            if "ZeroGPU" in err_s or "quota" in err_s.lower() or "limit" in err_s.lower():
+            if _is_quota_refusal(err_s):
                 _EXHAUSTED_LTX_TOKENS.add(tok)
                 _hf_note_spend(tok, req_dur, failed=True, exhausted=True)
+                _quota_note_failure("LTX-Video")
+                print(f"[🛑] LTX-Video: رفض حصة — بنوقف المحرك ده فورًا بدل ما نجرّب حسابات تانية تحرق.")
+                break
             print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             time.sleep(0.2)
 
@@ -615,7 +629,7 @@ def animate_image_to_hd_video(
             "Upsampler/wan-2-2-14b-image-to-video",
             "r3gm/wan2-2-fp8da-aoti-preview2",
         ]
-        for attempt in range(min(75, MAX_ATTEMPTS_PER_SCENE)):
+        for attempt in range(min(6, MAX_ATTEMPTS_PER_SCENE)):
             if not _quota_guard("Wan 2.2"):
                 break
             tok = _next_hf_token(call_idx * 9 + attempt * 2 + 3, excluded=_EXHAUSTED_WAN_TOKENS)
@@ -694,6 +708,9 @@ def animate_image_to_hd_video(
                 if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 15):
                     _EXHAUSTED_WAN_TOKENS.add(tok)
                     _hf_note_spend(tok, dur_w, failed=True, exhausted=True)
+                    _quota_note_failure("Wan 2.2")
+                    print(f"[🛑] Wan 2.2: رفض حصة — بنوقف المحرك ده فورًا بدل ما نجرّب حسابات تانية تحرق.")
+                    break
                 print(f"[!] Wan 2.2 ({sp_name}) retry #{attempt+1} ({err_s[:70]})")
                 time.sleep(0.2)
 
@@ -701,7 +718,7 @@ def animate_image_to_hd_video(
     if not animated_ok:
         req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
         # كان 15 محاولة ثابتة بتتجاهل EQ_MAX_I2V_ATTEMPTS — دلوقتي نحترم سقف المحاولات
-        for attempt in range(min(15, MAX_ATTEMPTS_PER_SCENE)):
+        for attempt in range(min(3, MAX_ATTEMPTS_PER_SCENE)):
             if not _quota_guard("LTX-Video"):
                 break
             tok = _next_hf_token(call_idx * 7 + attempt + 55, excluded=_EXHAUSTED_LTX_TOKENS)
@@ -740,6 +757,9 @@ def animate_image_to_hd_video(
                 m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                 if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 10):
                     _EXHAUSTED_LTX_TOKENS.add(tok)
+                    _quota_note_failure("LTX-Video")
+                    print(f"[🛑] LTX-Video (رديف): رفض حصة — بنوقف المحرك ده فورًا.")
+                    break
                 print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
                 time.sleep(0.2)
 

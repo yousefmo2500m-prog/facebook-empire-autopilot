@@ -207,15 +207,15 @@ jobs:
       - name: Run Twin Pair #${{ matrix.pair_num }} Production Engine
         env:
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
-          EQ_MAX_I2V_ATTEMPTS: "4"
-          EQ_MAX_I2V_FAILURES: "12"
+          EQ_MAX_I2V_ATTEMPTS: "2"
+          EQ_MAX_I2V_FAILURES: "4"
           EQ_ZEROGPU_BUDGET_SEC: "900"
           EQ_LONG_TARGET_SEC: "440"
           EQ_LONG_MAX_SEC: "480"
           EQ_LONG_MIN_SEC: "330"
           EQ_LONG_SPLIT_SEC: "16.5"
           EQ_LONG_MULTI_ANGLE: "0"
-          EQ_FLUX_MAX_TRY: "14"
+          EQ_FLUX_MAX_TRY: "6"
           EQ_VOICE_PARALLEL: "3"
           # 🔴 بند 2/4 من ملاحظات صاحب المشروع (14-12-2026): كل المشاهد AI-generated
           # — ممنوع Pixabay/أي ستوك، وممنوع اللوحة الثابتة بالكاميرا الطالعة النازلة.
