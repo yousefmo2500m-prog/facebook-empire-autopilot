@@ -254,6 +254,34 @@ def _username_of(api) -> str:
         return ""
 
 
+def introspect_tokens() -> Dict[str, Any]:
+    """فحص حي خام: نتيجة introspect لكل توكن KGAT + إعدادات العميل.
+
+    بيجيب من الـ package نفسه: هل التوكن active وهل رجّع اسم مستخدم.
+    """
+    out: List[Dict[str, Any]] = []
+    for s in load_slots():
+        if not s.get("bearer"):
+            continue
+        rec: Dict[str, Any] = {"slot": s["slot"], "shape": _mask(s["key"])}
+        try:
+            api = _api("", s["key"])
+            rec["auth_method"] = str(api.config_values.get(api.CONFIG_NAME_AUTH_METHOD, ""))
+            rec["config_user"] = str(api.config_values.get(api.CONFIG_NAME_USER, ""))
+            rec["config_token"] = _mask(str(api.config_values.get(api.CONFIG_NAME_TOKEN, "")))
+            try:
+                name = api._introspect_token(s["key"])
+                rec["introspect_username"] = name or ""
+                rec["introspect_ok"] = bool(name)
+            except Exception as e:
+                rec["introspect_ok"] = False
+                rec["introspect_error"] = f"{type(e).__name__}: {str(e)[:160]}"
+        except Exception as e:
+            rec["client_error"] = f"{type(e).__name__}: {str(e)[:160]}"
+        out.append(rec)
+    return {"tokens": len(out), "rows": out}
+
+
 def slots_with_usernames() -> List[Dict[str, str]]:
     """نفس `load_slots` بس مع اسم مستخدم حقيقي لكل توكن KGAT (via introspect)."""
     slots = load_slots()
@@ -494,6 +522,8 @@ def generate_wan22_clip(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--introspect", action="store_true",
+                    help="فحص خام: introspect كل توكن KGAT")
     ap.add_argument("--discover", action="store_true",
                     help="اكتشاف أسماء حسابات Kaggle من المفاتيح + فحص حي")
     ap.add_argument("--probe-keys", action="store_true",
@@ -507,6 +537,10 @@ if __name__ == "__main__":
     ap.add_argument("--slot", type=int, default=0)
     ap.add_argument("--budget", type=float, default=DEFAULT_BUDGET_SEC)
     a = ap.parse_args()
+
+    if a.introspect:
+        print(json.dumps(introspect_tokens(), ensure_ascii=False, indent=1))
+        sys.exit(0)
 
     if a.discover:
         print(json.dumps(discover_accounts(), ensure_ascii=False, indent=1))
