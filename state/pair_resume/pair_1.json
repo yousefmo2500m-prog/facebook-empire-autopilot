@@ -1,0 +1,5525 @@
+{
+  "story_short_ar": {
+    "hook_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
+    "hook_badge": "سِـرداب الأسـاطـيـر",
+    "pinned_comment": "تفتكروا الخريطة اللي جوه الملف دي بتودينا على فين بجد؟",
+    "cliffhanger_hook": "اشتركوا في القناة عشان نفتح مع بعض الملف الجاي!",
+    "movie_visual_bible": {
+      "protagonist_anchor_en": "no protagonist — the subject is the object/event itself",
+      "world_setting_anchor_en": "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+      "subject_anchor_en": "the OBJECT / ARTEFACT / PLACE itself as the only subject — never a person's face, never hands, never a human silhouette"
+    },
+    "story_core": {
+      "protagonist": "عمر، باحث آثار مصري مهووس بالألغاز التاريخية",
+      "want": "فتح ملف سري عتيق يعود لبعثة تنقيب في آسيا",
+      "obstacle": "أقفال حديدية مشفرة ورموز غامضة تحمي أسرار الملف",
+      "turn": "خروج ضوء أحمر متوهج من بين أوراق الملف القديمة",
+      "ending": "اكتشاف خريطة فرعونية مخفية داخل معبد آسيوي قديم"
+    },
+    "scenes": [
+      {
+        "shot_number": 1,
+        "beat": "opening",
+        "shot_type": "close_on_object",
+        "camera": "slow_push_in",
+        "subject": "الخزنة الحديدية المفتوحة وبداخلها الملف المكتوب عليه 287_3950",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "شوفوا الملف السري اللي هز كيان الباحثين.",
+        "foley_sfx": "page_turn",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. Bright high-contrast photorealistic mid-shot matching the exact winning thumbnail composition: Egyptian detective from chest up, eyes wide, warm golden light on face, holding open a heavy iron safe revealing glowing red cassette tapes and a vivid red wax seal on a secret document — English: close up of an antique iron safe being opened revealing a mysterious dusty file with the number 287_3950, dramatic museum lighting, high contrast, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "شوفوا الملف السري 287_3950 اللي هز كيان الباحثين!",
+        "audio_duration": 2.96,
+        "start_sec": 0.0,
+        "end_sec": 2.96,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.26
+          ],
+          [
+            0.26,
+            0.56
+          ],
+          [
+            0.56,
+            1.04
+          ],
+          [
+            1.04,
+            1.36
+          ],
+          [
+            1.36,
+            1.64
+          ],
+          [
+            1.64,
+            2.06
+          ],
+          [
+            2.06,
+            2.96
+          ]
+        ]
+      },
+      {
+        "shot_number": 2,
+        "beat": "setup",
+        "shot_type": "medium_action",
+        "camera": "tracking_follow",
+        "subject": "الملف بيتحط على ترابيزة خشب قديمة في غرفة مظلمة",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "ملف مفقود من سنين كان مخبي أسرار حضارة ضايعة.",
+        "foley_sfx": "footsteps_stone",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: medium shot of a dusty ancient file being placed on a dark wooden table in a dimly lit room, cinematic atmosphere, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "ملف مفقود من سنين كان مخبي أسرار حضارة ضايعة.",
+        "audio_duration": 3.97,
+        "start_sec": 2.96,
+        "end_sec": 6.93,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.32
+          ],
+          [
+            0.32,
+            0.86
+          ],
+          [
+            0.86,
+            1.06
+          ],
+          [
+            1.06,
+            1.51
+          ],
+          [
+            1.51,
+            1.98
+          ],
+          [
+            1.98,
+            2.38
+          ],
+          [
+            2.38,
+            2.88
+          ],
+          [
+            2.88,
+            3.4
+          ],
+          [
+            3.4,
+            3.97
+          ]
+        ]
+      },
+      {
+        "shot_number": 3,
+        "beat": "setup",
+        "shot_type": "macro_detail",
+        "camera": "macro",
+        "subject": "إيد بتمسك شريط كاسيت أحمر بختم شمعي عتيق",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "لقينا جواه شريط كاسيت عليه ختم شمعي غريب جداً.",
+        "foley_sfx": "mechanical_gears",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: extreme macro shot of a vintage red cassette tape with an ornate wax seal, dust particles floating in light, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "لقينا جواه شريط كاسيت عليه ختم شمعي غريب جداً.",
+        "audio_duration": 3.55,
+        "start_sec": 6.93,
+        "end_sec": 10.48,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.27
+          ],
+          [
+            0.27,
+            0.65
+          ],
+          [
+            0.65,
+            0.91
+          ],
+          [
+            0.91,
+            1.15
+          ],
+          [
+            1.15,
+            1.79
+          ],
+          [
+            1.79,
+            2.05
+          ],
+          [
+            2.05,
+            2.61
+          ],
+          [
+            2.61,
+            2.87
+          ],
+          [
+            2.87,
+            3.55
+          ]
+        ]
+      },
+      {
+        "shot_number": 4,
+        "beat": "plan",
+        "shot_type": "close_on_object",
+        "camera": "slow_push_in",
+        "subject": "الكاسيت بيتحط في جهاز تشغيل قديم بيبدأ يلف",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "لما شغلنا الشريط، بدأت التروس تتحرك بحالة غامضة.",
+        "foley_sfx": "door_padlock",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: close up of a retro cassette player starting to spin the red tape, mechanical precision, metallic textures, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "لما شغلنا الشريط، بدأت التروس تتحرك بحالة غامضة.",
+        "audio_duration": 3.92,
+        "start_sec": 10.48,
+        "end_sec": 14.4,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.18
+          ],
+          [
+            0.18,
+            0.66
+          ],
+          [
+            0.66,
+            1.03
+          ],
+          [
+            1.03,
+            1.92
+          ],
+          [
+            1.92,
+            2.24
+          ],
+          [
+            2.24,
+            2.84
+          ],
+          [
+            2.84,
+            3.34
+          ],
+          [
+            3.34,
+            3.92
+          ]
+        ]
+      },
+      {
+        "shot_number": 5,
+        "beat": "plan",
+        "shot_type": "macro_detail",
+        "camera": "macro",
+        "subject": "شرارة كهربائية بتطلع من جوانب الجهاز القديم",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "فجأة، بدأت شرارة كهربائية تظهر من بين التروس.",
+        "foley_sfx": "electric_spark",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: macro shot of blue electric sparks jumping from the vintage machine, high speed, cinematic lighting, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "فجأة، بدأت شرارة كهربائية تظهر من بين التروس.",
+        "audio_duration": 3.73,
+        "start_sec": 14.4,
+        "end_sec": 18.13,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            0.4,
+            1.0
+          ],
+          [
+            1.0,
+            1.42
+          ],
+          [
+            1.42,
+            2.04
+          ],
+          [
+            2.04,
+            2.52
+          ],
+          [
+            2.52,
+            2.68
+          ],
+          [
+            2.68,
+            2.9
+          ],
+          [
+            2.9,
+            3.73
+          ]
+        ]
+      },
+      {
+        "shot_number": 6,
+        "beat": "plan",
+        "shot_type": "pov_shot",
+        "camera": "pov",
+        "subject": "ضوء أحمر متوهج بيخرج من قلب الشريط المفتوح",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضوء الأحمر بدأ يغطي الغرفة كلها في ثواني.",
+        "foley_sfx": "stone_slide",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: POV shot of a blinding red light emanating from the spinning cassette, illuminating the surrounding ancient artifacts, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "الضوء الأحمر بدأ يغطي الغرفة كلها في ثواني.",
+        "audio_duration": 3.42,
+        "start_sec": 18.13,
+        "end_sec": 21.55,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.35
+          ],
+          [
+            0.35,
+            0.83
+          ],
+          [
+            0.83,
+            1.37
+          ],
+          [
+            1.37,
+            1.91
+          ],
+          [
+            1.91,
+            2.27
+          ],
+          [
+            2.27,
+            2.71
+          ],
+          [
+            2.71,
+            2.85
+          ],
+          [
+            2.85,
+            3.42
+          ]
+        ]
+      },
+      {
+        "shot_number": 7,
+        "beat": "complication",
+        "shot_type": "wide_establishing",
+        "camera": "dolly_out",
+        "subject": "خريطة بتتشكل على الحيطة من خلال الضوء المنعكس",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الخريطة اللي ظهرت على الحيطة مش خريطة عادية.",
+        "foley_sfx": "clock_ticking",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: wide shot of a glowing map projection appearing on a stone wall, ancient symbols, mysterious aura, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "الخريطة اللي ظهرت على الحيطة مش خريطة عادية.",
+        "audio_duration": 2.92,
+        "start_sec": 21.55,
+        "end_sec": 24.47,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.51
+          ],
+          [
+            0.51,
+            0.65
+          ],
+          [
+            0.65,
+            0.95
+          ],
+          [
+            0.95,
+            1.15
+          ],
+          [
+            1.15,
+            1.6
+          ],
+          [
+            1.6,
+            1.93
+          ],
+          [
+            1.93,
+            2.33
+          ],
+          [
+            2.33,
+            2.92
+          ]
+        ]
+      },
+      {
+        "shot_number": 8,
+        "beat": "complication",
+        "shot_type": "hands_detail",
+        "camera": "close_hands",
+        "subject": "إيد بتلمس الخريطة الضوئية اللي بتتحرك على الحيطة",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "كل نقطة فيها بتشاور على معبد بعيد في آسيا.",
+        "foley_sfx": "police_siren",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: tight shot of hands tracing light patterns on a stone wall, glowing ancient map lines, cinematic focus, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "كل نقطة فيها بتشاور على معبد بعيد في آسيا.",
+        "audio_duration": 3.14,
+        "start_sec": 24.47,
+        "end_sec": 27.61,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.11
+          ],
+          [
+            0.11,
+            0.51
+          ],
+          [
+            0.51,
+            0.79
+          ],
+          [
+            0.79,
+            1.45
+          ],
+          [
+            1.45,
+            1.65
+          ],
+          [
+            1.65,
+            2.05
+          ],
+          [
+            2.05,
+            2.43
+          ],
+          [
+            2.43,
+            2.63
+          ],
+          [
+            2.63,
+            3.14
+          ]
+        ]
+      },
+      {
+        "shot_number": 9,
+        "beat": "escalation",
+        "shot_type": "wide_action",
+        "camera": "crane_shot",
+        "subject": "سقف الغرفة بيتحرك وكأنه بيفتح بوابة سرية",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "المكان كله بدأ يهتز كأن الأرض بتفتح أبوابها.",
+        "foley_sfx": "rock_collapse",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: wide shot of a stone ceiling shifting and sliding open to reveal a hidden chamber, dust falling, epic scale, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "like_subscribe",
+        "_orig_dialogue": "المكان كله بدأ يهتز كأن الأرض بتفتح أبوابها.. اعمل لايك واشترك!",
+        "audio_duration": 3.51,
+        "start_sec": 27.61,
+        "end_sec": 31.12,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.33
+          ],
+          [
+            0.33,
+            0.75
+          ],
+          [
+            0.75,
+            0.97
+          ],
+          [
+            0.97,
+            1.58
+          ],
+          [
+            1.58,
+            1.95
+          ],
+          [
+            1.95,
+            2.33
+          ],
+          [
+            2.33,
+            2.85
+          ],
+          [
+            2.85,
+            3.51
+          ]
+        ]
+      },
+      {
+        "shot_number": 10,
+        "beat": "climax",
+        "shot_type": "moment_of_truth",
+        "camera": "fast_push_in",
+        "subject": "تمثال فرعوني صغير بيظهر جوه البوابة المفتوحة",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "لقينا تمثال فرعوني في قلب المعبد الآسيوي البعيد.",
+        "foley_sfx": "heartbeat_pounding",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: dramatic close up of a golden Egyptian statuette inside a hidden Asian stone niche, high contrast, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "لقينا تمثال فرعوني في قلب المعبد الآسيوي البعيد!",
+        "audio_duration": 3.44,
+        "start_sec": 31.12,
+        "end_sec": 34.56,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.28
+          ],
+          [
+            0.28,
+            0.72
+          ],
+          [
+            0.72,
+            1.28
+          ],
+          [
+            1.28,
+            1.38
+          ],
+          [
+            1.38,
+            1.6
+          ],
+          [
+            1.6,
+            2.16
+          ],
+          [
+            2.16,
+            2.66
+          ],
+          [
+            2.66,
+            3.44
+          ]
+        ]
+      },
+      {
+        "shot_number": 11,
+        "beat": "climax",
+        "shot_type": "aftermath_action",
+        "camera": "slow_dolly",
+        "subject": "الغرفة بتهدأ والضوء بيطفي تدريجياً",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الهدوء رجع تاني بعد كشف الحقيقة المرعبة.",
+        "foley_sfx": "thunder_crack",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: aftermath shot of the room settling, the glowing light fading away, moody shadows, cinematic lighting, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "الهدوء رجع تاني بعد كشف الحقيقة المرعبة دي.",
+        "audio_duration": 3.18,
+        "start_sec": 34.56,
+        "end_sec": 37.74,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            0.4,
+            0.72
+          ],
+          [
+            0.72,
+            1.14
+          ],
+          [
+            1.14,
+            1.48
+          ],
+          [
+            1.48,
+            1.86
+          ],
+          [
+            1.86,
+            2.44
+          ],
+          [
+            2.44,
+            3.18
+          ]
+        ]
+      },
+      {
+        "shot_number": 12,
+        "beat": "resolution",
+        "shot_type": "evidence_insert",
+        "camera": "insert_macro",
+        "subject": "الورقة اللي جوه الملف عليها رموز فرعونية وآسيوية",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الورقة دي هي المفتاح الوحيد لكل الألغاز.",
+        "foley_sfx": "portal_slam",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: insert shot of an ancient parchment with mixed Egyptian and Asian hieroglyphs, forensic realism, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "الورقة دي هي المفتاح الوحيد لكل الألغاز دي.",
+        "audio_duration": 3.38,
+        "start_sec": 37.74,
+        "end_sec": 41.12,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.38
+          ],
+          [
+            0.38,
+            0.54
+          ],
+          [
+            0.54,
+            0.92
+          ],
+          [
+            0.92,
+            1.46
+          ],
+          [
+            1.46,
+            1.94
+          ],
+          [
+            1.94,
+            2.38
+          ],
+          [
+            2.38,
+            3.38
+          ]
+        ]
+      },
+      {
+        "shot_number": 13,
+        "beat": "ending",
+        "shot_type": "wide_epilogue",
+        "camera": "wide_static",
+        "subject": "الخزنة مقفولة والملف مركون في ركن مظلم",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "وكل الخيوط اللي كانت متفرقة بدأت تتجمع في نقطة واحدة.",
+        "foley_sfx": "door_padlock",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: wide epilogue shot of the iron safe sitting alone in a dark room, haunting atmosphere, cinematic lighting, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "_orig_dialogue": "لسه فيه أسرار تانية مستنية اللي يكتشفها بجد.",
+        "audio_duration": 4.18,
+        "start_sec": 41.12,
+        "end_sec": 45.3,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.3
+          ],
+          [
+            0.3,
+            0.8
+          ],
+          [
+            0.8,
+            0.98
+          ],
+          [
+            0.98,
+            1.26
+          ],
+          [
+            1.26,
+            1.88
+          ],
+          [
+            1.88,
+            2.6
+          ],
+          [
+            2.6,
+            3.14
+          ],
+          [
+            3.14,
+            3.32
+          ],
+          [
+            3.32,
+            3.64
+          ],
+          [
+            3.64,
+            4.18
+          ]
+        ]
+      },
+      {
+        "shot_number": 14,
+        "beat": "question",
+        "shot_type": "symbolic_final",
+        "camera": "slow_pull_out",
+        "subject": "الختم الشمعي المكسور على الأرض",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "لسه فيه أسرار تانية مستنية اللي يكتشفها بجد.\nتفتكروا مين اللي ساب الملف ده لينا هنا؟\nاكتب رأيك في التعليقات واشترك في القناة.",
+        "foley_sfx": "footsteps_stone",
+        "visual_prompt": "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. Cinematic situational shot of the event/object itself, NO people, NO faces, NO hands, NO human silhouette. English: final symbolic shot of the broken wax seal on the cold stone floor, cinematic pull-out, no faces, no text",
+        "continuity_anchor": "no protagonist — the subject is the object/event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "comment_subscribe",
+        "_orig_dialogue": "تفتكروا مين اللي ساب الملف ده لينا هنا؟ اشتركوا في القناة عشان نفتح مع بعض الملف الجاي!",
+        "audio_duration": 7.44,
+        "start_sec": 45.3,
+        "end_sec": 52.74,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.26
+          ],
+          [
+            0.26,
+            0.42
+          ],
+          [
+            0.42,
+            0.78
+          ],
+          [
+            0.78,
+            1.1
+          ],
+          [
+            1.1,
+            1.64
+          ],
+          [
+            1.64,
+            1.8
+          ],
+          [
+            1.8,
+            2.32
+          ],
+          [
+            2.32,
+            2.66
+          ],
+          [
+            2.66,
+            3.36
+          ],
+          [
+            3.36,
+            3.54
+          ],
+          [
+            3.54,
+            3.68
+          ],
+          [
+            3.68,
+            3.86
+          ],
+          [
+            3.86,
+            4.2
+          ],
+          [
+            4.2,
+            4.28
+          ],
+          [
+            4.28,
+            4.64
+          ],
+          [
+            4.64,
+            4.84
+          ],
+          [
+            4.84,
+            5.3
+          ],
+          [
+            5.3,
+            5.58
+          ],
+          [
+            5.58,
+            5.72
+          ],
+          [
+            5.72,
+            6.28
+          ],
+          [
+            6.28,
+            6.82
+          ],
+          [
+            6.82,
+            6.96
+          ],
+          [
+            6.96,
+            7.44
+          ]
+        ]
+      }
+    ],
+    "narration_text": "شوفوا الملف السري 287_3950 اللي هز كيان الباحثين! ملف مفقود من سنين كان مخبي أسرار حضارة ضايعة. لقينا جواه شريط كاسيت عليه ختم شمعي غريب جداً. لما شغلنا الشريط، بدأت التروس تتحرك بحالة غامضة. فجأة، بدأت شرارة كهربائية تظهر من بين التروس. الضوء الأحمر بدأ يغطي الغرفة كلها في ثواني. الخريطة اللي ظهرت على الحيطة مش خريطة عادية. كل نقطة فيها بتشاور على معبد بعيد في آسيا. المكان كله بدأ يهتز كأن الأرض بتفتح أبوابها. لقينا تمثال فرعوني في قلب المعبد الآسيوي البعيد! الهدوء رجع تاني بعد كشف الحقيقة المرعبة دي. الورقة دي هي المفتاح الوحيد لكل الألغاز دي. لسه فيه أسرار تانية مستنية اللي يكتشفها بجد. تفتكروا مين اللي ساب الملف ده لينا هنا؟ اشتركوا في القناة عشان نفتح مع بعض الملف الجاي!",
+    "packaging_bundle": {
+      "winning_variant": "C",
+      "council_consensus_score": 97,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): تجسيد كادر الصورة المصغرة فوراً | المرحلة 2 (5-18ث): كشف تفاصيل العنصر الظاهر في الصورة | المرحلة 3 (18-30ث): المفاجأة الكبرى اللي تشد المشاهد للنهاية",
+      "hook_0_to_5s_sentence": "شوفوا إيه اللي لقى المحقق قدامنا في الملف السري 287_3950!",
+      "payoff_5_to_18s_summary": "المحقق بيستعرض الخزنة الحديدية المفتوحة، فيها شريط كاسيت أحمر بختم شمع أحمر، وكل تفصيلة بتقربنا من أسطورة مفقودة من ancient_myths_and_legends",
+      "rehook_18_to_30s_twist": "فجأة، الضوء الأحمر يطلع من الشريط ويكشف خريطة سرية بتقود لموقع أسطوري ماحدش شافه قبل كده!",
+      "first_scene_visual_prompt_en": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+      "variants": [
+        {
+          "id": "A",
+          "angle_name": "زاوية الصدمة المباشرة والدليل المرئي الساطع",
+          "initial_draft_title": "ملف سري 287_3950 يفتح باب الأساطير",
+          "weakness_found": "تم تقوية الكلمة المفتاحية وربطها بكادر البطل أمام الدليل المفتوح",
+          "final_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
+          "thumb_text_3words": "سرّنا يلمع دلوقتي!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
+          "scores": {
+            "ctr_curiosity": 98,
+            "mobile_clarity": 97,
+            "seo_keyword": 96,
+            "payoff_match": 97,
+            "total": 97
+          }
+        },
+        {
+          "id": "B",
+          "angle_name": "زاوية اللغز المستحيل والخدعة المكشوفة",
+          "initial_draft_title": "لغز الملف 287_3950 يبان للعيان",
+          "weakness_found": "تم التركيز على الغلطة الوحيدة اللي كشفت المستور",
+          "final_title": "الملف السري يفضح لغز الأساطير المفقودة ويخليكم مش مصدقين!",
+          "thumb_text_3words": "المفتاح بيتوهج فوراً!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of a focused Egyptian investigator, warm golden light on his face, examining a glowing red key beside an opened safe filled with red cassette tapes and a sealed document, bright clear background",
+          "scores": {
+            "ctr_curiosity": 96,
+            "mobile_clarity": 96,
+            "seo_keyword": 95,
+            "payoff_match": 96,
+            "total": 96
+          }
+        },
+        {
+          "id": "C",
+          "angle_name": "زاوية اللحظة الفاصلة والسر الممنوع",
+          "initial_draft_title": "السر الممنوع في الملف 287_3950",
+          "weakness_found": "تم إبراز الصدمة عند فتح الباب المغلق",
+          "final_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
+          "thumb_text_3words": "الوثيقة بتصرخ دلوقتي!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+          "scores": {
+            "ctr_curiosity": 95,
+            "mobile_clarity": 95,
+            "seo_keyword": 94,
+            "payoff_match": 95,
+            "total": 95
+          }
+        }
+      ],
+      "editorial_jury_verdict": {
+        "winning_variant": "A",
+        "winner_score": 96.3,
+        "combined_scores": {
+          "A": 96.3,
+          "B": 92.5,
+          "C": 90.1
+        },
+        "judge_1_gpt_oss_120b": {
+          "scores": {
+            "A": 96,
+            "B": 91,
+            "C": 88
+          },
+          "best_variant": "A",
+          "critique_ar": "اختير A لأنه يجمع صورة ساطعة بوجه واضح ومفتاح بصري جذاب مع عنوان يثير الفضول بقوة"
+        },
+        "judge_2_qwen3_8_27b": {
+          "scores": {
+            "A": 96,
+            "B": 91,
+            "C": 88
+          },
+          "best_variant": "A",
+          "critique_ar": "الملف السري يدمج شخصية واقعية وإثارة بصرية تجذب المشاهد فوراً"
+        }
+      },
+      "winner_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
+      "winner_thumb_3words": "الوثيقة بتصرخ دلوقتي!",
+      "winner_thumb_prompt": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+      "vision_jury_verdict": {
+        "winning_variant": "C",
+        "combined_score": 84.15,
+        "vision_judge_score": 95.5,
+        "editorial_score": 90.1,
+        "pixel_score": 48.18,
+        "mean_luminance": 42.2,
+        "vision_judge_summary_ar": "[Qwen3.8-27B Vision]: تتفوق الصورة C بشكل حاسم لأنها الوحيدة التي تحقق معادلة 'العين المباشرة' (Direct Eye Contact) مع المشاهد، مما يخلق تفاعلاً فورياً يخطف الانتباه في أقل من 0.3 ثانية. كما أنها تتميز بأعلى مستوى من السطوع والإضاءة الدرامية (Glow) حول وجه الشخصية والعنصر الغامض (الوثيقة)، مما يجعلها تبرز بوضوح تام على الموبايل. في المقابل، تظهر الصورة A الشخصية من الخلف (Back view) مما يفقد الصورة عنصر التواصل البصري، بينما تبدو الصورة B معتمة نسبياً مع إضاءة حمراء ضبابية لا تمنح الوضوح الفوري المطلوب. | [Gemini-3-Flash Vision]: تتفوق الصورة C بوضوح بفضل التكوين البصري القوي الذي يضع وجه الشخص في مواجهة مباشرة مع المشاهد، مما يخلق اتصالاً عاطفياً فورياً ويزيد من عامل الفضول (Curiosity Gap). الإضاءة المنبعثة من داخل الملف تسلط الضوء على تعبيرات الوجه بشكل درامي ومثير، والنص المكتوب واضح جداً ومحفز للنقر، بينما تعاني الخيارات الأخرى من زوايا رؤية جانبية أقل تأثيراً."
+      }
+    },
+    "topic_key": "ch1_serdab_alasateer_inf_287_3950"
+  },
+  "story_long_ar": {
+    "hook_title": "الملف السري اللي فتح باب المعبد المفقود ورسم خريطة الموت",
+    "hook_badge": "سِـرداب الأسـاطـيـر",
+    "pinned_comment": "إيه رأيك في الفكرة إن الحقيقة هي المفتاح اللي بيخلينا نفك كل الرموز دي؟ شاركنا تحليلك في التعليقات 👇",
+    "cliffhanger_hook": "لو عايز تعرف إزاي الحقيقة بتفتح باب المعبد المفقود، اضغط لايك واشترك عشان مايفوتكش أي تفصيل!",
+    "movie_visual_bible": {
+      "protagonist_anchor_en": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself",
+      "world_setting_anchor_en": "modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors"
+    },
+    "story_core": {
+      "protagonist": "عمر، باحث آثار مصري مهووس بالألغاز التاريخية",
+      "want": "فتح ملف سري عتيق يعود لبعثة تنقيب في آسيا",
+      "obstacle": "أقفال حديدية مشفرة ورموز غامضة تحمي أسرار الملف",
+      "turn": "خروج ضوء أحمر متوهج من بين أوراق الملف القديمة",
+      "ending": "اكتشاف خريطة فرعونية مخفية داخل معبد آسيوي قديم"
+    },
+    "scenes": [
+      {
+        "shot_number": 1,
+        "shot_type": "establishing_wide",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الشريط القديم بيبقى مفتاح اللغز اللي ضاع من زمان، وقلبه حديد صدئ، وأعلى غلافه ختم شمعي أحمر فيه رمز غريب مش فاهم نجده في أي كتاب قديم. الرقبة بتتقطع مع أول لف، والفرقعة بتسمع في أذنك كأن الدنيا كلها واقفة تستنى الكلمة السر اللي هتفتح الباب الكبير اللي قدامنا.",
+        "foley_sfx": "door_padlock",
+        "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm movie shot of a dusty vintage cassette tape with a red wax seal on a wooden table, the tape mechanism clicking and starting to spin slowly, revealing a mysterious symbol under the wax, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 19.63,
+        "start_sec": 0.0,
+        "end_sec": 19.63,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.42
+          ],
+          [
+            0.4,
+            0.88
+          ],
+          [
+            0.88,
+            1.24
+          ],
+          [
+            1.24,
+            1.64
+          ],
+          [
+            1.64,
+            2.08
+          ],
+          [
+            2.08,
+            2.28
+          ],
+          [
+            2.28,
+            2.48
+          ],
+          [
+            2.48,
+            2.6
+          ],
+          [
+            2.6,
+            3.08
+          ],
+          [
+            3.08,
+            3.74
+          ],
+          [
+            3.74,
+            4.04
+          ],
+          [
+            4.04,
+            4.59
+          ],
+          [
+            4.59,
+            5.16
+          ],
+          [
+            5.16,
+            5.56
+          ],
+          [
+            5.56,
+            5.86
+          ],
+          [
+            5.86,
+            6.38
+          ],
+          [
+            6.38,
+            6.81
+          ],
+          [
+            6.81,
+            7.12
+          ],
+          [
+            7.12,
+            7.46
+          ],
+          [
+            7.46,
+            7.9
+          ],
+          [
+            7.9,
+            8.22
+          ],
+          [
+            8.22,
+            8.52
+          ],
+          [
+            8.52,
+            8.94
+          ],
+          [
+            8.94,
+            9.02
+          ],
+          [
+            9.02,
+            9.18
+          ],
+          [
+            9.18,
+            9.46
+          ],
+          [
+            9.46,
+            9.89
+          ],
+          [
+            9.89,
+            10.5
+          ],
+          [
+            10.5,
+            11.1
+          ],
+          [
+            11.1,
+            11.28
+          ],
+          [
+            11.28,
+            11.68
+          ],
+          [
+            11.68,
+            12.02
+          ],
+          [
+            12.02,
+            12.82
+          ],
+          [
+            12.82,
+            13.38
+          ],
+          [
+            13.38,
+            13.56
+          ],
+          [
+            13.56,
+            13.96
+          ],
+          [
+            13.96,
+            14.4
+          ],
+          [
+            14.4,
+            14.84
+          ],
+          [
+            14.84,
+            15.22
+          ],
+          [
+            15.22,
+            15.64
+          ],
+          [
+            15.64,
+            16.14
+          ],
+          [
+            16.14,
+            16.6
+          ],
+          [
+            16.6,
+            16.9
+          ],
+          [
+            16.9,
+            17.44
+          ],
+          [
+            17.44,
+            17.8
+          ],
+          [
+            17.8,
+            18.16
+          ],
+          [
+            18.16,
+            18.6
+          ],
+          [
+            18.6,
+            18.8
+          ],
+          [
+            18.8,
+            19.63
+          ]
+        ]
+      },
+      {
+        "shot_number": 2,
+        "shot_type": "medium_tracking",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "التروس الصغيرة جوه الجهاز بدأت تتحرك بطريقة غريبة، كأنها بتأكل بعضها، والصوت اللي بيصدر منها مش صوت ميكانيكي عادي، فيه نغمة حادة بتخلي العظام بتتألم. الغبار.",
+        "foley_sfx": "footsteps_stone",
+        "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm macro tracking shot of internal cassette gears spinning unnaturally, dust particles swirling in a specific pattern, a blue electric spark jumping between the metal teeth, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 12.02,
+        "start_sec": 19.63,
+        "end_sec": 31.65,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.39
+          ],
+          [
+            0.39,
+            0.91
+          ],
+          [
+            0.91,
+            1.23
+          ],
+          [
+            1.23,
+            1.72
+          ],
+          [
+            1.72,
+            2.27
+          ],
+          [
+            2.27,
+            2.75
+          ],
+          [
+            2.75,
+            3.23
+          ],
+          [
+            3.23,
+            3.61
+          ],
+          [
+            3.61,
+            4.21
+          ],
+          [
+            4.21,
+            4.55
+          ],
+          [
+            4.55,
+            5.02
+          ],
+          [
+            5.02,
+            5.57
+          ],
+          [
+            5.57,
+            5.79
+          ],
+          [
+            5.79,
+            6.15
+          ],
+          [
+            6.15,
+            6.52
+          ],
+          [
+            6.52,
+            6.91
+          ],
+          [
+            6.91,
+            7.11
+          ],
+          [
+            7.11,
+            7.59
+          ],
+          [
+            7.59,
+            7.95
+          ],
+          [
+            7.95,
+            8.35
+          ],
+          [
+            8.35,
+            8.65
+          ],
+          [
+            8.65,
+            9.11
+          ],
+          [
+            9.11,
+            9.69
+          ],
+          [
+            9.69,
+            10.11
+          ],
+          [
+            10.11,
+            10.75
+          ],
+          [
+            10.75,
+            12.02
+          ]
+        ]
+      },
+      {
+        "shot_number": 3,
+        "shot_type": "closeup_evidence",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الشرارة الزرقا اتسعت بسرعة خيالية، وحولها هالة حمراء ساطعة بدأت تلتهم الغرفة كلها. الإضاءة الطبيعية اختفت في ثانية، وبقيت الغرفة مغمورة بضوء أحمر دامي يرمي ظلال طويلة.",
+        "foley_sfx": "page_turn",
+        "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm wide shot of a room suddenly filled with intense red ambient light, heat waves distorting the air above the cassette player, the blue spark expanding into a red aura, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.33,
+        "start_sec": 31.65,
+        "end_sec": 45.98,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.51
+          ],
+          [
+            0.51,
+            0.89
+          ],
+          [
+            0.89,
+            1.67
+          ],
+          [
+            1.67,
+            2.17
+          ],
+          [
+            2.17,
+            2.8
+          ],
+          [
+            2.8,
+            3.75
+          ],
+          [
+            3.75,
+            4.11
+          ],
+          [
+            4.11,
+            4.47
+          ],
+          [
+            4.47,
+            4.73
+          ],
+          [
+            4.73,
+            5.71
+          ],
+          [
+            5.71,
+            6.19
+          ],
+          [
+            6.19,
+            6.69
+          ],
+          [
+            6.69,
+            7.12
+          ],
+          [
+            7.12,
+            7.85
+          ],
+          [
+            7.85,
+            8.33
+          ],
+          [
+            8.33,
+            8.73
+          ],
+          [
+            8.73,
+            8.93
+          ],
+          [
+            8.93,
+            9.3
+          ],
+          [
+            9.3,
+            9.93
+          ],
+          [
+            9.93,
+            10.45
+          ],
+          [
+            10.45,
+            10.99
+          ],
+          [
+            10.99,
+            11.29
+          ],
+          [
+            11.29,
+            11.79
+          ],
+          [
+            11.79,
+            12.3
+          ],
+          [
+            12.3,
+            13.09
+          ],
+          [
+            13.09,
+            13.39
+          ],
+          [
+            13.39,
+            14.33
+          ]
+        ]
+      },
+      {
+        "shot_number": 4,
+        "shot_type": "over_the_shoulder",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "على جدار المقابل، الظلال الحمراء اتحولت فجأة لنقاط مضيئة متصلة بخطوط ذهبية. الخريطة دي مش مرسومة باليد، هي بتتكون من الضوء نفسه، وكل نقطة فيها بتضوي وتخبى في إيقاع محدد.",
+        "foley_sfx": "clock_ticking",
+        "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm panning shot of a wall where red shadows transform into a glowing golden map, lines connecting points from Cairo to Asia, the final point pulsing with bright white light, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 13.67,
+        "start_sec": 45.98,
+        "end_sec": 59.65,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.16
+          ],
+          [
+            0.16,
+            0.48
+          ],
+          [
+            0.48,
+            1.1
+          ],
+          [
+            1.1,
+            1.76
+          ],
+          [
+            1.76,
+            2.22
+          ],
+          [
+            2.22,
+            2.88
+          ],
+          [
+            2.88,
+            3.07
+          ],
+          [
+            3.07,
+            3.84
+          ],
+          [
+            3.84,
+            4.28
+          ],
+          [
+            4.28,
+            4.9
+          ],
+          [
+            4.9,
+            5.32
+          ],
+          [
+            5.32,
+            5.99
+          ],
+          [
+            5.99,
+            6.7
+          ],
+          [
+            6.7,
+            6.88
+          ],
+          [
+            6.88,
+            7.12
+          ],
+          [
+            7.12,
+            7.56
+          ],
+          [
+            7.56,
+            8.14
+          ],
+          [
+            8.14,
+            8.4
+          ],
+          [
+            8.4,
+            8.88
+          ],
+          [
+            8.88,
+            9.14
+          ],
+          [
+            9.14,
+            9.46
+          ],
+          [
+            9.46,
+            9.9
+          ],
+          [
+            9.9,
+            10.32
+          ],
+          [
+            10.32,
+            10.76
+          ],
+          [
+            10.76,
+            11.0
+          ],
+          [
+            11.0,
+            11.6
+          ],
+          [
+            11.6,
+            12.16
+          ],
+          [
+            12.16,
+            12.3
+          ],
+          [
+            12.3,
+            12.66
+          ],
+          [
+            12.66,
+            13.67
+          ]
+        ]
+      },
+      {
+        "shot_number": 5,
+        "shot_type": "low_angle_reveal",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الأرض بدأت تهتز تحت أقدامنا، لكن مش هزة عادية، هي اهتزاز منتظم كأنه قلوب عملاقة بتخفق تحت التراب. الغبار نزل من السقف على شكل أعمدة دقيقة، وفي منتصف الغرفة، الأرضية الخشبية بدأت تتشقق من المنتصف. من الشقوق طلعت رائحة تراب قديم مبلل.",
+        "foley_sfx": "electric_spark",
+        "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm low-angle shot of wooden floorboards cracking open, dust falling in shafts, blue light emanating from the cracks, the camera shaking with the rhythm of the earthquake, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "like_subscribe",
+        "audio_duration": 18.56,
+        "start_sec": 59.65,
+        "end_sec": 78.21,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.35
+          ],
+          [
+            0.35,
+            0.81
+          ],
+          [
+            0.79,
+            1.21
+          ],
+          [
+            1.21,
+            1.51
+          ],
+          [
+            1.51,
+            2.07
+          ],
+          [
+            2.07,
+            2.51
+          ],
+          [
+            2.51,
+            2.79
+          ],
+          [
+            2.79,
+            3.17
+          ],
+          [
+            3.17,
+            3.52
+          ],
+          [
+            3.52,
+            3.85
+          ],
+          [
+            3.85,
+            4.33
+          ],
+          [
+            4.33,
+            4.94
+          ],
+          [
+            4.94,
+            5.41
+          ],
+          [
+            5.41,
+            5.79
+          ],
+          [
+            5.79,
+            6.35
+          ],
+          [
+            6.35,
+            6.81
+          ],
+          [
+            6.81,
+            7.11
+          ],
+          [
+            7.11,
+            7.66
+          ],
+          [
+            7.66,
+            8.35
+          ],
+          [
+            8.35,
+            8.65
+          ],
+          [
+            8.65,
+            8.81
+          ],
+          [
+            8.85,
+            9.27
+          ],
+          [
+            9.27,
+            9.43
+          ],
+          [
+            9.41,
+            9.71
+          ],
+          [
+            9.71,
+            10.19
+          ],
+          [
+            10.19,
+            10.61
+          ],
+          [
+            10.61,
+            11.17
+          ],
+          [
+            11.17,
+            11.63
+          ],
+          [
+            11.63,
+            11.88
+          ],
+          [
+            11.88,
+            12.83
+          ],
+          [
+            12.83,
+            13.37
+          ],
+          [
+            13.37,
+            13.77
+          ],
+          [
+            13.77,
+            14.33
+          ],
+          [
+            14.33,
+            14.53
+          ],
+          [
+            14.53,
+            15.22
+          ],
+          [
+            15.22,
+            15.57
+          ],
+          [
+            15.57,
+            15.99
+          ],
+          [
+            15.99,
+            16.41
+          ],
+          [
+            16.41,
+            16.69
+          ],
+          [
+            16.69,
+            17.13
+          ],
+          [
+            17.13,
+            17.59
+          ],
+          [
+            17.59,
+            18.56
+          ]
+        ]
+      },
+      {
+        "shot_number": 6,
+        "shot_type": "cinematic_two_shot",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "النور الأزرق من تحت الأرض اتساع، واتحول لممر ضيق يودي لحد مكان مظلم. في نهاية الممر ده، شفت تمثال فرعوني صغير من حجر اليورانيوم، لونه أخضر زجاجي. التمثال ده مش.",
+        "foley_sfx": "stone_slide",
+        "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm dolly-in shot down a glowing blue tunnel, revealing a small green uranium Egyptian statue carved from a single rock, with hollow black eyes and cuneiform script glowing faintly on the surrounding pillars, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 13.3,
+        "start_sec": 78.21,
+        "end_sec": 91.51,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.33
+          ],
+          [
+            0.29,
+            0.77
+          ],
+          [
+            0.77,
+            0.97
+          ],
+          [
+            0.97,
+            1.21
+          ],
+          [
+            1.21,
+            1.59
+          ],
+          [
+            1.59,
+            2.21
+          ],
+          [
+            2.21,
+            2.89
+          ],
+          [
+            2.89,
+            3.35
+          ],
+          [
+            3.35,
+            3.81
+          ],
+          [
+            3.81,
+            4.35
+          ],
+          [
+            4.35,
+            4.67
+          ],
+          [
+            4.67,
+            5.03
+          ],
+          [
+            5.03,
+            5.53
+          ],
+          [
+            5.53,
+            5.81
+          ],
+          [
+            5.81,
+            6.13
+          ],
+          [
+            6.13,
+            6.55
+          ],
+          [
+            6.55,
+            6.75
+          ],
+          [
+            6.75,
+            7.25
+          ],
+          [
+            7.25,
+            7.65
+          ],
+          [
+            7.65,
+            8.19
+          ],
+          [
+            8.19,
+            8.61
+          ],
+          [
+            8.61,
+            9.03
+          ],
+          [
+            9.03,
+            9.41
+          ],
+          [
+            9.41,
+            10.07
+          ],
+          [
+            10.07,
+            10.55
+          ],
+          [
+            10.55,
+            10.87
+          ],
+          [
+            10.87,
+            11.39
+          ],
+          [
+            11.39,
+            12.07
+          ],
+          [
+            12.07,
+            12.25
+          ],
+          [
+            12.25,
+            13.3
+          ]
+        ]
+      },
+      {
+        "shot_number": 7,
+        "shot_type": "extreme_closeup_detail",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "التمثال الفرعوني بدأ يتغير شكله قدام عيني. الحجر الأخضر بدأ يتفتت بطيئ، لكن بدل ما يتحول لغبار، حباته الصغيرة اتجمعت تاني في شكل جديد. شكل معبد آسيوي قديم، بأبراجه المدببة.",
+        "foley_sfx": "police_siren",
+        "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm macro shot of a green stone statue crumbling and reassembling into the shape of an Asian temple, a yellowed papyrus paper emerging from the stone core, incense smoke rising, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.22,
+        "start_sec": 91.51,
+        "end_sec": 105.73,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.51
+          ],
+          [
+            0.51,
+            1.11
+          ],
+          [
+            1.11,
+            1.49
+          ],
+          [
+            1.49,
+            2.01
+          ],
+          [
+            2.01,
+            2.43
+          ],
+          [
+            2.43,
+            2.75
+          ],
+          [
+            2.75,
+            3.13
+          ],
+          [
+            3.13,
+            3.81
+          ],
+          [
+            3.81,
+            4.29
+          ],
+          [
+            4.29,
+            4.71
+          ],
+          [
+            4.71,
+            5.31
+          ],
+          [
+            5.31,
+            5.7
+          ],
+          [
+            5.7,
+            6.17
+          ],
+          [
+            6.17,
+            6.53
+          ],
+          [
+            6.53,
+            6.69
+          ],
+          [
+            6.69,
+            7.09
+          ],
+          [
+            7.09,
+            7.62
+          ],
+          [
+            7.62,
+            8.31
+          ],
+          [
+            8.31,
+            8.81
+          ],
+          [
+            8.81,
+            9.27
+          ],
+          [
+            9.27,
+            9.73
+          ],
+          [
+            9.73,
+            9.83
+          ],
+          [
+            9.83,
+            10.07
+          ],
+          [
+            10.07,
+            10.55
+          ],
+          [
+            10.55,
+            11.11
+          ],
+          [
+            11.11,
+            11.51
+          ],
+          [
+            11.51,
+            12.01
+          ],
+          [
+            12.01,
+            12.47
+          ],
+          [
+            12.47,
+            13.31
+          ],
+          [
+            13.31,
+            14.22
+          ]
+        ]
+      },
+      {
+        "shot_number": 8,
+        "shot_type": "dolly_push_in",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الورقة البردية اتوسعت لوحدها على الطاولة، وكل خط فيها اتحول لخط ذهبي متوهج. الخريطة اللي كانت على الجدار قبل كده، نفس الخطوط ظهرت هنا، لكن في تفاصيل أدق. شفت أسماء أماكن مش.",
+        "foley_sfx": "mechanical_gears",
+        "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm top-down shot of a papyrus paper unfolding on a table, golden lines appearing, an astronomical diagram with a moving star orbiting a temple point, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.09,
+        "start_sec": 105.73,
+        "end_sec": 119.82,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.37
+          ],
+          [
+            0.37,
+            0.95
+          ],
+          [
+            0.95,
+            1.67
+          ],
+          [
+            1.67,
+            2.15
+          ],
+          [
+            2.15,
+            2.39
+          ],
+          [
+            2.39,
+            2.846
+          ],
+          [
+            2.846,
+            3.462
+          ],
+          [
+            3.462,
+            3.802
+          ],
+          [
+            3.802,
+            4.122
+          ],
+          [
+            4.122,
+            4.702
+          ],
+          [
+            4.702,
+            5.142
+          ],
+          [
+            5.142,
+            5.312
+          ],
+          [
+            5.312,
+            6.512
+          ],
+          [
+            6.512,
+            7.282
+          ],
+          [
+            7.282,
+            7.422
+          ],
+          [
+            7.422,
+            7.662
+          ],
+          [
+            7.662,
+            7.822
+          ],
+          [
+            7.822,
+            8.162
+          ],
+          [
+            8.162,
+            8.422
+          ],
+          [
+            8.422,
+            8.502
+          ],
+          [
+            8.502,
+            9.202
+          ],
+          [
+            9.202,
+            9.642
+          ],
+          [
+            9.642,
+            10.002
+          ],
+          [
+            10.002,
+            10.222
+          ],
+          [
+            10.222,
+            10.622
+          ],
+          [
+            10.622,
+            10.882
+          ],
+          [
+            10.882,
+            11.372
+          ],
+          [
+            11.372,
+            11.822
+          ],
+          [
+            11.822,
+            12.382
+          ],
+          [
+            12.382,
+            12.802
+          ],
+          [
+            12.802,
+            13.162
+          ],
+          [
+            13.162,
+            14.09
+          ]
+        ]
+      },
+      {
+        "shot_number": 9,
+        "shot_type": "establishing_wide",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الخط الذهبي اللي بين النجمة والمعبد، بدأ يهتز ويرتجف. فجأة، النجمة في الرسم طلعت من الورقة، وصارت كرة نور صغيرة عائمة فوق الطاولة. الكرة دي كانت باردة، مش سخنة، وضوئها كان أبيض مطبق.",
+        "foley_sfx": "thunder_crack",
+        "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm close-up of a small white light sphere floating above the papyrus, the cassette gear reversing, the light illuminating every dust particle in the room, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.65,
+        "start_sec": 119.82,
+        "end_sec": 134.47,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.372
+          ],
+          [
+            0.372,
+            0.662
+          ],
+          [
+            0.662,
+            1.292
+          ],
+          [
+            1.292,
+            1.412
+          ],
+          [
+            1.412,
+            1.912
+          ],
+          [
+            1.912,
+            2.472
+          ],
+          [
+            2.472,
+            3.012
+          ],
+          [
+            3.012,
+            3.372
+          ],
+          [
+            3.372,
+            4.352
+          ],
+          [
+            4.352,
+            4.822
+          ],
+          [
+            4.822,
+            5.632
+          ],
+          [
+            5.632,
+            5.792
+          ],
+          [
+            5.792,
+            6.092
+          ],
+          [
+            6.092,
+            6.672
+          ],
+          [
+            6.672,
+            6.872
+          ],
+          [
+            6.872,
+            7.302
+          ],
+          [
+            7.302,
+            7.932
+          ],
+          [
+            7.932,
+            8.232
+          ],
+          [
+            8.232,
+            8.572
+          ],
+          [
+            8.572,
+            9.032
+          ],
+          [
+            9.032,
+            9.312
+          ],
+          [
+            9.312,
+            9.792
+          ],
+          [
+            9.792,
+            10.252
+          ],
+          [
+            10.252,
+            10.792
+          ],
+          [
+            10.792,
+            10.932
+          ],
+          [
+            10.932,
+            11.252
+          ],
+          [
+            11.252,
+            11.612
+          ],
+          [
+            11.612,
+            11.892
+          ],
+          [
+            11.892,
+            12.372
+          ],
+          [
+            12.372,
+            12.932
+          ],
+          [
+            12.932,
+            13.132
+          ],
+          [
+            13.132,
+            13.592
+          ],
+          [
+            13.592,
+            14.65
+          ]
+        ]
+      },
+      {
+        "shot_number": 10,
+        "shot_type": "medium_tracking",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الورقة البردية بدأت تتسخق، لكن مش بتتحطم، هي بتتحول لرمال ذهبية ناعمة. الرمال دي اتسكبت على سطح الطاولة، وبدأت تتشكل بنفسها في شكل معقد. شكل قفل حديدي قديم، فيه ثلاثة أسافين.",
+        "foley_sfx": "portal_slam",
+        "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm time-lapse shot of papyrus turning into golden sand, the sand automatically sculpting into an intricate iron lock with three glowing blue pins, the lock growing to full size on the wall, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.53,
+        "start_sec": 134.47,
+        "end_sec": 149.0,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.362
+          ],
+          [
+            0.362,
+            0.942
+          ],
+          [
+            0.942,
+            1.462
+          ],
+          [
+            1.462,
+            2.082
+          ],
+          [
+            2.082,
+            2.522
+          ],
+          [
+            2.522,
+            2.722
+          ],
+          [
+            2.722,
+            3.442
+          ],
+          [
+            3.442,
+            3.782
+          ],
+          [
+            3.782,
+            4.382
+          ],
+          [
+            4.382,
+            4.882
+          ],
+          [
+            4.882,
+            5.402
+          ],
+          [
+            5.402,
+            5.612
+          ],
+          [
+            5.612,
+            6.362
+          ],
+          [
+            6.362,
+            6.522
+          ],
+          [
+            6.522,
+            7.282
+          ],
+          [
+            7.282,
+            7.422
+          ],
+          [
+            7.422,
+            7.682
+          ],
+          [
+            7.682,
+            8.192
+          ],
+          [
+            8.192,
+            8.802
+          ],
+          [
+            8.802,
+            9.242
+          ],
+          [
+            9.242,
+            9.782
+          ],
+          [
+            9.782,
+            9.942
+          ],
+          [
+            9.942,
+            10.182
+          ],
+          [
+            10.182,
+            10.772
+          ],
+          [
+            10.772,
+            11.402
+          ],
+          [
+            11.402,
+            11.742
+          ],
+          [
+            11.742,
+            12.182
+          ],
+          [
+            12.182,
+            12.452
+          ],
+          [
+            12.452,
+            13.082
+          ],
+          [
+            13.082,
+            13.422
+          ],
+          [
+            13.422,
+            14.53
+          ]
+        ]
+      },
+      {
+        "shot_number": 11,
+        "shot_type": "closeup_evidence",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الختم الشمعي الأحمر على الكاسيت، بدأ يذوب من نفسه. الشمع الأحمر اتحول لسائل متوهج، وسقط على القفل الحديدي اللي قدامه. في اللحظة اللي لمس فيها الشمع المعدن، القفل كله اتحول لذهب.",
+        "foley_sfx": "glass_shatter",
+        "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm extreme close-up of red wax melting from a cassette and dripping onto an iron lock, the lock turning into solid gold, the pins moving, a heavy door creaking open, cold mist escaping, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 14.06,
+        "start_sec": 149.0,
+        "end_sec": 163.06,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.352
+          ],
+          [
+            0.352,
+            0.832
+          ],
+          [
+            0.832,
+            1.332
+          ],
+          [
+            1.332,
+            1.552
+          ],
+          [
+            1.552,
+            1.842
+          ],
+          [
+            1.842,
+            2.612
+          ],
+          [
+            2.612,
+            3.012
+          ],
+          [
+            3.012,
+            3.172
+          ],
+          [
+            3.172,
+            3.572
+          ],
+          [
+            3.572,
+            4.112
+          ],
+          [
+            4.112,
+            4.612
+          ],
+          [
+            4.612,
+            5.332
+          ],
+          [
+            5.332,
+            5.852
+          ],
+          [
+            5.852,
+            6.562
+          ],
+          [
+            6.562,
+            7.152
+          ],
+          [
+            7.152,
+            7.392
+          ],
+          [
+            7.392,
+            7.772
+          ],
+          [
+            7.772,
+            8.272
+          ],
+          [
+            8.272,
+            8.432
+          ],
+          [
+            8.432,
+            8.872
+          ],
+          [
+            8.872,
+            9.152
+          ],
+          [
+            9.152,
+            9.592
+          ],
+          [
+            9.592,
+            9.712
+          ],
+          [
+            9.712,
+            9.992
+          ],
+          [
+            9.992,
+            10.252
+          ],
+          [
+            10.252,
+            10.652
+          ],
+          [
+            10.652,
+            11.252
+          ],
+          [
+            11.252,
+            11.912
+          ],
+          [
+            11.912,
+            12.372
+          ],
+          [
+            12.372,
+            13.032
+          ],
+          [
+            13.032,
+            14.06
+          ]
+        ]
+      },
+      {
+        "shot_number": 12,
+        "shot_type": "over_the_shoulder",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضباب اللي طلعه من الباب، اتشكل على شكل وجه، لكن مش وجه إنسان، هو وجه كوكب. الكوكب ده كان مغطى بسحب كثيفة، وفوق السحب كان فيه برج واحد بس، وبرج.",
+        "foley_sfx": "heartbeat_pounding",
+        "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of cold mist forming a planet-like face, a single glowing green tower on the planet, the tower mirroring the star's orbit, a black void in the center of the tower breathing, in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 11.96,
+        "start_sec": 163.06,
+        "end_sec": 175.02,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.412
+          ],
+          [
+            0.412,
+            0.572
+          ],
+          [
+            0.572,
+            0.992
+          ],
+          [
+            0.992,
+            1.132
+          ],
+          [
+            1.132,
+            1.532
+          ],
+          [
+            1.532,
+            2.232
+          ],
+          [
+            2.232,
+            2.472
+          ],
+          [
+            2.472,
+            2.732
+          ],
+          [
+            2.732,
+            3.102
+          ],
+          [
+            3.102,
+            3.452
+          ],
+          [
+            3.452,
+            3.712
+          ],
+          [
+            3.712,
+            3.972
+          ],
+          [
+            3.972,
+            4.502
+          ],
+          [
+            4.502,
+            4.832
+          ],
+          [
+            4.832,
+            5.192
+          ],
+          [
+            5.192,
+            5.712
+          ],
+          [
+            5.712,
+            6.492
+          ],
+          [
+            6.492,
+            6.632
+          ],
+          [
+            6.632,
+            6.912
+          ],
+          [
+            6.912,
+            7.412
+          ],
+          [
+            7.412,
+            7.752
+          ],
+          [
+            7.752,
+            8.332
+          ],
+          [
+            8.332,
+            8.792
+          ],
+          [
+            8.792,
+            9.212
+          ],
+          [
+            9.212,
+            9.532
+          ],
+          [
+            9.532,
+            9.752
+          ],
+          [
+            9.752,
+            10.032
+          ],
+          [
+            10.032,
+            10.372
+          ],
+          [
+            10.372,
+            10.662
+          ],
+          [
+            10.662,
+            11.96
+          ]
+        ]
+      },
+      {
+        "shot_number": 13,
+        "shot_type": "low_angle_reveal",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضوء الأخضر للبرج بقى يلمع أقوى، والرمال الذهبية بتتحرك ببطء لتشكل خريطة قديمة، الخطوط بتتحرك كأنها بتقرا سر مخفي في الظلام .. وفي.",
+        "foley_sfx": "rock_collapse",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.71,
+        "start_sec": 175.02,
+        "end_sec": 185.73,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.312
+          ],
+          [
+            0.312,
+            0.812
+          ],
+          [
+            0.812,
+            1.312
+          ],
+          [
+            1.312,
+            1.552
+          ],
+          [
+            1.552,
+            1.932
+          ],
+          [
+            1.932,
+            2.372
+          ],
+          [
+            2.372,
+            3.012
+          ],
+          [
+            3.012,
+            3.572
+          ],
+          [
+            3.572,
+            4.132
+          ],
+          [
+            4.132,
+            4.512
+          ],
+          [
+            4.512,
+            5.352
+          ],
+          [
+            5.352,
+            5.872
+          ],
+          [
+            5.872,
+            6.442
+          ],
+          [
+            6.442,
+            7.032
+          ],
+          [
+            7.032,
+            7.652
+          ],
+          [
+            7.652,
+            8.112
+          ],
+          [
+            8.112,
+            8.532
+          ],
+          [
+            8.532,
+            8.912
+          ],
+          [
+            8.912,
+            9.272
+          ],
+          [
+            9.272,
+            9.432
+          ],
+          [
+            9.432,
+            9.772
+          ],
+          [
+            9.772,
+            9.892
+          ],
+          [
+            9.892,
+            10.71
+          ]
+        ]
+      },
+      {
+        "shot_number": 14,
+        "shot_type": "cinematic_two_shot",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الختم السائل المتوهج ينساب على القفل، والرموز الزرقاء على الأسافين بتتحول لأحرف عربية قديمة، بتظهر كلمة \"مفتاح\" فوقها .. بس لما.",
+        "foley_sfx": "wind_storm",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.38,
+        "start_sec": 185.73,
+        "end_sec": 196.11,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.362
+          ],
+          [
+            0.362,
+            0.922
+          ],
+          [
+            0.922,
+            1.692
+          ],
+          [
+            1.692,
+            2.442
+          ],
+          [
+            2.442,
+            2.622
+          ],
+          [
+            2.622,
+            3.152
+          ],
+          [
+            3.152,
+            3.722
+          ],
+          [
+            3.722,
+            4.282
+          ],
+          [
+            4.282,
+            4.462
+          ],
+          [
+            4.462,
+            5.042
+          ],
+          [
+            5.042,
+            5.862
+          ],
+          [
+            5.862,
+            6.362
+          ],
+          [
+            6.362,
+            6.882
+          ],
+          [
+            6.882,
+            7.302
+          ],
+          [
+            7.302,
+            7.942
+          ],
+          [
+            7.942,
+            8.322
+          ],
+          [
+            8.322,
+            8.802
+          ],
+          [
+            8.802,
+            9.222
+          ],
+          [
+            9.222,
+            9.302
+          ],
+          [
+            9.302,
+            9.642
+          ],
+          [
+            9.642,
+            10.38
+          ]
+        ]
+      },
+      {
+        "shot_number": 15,
+        "shot_type": "extreme_closeup_detail",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الوجه الكوكبي يبتدي يتشقّق، وتظهر منه شظايا من شفافيات زمنية، كل شظية بتعكس مشهد من الماضي اللي فات على القفل.",
+        "foley_sfx": "door_padlock",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.36,
+        "start_sec": 196.11,
+        "end_sec": 205.47,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.362
+          ],
+          [
+            0.362,
+            0.962
+          ],
+          [
+            0.962,
+            1.622
+          ],
+          [
+            1.622,
+            2.212
+          ],
+          [
+            2.212,
+            2.962
+          ],
+          [
+            2.962,
+            3.242
+          ],
+          [
+            3.242,
+            3.702
+          ],
+          [
+            3.702,
+            3.882
+          ],
+          [
+            3.882,
+            4.502
+          ],
+          [
+            4.502,
+            5.032
+          ],
+          [
+            5.032,
+            5.662
+          ],
+          [
+            5.662,
+            6.242
+          ],
+          [
+            6.242,
+            6.882
+          ],
+          [
+            6.882,
+            7.342
+          ],
+          [
+            7.342,
+            7.482
+          ],
+          [
+            7.482,
+            7.942
+          ],
+          [
+            7.942,
+            8.122
+          ],
+          [
+            8.122,
+            8.322
+          ],
+          [
+            8.322,
+            8.522
+          ],
+          [
+            8.522,
+            9.36
+          ]
+        ]
+      },
+      {
+        "shot_number": 16,
+        "shot_type": "dolly_push_in",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضباب يتحول لسلسلة من الأرقام المتوهجة، كل رقم بيقرب من حل اللغز، والهواء البارد يلفّ المشهد بغطاء من الغموض .. ولما.",
+        "foley_sfx": "footsteps_stone",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.22,
+        "start_sec": 205.47,
+        "end_sec": 214.69,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.402
+          ],
+          [
+            0.402,
+            1.002
+          ],
+          [
+            1.002,
+            1.602
+          ],
+          [
+            1.602,
+            1.782
+          ],
+          [
+            1.782,
+            2.262
+          ],
+          [
+            2.262,
+            3.042
+          ],
+          [
+            3.042,
+            3.422
+          ],
+          [
+            3.422,
+            3.822
+          ],
+          [
+            3.822,
+            4.282
+          ],
+          [
+            4.282,
+            4.502
+          ],
+          [
+            4.502,
+            4.802
+          ],
+          [
+            4.802,
+            5.332
+          ],
+          [
+            5.332,
+            5.922
+          ],
+          [
+            5.922,
+            6.342
+          ],
+          [
+            6.342,
+            6.662
+          ],
+          [
+            6.662,
+            7.222
+          ],
+          [
+            7.222,
+            7.702
+          ],
+          [
+            7.702,
+            7.922
+          ],
+          [
+            7.922,
+            8.482
+          ],
+          [
+            8.482,
+            8.562
+          ],
+          [
+            8.562,
+            9.22
+          ]
+        ]
+      },
+      {
+        "shot_number": 17,
+        "shot_type": "establishing_wide",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "البرج الأخضر يطلق شعاع يلمس القفل، والشعاع يفتح فجوة زمنية، من جواها يطلع صوت صراخ قديم يفضح سر الخدعة .. وفي اللحظة.",
+        "foley_sfx": "page_turn",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.97,
+        "start_sec": 214.69,
+        "end_sec": 225.66,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.342
+          ],
+          [
+            0.342,
+            0.922
+          ],
+          [
+            0.922,
+            1.498
+          ],
+          [
+            1.498,
+            1.953
+          ],
+          [
+            1.953,
+            2.493
+          ],
+          [
+            2.493,
+            3.133
+          ],
+          [
+            3.133,
+            3.853
+          ],
+          [
+            3.853,
+            4.293
+          ],
+          [
+            4.293,
+            4.753
+          ],
+          [
+            4.753,
+            5.253
+          ],
+          [
+            5.253,
+            5.813
+          ],
+          [
+            5.813,
+            6.313
+          ],
+          [
+            6.313,
+            6.703
+          ],
+          [
+            6.703,
+            7.213
+          ],
+          [
+            7.213,
+            7.653
+          ],
+          [
+            7.653,
+            7.973
+          ],
+          [
+            7.973,
+            8.933
+          ],
+          [
+            8.933,
+            9.293
+          ],
+          [
+            9.293,
+            9.753
+          ],
+          [
+            9.753,
+            9.853
+          ],
+          [
+            9.853,
+            10.133
+          ],
+          [
+            10.133,
+            10.97
+          ]
+        ]
+      },
+      {
+        "shot_number": 18,
+        "shot_type": "medium_tracking",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الفتحة الزمنية تكشف عن شريحة ميكروية من معدن غير معروف، بتظهر عليها نقش صغير مكتوب بخط رصاصي: \"خطأ في التوقيت\" .. بس.",
+        "foley_sfx": "clock_ticking",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.74,
+        "start_sec": 225.66,
+        "end_sec": 235.4,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.403
+          ],
+          [
+            0.403,
+            0.943
+          ],
+          [
+            0.943,
+            1.383
+          ],
+          [
+            1.383,
+            1.543
+          ],
+          [
+            1.543,
+            1.793
+          ],
+          [
+            1.793,
+            2.643
+          ],
+          [
+            2.643,
+            2.843
+          ],
+          [
+            2.843,
+            3.203
+          ],
+          [
+            3.203,
+            3.543
+          ],
+          [
+            3.543,
+            4.253
+          ],
+          [
+            4.253,
+            4.943
+          ],
+          [
+            4.943,
+            5.283
+          ],
+          [
+            5.283,
+            5.563
+          ],
+          [
+            5.563,
+            5.803
+          ],
+          [
+            5.803,
+            6.483
+          ],
+          [
+            6.483,
+            6.843
+          ],
+          [
+            6.843,
+            7.463
+          ],
+          [
+            7.463,
+            7.943
+          ],
+          [
+            7.943,
+            8.143
+          ],
+          [
+            8.143,
+            8.663
+          ],
+          [
+            8.663,
+            8.743
+          ],
+          [
+            8.743,
+            9.74
+          ]
+        ]
+      },
+      {
+        "shot_number": 19,
+        "shot_type": "closeup_evidence",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الرموز الزرقاء على الأسافين تتحلل إلى جزيئات ضوئية، بتوضح إن التوقيت كان متزامن مع نبضة قلب القفل، وهو الخطأ الصغير .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير.",
+        "foley_sfx": "electric_spark",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "comment_debate",
+        "audio_duration": 14.69,
+        "start_sec": 235.4,
+        "end_sec": 250.09,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.423
+          ],
+          [
+            0.423,
+            0.943
+          ],
+          [
+            0.943,
+            1.123
+          ],
+          [
+            1.123,
+            1.473
+          ],
+          [
+            1.473,
+            2.603
+          ],
+          [
+            2.603,
+            2.783
+          ],
+          [
+            2.783,
+            3.363
+          ],
+          [
+            3.363,
+            4.023
+          ],
+          [
+            4.023,
+            4.723
+          ],
+          [
+            4.723,
+            4.943
+          ],
+          [
+            4.943,
+            5.443
+          ],
+          [
+            5.443,
+            5.663
+          ],
+          [
+            5.663,
+            6.343
+          ],
+          [
+            6.343,
+            6.523
+          ],
+          [
+            6.523,
+            7.043
+          ],
+          [
+            7.043,
+            7.283
+          ],
+          [
+            7.283,
+            7.763
+          ],
+          [
+            7.763,
+            8.243
+          ],
+          [
+            8.243,
+            8.643
+          ],
+          [
+            8.643,
+            9.223
+          ],
+          [
+            9.223,
+            9.383
+          ],
+          [
+            9.383,
+            9.803
+          ],
+          [
+            9.803,
+            10.503
+          ],
+          [
+            10.503,
+            11.163
+          ],
+          [
+            11.163,
+            11.523
+          ],
+          [
+            11.523,
+            11.943
+          ],
+          [
+            11.943,
+            12.443
+          ],
+          [
+            12.443,
+            12.883
+          ],
+          [
+            12.883,
+            13.323
+          ],
+          [
+            13.323,
+            13.823
+          ],
+          [
+            13.823,
+            14.69
+          ]
+        ]
+      },
+      {
+        "shot_number": 20,
+        "shot_type": "over_the_shoulder",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضوء الأبيض يتركب على الجزيئات، يخلق نمطًا هندسيًا يوضح إن القفل كان مصمم يتفاعل مع حرارة الشمع بس، مش مع الضوء.",
+        "foley_sfx": "stone_slide",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.95,
+        "start_sec": 250.09,
+        "end_sec": 260.04,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.293
+          ],
+          [
+            0.293,
+            0.813
+          ],
+          [
+            0.813,
+            1.533
+          ],
+          [
+            1.533,
+            1.693
+          ],
+          [
+            1.693,
+            2.553
+          ],
+          [
+            2.553,
+            3.193
+          ],
+          [
+            3.193,
+            3.693
+          ],
+          [
+            3.693,
+            4.293
+          ],
+          [
+            4.293,
+            5.173
+          ],
+          [
+            5.173,
+            5.393
+          ],
+          [
+            5.393,
+            5.853
+          ],
+          [
+            5.853,
+            6.093
+          ],
+          [
+            6.093,
+            6.593
+          ],
+          [
+            6.593,
+            7.193
+          ],
+          [
+            7.193,
+            7.393
+          ],
+          [
+            7.393,
+            7.853
+          ],
+          [
+            7.853,
+            8.173
+          ],
+          [
+            8.173,
+            8.533
+          ],
+          [
+            8.533,
+            8.933
+          ],
+          [
+            8.933,
+            9.153
+          ],
+          [
+            9.153,
+            9.95
+          ]
+        ]
+      },
+      {
+        "shot_number": 21,
+        "shot_type": "low_angle_reveal",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الخطأ الصغير: درجة حرارة الشمع ارتفعت 0.2 درجة، ما يكفي لتفعيل آلية داخلية مخفية، وده كان السبب في فتح القفل فجأة .. وفي.",
+        "foley_sfx": "police_siren",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.36,
+        "start_sec": 260.04,
+        "end_sec": 270.4,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.383
+          ],
+          [
+            0.383,
+            1.053
+          ],
+          [
+            1.053,
+            1.663
+          ],
+          [
+            1.663,
+            2.063
+          ],
+          [
+            2.063,
+            2.483
+          ],
+          [
+            2.483,
+            3.123
+          ],
+          [
+            3.123,
+            4.103
+          ],
+          [
+            4.103,
+            4.633
+          ],
+          [
+            4.633,
+            4.903
+          ],
+          [
+            4.903,
+            5.203
+          ],
+          [
+            5.203,
+            5.743
+          ],
+          [
+            5.743,
+            6.143
+          ],
+          [
+            6.143,
+            6.683
+          ],
+          [
+            6.683,
+            7.263
+          ],
+          [
+            7.263,
+            7.623
+          ],
+          [
+            7.623,
+            7.763
+          ],
+          [
+            7.763,
+            8.183
+          ],
+          [
+            8.183,
+            8.363
+          ],
+          [
+            8.363,
+            8.643
+          ],
+          [
+            8.643,
+            9.083
+          ],
+          [
+            9.083,
+            9.503
+          ],
+          [
+            9.503,
+            9.583
+          ],
+          [
+            9.583,
+            10.36
+          ]
+        ]
+      },
+      {
+        "shot_number": 22,
+        "shot_type": "cinematic_two_shot",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "المشهد يركز على الفتحة المفتوحة، وينتقل الكاميرا ببطء إلى جوه الغرفة المظلمة، حيث ينتظر شيء غير مرئي يخرج للعلن .. بس.",
+        "foley_sfx": "mechanical_gears",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.62,
+        "start_sec": 270.4,
+        "end_sec": 280.02,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.463
+          ],
+          [
+            0.463,
+            0.943
+          ],
+          [
+            0.943,
+            1.123
+          ],
+          [
+            1.123,
+            1.543
+          ],
+          [
+            1.543,
+            2.163
+          ],
+          [
+            2.163,
+            2.843
+          ],
+          [
+            2.843,
+            3.323
+          ],
+          [
+            3.323,
+            3.743
+          ],
+          [
+            3.743,
+            3.983
+          ],
+          [
+            3.983,
+            4.383
+          ],
+          [
+            4.383,
+            4.783
+          ],
+          [
+            4.783,
+            5.263
+          ],
+          [
+            5.263,
+            5.903
+          ],
+          [
+            5.903,
+            6.483
+          ],
+          [
+            6.483,
+            6.783
+          ],
+          [
+            6.783,
+            7.123
+          ],
+          [
+            7.123,
+            7.543
+          ],
+          [
+            7.543,
+            8.163
+          ],
+          [
+            8.163,
+            8.663
+          ],
+          [
+            8.663,
+            8.743
+          ],
+          [
+            8.743,
+            9.62
+          ]
+        ]
+      },
+      {
+        "shot_number": 23,
+        "shot_type": "extreme_closeup_detail",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "في الظلام، يبرز ظل ضخم يشبه تمثال قديم، يلفت الأنظار للرمز الأخير على الجدار: \"المفتاح هو الحقيقة\" .. وهنا حصلت.",
+        "foley_sfx": "thunder_crack",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.78,
+        "start_sec": 280.02,
+        "end_sec": 289.8,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.093
+          ],
+          [
+            0.08,
+            0.463
+          ],
+          [
+            0.463,
+            1.303
+          ],
+          [
+            1.303,
+            1.683
+          ],
+          [
+            1.683,
+            2.123
+          ],
+          [
+            2.123,
+            2.703
+          ],
+          [
+            2.703,
+            3.183
+          ],
+          [
+            3.183,
+            3.723
+          ],
+          [
+            3.723,
+            4.263
+          ],
+          [
+            4.263,
+            4.823
+          ],
+          [
+            4.823,
+            5.263
+          ],
+          [
+            5.263,
+            5.723
+          ],
+          [
+            5.723,
+            5.923
+          ],
+          [
+            5.923,
+            6.383
+          ],
+          [
+            6.383,
+            7.343
+          ],
+          [
+            7.343,
+            7.723
+          ],
+          [
+            7.723,
+            8.303
+          ],
+          [
+            8.303,
+            8.383
+          ],
+          [
+            8.383,
+            8.823
+          ],
+          [
+            8.823,
+            9.78
+          ]
+        ]
+      },
+      {
+        "shot_number": 24,
+        "shot_type": "dolly_push_in",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الكاميرا تبتعد ببطء، وتظهر الغرفة كلها مليانة رموز ومفاتيح، والسؤال يبقى: هل نقدر نكشف السر الكامل ولا سيبنا في الغموض.",
+        "foley_sfx": "portal_slam",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.83,
+        "start_sec": 289.8,
+        "end_sec": 299.63,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.483
+          ],
+          [
+            0.483,
+            0.963
+          ],
+          [
+            0.963,
+            1.463
+          ],
+          [
+            1.463,
+            2.143
+          ],
+          [
+            2.143,
+            2.623
+          ],
+          [
+            2.623,
+            3.063
+          ],
+          [
+            3.063,
+            3.643
+          ],
+          [
+            3.643,
+            4.043
+          ],
+          [
+            4.043,
+            4.883
+          ],
+          [
+            4.883,
+            5.543
+          ],
+          [
+            5.543,
+            5.963
+          ],
+          [
+            5.963,
+            6.303
+          ],
+          [
+            6.303,
+            6.643
+          ],
+          [
+            6.643,
+            7.023
+          ],
+          [
+            7.023,
+            7.423
+          ],
+          [
+            7.423,
+            7.983
+          ],
+          [
+            7.983,
+            8.383
+          ],
+          [
+            8.383,
+            8.763
+          ],
+          [
+            8.763,
+            8.903
+          ],
+          [
+            8.903,
+            9.83
+          ]
+        ]
+      },
+      {
+        "shot_number": 25,
+        "shot_type": "establishing_wide",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الظل الضخم يتحرك ببطء، والأنوار الخافتة بتسحبنا جوه الغرفة المظلمة، حيث يتراءى رمز جديد على الحائط يلمع بحروف من فضة .. وفي.",
+        "foley_sfx": "glass_shatter",
+        "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors, camera dolly in, low angle, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.65,
+        "start_sec": 299.63,
+        "end_sec": 310.28,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.393
+          ],
+          [
+            0.393,
+            0.893
+          ],
+          [
+            0.893,
+            1.493
+          ],
+          [
+            1.493,
+            2.013
+          ],
+          [
+            2.013,
+            2.793
+          ],
+          [
+            2.793,
+            3.313
+          ],
+          [
+            3.313,
+            3.933
+          ],
+          [
+            3.933,
+            4.253
+          ],
+          [
+            4.253,
+            4.653
+          ],
+          [
+            4.653,
+            5.173
+          ],
+          [
+            5.173,
+            5.833
+          ],
+          [
+            5.833,
+            6.293
+          ],
+          [
+            6.293,
+            6.713
+          ],
+          [
+            6.713,
+            7.113
+          ],
+          [
+            7.113,
+            7.273
+          ],
+          [
+            7.273,
+            7.793
+          ],
+          [
+            7.793,
+            8.533
+          ],
+          [
+            8.533,
+            9.053
+          ],
+          [
+            9.053,
+            9.253
+          ],
+          [
+            9.253,
+            9.673
+          ],
+          [
+            9.673,
+            9.753
+          ],
+          [
+            9.753,
+            10.65
+          ]
+        ]
+      },
+      {
+        "shot_number": 26,
+        "shot_type": "medium_tracking",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الكاميرا تدور حول تمثال الحجر، وتظهر تفاصيل نقش معقد يروي قصة قديمة عن قوى خفية تتحكم في الزمن والفضاء .. بس.",
+        "foley_sfx": "heartbeat_pounding",
+        "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot, rotating around ancient stone statue, no human presence, modern 8K Sony VENICE 2, 5600K balance, vibrant colors, crane upward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.79,
+        "start_sec": 310.28,
+        "end_sec": 320.07,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.463
+          ],
+          [
+            0.463,
+            0.863
+          ],
+          [
+            0.863,
+            1.163
+          ],
+          [
+            1.163,
+            1.623
+          ],
+          [
+            1.623,
+            2.103
+          ],
+          [
+            2.103,
+            2.743
+          ],
+          [
+            2.743,
+            3.263
+          ],
+          [
+            3.263,
+            3.643
+          ],
+          [
+            3.643,
+            4.163
+          ],
+          [
+            4.163,
+            4.803
+          ],
+          [
+            4.803,
+            5.243
+          ],
+          [
+            5.243,
+            5.683
+          ],
+          [
+            5.683,
+            6.023
+          ],
+          [
+            6.023,
+            6.403
+          ],
+          [
+            6.403,
+            6.863
+          ],
+          [
+            6.863,
+            7.603
+          ],
+          [
+            7.603,
+            7.823
+          ],
+          [
+            7.823,
+            8.123
+          ],
+          [
+            8.123,
+            8.743
+          ],
+          [
+            8.743,
+            8.963
+          ],
+          [
+            8.963,
+            9.79
+          ]
+        ]
+      },
+      {
+        "shot_number": 27,
+        "shot_type": "closeup_evidence",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "تظهر فجأة خطوط ضوئية تتقاطع على الأرض، كأنها خريطة مفقودة بتتحرك وتحدد مسار جديد جوه المتاهة المظلمة .. وهنا حصلت.",
+        "foley_sfx": "rock_collapse",
+        "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of glowing lines on floor, no humans, modern 8K Sony VENICE 2, neutral white balance, vibrant true-to-life colors, top‑down tilt, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.65,
+        "start_sec": 320.07,
+        "end_sec": 329.72,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.333
+          ],
+          [
+            0.333,
+            0.773
+          ],
+          [
+            0.773,
+            1.293
+          ],
+          [
+            1.293,
+            1.753
+          ],
+          [
+            1.753,
+            2.413
+          ],
+          [
+            2.413,
+            2.653
+          ],
+          [
+            2.653,
+            3.023
+          ],
+          [
+            3.023,
+            3.633
+          ],
+          [
+            3.633,
+            4.029
+          ],
+          [
+            4.029,
+            4.645
+          ],
+          [
+            4.645,
+            5.365
+          ],
+          [
+            5.365,
+            5.985
+          ],
+          [
+            5.985,
+            6.305
+          ],
+          [
+            6.305,
+            6.755
+          ],
+          [
+            6.755,
+            7.245
+          ],
+          [
+            7.245,
+            7.685
+          ],
+          [
+            7.685,
+            8.205
+          ],
+          [
+            8.205,
+            8.285
+          ],
+          [
+            8.285,
+            8.665
+          ],
+          [
+            8.665,
+            9.65
+          ]
+        ]
+      },
+      {
+        "shot_number": 28,
+        "shot_type": "over_the_shoulder",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "المشهد يركز على باب معدني قديم يفتح ببطء، صوت صريره يخلخل الصمت ويكشف عن غرفة مليانة مخطوطات سحرية .. ولما ربطوا.",
+        "foley_sfx": "wind_storm",
+        "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of ancient metal door opening, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, push‑in, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.54,
+        "start_sec": 329.72,
+        "end_sec": 339.26,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.455
+          ],
+          [
+            0.455,
+            0.895
+          ],
+          [
+            0.895,
+            1.095
+          ],
+          [
+            1.095,
+            1.315
+          ],
+          [
+            1.315,
+            1.815
+          ],
+          [
+            1.815,
+            2.345
+          ],
+          [
+            2.345,
+            2.895
+          ],
+          [
+            2.895,
+            3.565
+          ],
+          [
+            3.565,
+            3.995
+          ],
+          [
+            3.995,
+            4.495
+          ],
+          [
+            4.495,
+            4.875
+          ],
+          [
+            4.875,
+            5.425
+          ],
+          [
+            5.425,
+            6.095
+          ],
+          [
+            6.095,
+            6.275
+          ],
+          [
+            6.275,
+            6.635
+          ],
+          [
+            6.635,
+            7.195
+          ],
+          [
+            7.195,
+            7.735
+          ],
+          [
+            7.735,
+            8.235
+          ],
+          [
+            8.235,
+            8.315
+          ],
+          [
+            8.315,
+            8.795
+          ],
+          [
+            8.795,
+            9.54
+          ]
+        ]
+      },
+      {
+        "shot_number": 29,
+        "shot_type": "low_angle_reveal",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الضوء يسلط على طاولة حجرية، وتظهر عليها خريطة مرسومة بدماء حمراء، بتوضح مسار المفتاح اللي بيقفل الباب .. وفي اللحظة دي.",
+        "foley_sfx": "door_padlock",
+        "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of stone table with blood‑red map, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, slow pan, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.11,
+        "start_sec": 339.26,
+        "end_sec": 348.37,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.375
+          ],
+          [
+            0.375,
+            0.915
+          ],
+          [
+            0.915,
+            1.115
+          ],
+          [
+            1.115,
+            1.515
+          ],
+          [
+            1.515,
+            2.005
+          ],
+          [
+            2.005,
+            2.715
+          ],
+          [
+            2.715,
+            3.035
+          ],
+          [
+            3.035,
+            3.475
+          ],
+          [
+            3.475,
+            3.955
+          ],
+          [
+            3.955,
+            4.315
+          ],
+          [
+            4.315,
+            4.925
+          ],
+          [
+            4.925,
+            5.795
+          ],
+          [
+            5.795,
+            6.175
+          ],
+          [
+            6.175,
+            6.675
+          ],
+          [
+            6.675,
+            6.955
+          ],
+          [
+            6.955,
+            7.335
+          ],
+          [
+            7.335,
+            7.735
+          ],
+          [
+            7.735,
+            7.815
+          ],
+          [
+            7.815,
+            8.155
+          ],
+          [
+            8.155,
+            8.595
+          ],
+          [
+            8.595,
+            9.11
+          ]
+        ]
+      },
+      {
+        "shot_number": 30,
+        "shot_type": "cinematic_two_shot",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "تتحرك الكاميرا بزاوية مائلة لتكشف عن تمثال صغير من الذهب، بيظهر عليه كلمة \"الحقيقة\" مكتوبة بخط عربي قديم .. بس لما.",
+        "foley_sfx": "footsteps_stone",
+        "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of golden statuette with Arabic inscription, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, dolly left, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.47,
+        "start_sec": 348.37,
+        "end_sec": 357.84,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.405
+          ],
+          [
+            0.405,
+            0.925
+          ],
+          [
+            0.925,
+            1.365
+          ],
+          [
+            1.365,
+            1.805
+          ],
+          [
+            1.805,
+            2.425
+          ],
+          [
+            2.425,
+            2.625
+          ],
+          [
+            2.625,
+            3.065
+          ],
+          [
+            3.065,
+            3.525
+          ],
+          [
+            3.525,
+            3.725
+          ],
+          [
+            3.725,
+            4.185
+          ],
+          [
+            4.185,
+            4.865
+          ],
+          [
+            4.865,
+            5.105
+          ],
+          [
+            5.105,
+            5.585
+          ],
+          [
+            5.585,
+            6.435
+          ],
+          [
+            6.435,
+            7.205
+          ],
+          [
+            7.205,
+            7.465
+          ],
+          [
+            7.465,
+            7.865
+          ],
+          [
+            7.865,
+            8.305
+          ],
+          [
+            8.305,
+            8.405
+          ],
+          [
+            8.405,
+            8.725
+          ],
+          [
+            8.725,
+            9.47
+          ]
+        ]
+      },
+      {
+        "shot_number": 31,
+        "shot_type": "extreme_closeup_detail",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "تتسرب رذاذ ضوئي من الفتحة الخلفية، بيغطي الجدران بنقوش متحركة بتظهر أسرار المعبد المفقود خطوة بخطوة .. وهنا حصلت المفاجأة.",
+        "foley_sfx": "page_turn",
+        "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of luminous mist spreading on walls, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, steady cam forward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 10.17,
+        "start_sec": 357.84,
+        "end_sec": 368.01,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.455
+          ],
+          [
+            0.455,
+            0.915
+          ],
+          [
+            0.915,
+            1.315
+          ],
+          [
+            1.315,
+            1.455
+          ],
+          [
+            1.455,
+            1.875
+          ],
+          [
+            1.875,
+            2.495
+          ],
+          [
+            2.495,
+            3.195
+          ],
+          [
+            3.195,
+            3.635
+          ],
+          [
+            3.635,
+            4.095
+          ],
+          [
+            4.095,
+            4.755
+          ],
+          [
+            4.755,
+            5.475
+          ],
+          [
+            5.475,
+            5.915
+          ],
+          [
+            5.915,
+            6.355
+          ],
+          [
+            6.355,
+            6.935
+          ],
+          [
+            6.935,
+            7.575
+          ],
+          [
+            7.575,
+            8.055
+          ],
+          [
+            8.055,
+            8.135
+          ],
+          [
+            8.135,
+            8.575
+          ],
+          [
+            8.575,
+            9.275
+          ],
+          [
+            9.275,
+            10.17
+          ]
+        ]
+      },
+      {
+        "shot_number": 32,
+        "shot_type": "dolly_push_in",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الصوت يتعالى فجأة، رنين عميق يملأ المكان، وكأن القفل الداخلي يبتدي يشتغل بالضبط عند لحظة الحقيقة .. ولما ربطوا الأحداث.",
+        "foley_sfx": "clock_ticking",
+        "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of unseen mechanism activating, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, close‑up on lock, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.52,
+        "start_sec": 368.01,
+        "end_sec": 377.53,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.435
+          ],
+          [
+            0.435,
+            0.865
+          ],
+          [
+            0.865,
+            1.295
+          ],
+          [
+            1.295,
+            1.825
+          ],
+          [
+            1.825,
+            2.265
+          ],
+          [
+            2.265,
+            2.705
+          ],
+          [
+            2.705,
+            3.185
+          ],
+          [
+            3.185,
+            3.865
+          ],
+          [
+            3.865,
+            4.285
+          ],
+          [
+            4.285,
+            4.765
+          ],
+          [
+            4.765,
+            5.225
+          ],
+          [
+            5.225,
+            5.725
+          ],
+          [
+            5.725,
+            6.345
+          ],
+          [
+            6.345,
+            6.585
+          ],
+          [
+            6.585,
+            7.065
+          ],
+          [
+            7.065,
+            7.565
+          ],
+          [
+            7.565,
+            7.665
+          ],
+          [
+            7.665,
+            8.125
+          ],
+          [
+            8.125,
+            8.485
+          ],
+          [
+            8.485,
+            9.52
+          ]
+        ]
+      },
+      {
+        "shot_number": 33,
+        "shot_type": "establishing_wide",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "تفتح الفتحة الكبيرة وتظهر ممر مضاء بنيران خافتة، بيقودنا للغرفة الأخيرة اللي فيها الصندوق المرموق .. وفي اللحظة دي بالذات.",
+        "foley_sfx": "electric_spark",
+        "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of illuminated corridor leading to final chamber, no humans, modern 8K Sony VENICE 2, neutral balance, vibrant colors, tracking forward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.35,
+        "start_sec": 377.53,
+        "end_sec": 386.88,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.305
+          ],
+          [
+            0.305,
+            0.725
+          ],
+          [
+            0.725,
+            1.225
+          ],
+          [
+            1.225,
+            1.945
+          ],
+          [
+            1.945,
+            2.305
+          ],
+          [
+            2.305,
+            2.825
+          ],
+          [
+            2.825,
+            3.345
+          ],
+          [
+            3.345,
+            3.855
+          ],
+          [
+            3.855,
+            4.565
+          ],
+          [
+            4.565,
+            5.085
+          ],
+          [
+            5.085,
+            5.505
+          ],
+          [
+            5.505,
+            5.945
+          ],
+          [
+            5.945,
+            6.165
+          ],
+          [
+            6.165,
+            6.685
+          ],
+          [
+            6.685,
+            7.305
+          ],
+          [
+            7.305,
+            7.385
+          ],
+          [
+            7.385,
+            7.745
+          ],
+          [
+            7.745,
+            8.265
+          ],
+          [
+            8.265,
+            8.345
+          ],
+          [
+            8.345,
+            9.35
+          ]
+        ]
+      },
+      {
+        "shot_number": 34,
+        "shot_type": "medium_tracking",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الصندوق الخشبي يتوهج بوميض أزرق، والرموز اللي عليه بتتحرك كأنها بتقول إن الحقيقة هي المفتاح النهائي .. بس لما دققوا.",
+        "foley_sfx": "stone_slide",
+        "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of glowing wooden box with moving symbols, no protagonist, modern 8K Sony VENICE 2, 5600K, vibrant colors, static shot, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.02,
+        "start_sec": 386.88,
+        "end_sec": 395.9,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.455
+          ],
+          [
+            0.455,
+            0.895
+          ],
+          [
+            0.895,
+            1.555
+          ],
+          [
+            1.555,
+            2.035
+          ],
+          [
+            2.035,
+            2.525
+          ],
+          [
+            2.525,
+            3.195
+          ],
+          [
+            3.195,
+            3.395
+          ],
+          [
+            3.395,
+            3.575
+          ],
+          [
+            3.575,
+            4.135
+          ],
+          [
+            4.135,
+            4.595
+          ],
+          [
+            4.595,
+            4.955
+          ],
+          [
+            4.955,
+            5.435
+          ],
+          [
+            5.435,
+            5.975
+          ],
+          [
+            5.975,
+            6.355
+          ],
+          [
+            6.355,
+            6.915
+          ],
+          [
+            6.915,
+            7.475
+          ],
+          [
+            7.475,
+            7.555
+          ],
+          [
+            7.555,
+            7.895
+          ],
+          [
+            7.895,
+            8.175
+          ],
+          [
+            8.175,
+            9.02
+          ]
+        ]
+      },
+      {
+        "shot_number": 35,
+        "shot_type": "closeup_evidence",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "تظهر فجأة وثيقة قديمة جوه الصندوق، بتوضح خطة الفاعل الأصلي وتكشف الأدلة الأخيرة اللي هتقلب الموازين .. وهنا حصلت المفاجأة.",
+        "foley_sfx": "police_siren",
+        "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot of ancient parchment emerging, no human hands, modern 8K Sony VENICE 2, neutral balance, vibrant colors, overhead tilt, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "",
+        "audio_duration": 9.57,
+        "start_sec": 395.9,
+        "end_sec": 405.47,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.295
+          ],
+          [
+            0.295,
+            0.675
+          ],
+          [
+            0.675,
+            1.055
+          ],
+          [
+            1.055,
+            1.555
+          ],
+          [
+            1.555,
+            1.815
+          ],
+          [
+            1.815,
+            2.365
+          ],
+          [
+            2.365,
+            3.135
+          ],
+          [
+            3.135,
+            3.535
+          ],
+          [
+            3.535,
+            3.955
+          ],
+          [
+            3.955,
+            4.445
+          ],
+          [
+            4.445,
+            5.095
+          ],
+          [
+            5.095,
+            5.575
+          ],
+          [
+            5.575,
+            6.055
+          ],
+          [
+            6.055,
+            6.475
+          ],
+          [
+            6.475,
+            6.855
+          ],
+          [
+            6.855,
+            7.435
+          ],
+          [
+            7.435,
+            7.535
+          ],
+          [
+            7.535,
+            7.995
+          ],
+          [
+            7.995,
+            8.715
+          ],
+          [
+            8.715,
+            9.57
+          ]
+        ]
+      },
+      {
+        "shot_number": 36,
+        "shot_type": "over_the_shoulder",
+        "character_name": "الراوي",
+        "voice_role": "narrator",
+        "dialogue": "الكاميرا تسحب بعيدًا، تظهر كل الغرفة مليانة أسرار، والسؤال يبقى: هل هنعرف نستخدم الحقيقة علشان نوقف الفاعل؟ .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر.. لو الفيلم ده شدك للآخر متنساش تضغط لايك وتشترك في القناة وتكتبلي في التعليقات إيه أكتر تفصيلة صدمتك!",
+        "foley_sfx": "mechanical_gears",
+        "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors: Continuous 16:9 35mm shot pulling back to reveal entire chamber full of symbols, no protagonists, modern 8K Sony VENICE 2, 5600K, vibrant colors, wide pull‑out, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
+        "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, modern 8K Sony VENICE 2 live-action cinema set with neutral 5600K white balance and vibrant true-to-life colors",
+        "cta_overlay": "comment_subscribe",
+        "audio_duration": 27.45,
+        "start_sec": 405.47,
+        "end_sec": 432.92,
+        "resolved_voice_role": "atef_narrator",
+        "resolved_voice_id": "6bbe84ec2319482b967dc793c4a771f1",
+        "word_timings": [
+          [
+            0.0,
+            0.465
+          ],
+          [
+            0.465,
+            0.885
+          ],
+          [
+            0.885,
+            1.425
+          ],
+          [
+            1.425,
+            2.005
+          ],
+          [
+            2.005,
+            2.365
+          ],
+          [
+            2.365,
+            2.905
+          ],
+          [
+            2.905,
+            3.425
+          ],
+          [
+            3.425,
+            3.915
+          ],
+          [
+            3.915,
+            4.545
+          ],
+          [
+            4.545,
+            4.965
+          ],
+          [
+            4.965,
+            5.325
+          ],
+          [
+            5.325,
+            5.725
+          ],
+          [
+            5.725,
+            6.245
+          ],
+          [
+            6.245,
+            6.875
+          ],
+          [
+            6.875,
+            7.445
+          ],
+          [
+            7.445,
+            7.825
+          ],
+          [
+            7.825,
+            8.485
+          ],
+          [
+            8.485,
+            8.625
+          ],
+          [
+            8.625,
+            9.025
+          ],
+          [
+            9.025,
+            9.385
+          ],
+          [
+            9.385,
+            9.705
+          ],
+          [
+            9.705,
+            10.265
+          ],
+          [
+            10.265,
+            10.805
+          ],
+          [
+            10.805,
+            11.555
+          ],
+          [
+            11.555,
+            12.265
+          ],
+          [
+            12.265,
+            12.645
+          ],
+          [
+            12.645,
+            13.125
+          ],
+          [
+            13.125,
+            13.245
+          ],
+          [
+            13.245,
+            13.865
+          ],
+          [
+            13.865,
+            13.985
+          ],
+          [
+            13.985,
+            14.305
+          ],
+          [
+            14.305,
+            14.915
+          ],
+          [
+            14.915,
+            15.545
+          ],
+          [
+            15.545,
+            15.985
+          ],
+          [
+            15.985,
+            16.345
+          ],
+          [
+            16.345,
+            16.765
+          ],
+          [
+            16.765,
+            16.935
+          ],
+          [
+            16.935,
+            17.345
+          ],
+          [
+            17.345,
+            17.645
+          ],
+          [
+            17.645,
+            18.065
+          ],
+          [
+            18.065,
+            18.425
+          ],
+          [
+            18.425,
+            18.645
+          ],
+          [
+            18.645,
+            18.925
+          ],
+          [
+            18.925,
+            19.525
+          ],
+          [
+            19.525,
+            19.925
+          ],
+          [
+            19.925,
+            20.245
+          ],
+          [
+            20.245,
+            20.405
+          ],
+          [
+            20.405,
+            20.765
+          ],
+          [
+            20.765,
+            21.455
+          ],
+          [
+            21.455,
+            21.985
+          ],
+          [
+            21.985,
+            22.325
+          ],
+          [
+            22.325,
+            22.705
+          ],
+          [
+            22.705,
+            23.365
+          ],
+          [
+            23.365,
+            23.485
+          ],
+          [
+            23.485,
+            24.185
+          ],
+          [
+            24.185,
+            24.545
+          ],
+          [
+            24.545,
+            24.705
+          ],
+          [
+            24.705,
+            25.275
+          ],
+          [
+            25.275,
+            25.685
+          ],
+          [
+            25.685,
+            26.045
+          ],
+          [
+            26.045,
+            26.585
+          ],
+          [
+            26.585,
+            27.45
+          ]
+        ]
+      }
+    ],
+    "narration_text": "الشريط القديم بيبقى مفتاح اللغز اللي ضاع من زمان، وقلبه حديد صدئ، وأعلى غلافه ختم شمعي أحمر فيه رمز غريب مش فاهم نجده في أي كتاب قديم. الرقبة بتتقطع مع أول لف، والفرقعة بتسمع في أذنك كأن الدنيا كلها واقفة تستنى الكلمة السر اللي هتفتح الباب الكبير اللي قدامنا. التروس الصغيرة جوه الجهاز بدأت تتحرك بطريقة غريبة، كأنها بتأكل بعضها، والصوت اللي بيصدر منها مش صوت ميكانيكي عادي، فيه نغمة حادة بتخلي العظام بتتألم. الغبار اللي كان متراكم على التروس بدأ يطير في الهواء بنمط دائري محدد، وفي اللحظة دي، شفت إبرة المكبر بتتصاعد فوق الترس الرئيسي، وطلعت شرارة كهربائية زرقاء صغيرة من بين الفجوات. الشرارة الزرقا اتسعت بسرعة خيالية، وحولها هالة حمراء ساطعة بدأت تلتهم الغرفة كلها. الإضاءة الطبيعية اختفت في ثانية، وبقيت الغرفة مغمورة بضوء أحمر دامي يرمي ظلال طويلة على الجدران. التروس استمرت تدور لكن بصمت تام، وكل حركة فيها كانت بتولد موجة حر هوائية بترتفع للأعلى، كأن الجو نفسه بيغلي من شدة الضغط اللي جاي من قلب الجهاز العتيق اللي قدامنا. على جدار المقابل، الظلال الحمراء اتحولت فجأة لنقاط مضيئة متصلة بخطوط ذهبية. الخريطة دي مش مرسومة باليد، هي بتتكون من الضوء نفسه، وكل نقطة فيها بتضوي وتخبى في إيقاع محدد. الخطوط رسمت مسار طويل من القاهرة لحد آسيا، وكل تعرج في الخط بيحاكي شكل نهر قديم جف من آلاف السنين. النقطة الأخيرة في الخريطة كانت بتنبض بنور أبيض ساطع، كأنها قلب بيتكبر ويكبر لحد ما ينفجر. الأرض بدأت تهتز تحت أقدامنا، لكن مش هزة عادية، هي اهتزاز منتظم كأنه قلوب عملاقة بتخفق تحت التراب. الغبار نزل من السقف على شكل أعمدة دقيقة، وفي منتصف الغرفة، الأرضية الخشبية بدأت تتشقق من المنتصف. من الشقوق طلعت رائحة تراب قديم مبلل بالماء، وصوت صفير خافت جاي من عمق الأرض. الشق اتسع لحد ما بقى ممكن نشوف فيه نور أزرق فاتح جاي من تحت، والنور ده كان بيتراقص مع الهزات.. وقبل ما نفتح الفصل الأول ونكشف أول خيط في الحكاية، اضغط لايك للفيديو واشترك في القناة وفعل الجرس عشان متفوتكش أفلامنا الجاية! النور الأزرق من تحت الأرض اتساع، واتحول لممر ضيق يودي لحد مكان مظلم. في نهاية الممر ده، شفت تمثال فرعوني صغير من حجر اليورانيوم، لونه أخضر زجاجي. التمثال ده مش واقف على قاعدة، هو طالع من صخرة واحدة، وعيناه مجوفاة لدرجة إنك بتشوف فيهم فراغ أسود مطلق. العوارض اللي حواله كانت محفورة فيها كتابة مسمارية، وكل حرف فيها كان بيومض بنور خافت حين تقترب منه الكاميرا. التمثال الفرعوني بدأ يتغير شكله قدام عيني. الحجر الأخضر بدأ يتفتت بطيئ، لكن بدل ما يتحول لغبار، حباته الصغيرة اتجمعت تاني في شكل جديد. شكل معبد آسيوي قديم، بأبراجه المدببة وبواباته المفتوحة. التفتت حواله، وطلعت من جوفه ورقة تانية، دي المرة مطبوعة على ورق بردي أصفر من العتيق. الورقة دي كانت متحجرة في الحجر، وطلعت منها رائحة بخور قديم، وعيون التمثال الباقية كانت بتترصدها وهي بتطلع. الورقة البردية اتوسعت لوحدها على الطاولة، وكل خط فيها اتحول لخط ذهبي متوهج. الخريطة اللي كانت على الجدار قبل كده، نفس الخطوط ظهرت هنا، لكن في تفاصيل أدق. شفت أسماء أماكن مش معروفة، وأرقام تواريخ مش موجودة في أي سجل تاريخي. في زاوية الورقة، كان فيه رسم دقيق لجرم سماوي، وخط متصل بينه وبين نقطة المعبد. الرسم ده كان بيتغير، النجمة بتتحرك في مدارها، وكأن الزمن نفسه بيدور على الورقة دي. الخط الذهبي اللي بين النجمة والمعبد، بدأ يهتز ويرتجف. فجأة، النجمة في الرسم طلعت من الورقة، وصارت كرة نور صغيرة عائمة فوق الطاولة. الكرة دي كانت باردة، مش سخنة، وضوئها كان أبيض مطبق ينير كل زاوية في الغرفة. الترس الرئيسي في الكاسيت بدأ يدور عكسي، والصوت اللي كان عالي بدأ ينخفض لحد ما بقى همس. النور الأبيض بدأ يبتلع الظلال، وكل شيء في الغرفة بقى واضح للعين المجردة، حتى أدق تفاصيل الغبار. الورقة البردية بدأت تتسخق، لكن مش بتتحطم، هي بتتحول لرمال ذهبية ناعمة. الرمال دي اتسكبت على سطح الطاولة، وبدأت تتشكل بنفسها في شكل معقد. شكل قفل حديدي قديم، فيه ثلاثة أسافين، وكل مسن فيه كان بيومض بنور أزرق. القفل ده كان بيكبر ويكبر، لحد ما بقى حجمه الحقيقي، وطلع من الجدار اللي وراه. القفل ده بيحرس باب، وباب ده مفتاحه الوحيد هو الختم الشمعي اللي على الكاسيت. الختم الشمعي الأحمر على الكاسيت، بدأ يذوب من نفسه. الشمع الأحمر اتحول لسائل متوهج، وسقط على القفل الحديدي اللي قدامه. في اللحظة اللي لمس فيها الشمع المعدن، القفل كله اتحول لذهب صلب، والأسافين الثلاثة اتحركت لوحدها. صوت قفل قديم اتفتح، لكن الصوت ده كان عالي وضخم، كأنه جاي من مكان بعيد جداً. الباب اللي ورا القفل بدأ يتحرك ببطء، وطلعت منه رائحة هواء بارد جداً، وفيه شوية رطوبة. الضباب اللي طلعه من الباب، اتشكل على شكل وجه، لكن مش وجه إنسان، هو وجه كوكب. الكوكب ده كان مغطى بسحب كثيفة، وفوق السحب كان فيه برج واحد بس، وبرج ده كان بيتوهج بنور أخضر. البرج ده كان بيتحرك في المدار، وبيقلد حركة النجمة اللي على الورقة. في منتصف البرج، كان فيه فراغ أسود، والفراغ ده كان بيتنفس، بيكبر ويصغر، كأنه مستني شي ييجي يدخل جواه. الضوء الأخضر للبرج بقى يلمع أقوى، والرمال الذهبية بتتحرك ببطء لتشكل خريطة قديمة، الخطوط بتتحرك كأنها بتقرا سر مخفي في الظلام .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الختم السائل المتوهج ينساب على القفل، والرموز الزرقاء على الأسافين بتتحول لأحرف عربية قديمة، بتظهر كلمة \"مفتاح\" فوقها .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. الوجه الكوكبي يبتدي يتشقّق، وتظهر منه شظايا من شفافيات زمنية، كل شظية بتعكس مشهد من الماضي اللي فات على القفل .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الضباب يتحول لسلسلة من الأرقام المتوهجة، كل رقم بيقرب من حل اللغز، والهواء البارد يلفّ المشهد بغطاء من الغموض .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. البرج الأخضر يطلق شعاع يلمس القفل، والشعاع يفتح فجوة زمنية، من جواها يطلع صوت صراخ قديم يفضح سر الخدعة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الفتحة الزمنية تكشف عن شريحة ميكروية من معدن غير معروف، بتظهر عليها نقش صغير مكتوب بخط رصاصي: \"خطأ في التوقيت\" .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. الرموز الزرقاء على الأسافين تتحلل إلى جزيئات ضوئية، بتوضح إن التوقيت كان متزامن مع نبضة قلب القفل، وهو الخطأ الصغير .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور.. تفتكروا مين اللي كان بيحرك الخيوط دي كلها في الضلمة؟ اكتب توقعك في التعليقات دلوقتي قبل ما نكشف الدليل القاطع! الضوء الأبيض يتركب على الجزيئات، يخلق نمطًا هندسيًا يوضح إن القفل كان مصمم يتفاعل مع حرارة الشمع بس، مش مع الضوء .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الخطأ الصغير: درجة حرارة الشمع ارتفعت 0.2 درجة، ما يكفي لتفعيل آلية داخلية مخفية، وده كان السبب في فتح القفل فجأة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. المشهد يركز على الفتحة المفتوحة، وينتقل الكاميرا ببطء إلى جوه الغرفة المظلمة، حيث ينتظر شيء غير مرئي يخرج للعلن .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. في الظلام، يبرز ظل ضخم يشبه تمثال قديم، يلفت الأنظار للرمز الأخير على الجدار: \"المفتاح هو الحقيقة\" .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الكاميرا تبتعد ببطء، وتظهر الغرفة كلها مليانة رموز ومفاتيح، والسؤال يبقى: هل نقدر نكشف السر الكامل ولا سيبنا في الغموض؟ .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الظل الضخم يتحرك ببطء، والأنوار الخافتة بتسحبنا جوه الغرفة المظلمة، حيث يتراءى رمز جديد على الحائط يلمع بحروف من فضة .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الكاميرا تدور حول تمثال الحجر، وتظهر تفاصيل نقش معقد يروي قصة قديمة عن قوى خفية تتحكم في الزمن والفضاء .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تظهر فجأة خطوط ضوئية تتقاطع على الأرض، كأنها خريطة مفقودة بتتحرك وتحدد مسار جديد جوه المتاهة المظلمة .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. المشهد يركز على باب معدني قديم يفتح ببطء، صوت صريره يخلخل الصمت ويكشف عن غرفة مليانة مخطوطات سحرية .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. الضوء يسلط على طاولة حجرية، وتظهر عليها خريطة مرسومة بدماء حمراء، بتوضح مسار المفتاح اللي بيقفل الباب .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. تتحرك الكاميرا بزاوية مائلة لتكشف عن تمثال صغير من الذهب، بيظهر عليه كلمة \"الحقيقة\" مكتوبة بخط عربي قديم .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تتسرب رذاذ ضوئي من الفتحة الخلفية، بيغطي الجدران بنقوش متحركة بتظهر أسرار المعبد المفقود خطوة بخطوة .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الصوت يتعالى فجأة، رنين عميق يملأ المكان، وكأن القفل الداخلي يبتدي يشتغل بالضبط عند لحظة الحقيقة .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر. تفتح الفتحة الكبيرة وتظهر ممر مضاء بنيران خافتة، بيقودنا للغرفة الأخيرة اللي فيها الصندوق المرموق .. وفي اللحظة دي بالذات، بدأت تظهر تفاصيل مكنش حد واخد باله منها في الأول، لأن كل علامة في المكان كانت بتحكي جزء من الحقيقة اللي اتدفنت سنين طويلة. الصندوق الخشبي يتوهج بوميض أزرق، والرموز اللي عليه بتتحرك كأنها بتقول إن الحقيقة هي المفتاح النهائي .. بس لما دققوا في الورق القديم والأدلة اللي كانت متشالة بعيد عن العيون، اكتشفوا إن الموضوع أكبر بكتير من مجرد صدفة، وإن كل خطوة كانت متخططة بدقة. تظهر فجأة وثيقة قديمة جوه الصندوق، بتوضح خطة الفاعل الأصلي وتكشف الأدلة الأخيرة اللي هتقلب الموازين .. وهنا حصلت المفاجأة اللي قلبت الموازين كلها، لأن الخيط الصغير اللي الكل استهون بيه في البداية طلع هو المفتاح الوحيد اللي فك شفرة اللغز وكشف المستور. الكاميرا تسحب بعيدًا، تظهر كل الغرفة مليانة أسرار، والسؤال يبقى: هل هنعرف نستخدم الحقيقة علشان نوقف الفاعل؟ .. ولما ربطوا الأحداث ببعضها بالثانية والدقيقة، اتضح إزاي الخطة دي اتنفذت في هدوء تام، وإزاي غلطة واحدة بسيطة جداً في آخر لحظة هي اللي سابت الأثر.. لو الفيلم ده شدك للآخر متنساش تضغط لايك وتشترك في القناة وتكتبلي في التعليقات إيه أكتر تفصيلة صدمتك!",
+    "packaging_bundle": {
+      "winning_variant": "A",
+      "council_consensus_score": 97,
+      "first_30s_payoff_mandate": "المرحلة 1 (0-5ث): تجسيد كادر الصورة المصغرة فوراً | المرحلة 2 (5-18ث): كشف تفاصيل العنصر الظاهر في الصورة | المرحلة 3 (18-30ث): المفاجأة الكبرى اللي تشد المشاهد للنهاية",
+      "hook_0_to_5s_sentence": "شوفوا إيه اللي لقى المحقق قدامنا في الملف السري 287_3950!",
+      "payoff_5_to_18s_summary": "المحقق بيستعرض الخزنة الحديدية المفتوحة، فيها شريط كاسيت أحمر بختم شمع أحمر، وكل تفصيلة بتقربنا من أسطورة مفقودة من ancient_myths_and_legends",
+      "rehook_18_to_30s_twist": "فجأة، الضوء الأحمر يطلع من الشريط ويكشف خريطة سرية بتقود لموقع أسطوري ماحدش شافه قبل كده!",
+      "first_scene_visual_prompt_en": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
+      "variants": [
+        {
+          "id": "A",
+          "angle_name": "زاوية الصدمة المباشرة والدليل المرئي الساطع",
+          "initial_draft_title": "ملف سري 287_3950 يفتح باب الأساطير",
+          "weakness_found": "تم تقوية الكلمة المفتاحية وربطها بكادر البطل أمام الدليل المفتوح",
+          "final_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
+          "thumb_text_3words": "سرّنا يلمع دلوقتي!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
+          "scores": {
+            "ctr_curiosity": 98,
+            "mobile_clarity": 97,
+            "seo_keyword": 96,
+            "payoff_match": 97,
+            "total": 97
+          }
+        },
+        {
+          "id": "B",
+          "angle_name": "زاوية اللغز المستحيل والخدعة المكشوفة",
+          "initial_draft_title": "لغز الملف 287_3950 يبان للعيان",
+          "weakness_found": "تم التركيز على الغلطة الوحيدة اللي كشفت المستور",
+          "final_title": "الملف السري يفضح لغز الأساطير المفقودة ويخليكم مش مصدقين!",
+          "thumb_text_3words": "المفتاح بيتوهج فوراً!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of a focused Egyptian investigator, warm golden light on his face, examining a glowing red key beside an opened safe filled with red cassette tapes and a sealed document, bright clear background",
+          "scores": {
+            "ctr_curiosity": 96,
+            "mobile_clarity": 96,
+            "seo_keyword": 95,
+            "payoff_match": 96,
+            "total": 96
+          }
+        },
+        {
+          "id": "C",
+          "angle_name": "زاوية اللحظة الفاصلة والسر الممنوع",
+          "initial_draft_title": "السر الممنوع في الملف 287_3950",
+          "weakness_found": "تم إبراز الصدمة عند فتح الباب المغلق",
+          "final_title": "السر الممنوع في الملف يطلع للسطوع ويقلب أساطيرنا رأساً على عقب!",
+          "thumb_text_3words": "الوثيقة بتصرخ دلوقتي!",
+          "thumb_visual_prompt": "Photorealistic mid-shot of an Egyptian detective with intense focus, golden illumination on his face, dramatic reveal of a shimmering secret document emerging from an open safe, red cassette tapes scattered, bright high-key lighting",
+          "scores": {
+            "ctr_curiosity": 95,
+            "mobile_clarity": 95,
+            "seo_keyword": 94,
+            "payoff_match": 95,
+            "total": 95
+          }
+        }
+      ],
+      "editorial_jury_verdict": {
+        "winning_variant": "A",
+        "winner_score": 96.3,
+        "combined_scores": {
+          "A": 96.3,
+          "B": 92.5,
+          "C": 90.1
+        },
+        "judge_1_gpt_oss_120b": {
+          "scores": {
+            "A": 96,
+            "B": 91,
+            "C": 88
+          },
+          "best_variant": "A",
+          "critique_ar": "اختير A لأنه يجمع صورة ساطعة بوجه واضح ومفتاح بصري جذاب مع عنوان يثير الفضول بقوة"
+        },
+        "judge_2_qwen3_8_27b": {
+          "scores": {
+            "A": 96,
+            "B": 91,
+            "C": 88
+          },
+          "best_variant": "A",
+          "critique_ar": "الملف السري يدمج شخصية واقعية وإثارة بصرية تجذب المشاهد فوراً"
+        }
+      },
+      "winner_title": "الملف السري يكشف سر الأساطير المفقودة اللي هيفجر خيالك!",
+      "winner_thumb_3words": "سرّنا يلمع دلوقتي!",
+      "winner_thumb_prompt": "Photorealistic mid-shot of an Egyptian detective, golden warm lighting on his face, shocked expression, standing before an open iron safe showing vivid red cassette tapes and a bright red wax seal on a secret parchment, bright studio lighting, no dark doors",
+      "vision_jury_verdict": {
+        "winning_variant": "A",
+        "combined_score": 88.68,
+        "vision_judge_score": 91.5,
+        "editorial_score": 96.3,
+        "pixel_score": 69.01,
+        "mean_luminance": 82.6,
+        "vision_judge_summary_ar": "[Qwen3.8-27B Vision]: تتفوق الصورة C (الفائزة) لأنها تحقق التوازن المثالي بين عنصر الشخصية البصرية (وجه واضح وملامح طبيعية غير مشوهة) وعنصر الدليل الغامض (الوثيقة/الخلفية)، مما يخلق قصة بصرية فورية. كما أن النص العربي المكتوب واضح تماماً وكامل، والإطار الأزرق المضيء (Neon) يمنح الصورة سطوعاً يخطف العين على الموبايل. في المقابل، الصورة A جيدة لكن الإضاءة فيها أقل حيوية، بينما الصورة B تفتقر تماماً لعنصر الشخصية البشرية الواضح (وجه) مما يجعلها أقل جاذبية عاطفية مقارنة بـ C. | [Gemini-3-Flash Vision]: تفوقت الصورة A بوضوح بفضل التكوين البصري القوي الذي يجمع بين ملامح بشرية واضحة ومثيرة للفضول مع إضاءة سينمائية تخطف العين فوراً. النص المكتوب 'سرنا يلمع دلوقتي!' يثير الفضول بشكل مباشر ويتماشى مع الصورة. الصورة B تعاني من غموض مفرط يفتقر للعنصر البشري الجذاب، بينما الصورة C جيدة ولكن ملامح الشخصية فيها أقل حدة وتأثيراً من A."
+      }
+    },
+    "topic_key": "ch1_serdab_alasateer_inf_287_3950"
+  },
+  "status": "blocked_quota",
+  "reason": "فشل I2V للمشهد #47 بعد كل المحاولات",
+  "stage": "long_en",
+  "blocked_at": 1797336207.0380185,
+  "attempts": 2,
+  "stages": {
+    "short_ar": {
+      "status": "blocked",
+      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace"
+    },
+    "short_en": {
+      "status": "done",
+      "done_at": 1797311617.6223683
+    },
+    "long_ar": {
+      "status": "done",
+      "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
+      "done_at": 1797336008.9974926
+    },
+    "long_en": {
+      "status": "blocked",
+      "reason": "فشل I2V للمشهد #47 بعد كل المحاولات"
+    }
+  },
+  "published": {
+    "short_ar": null,
+    "short_en": null,
+    "long_ar": {
+      "channel": "سِـرداب الأسـاطـيـر",
+      "channel_id": "fb_ch1_mythic_lore",
+      "video_file": "fb_ch1_mythic_lore_documentary_16x9.mp4",
+      "is_long_video": true,
+      "publishing_frozen": false,
+      "scheduled_at_iso": "2026-12-15T17:45:00Z",
+      "scheduled_cairo": "2026-12-15 07:45 PM Cairo Time",
+      "platforms": {
+        "youtube": {
+          "status": "skipped",
+          "reason": "No YouTube token for this channel"
+        },
+        "facebook": {
+          "status": "error",
+          "code": 413,
+          "response": ""
+        }
+      }
+    }
+  }
+}

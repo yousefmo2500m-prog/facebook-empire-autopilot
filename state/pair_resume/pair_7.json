@@ -1,0 +1,25 @@
+{
+  "status": "blocked_quota",
+  "reason": "فشل I2V للمشهد #45 بعد كل المحاولات",
+  "stage": "short_ar",
+  "blocked_at": 1797346226.307693,
+  "attempts": 2,
+  "stages": {
+    "short_ar": {
+      "status": "blocked",
+      "reason": "فشل I2V للمشهد #45 بعد كل المحاولات",
+      "at": 1797346226.307691
+    },
+    "short_en": {
+      "status": "pending"
+    },
+    "long_ar": {
+      "status": "pending"
+    },
+    "long_en": {
+      "status": "pending"
+    }
+  },
+  "published": {},
+  "updated": 1797346226.3077173
+}
