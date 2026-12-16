@@ -264,10 +264,12 @@ def publish_empire_content_direct(
     # =========================================================
     try:
         from content_safety import is_blocked as _cs_blocked, reason as _cs_reason
-        if _cs_blocked():
-            print(f"🛑 [CONTENT-SAFETY] النشر ممنوع لهذه القناة: {_cs_reason()}")
+        _pid = channel_info.get("pair_id") if isinstance(channel_info, dict) else None
+        if _cs_blocked(_pid):
+            print(f"🛑 [CONTENT-SAFETY] النشر ممنوع للزوج #{_pid}: {_cs_reason(_pid)}")
             results["platforms"]["content_safety"] = {"status": "blocked",
-                                                      "reason": _cs_reason()}
+                                                      "pair_id": _pid,
+                                                      "reason": _cs_reason(_pid)}
             return results
     except Exception:
         pass

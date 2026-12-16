@@ -61,16 +61,21 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
     # القاعدة القديمة كانت بتتطبق كـ"تحذير" بس والبرومبت كان بيفضل فيه إنسان —
     # فاتح باب لظهور وجوه و أجساد. بقيت قاسية: تشيل uman وتشيل الجلد البشري.
     try:
-        from content_safety import sanitize_visual_prompt, EMPTY_HUMAN_CLAUSE
+        from content_safety import sanitize_visual_prompt, EMPTY_HUMAN_CLAUSE, allow_humans
         safe = sanitize_visual_prompt(prompt, is_vertical=is_vertical)
         base_prompt = safe["prompt"]
+        _allow = bool(safe.get("allow_humans") or allow_humans())
     except Exception:
         base_prompt = prompt
+        _allow = False
         EMPTY_HUMAN_CLAUSE = ("Empty frame of people: absolutely no human, no face, no hands, "
                               "no silhouette, no person, no figure, no body, no portrait.")
+    # 🔴 (15-12-2026) قناة «بين العوالم» (دراما) مسموح فيها شخصيات — فمفيش بند
+    # «ممنوع بشر» يتتحقنها. باقي القنوات تبقى منع صريح.
+    _human_clause = "" if _allow else f"{EMPTY_HUMAN_CLAUSE} "
     return (
         f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {base_prompt}. "
-        f"{EMPTY_HUMAN_CLAUSE}"
+        f"{_human_clause}"
         "true-to-life natural colors, sharp optical focus, real-world textures, "
         "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
@@ -290,9 +295,11 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
     _anchor = style_anchor()
     _tail = (f". Same film as the rest of the episode: {_anchor}. "
              if _anchor else ". ")
+    _no_humans = ("" if allow_humans() else
+                  ", no people, no person, no human, no face, no body")
     return (f"{prefix}{base}{_tail}"
             "Zero cartoon, zero CGI, zero plastic skin, zero yellow tint, no text, no letters, "
-            "no numbers, no watermark, no logos, no people, no person, no human, no face, no body.")
+            f"no numbers, no watermark, no logos{_no_humans}.")
 
 
 def generate_flux_image(
@@ -1032,12 +1039,18 @@ def generate_flux_motion_clip(
     # 🛑 بوابة أمان المحتوى (15-12-2026): أي كلام عن عري/جنس/استحمام في الوصف البصري
     # = مشهد مرفوض والزوج كله يتمنع من النشر. مفيش 任何 استثناء.
     try:
-        from content_safety import check_forbidden, note_violation
-        _bad = check_forbidden(prompt)
+        from content_safety import hard_forbidden, note_violation
+        _bad = hard_forbidden(prompt)
         if _bad:
+            # 🔴 الكلام الصعب (عري/جنس صريح) بس هو اللي بيمنع النشر.
+            # الكلمات الوسطى (revealing/exposed...) بتتشال من غير منع.
+            try:
+                _pid = os.environ.get("EMPIRE_PAIR_ID", "")
+            except Exception:
+                _pid = ""
             note_violation(
                 f"المشهد #{call_idx+1} الوصف البصري فيه كلام ممنوع: {_bad} — "
-                "تحويل لمشهد مادي خالص ومنع نشر الزوج.")
+                "تحويل لمشهد مادي خالص ومنع نشر الزوج.", pair_id=_pid)
     except Exception:
         pass
 

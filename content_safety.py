@@ -47,20 +47,28 @@ HUMAN_WORDS = (
 )
 
 # كلمات ممنوعة نهائياً — وجودها معناه رفض المشهد وتحويله
-FORBIDDEN_WORDS = (
-    "nude", "naked", "topless", "bare", "undressed", "unclothed", "underwear",
-    "lingerie", "bra ", "panties", "bikini", "swimsuit", "swimwear", "underclothes",
-    "see-through", "sheer", "transparent", "cleavage", "exposed", "exposing",
-    "nsfw", "porn", "pornographic", "erotic", "sexual", "sexually", "suggestive",
-    "provocative", "revealing", "skimpy", "vulgar", "obscene", "indecent",
-    "shower", "bathtub", "bath ", "in the bath", "bedroom", "bed ", "sleeping",
+# 🔴 كلمات صعبة: عري/جنس صريح — أي ظهور فيها = المشهد يتحوّل للمشهد المادي
+# **والزوج ما يتنشرش خالص** (قاعدة صاحب المشروع 15-12-2026).
+HARD_FORBIDDEN = (
+    "nude", "naked", "topless", "undressed", "unclothed", "underwear", "lingerie",
+    "panties", "bikini", "swimsuit", "swimwear", "underclothes", "see-through",
+    "cleavage", "nsfw", "porn", "pornographic", "erotic", "sexual", "sexually",
+    "suggestive", "provocative", "skimpy", "vulgar", "obscene", "indecent",
     "strip", "stripping", "undress",
-    # عربي
-    "عاري", "عري", "خلع", "بدون ملابس", "ملابس داخلية", "ملابس داخليه",
-    "حمالة", "سوتيان", "بشكارير", "مايوه", "فساتين قصيرة", "شفاف", "شفافة",
-    "مثير", "إثارة", "جنس", "جنسي", "خلاعة", "استحمام", "بانيو", "حوض استحمام",
-    "سرير", "نائم", "نائمة", "ملابس نوم",
+    "عاري", "عري", "بدون ملابس", "ملابس داخلية", "ملابس داخليه", "سوتيان",
+    "بشكارير", "مايوه", "مثير", "إثارة", "جنس", "جنسي", "خلاعة",
+    "استحمام", "بانيو", "حوض استحمام", "ملابس نوم",
 )
+
+# 🟡 كلمات وسطى: ممكن تكون في سياق مضر وممكن في سياق عادي («كشف السر»، «إضاءة مكشوفة»)
+# بنشيلها من النص بس **من غير منع النشر**.
+SOFT_FORBIDDEN = (
+    "revealing", "exposed", "exposing", "transparent", "sheer", "bedroom",
+    "sleeping", "shower", "bathtub", "in the bath", "شفاف", "شفافة", "سرير",
+    "نائم", "نائمة", "مكشوف", "مكشوفة",
+)
+
+FORBIDDEN_WORDS = HARD_FORBIDDEN + SOFT_FORBIDDEN
 
 # قائمة النفي القوية — بتتطبّق على **كل** محركات الصور والفيديو
 SAFETY_NEGATIVE = (
@@ -127,17 +135,79 @@ def strip_humans(prompt: str) -> Tuple[str, List[str]]:
     return out.strip(), hits
 
 
-def check_forbidden(prompt: str) -> List[str]:
-    """يرجّع الكلمات الممنوعة اللي موجودة في البرومبت (عري/جنس/استحمام...).
-    """
+def _hits(prompt: str, words) -> List[str]:
     if not prompt:
         return []
     low = str(prompt).lower()
-    return [w.strip() for w in FORBIDDEN_WORDS
-            if re.search(rf"(?<![a-z؀-ۿ]){re.escape(w.strip())}(?![a-z؀-ۿ])", low)]
+    return [w.strip() for w in words
+            if re.search(rf"(?<![a-z\u0600-\u06FF]){re.escape(w.strip())}(?![a-z\u0600-\u06FF])", low)]
 
 
-def sanitize_visual_prompt(prompt: str, is_vertical: bool = True) -> Dict[str, Any]:
+def hard_forbidden(prompt: str) -> List[str]:
+    """الكلمات الصعبة (عري/جنس صريح) — دي بس اللي بتمنع النشر."""
+    return _hits(prompt, HARD_FORBIDDEN)
+
+
+def soft_forbidden(prompt: str) -> List[str]:
+    return _hits(prompt, SOFT_FORBIDDEN)
+
+
+def check_forbidden(prompt: str) -> List[str]:
+    """كل الكلمات الممنوعة (صعبة + وسطى) — بتستعمل للتنقية العامة."""
+    return _hits(prompt, FORBIDDEN_WORDS)
+
+
+# ─── سياسة البشر لكل قناة ─────────────────────────────────────────────────
+# 🔴 (15-12-2026) صاحب المشروع: «بين العوالم» قناة دراما **فيها شخصيات وأصوات** —
+# فمنوع ظهور بشر فيها. وباقي القنوات ممنوع فيها بطل/ملامح (14-12-2026).
+# الزوج 1 (سرداب الأساطير) ممنوع فيه أي إنسان خالص — مشاهد أشياء بس.
+DRAMA_CHANNEL_IDS = {
+    "fb_ch2_between_worlds", "ch2_bayn_alawalim",
+    "fb_ch7_between_worlds_en", "ch9_between_worlds_en",
+}
+DRAMA_CHANNEL_SLUGS = {"ch2_bayn_alawalim", "ch9_between_worlds_en",
+                       "between_worlds", "between-worlds"}
+DRAMA_PAIRS = {2}
+_NO_HUMANS_PAIRS = {1}
+
+_ALLOW_HUMANS = [False]
+
+
+def set_allow_humans(v: bool) -> None:
+    """بيتضبط قبل توليد مقاطع الفيديو (نفس نمط style anchor)."""
+    _ALLOW_HUMANS[0] = bool(v)
+
+
+def allow_humans() -> bool:
+    return _ALLOW_HUMANS[0]
+
+
+def _allow_humans_flag() -> bool:
+    """اسم مستعار عشان اسم المتغيّر في sanitize_visual_prompt ما يعتميش على الدالة."""
+    return _ALLOW_HUMANS[0]
+
+
+def channel_allows_humans(channel: Any) -> bool:
+    """هل القناة دي مسموح فيها ظهور شخصيات/بشر؟"""
+    try:
+        if not channel:
+            return False
+        cid = str(channel.get("id") or "").strip().lower()
+        slug = str(channel.get("slug") or "").strip().lower()
+        if cid in DRAMA_CHANNEL_IDS or slug in DRAMA_CHANNEL_SLUGS:
+            return True
+        try:
+            if int(channel.get("pair_id") or 0) in DRAMA_PAIRS:
+                return True
+        except (TypeError, ValueError):
+            pass
+        return str(channel.get("content_mode") or "").strip().lower() == "drama"
+    except Exception:
+        return False
+
+
+def sanitize_visual_prompt(prompt: str, is_vertical: bool = True,
+                           allow_humans: Any = None) -> Dict[str, Any]:
     """الدالة الرئيسية: بتنضّف البرومبت البصري وترجّع تقرير.
 
     يرجع:
@@ -149,64 +219,123 @@ def sanitize_visual_prompt(prompt: str, is_vertical: bool = True) -> Dict[str, A
       }
     """
     p = str(prompt or "").strip()
-    forbidden = check_forbidden(p)
-    cleaned, human_hits = strip_humans(p)
-    if forbidden:
-        # تحويل المشهد لمشهد مادي خالص: مكان/شيء من غير أي إنسان
+    if allow_humans is None:
+        allow_humans = _allow_humans_flag()
+    _hard = hard_forbidden(p)
+    _soft = [w for w in soft_forbidden(p) if w not in _hard]
+    human_hits: List[str] = []
+    if allow_humans:
+        cleaned = p
+    else:
+        cleaned, human_hits = strip_humans(p)
+    if _hard:
+        # 🔴 تحويل لمشهد مادي خالص + منع الزوج من النشر
         cleaned = (f"An empty ancient interior, dusty stone objects on a wooden table, "
                    f"cinematic light through a small window, no people at all")
-    changed = bool(forbidden or human_hits) or (cleaned != p)
+        human_hits = human_hits or ["forbidden_content"]
+    elif _soft:
+        # 🟡 شيل الكلمة بس من غير ما نبدّل المشهد كله
+        for w in _soft:
+            cleaned = re.sub(rf"(?<![a-z\u0600-\u06FF]){re.escape(w)}(?![a-z\u0600-\u06FF])", "", cleaned, flags=re.I)
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" ,.")
+    changed = bool(_hard or _soft or human_hits) or (cleaned != p)
     return {"prompt": cleaned, "human_hits": human_hits,
-            "forbidden_hits": forbidden, "changed": changed}
+            "forbidden_hits": _hard + _soft, "hard_hits": _hard, "soft_hits": _soft,
+            "changed": changed, "allow_humans": bool(allow_humans)}
 
 
 # ───────────────────────── بوابة المنع ─────────────────────────
 _FLAG = "state/content_blocked.flag"
 
 
-def note_violation(reason: str) -> None:
-    """يسجّل مخالفة محتوى — ومن بعدها **الزوج ما يتنشرش خالص**."""
+def _read_flag() -> dict:
     import json
-    import os
+    from pathlib import Path
+    try:
+        p = Path(_FLAG)
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(d, dict):
+                return d
+    except Exception:
+        pass
+    return {}
+
+
+def _write_flag(d: dict) -> None:
+    import json
     import time
     from pathlib import Path
-    msg = f"🛑 [CONTENT-SAFETY] {reason}"
-    print(msg)
     try:
         p = Path(_FLAG)
         p.parent.mkdir(parents=True, exist_ok=True)
-        prev = ""
-        if p.exists():
-            prev = (json.loads(p.read_text(encoding="utf-8")) or {}).get("reason", "")
-        p.write_text(json.dumps({"blocked": True, "reason": reason,
-                                 "previous": prev, "since": time.time()},
-                                ensure_ascii=False, indent=2), encoding="utf-8")
+        d.setdefault("since", time.time())
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:
         pass
 
 
-def is_blocked() -> bool:
-    import json
-    from pathlib import Path
+def note_violation(reason: str, pair_id: Any = None) -> None:
+    """يسجّل مخالفة محتوى. لو الزوج محدد → الزوج ده بس هو اللي ما يتنشرش."""
+    print(f"🛑 [CONTENT-SAFETY] {reason}" + (f" (الزوج #{pair_id})" if pair_id is not None else ""))
     try:
-        p = Path(_FLAG)
-        return bool(p.exists() and (json.loads(p.read_text(encoding="utf-8")) or {}).get("blocked"))
+        d = _read_flag()
+        pairs = d.get("pairs")
+        if not isinstance(pairs, dict):
+            pairs = {}
+        old_any = d.get("blocked")
+        if pair_id is not None:
+            pairs[str(int(pair_id))] = reason
+            d["pairs"] = pairs
+            d["blocked"] = bool(old_any or pairs)
+        else:
+            d["blocked"] = True
+            d["reason"] = reason
+            d["pairs"] = pairs
+        _write_flag(d)
     except Exception:
-        return False
+        pass
 
 
-def reason() -> str:
-    import json
+def is_blocked(pair_id: Any = None) -> bool:
+    """زوج معيّن؟ لو مفيش زوج → أي زوج ممنوع يمنع الكل (سلوك قديم آمن)."""
+    d = _read_flag()
+    if pair_id is not None:
+        try:
+            return str(int(pair_id)) in (d.get("pairs") or {})
+        except (TypeError, ValueError):
+            return bool(d.get("blocked"))
+    if d.get("pairs"):
+        return True
+    return bool(d.get("blocked"))
+
+
+def reason(pair_id: Any = None) -> str:
+    d = _read_flag()
+    if pair_id is not None:
+        try:
+            return str((d.get("pairs") or {}).get(str(int(pair_id)), ""))
+        except (TypeError, ValueError):
+            pass
+    return str(d.get("reason") or "")
+
+
+def reset(pair_id: Any = None) -> None:
     from pathlib import Path
     try:
-        return str((json.loads(Path(_FLAG).read_text(encoding="utf-8")) or {}).get("reason", ""))
-    except Exception:
-        return ""
-
-
-def reset() -> None:
-    from pathlib import Path
-    try:
-        Path(_FLAG).unlink(missing_ok=True)
+        if pair_id is None:
+            Path(_FLAG).unlink(missing_ok=True)
+            return
+        d = _read_flag()
+        pairs = d.get("pairs") or {}
+        try:
+            pairs.pop(str(int(pair_id)), None)
+        except (TypeError, ValueError):
+            pass
+        d["pairs"] = pairs
+        d["blocked"] = bool(pairs) or bool(d.get("blocked"))
+        if not pairs:
+            d.pop("blocked", None)
+        _write_flag(d)
     except Exception:
         pass

@@ -367,10 +367,12 @@ def produce_long_documentary(
     # 🔴 توقيع أسلوب موحّد للفيلم الطويل (صاحب المشروع 15-12-2026)
     try:
         from visual_engine import set_style_anchor, default_style_anchor
+        from content_safety import set_allow_humans, channel_allows_humans
         set_style_anchor(default_style_anchor(
             str(channel.get("slug") or ""),
             str(story.get("topic") or story.get("assigned_topic") or ""),
             str(lang)))
+        set_allow_humans(channel_allows_humans(channel))
     except Exception as _sa_l:
         print(f"[أسلوب بصري] تعذّر ضبط التوقيع: {_sa_l}")
     clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
@@ -714,10 +716,13 @@ def execute_channel_pipeline(
     # 🔴 توقيع أسلوب موحّد لكل فيديو (صاحب المشروع 15-12-2026) — كل المشاهد من نفس الفيلم
     try:
         from visual_engine import set_style_anchor, default_style_anchor
+        from content_safety import set_allow_humans, channel_allows_humans
         set_style_anchor(default_style_anchor(
             str(channel.get("slug") or ""),
             str(story.get("topic") or story.get("assigned_topic") or ""),
             str(lang)))
+        # 🔴 (15-12-2026) «بين العوالم» دراما فيها شخصيات — مسموح ظهور ممثلين فيها.
+        set_allow_humans(channel_allows_humans(channel))
     except Exception as _sa_e:
         print(f"[أسلوب بصري] تعذّر ضبط التوقيع: {_sa_e}")
 

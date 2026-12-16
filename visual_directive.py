@@ -29,9 +29,13 @@ PAIR_VISUAL_SIGNATURE = {
                "معدن بيزهر بنور، رمل بيتكون كمعلم). لقطات ماكرو عالية الجودة بإضاءة المتحف."),
     },
     2: {
-        "en": ("a haunting situational shot of the impossible event itself — a doorway, a threshold, "
-               "a shifting room — with dramatic atmosphere, no hero close-up, no text"),
-        "ar": "المشهد للموقف الخارق نفسه (بوابة، عتبة، غرفة بتتغير) مش لبطل.",
+        # 🔴 (15-12-2026) صاحب المشروع: «بين العوالم» قناة **دراما فيها شخصيات
+        # وأصوات** — ظهور ممثلين فيها مسموح (ومطلوب)، بس ممنوع عري/جنس نهائياً.
+        "en": ("live-action dramatic series scene with actors and characters in a haunting "
+               "situational shot of the impossible event — a doorway, a threshold, a shifting room — "
+               "cinematic Egyptian drama lighting, fully clothed actors, no text"),
+        "ar": ("مشهد دراما حيّة بممثلين وشخصيات في موقف خارق (بوابة، عتبة، غرفة بتتغير)، "
+               "إضاءة درامية مصرية، الممثلين بملابس كاملة — ممنوع عري/جنس نهائياً."),
     },
     3: {
         "en": ("real historical site or artefact photographed cinematically — carved stone, excavation "
@@ -78,6 +82,9 @@ def visual_directive(channel: Dict[str, Any], lang: str = "ar") -> str:
     if p in NO_PEOPLE_PAIRS:
         head = ("🔴 القاعدة الحاسمة (صاحب المشروع): ممنوع أي إنسان في أي مشهد خالص — "
                 "لا وش، لا إيد، لا ظهر، لا ظل إنسان. الكادر فيه **شيء/أثر عتيق بس**.\n")
+    elif p == 2:
+        head = ("🟢 قناة «بين العوالم» دراما فيها شخصيات وأصوات — **ظهور ممثلين مسموح ومطلوب**، "
+                "بشرط ملابس كاملة. 🔴 ممنوع نهائياً: أي عري/جنس/ملابس داخلية/استحمام.\n")
     else:
         head = ("🔴 القاعدة الحاسمة (صاحب المشروع): مفيش «بطل» ولا ملامح شخص في الكادر. "
                 "كل مشهد يكون **موقف أو شيء مبهر** — ممنوع وش بطل قريب كمحتوى المشهد.\n")
@@ -103,6 +110,9 @@ def sanitize_visual_prompt(prompt: str, channel: Dict[str, Any]) -> str:
     if pair_of(channel) in NO_PEOPLE_PAIRS:
         # الزوج 1: تأكيد قاطع
         p = "NO people, NO faces, NO hands, NO human silhouette. Only the ancient artefact/object. " + p
+    elif pair_of(channel) == 2:
+        # دراما: ممثلين مسموحين بس بملابس كاملة — ومنع جنسي صريح دايمًا
+        p = "Fully clothed actors. Absolutely no nudity, no revealing clothing, no sexual content. " + p
     return p
 
 
