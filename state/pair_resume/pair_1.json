@@ -5477,22 +5477,22 @@
   "status": "blocked_quota",
   "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch1_mythic_lore_short/merged.mp4'",
   "stage": "short_ar",
-  "blocked_at": 1797460938.9448586,
+  "blocked_at": 1797462084.447762,
   "attempts": 6,
   "stages": {
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch1_mythic_lore_short/merged.mp4'",
-      "at": 1797460938.944718
+      "at": 1797462084.4477005
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797460938.944716
+      "done_at": 1797462084.4476993
     },
     "long_ar": {
       "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "done_at": 1797460938.9447174
+      "done_at": 1797462084.4477
     },
     "long_en": {
       "status": "blocked",
@@ -5523,5 +5523,5 @@
       }
     }
   },
-  "updated": 1797460938.9448912
+  "updated": 1797462084.4477878
 }
