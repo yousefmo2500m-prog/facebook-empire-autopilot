@@ -5477,22 +5477,22 @@
   "status": "blocked_quota",
   "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
   "stage": "short_ar",
-  "blocked_at": 1797385183.9674387,
+  "blocked_at": 1797385879.47757,
   "attempts": 4,
   "stages": {
     "short_ar": {
       "status": "blocked",
       "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-      "at": 1797385183.9673526
+      "at": 1797385879.4774892
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797385183.967351
+      "done_at": 1797385879.4774876
     },
     "long_ar": {
       "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "done_at": 1797385183.9673522
+      "done_at": 1797385879.4774883
     },
     "long_en": {
       "status": "blocked",
@@ -5523,5 +5523,5 @@
       }
     }
   },
-  "updated": 1797385183.9674776
+  "updated": 1797385879.4775982
 }

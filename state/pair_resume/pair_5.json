@@ -9,7 +9,7 @@
     "short_ar": {
       "status": "blocked",
       "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-      "at": 1797384931.3294113
+      "at": 1797385687.3927636
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797384931.3294353,
-  "blocked_at": 1797384931.3294132
+  "updated": 1797385687.3927836,
+  "blocked_at": 1797385687.392765
 }

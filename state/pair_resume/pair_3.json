@@ -2,14 +2,14 @@
   "version": 1,
   "pair_id": 3,
   "status": "blocked_quota",
-  "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch3_lost_epochs_short/merged.mp4'",
   "stage": "short_ar",
   "attempts": 2,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-      "at": 1797384462.7974265
+      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch3_lost_epochs_short/merged.mp4'",
+      "at": 1797384844.9496968
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797384462.7974532,
-  "blocked_at": 1797384462.797428
+  "updated": 1797384844.949724,
+  "blocked_at": 1797384844.9496982
 }
