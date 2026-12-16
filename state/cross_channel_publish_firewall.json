@@ -239,6 +239,24 @@
       "video_sha": "c70ad7483b986f6e7ee2",
       "norm_title": "اللي يفتكر إن الكنز بقى سحري؟ اكتشف المفتاح اللي غير كل حاجة في",
       "video_file": "fb_ch1_mythic_lore_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "2d3a98ab1ca9df1fee6e",
+      "norm_title": "ملف سري : إيه السر اللي مخفي ورا الخزنة الذهبية؟",
+      "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "video_sha": "7b86dc91b2380f464b12",
+      "norm_title": "secret file: what lies behind the golden safe mystery?",
+      "video_file": "fb_ch7_between_worlds_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "4047bbdf815d7217ae7b",
+      "norm_title": "ملف سري : اللغز اللي ماحدش قدر يحله لحد دلوقتي",
+      "video_file": "fb_ch2_between_worlds_documentary_16x9.mp4"
     }
   ]
 }
