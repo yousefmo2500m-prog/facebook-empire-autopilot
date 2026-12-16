@@ -1,14 +1,14 @@
 {
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #32 بعد كل المحاولات",
+  "reason": "فشل I2V للمشهد #9 بعد كل المحاولات",
   "stage": "short_ar",
-  "blocked_at": 1797379941.094048,
+  "blocked_at": 1797383571.7450037,
   "attempts": 4,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل I2V للمشهد #32 بعد كل المحاولات",
-      "at": 1797379941.0940468
+      "reason": "فشل I2V للمشهد #9 بعد كل المحاولات",
+      "at": 1797383571.745002
     },
     "short_en": {
       "status": "pending"
@@ -21,5 +21,5 @@
     }
   },
   "published": {},
-  "updated": 1797379941.094069
+  "updated": 1797383571.7450235
 }
