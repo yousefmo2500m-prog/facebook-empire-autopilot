@@ -5974,45 +5974,153 @@
       "created_at": "2026-12-16T02:13:24Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_313_7993",
-      "title": "أكبر لغز في التاريخ: ملف اللي قلب الموازين",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_311_8101",
+      "title": "لقينا ملف المفقود.. السر اللي الباحثين خافوا منه طلع حقيقي!",
       "core_entities": [
-        "اكبر",
-        "التاريخ",
+        "لقينا",
+        "المفقود",
+        "السر",
         "اللي",
-        "الموازين",
-        "جديد",
-        "الدليل",
-        "الاخير",
-        "الاكتشاف"
+        "الباحثين",
+        "خافوا",
+        "حقيقي",
+        "جديد"
       ],
-      "fingerprint": "44c48c0036e1cf4b",
-      "created_at": "2026-12-16T08:00:09Z"
+      "fingerprint": "31105641f9ec25a3",
+      "created_at": "2026-12-16T08:03:04Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_313_8309",
+      "title": "لقينا أخيراً ملف اللي جنن كل باحثين القصص والروايات!",
+      "core_entities": [
+        "لقينا",
+        "اخيرا",
+        "اللي",
+        "باحثين",
+        "القصص",
+        "والروايات",
+        "جديد",
+        "دفتر"
+      ],
+      "fingerprint": "ca4acb7fefa49529",
+      "created_at": "2026-12-16T08:05:53Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_315_8409",
+      "title": "أخيراً ظهر الملف السري اللي قلب كيان الباحثين!",
+      "core_entities": [
+        "اخيرا",
+        "الملف",
+        "السري",
+        "اللي",
+        "كيان",
+        "الباحثين",
+        "جديد",
+        "دفتر"
+      ],
+      "fingerprint": "124ef7fd37f9174f",
+      "created_at": "2026-12-16T08:07:22Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_317_8521",
+      "title": "فتحنا الملف أخيراً.. سر مفقود حير كل الباحثين!",
+      "core_entities": [
+        "فتحنا",
+        "الملف",
+        "اخيرا",
+        "مفقود",
+        "الباحثين",
+        "جديد",
+        "دفتر",
+        "راوي"
+      ],
+      "fingerprint": "bb00fea63149c34b",
+      "created_at": "2026-12-16T08:08:55Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_315_8080",
-      "title": "فتحنا الصندوق الممنوع.. الحقيقة اللي دمرت أكبر عملية سرقة!",
+      "topic_key": "ch7_aldalil_alakhir_inf_315_8974",
+      "title": "لحظة الفتح الصادمة: الخريطة السرية اللي غيّرت تاريخ الكنوز المفقودة",
       "core_entities": [
-        "فتحنا",
-        "الصندوق",
-        "الممنوع",
-        "الحقيقه",
+        "لحظه",
+        "الفتح",
+        "الصادمه",
+        "الخريطه",
+        "السريه",
         "اللي",
-        "دمرت",
-        "اكبر",
-        "عمليه"
+        "غيرت",
+        "تاريخ"
       ],
-      "fingerprint": "b52596e6e84b34e9",
-      "created_at": "2026-12-16T08:02:09Z"
+      "fingerprint": "3c45121efbc80765",
+      "created_at": "2026-12-16T08:16:30Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_317_9036",
+      "title": "فكيت شفرة الملف المفقود اللي FBI حاولوا يمسحوه من التاريخ!",
+      "core_entities": [
+        "فكيت",
+        "شفره",
+        "الملف",
+        "المفقود",
+        "اللي",
+        "حاولوا",
+        "يمسحوه",
+        "التاريخ"
+      ],
+      "fingerprint": "763f6a8b7b8a2877",
+      "created_at": "2026-12-16T08:17:40Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_319_9110",
+      "title": "فتحت ملف الممنوع، وشفت حاجة محدش كان متخيل وجودها!",
+      "core_entities": [
+        "فتحت",
+        "الممنوع،",
+        "وشفت",
+        "حاجه",
+        "محدش",
+        "متخيل",
+        "وجودها",
+        "جديد"
+      ],
+      "fingerprint": "bfcc70af78ec8eeb",
+      "created_at": "2026-12-16T08:18:47Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_321_9165",
+      "title": "أخيراً فتحنا ملف السري اللي الـ FBI خبوه سنين!",
+      "core_entities": [
+        "اخيرا",
+        "فتحنا",
+        "السري",
+        "اللي",
+        "خبوه",
+        "سنين",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "33d522d455556429",
+      "created_at": "2026-12-16T08:19:46Z"
     }
   ],
   "per_channel_counts": {
-    "ch6_daftar_rawi": 13,
-    "ch7_aldalil_alakhir": 38,
+    "ch6_daftar_rawi": 17,
+    "ch7_aldalil_alakhir": 40,
     "ch3_zakirat_alard": 38,
     "ch1_serdab_alasateer": 91,
     "ch2_bayn_alawalim": 35,
