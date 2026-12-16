@@ -9,7 +9,7 @@
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch4_classified_files_short/merged.mp4'",
-      "at": 1797459934.576685
+      "at": 1797460489.5191004
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797459934.576706,
-  "blocked_at": 1797459934.5766866
+  "updated": 1797460489.5191314,
+  "blocked_at": 1797460489.5191028
 }
