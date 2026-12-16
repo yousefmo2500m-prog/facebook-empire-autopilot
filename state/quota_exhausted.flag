@@ -1,5 +1,5 @@
 {
   "exhausted": true,
-  "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-  "since": 1797385361.758354
+  "reason": "فشل I2V للمشهد #42 بعد كل المحاولات",
+  "since": 1797386178.7402003
 }

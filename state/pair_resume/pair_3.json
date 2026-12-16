@@ -2,14 +2,14 @@
   "version": 1,
   "pair_id": 3,
   "status": "blocked_quota",
-  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch3_lost_epochs_short/merged.mp4'",
+  "reason": "فشل I2V للمشهد #42 بعد كل المحاولات",
   "stage": "short_ar",
   "attempts": 2,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch3_lost_epochs_short/merged.mp4'",
-      "at": 1797384844.9496968
+      "reason": "فشل I2V للمشهد #42 بعد كل المحاولات",
+      "at": 1797386492.7428806
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797384844.949724,
-  "blocked_at": 1797384844.9496982
+  "updated": 1797386492.7429056,
+  "blocked_at": 1797386492.742882
 }

@@ -2,14 +2,14 @@
   "version": 1,
   "pair_id": 5,
   "status": "blocked_quota",
-  "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
+  "reason": "فشل I2V للمشهد #42 بعد كل المحاولات",
   "stage": "short_ar",
   "attempts": 2,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace",
-      "at": 1797385687.3927636
+      "reason": "فشل I2V للمشهد #42 بعد كل المحاولات",
+      "at": 1797386841.7269366
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797385687.3927836,
-  "blocked_at": 1797385687.392765
+  "updated": 1797386841.7269583,
+  "blocked_at": 1797386841.726938
 }
