@@ -5475,24 +5475,24 @@
     "topic_key": "ch1_serdab_alasateer_inf_287_3950"
   },
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #11 بعد كل المحاولات",
+  "reason": "فشل I2V للمشهد #37 بعد كل المحاولات",
   "stage": "short_ar",
-  "blocked_at": 1797401848.8515098,
+  "blocked_at": 1797402021.125931,
   "attempts": 5,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل I2V للمشهد #11 بعد كل المحاولات",
-      "at": 1797401848.8514657
+      "reason": "فشل I2V للمشهد #37 بعد كل المحاولات",
+      "at": 1797402021.1258783
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797401848.8514647
+      "done_at": 1797402021.125877
     },
     "long_ar": {
       "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "done_at": 1797401848.8514655
+      "done_at": 1797402021.125878
     },
     "long_en": {
       "status": "blocked",
@@ -5523,5 +5523,5 @@
       }
     }
   },
-  "updated": 1797401848.8515303
+  "updated": 1797402021.1259637
 }

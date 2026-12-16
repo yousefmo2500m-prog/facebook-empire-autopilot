@@ -254,9 +254,15 @@
     },
     {
       "channel_id": "fb_ch2_between_worlds",
-      "video_sha": "42d550f36bf157ec8ea0",
-      "norm_title": "لما فتحت جيب معطفي لقيت ختم ملف اللي كنت نسيت إن عندي نسخة منه!",
+      "video_sha": "358a68475d207ec473c1",
+      "norm_title": "الملف السري يفضح سر غامض يخلّف الباحثين في صدمة!",
       "video_file": "fb_ch2_between_worlds_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "c9e504b3a31215f32fb1",
+      "norm_title": "الملف يخلّي اللغز المستحيل يبان للباحثين في لحظة صادمة!",
+      "video_file": "fb_ch2_between_worlds_documentary_16x9.mp4"
     }
   ]
 }
