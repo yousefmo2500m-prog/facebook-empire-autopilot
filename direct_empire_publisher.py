@@ -259,6 +259,20 @@ def publish_empire_content_direct(
         return results
 
     # =========================================================
+    # 🛑 بوابة أمان المحتوى (15-12-2026 — غير قابلة للتفاوض)
+    # لو أي مشهد في الزوج فيه وصف بصري ممنوع (عري/جنس/استحمام...) الزوج ما يتنشرش خالص.
+    # =========================================================
+    try:
+        from content_safety import is_blocked as _cs_blocked, reason as _cs_reason
+        if _cs_blocked():
+            print(f"🛑 [CONTENT-SAFETY] النشر ممنوع لهذه القناة: {_cs_reason()}")
+            results["platforms"]["content_safety"] = {"status": "blocked",
+                                                      "reason": _cs_reason()}
+            return results
+    except Exception:
+        pass
+
+    # =========================================================
     # النشر الحي المباشر (عند إلغاء التجميد) + حماية منع ازدواج الجدولة لنفس اليوم
     # =========================================================
     import re

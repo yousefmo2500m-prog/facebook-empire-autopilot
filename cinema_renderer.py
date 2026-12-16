@@ -545,15 +545,20 @@ def _build_interactive_cta_badge_png(
 
 
 
-def _safe_retime(src, dst, vf, dur) -> bool:
+def _safe_retime(src, dst, vf, dur, loop: bool = False) -> bool:
     """يعيد توقيت/تحجيم كليب. يرجّع False بدل ما يرمي استثناء يقفل الرندر كله.
 
     المشكلة اللي بيحلها: setpts على كليب ناقص/تالف كان بيرجّع ffmpeg exit 254
     ويرمي CalledProcessError → الجوب كله يفشل والفيديو يتضيع بعد ما اتعمل رندر كامل.
+
+    🔴 (صاحب المشروع 15-12-2026) **سرعة طبيعية 100%**: `loop=True` بيكرّر الكليب
+    بدل ما يبطّأه (slow-motion). الكود القديم كان بيستخدم setpts=1.08 و1.10 —
+    وده اللي كان بيطلّع المشاهد بطيئة.
     """
     try:
+        loop_args = ["-stream_loop", "-1"] if loop else []
         r = subprocess.run(
-            [FFMPEG_BIN, "-y", "-threads", "4", "-i", str(src),
+            [FFMPEG_BIN, "-y", "-threads", "4", *loop_args, "-i", str(src),
              "-vf", vf, "-t", f"{float(dur):.3f}",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an", str(dst)],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=600)
@@ -615,15 +620,15 @@ def render_v14_glassmorphic_master_reel(
             d2 = round(max(0.8, sc_dur - d1), 3)
             vsub1 = work_dir / f"v14_vsub1_{idx:02d}.mp4"
             vsub2 = work_dir / f"v14_vsub2_{idx:02d}.mp4"
-            vf1 = "setpts=1.08*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p"
-            vf2 = "setpts=1.08*PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,fps=30,format=yuv420p"
+            vf1 = "setpts=PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p"
+            vf2 = "setpts=PTS,scale=1320:2346:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:120:180,fps=30,format=yuv420p"
             for sp, vd, vff in ((vsub1, d1, vf1), (vsub2, d2, vf2)):
-                _ok = _safe_retime(raw_vp, sp, vff, vd)
+                _ok = _safe_retime(raw_vp, sp, vff, vd, loop=True)
                 if not _ok:
                     # لو حتى الفلتر البسيط فشل، استخدم نسخة بدون setpts
                     _ok = _safe_retime(raw_vp, sp,
                                        "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
-                                       "crop=1080:1920,fps=30,format=yuv420p", vd)
+                                       "crop=1080:1920,fps=30,format=yuv420p", vd, loop=True)
                 if not _ok:
                     raise RuntimeError(f"تعذّر تجهيز الكادر {raw_vp.name} (حتى بدون setpts) — الملف الخام تالف")
             vsub_list = work_dir / f"v14_vsub_list_{idx:02d}.txt"
@@ -633,18 +638,20 @@ def render_v14_glassmorphic_master_reel(
                 "-c", "copy", str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            pts_factor = sc_dur / raw_v_dur
+            # 🔴 سرعة طبيعية 100% (صاحب المشروع 15-12-2026): مفيش slow-motion خالص.
+            # لو المشهد أطول من الكليب الخام، بنكرّر الكليب بدل ما نبطّأه.
             vf = (
-                f"setpts={pts_factor:.4f}*PTS,"
+                "setpts=PTS,"
                 "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1080:1920,"
                 "fps=30,format=yuv420p"
             )
-            _ok = _safe_retime(raw_vp, base_clip, vf, sc_dur)
+            _need_loop = sc_dur > raw_v_dur + 0.05
+            _ok = _safe_retime(raw_vp, base_clip, vf, sc_dur, loop=_need_loop)
             if not _ok:
                 _ok = _safe_retime(raw_vp, base_clip,
                                    "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
-                                   "crop=1080:1920,fps=30,format=yuv420p", sc_dur)
+                                   "crop=1080:1920,fps=30,format=yuv420p", sc_dur, loop=_need_loop)
             if not _ok:
                 raise RuntimeError(f"تعذّر تجهيز الكادر {raw_vp.name} (حتى بدون setpts) — الملف الخام تالف")
 
@@ -1242,9 +1249,9 @@ def render_horizontal_documentary(
             sub1 = work_dir / f"v14_hsub1_{idx:02d}.mp4"
             sub2 = work_dir / f"v14_hsub2_{idx:02d}.mp4"
             sub3 = work_dir / f"v14_hsub3_{idx:02d}.mp4"
-            vf_s1 = "setpts=1.10*PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,format=yuv420p"
-            vf_s2 = "setpts=1.10*PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,fps=30,format=yuv420p"
-            vf_s3 = "setpts=1.10*PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,fps=30,format=yuv420p"
+            vf_s1 = "setpts=PTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,format=yuv420p"
+            vf_s2 = "setpts=PTS,scale=2440:1372:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:260:120,fps=30,format=yuv420p"
+            vf_s3 = "setpts=PTS,scale=2200:1238:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080:140:75,fps=30,format=yuv420p"
             _multi_ok = True
             for sp, vd, vff in ((sub1, d1, vf_s1), (sub2, d2, vf_s2), (sub3, d3, vf_s3)):
                 _rr = subprocess.run([
@@ -1274,9 +1281,9 @@ def render_horizontal_documentary(
                 "-c", "copy", str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            pts_factor = sc_dur / raw_v_dur
+            # 🔴 سرعة طبيعية 100% — مفيش slow-motion (صاحب المشروع 15-12-2026)
             vf = (
-                f"setpts={pts_factor:.4f}*PTS,"
+                "setpts=PTS,"
                 "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1920:1080,"
                 "fps=30,format=yuv420p"

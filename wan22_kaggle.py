@@ -465,8 +465,13 @@ def generate_wan22_clip(
     cfg: Dict[str, Any] = {
         "model_id": model_id,
         "prompt": prompt,
+        # 🛡️ منع صريح للعري/الجنس (15-12-2026) — مشهد من غير 任何 إنسان أصلاً
         "negative_prompt": ("worst quality, inconsistent motion, blurry, jittery, distorted, "
-                            "static image, text, watermark, logo, extra fingers, deformed limbs"),
+                            "static image, text, watermark, logo, extra fingers, deformed limbs, "
+                            "nudity, nude, naked, topless, bare skin, exposed skin, cleavage, "
+                            "underwear, lingerie, bikini, swimsuit, see-through, sheer, nsfw, porn, "
+                            "erotic, sexual, suggestive, provocative, revealing, shower, bathtub, "
+                            "no people, no person, no human, no face, no body"),
         "width": w, "height": h,
         "frames_fallbacks": frames_fallbacks,
         "steps": int(steps), "guidance_scale": float(guidance_scale),

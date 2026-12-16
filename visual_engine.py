@@ -32,10 +32,21 @@ _HF_ROTATION_IDX = (int(os.environ.get("EMPIRE_PAIR_ID", "1") or "1") - 1) * 14
 _EXHAUSTED_FLUX_TOKENS = set()
 
 # ── بوابة الجودة G6 (بصريات): قالب سينمائي إلزامي ──
-QUALITY_NEGATIVE = ("cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, "
-                    "extra fingers, deformed hands, distorted face, oversaturated neon, spaceship, "
-                    "alien, sci-fi hologram, text, watermark, logo, subtitles, numbers, dates, "
-                    "sepia, yellow tint, vintage grain, old photo, blurry, low quality")
+# 🛡️ قائمة النفي بقت **قوية** وفيها منع صريح للعري/الجنس/الاستحمام (15-12-2026).
+# كان مفيهاش أي كلمة أمان — ودي سبب ظهور لقطات غير لائقة في فيديو اتنشر.
+try:
+    from content_safety import SAFETY_NEGATIVE as QUALITY_NEGATIVE
+except Exception:  # pragma: no cover
+    QUALITY_NEGATIVE = ("nudity, nude, naked, topless, bare skin, exposed skin, cleavage, "
+                        "underwear, lingerie, bikini, swimsuit, see-through, sheer, transparent, "
+                        "nsfw, porn, pornographic, erotic, sexual, suggestive, provocative, revealing, "
+                        "cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, "
+                        "extra fingers, deformed hands, distorted face, oversaturated neon, spaceship, "
+                        "alien, sci-fi hologram, text, watermark, logo, subtitles, numbers, dates, "
+                        "sepia, yellow tint, vintage grain, old photo, blurry, low quality")
+# 🛡️ نفس قائمة النفي القوية بس بصيغة أقصر لمحركات الفيديو (I2V)
+_I2V_NEG = (QUALITY_NEGATIVE +
+            ", inconsistent motion, jittery, static image, floating particles, green smoke")
 CULTURAL_ANCHORS = ("modern luxury interior, polished marble, glass reflection, dramatic studio light, "
                     "clean architectural lines, crisp optical focus")
 
@@ -46,19 +57,21 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
     بيتحوّل للمشهد المادي نفسه. الزوج 1 (سرداب الأساطير) ممنوع فيه أي إنسان خالص.
     """
     orient = "Vertical 9:16 documentary photograph" if is_vertical else "Wide 16:9 documentary photograph"
-    low = prompt.lower()
-    human_words = ("man", "woman", "person", "architect", "detective", "investigator",
-                   "doctor", "boy", "girl", "father", "mother", "police", "protagonist",
-                   "hero", "his face", "her face", "human face", "facial features", "hands")
-    no_people = ("no people" in low or "no human" in low or "no protagonist" in low
-                 or "no faces" in low or "no human silhouette" in low)
-    has_person = any(w in low for w in human_words) and not no_people
-    human_clause = "Authentic lifelike human skin texture and natural expression, " if has_person else ""
-    if no_people:
-        human_clause = "Empty frame of people: absolutely no human, no face, no hands, no silhouette. "
+    # 🛡️ (15-12-2026) منع صريح: أي إشارة لبشر بتتشال من البرومبت خالص.
+    # القاعدة القديمة كانت بتتطبق كـ"تحذير" بس والبرومبت كان بيفضل فيه إنسان —
+    # فاتح باب لظهور وجوه و أجساد. بقيت قاسية: تشيل uman وتشيل الجلد البشري.
+    try:
+        from content_safety import sanitize_visual_prompt, EMPTY_HUMAN_CLAUSE
+        safe = sanitize_visual_prompt(prompt, is_vertical=is_vertical)
+        base_prompt = safe["prompt"]
+    except Exception:
+        base_prompt = prompt
+        EMPTY_HUMAN_CLAUSE = ("Empty frame of people: absolutely no human, no face, no hands, "
+                              "no silhouette, no person, no figure, no body, no portrait.")
     return (
-        f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {prompt}. "
-        f"{human_clause}true-to-life natural colors, sharp optical focus, real-world textures, "
+        f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {base_prompt}. "
+        f"{EMPTY_HUMAN_CLAUSE}"
+        "true-to-life natural colors, sharp optical focus, real-world textures, "
         "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
@@ -290,8 +303,8 @@ def generate_flux_image(
         import urllib.parse
         short_clean_p = (
             f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting, "
-            f"lifelike skin texture, realistic physics: {enriched_prompt[:300]}. "
-            f"No text, no watermark, no logo."
+            f"realistic physics: {enriched_prompt[:300]}. "
+            f"No text, no watermark, no logo, no people, no person, no human, no face, no body."
         )
         q_enc = urllib.parse.quote(short_clean_p)
         neg_enc = urllib.parse.quote(QUALITY_NEGATIVE)
@@ -606,7 +619,7 @@ def animate_image_to_hd_video(
             c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
             job_ltx = c_ltx.submit(
                 prompt=clean_motion,
-                negative_prompt="worst quality, inconsistent motion, blurry, jittery, distorted, static image, text, watermark, logo",
+                negative_prompt=_I2V_NEG,
                 input_image_filepath=handle_file(str(prep_img)),
                 input_video_filepath=None,
                 height_ui=i2v_h,
@@ -658,7 +671,7 @@ def animate_image_to_hd_video(
             sp_name = wan_cluster[(call_idx + attempt) % len(wan_cluster)]
             dur_w = 3.5 if attempt < 20 else 3.0
             steps_w = 4
-            neg_w = "low quality, static, blurry, distorted, watermark, text, floating particles, green smoke, cartoon, anime"
+            neg_w = _I2V_NEG
             try:
                 c_wan = Client(sp_name, token=tok, verbose=False)
                 if sp_name in ("linoyts/wan2-2-i2v-rCM", "zerogpu-aoti/wan2-2-fp8da-aoti-faster"):
@@ -748,7 +761,7 @@ def animate_image_to_hd_video(
                 c_ltx = Client("Lightricks/ltx-video-distilled", token=tok, verbose=False)
                 job_ltx = c_ltx.submit(
                     prompt=clean_motion,
-                    negative_prompt="worst quality, inconsistent motion, blurry, jittery, distorted, static image, text, watermark, logo, floating particles, green smoke",
+                    negative_prompt=_I2V_NEG,
                     input_image_filepath=handle_file(str(prep_img)),
                     input_video_filepath=None,
                     height_ui=i2v_h,
@@ -976,6 +989,18 @@ def generate_flux_motion_clip(
     """
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    # 🛑 بوابة أمان المحتوى (15-12-2026): أي كلام عن عري/جنس/استحمام في الوصف البصري
+    # = مشهد مرفوض والزوج كله يتمنع من النشر. مفيش 任何 استثناء.
+    try:
+        from content_safety import check_forbidden, note_violation
+        _bad = check_forbidden(prompt)
+        if _bad:
+            note_violation(
+                f"المشهد #{call_idx+1} الوصف البصري فيه كلام ممنوع: {_bad} — "
+                "تحويل لمشهد مادي خالص ومنع نشر الزوج.")
+    except Exception:
+        pass
 
     # 🛡️ خروج سريع: لو الحصة خلصت، مفيش داعي نحاول مشهد ورا مشهد بتايم-آوت طويل
     # (ده اللي كان بياخد 3+ ساعات في تشغيل 14-12-2026).
