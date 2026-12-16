@@ -87,6 +87,94 @@ def _as_dict(v) -> dict:
     return {}
 
 
+def _gate_packaging_language(
+    channel: Dict[str, Any],
+    story: Any,
+    title: str,
+    description: str,
+    pinned: str,
+    cover_text: str = "",
+) -> Dict[str, Any]:
+    """🛡️ بوابة لغة النصوص العامة (صاحب المشروع 15-12-2026).
+
+    اللي كان بيحصل: فيديو إنجليزي بيطلع آخره بالعربي، وعنوان/تعليق مثبت بلغتين
+    مختلفتين في القناة الواحدة. هنا بنفحص العنوان والوصف والتعليق المثبت ونص الغلاف،
+    ونصلّح من بديل متاح، ولو مفيش بديل نمنع النشر برسالة دقيقة.
+    """
+    import language_gate as lg
+    st = _as_dict(story)
+    pkg = _as_dict(st.get("packaging_bundle"))
+    lang = str(channel.get("lang") or "").strip().lower() or "ar"
+    ch_name = str(channel.get("name") or "")
+    alts = {
+        "title": [st.get("hook_title"), pkg.get("winner_title"), ch_name],
+        "description": [st.get("hook_title"), st.get("description"), ch_name],
+        "pinned_comment": [st.get("pinned_comment")],
+        "cover_text": [pkg.get("winner_thumb_3words"), st.get("hook_title"), ch_name],
+    }
+    res = lg.assert_or_fix(lang, title, description, pinned, cover_text, alts)
+    vals = res.get("values") or {}
+    # التعليق المثبت العام «اكتب رأيك» = مفيش تفاعل → نستبدله بسؤال باختيارات
+    pinned_final = str(vals.get("pinned_comment") or "").strip()
+    if not pinned_final or lg.is_generic_comment(pinned_final):
+        pinned_final = lg.choice_comment(lang, str(vals.get("title") or title or ""))
+        res.setdefault("violations", []).append(
+            {"field": "pinned_comment", "lang": lang, "action": "choice_question"})
+    vals["pinned_comment"] = pinned_final
+    for v in res.get("violations", []):
+        print(f"   [🛡️ بوابة اللغة] {v.get('field')}: {v.get('action') or v.get('found')} "
+              f"(القناة {lang}) {str(v.get('to') or v.get('sample') or '')[:70]}")
+    res["values"] = vals
+    return res
+
+
+def _ensure_cover_file(
+    cover_candidates: List[Any],
+    out_mp4: Path,
+    lang: str = "ar",
+) -> Optional[Path]:
+    """🛡️ بوابة الغلاف (صاحب المشروع 15-12-2026): لازم يتأكد إن الصورة اتولّدت فعلاً.
+
+    الكود القديم كان بيبص على اسم ملف واحد؛ لو الملف اتسمّى مختلف أو التوليد فشل،
+    الصورة كانت بتتحط أوتوماتيك من أول فريم (وحشة) أو مبتتحطش خالص.
+    هنا: نجرب كل المرشحين، ونقبل صورة سليمة (>15KB وأبعاد منطقية)، ولو مفيش
+    نبني غلاف من فريم ثابت محدد (مش عشوائي).
+    """
+    from PIL import Image
+    for cand in cover_candidates:
+        if not cand:
+            continue
+        try:
+            cp = Path(cand)
+        except Exception:
+            continue
+        if not cp.exists() or cp.stat().st_size < 15000:
+            continue
+        try:
+            with Image.open(cp) as im:
+                if min(im.size) < 200:
+                    continue
+            return cp
+        except Exception:
+            continue
+    # احتياطي محسوب: فريم عند 30% من زمن الفيديو (لحظة ذروة بصرية) بدل أول فريم
+    try:
+        import subprocess as _sp
+        from cinema_renderer import get_audio_duration, FFMPEG_BIN
+        dur = get_audio_duration(out_mp4)
+        ss = max(0.4, dur * 0.30)
+        fb = out_mp4.with_name(f"cover_fallback_{out_mp4.stem}.jpg")
+        _sp.run([FFMPEG_BIN, "-y", "-ss", f"{ss:.2f}", "-i", str(out_mp4),
+                 "-frames:v", "1", "-q:v", "2", str(fb)],
+                check=True, stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=120)
+        if fb.exists() and fb.stat().st_size > 15000:
+            print(f"   [🛡️ بوابة الغلاف] لا يوجد غلاف مولّد — استُخدم فريم عند {ss:.1f}ث")
+            return fb
+    except Exception as _ce:
+        print(f"   [🛡️ بوابة الغلاف] تعذّر الغلاف الاحتياطي: {_ce}")
+    return None
+
+
 def _normalize_story_scenes(story: Any) -> List[Dict[str, Any]]:
     """تطبيع مشاهد القصة: الـ LLM أحياناً بيرجّع المشهد كنص مش dict.
     نطبّع في مكان واحد بدل ما كل خط إنتاج يقع بـ 'str' object has no attribute 'get'."""
@@ -458,6 +546,8 @@ def produce_long_documentary(
         work_dir=temp_dir,
         channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
         hook_3words=hook_3w,
+        lang=lang,
+        channel_title=ch_name,
     )
     print(f"[✓] Master Long-Form Video (16:9) Rendered: {out_mp4}")
 
@@ -465,13 +555,13 @@ def produce_long_documentary(
     pub_res = None
     if publish:
         verify_final_before_publish(out_mp4, scenes, audio_p, lang, is_long=True)
-        best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg")
-        _c0 = cands[0] if cands else {}
+        _c0 = _as_dict(cands[0]) if cands else {}
         _tp = _c0.get("thumbnail_path") or _c0.get("thumbnail_16x9_path") or ""
-        if _tp and Path(_tp).exists():
-            best_doc_thumb = Path(_tp)
-        elif not best_doc_thumb.exists():
-            best_doc_thumb = out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")
+        best_doc_thumb = _ensure_cover_file(
+            [_tp,
+             out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg"),
+             out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")],
+            out_mp4, lang)
 
         full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
         t_cursor = 0.0
@@ -508,17 +598,28 @@ def produce_long_documentary(
                         f"#وثائقيات #{ch_name.replace(' ', '_')} #أسرار_التاريخ #غموض")
                 tags = [ch_name, "وثائقي", "قصص غموض", "تحقيقات", "أسرار التاريخ", "حلقة كاملة"]
 
-        pub_res = publish_empire_content_direct(
-            channel_info=channel,
-            video_path=out_mp4,
-            title=doc_title,
-            description=desc,
-            tags=tags,
-            is_long_video=True,
-            thumbnail_path=best_doc_thumb if best_doc_thumb and best_doc_thumb.exists() else None,
-            first_comment=pinned,
-            youtube_seo_description=desc,
-        )
+        # 🛡️ بوابة لغة النصوص العامة (15-12-2026) — قبل النشر المباشر
+        _lg = _gate_packaging_language(channel, story, doc_title, desc, pinned,
+                                       str(pkg_bundle.get("winner_thumb_3words") or ""))
+        doc_title = str(_lg.get("values", {}).get("title") or doc_title)
+        desc = str(_lg.get("values", {}).get("description") or desc)
+        pinned = str(_lg.get("values", {}).get("pinned_comment") or pinned)
+        if _lg.get("blocking"):
+            pub_res = {"status": "blocked", "reason": "language_gate",
+                       "violations": _lg.get("violations")}
+            print(f"[🛡️ بوابة اللغة] ⛔ تم منع نشر الوثائقي — مفيش نص مطابق لغة القناة {lang}")
+        else:
+            pub_res = publish_empire_content_direct(
+                channel_info=channel,
+                video_path=out_mp4,
+                title=doc_title,
+                description=desc,
+                tags=tags,
+                is_long_video=True,
+                thumbnail_path=best_doc_thumb,
+                first_comment=pinned,
+                youtube_seo_description=desc,
+            )
 
     return {
         "status": "success",
@@ -728,6 +829,8 @@ def execute_channel_pipeline(
             work_dir=temp_dir,
             channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
             hook_3words=str(_pkg_shared.get("winner_thumb_3words") or story.get("hook_title", "")[:22]).strip(),
+            lang=lang,
+            channel_title=ch_name,
         )
         print(f"[✓] Master Reel (9:16) Rendered (Twin Shared Scenes): {out_mp4}")
     else:
@@ -826,6 +929,8 @@ def execute_channel_pipeline(
             work_dir=temp_dir,
             channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
             hook_3words=hook_3w_pre,
+            lang=lang,
+            channel_title=ch_name,
         )
         print(f"[✓] Master Reel (9:16) Rendered: {out_mp4}")
 
@@ -860,8 +965,8 @@ def execute_channel_pipeline(
         except Exception as _hy:
             print(f"[!] content_hygiene short notice: {_hy}")
 
-        best_thumb_path = out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg")
         ab_candidates = []
+        pkg_bundle = {}
         try:
             from packaging_council import render_ab_thumbnail_candidates, register_ab_experiment
             pkg_bundle = _as_dict(story.get("packaging_bundle"))
@@ -873,26 +978,39 @@ def execute_channel_pipeline(
             if not isinstance(pkg_bundle, dict):
                 pkg_bundle = {}
             ab_candidates = render_ab_thumbnail_candidates(out_mp4, pkg_bundle, temp_dir, channel_badge=ch_name)
-            if ab_candidates and Path(ab_candidates[0].get("thumbnail_9x16_path", "")).exists():
-                best_thumb_path = Path(ab_candidates[0]["thumbnail_9x16_path"])
-            elif ab_candidates and Path(ab_candidates[0].get("thumbnail_path") or "").exists():
-                best_thumb_path = Path(ab_candidates[0]["thumbnail_path"])
             if pkg_bundle.get("winner_title"):
                 clean_title = pkg_bundle["winner_title"]
         except Exception as e:
             print(f"[!] A/B/C Thumbnail Lab warning: {e}")
 
-        pub_result = publish_empire_content_direct(
-            channel_info=channel,
-            video_path=out_mp4,
-            title=clean_title,
-            description=caption,
-            tags=tags,
-            is_long_video=False,
-            thumbnail_path=best_thumb_path if best_thumb_path and best_thumb_path.exists() else None,
-            first_comment=pinned,
-            youtube_seo_description=yt_seo_desc,
-        )
+        # 🛡️ بوابة الغلاف + بوابة اللغة (15-12-2026) قبل النشر المباشر
+        _ab0 = _as_dict(ab_candidates[0]) if ab_candidates else {}
+        best_thumb_path = _ensure_cover_file(
+            [_ab0.get("thumbnail_9x16_path"), _ab0.get("thumbnail_path"),
+             out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg"),
+             out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png")],
+            out_mp4, lang)
+        _lg = _gate_packaging_language(channel, story, clean_title, caption, pinned,
+                                       str(pkg_bundle.get("winner_thumb_3words") or ""))
+        clean_title = str(_lg.get("values", {}).get("title") or clean_title)
+        caption = str(_lg.get("values", {}).get("description") or caption)
+        pinned = str(_lg.get("values", {}).get("pinned_comment") or pinned)
+        if _lg.get("blocking"):
+            pub_result = {"status": "blocked", "reason": "language_gate",
+                          "violations": _lg.get("violations")}
+            print(f"[🛡️ بوابة اللغة] ⛔ تم منع نشر الشورت — مفيش نص مطابق لغة القناة {lang}")
+        else:
+            pub_result = publish_empire_content_direct(
+                channel_info=channel,
+                video_path=out_mp4,
+                title=clean_title,
+                description=caption,
+                tags=tags,
+                is_long_video=False,
+                thumbnail_path=best_thumb_path,
+                first_comment=pinned,
+                youtube_seo_description=yt_seo_desc,
+            )
         try:
             pub_marker_p.write_text(json.dumps(pub_result or {"status": "scheduled"}, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception:

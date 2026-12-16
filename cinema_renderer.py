@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dynamic_subtitles_engine import extract_word_timestamps, format_ass_rtl_karaoke
+from language_gate import has_arabic, choice_comment, choice_question
 
 
 def _has_arabic(text: str) -> bool:
@@ -252,7 +253,9 @@ def build_ass_subtitles(
     total_dur: float,
     out_ass: Path,
     audio_path: Optional[Path] = None,
-    is_vertical: bool = True
+    is_vertical: bool = True,
+    lang: str = "",
+    channel_title: str = "",
 ) -> Path:
     """
     توليد ملف ترجمة حركي احترافي (.ass) بخط Cairo Black (wght=900) وترتيب RTL صحيح 100%:
@@ -275,6 +278,14 @@ def build_ass_subtitles(
     _badge_src = re.sub(r"[^\w\s\u0600-\u06FF\-]", " ", str(hook_badge)).strip()
     _badge_words = [w for w in _badge_src.split() if not re.search(r"[0-9\u0660-\u0669]", w)]
     clean_hook = " ".join(_badge_words[:2]).strip() or "بين العوالم"
+    # 🛡️ بوابة اللغة: لو القناة إنجليزية والشارة فيها عربي (أو العكس) نغيّرها
+    if lang:
+        _want_ar = str(lang).lower().startswith("ar")
+        if _want_ar and not has_arabic(clean_hook) and channel_title and has_arabic(channel_title):
+            clean_hook = str(channel_title).strip().split("\n")[0][:40]
+        elif not _want_ar and has_arabic(clean_hook):
+            _en_alt = str(channel_title or "").strip()
+            clean_hook = _en_alt.split("\n")[0][:40] if _en_alt and not has_arabic(_en_alt) else "MYSTERY"
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -302,7 +313,13 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
     # 1) Mid-Video Like & Subscribe Micro-Prompt (at 42% runtime for 3.2s)
     # 2) Pre-Climax 84% Subscribe & Bell Prompt (right before final reveal for 3.8s)
     # 3) Final 3.6s Interactive End-Screen Card (Like + Subscribe + Comment 'Part 2' + Watch Next)
-    is_ar_hook = _has_arabic(clean_hook)
+    # 🔴 (15-12-2026) لغة الـCTA لازم تجي من القناة نفسها، مش من فحص النص:
+    # الكود القديم كان بيمسح hook_badge + أول مشهدين، فلو الشارة فيها عربي
+    # كان بيطلّع آخر الفيديو **بالعربي** حتى لو الصوت والقناة إنجليزي.
+    if lang:
+        is_ar_hook = (str(lang).lower().startswith("ar"))
+    else:
+        is_ar_hook = _has_arabic(clean_hook)
     if total_dur >= 18.0:
         t_mid_s = total_dur * 0.42
         t_mid_e = min(total_dur - 6.0, t_mid_s + 3.2)
@@ -310,14 +327,16 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
         t_pre_e = min(total_dur - 3.6, t_pre_s + 3.6)
         t_end_s = max(0.0, total_dur - 3.6)
         t_end_e = total_dur
+        _ar = "ar" if is_ar_hook else "en"
+        _q = choice_question(_ar)
         if is_ar_hook:
             lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 اعمل لايك عشان القصة توصل لغيرك • اشترك بالقناة 🔔")
             lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 اشترك الآن وفعل الجرس 🔔 (قصة جديدة يومياً الساعة 8 مساءً)")
-            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 شاشة النهاية: لايك 👍 • اشترك بالقناة 🔔\\N💬 لو كنت مكانه هتعمل إيه؟ اكتب رأيك وشاهد القصة التالية!")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 شاشة النهاية: لايك 👍 • اشترك بالقناة 🔔\\N💬 {_q}")
         else:
             lines.append(f"Dialogue: 3,{_fmt_ts(t_mid_s)},{_fmt_ts(t_mid_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}👍 LIKE TO SHARE THIS MYSTERY • SUBSCRIBE 🔔")
             lines.append(f"Dialogue: 3,{_fmt_ts(t_pre_s)},{_fmt_ts(t_pre_e)},CtaPill,,0,0,0,,{{\\fad(250,250)}}🔴 SUBSCRIBE & TURN ON NOTIFICATIONS 🔔 (NEW EPISODE DAILY)")
-            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 END SCREEN: LIKE 👍 • SUBSCRIBE 🔔\\N💬 WHAT WOULD YOU DO? DROP YOUR THEORY & WATCH NEXT!")
+            lines.append(f"Dialogue: 4,{_fmt_ts(t_end_s)},{_fmt_ts(t_end_e)},EndScreenCard,,0,0,0,,{{\\fad(300,200)}}🎬 END SCREEN: LIKE 👍 • SUBSCRIBE 🔔\\N💬 {_q}")
 
     # Constitutional V12 rule: Do NOT write speaker/character names in subtitles (متكتبش في الترجمة اسم الشخص اللي بيتكلم)
 
@@ -507,16 +526,16 @@ def _build_interactive_cta_badge_png(
         if cta_mode == "like_subscribe":
             txt_raw = "لو القصة شدتك.. اضغط لايك واشترك في القناة الآن!"
         elif cta_mode == "comment_debate":
-            txt_raw = "تفتكر مين الفاعل؟ اكتب توقعك في التعليقات دلوقتي!"
+            txt_raw = "تهرب 🏃 ولا تواجه 👀؟ اكتب (هروب) أو (مواجهة)"
         else:
-            txt_raw = "لايك للفيديو + اشترك في القناة واكتب رأيك في التعليقات!"
+            txt_raw = "لايك + اشتراك 🔔 واكتب جوابك: (هروب) أو (مواجهة) 👇"
     else:
         if cta_mode == "like_subscribe":
             txt_raw = "ENJOYING THIS MYSTERY? HIT LIKE & SUBSCRIBE NOW!"
         elif cta_mode == "comment_debate":
-            txt_raw = "WHO DO YOU THINK DID IT? DROP YOUR THEORY BELOW!"
+            txt_raw = "RUN 🏃 or FIGHT 👀? DROP 'RUN' OR 'FIGHT' BELOW!"
         else:
-            txt_raw = "HIT LIKE + SUBSCRIBE & SHARE YOUR THOUGHTS IN COMMENTS!"
+            txt_raw = "LIKE + SUBSCRIBE 🔔 AND DROP YOUR PICK: 'RUN' OR 'FIGHT' 👇"
 
     f_cta = get_font(34 if is_vertical else 30)
     shaped = shape_ar(txt_raw) if is_ar else txt_raw
@@ -579,7 +598,9 @@ def render_v14_glassmorphic_master_reel(
     out_mp4: Path,
     work_dir: Path,
     channel_slug: str = "ch7_aldalil_alakhir",
-    hook_3words: str = ""
+    hook_3words: str = "",
+    lang: str = "",
+    channel_title: str = "",
 ) -> bool:
     """
     محرك الرندرة السينمائي المعتمد V18.5 (Glassmorphic RTL/LTR Cairo-Black Word-by-Word Karaoke + Poster Cover + End Screen + Scene-Locked Literal SFX):
@@ -605,7 +626,11 @@ def render_v14_glassmorphic_master_reel(
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
     total_dur = get_audio_duration(Path(audio_path))
     timings = _resolve_scene_timings(scenes, total_dur)
-    is_ar_video = _has_arabic(hook_badge + " " + " ".join(str(sc.get("dialogue", "")) for sc in scenes[:2]))
+    # 🔴 لغة الفيديو من القناة (15-12-2026) — مفيش تخمين من النص
+    if lang:
+        is_ar_video = str(lang).lower().startswith("ar")
+    else:
+        is_ar_video = _has_arabic(hook_badge + " " + " ".join(str(sc.get("dialogue", "")) for sc in scenes[:2]))
 
     subbed_clips = []
     num_scenes = len(scenes)
@@ -921,7 +946,9 @@ def render_vertical_reel(
     out_mp4: Path,
     work_dir: Path,
     channel_slug: str = "ch7_aldalil_alakhir",
-    hook_3words: str = ""
+    hook_3words: str = "",
+    lang: str = "",
+    channel_title: str = "",
 ) -> bool:
     try:
         return render_v14_glassmorphic_master_reel(
@@ -932,7 +959,9 @@ def render_vertical_reel(
             out_mp4=out_mp4,
             work_dir=work_dir,
             channel_slug=channel_slug,
-            hook_3words=hook_3words
+            hook_3words=hook_3words,
+            lang=lang,
+            channel_title=channel_title,
         )
     except Exception as _v14_err:
         print(f"[!] V14 glassmorphic renderer fallback notice: {_v14_err}")
@@ -1003,7 +1032,8 @@ def render_vertical_reel(
             print("[!] No visual segments available and procedural fallback is forbidden.")
 
     ass_p = work_dir / "subs.ass"
-    build_ass_subtitles(scenes, hook_badge, total_dur, ass_p, audio_path=audio_path, is_vertical=True)
+    build_ass_subtitles(scenes, hook_badge, total_dur, ass_p, audio_path=audio_path,
+                        is_vertical=True, lang=lang, channel_title=channel_title)
 
     mixed_a = work_dir / "cinema_mixed_audio.mp3"
     build_cinema_audio_mix(audio_path, total_dur, scenes, mixed_a)
@@ -1206,7 +1236,9 @@ def render_horizontal_documentary(
     out_mp4: Path,
     work_dir: Path,
     channel_slug: str = "ch7_aldalil_alakhir",
-    hook_3words: str = ""
+    hook_3words: str = "",
+    lang: str = "",
+    channel_title: str = "",
 ) -> bool:
     """
     محرك رندرة الأفلام الوثائقية والدرامية الطويلة (16:9 Widescreen 1920x1080 — 5.5 إلى 6.5+ دقائق):
@@ -1417,7 +1449,11 @@ def render_horizontal_documentary(
                 print(f"[!] Standalone horizontal cover notice: {cov_e}")
 
         # V28.0: شارة التفاعل البصرية في الأفلام الطويلة (المشهد 5 بعد الهوك الذهبي، المشهد 19 في منتصف الفيلم، والمشهد 36 في الخاتمة)
-        is_ar_h = _has_arabic(hook_badge + " " + dialogue)
+        # 🔴 لغة شارة التفاعل من القناة نفسها (15-12-2026)
+        if lang:
+            is_ar_h = str(lang).lower().startswith("ar")
+        else:
+            is_ar_h = _has_arabic(hook_badge + " " + dialogue)
         cta_h_mode = str(sc.get("cta_overlay") or ("like_subscribe" if idx == 4 else ("comment_debate" if idx == 18 else ("comment_subscribe" if idx == num_scenes - 1 else "")))).strip()
         if cta_h_mode:
             cta_h_png = ov_dir / f"cta_h_{idx:02d}.png"

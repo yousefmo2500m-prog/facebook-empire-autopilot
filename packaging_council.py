@@ -262,7 +262,7 @@ def run_pre_production_packaging_council(
   "hook_0_to_5s_sentence": "الجملة الافتتاحية النارية بالعامية المصرية التي تنطق بما في الصورة المصغرة والعنوان من أول ثانية",
   "payoff_5_to_18s_summary": "تفاصيل الحدث المثير الموعود في العنوان والصورة المصغرة",
   "rehook_18_to_30s_twist": "نقطة التحول الصادمة التي تمنع المشاهد من الخروج",
-  "first_scene_visual_prompt_en": "Bright high-contrast 35mm mid-shot matching the exact winning thumbnail composition of the realistic protagonist discovering the glowing key evidence from the story",
+  "first_scene_visual_prompt_en": "Bright high-contrast 35mm mid-shot matching the exact winning thumbnail composition of the glowing key evidence and artefacts from the story (object/place only, no people)",
   "variants": [
     {{
       "id": "A",
@@ -301,7 +301,7 @@ def run_pre_production_packaging_council(
 Raw Topic Seed: "{topic_seed}"
 
 Create 3 distinct Title + Bright Viral Thumbnail Variants (Variant A, Variant B, Variant C).
-Every `thumb_visual_prompt` MUST describe a BRIGHT, HIGH-CONTRAST photorealistic mid-shot YouTube thumbnail with central framing where both (1) a realistic human protagonist/investigator from the chest up and (2) the concrete glowing mystery object/evidence from "{topic_seed}" are positioned close together in the center of the frame. NEVER write "..." in any field.
+Every `thumb_visual_prompt` MUST describe a BRIGHT, HIGH-CONTRAST photorealistic mid-shot YouTube thumbnail with central framing where the concrete glowing mystery object/evidence and setting of "{topic_seed}" fill the center of the frame. ABSOLUTELY NO people, no faces, no hands, no human silhouette, no nudity. NEVER write "..." in any field.
 
 Return valid JSON with: winning_variant, council_consensus_score, first_30s_payoff_mandate, hook_0_to_5s_sentence, payoff_5_to_18s_summary, rehook_18_to_30s_twist, first_scene_visual_prompt_en, and variants [A, B, C]."""
 
@@ -314,18 +314,18 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
             "council_consensus_score": 92,
             "winner_title": clean_seed[:75],
             "winner_thumb_3words": fallback_3w,
-            "winner_thumb_prompt": f"Photorealistic viral YouTube thumbnail mid-shot, central framing: a realistic investigator looking shocked right next to the glowing physical mystery evidence of {clean_seed}, bright golden and cyan rim lighting, 8k Sony A7R V",
+            "winner_thumb_prompt": f"Photorealistic viral YouTube thumbnail mid-shot, central framing: the glowing physical mystery evidence and artefacts of {clean_seed} in the center of the frame, bright golden and cyan rim lighting, 8k Sony A7R V, no people, no faces, no hands, no human silhouette",
             "first_30s_payoff_mandate": f"0-5s: Visual and verbal hook directly showing {clean_seed}",
             "hook_0_to_5s_sentence": clean_seed,
             "payoff_5_to_18s_summary": clean_seed,
             "rehook_18_to_30s_twist": clean_seed,
-            "first_scene_visual_prompt_en": f"Bright high-contrast 35mm cinematic mid-shot of the protagonist discovering the key evidence of {clean_seed}",
+            "first_scene_visual_prompt_en": f"Bright high-contrast 35mm cinematic mid-shot of the glowing key evidence and artefacts of {clean_seed}, no people, no faces, no hands",
             "variants": [
                 {
                     "id": "A",
                     "final_title": clean_seed[:75],
                     "thumb_text_3words": fallback_3w,
-                    "thumb_visual_prompt": f"Photorealistic viral YouTube thumbnail mid-shot, central framing: a realistic investigator looking shocked right next to the glowing physical mystery evidence of {clean_seed}, bright golden and cyan rim lighting, 8k Sony A7R V",
+                    "thumb_visual_prompt": f"Photorealistic viral YouTube thumbnail mid-shot, central framing: the glowing physical mystery evidence and artefacts of {clean_seed} in the center of the frame, bright golden and cyan rim lighting, 8k Sony A7R V, no people, no faces, no hands, no human silhouette",
                     "scores": {"total": 92},
                 }
             ],
@@ -372,15 +372,16 @@ Return valid JSON with: winning_variant, council_consensus_score, first_30s_payo
         ):
             vp_fix = _call_council_llm(
                 f"Write a vivid 35-word English visual prompt for FLUX.1-schnell describing a bright viral YouTube documentary thumbnail (Variant {v.get('id', 'A')}) for this exact story: «{topic_seed}» (Title: «{v['final_title']}»). "
-                f"Must feature a realistic human protagonist from the chest up with an intense shocked expression right next to the specific physical objects and setting of THIS story in the center of the frame. "
+                f"Must feature ONLY the specific physical objects, artefacts and setting of THIS story in the center of the frame. "
+                f"ABSOLUTELY NO people, no faces, no hands, no human silhouette, no nudity. "
                 f"Output JSON only: {{\"en_prompt\": \"...\"}}",
                 preferred_model="qwen/qwen3.8-27b",
             )
             v["thumb_visual_prompt"] = str((vp_fix or {}).get("en_prompt") or "").strip() or (
-                f"Photorealistic viral YouTube documentary thumbnail mid-shot, central framing: "
-                f"a realistic Egyptian protagonist from the chest up with an intense shocked expression right next to "
-                f"the glowing central physical evidence of {topic_seed[:60]} in the center of the frame, "
-                f"bright golden key light and cyan rim light, 8k Sony A7R V"
+                f"Photorealistic viral YouTube documentary thumbnail, central framing: "
+                f"the glowing central physical evidence and objects of {topic_seed[:60]} in the center of the frame, "
+                f"bright golden key light and cyan rim light, 8k Sony A7R V, "
+                f"no people, no faces, no hands, no human silhouette"
             )
 
     editorial_verdict = _run_independent_editorial_judges(res.get("variants", []), topic_seed, lang=lang)
@@ -446,7 +447,7 @@ def _run_independent_editorial_judges(
 {candidates_block}
 
 قيّم كل مرشح من 0 إلى 100 بناءً على:
-1. هل الصورة المصغرة الموصوفة ساطعة ومرسومة حول شخص حقيقي بجانب الدليل المادي للغز (وليست باباً مظلماً أو غرفة معتمة)؟
+1. هل الصورة المصغرة الموصوفة ساطعة ومرسومة حول الدليل/العنصر المادي للغز والمكان (مفيش أي إنسان خالص — دي قاعدة ثابتة)، وليست معتمة؟
 2. هل العنوان والـ 3 كلمات على الصورة المصغرة يثيران فضولاً فورياً لا يقاوم بالعامية المصرية السليمة؟
 3. هل يمكن بناء أول مشهد في الفيديو مباشرة على هذه الصورة المصغرة والعنوان؟
 
@@ -478,6 +479,11 @@ def _run_independent_editorial_judges(
     }
 
 
+def _neg_supported(model_slug: str) -> bool:
+    """FLUX.1-dev بس بيدعم negative_prompt في مساحة HF دي."""
+    return "dev" in str(model_slug).lower()
+
+
 def _generate_flux_thumbnail_artwork(
     thumb_visual_prompt: str,
     out_jpg: Path,
@@ -496,19 +502,30 @@ def _generate_flux_thumbnail_artwork(
         thumb_visual_prompt,
         flags=re.I,
     )
-    # 🧹 بند 5 (صاحب المشروع 14-12-2026): الصورة المصغّرة لازم تكون من الفيديو نفسه —
-    # ممنوع بطل/ملامح في الغلاف، وممنوع ستوك. اللقطة بتؤخذ من كادر الفيديو الفعلي.
-    _no_people = any(k in thumb_visual_prompt.lower() for k in (
-        "no people", "no protagonist", "no faces", "no human", "no hero", "object only"))
+    # 🧹 بند 5 (صاحب المشروع 14-12-2026 + 15-12-2026): الصورة المصغّرة لازم تكون من الفيديو نفسه —
+    # ممنوع بطل/ملامح في الغلاف، وممنوع ستوك، وممنوع أي إشارة عري/جنس.
+    # 🔴 الغلاف بقى «من غير أي إنسان خالص»: أي اسم/فعل/ضمير بشري بيتشال من البرومبت.
+    try:
+        from content_safety import sanitize_visual_prompt, SAFETY_NEGATIVE
+        _safe = sanitize_visual_prompt(clean_p)
+        if _safe.get("forbidden_hits"):
+            print(f"   [🛡️ غلاف] مشهد ممنوع اتشال من الغلاف: {_safe['forbidden_hits']}")
+        clean_p = _safe.get("prompt") or clean_p
+    except Exception as _cs_e:
+        print(f"   [!] غلاف content_safety notice: {_cs_e}")
+    _no_people = True
     viral_thumb_prompt = (
         f"Documentary photograph taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: "
         f"{clean_p}. "
-        + ("The subject is the OBJECT / ARTEFACT / PLACE itself. Absolutely no people, no faces, no hands, "
-           "no human silhouette. " if _no_people else
-           "No hero close-up: the subject is the object/event, no face filling the frame. ")
+        + ("The subject is the OBJECT / ARTEFACT / PLACE itself. Absolutely no people, no person, no human, "
+           "no faces, no hands, no body, no human silhouette. ")
         + "true-to-life natural colors, sharp optical focus on the subject and object, zero CGI, "
           "zero plastic skin, zero yellow tint, no text, no numbers, no watermark."
     )
+    _thumb_negative = (
+        "nudity, nude, naked, topless, bare skin, exposed skin, cleavage, underwear, lingerie, bikini, "
+        "swimsuit, see-through, sheer, nsfw, porn, erotic, sexual, suggestive, provocative, revealing, "
+        "shower, bathtub, no people, no person, no human, no face, no body")
 
     # 1. استدعاء مباشر لمحرك black-forest-labs/FLUX.1-dev (24 خطوة واقعية فائقة) عبر حوض الـ 100 توكن
     topic_hash = abs(hash(viral_thumb_prompt + str(out_jpg.name))) % 8000
@@ -523,6 +540,7 @@ def _generate_flux_thumbnail_artwork(
             sp_thumb = "black-forest-labs/FLUX.1-dev" if attempt < 12 else "black-forest-labs/FLUX.1-schnell"
             try:
                 client = Client(sp_thumb, token=tok, verbose=False)
+                _neg_kw = {"negative_prompt": _thumb_negative} if _neg_supported(sp_thumb) else {}
                 if sp_thumb == "black-forest-labs/FLUX.1-dev":
                     job = client.submit(
                         prompt=viral_thumb_prompt,
@@ -533,6 +551,7 @@ def _generate_flux_thumbnail_artwork(
                         guidance_scale=3.5,
                         num_inference_steps=24,
                         api_name="/infer",
+                        **_neg_kw,
                     )
                 else:
                     job = client.submit(
@@ -543,6 +562,7 @@ def _generate_flux_thumbnail_artwork(
                         height=target_h,
                         num_inference_steps=4,
                         api_name="/infer",
+                        **_neg_kw,
                     )
                 res = job.result(timeout=42)
                 img_p = res[0] if isinstance(res, (tuple, list)) else res
@@ -740,7 +760,7 @@ def _run_multimodal_vision_judge_on_thumbnails(
         f"أمامك 3 صور مصغرة مرشحة (Variant A, Variant B, Variant C) بنفس الترتيب.\n"
         f"افحص كل صورة بصرياً بدقة شديدة:\n"
         f"1. السطوع والوضوح الفوري: هل الصورة ساطعة ومشعة وتخطف العين في أقل من 0.3 ثانية على الموبايل أم معتمة؟\n"
-        f"2. التكوين البصري: هل يظهر في الصورة شخص واقعي بملامح طبيعية واضحة بجانب الدليل/العنصر الغامض للقصة؟ (ارفض أي صورة فيها عيون مشوهة أو مقتطعة!).\n"
+        f"2. التكوين البصري: هل الدليل/العنصر الغامض للقصة واضح ومكبر في مركز الكادر بجانب المكان؟ (ممنوع أي شخص/وجه/يد — ارفض أي صورة فيها بشر أو أي محتوى عري/جنسي).\n"
         f"3. النص المكتوب على الصورة: هل النص العربي المكتوب داخل الإطار السفلي واضح وكامل وليس مجرد نقاط '...'؟ (أعطِ درجة 0 لأي صورة مكتوب عليها '...' فقط!).\n"
         f"أخرج JSON فقط بهذا الشكل:\n"
         f'{{"vision_scores": {{"A": 96, "B": 89, "C": 92}}, "vision_winner": "A", "vision_critique_ar": "تحليل بصري دقيق لسبب تفوق الصورة الفائزة وما يميزها"}}'
