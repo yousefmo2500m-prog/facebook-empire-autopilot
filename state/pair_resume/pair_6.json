@@ -9,7 +9,7 @@
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch6_daftar_rawi_short/merged.mp4'",
-      "at": 1797456240.3736436
+      "at": 1797457292.9185371
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797456240.3736646,
-  "blocked_at": 1797456240.3736453
+  "updated": 1797457292.9185612,
+  "blocked_at": 1797457292.9185388
 }

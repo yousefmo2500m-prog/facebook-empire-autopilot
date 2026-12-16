@@ -9,7 +9,7 @@
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch5_cosmic_code_short/merged.mp4'",
-      "at": 1797455589.570942
+      "at": 1797456521.3859444
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797455589.5709655,
-  "blocked_at": 1797455589.5709438
+  "updated": 1797456521.3859694,
+  "blocked_at": 1797456521.3859458
 }
