@@ -245,6 +245,12 @@ jobs:
           # — ممنوع Pixabay/أي ستوك، وممنوع اللوحة الثابتة بالكاميرا الطالعة النازلة.
           EQ_STOCK_VIDEO: "forbidden"
           EQ_NO_STATIC_PLATES: "1"
+          # 🔴 رديف GPU مجاني (صاحب المشروع 15-12-2026): حساب Kaggle المُتحقَّق بالهاتف
+          # (yousef123e) يشغّل Wan 2.2 بس لما كل مسارات HF تفشل — ومفيش أي ستوك.
+          EQ_WAN22_ENABLED: "1"
+          WAN22_VERIFIED_USERS: "yousef123e"
+          EQ_MIN_PROOF_DENSITY: "0.8"
+          EQ_MIN_HOOK_SCORE: "62"
           MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}

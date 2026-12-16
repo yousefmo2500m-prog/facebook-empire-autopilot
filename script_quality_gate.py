@@ -183,6 +183,25 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
         if CLIFFHANGER_RE.search(" ".join(str(x.get("dialogue", "")) for x in scenes)):
             problems.append("فيه جملة بتأجل الحل للحلقة الجاية — القصة لازم تخلص بحل كامل في الحلقة دي")
 
+    # ⑫🔴 بوابة الأدلة الموثّقة (صاحب المشروع 15-12-2026): السكربت لازم يكون فيه
+    # حقائق رقمية/ places/وثائق لكل ~10 ثوانٍ — مش كلام عام. القديم: proof=0.2 وكان بيعدّي.
+    try:
+        from quality_gate import proof_density, proof_min, hook_score_min, score_hook
+        _pd = proof_density(blob, lang=lang)
+        stats["proof_density"] = _pd
+        _pmin = proof_min()
+        if _pd < _pmin:
+            problems.append(
+                f"كثافة الأدلة {_pd} أقل من {_pmin} لكل 10 ثوانٍ — السكربت كلام عام بدون حقائق موثّقة")
+        _hs = score_hook(str(story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else "")))
+        stats["hook_score"] = _hs.get("total")
+        _hmin = hook_score_min()
+        if float(_hs.get("total") or 0) < _hmin:
+            problems.append(
+                f"قوة الخطّاف {_hs.get('total')} أقل من {_hmin} — أول 3 ثوانٍ مش تشدّ")
+    except Exception as _qe:
+        print(f"[ScriptGate] بوابة الأدلة غير متاحة: {_qe}")
+
     # ⑩ القناة خرجت عن تخصصها (مثلاً سرداب الأساطير بقى تقرير مخابرات)
     if channel is not None:
         try:
@@ -469,6 +488,95 @@ def tighten_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
             if t and 5 <= _ar_words(t) <= 14:
                 sc_["dialogue"] = t
         story["scenes"] = scenes
+        return story
+    except Exception:
+        return story
+
+
+def strengthen_script(story: Dict[str, Any], llm_fn, lang: str = "ar",
+                      target_min: int = 96, target_max: int = 105) -> Dict[str, Any]:
+    """🔴 بوابة الأدلة (صاحب المشروع 15-12-2026): يعيد كتابة السكربت بحقائق موثّقة.
+
+    اللي كان بيحصل: السكربت كان كلام عام بلا أرقام/أماكن/وثائق (proof=0.2) ومع ذلك
+    كان بيعدّي البوابة. هنا بنطلب من الموديل يدسّ في كل مشهد **معلومة محددة**
+    (سنة، رقم، مكان حقيقي بالاسم، وثيقة/سجل/أرشيف) من غير ما يعدّي ميزانية الكلام.
+    """
+    scenes = story.get("scenes") or []
+    if not scenes or llm_fn is None:
+        return story
+    _per = max(4, int(round(target_max / max(1, len(scenes)))))
+    numbered = "\n".join(f"{i+1}. {s.get('dialogue','')}" for i, s in enumerate(scenes))
+    title = str(story.get("hook_title") or "")
+    topic = str(story.get("topic") or story.get("assigned_topic") or "")
+    if lang == "ar":
+        prompt = f"""أنت كاتب وثائقيات مصري. عندك 14 جملة من سكربت شورت. المطلوب إعادة كتابتها **بنفس الترتيب ونفس المعنى** لكن بحقن حقائق موثّقة محددة.
+
+الموضوع: «{topic}»
+العنوان: «{title}»
+
+قواعد صارمة:
+- كل جملة تبقى من 5 لـ {_per} كلمات بالظبط.
+- كل جملة لازم تحتوي على **معلومة محددة واحدة على الأقل**: سنة حقيقية، رقم موثق، مكان حقيقي بالاسم، أو وثيقة/سجل/أرشيف/جريدة/شهادة.
+- ممنوع اختلاق تواريخ أو أسماء جهات وهمية — استخدم معلومات تاريخية معروفة وصحيحة عن الموضوع.
+- ممنوع ادعاء «وثيقة رسمية» لو القناة خيال.
+- ممنوع طلب لايك/اشتراك قبل الجملة الأخيرة.
+- عامية مصرية صافية، ممنوع فصحى.
+
+الجمل الحالية:
+{numbered}
+
+أخرج JSON فقط: {{"dialogues": ["جملة 1", "جملة 2", ...]}} بعدد {len(scenes)} جملة بالظبط."""
+    else:
+        prompt = f"""You are an English documentary writer. Rewrite these {len(scenes)} scenes of a short documentary script **in the same order and meaning**, but inject specific documented facts.
+
+Topic: "{topic}"
+Title: "{title}"
+
+Strict rules:
+- Each line must be 5 to {_per} words exactly.
+- Each line MUST contain at least ONE specific fact: a real year, a documented number, a real place by name, or a document/record/archive/newspaper/testimony.
+- NEVER invent dates or fake institutions — use well-known correct historical facts about the topic.
+- No like/subscribe request before the last line.
+- Punchy modern English narration.
+
+Current lines:
+{numbered}
+
+Return JSON only: {{"dialogues": ["line 1", "line 2", ...]}} with exactly {len(scenes)} lines."""
+    try:
+        res = llm_fn(prompt)
+        if not isinstance(res, dict):
+            return story
+        new_d = res.get("dialogues") or []
+        if len(new_d) != len(scenes):
+            return story
+        _changed = 0
+        for sc_, txt in zip(scenes, new_d):
+            t = str(txt or "").strip()
+            if t and 5 <= _ar_words(t) <= (_per + 3):
+                sc_["dialogue"] = t
+                _changed += 1
+        story["scenes"] = scenes
+        print(f"[ScriptGate] 💉 حقن الحقائق: {_changed}/{len(scenes)} مشهد اتحدّث")
+        # حدّث العنوان لو ضعيف
+        try:
+            from quality_gate import score_hook, hook_score_min
+            _hs = score_hook(str(story.get("hook_title") or ""))
+            if float(_hs.get("total") or 0) < hook_score_min():
+                _h = llm_fn(
+                    (f"اكتب عنوان يوتيوب مصري واحد (40-60 حرف) للموضوع «{topic}» — "
+                     f"لازم يبدأ بكلمة تشدّ من أول 3 ثوانٍ، فيه رقم أو سنة أو سر، بدون كلام عام.")
+                    if lang == "ar" else
+                    (f"Write ONE YouTube title (40-60 chars) about \"{topic}\" — must hook in the "
+                     f"first 3 seconds, contain a number/year or a mystery, no generic words.")
+                )
+                if isinstance(_h, dict):
+                    for k in ("hook_title", "title"):
+                        if str(_h.get(k) or "").strip():
+                            story["hook_title"] = str(_h[k]).strip()
+                            break
+        except Exception:
+            pass
         return story
     except Exception:
         return story

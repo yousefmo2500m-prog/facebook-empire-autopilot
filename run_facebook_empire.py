@@ -340,6 +340,15 @@ def produce_long_documentary(
     _normalize_story_scenes(story)
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
     enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
+    # 🔴 توقيع أسلوب موحّد للفيلم الطويل (صاحب المشروع 15-12-2026)
+    try:
+        from visual_engine import set_style_anchor, default_style_anchor
+        set_style_anchor(default_style_anchor(
+            str(channel.get("slug") or ""),
+            str(story.get("topic") or story.get("assigned_topic") or ""),
+            str(lang)))
+    except Exception as _sa_l:
+        print(f"[أسلوب بصري] تعذّر ضبط التوقيع: {_sa_l}")
     clean_title = story.get("hook_title", f"Documentary: {ch_name}" if is_en else f"وثائقي: {ch_name}")
     doc_title = clean_title
     print(f"[✓] Long-Form Script Ready: {doc_title}")
@@ -678,6 +687,15 @@ def execute_channel_pipeline(
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
     enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
     _normalize_story_scenes(story)
+    # 🔴 توقيع أسلوب موحّد لكل فيديو (صاحب المشروع 15-12-2026) — كل المشاهد من نفس الفيلم
+    try:
+        from visual_engine import set_style_anchor, default_style_anchor
+        set_style_anchor(default_style_anchor(
+            str(channel.get("slug") or ""),
+            str(story.get("topic") or story.get("assigned_topic") or ""),
+            str(lang)))
+    except Exception as _sa_e:
+        print(f"[أسلوب بصري] تعذّر ضبط التوقيع: {_sa_e}")
 
     # 🔒 بوابة «قصة مش فهرس» + «الحدث مش الوش» — بتعيد التوليد لغاية 3 مرات
     try:
@@ -723,6 +741,23 @@ def execute_channel_pipeline(
                     print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
             except Exception as _e:
                 print(f"[ScriptGate] تعذّر الضغط: {_e}")
+        # 🔴 محاولة حقن الحقائق الموثّقة (صاحب المشروع 15-12-2026) — للسكربت العام
+        if not _st_ok:
+            try:
+                from script_quality_gate import strengthen_script as _strengthen
+                _llm3 = None
+                try:
+                    from story_brain import _try_gemini as _g3, _try_groq as _q3
+                    _llm3 = lambda _p: (_g3(_p) or _q3(_p) or {})
+                except Exception:
+                    pass
+                if _llm3 is not None:
+                    story = _strengthen(story, _llm3, lang=lang)
+                    story = _autofix(story)
+                    _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
+                    print(f"[ScriptGate] 💉 حقن الحقائق: {'✅ ناجح' if _st_ok else _st_probs}")
+            except Exception as _e3:
+                print(f"[ScriptGate] تعذّر حقن الحقائق: {_e3}")
         if not _st_ok:
             print(f"[ScriptGate] ⚠️ السكربت لسه فيه ملاحظات بعد كل المحاولات: {_st_probs}")
         else:

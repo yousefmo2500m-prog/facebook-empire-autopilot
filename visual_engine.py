@@ -167,6 +167,40 @@ _POLLINATIONS_LOCK = threading.Lock()
 _HF_ZEROGPU_SEM = threading.Semaphore(2)
 
 # الكلمات الكرتونية/الخيالية/القديمة المحظورة التي تسبب مظهر الرسم أو الاصفرار في FLUX
+# 🔴 توقيع أسلوب موحّد (صاحب المشروع 15-12-2026): كل مشاهد الفيديو الواحد لازم تطلع
+# من نفس الفيلم بنفس درجة اللون ونفس العدسة — عشان المشاهد تبقى متناسقة مش «عابر».
+_STYLE_ANCHOR: list = [""]
+
+
+def set_style_anchor(text: str) -> None:
+    _STYLE_ANCHOR[0] = str(text or "").strip()
+
+
+def style_anchor() -> str:
+    return _STYLE_ANCHOR[0]
+
+
+def default_style_anchor(channel_slug: str = "", topic: str = "", lang: str = "") -> str:
+    """توقيع حتمي من القناة + الموضوع — التوأم يشاركه كمان (نفس المقاطع)."""
+    import hashlib
+    seed = f"{channel_slug}|{topic}|{lang}"
+    h = int(hashlib.md5(seed.encode("utf-8")).hexdigest()[:8], 16)
+    palettes = [
+        "warm desert-gold and deep amber shadow palette",
+        "cold slate-blue and bone-white palette",
+        "bronze, oxblood and charcoal palette",
+        "dusty rose, sand and ink-black palette",
+        "olive-bronze and midnight-teal palette",
+    ]
+    lenses = ["anamorphic 35mm, shallow depth of field", "spherical 50mm, deep focus",
+              "anamorphic 50mm, gentle lens breathing"]
+    pal = palettes[h % len(palettes)]
+    lens = lenses[(h // 7) % len(lenses)]
+    return (f"same film, same production, consistent color grade and lens language: "
+            f"ARRI Alexa 35mm, {lens}, {pal}, natural film grain, "
+            f"no color shift between shots, no text, no watermark")
+
+
 _FORBIDDEN_STYLE_TERMS = (
     "talismanic markings", "jinn queen", "pharaonic embroidery", "comic", "anime",
     "illustration", "painting", "cartoon", "3d render", "cgi", "neon", "cyberpunk",
@@ -246,14 +280,19 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
     elif any(k in low for k in ("two-shot", "over-the-shoulder", "shot-reverse-shot", "reaction close-up", "egyptian", "cairo", "train", "carriage", "hospital", "doctor", "station", "apartment")):
         prefix = (
             f"{aspect_lbl} realistic live-action documentary photograph taken with a 35mm DSLR camera, "
-            "natural lifelike human skin texture, natural daylight and indoor lighting, sharp focus: "
+            "natural daylight and indoor lighting, sharp optical focus: "
         )
     else:
         prefix = (
             f"{aspect_lbl} realistic documentary photograph taken with a 35mm DSLR camera, "
             "true-to-life natural colors, natural lighting, sharp focus: "
         )
-    return f"{prefix}{base}. Zero cartoon, zero CGI, zero plastic skin, zero yellow tint, no text, no letters, no numbers, no watermark, no logos."
+    _anchor = style_anchor()
+    _tail = (f". Same film as the rest of the episode: {_anchor}. "
+             if _anchor else ". ")
+    return (f"{prefix}{base}{_tail}"
+            "Zero cartoon, zero CGI, zero plastic skin, zero yellow tint, no text, no letters, "
+            "no numbers, no watermark, no logos, no people, no person, no human, no face, no body.")
 
 
 def generate_flux_image(

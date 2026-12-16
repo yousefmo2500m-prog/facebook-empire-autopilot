@@ -150,10 +150,38 @@ def score_hook(hook: str) -> Dict[str, Any]:
             "curiosity": cur, "brevity": brev, "address": addr, "words": n}
 
 
-def proof_density(text: str) -> float:
-    p = sum(1 for s in sents(text) if any(x.search(s) for x in PROOF_PATTERNS))
+EN_PROOF_PATTERNS = [
+    re.compile(r"\b\d{3,4}\b"),
+    re.compile(r"[٠-٩]{2,}"),
+    re.compile(r"\b(year|years|century|centuries|BC|AD|km|kilometres?|miles?|metres?|meters?|"
+               r"tons?|kilograms?|pounds?|documents?|records?|archive|archives|report|reports|"
+               r"evidence|sources?|witness|testimony|investigation|file|dossier|census)\b", re.I),
+]
+
+
+def proof_density(text: str, lang: str = "ar") -> float:
+    """كثافة الأدلة الموثّقة لكل 10 ثوانٍ. مرجّع الجودة الأساسي (صاحب المشروع 15-12-2026).
+
+    القيمة اللي بتحقق «السكربت بيدّعي التوثيق»: رقم أو مكان أو وثيقة لكل ~10 ثوانٍ.
+    """
+    pats = EN_PROOF_PATTERNS if str(lang).lower().startswith("en") else PROOF_PATTERNS
+    p = sum(1 for s in sents(text) if any(x.search(s) for x in pats))
     seconds = max(1.0, wc(text) / 2.6)
     return round(p / (seconds / 10.0), 2)
+
+
+def hook_score_min() -> float:
+    try:
+        return float(os.environ.get("EQ_MIN_HOOK_SCORE", "62"))
+    except Exception:
+        return 62.0
+
+
+def proof_min() -> float:
+    try:
+        return float(os.environ.get("EQ_MIN_PROOF_DENSITY", "0.8"))
+    except Exception:
+        return 0.8
 
 
 def lint(text: str) -> Dict[str, Any]:

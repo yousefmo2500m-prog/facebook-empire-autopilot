@@ -289,6 +289,34 @@ def introspect_tokens() -> Dict[str, Any]:
     return {"tokens": len(out), "rows": out}
 
 
+# 🔴 الحسابات المُتحقَّقة بالهاتف (صاحب المشروع 15-12-2026: رقم واحد = حساب واحد).
+# الحسابات غير المُتحقَّقة مفيهاش GPU ولا إنترنت → بنفضّل المُتحقَّق دايمًا.
+VERIFIED_USERS_ENV = "WAN22_VERIFIED_USERS"
+DEFAULT_VERIFIED_USERS = "yousef123e"
+
+
+def verified_users() -> List[str]:
+    raw = str(os.environ.get(VERIFIED_USERS_ENV, DEFAULT_VERIFIED_USERS) or "")
+    out: List[str] = []
+    for u in re.split(r"[,;\s]+", raw):
+        u = u.strip().lower()
+        if u and u not in out:
+            out.append(u)
+    return out
+
+
+def prefer_verified(slots: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """يرتّب الحسابات: المُتحقَّق بالهاتف الأول، والباقي بعده."""
+    ver = set(verified_users())
+    return sorted(
+        slots,
+        key=lambda s: (
+            str(s.get("username") or "").strip().lower() not in ver,
+            int(s.get("slot") or 0),
+        ),
+    )
+
+
 def slots_with_usernames() -> List[Dict[str, str]]:
     """نفس `load_slots` بس مع اسم مستخدم حقيقي لكل توكن KGAT (via introspect)."""
     slots = load_slots()
@@ -300,7 +328,7 @@ def slots_with_usernames() -> List[Dict[str, str]]:
             except Exception as e:
                 s["username"] = ""
                 s["username_error"] = f"{type(e).__name__}: {str(e)[:120]}"
-    return slots
+    return prefer_verified(slots)
 
 
 def discover_env() -> List[Dict[str, str]]:
