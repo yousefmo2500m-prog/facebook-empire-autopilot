@@ -5976,92 +5976,20 @@
     {
       "channel_id": "fb_ch2_between_worlds",
       "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_311_99521",
-      "title": "الملف السري يفضح سر غامض يخلّف الباحثين في صدمة!",
+      "topic_key": "ch2_bayn_alawalim_inf_312_2891",
+      "title": "الخزنة اللي استخبت ٣٠ سنة.. لقوا جواها سر يجنن في الملف المفقود!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "غامض",
-        "يخلف",
-        "الباحثين",
-        "صدمه",
-        "جديد"
-      ],
-      "fingerprint": "6c263ba293591e39",
-      "created_at": "2026-12-16T05:38:52Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_313_99553",
-      "title": "الملف السري بين العوالم.. إيه السر اللي هينهار عقل الباحثين!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "العوالم",
-        "السر",
-        "اللي",
-        "هينهار",
-        "الباحثين",
-        "جديد"
-      ],
-      "fingerprint": "011d7ab7ff8ed00e",
-      "created_at": "2026-12-16T05:39:24Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_315_99587",
-      "title": "المحقق يفتح الخزنة الحديدية ويلاقي دليل سري يخلّفنا في حيرة!",
-      "core_entities": [
-        "المحقق",
-        "يفتح",
         "الخزنه",
-        "الحديديه",
-        "ويلاقي",
-        "دليل",
-        "يخلفنا",
-        "حيره"
-      ],
-      "fingerprint": "392159e4574b2d15",
-      "created_at": "2026-12-16T05:39:57Z"
-    },
-    {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_317_99627",
-      "title": "الملف السري يفتح باب الرعب في بين العوالم!",
-      "core_entities": [
+        "اللي",
+        "استخبت",
+        "لقوا",
+        "جواها",
+        "يجنن",
         "الملف",
-        "السري",
-        "يفتح",
-        "الرعب",
-        "العوالم",
-        "جديد",
-        "العوالم",
-        "الاكتشاف"
+        "المفقود"
       ],
-      "fingerprint": "ddc21c2415e000be",
-      "created_at": "2026-12-16T05:40:39Z"
-    },
-    {
-      "channel_id": "fb_ch7_between_worlds_en",
-      "slug": "ch9_between_worlds_en",
-      "topic_key": "ch2_bayn_alawalim_inf_311_99521_en",
-      "title": "The Secret File That Exposed Decades of Hidden Danger",
-      "core_entities": [
-        "secret",
-        "file",
-        "that",
-        "exposed",
-        "decades",
-        "hidden",
-        "danger",
-        "secret"
-      ],
-      "fingerprint": "332c002b10fb8ae6",
-      "created_at": "2026-12-16T06:04:06Z"
+      "fingerprint": "44f256998e713598",
+      "created_at": "2026-12-16T06:35:23Z"
     }
   ],
   "per_channel_counts": {
@@ -6069,7 +5997,7 @@
     "ch7_aldalil_alakhir": 36,
     "ch3_zakirat_alard": 39,
     "ch1_serdab_alasateer": 91,
-    "ch2_bayn_alawalim": 38,
+    "ch2_bayn_alawalim": 35,
     "ch4_malafat_serriya": 36,
     "ch5_shifrat_alkawn": 35,
     "ch9_between_worlds_en": 25,
