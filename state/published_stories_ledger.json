@@ -5974,28 +5974,46 @@
       "created_at": "2026-12-16T02:13:24Z"
     },
     {
-      "channel_id": "fb_ch2_between_worlds",
-      "slug": "ch2_bayn_alawalim",
-      "topic_key": "ch2_bayn_alawalim_inf_312_2891",
-      "title": "الخزنة اللي استخبت ٣٠ سنة.. لقوا جواها سر يجنن في الملف المفقود!",
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_313_7993",
+      "title": "أكبر لغز في التاريخ: ملف اللي قلب الموازين",
       "core_entities": [
-        "الخزنه",
+        "اكبر",
+        "التاريخ",
         "اللي",
-        "استخبت",
-        "لقوا",
-        "جواها",
-        "يجنن",
-        "الملف",
-        "المفقود"
+        "الموازين",
+        "جديد",
+        "الدليل",
+        "الاخير",
+        "الاكتشاف"
       ],
-      "fingerprint": "44f256998e713598",
-      "created_at": "2026-12-16T06:35:23Z"
+      "fingerprint": "44c48c0036e1cf4b",
+      "created_at": "2026-12-16T08:00:09Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_315_8080",
+      "title": "فتحنا الصندوق الممنوع.. الحقيقة اللي دمرت أكبر عملية سرقة!",
+      "core_entities": [
+        "فتحنا",
+        "الصندوق",
+        "الممنوع",
+        "الحقيقه",
+        "اللي",
+        "دمرت",
+        "اكبر",
+        "عمليه"
+      ],
+      "fingerprint": "b52596e6e84b34e9",
+      "created_at": "2026-12-16T08:02:09Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
-    "ch7_aldalil_alakhir": 36,
-    "ch3_zakirat_alard": 39,
+    "ch7_aldalil_alakhir": 38,
+    "ch3_zakirat_alard": 38,
     "ch1_serdab_alasateer": 91,
     "ch2_bayn_alawalim": 35,
     "ch4_malafat_serriya": 36,
