@@ -2,14 +2,14 @@
   "version": 1,
   "pair_id": 5,
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
+  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch5_cosmic_code_short/merged.mp4'",
   "stage": "short_ar",
-  "attempts": 3,
+  "attempts": 4,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
-      "at": 1797411639.7728243
+      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch5_cosmic_code_short/merged.mp4'",
+      "at": 1797455589.570942
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797411639.7728462,
-  "blocked_at": 1797411639.772826
+  "updated": 1797455589.5709655,
+  "blocked_at": 1797455589.5709438
 }

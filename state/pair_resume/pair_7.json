@@ -1,14 +1,14 @@
 {
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
+  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch7_aldalil_alakhir_short/merged.mp4'",
   "stage": "short_ar",
-  "blocked_at": 1797412899.6269996,
-  "attempts": 5,
+  "blocked_at": 1797456565.6716156,
+  "attempts": 6,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
-      "at": 1797412899.626998
+      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch7_aldalil_alakhir_short/merged.mp4'",
+      "at": 1797456565.671614
     },
     "short_en": {
       "status": "pending"
@@ -21,5 +21,5 @@
     }
   },
   "published": {},
-  "updated": 1797412899.627017
+  "updated": 1797456565.6716356
 }

@@ -5475,24 +5475,24 @@
     "topic_key": "ch1_serdab_alasateer_inf_287_3950"
   },
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
+  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch1_mythic_lore_short/merged.mp4'",
   "stage": "short_ar",
-  "blocked_at": 1797411997.5004315,
-  "attempts": 5,
+  "blocked_at": 1797455862.862855,
+  "attempts": 6,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل I2V للمشهد #4 بعد كل المحاولات",
-      "at": 1797411997.5003276
+      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch1_mythic_lore_short/merged.mp4'",
+      "at": 1797455862.8627658
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797411997.5003264
+      "done_at": 1797455862.8627644
     },
     "long_ar": {
       "status": "done",
       "reason": "فشل المرحلة: RuntimeError: concat failed after re-encode: Error opening input files: Invalid data found when processing input",
-      "done_at": 1797411997.500327
+      "done_at": 1797455862.8627653
     },
     "long_en": {
       "status": "blocked",
@@ -5523,5 +5523,5 @@
       }
     }
   },
-  "updated": 1797411997.5004675
+  "updated": 1797455862.8628898
 }
