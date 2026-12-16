@@ -5972,16 +5972,124 @@
       ],
       "fingerprint": "27c9e65a45e706eb",
       "created_at": "2026-12-16T02:13:24Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_311_99693",
+      "title": "الورقة اللي فتحت ملف دي بتقول إني أنا اللي اختفيت قبل 10 سنين!",
+      "core_entities": [
+        "الورقه",
+        "اللي",
+        "فتحت",
+        "بتقول",
+        "اللي",
+        "اختفيت",
+        "سنين",
+        "جديد"
+      ],
+      "fingerprint": "4098cfd6b0b6f84d",
+      "created_at": "2026-12-16T05:41:51Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_313_99751",
+      "title": "كشف المفتاح السحري اللي كسر حكاية",
+      "core_entities": [
+        "المفتاح",
+        "السحري",
+        "اللي",
+        "حكايه",
+        "جديد",
+        "العوالم",
+        "الاكتشاف",
+        "المفقود"
+      ],
+      "fingerprint": "a8d5b68d0ed12e3f",
+      "created_at": "2026-12-16T05:42:44Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_315_99805",
+      "title": "الصاروخ اللي نزل من الفضاء جاب سر الحرب الكونية!",
+      "core_entities": [
+        "الصاروخ",
+        "اللي",
+        "الفضاء",
+        "الحرب",
+        "الكونيه",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "8cd274dc73cc06ae",
+      "created_at": "2026-12-16T05:43:35Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_317_99843",
+      "title": "الرقم اللي فتح بوابات العوالم التانية وحير العلماء في مصر",
+      "core_entities": [
+        "الرقم",
+        "اللي",
+        "بوابات",
+        "العوالم",
+        "التانيه",
+        "وحير",
+        "العلماء",
+        "جديد"
+      ],
+      "fingerprint": "186dfc75964801de",
+      "created_at": "2026-12-16T05:44:14Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_317_1101",
+      "title": "اكتشاف الملف رقم جوه صندوق معدني مدفون تحت الطين؟",
+      "core_entities": [
+        "اكتشاف",
+        "الملف",
+        "صندوق",
+        "معدني",
+        "مدفون",
+        "الطين؟",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "fd60e4d5c54a2133",
+      "created_at": "2026-12-16T06:05:17Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_318_1416",
+      "title": "السر المفقود : اكتشفوا المفتاح اللي بيغير الكون!",
+      "core_entities": [
+        "السر",
+        "المفقود",
+        "اكتشفوا",
+        "المفتاح",
+        "اللي",
+        "بيغير",
+        "الكون",
+        "جديد"
+      ],
+      "fingerprint": "e8efef6a0d344861",
+      "created_at": "2026-12-16T06:11:05Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 13,
     "ch7_aldalil_alakhir": 36,
-    "ch3_zakirat_alard": 38,
+    "ch3_zakirat_alard": 39,
     "ch1_serdab_alasateer": 91,
-    "ch2_bayn_alawalim": 34,
+    "ch2_bayn_alawalim": 38,
     "ch4_malafat_serriya": 36,
-    "ch5_shifrat_alkawn": 35,
+    "ch5_shifrat_alkawn": 36,
     "ch9_between_worlds_en": 24,
     "ch8_mythic_vault_en": 28,
     "ch11_classified_files_en": 8,
