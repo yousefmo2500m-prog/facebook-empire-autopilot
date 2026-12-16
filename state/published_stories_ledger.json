@@ -5974,158 +5974,536 @@
       "created_at": "2026-12-16T02:13:24Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_311_8101",
-      "title": "لقينا ملف المفقود.. السر اللي الباحثين خافوا منه طلع حقيقي!",
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_311_8764",
+      "title": "اللحظة الفاصلة! ملف يفتح باب سرّ ممنوع للباحثين",
       "core_entities": [
-        "لقينا",
-        "المفقود",
+        "اللحظه",
+        "الفاصله",
+        "يفتح",
+        "ممنوع",
+        "للباحثين",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "8c5fbd442ba8d035",
+      "created_at": "2026-12-16T08:12:59Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_313_8850",
+      "title": "ليه الملف ممنوع من العرض في بين العوالم؟",
+      "core_entities": [
+        "الملف",
+        "ممنوع",
+        "العرض",
+        "العوالم؟",
+        "جديد",
+        "العوالم",
+        "الاكتشاف",
+        "المفقود"
+      ],
+      "fingerprint": "98ef4460dcef1bb0",
+      "created_at": "2026-12-16T08:15:01Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_315_8987",
+      "title": "اللي جوه الملف يغير تاريخ بَـيـن الـعَـوالِـم كله!",
+      "core_entities": [
+        "اللي",
+        "الملف",
+        "يغير",
+        "تاريخ",
+        "العوالم",
+        "جديد",
+        "العوالم",
+        "الاكتشاف"
+      ],
+      "fingerprint": "f0060a6e22e6c8d7",
+      "created_at": "2026-12-16T08:17:10Z"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "slug": "ch2_bayn_alawalim",
+      "topic_key": "ch2_bayn_alawalim_inf_317_9076",
+      "title": "الملف 317 اللي قلب الدنيا.. لقوا إيه جوه الخزنة الملعونة؟",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الدنيا",
+        "لقوا",
+        "الخزنه",
+        "الملعونه؟",
+        "جديد",
+        "العوالم"
+      ],
+      "fingerprint": "d0397445c9073875",
+      "created_at": "2026-12-16T08:18:18Z"
+    },
+    {
+      "channel_id": "fb_ch7_between_worlds_en",
+      "slug": "ch9_between_worlds_en",
+      "topic_key": "ch2_bayn_alawalim_inf_311_8764_en",
+      "title": "Secret File Uncovered! The Number Terrifying Mexican Jungle Experts",
+      "core_entities": [
+        "secret",
+        "file",
+        "uncovered",
+        "number",
+        "terrifying",
+        "mexican",
+        "jungle",
+        "experts"
+      ],
+      "fingerprint": "402c489079e071f2",
+      "created_at": "2026-12-16T08:36:57Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_316_10504",
+      "title": "الملف السري يفضح سر الحضارات الضايعة اللي مخفي من زمان!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفضح",
+        "الحضارات",
+        "الضايعه",
+        "اللي",
+        "مخفي",
+        "زمان"
+      ],
+      "fingerprint": "aa0270feec768b0c",
+      "created_at": "2026-12-16T08:41:56Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_318_10573",
+      "title": "الملف السري : إيه السر اللي خلى الباحثين يطيروا!",
+      "core_entities": [
+        "الملف",
+        "السري",
         "السر",
         "اللي",
         "الباحثين",
-        "خافوا",
-        "حقيقي",
-        "جديد"
-      ],
-      "fingerprint": "31105641f9ec25a3",
-      "created_at": "2026-12-16T08:03:04Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_313_8309",
-      "title": "لقينا أخيراً ملف اللي جنن كل باحثين القصص والروايات!",
-      "core_entities": [
-        "لقينا",
-        "اخيرا",
-        "اللي",
-        "باحثين",
-        "القصص",
-        "والروايات",
+        "يطيروا",
         "جديد",
-        "دفتر"
+        "ذاكره"
       ],
-      "fingerprint": "ca4acb7fefa49529",
-      "created_at": "2026-12-16T08:05:53Z"
+      "fingerprint": "fb115d331d1dbe03",
+      "created_at": "2026-12-16T08:43:06Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_315_8409",
-      "title": "أخيراً ظهر الملف السري اللي قلب كيان الباحثين!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_320_10620",
+      "title": "الصندوق المفقود اللي حير الباحثين واتخبي 40 سنة",
       "core_entities": [
-        "اخيرا",
-        "الملف",
-        "السري",
+        "الصندوق",
+        "المفقود",
         "اللي",
-        "كيان",
         "الباحثين",
+        "واتخبي",
         "جديد",
-        "دفتر"
+        "ذاكره",
+        "الارض"
       ],
-      "fingerprint": "124ef7fd37f9174f",
-      "created_at": "2026-12-16T08:07:22Z"
+      "fingerprint": "1df026db01c85190",
+      "created_at": "2026-12-16T08:43:53Z"
     },
     {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_317_8521",
-      "title": "فتحنا الملف أخيراً.. سر مفقود حير كل الباحثين!",
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_322_10676",
+      "title": "السر اللي خبوه سنين في ملف اتكشف أخيراً!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "خبوه",
+        "سنين",
+        "اتكشف",
+        "اخيرا",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "a4c126e868634252",
+      "created_at": "2026-12-16T08:44:52Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_320_10916",
+      "title": "فتحت ملف الممنوع وشفت اللي مش لازم أشوفه!",
+      "core_entities": [
+        "فتحت",
+        "الممنوع",
+        "وشفت",
+        "اللي",
+        "لازم",
+        "اشوفه",
+        "جديد",
+        "ملفات"
+      ],
+      "fingerprint": "278199e38efda90a",
+      "created_at": "2026-12-16T08:48:51Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_322_10956",
+      "title": "فتحنا الملف ولقينا حاجة غيرت كل اللي نعرفه!",
       "core_entities": [
         "فتحنا",
         "الملف",
-        "اخيرا",
-        "مفقود",
+        "ولقينا",
+        "حاجه",
+        "غيرت",
+        "اللي",
+        "نعرفه",
+        "جديد"
+      ],
+      "fingerprint": "f0fe893948b943a3",
+      "created_at": "2026-12-16T08:49:56Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_324_11025",
+      "title": "سر الملف اللي قلب موازين التاريخ كله!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "موازين",
+        "التاريخ",
+        "جديد",
+        "ملفات",
+        "سريه",
+        "الاكتشاف"
+      ],
+      "fingerprint": "f961b5e78911cf45",
+      "created_at": "2026-12-16T08:50:43Z"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "slug": "ch4_malafat_serriya",
+      "topic_key": "ch4_malafat_serriya_inf_326_11075",
+      "title": "فتحت الصندوق الملعون والسر اللي جواه صدم الباحثين!",
+      "core_entities": [
+        "فتحت",
+        "الصندوق",
+        "الملعون",
+        "والسر",
+        "اللي",
+        "جواه",
         "الباحثين",
+        "جديد"
+      ],
+      "fingerprint": "2c4425c671b7ee96",
+      "created_at": "2026-12-16T08:51:32Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_324_11302",
+      "title": "لقيت الملف المفقود اللي قلب موازين الخيال العلمي!",
+      "core_entities": [
+        "لقيت",
+        "الملف",
+        "المفقود",
+        "اللي",
+        "موازين",
+        "الخيال",
+        "العلمي",
+        "جديد"
+      ],
+      "fingerprint": "bf7ad8d4080a4352",
+      "created_at": "2026-12-16T08:55:17Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_326_11355",
+      "title": "فتحت الملف الممنوع والمفاجأة قلبت موازين العلم كله!",
+      "core_entities": [
+        "فتحت",
+        "الملف",
+        "الممنوع",
+        "والمفاجاه",
+        "قلبت",
+        "موازين",
+        "العلم",
+        "جديد"
+      ],
+      "fingerprint": "52cf7b4d9fa31e01",
+      "created_at": "2026-12-16T08:56:11Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_328_11413",
+      "title": "سر الملف اللي الباحثين خافوا يفتحوه قدام الكاميرا!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الباحثين",
+        "خافوا",
+        "يفتحوه",
+        "قدام",
+        "الكاميرا",
+        "جديد"
+      ],
+      "fingerprint": "f6f410e1da67b482",
+      "created_at": "2026-12-16T08:57:09Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_330_11459",
+      "title": "الملف السري : إيه السر اللي مخفي في شَـفـرَة الـكَـون؟!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "السر",
+        "اللي",
+        "مخفي",
+        "شفره",
+        "الكون؟",
+        "جديد"
+      ],
+      "fingerprint": "1ebabba7c81d49d8",
+      "created_at": "2026-12-16T08:57:55Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_328_11685",
+      "title": "مفتاح الغموض اللي بيهز الأبحاث!",
+      "core_entities": [
+        "مفتاح",
+        "الغموض",
+        "اللي",
+        "بيهز",
+        "الابحاث",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "6a6dcf03120a5ffb",
+      "created_at": "2026-12-16T09:01:41Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_330_11723",
+      "title": "الورقة اللي غيّرت كل حاجة في ملف 330 اللي حير الباحثين لحد النهاردة",
+      "core_entities": [
+        "الورقه",
+        "اللي",
+        "غيرت",
+        "حاجه",
+        "اللي",
+        "الباحثين",
+        "النهارده",
+        "جديد"
+      ],
+      "fingerprint": "a47e163c228db9b4",
+      "created_at": "2026-12-16T09:02:19Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_332_11762",
+      "title": "محدش كان عايزك تعرفه: حقيقة الملف المفقود!",
+      "core_entities": [
+        "محدش",
+        "عايزك",
+        "تعرفه",
+        "حقيقه",
+        "الملف",
+        "المفقود",
+        "جديد",
+        "سرداب"
+      ],
+      "fingerprint": "b1f823e5d4299dc9",
+      "created_at": "2026-12-16T09:03:18Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_334_11824",
+      "title": "لغز الملف اللي خلى الباحثين يجيلهم جنان!",
+      "core_entities": [
+        "الملف",
+        "اللي",
+        "الباحثين",
+        "يجيلهم",
+        "جنان",
+        "جديد",
+        "سرداب",
+        "الاساطير"
+      ],
+      "fingerprint": "bdab9cf4988af71f",
+      "created_at": "2026-12-16T09:04:00Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_332_12020",
+      "title": "كشفنا لغز الملف 332 اللي اتحذف من كل الروايات!",
+      "core_entities": [
+        "كشفنا",
+        "الملف",
+        "اللي",
+        "اتحذف",
+        "الروايات",
         "جديد",
         "دفتر",
         "راوي"
       ],
-      "fingerprint": "bb00fea63149c34b",
-      "created_at": "2026-12-16T08:08:55Z"
+      "fingerprint": "1f077e37ac01712c",
+      "created_at": "2026-12-16T09:07:16Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_315_8974",
-      "title": "لحظة الفتح الصادمة: الخريطة السرية اللي غيّرت تاريخ الكنوز المفقودة",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_334_12061",
+      "title": "ليه الباحثين اتجننوا بسبب الملف السري في دَفتر راوي؟",
       "core_entities": [
-        "لحظه",
-        "الفتح",
-        "الصادمه",
-        "الخريطه",
-        "السريه",
-        "اللي",
-        "غيرت",
-        "تاريخ"
-      ],
-      "fingerprint": "3c45121efbc80765",
-      "created_at": "2026-12-16T08:16:30Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_317_9036",
-      "title": "فكيت شفرة الملف المفقود اللي FBI حاولوا يمسحوه من التاريخ!",
-      "core_entities": [
-        "فكيت",
-        "شفره",
+        "الباحثين",
+        "اتجننوا",
+        "بسبب",
         "الملف",
-        "المفقود",
-        "اللي",
-        "حاولوا",
-        "يمسحوه",
-        "التاريخ"
-      ],
-      "fingerprint": "763f6a8b7b8a2877",
-      "created_at": "2026-12-16T08:17:40Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_319_9110",
-      "title": "فتحت ملف الممنوع، وشفت حاجة محدش كان متخيل وجودها!",
-      "core_entities": [
-        "فتحت",
-        "الممنوع،",
-        "وشفت",
-        "حاجه",
-        "محدش",
-        "متخيل",
-        "وجودها",
+        "السري",
+        "دفتر",
+        "راوي؟",
         "جديد"
       ],
-      "fingerprint": "bfcc70af78ec8eeb",
-      "created_at": "2026-12-16T08:18:47Z"
+      "fingerprint": "a877b40add1f2a3d",
+      "created_at": "2026-12-16T09:07:58Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_321_9165",
-      "title": "أخيراً فتحنا ملف السري اللي الـ FBI خبوه سنين!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_336_12106",
+      "title": "السر اللي خبوه سنين.. ملف طلع حقيقي وموجود فعلاً!",
       "core_entities": [
-        "اخيرا",
-        "فتحنا",
-        "السري",
+        "السر",
         "اللي",
         "خبوه",
         "سنين",
+        "حقيقي",
+        "وموجود",
+        "فعلا",
+        "جديد"
+      ],
+      "fingerprint": "cb556e1385addc30",
+      "created_at": "2026-12-16T09:08:46Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_338_12151",
+      "title": "محدش يصدق اللي جوه الملف.. اكتشاف هز عالم الروايات!",
+      "core_entities": [
+        "محدش",
+        "يصدق",
+        "اللي",
+        "الملف",
+        "اكتشاف",
+        "عالم",
+        "الروايات",
+        "جديد"
+      ],
+      "fingerprint": "703cb1950f871ba6",
+      "created_at": "2026-12-16T09:09:40Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_336_12485",
+      "title": "الملف السري : إيه السر اللي خلى FBI يوقف!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "السر",
+        "اللي",
+        "يوقف",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "fingerprint": "1ba0e321b0c6fb04",
+      "created_at": "2026-12-16T09:15:08Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_338_12541",
+      "title": "كشفنا لغز الملف اللي حيّر كل المحققين في العالم!",
+      "core_entities": [
+        "كشفنا",
+        "الملف",
+        "اللي",
+        "المحققين",
+        "العالم",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "fingerprint": "4f2e9787e4429cc4",
+      "created_at": "2026-12-16T09:16:02Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_340_12632",
+      "title": "ملف المفقود ظهر أخيراً.. أسرار مكنتش تتخيلها!",
+      "core_entities": [
+        "المفقود",
+        "اخيرا",
+        "اسرار",
+        "مكنتش",
+        "تتخيلها",
+        "جديد",
+        "الدليل",
+        "الاخير"
+      ],
+      "fingerprint": "84d3c15bd432887e",
+      "created_at": "2026-12-16T09:17:28Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_342_12685",
+      "title": "اكتشاف الملف 342 اللي قلب موازين التحقيقات الدولية!",
+      "core_entities": [
+        "اكتشاف",
+        "الملف",
+        "اللي",
+        "موازين",
+        "التحقيقات",
+        "الدوليه",
         "جديد",
         "الدليل"
       ],
-      "fingerprint": "33d522d455556429",
-      "created_at": "2026-12-16T08:19:46Z"
+      "fingerprint": "647ae230916283bb",
+      "created_at": "2026-12-16T09:18:21Z"
     }
   ],
   "per_channel_counts": {
     "ch6_daftar_rawi": 17,
     "ch7_aldalil_alakhir": 40,
-    "ch3_zakirat_alard": 38,
-    "ch1_serdab_alasateer": 91,
-    "ch2_bayn_alawalim": 35,
-    "ch4_malafat_serriya": 36,
-    "ch5_shifrat_alkawn": 35,
+    "ch3_zakirat_alard": 42,
+    "ch1_serdab_alasateer": 95,
+    "ch2_bayn_alawalim": 38,
+    "ch4_malafat_serriya": 40,
+    "ch5_shifrat_alkawn": 39,
     "ch9_between_worlds_en": 25,
     "ch8_mythic_vault_en": 28,
     "ch11_classified_files_en": 8,
