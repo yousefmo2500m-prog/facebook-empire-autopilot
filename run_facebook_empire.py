@@ -9,6 +9,7 @@
 """
 
 import os
+import re
 import sys
 import json
 import shutil
@@ -160,16 +161,32 @@ def _ensure_cover_file(
     # احتياطي محسوب: فريم عند 30% من زمن الفيديو (لحظة ذروة بصرية) بدل أول فريم
     try:
         import subprocess as _sp
-        from cinema_renderer import get_audio_duration, FFMPEG_BIN
-        dur = get_audio_duration(out_mp4)
-        ss = max(0.4, dur * 0.30)
+        from cinema_renderer import FFMPEG_BIN
+        # مدة الفيديو الحقيقية (get_audio_duration بترجّع 15.0 افتراضيًا لو مفيش
+        # Duration — وده كان بيخلّي -ss تعدّي آخر الفيديو فالفريم يفشل).
+        dur = 0.0
+        try:
+            _pr = _sp.run([FFMPEG_BIN, "-i", str(out_mp4)], capture_output=True, text=True)
+            _m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", _pr.stderr or "")
+            if _m:
+                dur = int(_m.group(1)) * 3600 + int(_m.group(2)) * 60 + float(_m.group(3))
+        except Exception:
+            dur = 0.0
         fb = out_mp4.with_name(f"cover_fallback_{out_mp4.stem}.jpg")
-        _sp.run([FFMPEG_BIN, "-y", "-ss", f"{ss:.2f}", "-i", str(out_mp4),
-                 "-frames:v", "1", "-q:v", "2", str(fb)],
-                check=True, stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=120)
-        if fb.exists() and fb.stat().st_size > 15000:
-            print(f"   [🛡️ بوابة الغلاف] لا يوجد غلاف مولّد — استُخدم فريم عند {ss:.1f}ث")
-            return fb
+        _cands = []
+        if dur > 0.5:
+            _cands += [max(0.2, dur * 0.30), max(0.2, dur * 0.50), max(0.2, dur - 2.0)]
+        _cands += [0.5, 1.0, 2.0]
+        for ss in _cands:
+            try:
+                _r = _sp.run([FFMPEG_BIN, "-y", "-ss", f"{ss:.2f}", "-i", str(out_mp4),
+                              "-frames:v", "1", "-q:v", "2", str(fb)],
+                             capture_output=True, timeout=120)
+                if _r.returncode == 0 and fb.exists() and fb.stat().st_size > 8000:
+                    print(f"   [🛡️ بوابة الغلاف] لا يوجد غلاف مولّد — استُخدم فريم عند {ss:.1f}ث")
+                    return fb
+            except Exception:
+                continue
     except Exception as _ce:
         print(f"   [🛡️ بوابة الغلاف] تعذّر الغلاف الاحتياطي: {_ce}")
     return None
