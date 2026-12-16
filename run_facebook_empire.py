@@ -280,10 +280,17 @@ def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None):
 
 def _long_pairs_due_today(today=None) -> set:
     """تقسيمة الفيديو الطويل كل 3 أيام على 7 أزواج: يوم1=(01,02)، يوم2=(03,04)، يوم3=(05,06,07).
-    الشورتس يومي لكل الأزواج؛ الطويل بس للأزواج المستحقة النهاردة (توفير حصة HF المجانية)."""
+    الشورتس يومي لكل الأزواج؛ الطويل بس للأزواج المستحقة النهاردة (توفير حصة HF المجانية).
+    الأزواج الملغاة (pair_control) بتتشال من هنا كمان."""
     import datetime as _dt
     d = today or _dt.datetime.now(_dt.timezone.utc).date()
-    return {0: {1, 2}, 1: {3, 4}, 2: {5, 6, 7}}[d.toordinal() % 3]
+    due = {0: {1, 2}, 1: {3, 4}, 2: {5, 6, 7}}[d.toordinal() % 3]
+    try:
+        import pair_control
+        due = {p for p in due if not pair_control.is_disabled(p)}
+    except Exception:
+        pass
+    return due
 
 
 def _short_duration_ok(video_path: Path) -> float:
@@ -1337,6 +1344,18 @@ def main():
     ar_channels = [c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "ar"]
     en_by_pair = {c.get("pair_id"): c for c in MASTER_EMPIRE_CHANNELS if c.get("lang") == "en"}
 
+    # 🛡️ الأزواج الملغاة (صاحب المشروع 15-12-2026): مفيش إنتاج ولا نشر خالص
+    try:
+        import pair_control
+        _disabled = pair_control.disabled_pairs()
+        if _disabled:
+            print(f"\n⛔ [إلغاء أزواج] {pair_control.summary()}")
+            ar_channels = [c for c in ar_channels if not pair_control.is_disabled(c.get("pair_id"))]
+            en_by_pair = {k: v for k, v in en_by_pair.items() if not pair_control.is_disabled(k)}
+    except Exception as _pc_e:
+        print(f"[!] pair_control notice: {_pc_e}")
+        _disabled = set()
+
     pairs_to_run = []
     if args.channel.lower() in ("all", "all_14", "pairs"):
         for ar_ch in ar_channels:
@@ -1363,6 +1382,19 @@ def main():
             en_ch = None if args.ar_only else en_by_pair.get(pid)
             pairs_to_run.append((pid, ar_ch, en_ch))
 
+    try:
+        import pair_control as _pc2
+        _before = len(pairs_to_run)
+        pairs_to_run = [(pid, a, e) for (pid, a, e) in pairs_to_run
+                        if not _pc2.is_disabled(pid)]
+        if len(pairs_to_run) < _before:
+            print(f"⛔ [إلغاء أزواج] اتشال {_before - len(pairs_to_run)} زوج ملغى من التشغيل.")
+        if not pairs_to_run:
+            print("⛔ [إلغاء أزواج] مفيش أي زوج مسموح بيتشغل — بنوقف من غير أي نشر.")
+            return {"status": "all_pairs_disabled"}
+    except Exception:
+        pass
+
     print(f"\n🚀 Running Synchronized 14-Channel Twin-Pair Pipeline ({len(pairs_to_run)} Twin Pairs | Shorts={'YES'} Long={'NO' if args.shorts_only else 'YES'})...")
     _due_long = _long_pairs_due_today() if args.long_rotation else None
     if _due_long is not None:
@@ -1379,6 +1411,14 @@ def main():
                 pid = int(info.get("pair_id"))
             except (TypeError, ValueError):
                 continue
+            try:
+                import pair_control as _pc3
+                if _pc3.is_disabled(pid):
+                    print(f"⛔ [إلغاء أزواج] الزوج #{pid:02d} ملغى — بنشيله من قائمة الإكمال.")
+                    pair_resume.clear_pair(pid)
+                    continue
+            except Exception:
+                pass
             ar_ch = next((c for c in ar_channels if c.get("pair_id") == pid), None)
             if ar_ch is None:
                 print(f"[!] RESUME: الزوج #{pid} مش موجود في المنيفست — بنشيله من قائمة الإكمال.")
