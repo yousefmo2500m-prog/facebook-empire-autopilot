@@ -4,12 +4,12 @@
   "status": "blocked_quota",
   "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch4_classified_files_short/merged.mp4'",
   "stage": "short_ar",
-  "attempts": 4,
+  "attempts": 5,
   "stages": {
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch4_classified_files_short/merged.mp4'",
-      "at": 1797461676.2564807
+      "at": 1797530746.2444437
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797461676.2565098,
-  "blocked_at": 1797461676.2564826
+  "updated": 1797530746.2444623,
+  "blocked_at": 1797530746.244445
 }
