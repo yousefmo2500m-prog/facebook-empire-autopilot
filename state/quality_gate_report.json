@@ -3,35 +3,35 @@
   "channels": {
     "fb_ch1_mythic_lore": {
       "channel_id": "fb_ch1_mythic_lore",
-      "ts": 1797531464,
+      "ts": 1797531274,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 65.5,
-        "specificity": 80,
-        "stakes": 70,
-        "curiosity": 45,
-        "brevity": 100,
+        "total": 66.2,
+        "specificity": 100,
+        "stakes": 100,
+        "curiosity": 0,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 13
       },
       "hook_after": {
-        "total": 65.5,
-        "specificity": 80,
-        "stakes": 70,
-        "curiosity": 45,
-        "brevity": 100,
+        "total": 66.2,
+        "specificity": 100,
+        "stakes": 100,
+        "curiosity": 0,
+        "brevity": 75,
         "address": 0,
-        "words": 10
+        "words": 13
       },
-      "proof_density": 0.38,
+      "proof_density": 0.59,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 19,
-        "avg_words": 7.2,
+        "sentences": 17,
+        "avg_words": 7.8,
         "long": 0,
         "banned": []
       },
@@ -175,36 +175,36 @@
     },
     "ch6_daftar_rawi": {
       "channel_id": "ch6_daftar_rawi",
-      "ts": 1797531747,
+      "ts": 1797531783,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 30.0,
-        "specificity": 50,
-        "stakes": 0,
-        "curiosity": 0,
+        "total": 65.5,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 10
       },
       "hook_after": {
-        "total": 30.0,
-        "specificity": 50,
-        "stakes": 0,
-        "curiosity": 0,
+        "total": 65.5,
+        "specificity": 80,
+        "stakes": 70,
+        "curiosity": 45,
         "brevity": 100,
         "address": 0,
-        "words": 8
+        "words": 10
       },
       "proof_density": 0.21,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 17,
-        "avg_words": 7.1,
-        "long": 0,
+        "sentences": 5,
+        "avg_words": 24.4,
+        "long": 2,
         "banned": []
       },
       "gates": {
@@ -259,35 +259,35 @@
     },
     "ch7_aldalil_alakhir": {
       "channel_id": "ch7_aldalil_alakhir",
-      "ts": 1797532074,
+      "ts": 1797532264,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 51.2,
-        "specificity": 25,
-        "stakes": 70,
-        "curiosity": 75,
-        "brevity": 75,
+        "total": 45.0,
+        "specificity": 100,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
         "address": 0,
-        "words": 11
+        "words": 8
       },
       "hook_after": {
-        "total": 51.2,
-        "specificity": 25,
-        "stakes": 70,
-        "curiosity": 75,
-        "brevity": 75,
+        "total": 45.0,
+        "specificity": 100,
+        "stakes": 0,
+        "curiosity": 0,
+        "brevity": 100,
         "address": 0,
-        "words": 11
+        "words": 8
       },
-      "proof_density": 0.55,
+      "proof_density": 0.98,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 18,
-        "avg_words": 7.9,
+        "sentences": 16,
+        "avg_words": 8.3,
         "long": 0,
         "banned": []
       },
@@ -302,7 +302,7 @@
     },
     "fb_ch5_cosmic_code": {
       "channel_id": "fb_ch5_cosmic_code",
-      "ts": 1797530846,
+      "ts": 1797530763,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -313,7 +313,7 @@
         "curiosity": 30,
         "brevity": 100,
         "address": 0,
-        "words": 9
+        "words": 10
       },
       "hook_after": {
         "total": 28.5,
@@ -322,15 +322,15 @@
         "curiosity": 30,
         "brevity": 100,
         "address": 0,
-        "words": 9
+        "words": 10
       },
-      "proof_density": 0.0,
+      "proof_density": 0.61,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 16,
-        "avg_words": 8.4,
+        "sentences": 17,
+        "avg_words": 7.5,
         "long": 0,
         "banned": []
       },
@@ -386,7 +386,7 @@
     },
     "fb_ch3_lost_epochs": {
       "channel_id": "fb_ch3_lost_epochs",
-      "ts": 1797529681,
+      "ts": 1797529501,
       "fixes": [
         "removed_banned_filler"
       ],
@@ -408,13 +408,13 @@
         "address": 0,
         "words": 8
       },
-      "proof_density": 0.0,
+      "proof_density": 0.22,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 16,
-        "avg_words": 8.8,
+        "sentences": 17,
+        "avg_words": 7.0,
         "long": 0,
         "banned": []
       },
@@ -470,13 +470,13 @@
     },
     "fb_ch4_classified_files": {
       "channel_id": "fb_ch4_classified_files",
-      "ts": 1797530289,
+      "ts": 1797530199,
       "fixes": [
         "removed_banned_filler"
       ],
       "hook_before": {
-        "total": 71.5,
-        "specificity": 100,
+        "total": 49.0,
+        "specificity": 25,
         "stakes": 70,
         "curiosity": 45,
         "brevity": 100,
@@ -484,21 +484,21 @@
         "words": 9
       },
       "hook_after": {
-        "total": 71.5,
-        "specificity": 100,
+        "total": 49.0,
+        "specificity": 25,
         "stakes": 70,
         "curiosity": 45,
         "brevity": 100,
         "address": 0,
         "words": 9
       },
-      "proof_density": 0.5,
+      "proof_density": 0.22,
       "voice_roles": [
         "narrator"
       ],
       "lint": {
-        "sentences": 6,
-        "avg_words": 17.5,
+        "sentences": 7,
+        "avg_words": 16.9,
         "long": 2,
         "banned": []
       },

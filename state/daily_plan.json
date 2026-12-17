@@ -1,14 +1,14 @@
 {
-  "start_ts": 1797529523.9,
-  "start_hhmm": "17:45",
+  "start_ts": 1797529397.2,
+  "start_hhmm": "17:43",
   "budget_sec": 21600.0,
-  "day_end_hhmm": "23:45",
+  "day_end_hhmm": "23:43",
   "stages": [
     {
-      "pair_id": 1,
+      "pair_id": 2,
       "has_long": false,
-      "deadline": 1797551123.9,
-      "deadline_hhmm": "23:45"
+      "deadline": 1797550997.2,
+      "deadline_hhmm": "23:43"
     }
   ],
   "per_pair_sec": 21600.0
