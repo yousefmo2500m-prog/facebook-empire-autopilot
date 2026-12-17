@@ -339,6 +339,57 @@ def _ensure_short_duration(
     raise RuntimeError(f"{last_err}; فشلت {max_attempts} محاولات إعادة توليد")
 
 
+def _validate_shared_clips(shared_clips: Optional[List[Path]], scene_count: int, label: str) -> None:
+    """Fail closed if a twin render was asked to reuse clips but cannot do so."""
+    if shared_clips is None:
+        return
+    clips = [Path(p) for p in shared_clips]
+    if len(clips) < int(scene_count) or any(
+        not p.exists() or p.stat().st_size < 20_000 for p in clips[:int(scene_count)]
+    ):
+        raise RuntimeError(
+            f"Twin visual sync blocked for {label}: expected {scene_count} existing clips, got {len(clips)}"
+        )
+
+
+def _clip_sha256(path: Path) -> str:
+    import hashlib
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _write_twin_visual_audit(pair_id: int, media_kind: str,
+                             ar_paths: Optional[List[Path]],
+                             en_paths: Optional[List[Path]]) -> Dict[str, Any]:
+    """Persist content hashes proving the two language renders used identical clips."""
+    ar_paths = [Path(p) for p in (ar_paths or [])]
+    en_paths = [Path(p) for p in (en_paths or [])]
+    ar_hashes = [_clip_sha256(p) for p in ar_paths if p.exists()]
+    en_hashes = [_clip_sha256(p) for p in en_paths if p.exists()]
+    identical = bool(ar_hashes) and len(ar_hashes) == len(en_hashes) and ar_hashes == en_hashes
+    entry = {
+        "scene_count": len(ar_hashes),
+        "ar_hashes": ar_hashes,
+        "en_hashes": en_hashes,
+        "identical": identical,
+    }
+    out = OUTPUT_DIR / f"pair_{int(pair_id)}_shared_visual_audit.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        current = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    except Exception:
+        current = {}
+    current[media_kind] = entry
+    out.write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[TWIN-SHARED-AUDIT] pair={pair_id} format={media_kind} scenes={entry['scene_count']} identical={identical}")
+    if not identical:
+        raise RuntimeError(f"Twin visual clips differ or are missing for pair {pair_id} {media_kind}")
+    return entry
+
+
 def produce_long_documentary(
     channel: dict,
     publish: bool = True,
@@ -408,6 +459,8 @@ def produce_long_documentary(
         print(f"[!] فحص مدة الفيلم الطويل تعذّر: {_le}")
 
     # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
+    if shared_clips is not None:
+        _validate_shared_clips(shared_clips, len(scenes), f"{ch_name} long-form")
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         print(f"[✓] Reusing {len(scenes)} Twin-Pair 16:9 HD I2V visual scenes for {ch_name} ({lang.upper()})")
         video_clips = [Path(p) for p in shared_clips[:len(scenes)]]
@@ -885,6 +938,8 @@ def execute_channel_pipeline(
     except Exception:
         pass
 
+    if shared_clips is not None:
+        _validate_shared_clips(shared_clips, len(scenes), f"{ch_name} short-form")
     if shared_clips and len(shared_clips) >= len(scenes) and all(Path(p).exists() for p in shared_clips[:len(scenes)]):
         # التوأم الإنجليزي: نفس المقاطع بالحرف (من القناة العربية) + صوت وترجمة هذه اللغة.
         # ⚠️ كان الفرع ده بياخد المقاطع وميعملش رندر أصلاً (الفيديو مبيتولدش) — دلوقتي بيرندر كامل.
@@ -1233,6 +1288,8 @@ def execute_twin_pair_pipeline(
 
     if en_ch and not _done("short_en"):
         try:
+            if not ar_clips:
+                raise RuntimeError("Twin visual sync blocked: Arabic short clips are missing")
             _en_prebuilt = None
             if ar_short_story:
                 try:
@@ -1247,6 +1304,10 @@ def execute_twin_pair_pipeline(
                 shared_clips=ar_clips,
             )
             results["short_en"] = res_short_en
+            _write_twin_visual_audit(
+                pid, "short", ar_clips,
+                (res_short_en or {}).get("video_clips")
+            )
             if publish:
                 _record("short_en", res_short_en)
                 _published_acc["short_en"] = _stage_publish_payload(res_short_en)
@@ -1311,6 +1372,8 @@ def execute_twin_pair_pipeline(
                         print(f"[!] Twin translation (long) notice: {_te}")
                         _en_long_prebuilt = None
                     _shared_long = (res_long_ar or {}).get("video_clips")
+                    if not _shared_long:
+                        raise RuntimeError("Twin visual sync blocked: Arabic long-form clips are missing")
                 res_long_en = produce_long_documentary(
                     en_ch,
                     publish=publish,
@@ -1318,6 +1381,11 @@ def execute_twin_pair_pipeline(
                     shared_clips=_shared_long,
                 )
                 results["long_en"] = res_long_en
+                _write_twin_visual_audit(
+                    pid, "long",
+                    (res_long_ar or {}).get("video_clips"),
+                    (res_long_en or {}).get("video_clips")
+                )
                 if publish:
                     _record("long_en", res_long_en)
                     _published_acc["long_en"] = _stage_publish_payload(res_long_en)

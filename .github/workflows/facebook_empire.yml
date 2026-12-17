@@ -230,10 +230,13 @@ jobs:
         env:
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
           EQ_MAX_I2V_ATTEMPTS: "2"
+          # استخدم مجمع HF الموثق أولاً، ولا تخلط الحصة المجهولة بحصص صاحب المشروع.
+          EQ_IMAGE_ORDER: "hf"
+          EQ_ANON_HF_FALLBACK: "0"
           # 🔴 سقف فشل I2V: كان مثبّت على 4 — يعني أول 4 رفض حصة (من 200 توكن!)
           # بيميت الدورة كلها. سبناه الكود يحسبه نسبيًا (ربع مجمع التوكنات ≈ 50).
           # لو حابب تثبته يدويًا: EQ_MAX_I2V_FAILURES: "50"
-          EQ_ZEROGPU_BUDGET_SEC: "1800"
+          EQ_ZEROGPU_BUDGET_SEC: "21600"
           EQ_LONG_TARGET_SEC: "440"
           EQ_LONG_MAX_SEC: "480"
           EQ_LONG_MIN_SEC: "330"

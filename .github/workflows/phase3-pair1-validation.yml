@@ -1,0 +1,133 @@
+name: Phase 3 Pair 1 Validation (No Publish)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'phase3/trigger-pair1-no-publish.txt'
+  workflow_dispatch:
+    inputs:
+      confirm_no_publish:
+        description: 'Render pair 1 only; publishing is disabled'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  render-pair-1:
+    if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-phase3-pair1-nopublish]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_no_publish == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
+      MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+      EQ_PAIR_NUM: '01'
+      EQ_IMAGE_ORDER: 'hf'
+      EQ_ANON_HF_FALLBACK: '0'
+      EQ_MAX_I2V_ATTEMPTS: '2'
+      EQ_ZEROGPU_BUDGET_SEC: '21600'
+      EQ_LONG_TARGET_SEC: '440'
+      EQ_LONG_MIN_SEC: '330'
+      EQ_LONG_MAX_SEC: '480'
+      EQ_LONG_SPLIT_SEC: '16.5'
+      EQ_LONG_MULTI_ANGLE: '0'
+      EQ_FLUX_MAX_TRY: '6'
+      EQ_VOICE_PARALLEL: '3'
+      EQ_CLIP_WORKERS: '8'
+      EQ_LONG_CLIP_WORKERS: '6'
+      EQ_STOCK_VIDEO: 'forbidden'
+      EQ_NO_STATIC_PLATES: '1'
+      EQ_WAN22_ENABLED: '1'
+      WAN22_VERIFIED_USERS: 'yousef123e'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python and FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
+
+      - name: Verify code and token pool without exposing values
+        run: |
+          python -m py_compile run_facebook_empire.py visual_engine.py content_safety.py
+          python - <<'PY'
+          import _env_loader
+          import hf_fabric
+          tokens = hf_fabric.load_tokens()
+          print(f"Hugging Face token count loaded: {len(tokens)} (values hidden)")
+          if not tokens:
+              raise SystemExit("No HF tokens were injected from GitHub Secrets")
+          PY
+
+      - name: Render pair 1 only (publishing disabled)
+        run: python -u run_facebook_empire.py --channel 01 --no-publish --keep-local
+
+      - name: Validate all four renders and audio streams
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          expected = {
+              'fb_ch1_mythic_lore_reel.mp4': 'short',
+              'fb_ch6_mythic_vault_en_reel.mp4': 'short',
+              'fb_ch1_mythic_lore_documentary_16x9.mp4': 'long',
+              'fb_ch6_mythic_vault_en_documentary_16x9.mp4': 'long',
+          }
+          root = Path('output')
+          failures = []
+          for name, kind in expected.items():
+              path = root / name
+              if not path.exists() or path.stat().st_size < 100_000:
+                  failures.append(f'{name}: missing or too small')
+                  continue
+              raw = subprocess.check_output([
+                  'ffprobe', '-v', 'error', '-show_entries',
+                  'format=duration:stream=codec_type,codec_name,width,height',
+                  '-of', 'json', str(path)
+              ], text=True)
+              meta = json.loads(raw)
+              duration = float(meta.get('format', {}).get('duration') or 0)
+              kinds = {s.get('codec_type') for s in meta.get('streams', [])}
+              if not {'video', 'audio'}.issubset(kinds):
+                  failures.append(f'{name}: missing audio/video stream ({sorted(kinds)})')
+              if kind == 'long' and not 300 <= duration <= 480:
+                  failures.append(f'{name}: long duration {duration:.1f}s outside 300–480s')
+              if kind == 'short' and not 15 <= duration <= 180:
+                  failures.append(f'{name}: short duration {duration:.1f}s outside expected range')
+              print(f'{name}: {duration:.1f}s, {path.stat().st_size} bytes, streams={sorted(kinds)}')
+          audit_path = root / 'pair_1_shared_visual_audit.json'
+          if not audit_path.exists():
+              failures.append('shared-visual audit manifest missing')
+          else:
+              audit = json.loads(audit_path.read_text(encoding='utf-8'))
+              for kind in ('short', 'long'):
+                  entry = audit.get(kind) or {}
+                  if not entry.get('identical') or not entry.get('scene_count'):
+                      failures.append(f'{kind}: Arabic/English visual clip hashes differ or are missing')
+                  else:
+                      print(f"{kind}: {entry['scene_count']} shared clips; hashes identical")
+          if failures:
+              raise SystemExit('\n'.join(failures))
+          print('PAIR 1 RENDER VALIDATION PASSED; no publishing was requested.')
+          PY
+
+      - name: Upload validated local outputs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-pair1-no-publish
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
