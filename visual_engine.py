@@ -303,6 +303,14 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
             _tail += f"Inspired look: {_vt}. "
     except Exception:
         pass
+    # 🎯 وصفة اللقطة (Phase 2 — صاحب المشروع 17-12-2026): كادر/كاميرا/انتقال/إيقاع
+    try:
+        from inspiration_policy import shot_recipe_text as _sr
+        _srt = _sr()
+        if _srt:
+            _tail += f"Shot recipe: {_srt}. "
+    except Exception:
+        pass
     _no_humans = ("" if allow_humans() else
                   ", no people, no person, no human, no face, no body")
     return (f"{prefix}{base}{_tail}"

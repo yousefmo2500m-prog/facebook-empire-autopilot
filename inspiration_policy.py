@@ -140,10 +140,61 @@ def visual_terms(channel=None):
     return ". ".join(str(vs.get(k) or "") for k in ("lighting", "color", "shots", "motion")).strip()
 
 
+def shot_recipe_text(channel=None):
+    """وصفة اللقطة المستخرجة من الفيديو المرجعي (Phase 2) — بتحقن في كل برومبت."""
+    if channel is None:
+        channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "0")}
+    try:
+        import json as _j
+        p = Path(__file__).resolve().parent / "inspiration_style" / f"pair_{_pair_of(channel) or os.environ.get('EMPIRE_PAIR_ID','0')}.json"
+        d = _j.loads(p.read_text(encoding="utf-8"))
+        sr = d.get("shot_recipe") or {}
+    except Exception:
+        return ""
+    if not sr:
+        return ""
+    bits = []
+    for k in ("subject", "framing", "camera", "transition", "transform"):
+        v = str(sr.get(k) or "").strip()
+        if v:
+            bits.append(f"{k}: {v}")
+    return ". ".join(bits)
+
+
 def visual_negative(channel=None):
     if channel is None:
         channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "1")}
     return ", ".join((visual_dna(channel) or {}).get("avoid") or [])
+
+
+def chapter_label(idx, fallback="", is_en=False):
+    """اسم محطة/فصل من بصمة القناة الملهمة (يوتيوب بيقرأ الفصول من الوصف ويحوّلها فصول زمنية).
+
+    صاحب المشروع 17-12-2026: «انت نسيت التجميعات علشان نطبعها بردو في نظمنا»
+    — الوصفة: فصل رئيسي كل ~1.5-2 دقيقة.
+    """
+    try:
+        p = Path(__file__).resolve().parent / "state" / "inspiration_style_dna.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        pid = str(os.environ.get("EMPIRE_PAIR_ID", "0") or "0")
+        ch = (data.get(pid) or data.get(channel_id_of_pair()) or {}).get("chapters") or []
+    except Exception:
+        ch = []
+    if not ch:
+        return fallback
+    # وزّع فصول الإلهام على عدد مشاهد الفيلم بنسبة موضع المشهد
+    n = max(len(ch), 1)
+    k = idx if idx < n else (n - 1)
+    lab = str(ch[k].get("label") or "").strip()
+    if not lab:
+        return fallback
+    if is_en and not any("\u0600" <= c <= "\u06FF" for c in lab):
+        return lab
+    return lab
+
+
+def channel_id_of_pair():
+    return int(os.environ.get("EMPIRE_PAIR_ID", "0") or 0)
 
 
 def _pair_of(channel):

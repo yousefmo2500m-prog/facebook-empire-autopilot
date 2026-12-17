@@ -605,6 +605,13 @@ def produce_long_documentary(
             mm = int(t_cursor) // 60
             ss = int(t_cursor) % 60
             ch_label = " ".join(str(sc.get("dialogue", "")).split()[:5]).strip() or f"Part {s_idx+1}"
+            # ⏱️ الفصول من القناة الملهمة (صاحب المشروع 17-12-2026): اسم محطة حقيقي
+            # زي «سر الصولجان» / «الكارثة» بدل أول ٥ كلمات من الحوار.
+            try:
+                from inspiration_policy import chapter_label as _ch_label
+                ch_label = _ch_label(s_idx, ch_label, is_en)
+            except Exception:
+                pass
             chapters_lines.append(f"{mm:02d}:{ss:02d} {ch_label}")
             t_cursor += float(sc.get("audio_duration", 5.5))
         chapters_block = "\n".join(chapters_lines)

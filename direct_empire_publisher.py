@@ -119,14 +119,25 @@ def compute_prime_time_schedule(channel_info: Dict[str, Any], is_long_video: boo
     - يتم إنتاج الفيديوهات مبكراً ثم جدولتها (SCHEDULED / private+publishAt) حتى تعالج خوادم يوتيوب وفيسبوك الجودة الكاملة HD وتفهرس السيو قبل النشر العلني.
     - كل زوج من الأزواج الـ 7 يأخذ موعداً متدرجاً بفارق 15 دقيقة داخل ذروة المساء.
     - إذا تم التشغيل في وقت متأخر قريب من الذروة، يضمن وجود مهلة معالجة وفهرسة لا تقل عن ساعتين قبل النشر العلني.
+
+    صاحب المشروع 17-12-2026: «ممكن تشوف عنده ساعه او وقت الزروه فقط نطبق» —
+    القناة الملهمة (@d.m007) بتنشر في **٧-١٠ أيام** (مش يومي) لكن إحنا مكملين
+    بمواعيدنا القديمة (الذروة ٨-٩:٣٠ مساءً بتوقيت القاهرة). لو حدّد ساعة معينة،
+    عدّل `EQ_YOUTUBE_PRIME_HOUR`/`EQ_YOUTUBE_PRIME_MIN` في الـworkflow وهيتطبق هنا.
     """
     import datetime as dt
+    import os as _os
     now_utc = dt.datetime.now(dt.timezone.utc)
     pair_id = int(channel_info.get("pair_id", 1) or 1)
+    try:
+        _h = int(_os.environ.get("EQ_YOUTUBE_PRIME_HOUR", "18") or "18")
+        _m = int(_os.environ.get("EQ_YOUTUBE_PRIME_MIN", "0") or "0")
+    except Exception:
+        _h, _m = 18, 0
     # الزوج الأول 18:00 UTC (8:00م القاهرة)، الزوج الثاني 18:15 UTC، ... الزوج السابع 19:30 UTC (9:30م القاهرة)
     offset_minutes = 0 if is_long_video else max(0, (pair_id - 1) * 15)
-    base_hour_utc = 17 if is_long_video else 18
-    base_min_utc = 45 if is_long_video else 0
+    base_hour_utc = 17 if is_long_video else _h
+    base_min_utc = 45 if is_long_video else _m
 
     target_utc = now_utc.replace(hour=base_hour_utc, minute=base_min_utc, second=0, microsecond=0) + dt.timedelta(minutes=offset_minutes)
 

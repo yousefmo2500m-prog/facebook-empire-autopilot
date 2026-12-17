@@ -248,6 +248,8 @@ jobs:
           # 🔴 رديف GPU مجاني (صاحب المشروع 15-12-2026): حساب Kaggle المُتحقَّق بالهاتف
           # (yousef123e) يشغّل Wan 2.2 بس لما كل مسارات HF تفشل — ومفيش أي ستوك.
           EQ_WAN22_ENABLED: "1"
+          EQ_YOUTUBE_PRIME_HOUR: "18"      # ساعة الذروة بتوقيت القاهرة (المستخدم 17-12-2026)
+          EQ_YOUTUBE_PRIME_MIN: "0"
           EQ_DAY_DEADLINE_SEC: "21600"
           EQ_CLIP_WORKERS: "8"
           EQ_LONG_CLIP_WORKERS: "6"
