@@ -140,6 +140,22 @@ def visual_terms(channel=None):
     return ". ".join(str(vs.get(k) or "") for k in ("lighting", "color", "shots", "motion")).strip()
 
 
+def compilation_recipe_text(channel=None):
+    """وصفة التجميعة (صاحب المشروع 17-12-2026): N قصص من عائلة واحدة + خيط مشترك."""
+    if channel is None:
+        channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "0")}
+    try:
+        import json as _j
+        p = Path(__file__).resolve().parent / "inspiration_style" / f"pair_{_pair_of(channel) or os.environ.get('EMPIRE_PAIR_ID','0')}.json"
+        cr = _j.loads(p.read_text(encoding="utf-8")).get("compilation_recipe") or {}
+    except Exception:
+        return ""
+    if not cr:
+        return ""
+    return (f"{cr.get('what','')} — N={cr.get('n','')}. الخيط المشترك: {cr.get('thread','')}. "
+            f"الفتح: {cr.get('opening','')}. الختام: {cr.get('closer','')}")
+
+
 def shot_recipe_text(channel=None):
     """وصفة اللقطة المستخرجة من الفيديو المرجعي (Phase 2) — بتحقن في كل برومبت."""
     if channel is None:
