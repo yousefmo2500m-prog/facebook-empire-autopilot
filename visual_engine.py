@@ -30,6 +30,21 @@ except Exception:
 
 _HF_ROTATION_IDX = (int(os.environ.get("EMPIRE_PAIR_ID", "1") or "1") - 1) * 14
 _EXHAUSTED_FLUX_TOKENS = set()
+_ANON_HF_LOCAL = threading.local()
+
+
+def _anon_hf_client(space: str):
+    """Cached per worker: use public ZeroGPU Spaces without secrets when enabled."""
+    clients = getattr(_ANON_HF_LOCAL, "clients", None)
+    if clients is None:
+        clients = {}
+        _ANON_HF_LOCAL.clients = clients
+    client = clients.get(space)
+    if client is None:
+        from gradio_client import Client
+        client = Client(space, token=None, verbose=False)
+        clients[space] = client
+    return client
 
 # ── بوابة الجودة G6 (بصريات): قالب سينمائي إلزامي ──
 # 🛡️ قائمة النفي بقت **قوية** وفيها منع صريح للعري/الجنس/الاستحمام (15-12-2026).
@@ -311,8 +326,13 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
             _tail += f"Shot recipe: {_srt}. "
     except Exception:
         pass
-    _no_humans = ("" if allow_humans() else
-                  ", no people, no person, no human, no face, no body")
+    try:
+        from content_safety import allow_humans as _allow_humans
+        _humans_allowed = bool(_allow_humans())
+    except Exception:
+        _humans_allowed = False
+    _no_humans = ("" if _humans_allowed else
+                  ", no people, no person, no human, no face, no hands, no body")
     return (f"{prefix}{base}{_tail}"
             "Zero cartoon, zero CGI, zero plastic skin, zero yellow tint, no text, no letters, "
             f"no numbers, no watermark, no logos{_no_humans}.")
@@ -359,7 +379,7 @@ def generate_flux_image(
     #    (200 حساب × ~120ث/ساعة ≈ 200 كادر/ساعة، بينما الـ 7 أزواج تحتاج ~434 كادر).
     #    فبقى Pollinations هو الأساس، وHF ZeroGPU رديف، واللوحة المحلية آخر الاحتياط.
     try:
-        if os.environ.get("EQ_IMAGE_ORDER", "pollinations").strip().lower() == "hf":
+        if os.environ.get("EQ_IMAGE_ORDER", "pollinations").strip().lower() in ("hf", "anon_hf"):
             raise RuntimeError("hf_preferred_by_env")
         import io
         import urllib.parse
@@ -512,6 +532,33 @@ def generate_flux_image(
                 except Exception as e:
                     print(f"[!] Cloudflare FLUX notice: {e}")
                     time.sleep(0.5)
+
+    # 3. Public Hugging Face FLUX.1-schnell fallback: no token, no paid endpoint.
+    # It is opt-in-safe and fail-closed; no local still/stock substitution.
+    if os.environ.get("EQ_ANON_HF_FALLBACK", "1").strip().lower() not in ("0", "false", "off"):
+        try:
+            client = _anon_hf_client("black-forest-labs/FLUX.1-schnell")
+            job = client.submit(
+                prompt=enriched_prompt,
+                seed=2026 + call_idx * 17,
+                randomize_seed=False,
+                width=target_w,
+                height=target_h,
+                num_inference_steps=4,
+                api_name="/infer",
+            )
+            res = job.result(timeout=float(os.environ.get("EQ_ANON_IMAGE_TIMEOUT", "65")))
+            img_obj = res[0] if isinstance(res, (tuple, list)) else res
+            img_path = img_obj.get("path") if isinstance(img_obj, dict) else img_obj
+            if img_path and os.path.exists(str(img_path)):
+                with Image.open(str(img_path)) as im:
+                    ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(
+                        str(out_img), "JPEG", quality=96)
+                if out_img.exists() and out_img.stat().st_size > 15000:
+                    print(f"[✓] Anonymous HF FLUX.1-schnell keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                    return True
+        except Exception as e:
+            print(f"[!] Anonymous HF FLUX unavailable for scene #{call_idx+1}: {str(e)[:120]}")
 
     return False
 
@@ -901,6 +948,40 @@ def animate_image_to_hd_video(
                     print(f"[~] Wan 2.2/Kaggle: {_r22.get('reason')}")
         except Exception as _e22:
             print(f"[~] Wan 2.2/Kaggle غير متاح للمشهد #{call_idx+1}: {_e22}")
+
+    # Public no-token LTX fallback. This was live-tested against the public Space;
+    # it is still real I2V (never a Ken Burns/static fallback).
+    if (not animated_ok and
+        os.environ.get("EQ_ANON_HF_FALLBACK", "1").strip().lower() not in ("0", "false", "off") and
+        time.monotonic() <= _I2V_DEADLINE):
+        try:
+            from gradio_client import handle_file
+            client = _anon_hf_client("Lightricks/ltx-video-distilled")
+            req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
+            job = client.submit(
+                prompt=clean_motion,
+                negative_prompt=_I2V_NEG,
+                input_image_filepath=handle_file(str(prep_img)),
+                input_video_filepath=None,
+                height_ui=i2v_h,
+                width_ui=i2v_w,
+                mode="image-to-video",
+                duration_ui=req_dur,
+                ui_frames_to_use=9,
+                seed_ui=200 + call_idx * 19,
+                randomize_seed=False,
+                ui_guidance_scale=1.0,
+                improve_texture_flag=True,
+                api_name="/image_to_video",
+            )
+            res = job.result(timeout=float(os.environ.get("EQ_ANON_I2V_TIMEOUT", "95")))
+            vp = _extract_vp(res)
+            if vp and os.path.exists(vp) and os.path.getsize(vp) > 50000:
+                shutil.copy2(vp, raw_i2v)
+                animated_ok = True
+                print(f"[✓] Anonymous HF LTX I2V animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
+        except Exception as e:
+            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {str(e)[:140]}")
 
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))

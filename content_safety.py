@@ -103,36 +103,42 @@ PERSON_VERBS = (
 
 
 def strip_humans(prompt: str) -> Tuple[str, List[str]]:
-    """يشيل أي إشارة لبشر من البرومبت. يرجّع (البرومبت الجديد، قائمة اللي اتشالت).
+    """يحذف العبارة البشرية كاملة بدل استبدال اسم الشخص بعبارة مشوّهة.
 
-    القاعدة: ممنوع بطل/ملامح — الوصف لازم يكون للموقف/الشيء نفسه.
-    الاسم البشري بيتحوّل لـ«stone artifact»، والفعل البشري والضمير بيتشالوا،
-    عشان ميجيش مشهد فيه «حجر واقف» أو «تمثال بيبص».
+    الإصدار السابق كان يحوّل حتى قيود النفي مثل ``NO people`` إلى ``stone artifact``
+    ويُبقي أجزاءً إيجابية مثل ``Egyptian detective``؛ فكان يخلط تناقضات ويولد وجوهًا.
+    هنا نحذف الجملة/العبارة التي تحتوي إنسانًا أو فعلًا بشريًا، ونُبقي وصف الشيء/المكان.
+    قيد المنع الصريح يُضاف لاحقًا في `_quality_cinematic`.
     """
     if not prompt:
         return "", []
-    hits: List[str] = []
-    out = str(prompt)
-    low = out.lower()
+    text = str(prompt).strip()
 
-    def _has(w: str) -> bool:
-        return bool(re.search(rf"(?<![a-z؀-ۿ]){re.escape(w.strip())}(?![a-z؀-ۿ])", low))
+    def _matches(chunk: str, words) -> List[str]:
+        low = chunk.lower()
+        return [w.strip() for w in words if re.search(
+            rf"(?<![a-z؀-ۿ]){re.escape(w.strip())}(?![a-z؀-ۿ])", low)]
 
-    nouns = [w.strip() for w in HUMAN_WORDS if _has(w)]
-    verbs = [w.strip() for w in PERSON_VERBS if _has(w)]
-    pron = [w.strip() for w in PRONOUNS if _has(w)]
-    hits = sorted(set(nouns + verbs + pron))
+    all_nouns = _matches(text, HUMAN_WORDS)
+    all_verbs = _matches(text, PERSON_VERBS)
+    all_pronouns = _matches(text, PRONOUNS)
+    hits = sorted(set(all_nouns + all_verbs + all_pronouns))
 
-    for w in sorted(set(verbs + pron), key=len, reverse=True):
-        out = re.sub(rf"(?<![a-z؀-ۿ]){re.escape(w.strip())}(?![a-z؀-ۿ])", " ", out, flags=re.I)
-    for w in sorted(set(nouns), key=len, reverse=True):
-        out = re.sub(rf"(?<![a-z؀-ۿ]){re.escape(w.strip())}(?![a-z؀-ۿ])",
-                     "stone artifact", out, flags=re.I)
-    # تنضيف نحوي بسيط
-    out = re.sub(r"\s{2,}", " ", out).strip(" ,.")
-    out = re.sub(r"\b(a|an) (stone artifact)", r"a \2", out, flags=re.I)
-    out = re.sub(r"\b(an) (stone artifact)", r"a \2", out, flags=re.I)
-    return out.strip(), hits
+    # فصل الجمل والعبارات المفصولة بفواصل كي لا تُرمى بقية العناصر المادية معها.
+    chunks = re.split(r"(?<=[.!?;\n])\s+|\s*,\s*", text)
+    kept = []
+    for chunk in chunks:
+        c = chunk.strip(" ,.;:—–-\t")
+        if not c:
+            continue
+        has_human = bool(_matches(c, HUMAN_WORDS) or _matches(c, PERSON_VERBS) or _matches(c, PRONOUNS))
+        if not has_human:
+            kept.append(c)
+    out = re.sub(r"\s{2,}", " ", ", ".join(kept)).strip(" ,.")
+    if not out:
+        out = ("Photorealistic 35mm view of the physical artifact or place itself, "
+               "clear material details and a visible natural camera move")
+    return out, hits
 
 
 def _hits(prompt: str, words) -> List[str]:

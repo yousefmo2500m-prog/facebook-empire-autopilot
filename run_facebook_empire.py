@@ -1133,9 +1133,13 @@ def execute_twin_pair_pipeline(
         return str((ck_stages.get(name) or {}).get("status") or "")
 
     def _done(name: str) -> bool:
-        return _st(name) == "done"
+        # A no-publish validation is a full render test: stale checkpoints must not
+        # make one language or one aspect ratio silently skip its asset generation.
+        return _checkpoint_done(ck_stages, name, publishing=publish)
 
     def _done_list() -> list:
+        if not publish:
+            return []
         return [k for k, v in ck_stages.items() if str((v or {}).get("status")) == "done"]
 
     print(f"\n{'*'*75}")
@@ -1158,11 +1162,15 @@ def execute_twin_pair_pipeline(
     _published_acc: Dict[str, Any] = dict(ck_published)
 
     def _record(stage: str, res: Dict[str, Any]) -> None:
-        """يسجّل نجاح مرحلة ويخزّن مخرجاتها للإكمال."""
-        try:
-            pair_resume.mark_stage_done(pid, stage, (res or {}).get("publish"))
-        except Exception as _me:
-            print(f"[!] resume mark notice: {_me}")
+        """يسجّل نجاح الرندر والنشر؛ لا يخفي أخطاء النشر كمرحلة مكتملة."""
+        payload = _stage_publish_payload(res)
+        if not _facebook_publish_accepted(res):
+            fb = payload.get("platforms", {}).get("facebook") or {}
+            raise RuntimeError(
+                f"Facebook publish not accepted for {stage}: "
+                f"{fb.get('status') or payload.get('status') or 'missing result'}"
+            )
+        pair_resume.mark_stage_done(pid, stage, payload)
 
     def _blocked(stage: str, err: str = "") -> bool:
         """يسجّل الزوج واقفًا عند المرحلة دي عشان يكمل من نفس القصة في التشغيل الجاي.
@@ -1172,6 +1180,9 @@ def execute_twin_pair_pipeline(
         اللي مالتشرش له. بنسجّله في كل الفشل مش بس فشل الحصة.
         """
         _reason = quota_guard.reason() if quota_guard.is_exhausted() else (f"فشل المرحلة: {err}" if err else "فشل غير محدد")
+        if not publish:
+            print(f"[NO-PUBLISH TEST] {stage} failed; durable resume/publish state left untouched: {_reason}")
+            return True
         try:
             pair_resume.block_pair(
                 pid, stage, ar_short_story, ar_long_story,
@@ -1212,7 +1223,7 @@ def execute_twin_pair_pipeline(
             ar_clips = res_short_ar.get("video_clips")
             if publish:
                 _record("short_ar", res_short_ar)
-                _published_acc["short_ar"] = (res_short_ar or {}).get("publish")
+                _published_acc["short_ar"] = _stage_publish_payload(res_short_ar)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Shorts (AR) pipeline: {e}")
             import traceback as _tb; _tb.print_exc()
@@ -1238,7 +1249,7 @@ def execute_twin_pair_pipeline(
             results["short_en"] = res_short_en
             if publish:
                 _record("short_en", res_short_en)
-                _published_acc["short_en"] = (res_short_en or {}).get("publish")
+                _published_acc["short_en"] = _stage_publish_payload(res_short_en)
             if res_short_en.get("temp_dir"):
                 shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
         except Exception as e:
@@ -1281,7 +1292,7 @@ def execute_twin_pair_pipeline(
                 ar_long_story = res_long_ar.get("story") or ar_long_story
                 if _long_publish:
                     _record("long_ar", res_long_ar)
-                    _published_acc["long_ar"] = (res_long_ar or {}).get("publish")
+                    _published_acc["long_ar"] = _stage_publish_payload(res_long_ar)
             except Exception as e:
                 print(f"[!] Error in Twin Pair #{pid} Long-Form (AR) pipeline: {e}")
                 import traceback as _tb; _tb.print_exc()
@@ -1309,7 +1320,7 @@ def execute_twin_pair_pipeline(
                 results["long_en"] = res_long_en
                 if publish:
                     _record("long_en", res_long_en)
-                    _published_acc["long_en"] = (res_long_en or {}).get("publish")
+                    _published_acc["long_en"] = _stage_publish_payload(res_long_en)
                 if res_long_en.get("temp_dir"):
                     shutil.rmtree(res_long_en["temp_dir"], ignore_errors=True)
             except Exception as e:
@@ -1338,6 +1349,36 @@ def execute_twin_pair_pipeline(
         shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
 
     return results
+
+
+def _resume_needs_long(stages: Dict[str, Any], has_english: bool = True) -> bool:
+    """Return true if either long-form twin still needs rendering/publishing."""
+    required = ["long_ar"] + (["long_en"] if has_english else [])
+    return any(
+        str((stages.get(stage) or {}).get("status") or "") != "done"
+        for stage in required
+    )
+
+
+def _stage_publish_payload(res: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Unify publisher result names: shorts return publish_result, longs publish."""
+    if not isinstance(res, dict):
+        return {}
+    value = res.get("publish") or res.get("publish_result") or {}
+    return value if isinstance(value, dict) else {}
+
+
+def _facebook_publish_accepted(res: Optional[Dict[str, Any]]) -> bool:
+    """A stage is publish-complete only if Facebook accepted/scheduled it."""
+    fb = _stage_publish_payload(res).get("platforms", {}).get("facebook") or {}
+    return str(fb.get("status") or "").lower() in {
+        "success", "scheduled", "already_scheduled"
+    }
+
+
+def _checkpoint_done(stages: Dict[str, Any], name: str, publishing: bool = True) -> bool:
+    """No-publish validation must re-render every stage, not trust old done flags."""
+    return bool(publishing and str((stages.get(name) or {}).get("status") or "") == "done")
 
 
 def main():
@@ -1464,7 +1505,10 @@ def main():
                 continue
             en_ch = None if args.ar_only else en_by_pair.get(pid)
             _stages = info.get("stages") or {}
-            _long_pending = str((_stages.get("long_ar") or {}).get("status") or "") != "done"
+            # Long-form is a two-channel stage: if Arabic is done but the English
+            # twin is blocked, still resume so AR clips can be reconstructed and
+            # shared with EN without republishing the already-complete Arabic post.
+            _long_pending = _resume_needs_long(_stages, has_english=bool(en_ch))
             execute_twin_pair_pipeline(
                 pid=pid,
                 ar_ch=ar_ch,
