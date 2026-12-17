@@ -2,13 +2,13 @@
   "status": "blocked_quota",
   "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch7_aldalil_alakhir_short/merged.mp4'",
   "stage": "short_ar",
-  "blocked_at": 1797535082.967092,
+  "blocked_at": 1797537218.5072544,
   "attempts": 7,
   "stages": {
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch7_aldalil_alakhir_short/merged.mp4'",
-      "at": 1797535082.9670904
+      "at": 1797537218.5072527
     },
     "short_en": {
       "status": "pending"
@@ -21,5 +21,5 @@
     }
   },
   "published": {},
-  "updated": 1797535082.9671166
+  "updated": 1797537218.5072773
 }

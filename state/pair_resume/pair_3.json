@@ -9,7 +9,7 @@
     "short_ar": {
       "status": "blocked",
       "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_fb_ch3_lost_epochs_short/merged.mp4'",
-      "at": 1797533326.6984086
+      "at": 1797535533.1023574
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797533326.698444,
-  "blocked_at": 1797533326.6984105
+  "updated": 1797535533.1023786,
+  "blocked_at": 1797535533.102359
 }
