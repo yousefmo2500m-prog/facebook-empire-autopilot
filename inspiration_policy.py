@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Channel inspiration links and originality policy; links are references, not content feeds."""
 import json
+import os
 from pathlib import Path
 from branding_manifest import MASTER_EMPIRE_CHANNELS
 
@@ -21,11 +22,13 @@ ORIGINALITY_RULE = (
 # الرابط لوحده ميفيدش الموديل لأنه مش بيفتحه. اللي بيفيد هو خصائص الأسلوب:
 # إزاي بيفتحوا الحلقة، إيقاعهم، إزاي بيبنوا التشويق، وإيه شكل العنوان.
 STYLE_DNA = {
-    1: {  # سرداب الأساطير ← مرجع: هورس (أساطير وحضارات)
-        "hook_style": "يبدأ بسؤال وجودي عن حضارة ضاعت، أو بلحظة كشف أثر مستحيل",
-        "pacing": "بطيء مهيب في أول 5 ثواني، بعدها تصعيد أسطوري سريع",
-        "title_shape": "اسم المكان + المفارقة + تحذير ('سرّ… اللي محدش عارف يفسره')",
-        "signature": "ربط الأسطورة بحاجة في عصرنا (نبوءة/لعنة/اكتشاف حديث)",
+    1: {  # سرداب الأساطير ← مرجع: @d.m007 / horus007atef (تحليل 110 فيديو — 2026-12-17)
+        "hook_style": "يبدأ بسر/سؤال مثير للفضول عن كنز مفقود أو مكان ممنوع ('ماذا وجدوا في…؟' / 'سرّ… اللي محدش عارف يفسره')",
+        "pacing": "مقدمة بطيئة مهيبة بضمير الجمع (نحن/اكتشافنا) → تصعيد أسطوري سريع → لحظة كشف صادمة → نهاية مفتوحة بسؤال",
+        "title_shape": "قوسين: عنوان رئيسي + | + جملة درامية، وبأرقام وإيموجي تحذيرية (⚠️ 😱 🤔 💎 🗝️) — مثال: «سر الـ177 صندوق 📦💰: كنز فرسان المعبد…»",
+        "signature": "كنوز وحضارات ضائعة (أتلانتس/أغارثا/يلدورادو/كنز الممالك) + بوابات أبعاد + كون متكرر اسمه «أتباع حورس»",
+        "cadence": "فيديو كل 7-10 أيام + حلقة مجمعة كل فترة",
+        "languages": "عربي + إنجليزي (نفس المحتوى مترجم)",
     },
     2: {  # بين العوالم ← مرجع: لينا باسيوني (دراما نفسية واقعية)
         "hook_style": "يبدأ بجملة حوار أو موقف عائلي عادي بيتحول لكابوس",
@@ -106,9 +109,41 @@ def inspiration_guidance(channel):
         lines.append(f"- الإيقاع: {dna.get('pacing', '')}")
         lines.append(f"- شكل العنوان: {dna.get('title_shape', '')}")
         lines.append(f"- البصمة المميزة: {dna.get('signature', '')}")
+        _vs = visual_dna(channel)
+        if _vs:
+            lines.append("البصمة البصرية للقناة الملهمة (خد الشكل مش المحتوى):")
+            for k, lbl in (("lighting", "الإضاءة"), ("color", "الألوان"),
+                           ("shots", "اللقطات"), ("motion", "الحركة")):
+                if _vs.get(k):
+                    lines.append(f"- {lbl}: {_vs[k]}")
         lines.append("⚠️ خد الشكل والإيقاع بس. المحتوى والقصص والأسماء لازم تكون من عندنا 100%.")
     lines.append("ORIGINALITY REQUIREMENTS: " + ORIGINALITY_RULE)
     return "\n".join(lines)
+
+
+def visual_dna(channel):
+    """البصمة البصرية للقناة الملهمة (إضاءة/ألوان/لقطات/حركة) من state/inspiration_style_dna.json"""
+    p = Path(__file__).resolve().parent / "state" / "inspiration_style_dna.json"
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        rec = data.get(str(channel.get("pair_id"))) or data.get(channel.get("slug")) or {}
+        return rec.get("visual_style") or {}
+    except Exception:
+        return {}
+
+
+def visual_terms(channel=None):
+    """نص بيتحقن في البرومبت البصري لكل مشهد."""
+    if channel is None:
+        channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "1")}
+    vs = visual_dna(channel)
+    return ". ".join(str(vs.get(k) or "") for k in ("lighting", "color", "shots", "motion")).strip()
+
+
+def visual_negative(channel=None):
+    if channel is None:
+        channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "1")}
+    return ", ".join((visual_dna(channel) or {}).get("avoid") or [])
 
 
 def _pair_of(channel):

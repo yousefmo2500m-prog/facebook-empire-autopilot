@@ -295,6 +295,14 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
     _anchor = style_anchor()
     _tail = (f". Same film as the rest of the episode: {_anchor}. "
              if _anchor else ". ")
+    # 📌 بصمة القناة الملهمة (صاحب المشروع 17-12-2026) — إضاءة/ألوان/لقطات/حركة
+    try:
+        from inspiration_policy import visual_terms as _vterms
+        _vt = _vterms()
+        if _vt:
+            _tail += f"Inspired look: {_vt}. "
+    except Exception:
+        pass
     _no_humans = ("" if allow_humans() else
                   ", no people, no person, no human, no face, no body")
     return (f"{prefix}{base}{_tail}"

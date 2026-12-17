@@ -31,6 +31,7 @@ MASTER_EMPIRE_CHANNELS = [
         "name": "سِـرداب الأسـاطـيـر",
         "lang": "ar",
         "reference_url": "https://www.facebook.com/horus007atef",
+            "reference_url_youtube": "https://www.youtube.com/@d.m007",
         "tagline": "قصص الأولين • ملاحم الحضارات المفقودة • أساطير ما وراء الخيال",
         "bio": "قصص وملاحم أسطورية، خوارق الشعوب القديمة، وأسرار ما قبل الطوفان بالعامية المصرية الدرامية.",
         "voice_style": "atef_narrator",
