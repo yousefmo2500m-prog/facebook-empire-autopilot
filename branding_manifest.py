@@ -62,6 +62,7 @@ MASTER_EMPIRE_CHANNELS = [
             "سلسلة كائنات الأساطير القديمة"
         ],
         "pair_id": 1,
+        "presenter_avatar_path": "branding/pair_1_presenter_badge.png",
         "twin_slug": "ch8_mythic_vault_en",
         "twin_channel_id": "fb_ch6_mythic_vault_en",
         "fb_page_name": "سرداب الأساطير"
@@ -362,6 +363,7 @@ MASTER_EMPIRE_CHANNELS = [
         "account_id": "6afdcf28c567c48b0ad52b98",
         "page_id": "1439823825882075",
         "pair_id": 1,
+        "presenter_avatar_path": "branding/pair_1_presenter_badge.png",
         "twin_slug": "ch1_serdab_alasateer",
         "twin_channel_id": "fb_ch1_mythic_lore",
         "seasons": [

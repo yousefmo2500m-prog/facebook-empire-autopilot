@@ -596,6 +596,33 @@ def _generate_flux_thumbnail_artwork(
     return False
 
 
+def _apply_pair1_avatar_badge(image):
+    """إضافة أفاتار العلامة أعلى يمين غلاف الزوج1 فقط؛ لا يمسّ صور المشاهد."""
+    try:
+        if str(os.environ.get("EMPIRE_PAIR_ID", "0")) != "1":
+            return image
+        from PIL import Image, ImageDraw, ImageOps
+        avatar_path = Path(__file__).resolve().parent / "branding" / "pair_1_presenter_badge.png"
+        if not avatar_path.is_file():
+            return image
+        base = image.convert("RGBA")
+        with Image.open(avatar_path) as src:
+            avatar = src.convert("RGBA")
+            side = max(64, int(min(base.width, base.height) * 0.15))
+            avatar = ImageOps.fit(avatar, (side, side), method=Image.Resampling.LANCZOS)
+        margin = max(12, int(base.width * 0.025))
+        x, y = base.width - side - margin, margin
+        pad = max(3, side // 28)
+        # إطار داكن رفيع + حلقة ذهبية؛ تُفصل صورة الهوية بصريًا عن بطل القصة.
+        dr = ImageDraw.Draw(base)
+        dr.ellipse((x-pad, y-pad, x+side+pad, y+side+pad), fill=(8, 12, 20, 235), outline=(232, 183, 72, 255), width=pad)
+        base.alpha_composite(avatar, (x, y))
+        return base.convert("RGB")
+    except Exception as exc:
+        print(f"[!] pair1 avatar badge skipped: {exc}")
+        return image
+
+
 def _enhance_and_composite_viral_thumbnail(
     raw_16x9_path: Path,
     hook_3words: str,
@@ -682,6 +709,7 @@ def _enhance_and_composite_viral_thumbnail(
     drw.text((tx, ty), sh_3w, font=t_font, fill=scheme["hook_fill"])
 
     final_16x9 = Image.alpha_composite(bg_16x9.convert("RGBA"), ov).convert("RGB")
+    final_16x9 = _apply_pair1_avatar_badge(final_16x9)
     final_16x9.save(str(out_16x9_jpg), "JPEG", quality=96)
 
     # 2. بناء النسخة الرأسية 9:16 (1080x1920)
@@ -729,6 +757,7 @@ def _enhance_and_composite_viral_thumbnail(
         drw_v.text((vx, vy), sh_3w, font=v_font, fill=scheme["hook_fill"])
 
         final_9x16 = Image.alpha_composite(bg_9x16.convert("RGBA"), ov_v).convert("RGB")
+        final_9x16 = _apply_pair1_avatar_badge(final_9x16)
         final_9x16.save(str(out_9x16_jpg), "JPEG", quality=96)
 
     arr_f = np.asarray(final_16x9, dtype=np.float32)
@@ -760,7 +789,7 @@ def _run_multimodal_vision_judge_on_thumbnails(
         f"أمامك 3 صور مصغرة مرشحة (Variant A, Variant B, Variant C) بنفس الترتيب.\n"
         f"افحص كل صورة بصرياً بدقة شديدة:\n"
         f"1. السطوع والوضوح الفوري: هل الصورة ساطعة ومشعة وتخطف العين في أقل من 0.3 ثانية على الموبايل أم معتمة؟\n"
-        f"2. التكوين البصري: هل الدليل/العنصر الغامض للقصة واضح ومكبر في مركز الكادر بجانب المكان؟ (ممنوع أي شخص/وجه/يد — ارفض أي صورة فيها بشر أو أي محتوى عري/جنسي).\n"
+        f"2. التكوين البصري: هل الدليل/العنصر الغامض للقصة واضح ومكبر في مركز الكادر بجانب المكان؟ (يُرفض أي شخص/وجه/يد داخل مشهد القصة؛ يُسمح فقط بأفاتار العلامة الدائري الصغير في أعلى اليمين للزوج1، ولا يُحسب بطلًا للمشهد).\n"
         f"3. النص المكتوب على الصورة: هل النص العربي المكتوب داخل الإطار السفلي واضح وكامل وليس مجرد نقاط '...'؟ (أعطِ درجة 0 لأي صورة مكتوب عليها '...' فقط!).\n"
         f"أخرج JSON فقط بهذا الشكل:\n"
         f'{{"vision_scores": {{"A": 96, "B": 89, "C": 92}}, "vision_winner": "A", "vision_critique_ar": "تحليل بصري دقيق لسبب تفوق الصورة الفائزة وما يميزها"}}'
