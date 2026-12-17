@@ -1,0 +1,4 @@
+# Keep full copied YouTube descriptions and downloaded source thumbnails local for analysis only;
+# publish the derived summaries and formulas, not a bundle of other creators' copyrighted assets.
+/pair_1_catalog_metadata.json
+/pair_1_thumbnails/*.jpg
