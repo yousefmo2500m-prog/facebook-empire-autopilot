@@ -1,0 +1,463 @@
+{
+  "project": "Phase 3 pilot — Pair 1 / Mythic Vault",
+  "status": "SCRIPT_AND_PACKAGING_READY_RENDER_NOT_STARTED",
+  "fiction_disclaimer": "Original fictional fantasy; do not market as true history or verified events.",
+  "twin_rule": "Arabic and English use identical generated visuals per format; only narration, subtitles, title, description, and CTA language differ.",
+  "visual_safety": "Object/place-only visuals; no hero face, no hands, no sexual content, no stock footage; movement in every shot at normal speed.",
+  "long": {
+    "target_duration_sec": 370,
+    "allowed_duration_sec": [
+      300,
+      480
+    ],
+    "aspect_ratio": "16:9",
+    "chapters_provisional": [
+      {
+        "time": "00:00",
+        "ar": "القرص اللي لف لوحده",
+        "en": "The Disk That Turned Alone"
+      },
+      {
+        "time": "01:02",
+        "ar": "مدينة المرايات",
+        "en": "The Mirror City"
+      },
+      {
+        "time": "02:04",
+        "ar": "المنارة اللي كانت قفل",
+        "en": "The Lighthouse That Was a Lock"
+      },
+      {
+        "time": "03:05",
+        "ar": "المعبد الغارق",
+        "en": "The Drowned Temple"
+      },
+      {
+        "time": "04:07",
+        "ar": "الرسالة مش خريطة كنز",
+        "en": "A Message, Not a Treasure Map"
+      },
+      {
+        "time": "05:08",
+        "ar": "العلامة الرابعة",
+        "en": "The Fourth Mark"
+      }
+    ],
+    "scenes": [
+      {
+        "scene": 1,
+        "chapter": "The Disk",
+        "dialogue": {
+          "ar": "في قبوٍ ملحيّ تحت هضبة منسية، قرص نحاس بدأ يلف لوحده رغم إن مفيش هوا ولا حد لمسه، وفجأة ظهرت عليه تلات خطوط منورة. والتراب حواليه كان بيرجع مكانه مع كل لفة، كأن القبو بيتنفس ببطء.",
+          "en": "In a salt cellar beneath a forgotten plateau, a copper disk began turning by itself. No wind moved there, and no hand touched it, yet three lines suddenly glowed. Dust around it settled back into place with every turn, as if the cellar were breathing slowly."
+        },
+        "visual_prompt_en": "16:9 cinematic macro push-in on a weathered copper disk rotating on salt-stained stone, three engraved channels ignite one by one; object-only, no people, continuous natural-speed motion.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 2,
+        "chapter": "The Disk",
+        "dialogue": {
+          "ar": "الخطوط ما كانتش بتشاور على كنز واحد؛ كل خط رسم مكان مختلف، وكل مكان اتشال اسمه من الخرائط بعد حكاية محدش قدر يفسرها. الأسماء اختفت، لكن العلامات فضلت موجودة، كأن حد محا الطريق وترك سبب الاختفاء.",
+          "en": "The lines did not point to one treasure. Each drew a different place, and every place had vanished from maps after an event no one could explain. The names were gone, but the symbols remained, as though someone erased the route yet left the reason behind."
+        },
+        "visual_prompt_en": "Overhead tracking move across an old parchment map as three copper-colored routes appear and map labels fade into blank fibers; no readable text, no people.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 3,
+        "chapter": "The Disk",
+        "dialogue": {
+          "ar": "القرص ماكانش بيشتغل غير لما نقطة مية تقع في تجويفه، وساعتها النحاسة تسخن وتطلع منها ريحة طين وموج وريح صحراوية. كل قطرة كانت ترسم لحظة صغيرة على النحاس، وبعدها تختفي قبل ما نلحق نفهمها.",
+          "en": "The disk worked only when a drop of water landed in its hollow. Then the copper warmed, carrying the scent of mud, sea spray, and desert wind. Each drop drew a brief image on the copper, then vanished before we could understand it."
+        },
+        "visual_prompt_en": "Extreme close-up of one water droplet falling into the disk and rippling across engraved grooves; warm copper highlights, realistic fluid motion.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 4,
+        "chapter": "The Disk",
+        "dialogue": {
+          "ar": "أول خط خدنا لمدينة مرايات مدفونة في الرمل، بيوتها من حجر أبيض، وكل شباك فيها بيعكس سماء مش موجودة فوقها. الرمل كان بيتحرك حوالين الأساسات، لكن الشبابيك العاكسة فضلت ثابتة زي عيون مفتوحة.",
+          "en": "The first line led to a city of mirrors buried in sand. Its pale stone houses reflected a sky that did not exist above them. Sand shifted around the foundations, while the reflective windows stayed fixed like open eyes."
+        },
+        "visual_prompt_en": "Wide crane reveal of pale stone rooftops emerging from windblown desert dunes, mirrored windows reflecting an impossible star field; no people.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 5,
+        "chapter": "Mirror City",
+        "dialogue": {
+          "ar": "في قلب المدينة كان فيه بير ناشف، لكن قاعه مغطى بطبقة زجاج سودا، بتلمع كل ما الشمس تختفي وراء الكثبان. الزجاج ماكانش بيعكس القبو؛ كان بيورّي نجومًا طالعة في عز النهار.",
+          "en": "At the city’s center stood a dry well, its bottom covered in black glass that shimmered whenever the sun sank behind the dunes. The glass reflected no cellar; it showed stars appearing in broad daylight."
+        },
+        "visual_prompt_en": "Descending camera move into an abandoned dry well; black glass at the bottom catches a moving stripe of sunset and glints.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 6,
+        "chapter": "Mirror City",
+        "dialogue": {
+          "ar": "جنب البير، نقش دائري بيحكي إن أهل المدينة خبّوا اسمها بنفسهم، عشان جيش بعيد مايعرفش طريق المية اللي بتنقذهم. النقش ذكر إنهم فضلوا العطش المؤقت على إن المية تقع في إيد المعتدين.",
+          "en": "Beside the well, a circular carving said the people had hidden their own city so a distant army could never find the water that kept them alive. The carving said they chose temporary thirst over letting an invading force seize their water."
+        },
+        "visual_prompt_en": "Slow lateral track across a weathered circular stone carving beside the well; sand slips from the grooves as sunlight changes.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 7,
+        "chapter": "Mirror City",
+        "dialogue": {
+          "ar": "لما القرص اتحط فوق النقش، الخط الأول انطفى، وظهر مكانه رمز موجة؛ كأن المدينة ما اختفتش، هي بس قفلت بابها. مع اختفاء الضوء، بان تحت الرمز أثر دائري ماكانش ظاهر قبل ما القرص يلمسه.",
+          "en": "When the disk rested on the carving, its first line went dark and a wave symbol appeared—as if the city had not vanished, but simply closed its door. As the glow faded, a circular trace appeared beneath the symbol, invisible before the disk touched it."
+        },
+        "visual_prompt_en": "The disk settles into the circular carving; its first groove dims and a wave-shaped reflection travels across the stone.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 8,
+        "chapter": "Mirror City",
+        "dialogue": {
+          "ar": "الخط التاني وصل لمنارة فوق جزيرة مش باينة من الشط، ومفيش في قاعدتها باب ولا درج يطلع للقمة. الجزيرة كانت أصغر من إنها تظهر في الخرائط القديمة، ومع ذلك ضوءها كان يوصل بعيد.",
+          "en": "The second line led to a lighthouse on an island invisible from shore. Its foundation had no door, and no stairs climbed to its lantern room. The island was too small for old maps, yet its beam reached impossibly far."
+        },
+        "visual_prompt_en": "Wide approach to a solitary stone lighthouse on a remote island through sea mist; camera glides above moving water, no people.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 9,
+        "chapter": "The Lighthouse",
+        "dialogue": {
+          "ar": "كل ليلة كان ضوء المنارة يلف عكس اتجاه البحر، ويرسم دايرة كاملة على المية، وبعدها يختفي من غير ما ينور الطريق. كل لفة للضوء كانت تبعد الموج عن الشاطئ، مش تقرّب سفينة من الجزيرة.",
+          "en": "Each night, the lighthouse beam turned against the sea, drawing a full circle across the water before disappearing without lighting any route. With every turn, the light pushed waves away from shore instead of guiding ships toward the island."
+        },
+        "visual_prompt_en": "The lighthouse beam rotates backward over the waves, draws a circle, then disappears; fluid continuous orbit, natural speed.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 10,
+        "chapter": "The Lighthouse",
+        "dialogue": {
+          "ar": "جوا العدسة النحاسية لقينا كتابة بتقول إن النور مش إشارة للسفن؛ كان قفل، يمنع أي مركب من الاقتراب وقت العاصفة. على حافة العدسة، خدوش دقيقة بترسم موجة بتتقفل على نفسها زي باب.",
+          "en": "Inside its copper lens, an inscription revealed the light was no signal for ships. It was a lock, keeping every vessel away during the storm. Fine scratches along the lens edge formed a wave folding inward like a closing door."
+        },
+        "visual_prompt_en": "Macro view through a tarnished copper Fresnel lens as storm reflections reveal fine symbolic etchings; no legible lettering.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 11,
+        "chapter": "The Lighthouse",
+        "dialogue": {
+          "ar": "لما القرص قابل العدسة، البحر سكت لحظة، وانسحب الموج كاشفًا درجات حجرية نازلة تحت سطح الجزيرة، ثم رجع يغطيها. الدرجات ظهرت لثواني قليلة، كأن البحر بيسمح بنظرة واحدة وبعدين يسحبها.",
+          "en": "When the disk touched the lens, the sea fell silent for a moment. Waves withdrew, exposing stone steps beneath the island, then rushed back over them. The steps appeared for only seconds, as if the sea allowed one glimpse before covering them again."
+        },
+        "visual_prompt_en": "Water pulls back from the island and exposes ancient submerged steps; camera follows the edge of the retreating wave.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 12,
+        "chapter": "The Lighthouse",
+        "dialogue": {
+          "ar": "في آخر السلم كانت خريطة محفورة على الصخر، وعليها نفس الدواير التلاتة، لكن المدينة الرملية والمنارة اتعلم عليهم بخط أسود. الخريطة كانت بتتحرك مع البلل، وكل خط يقفل على رمز قبل ما يختفي.",
+          "en": "At the bottom lay a map carved in rock, marked with the same three circles. The desert city and lighthouse had both been crossed out in black. The map shifted when wet, and each line closed around a symbol before fading."
+        },
+        "visual_prompt_en": "Top-down tracking over a rock-carved map with three circles; two dark mineral lines cross out two symbols.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 13,
+        "chapter": "The Drowned Temple",
+        "dialogue": {
+          "ar": "الخط الأخير مشي مع مجرى النيل في الحكاية، لحد معبد غارق تحت طبقة مية صافية، ما بتتحركش حتى مع الريح. المية فوقه فضلت ساكنة بصورة غير طبيعية، كأنها سقف زجاجي مش نهر.",
+          "en": "The final line followed the river in the legend to a temple beneath clear water, a surface that never rippled, even when the wind rose. The water above it stayed unnaturally still, more like a glass ceiling than a river."
+        },
+        "visual_prompt_en": "A clear river surface parts above the roofline of a submerged stone temple; camera descends beneath the water without a cut.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 14,
+        "chapter": "The Drowned Temple",
+        "dialogue": {
+          "ar": "على مدخل المعبد، تماثيل حجرية بلا ملامح كانت شايلة أوعية فاضية، وكل وعاء فيه شق صغير يطلع منه صوت جرس مكتوم. الغبار العالق بين التماثيل اتحرك مع رنة بعيدة، رغم إن القاعة ما فيهاش هوا.",
+          "en": "At the entrance, faceless stone figures carried empty bowls. A tiny crack in each bowl released the muffled sound of a bell. Dust between the statues moved with a distant ring, although no wind entered the chamber."
+        },
+        "visual_prompt_en": "Slow dolly past faceless stone statues holding cracked empty bowls; faint ripples and suspended silt move naturally.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 15,
+        "chapter": "The Drowned Temple",
+        "dialogue": {
+          "ar": "جوه القاعة، جدار كامل بيشرح إن المية اتقفلت على المعبد بإرادة أهله، عشان سر قديم مايتحولش لسلاح. العلامات ما شرحتش مين كان عايش هنا، لكنها شرحت ليه المكان اتقفل.",
+          "en": "Inside, an entire wall explained that the people had sealed the temple under water by choice, so an ancient secret could never become a weapon. The symbols never named the people who lived here; they explained why the place was sealed."
+        },
+        "visual_prompt_en": "A submerged chamber wall of abstract carved symbols catches a narrow beam; water caustics travel across stone.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 16,
+        "chapter": "The Drowned Temple",
+        "dialogue": {
+          "ar": "القرص بدأ يرن، وكل رنة حرّكت موجة صغيرة ناحية نقش مختلف؛ التلات حكايات كانوا أجزاء من رسالة واحدة مش خريطة كنز. الصوت كان بيزيد لما الرنة تقرب من كل رسم، وبعدين يسكت فجأة.",
+          "en": "The disk began to ring. Each note sent a small wave toward a different carving. The three tales were pieces of one message, not a treasure map. The sound grew stronger near each carving, then stopped without warning."
+        },
+        "visual_prompt_en": "The copper disk vibrates and rings; three tiny concentric ripples travel toward three separate carvings in sequence.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 17,
+        "chapter": "The Message",
+        "dialogue": {
+          "ar": "الرسالة قالت إن المدن اختارت تختفي: واحدة خبّت موردها، والتانية خبّت طريقها، والتالتة حبست سرها تحت المية. ولا واحدة من المدن اختفت بالغصب؛ كل حكاية انتهت بقرار صعب وثمن واضح.",
+          "en": "The message said the cities had chosen to disappear: one hid its water, another concealed its route, and the third locked its secret beneath the river. None of the cities vanished by force; each tale ended with a difficult choice and a visible cost."
+        },
+        "visual_prompt_en": "Three environments answer in matched visual beats: black-glass well, circling lighthouse beam, and underwater temple bell; flowing match-cut sequence.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 18,
+        "chapter": "The Message",
+        "dialogue": {
+          "ar": "لكن السؤال الأصعب كان: مين صنع القرص؟ على ظهره ظهرت آثار حروف ممسوحة، كأن حد حاول يمسح اسم صانعه من التاريخ. الحروف الممحوة كانت أعمق من باقي العلامات، كأن الإخفاء حصل بعد صناعة القرص.",
+          "en": "But the harder question remained: who made the disk? On its reverse, faint letter marks showed where someone had tried to erase its maker’s name. The erased letters cut deeper than the other marks, as if the removal happened after the disk was made."
+        },
+        "visual_prompt_en": "Macro glide over the reverse of the disk as worn letter-like marks appear under a moving amber reflection; no readable words.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 19,
+        "chapter": "The Message",
+        "dialogue": {
+          "ar": "لما اتجمعت الخطوط، بان إن كل رمز بيشير لبوابة اتقفلت من الداخل، مش لمكان لازم حد يفتحه أو يسرق اللي جواه. على أطراف الأبواب ظهرت آثار إغلاق من الداخل، مش خدوش اقتحام من بره.",
+          "en": "When the lines aligned, every symbol pointed to a gate sealed from the inside—not to a place someone was meant to break into or rob. Along each gate, the marks showed closure from within, not damage caused by an outside attack."
+        },
+        "visual_prompt_en": "Three engraved gates align in a single overhead composition, each stone seal visibly closed from within; no people.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 20,
+        "chapter": "The Message",
+        "dialogue": {
+          "ar": "وفي النص ظهر فراغ رابع، أملس تمامًا، لا عليه نقش ولا خدش؛ مساحة مقصودة، مش أثر اتآكل مع الزمن. الفراغ كان أنضف من النحاس حواليه، كأن حد حافظ عليه لليوم ده.",
+          "en": "Then a fourth space appeared in the center, perfectly smooth, without a carving or scratch. It was deliberate, not damage worn away by time. The blank space was cleaner than the surrounding copper, as if someone had protected it for this moment."
+        },
+        "visual_prompt_en": "A smooth fourth circle emerges between the three grooves as fine dust lifts from the disk; controlled close orbit.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 21,
+        "chapter": "The Fourth Mark",
+        "dialogue": {
+          "ar": "نقطة المية اللي بدأت الحكاية رجعت تتحرك فوق النحاس، وراحت للفراغ الرابع، فرسمت تحته شكل القبو نفسه بكل تفاصيله. المية اتحركت في الاتجاه العكسي، ورسمت سقف القبو وبلاطه وشقوقه واحدة واحدة.",
+          "en": "The drop of water that began the mystery moved across the copper again. Beneath the blank space, it traced the cellar itself in remarkable detail. The water moved backward, tracing the cellar ceiling, its tiles, and every crack one by one."
+        },
+        "visual_prompt_en": "A water bead traces a miniature outline of the salt cellar across the blank copper center; seamless macro tracking shot.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 22,
+        "chapter": "The Fourth Mark",
+        "dialogue": {
+          "ar": "في اللحظة دي، النقوش على الأرض نورت بالتتابع من بعيد، كأن الأماكن التلاتة ردت على إشارة جاية من تحتنا. النور قطع المسافة من غير ما يظهر أي ممر، ووقف عند حافة القرص بالضبط.",
+          "en": "At that instant, carvings on the floor lit one after another in the distance, as if all three places were answering a signal from below us. The glow crossed the floor without revealing any passage and stopped precisely at the disk’s edge."
+        },
+        "visual_prompt_en": "Three distant symbols glow one after another across the floor, connected by a thin warm reflection traveling toward camera.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 23,
+        "chapter": "The Fourth Mark",
+        "dialogue": {
+          "ar": "القرص وقف عن الدوران، لكن من أسفل البلاط طلع صوت جرس واحد، نفس النغمة اللي سمعناها جوه المعبد الغارق. الرنة ماكانتش عالية، لكنها خلت كل حبة تراب فوق الأرض تقفز مرة واحدة.",
+          "en": "The disk stopped turning, but a single bell rang beneath the tiles—the same note heard inside the drowned temple. The bell was quiet, yet every grain of dust above the floor jumped once."
+        },
+        "visual_prompt_en": "The disk stops; a small vibration travels through the floor tiles and a bronze bell below sounds once, dust trembling.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      },
+      {
+        "scene": 24,
+        "chapter": "The Fourth Mark",
+        "dialogue": {
+          "ar": "دي حكاية خيالية عن تلات مدن اختارت تمسح أثرها؛ لو ظهرلك القرص، تفتح باب الرمل ولا تسيب السر مقفول؟ ومع آخر كلمة، علامة صغيرة لمعت تحت البلاطة، وبعدها رجع المكان ساكت تاني.",
+          "en": "This is an original work of fiction about three cities that chose to erase themselves. If you found the disk, would you open the desert gate or leave it sealed? After the final word, a tiny mark beneath one tile glimmered, then the cellar fell silent again."
+        },
+        "visual_prompt_en": "Final pullback from the disk toward a shadowed tiled floor as one tile shifts slightly; leave the reveal unresolved, no people.",
+        "duration_target_sec": 15.416666666666666,
+        "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
+      }
+    ],
+    "duration_estimate_note": "Target 6:10. From script lengths, approximate speaking rates are AR 127 wpm and EN 161 wpm; actual final duration and chapters must be measured after narration synthesis."
+  },
+  "short": {
+    "target_duration_sec": 55,
+    "allowed_duration_sec": [
+      50,
+      60
+    ],
+    "aspect_ratio": "9:16",
+    "scenes": [
+      {
+        "scene": 1,
+        "source_long_scene": 1,
+        "dialogue": {
+          "ar": "في قبو ملحي، قرص نحاس لف لوحده وولّع عليه تلات خطوط. في قبو قديم.",
+          "en": "In a salt cellar, a copper disk turned alone, and three lines lit up."
+        },
+        "visual_prompt_en": "16:9 cinematic macro push-in on a weathered copper disk rotating on salt-stained stone, three engraved channels ignite one by one; object-only, no people, continuous natural-speed motion.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 2,
+        "source_long_scene": 2,
+        "dialogue": {
+          "ar": "كل خط رسم مدينة اختفت من الخرائط، ومية واحدة شغّلت السر. من زمان قوي.",
+          "en": "Each line drew a city erased from maps. One drop of water awakened the secret."
+        },
+        "visual_prompt_en": "Overhead tracking move across an old parchment map as three copper-colored routes appear and map labels fade into blank fibers; no readable text, no people.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 3,
+        "source_long_scene": 5,
+        "dialogue": {
+          "ar": "الأولى مدينة مرايات خبّت بيرها عشان جيش ما يوصلش للمية. قبل اختفائها تمامًا.",
+          "en": "The first city hid its well so an invading army could never reach it."
+        },
+        "visual_prompt_en": "Descending camera move into an abandoned dry well; black glass at the bottom catches a moving stripe of sunset and glints.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 4,
+        "source_long_scene": 9,
+        "dialogue": {
+          "ar": "التانية منارة نورها كان قفل، مش إشارة للسفن وسط العاصفة. وسط عاصفة شديدة.",
+          "en": "The second lighthouse was a lock, not a signal guiding ships through the storm."
+        },
+        "visual_prompt_en": "The lighthouse beam rotates backward over the waves, draws a circle, then disappears; fluid continuous orbit, natural speed.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 5,
+        "source_long_scene": 13,
+        "dialogue": {
+          "ar": "والتالتة معبد غرق بإرادة أهله عشان سرّه مايبقاش سلاح. تحت المية الباردة.",
+          "en": "The third temple sank by choice, so its secret could never become a weapon."
+        },
+        "visual_prompt_en": "A clear river surface parts above the roofline of a submerged stone temple; camera descends beneath the water without a cut.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 6,
+        "source_long_scene": 16,
+        "dialogue": {
+          "ar": "القرص ماكانش خريطة كنز؛ كان بيحكي ليه المدن قفلت أبوابها. مش لأي حد.",
+          "en": "The disk was no treasure map; it explained why the cities had sealed their gates."
+        },
+        "visual_prompt_en": "The copper disk vibrates and rings; three tiny concentric ripples travel toward three separate carvings in sequence.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 7,
+        "source_long_scene": 20,
+        "dialogue": {
+          "ar": "لكن ظهر في النص مكان رابع أملس، ولا عليه أي نقش. فضلت فاضية.",
+          "en": "Then a fourth, perfectly smooth space appeared at the center."
+        },
+        "visual_prompt_en": "A smooth fourth circle emerges between the three grooves as fine dust lifts from the disk; controlled close orbit.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 8,
+        "source_long_scene": 21,
+        "dialogue": {
+          "ar": "نقطة المية رسمت القبو نفسه جوه الفراغ، كأن السر تحتنا. ومحدش عارف ليه.",
+          "en": "The drop traced the cellar itself inside the blank mark, as if the secret lay beneath us."
+        },
+        "visual_prompt_en": "A water bead traces a miniature outline of the salt cellar across the blank copper center; seamless macro tracking shot.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 9,
+        "source_long_scene": 23,
+        "dialogue": {
+          "ar": "والأرض ردت بجرس واحد، نفس نغمة المعبد اللي تحت المية. لحد اللحظة دي.",
+          "en": "The floor answered with one bell—the same note heard under the water."
+        },
+        "visual_prompt_en": "The disk stops; a small vibration travels through the floor tiles and a bronze bell below sounds once, dust trembling.",
+        "duration_target_sec": 5.5
+      },
+      {
+        "scene": 10,
+        "source_long_scene": 24,
+        "dialogue": {
+          "ar": "تفتحوا باب الرمل ولا تسيبوا القرص والسر مقفولين؟ اختاروا واحد. إنتوا تختاروا.",
+          "en": "Would you open the desert gate or leave the disk and its secret sealed? Choose one."
+        },
+        "visual_prompt_en": "Final pullback from the disk toward a shadowed tiled floor as one tile shifts slightly; leave the reveal unresolved, no people.",
+        "duration_target_sec": 5.5
+      }
+    ],
+    "duration_estimate_note": "Target 55 seconds; script length implies about AR 142 wpm and EN 154 wpm. Verify after synthesis; do not speed up or truncate."
+  },
+  "packaging": {
+    "ar": {
+      "long_title": "قرص النحاس اللي رسم طريق لـ3 مدن اختفت",
+      "short_title": "القرص اللي كشف 3 مدن اختفت من الخريطة",
+      "thumbnail_text": "٣ مدن اختفت",
+      "description": "حكاية خيالية أصلية عن قرص نحاس بيكشف تلات مدن اختارت تمسح أثرها: مدينة مرايات، منارة غريبة، ومعبد تحت المية. هل القرص خريطة كنز ولا رسالة؟ القصة من وحي الخيال وليست ادعاءً تاريخيًا.",
+      "hashtags": [
+        "#سرداب_الأساطير",
+        "#أساطير",
+        "#قصة_خيالية",
+        "#غموض",
+        "#مدن_مفقودة"
+      ],
+      "pinned_comment": "لو لقيتوا القرص، تختاروا تفتحوا باب مدينة الرمل ولا تسيبوا السر مقفول؟ اكتبوا اختيار واحد وليه."
+    },
+    "en": {
+      "long_title": "The Brass Disk That Marked Three Vanished Cities",
+      "short_title": "A Brass Disk Revealed Three Cities Erased from Maps",
+      "thumbnail_text": "THREE CITIES GONE",
+      "description": "An original fictional fantasy about a brass disk revealing three cities that chose to erase themselves: a mirror city, a strange lighthouse, and a temple beneath the water. Is the disk a treasure map—or a warning? This is fiction, not a historical claim.",
+      "hashtags": [
+        "#MythicVault",
+        "#FantasyStory",
+        "#LostCities",
+        "#Mystery",
+        "#OriginalFiction"
+      ],
+      "pinned_comment": "Which would you choose: open the desert gate, or leave the secret sealed? Pick one—and tell us why."
+    }
+  },
+  "quality_gates": {
+    "no_publish": true,
+    "long_duration": "5–8 min verified from rendered master audio/video",
+    "short_duration": "50–60 sec; regenerate wording rather than speed-up/cut",
+    "twin_sync": "same clip hashes per long/short pair; localized narration only",
+    "chapters": "recompute actual chapter timestamps from rendered timeline before delivery",
+    "visual_review": "inspect sampled frames for motion, coherence, no frozen shots, no faces, quality, and no unintended text"
+  }
+}
