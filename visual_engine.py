@@ -111,7 +111,7 @@ print(f"[QUOTA-GUARD] مجمع HF = {_HF_POOL} توكن → سقف فشل I2V ل
 # تشخيص 14-12-2026: موجات «112ث مطلوبة مقابل 42ث متبقية» كانت بتعيد المحاولة
 # بسرعة من غير ما توقف المحرك، فالوقت بيتاكل والرندر بيموت في التايم آوت.
 # هنا بنقيس الوقت الفعلي: أول ما نعدّي السقف نوقف I2V ونحوّل الباقي للستوك المجاني.
-_I2V_BUDGET_SEC = float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "900"))
+_I2V_BUDGET_SEC = float(os.environ.get("EQ_ZEROGPU_BUDGET_SEC", "21600"))
 _I2V_DEADLINE = time.monotonic() + _I2V_BUDGET_SEC
 
 
@@ -623,17 +623,37 @@ def animate_image_to_hd_video(
         fitted = ImageOps.fit(im.convert("RGB"), (i2v_w, i2v_h), method=Image.Resampling.LANCZOS)
         fitted.save(str(prep_img), "JPEG", quality=98)
 
-    camera_choreography_styles = [
-        "fast dramatic dolly push-in toward the protagonist's shocked eyes and the physical evidence, expressive facial reaction and hand movement",
-        "smooth 3D orbital parallax camera pan with volumetric dust motes and natural human head turn and breathing",
-        "cinematic macro rack-focus reveal onto the crucial evidence held in trembling hands, dramatic rim lighting shift",
-        "low-angle suspense tracking shot following the protagonist's decisive movement through dramatic shadows and warm key light",
-        "over-the-shoulder cinema reveal with natural actor gestures, flickering atmospheric light, and realistic physics",
-        "intense close-up dramatic reaction shot with blinking eyes, subtle head nod, and dynamic camera push-in",
-    ]
+    # 🔴 (15-12-2026) الحركة كانت مثبّتة على «وش البطل وعيونه وإيده» في **كل**
+    # المشاهد — وده اللي كان بيطلّع وجوه في قنوات ممنوع فيها بطل، ويعمل فيديوهات
+    # مفيهاش أي تناسق بصري. دلوقتي الحركة بقت شرطية حسب القناة:
+    try:
+        _allow_h = allow_humans()
+    except Exception:
+        _allow_h = False
+    if _allow_h:
+        camera_choreography_styles = [
+            "fast dramatic dolly push-in toward the actor's reaction and the physical evidence, expressive performance",
+            "smooth 3D orbital parallax camera pan with volumetric dust motes and natural head turn",
+            "cinematic macro rack-focus reveal onto the crucial evidence held in trembling hands, dramatic rim lighting shift",
+            "low-angle suspense tracking shot following the character's decisive movement through dramatic shadows",
+            "over-the-shoulder cinema reveal with natural actor gestures, flickering atmospheric light, realistic physics",
+            "intense close-up dramatic reaction shot with subtle head nod and dynamic camera push-in",
+        ]
+        _motion_quality = "lifelike human motion, fully clothed actors, no nudity, no revealing clothing"
+    else:
+        camera_choreography_styles = [
+            "fast dramatic dolly push-in toward the physical evidence and the object's surface transformation",
+            "smooth 3D orbital parallax camera pan with volumetric dust motes, no people",
+            "cinematic macro rack-focus reveal onto the crucial artefact and its changing material, dramatic rim lighting shift",
+            "low-angle suspense tracking shot across the environment as the object changes state, dramatic shadows",
+            "crane reveal of the place and the central object, flickering atmospheric light, realistic physics",
+            "extreme macro material transformation with dynamic camera sweep, no people, no faces, no hands",
+        ]
+        _motion_quality = "no people, no person, no human, no face, no hands, no body"
     cam_style = camera_choreography_styles[call_idx % len(camera_choreography_styles)]
     clean_motion = (
-        f"IMAX 70mm live-action cinema shot, {cam_style}, lifelike human motion, crisp optical clarity: {motion_prompt}."
+        f"IMAX 70mm live-action cinema shot, {cam_style}, {_motion_quality}, "
+        f"crisp optical clarity: {motion_prompt}."
     )
 
     animated_ok = False

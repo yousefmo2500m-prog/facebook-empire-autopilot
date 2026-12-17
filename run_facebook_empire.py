@@ -544,7 +544,7 @@ def produce_long_documentary(
             return idx, clip_p
 
         clip_map = {}
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_LONG_CLIP_WORKERS', '6') or 6))) as pool:
             for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
                 clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
@@ -950,7 +950,7 @@ def execute_channel_pipeline(
                 return idx, clip_p
 
             clip_map = {}
-            with ThreadPoolExecutor(max_workers=3) as pool:
+            with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_CLIP_WORKERS', '8') or 8))) as pool:
                 for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
                     clip_map[idx] = clip_p
             # ضمان توليد جميع الـ 10 مقاطع I2V المستقلة بنسبة 100% بدون أي نسخ أو تكرار لأي مشهد نهائياً
@@ -1422,6 +1422,15 @@ def main():
     if _due_long is not None:
         print(f"[🗓️] Long-Video Rotation (كل 3 أيام): النهاردة الأزواج {sorted(_due_long)} بس تعمل فيديو طويل — باقي الأزواج شورتس فقط")
 
+    # 🗓️ خطة اليوم بمواعيد نهائية (صاحب المشروع 17-12-2026)
+    try:
+        import daily_plan as _dp
+        _plan = _dp.build_plan(pairs_to_run, _due_long or set())
+        _dp.save(_plan)
+        _dp.print_plan(_plan)
+    except Exception as _dp_e:
+        print(f"[!] daily_plan notice: {_dp_e}")
+
     # ♻️ بند صاحب المشروع: الأزواج اللي وقفت بسبب الحصة بتشتغل **الأول** وتكمل
     # من نفس القصة — عشان ميكونش الزوج الواقف هو الوحيد اللي مالتشرش له.
     _resume_infos = pair_resume.blocked_pairs()
@@ -1472,6 +1481,11 @@ def main():
         if pid in _still_blocked:
             print(f"♻️ [RESUME] الزوج #{pid} لسه واقف — بيتكمل في التشغيل الجاي من نفس القصة.")
             continue
+        try:
+            import daily_plan as _dp2
+            _dp2.check_stage(pid)
+        except Exception:
+            pass
         execute_twin_pair_pipeline(
             pid=pid,
             ar_ch=ar_ch,
