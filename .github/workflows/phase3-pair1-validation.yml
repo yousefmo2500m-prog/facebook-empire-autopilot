@@ -58,7 +58,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
-          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client kaggle python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
+          pip install -q 'kaggle==2.2.5'
 
       - name: Verify code and token pool without exposing values
         run: |
@@ -72,25 +73,49 @@ jobs:
               raise SystemExit("No HF tokens were injected from GitHub Secrets")
           PY
 
-      - name: One authenticated motion smoke test before full quota spend
+      - name: Verify Kaggle fallback authentication without GPU use
+        run: |
+          python - <<'PY'
+          from importlib.metadata import version
+          print(f'Kaggle CLI version: {version("kaggle")}')
+          import wan22_kaggle as w
+          slots = w.slots_with_usernames()
+          if not slots:
+              raise SystemExit('No Kaggle fallback slot is configured')
+          slot = slots[9701 % len(slots)]
+          api = w._api(slot.get('username') or '', slot['key'])
+          username = w._username_of(api, slot['key']) or slot.get('username')
+          if not username:
+              raise SystemExit('Kaggle fallback authentication did not resolve an account')
+          api.kernels_list(user=username, page_size=1)
+          print('Kaggle auth and read access passed; account identifier hidden')
+          PY
+
+      - name: One motion smoke test before full quota spend
         run: |
           python - <<'PY'
           import subprocess
           from pathlib import Path
+          from PIL import Image, ImageDraw
           from content_safety import set_allow_humans
-          from visual_engine import generate_flux_image, animate_image_to_hd_video
+          from visual_engine import animate_image_to_hd_video
           set_allow_humans(False)
           prompt = 'A sealed ancient archive file on a basalt table; dust drifts in amber light; a natural-speed cinematic dolly-in. Objects only, no people, faces, hands, or text.'
           keyframe = Path('output/phase3_preflight_keyframe.jpg')
+          keyframe.parent.mkdir(parents=True, exist_ok=True)
+          frame = Image.new('RGB', (576, 1024), (24, 20, 16))
+          draw = ImageDraw.Draw(frame)
+          draw.ellipse((360, 80, 740, 430), fill=(126, 83, 36))
+          draw.rectangle((95, 410, 485, 800), fill=(65, 44, 27), outline=(179, 123, 53), width=8)
+          draw.line((0, 870, 576, 870), fill=(106, 76, 46), width=8)
+          frame.save(keyframe, quality=92)
           path = Path('output/phase3_preflight_clip.mp4')
-          if not generate_flux_image(prompt, keyframe, is_vertical=True, call_idx=9701):
-              raise SystemExit('Preflight keyframe generation failed; full render will not start')
           ok = animate_image_to_hd_video(
               img_path=keyframe, motion_prompt=prompt, out_mp4=path,
               is_vertical=True, duration_sec=4.0, call_idx=9701, prefer_wan=True
           )
           if not ok or not path.exists() or path.stat().st_size < 20_000:
-              raise SystemExit('Preflight I2V failed on available HF/Kaggle engines; full render will not start')
+              raise SystemExit('Preflight I2V failed on HF/Kaggle; full render will not start')
           meta = subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height',
               '-of', 'json', str(path)

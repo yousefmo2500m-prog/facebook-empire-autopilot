@@ -1,1 +1,1 @@
-Scoped Phase 3 rerun after Kaggle import fix: pair 1 only, no publish. Smoke uses one keyframe and one I2V attempt; preserve outputs and checkpoint. Do not start pair 2 until all four pair-1 outputs pass.
+Scoped Phase 3 diagnostic rerun after Kaggle fallback import issue: verify Kaggle package and read access before any GPU use; pair 1 only; no publish. If Kaggle probe fails, stop before smoke/render. Keep checkpoint and do not start pair 2.
