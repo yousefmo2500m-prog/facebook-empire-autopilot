@@ -1,5 +1,5 @@
 {
-  "updated": 1797618539,
+  "updated": 1797619810,
   "run_id": "50348857473",
   "pair": null,
   "masters": [
@@ -126,6 +126,13 @@
       "run_id": "49668601708",
       "artifact": "masters-pair-None-49668601708",
       "ts": 1797379943
+    },
+    {
+      "path": "output/fb_ch7_between_worlds_en_documentary_16x9.mp4",
+      "mb": 248.9,
+      "run_id": "50348857473",
+      "artifact": "masters-pair-None-50348857473",
+      "ts": 1797619810
     }
   ]
 }
