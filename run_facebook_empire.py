@@ -1311,7 +1311,7 @@ def execute_twin_pair_pipeline(
             if publish:
                 _record("short_en", res_short_en)
                 _published_acc["short_en"] = _stage_publish_payload(res_short_en)
-            if res_short_en.get("temp_dir"):
+            if not keep_local_output and res_short_en.get("temp_dir"):
                 shutil.rmtree(res_short_en["temp_dir"], ignore_errors=True)
         except Exception as e:
             print(f"[!] Error in Twin Pair #{pid} Shorts (EN) pipeline: {e}")
@@ -1389,7 +1389,7 @@ def execute_twin_pair_pipeline(
                 if publish:
                     _record("long_en", res_long_en)
                     _published_acc["long_en"] = _stage_publish_payload(res_long_en)
-                if res_long_en.get("temp_dir"):
+                if not keep_local_output and res_long_en.get("temp_dir"):
                     shutil.rmtree(res_long_en["temp_dir"], ignore_errors=True)
             except Exception as e:
                 print(f"[!] Error in Twin Pair #{pid} Long-Form (EN) pipeline: {e}")
@@ -1402,7 +1402,7 @@ def execute_twin_pair_pipeline(
             results["long_en"] = {"status": "success", "resumed": True,
                                   "publish": ck_published.get("long_en")}
 
-        if res_long_ar and res_long_ar.get("temp_dir"):
+        if not keep_local_output and res_long_ar and res_long_ar.get("temp_dir"):
             shutil.rmtree(res_long_ar["temp_dir"], ignore_errors=True)
         if publish and not keep_local_output:
             for k in ("long_ar", "long_en"):
@@ -1413,7 +1413,7 @@ def execute_twin_pair_pipeline(
                 if mp4_p.exists() and mp4_p.name != "fb_ch1_mythic_lore_documentary_16x9.mp4":
                     mp4_p.unlink(missing_ok=True)
 
-    if res_short_ar and res_short_ar.get("temp_dir"):
+    if not keep_local_output and res_short_ar and res_short_ar.get("temp_dir"):
         shutil.rmtree(res_short_ar["temp_dir"], ignore_errors=True)
 
     return results

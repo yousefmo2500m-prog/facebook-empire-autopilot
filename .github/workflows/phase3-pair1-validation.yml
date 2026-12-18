@@ -20,7 +20,7 @@ jobs:
   render-pair-1:
     if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-phase3-pair1-nopublish]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_no_publish == 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
@@ -28,14 +28,15 @@ jobs:
       EQ_PAIR_NUM: '01'
       EQ_IMAGE_ORDER: 'hf'
       EQ_ANON_HF_FALLBACK: '0'
-      EQ_MAX_I2V_ATTEMPTS: '2'
+      EQ_MAX_I2V_ATTEMPTS: '1'
+      EQ_AI_MOTION_RETRY_ROUNDS: '1'
       EQ_ZEROGPU_BUDGET_SEC: '21600'
       EQ_LONG_TARGET_SEC: '440'
       EQ_LONG_MIN_SEC: '330'
       EQ_LONG_MAX_SEC: '480'
       EQ_LONG_SPLIT_SEC: '16.5'
       EQ_LONG_MULTI_ANGLE: '0'
-      EQ_FLUX_MAX_TRY: '6'
+      EQ_FLUX_MAX_TRY: '2'
       EQ_VOICE_PARALLEL: '3'
       EQ_CLIP_WORKERS: '8'
       EQ_LONG_CLIP_WORKERS: '6'
@@ -69,6 +70,32 @@ jobs:
           print(f"Hugging Face token count loaded: {len(tokens)} (values hidden)")
           if not tokens:
               raise SystemExit("No HF tokens were injected from GitHub Secrets")
+          PY
+
+      - name: One authenticated motion smoke test before full quota spend
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from content_safety import set_allow_humans
+          from visual_engine import generate_flux_motion_clip
+          set_allow_humans(False)
+          path = Path('output/phase3_preflight_clip.mp4')
+          ok = generate_flux_motion_clip(
+              'A sealed ancient archive file on a basalt table; dust drifts in amber light; a natural-speed cinematic dolly-in. Objects only, no people, faces, hands, or text.',
+              path, is_vertical=True, duration_sec=4.0, call_idx=9701, prefer_wan=False
+          )
+          if not ok or not path.exists() or path.stat().st_size < 20_000:
+              raise SystemExit('Authenticated HF image-to-video smoke test failed; full render will not start')
+          meta = subprocess.check_output([
+              'ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height',
+              '-of', 'json', str(path)
+          ], text=True)
+          import json
+          streams = {x.get('codec_type') for x in json.loads(meta).get('streams', [])}
+          if 'video' not in streams:
+              raise SystemExit('Smoke output has no video stream')
+          print(f'Authenticated I2V smoke passed: {path.stat().st_size} bytes, streams={sorted(streams)}')
           PY
 
       - name: Render pair 1 only (publishing disabled)
@@ -123,11 +150,19 @@ jobs:
           print('PAIR 1 RENDER VALIDATION PASSED; no publishing was requested.')
           PY
 
-      - name: Upload validated local outputs
-        if: success()
+      - name: Preserve partial clips for recovery if the render fails or times out
+        if: always()
+        run: |
+          mkdir -p output/phase3_checkpoint
+          if [ -d /tmp/empire_autopilot_work ]; then
+            cp -a /tmp/empire_autopilot_work/. output/phase3_checkpoint/
+          fi
+
+      - name: Upload render outputs and resumable checkpoint
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase3-pair1-no-publish
+          name: phase3-pair1-run-${{ github.run_id }}
           path: output/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7

@@ -1,1 +1,1 @@
-One-time safe trigger for pair 1 Phase 3 validation. The workflow renders only and disables publishing.
+Second safe Phase 3 attempt: one authenticated I2V smoke check first, then pair 1 render with lower retry limits. No publishing.

@@ -720,6 +720,7 @@ def animate_image_to_hd_video(
     )
 
     animated_ok = False
+    retry_rounds = max(1, min(4, int(os.environ.get("EQ_AI_MOTION_RETRY_ROUNDS", "3"))))
 
     if time.monotonic() > _I2V_DEADLINE:
         print(f"[⏱] سقف I2V الزمني انتهى ({_I2V_BUDGET_SEC:.0f}ث) → ستوك/لوحة محلية للمشهد #{call_idx+1}")
@@ -1188,7 +1189,7 @@ def generate_flux_motion_clip(
     if not img_a.exists() or img_a.stat().st_size < 12000:
         print(f"[{'~'}] FLUX keyframe unavailable for scene #{call_idx+1} → AI retry only (no stock)")
         if _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
-                            call_idx, prefer_wan):
+                            call_idx, prefer_wan, rounds=retry_rounds):
             return True
         return False
 
@@ -1209,7 +1210,7 @@ def generate_flux_motion_clip(
     if not ok:
         print(f"[~] I2V غير متاح للمشهد #{call_idx+1} → إعادة محاولة بالذكاء الاصطناعي فقط (ممنوع ستوك/لوحة ثابتة)")
         ok = _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
-                              call_idx, prefer_wan)
+                              call_idx, prefer_wan, rounds=retry_rounds)
     return ok
 
 
