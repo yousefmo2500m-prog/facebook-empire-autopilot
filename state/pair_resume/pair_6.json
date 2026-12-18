@@ -2,14 +2,14 @@
   "version": 1,
   "pair_id": 6,
   "status": "blocked_quota",
-  "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch6_daftar_rawi_short/merged.mp4'",
+  "reason": "فشل I2V للمشهد #33 بعد كل المحاولات",
   "stage": "short_ar",
-  "attempts": 5,
+  "attempts": 6,
   "stages": {
     "short_ar": {
       "status": "blocked",
-      "reason": "فشل المرحلة: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/empire_autopilot_work/temp_ch6_daftar_rawi_short/merged.mp4'",
-      "at": 1797538869.0969486
+      "reason": "فشل I2V للمشهد #33 بعد كل المحاولات",
+      "at": 1797618270.1241698
     },
     "short_en": {
       "status": "pending"
@@ -22,6 +22,6 @@
     }
   },
   "published": {},
-  "updated": 1797538869.0969806,
-  "blocked_at": 1797538869.0969505
+  "updated": 1797618270.1241922,
+  "blocked_at": 1797618270.124171
 }
