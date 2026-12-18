@@ -215,31 +215,36 @@ def _import_kaggle_api():
         import sys as _sys
         cwd = os.path.abspath(os.getcwd())
         saved_path = list(_sys.path)
-        old_config = os.environ.get("KAGGLE_CONFIG_DIR")
-        had_token = "KAGGLE_API_TOKEN" in os.environ
-        old_token = os.environ.get("KAGGLE_API_TOKEN")
+        env_names = ("KAGGLE_CONFIG_DIR", "KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY")
+        saved_env = {name: os.environ.get(name) for name in env_names}
+        had_env = {name: name in os.environ for name in env_names}
         bootstrap = Path(tempfile.mkdtemp(prefix="kaggle_import_config_"))
         os.environ["KAGGLE_CONFIG_DIR"] = str(bootstrap)
-        # Avoid side-effect authentication of a possibly unrelated global token
+        # Avoid side-effect authentication of a possibly unrelated global account
         # while Kaggle's package-level singleton is initialized.
-        os.environ.pop("KAGGLE_API_TOKEN", None)
+        for name in env_names[1:]:
+            os.environ.pop(name, None)
         _sys.path = [p for p in saved_path
                      if os.path.abspath(p or cwd) != cwd]
         try:
-            from kaggle.api.kaggle_api_extended import KaggleApi
+            # Import the supported top-level package first. Directly importing
+            # kaggle.api.kaggle_api_extended can re-enter kaggle/__init__.py on
+            # Python 3.11 and fail with KaggleApi from a partially initialized
+            # module, even though the package's own import path is valid.
+            import kaggle as kaggle_package
+            KaggleApi = type(getattr(kaggle_package, "api", None))
+            if KaggleApi is type(None) or KaggleApi.__name__ != "KaggleApi":
+                raise ImportError("Kaggle top-level package did not expose its KaggleApi client")
             _KAGGLE_API_CLASS = KaggleApi
             _KAGGLE_IMPORT_CONFIG_DIR = bootstrap
             return KaggleApi
         finally:
             _sys.path = saved_path
-            if old_config is None:
-                os.environ.pop("KAGGLE_CONFIG_DIR", None)
-            else:
-                os.environ["KAGGLE_CONFIG_DIR"] = old_config
-            if had_token:
-                os.environ["KAGGLE_API_TOKEN"] = old_token or ""
-            else:
-                os.environ.pop("KAGGLE_API_TOKEN", None)
+            for name in env_names:
+                if had_env[name]:
+                    os.environ[name] = saved_env[name] or ""
+                else:
+                    os.environ.pop(name, None)
 
 
 def _api(username: str, key: str):
@@ -253,15 +258,15 @@ def _api(username: str, key: str):
         (d / "kaggle.json").write_text(
             json.dumps({"username": username, "key": key}), encoding="utf-8")
 
-    old_config = os.environ.get("KAGGLE_CONFIG_DIR")
-    had_token = "KAGGLE_API_TOKEN" in os.environ
-    old_token = os.environ.get("KAGGLE_API_TOKEN")
+    env_names = ("KAGGLE_CONFIG_DIR", "KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY")
+    saved_env = {name: os.environ.get(name) for name in env_names}
+    had_env = {name: name in os.environ for name in env_names}
     os.environ["KAGGLE_CONFIG_DIR"] = str(d)
-    # Never let another Kaggle account's environment token shadow this slot.
+    # Never let another Kaggle account's environment credentials shadow this slot.
+    for name in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
+        os.environ.pop(name, None)
     if bearer:
         os.environ["KAGGLE_API_TOKEN"] = key
-    else:
-        os.environ.pop("KAGGLE_API_TOKEN", None)
     try:
         api = KaggleApi()
         # KaggleApi 2.x stores these as class attributes set at import time.
@@ -271,14 +276,11 @@ def _api(username: str, key: str):
         api.authenticate()
         return api
     finally:
-        if old_config is None:
-            os.environ.pop("KAGGLE_CONFIG_DIR", None)
-        else:
-            os.environ["KAGGLE_CONFIG_DIR"] = old_config
-        if had_token:
-            os.environ["KAGGLE_API_TOKEN"] = old_token or ""
-        else:
-            os.environ.pop("KAGGLE_API_TOKEN", None)
+        for name in env_names:
+            if had_env[name]:
+                os.environ[name] = saved_env[name] or ""
+            else:
+                os.environ.pop(name, None)
 
 
 def _username_of(api, token: str = "") -> str:

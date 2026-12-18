@@ -1,1 +1,1 @@
-Scoped Phase 3 diagnostic rerun after Kaggle fallback import issue: verify Kaggle package and read access before any GPU use; pair 1 only; no publish. If Kaggle probe fails, stop before smoke/render. Keep checkpoint and do not start pair 2.
+Pair 1 no-publish diagnostic: use supported Kaggle top-level API import and validate Kaggle read access before any GPU call. Only if that passes, run one motion smoke and then render pair 1. Never publish or start pair 2.
