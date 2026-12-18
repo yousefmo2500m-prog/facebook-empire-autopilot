@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -38,6 +39,9 @@ ENABLED_ENV = "EQ_WAN22_ENABLED"
 PROBE_URL = "https://www.kaggle.com/api/v1/kernels/list?mine=true"
 # سقف زمني افتراضي لكل مقطع (تحميل الموديل ~5-8 دقايق + التوليد)
 DEFAULT_BUDGET_SEC = 900.0
+_KAGGLE_IMPORT_LOCK = threading.RLock()
+_KAGGLE_API_CLASS = None
+_KAGGLE_IMPORT_CONFIG_DIR: Optional[Path] = None
 
 try:
     import _env_loader  # يفرّد MASTER_ENV_BUNDLE
@@ -197,53 +201,84 @@ def _config_dir(username: str, key: str) -> Path:
 
 
 def _import_kaggle_api():
-    """يستورد الـ kaggle package المثبّت حتى لو كان فيه مجلد `kaggle/` في الريبو.
+    """استيراد متسلسل وآمن لحزمة Kaggle بعيدًا عن مجلد kaggle/ المحلي.
 
-    الريبو فيه `kaggle/wan22_cells.py` — ومجلد من غير `__init__.py` بيشتغل
-    كـ namespace package في Python 3، فيظلّ بدل الـ package المثبّت. هنا بنبعد
-    مسار الريبو مؤقتًا من sys.path عشان الاستيراد ياخد المكتبة الصح.
+    Kaggle 2.x يقرأ KAGGLE_CONFIG_DIR أثناء استيراد الوحدة، لا عند إنشاء
+    العميل فقط. لو كان المسار الافتراضي ملفًا/غير صالح، يفشل أول import ويترك
+    وحدة جزئية؛ الاستيراد التالي يظهر كـ circular-import مضلل. نستخدم مجلدًا
+    مؤقتًا صالحًا، ونمنع توازي أول import من عمال المقاطع.
     """
-    import sys
-    cwd = os.path.abspath(os.getcwd())
-    saved = list(sys.path)
-    sys.path = [p for p in sys.path
-                if os.path.abspath(p or cwd) != cwd]
-    try:
-        from kaggle.api.kaggle_api_extended import KaggleApi
-        return KaggleApi
-    finally:
-        sys.path = saved
+    global _KAGGLE_API_CLASS, _KAGGLE_IMPORT_CONFIG_DIR
+    with _KAGGLE_IMPORT_LOCK:
+        if _KAGGLE_API_CLASS is not None:
+            return _KAGGLE_API_CLASS
+        import sys as _sys
+        cwd = os.path.abspath(os.getcwd())
+        saved_path = list(_sys.path)
+        old_config = os.environ.get("KAGGLE_CONFIG_DIR")
+        had_token = "KAGGLE_API_TOKEN" in os.environ
+        old_token = os.environ.get("KAGGLE_API_TOKEN")
+        bootstrap = Path(tempfile.mkdtemp(prefix="kaggle_import_config_"))
+        os.environ["KAGGLE_CONFIG_DIR"] = str(bootstrap)
+        # Avoid side-effect authentication of a possibly unrelated global token
+        # while Kaggle's package-level singleton is initialized.
+        os.environ.pop("KAGGLE_API_TOKEN", None)
+        _sys.path = [p for p in saved_path
+                     if os.path.abspath(p or cwd) != cwd]
+        try:
+            from kaggle.api.kaggle_api_extended import KaggleApi
+            _KAGGLE_API_CLASS = KaggleApi
+            _KAGGLE_IMPORT_CONFIG_DIR = bootstrap
+            return KaggleApi
+        finally:
+            _sys.path = saved_path
+            if old_config is None:
+                os.environ.pop("KAGGLE_CONFIG_DIR", None)
+            else:
+                os.environ["KAGGLE_CONFIG_DIR"] = old_config
+            if had_token:
+                os.environ["KAGGLE_API_TOKEN"] = old_token or ""
+            else:
+                os.environ.pop("KAGGLE_API_TOKEN", None)
 
 
 def _api(username: str, key: str):
-    """عميل Kaggle الرسمي — على سيرة مؤقتة عشان مفيش تعارض بين الحسابات.
-
-    توكن KGAT (OAuth قصير الأجل) بيتحط في `KAGGLE_API_TOKEN`، والـ package
-    بيعمل introspect للتوكن ويطلّع **اسم المستخدم الحقيقي** — يعني من غير
-    ما نخمّن ولا نحط اسم وهمي.
-    """
+    """عميل Kaggle الرسمي — إعداد مؤقت مع عزل اعتماد كل حساب."""
     KaggleApi = _import_kaggle_api()
-    d = Path(tempfile.mkdtemp(prefix="kaggle_"))
+    d = Path(tempfile.mkdtemp(prefix="kaggle_account_"))
     bearer = str(key).lower().startswith("kgat_")
     if bearer:
         (d / "kaggle.json").write_text(json.dumps({}), encoding="utf-8")
-        os.environ["KAGGLE_API_TOKEN"] = key
     else:
         (d / "kaggle.json").write_text(
             json.dumps({"username": username, "key": key}), encoding="utf-8")
-    old = os.environ.get("KAGGLE_CONFIG_DIR")
+
+    old_config = os.environ.get("KAGGLE_CONFIG_DIR")
+    had_token = "KAGGLE_API_TOKEN" in os.environ
+    old_token = os.environ.get("KAGGLE_API_TOKEN")
     os.environ["KAGGLE_CONFIG_DIR"] = str(d)
+    # Never let another Kaggle account's environment token shadow this slot.
+    if bearer:
+        os.environ["KAGGLE_API_TOKEN"] = key
+    else:
+        os.environ.pop("KAGGLE_API_TOKEN", None)
     try:
         api = KaggleApi()
+        # KaggleApi 2.x stores these as class attributes set at import time.
+        # Set per-instance paths so each slot reads only its own credentials.
+        api.config_dir = str(d)
+        api.config = str(d / "kaggle.json")
         api.authenticate()
+        return api
     finally:
-        if old is None:
+        if old_config is None:
             os.environ.pop("KAGGLE_CONFIG_DIR", None)
         else:
-            os.environ["KAGGLE_CONFIG_DIR"] = old
-        if bearer:
+            os.environ["KAGGLE_CONFIG_DIR"] = old_config
+        if had_token:
+            os.environ["KAGGLE_API_TOKEN"] = old_token or ""
+        else:
             os.environ.pop("KAGGLE_API_TOKEN", None)
-    return api
 
 
 def _username_of(api, token: str = "") -> str:

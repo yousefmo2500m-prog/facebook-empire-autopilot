@@ -78,15 +78,19 @@ jobs:
           import subprocess
           from pathlib import Path
           from content_safety import set_allow_humans
-          from visual_engine import generate_flux_motion_clip
+          from visual_engine import generate_flux_image, animate_image_to_hd_video
           set_allow_humans(False)
+          prompt = 'A sealed ancient archive file on a basalt table; dust drifts in amber light; a natural-speed cinematic dolly-in. Objects only, no people, faces, hands, or text.'
+          keyframe = Path('output/phase3_preflight_keyframe.jpg')
           path = Path('output/phase3_preflight_clip.mp4')
-          ok = generate_flux_motion_clip(
-              'A sealed ancient archive file on a basalt table; dust drifts in amber light; a natural-speed cinematic dolly-in. Objects only, no people, faces, hands, or text.',
-              path, is_vertical=True, duration_sec=4.0, call_idx=9701, prefer_wan=False
+          if not generate_flux_image(prompt, keyframe, is_vertical=True, call_idx=9701):
+              raise SystemExit('Preflight keyframe generation failed; full render will not start')
+          ok = animate_image_to_hd_video(
+              img_path=keyframe, motion_prompt=prompt, out_mp4=path,
+              is_vertical=True, duration_sec=4.0, call_idx=9701, prefer_wan=True
           )
           if not ok or not path.exists() or path.stat().st_size < 20_000:
-              raise SystemExit('Authenticated HF image-to-video smoke test failed; full render will not start')
+              raise SystemExit('Preflight I2V failed on available HF/Kaggle engines; full render will not start')
           meta = subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height',
               '-of', 'json', str(path)

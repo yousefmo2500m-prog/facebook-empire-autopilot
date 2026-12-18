@@ -1,1 +1,1 @@
-Scoped Phase 3 rerun: no-publish, pair 1 only. Resume queue disabled; preserve outputs/checkpoint for validation. Never start pair 2 before all four pair-1 outputs pass checks.
+Scoped Phase 3 rerun after Kaggle import fix: pair 1 only, no publish. Smoke uses one keyframe and one I2V attempt; preserve outputs and checkpoint. Do not start pair 2 until all four pair-1 outputs pass.
