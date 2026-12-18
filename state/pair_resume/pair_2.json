@@ -2,29 +2,30 @@
   "version": 1,
   "pair_id": 2,
   "status": "blocked_quota",
-  "reason": "فشل I2V للمشهد #14 بعد كل المحاولات",
-  "stage": "long_ar",
+  "reason": "فشل I2V للمشهد #17 بعد كل المحاولات",
+  "stage": "long_en",
   "attempts": 4,
   "stages": {
     "short_ar": {
       "status": "done",
       "reason": "فشل I2V للمشهد #43 بعد كل المحاولات",
       "at": 1797386521.6096609,
-      "done_at": 1797622675.5506756
+      "done_at": 1797624373.1921697
     },
     "short_en": {
       "status": "done",
-      "done_at": 1797622675.5506766
+      "done_at": 1797624373.1921704
     },
     "long_ar": {
-      "status": "blocked",
-      "reason": "فشل I2V للمشهد #14 بعد كل المحاولات",
-      "at": 1797622675.5506802
+      "status": "done",
+      "reason": "فشل المرحلة: RuntimeError: Visual timeline ends before narration (416.03s vs 424.09s)",
+      "at": 1797379690.1504252,
+      "done_at": 1797624373.1921709
     },
     "long_en": {
       "status": "blocked",
-      "reason": "فشل المرحلة: RuntimeError: Facebook publish not accepted for long_en: error",
-      "at": 1797617626.4492064
+      "reason": "فشل I2V للمشهد #17 بعد كل المحاولات",
+      "at": 1797624373.1921728
     }
   },
   "published": {
@@ -50,8 +51,8 @@
       }
     }
   },
-  "updated": 1797622675.5507603,
-  "blocked_at": 1797622675.5507295,
+  "updated": 1797624373.1922448,
+  "blocked_at": 1797624373.192222,
   "story_short_ar": {
     "hook_title": "الملف السري ظهر! كشف رقم يخلّي الباحثين يصرخوا",
     "hook_badge": "بَـيـن الـعَـوالِـم",
@@ -991,9 +992,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous 16:9 35mm movie shot of ancient stone door opening in mysterious dense jungle in Mexico with high-contrast cinematic lighting revealing a red cassette sealed with wax, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 11.83,
+        "audio_duration": 11.93,
         "start_sec": 0.0,
-        "end_sec": 11.83,
+        "end_sec": 11.93,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -1003,34 +1004,34 @@
           ],
           [
             0.12,
-            0.22
+            0.24
           ],
           [
-            0.22,
-            0.72
+            0.24,
+            0.74
           ],
           [
-            0.72,
-            1.34
+            0.74,
+            1.38
           ],
           [
-            1.34,
-            1.9
+            1.38,
+            1.94
           ],
           [
             1.9,
             2.3
           ],
           [
-            2.3,
-            2.92
+            2.34,
+            2.94
           ],
           [
-            2.92,
-            3.16
+            2.94,
+            3.18
           ],
           [
-            3.16,
+            3.18,
             3.66
           ],
           [
@@ -1039,18 +1040,18 @@
           ],
           [
             3.88,
-            4.16
+            4.18
           ],
           [
-            4.16,
-            4.66
+            4.18,
+            4.68
           ],
           [
-            4.66,
-            5.5
+            4.68,
+            5.52
           ],
           [
-            5.5,
+            5.52,
             5.92
           ],
           [
@@ -1059,47 +1060,47 @@
           ],
           [
             6.34,
-            6.86
+            6.82
           ],
           [
-            6.86,
+            6.82,
             7.26
           ],
           [
             7.26,
-            7.42
+            7.44
           ],
           [
-            7.54,
-            8.08
+            7.44,
+            7.98
           ],
           [
-            8.08,
-            8.64
+            7.98,
+            8.52
           ],
           [
-            8.48,
-            9.36
+            8.52,
+            9.38
           ],
           [
-            9.36,
-            9.76
+            9.38,
+            9.8
           ],
           [
-            9.92,
-            10.32
+            9.8,
+            10.12
           ],
           [
-            10.18,
-            10.62
+            10.12,
+            10.66
           ],
           [
-            10.62,
-            11.06
+            10.66,
+            11.16
           ],
           [
-            11.06,
-            11.83
+            11.16,
+            11.93
           ]
         ]
       },
@@ -1113,22 +1114,22 @@
         "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous tracking shot moving from the opened stone door to a stone table with a red cassette, ancient Maya glyphs, and a glowing blue number 3‑11‑8 in the mist, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 15.31,
-        "start_sec": 11.83,
-        "end_sec": 27.14,
+        "audio_duration": 15.78,
+        "start_sec": 11.93,
+        "end_sec": 27.71,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.47
+            0.41
           ],
           [
-            0.47,
-            0.71
+            0.41,
+            0.67
           ],
           [
-            0.71,
+            0.67,
             1.07
           ],
           [
@@ -1137,107 +1138,107 @@
           ],
           [
             1.63,
-            2.21
+            2.27
           ],
           [
-            2.21,
-            2.85
+            2.27,
+            2.89
           ],
           [
-            2.85,
-            3.26
+            2.89,
+            3.24
           ],
           [
-            3.26,
-            3.87
+            3.24,
+            3.89
           ],
           [
-            3.87,
-            4.45
+            3.89,
+            4.49
           ],
           [
-            4.45,
-            5.05
+            4.49,
+            5.09
           ],
           [
-            5.05,
-            5.55
+            5.09,
+            5.65
           ],
           [
-            5.55,
-            5.95
+            5.65,
+            6.11
           ],
           [
-            5.95,
-            6.47
+            6.11,
+            6.63
           ],
           [
-            6.47,
-            7.27
+            6.63,
+            7.47
           ],
           [
-            7.27,
-            7.65
+            7.47,
+            7.83
           ],
           [
-            7.65,
-            8.11
+            7.83,
+            8.31
           ],
           [
-            8.11,
-            8.59
+            8.31,
+            8.79
           ],
           [
-            8.59,
-            9.11
+            8.79,
+            9.29
           ],
           [
-            9.11,
-            11.09
+            9.29,
+            11.31
           ],
           [
-            11.09,
-            11.55
+            11.31,
+            11.95
           ],
           [
-            11.55,
-            11.79
+            11.95,
+            12.19
           ],
           [
-            11.79,
-            12.09
+            12.19,
+            12.45
           ],
           [
-            12.09,
-            12.53
+            12.45,
+            12.93
           ],
           [
-            12.53,
-            12.63
+            12.93,
+            13.05
           ],
           [
-            12.63,
-            12.89
+            13.05,
+            13.31
           ],
           [
-            12.89,
-            13.39
+            13.31,
+            13.79
           ],
           [
-            13.39,
-            13.97
+            13.79,
+            14.41
           ],
           [
-            13.97,
-            14.15
+            14.41,
+            14.59
           ],
           [
-            14.15,
-            14.45
+            14.59,
+            14.93
           ],
           [
-            14.45,
-            15.31
+            14.93,
+            15.78
           ]
         ]
       },
@@ -1251,9 +1252,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot following a rope attached to a massive stone that rolls aside, exposing a hidden compartment with an ancient device blinking green in the jungle, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 15.22,
-        "start_sec": 27.14,
-        "end_sec": 42.36,
+        "audio_duration": 15.68,
+        "start_sec": 27.71,
+        "end_sec": 43.39,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -1262,120 +1263,120 @@
             0.1
           ],
           [
-            0.1,
-            0.5
+            0.11,
+            0.45
           ],
           [
-            0.5,
-            1.04
+            0.45,
+            1.05
           ],
           [
-            1.04,
-            1.54
+            1.05,
+            1.53
           ],
           [
-            1.54,
-            2.08
+            1.53,
+            2.11
           ],
           [
-            2.08,
-            2.54
+            2.11,
+            2.57
           ],
           [
-            2.54,
-            2.94
+            2.57,
+            2.98
           ],
           [
-            2.94,
-            3.6
+            2.98,
+            3.77
           ],
           [
-            3.6,
-            4.26
+            3.77,
+            4.45
           ],
           [
-            4.26,
-            4.74
+            4.45,
+            4.97
           ],
           [
-            4.74,
-            5.44
+            4.97,
+            5.65
           ],
           [
-            5.44,
-            5.88
+            5.65,
+            6.07
           ],
           [
-            5.88,
-            6.38
+            6.07,
+            6.57
           ],
           [
-            6.38,
-            6.9
+            6.57,
+            7.21
           ],
           [
-            6.9,
-            7.34
+            7.21,
+            7.65
           ],
           [
-            7.34,
-            7.88
+            7.65,
+            8.13
           ],
           [
-            7.88,
-            8.62
+            8.13,
+            8.71
           ],
           [
-            8.62,
-            9.08
+            8.71,
+            9.25
           ],
           [
-            9.08,
-            9.56
+            9.25,
+            9.77
           ],
           [
-            9.56,
-            9.64
+            9.77,
+            9.89
           ],
           [
-            9.64,
-            10.12
+            9.89,
+            10.47
           ],
           [
-            10.12,
-            10.88
+            10.47,
+            11.01
           ],
           [
-            10.88,
-            11.56
+            11.01,
+            11.69
           ],
           [
-            11.56,
-            11.94
+            11.69,
+            12.17
           ],
           [
-            11.94,
-            12.38
+            12.17,
+            12.61
           ],
           [
-            12.38,
-            12.88
+            12.61,
+            13.13
           ],
           [
-            12.88,
-            13.35
+            13.13,
+            13.66
           ],
           [
-            13.35,
-            13.84
+            13.66,
+            14.29
           ],
           [
-            13.84,
-            14.26
+            14.29,
+            14.71
           ],
           [
-            14.26,
-            15.22
+            14.71,
+            15.68
           ]
         ]
       },
@@ -1389,127 +1390,127 @@
         "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous close-up of the device emitting a thin beam that touches the cassette, producing a strange tone echoing the number 3‑11‑8, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 15.86,
-        "start_sec": 42.36,
-        "end_sec": 58.22,
+        "audio_duration": 15.48,
+        "start_sec": 43.39,
+        "end_sec": 58.87,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.54
+            0.49
           ],
           [
-            0.54,
-            1.02
+            0.49,
+            0.95
           ],
           [
-            1.02,
-            1.58
+            0.95,
+            1.49
           ],
           [
-            1.58,
-            2.12
+            1.49,
+            2.03
           ],
           [
-            2.12,
-            2.72
+            2.03,
+            2.59
           ],
           [
-            2.72,
-            3.25
+            2.59,
+            3.15
           ],
           [
-            3.25,
-            4.06
+            3.15,
+            3.73
           ],
           [
-            4.06,
-            4.5
+            3.73,
+            4.15
           ],
           [
-            4.5,
-            4.66
+            4.15,
+            4.31
           ],
           [
-            4.66,
-            5.22
+            4.31,
+            4.86
           ],
           [
-            5.22,
-            5.78
+            4.86,
+            5.39
           ],
           [
-            5.78,
-            6.26
+            5.39,
+            5.83
           ],
           [
-            6.26,
-            6.8
+            5.83,
+            6.37
           ],
           [
-            6.8,
-            7.02
+            6.37,
+            6.59
           ],
           [
-            7.02,
-            7.8
+            6.59,
+            7.38
           ],
           [
-            7.8,
-            9.02
+            7.38,
+            8.67
           ],
           [
-            9.02,
-            10.12
+            8.67,
+            9.67
           ],
           [
-            10.12,
-            10.58
+            9.67,
+            10.11
           ],
           [
-            10.58,
-            10.72
+            10.11,
+            10.23
           ],
           [
-            10.72,
-            11.24
+            10.23,
+            10.65
           ],
           [
-            11.24,
-            11.62
+            10.65,
+            11.03
           ],
           [
-            11.62,
-            12.0
+            11.03,
+            11.41
           ],
           [
-            12.0,
-            12.64
+            11.41,
+            12.03
           ],
           [
-            12.64,
-            13.2
+            12.03,
+            12.63
           ],
           [
-            13.2,
-            13.88
+            12.63,
+            13.29
           ],
           [
-            13.88,
-            14.5
+            13.29,
+            13.93
           ],
           [
-            14.5,
-            14.9
+            13.93,
+            14.47
           ],
           [
-            14.9,
-            15.38
+            14.47,
+            14.97
           ],
           [
-            15.38,
-            15.86
+            14.97,
+            15.48
           ]
         ]
       },
@@ -1523,187 +1524,187 @@
         "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous pan across stone walls as lighting shifts, revealing an ancient mural that morphs into a hidden underground tomb map, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "like_subscribe",
-        "audio_duration": 19.29,
-        "start_sec": 58.22,
-        "end_sec": 77.51,
+        "audio_duration": 18.39,
+        "start_sec": 58.87,
+        "end_sec": 77.26,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.54
+            0.51
           ],
           [
-            0.54,
-            0.98
+            0.51,
+            0.87
           ],
           [
-            0.98,
-            1.48
+            0.87,
+            1.46
           ],
           [
             1.48,
             2.08
           ],
           [
-            2.08,
-            2.64
+            2.05,
+            2.59
           ],
           [
-            2.64,
-            2.88
+            2.59,
+            2.79
           ],
           [
-            2.88,
-            3.28
+            2.79,
+            3.23
           ],
           [
-            3.28,
-            3.8
+            3.23,
+            3.69
           ],
           [
-            3.8,
-            4.42
+            3.69,
+            4.41
           ],
           [
-            4.42,
-            4.76
+            4.41,
+            4.73
           ],
           [
-            4.76,
-            5.28
+            4.73,
+            5.25
           ],
           [
-            5.28,
-            5.62
+            5.25,
+            5.53
           ],
           [
-            5.62,
-            6.08
+            5.53,
+            5.95
           ],
           [
-            6.08,
-            6.62
+            5.95,
+            6.43
           ],
           [
-            6.62,
-            7.18
+            6.43,
+            6.93
           ],
           [
-            7.18,
-            7.62
+            6.93,
+            7.37
           ],
           [
-            7.62,
-            7.86
+            7.37,
+            7.61
           ],
           [
-            7.86,
-            8.2
+            7.61,
+            8.05
           ],
           [
-            8.2,
-            8.36
+            8.05,
+            8.33
           ],
           [
-            8.36,
-            8.9
+            8.33,
+            8.63
           ],
           [
-            8.9,
-            9.36
+            8.63,
+            9.05
           ],
           [
-            9.36,
-            9.48
+            9.05,
+            9.15
           ],
           [
-            9.48,
-            10.23
+            9.15,
+            9.68
           ],
           [
-            10.23,
-            10.86
+            9.68,
+            10.47
           ],
           [
-            10.86,
-            11.24
+            10.47,
+            10.79
           ],
           [
-            11.24,
-            11.92
+            10.79,
+            11.45
           ],
           [
-            11.92,
-            12.3
+            11.45,
+            11.81
           ],
           [
-            12.3,
-            12.64
+            11.81,
+            12.13
           ],
           [
-            12.64,
-            13.02
+            12.13,
+            12.49
           ],
           [
-            13.02,
-            13.34
+            12.49,
+            12.77
           ],
           [
-            13.34,
-            13.62
+            12.77,
+            13.05
           ],
           [
-            13.62,
-            13.78
+            13.05,
+            13.19
           ],
           [
-            13.78,
-            14.1
+            13.19,
+            13.53
           ],
           [
-            14.1,
-            14.72
+            13.53,
+            14.11
           ],
           [
-            14.72,
-            15.08
+            14.11,
+            14.45
           ],
           [
-            15.08,
-            15.6
+            14.45,
+            14.93
           ],
           [
-            15.6,
-            15.72
+            14.93,
+            15.07
           ],
           [
-            15.72,
-            16.1
+            15.07,
+            15.43
           ],
           [
-            16.1,
-            16.8
+            15.43,
+            16.13
           ],
           [
-            16.8,
-            17.24
+            16.13,
+            16.57
           ],
           [
-            17.24,
-            17.64
+            16.57,
+            16.93
           ],
           [
-            17.64,
-            17.82
+            16.93,
+            17.09
           ],
           [
-            17.82,
-            18.38
+            17.09,
+            17.63
           ],
           [
-            18.38,
-            19.29
+            17.63,
+            18.39
           ]
         ]
       },
@@ -1717,9 +1718,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot following the secret passage as gray smoke fills the air, leaving red stains on the jungle floor resembling animal blood, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.17,
-        "start_sec": 77.51,
-        "end_sec": 90.68,
+        "audio_duration": 12.66,
+        "start_sec": 77.26,
+        "end_sec": 89.92,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -1729,115 +1730,115 @@
           ],
           [
             0.08,
-            0.51
+            0.5
           ],
           [
-            0.51,
-            1.03
+            0.5,
+            1.0
           ],
           [
-            1.03,
-            1.63
+            1.0,
+            1.66
           ],
           [
-            1.63,
-            2.15
+            1.66,
+            2.16
           ],
           [
-            2.15,
-            2.67
+            2.16,
+            2.7
           ],
           [
-            2.67,
-            3.09
+            2.7,
+            3.1
           ],
           [
-            3.09,
-            3.46
+            3.1,
+            3.45
           ],
           [
-            3.46,
-            4.23
+            3.45,
+            4.06
           ],
           [
-            4.23,
-            4.67
+            4.06,
+            4.5
           ],
           [
-            4.67,
-            5.45
+            4.5,
+            5.18
           ],
           [
-            5.45,
-            5.99
+            5.18,
+            5.72
           ],
           [
-            5.99,
-            6.45
+            5.72,
+            6.18
           ],
           [
-            6.45,
-            6.93
+            6.18,
+            6.7
           ],
           [
-            6.93,
-            7.39
+            6.7,
+            7.16
           ],
           [
-            7.39,
-            8.07
+            7.16,
+            7.8
           ],
           [
-            8.07,
-            8.51
+            7.8,
+            8.24
           ],
           [
-            8.51,
-            8.89
+            8.24,
+            8.4
           ],
           [
-            8.89,
-            9.11
+            8.4,
+            8.6
           ],
           [
-            9.11,
-            9.37
+            8.6,
+            8.88
           ],
           [
-            9.37,
-            9.83
+            8.88,
+            9.36
           ],
           [
-            9.83,
-            9.93
+            9.36,
+            9.44
           ],
           [
-            9.93,
-            10.21
+            9.44,
+            9.74
           ],
           [
-            10.21,
-            10.75
+            9.74,
+            10.26
           ],
           [
-            10.75,
-            11.41
+            10.26,
+            10.86
           ],
           [
-            11.41,
-            11.55
+            10.86,
+            11.02
           ],
           [
-            11.55,
-            11.87
+            11.02,
+            11.34
           ],
           [
-            11.87,
-            12.33
+            11.34,
+            11.82
           ],
           [
-            12.33,
-            13.17
+            11.82,
+            12.66
           ]
         ]
       },
@@ -1851,123 +1852,123 @@
         "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot of the smoke forming a vortex that opens a blue-lit portal, enveloping the stones in a magical glow, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.47,
-        "start_sec": 90.68,
-        "end_sec": 104.15,
+        "audio_duration": 13.58,
+        "start_sec": 89.92,
+        "end_sec": 103.5,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.52
+            0.5
           ],
           [
-            0.52,
-            1.1
+            0.5,
+            1.12
           ],
           [
-            1.1,
-            1.26
+            1.12,
+            1.28
           ],
           [
-            1.26,
-            1.85
+            1.28,
+            1.84
           ],
           [
-            1.85,
-            2.42
+            1.84,
+            2.44
           ],
           [
-            2.45,
-            2.93
+            2.44,
+            2.92
           ],
           [
-            2.9,
-            3.42
+            2.92,
+            3.47
           ],
           [
-            3.42,
-            3.82
+            3.47,
+            3.86
           ],
           [
-            3.82,
-            4.28
+            3.86,
+            4.32
           ],
           [
-            4.28,
-            4.7
+            4.32,
+            4.82
           ],
           [
-            4.7,
-            5.06
+            4.82,
+            5.16
           ],
           [
-            5.06,
-            5.58
+            5.16,
+            5.64
           ],
           [
-            5.58,
-            6.12
+            5.64,
+            6.04
           ],
           [
-            6.12,
-            6.56
+            6.04,
+            6.48
           ],
           [
-            6.56,
-            7.18
+            6.48,
+            7.14
           ],
           [
-            7.18,
-            7.64
+            7.14,
+            7.6
           ],
           [
-            7.64,
-            8.12
+            7.6,
+            8.08
           ],
           [
-            8.12,
-            8.2
+            8.08,
+            8.16
           ],
           [
-            8.2,
+            8.16,
             8.62
           ],
           [
             8.62,
-            9.12
+            9.38
           ],
           [
-            9.12,
-            9.8
+            9.38,
+            10.02
           ],
           [
-            9.8,
-            10.18
+            10.02,
+            10.1
           ],
           [
-            10.18,
-            10.62
+            10.1,
+            10.64
           ],
           [
-            10.62,
-            11.12
+            10.64,
+            11.16
           ],
           [
-            11.12,
-            11.6
+            11.16,
+            11.68
           ],
           [
-            11.6,
-            12.08
+            11.68,
+            12.14
           ],
           [
-            12.08,
-            12.5
+            12.14,
+            12.56
           ],
           [
-            12.5,
-            13.47
+            12.56,
+            13.58
           ]
         ]
       },
@@ -1981,123 +1982,123 @@
         "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous tracking into the revealed chamber filled with stone statues with red eyes, each holding a tiny metallic key on its chest, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.54,
-        "start_sec": 104.15,
-        "end_sec": 117.69,
+        "audio_duration": 13.62,
+        "start_sec": 103.5,
+        "end_sec": 117.12,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.55
+            0.52
           ],
           [
-            0.55,
-            1.06
+            0.52,
+            1.01
           ],
           [
-            1.06,
-            1.61
+            1.01,
+            1.52
           ],
           [
-            1.61,
-            2.05
+            1.52,
+            1.94
           ],
           [
-            2.05,
-            2.69
+            1.94,
+            2.6
           ],
           [
-            2.69,
-            3.13
+            2.6,
+            3.0
           ],
           [
-            3.13,
-            3.71
+            3.0,
+            3.58
           ],
           [
-            3.71,
-            4.29
+            3.58,
+            4.1
           ],
           [
-            4.29,
-            4.51
+            4.1,
+            4.55
           ],
           [
-            4.51,
-            5.13
+            4.55,
+            5.16
           ],
           [
-            5.13,
-            5.63
+            5.16,
+            5.66
           ],
           [
-            5.63,
-            6.09
+            5.66,
+            6.1
           ],
           [
-            6.09,
-            6.55
+            6.1,
+            6.54
           ],
           [
-            6.55,
-            7.066
+            6.54,
+            7.063
           ],
           [
-            7.066,
-            7.562
+            7.063,
+            7.566
           ],
           [
-            7.562,
-            7.802
+            7.566,
+            7.826
           ],
           [
-            7.802,
-            8.222
+            7.826,
+            8.246
           ],
           [
-            8.222,
-            8.302
+            8.246,
+            8.326
           ],
           [
-            8.302,
-            8.702
+            8.326,
+            8.906
           ],
           [
-            8.702,
-            9.102
+            8.906,
+            9.286
           ],
           [
-            9.102,
-            9.482
+            9.286,
+            9.646
           ],
           [
-            9.482,
-            10.102
+            9.646,
+            10.246
           ],
           [
-            10.102,
-            10.682
+            10.246,
+            10.846
           ],
           [
-            10.682,
-            11.292
+            10.846,
+            11.456
           ],
           [
-            11.292,
-            12.002
+            11.456,
+            12.146
           ],
           [
-            12.002,
-            12.542
+            12.146,
+            12.606
           ],
           [
-            12.542,
-            13.022
+            12.606,
+            13.126
           ],
           [
-            13.022,
-            13.54
+            13.126,
+            13.62
           ]
         ]
       },
@@ -2111,135 +2112,135 @@
         "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot of a metallic key sliding to an old wooden box, the box clicks open, revealing a black leather file dated 1923, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 17.32,
-        "start_sec": 117.69,
-        "end_sec": 135.01,
+        "audio_duration": 16.19,
+        "start_sec": 117.12,
+        "end_sec": 133.31,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.502
+            0.446
           ],
           [
-            0.502,
-            1.062
+            0.446,
+            1.006
           ],
           [
-            1.062,
-            1.582
+            1.006,
+            1.526
           ],
           [
-            1.582,
-            1.942
+            1.526,
+            1.886
           ],
           [
-            1.942,
-            2.382
+            1.886,
+            2.326
           ],
           [
-            2.382,
-            2.882
+            2.326,
+            2.806
           ],
           [
-            2.882,
-            3.542
+            2.806,
+            3.406
           ],
           [
-            3.542,
-            4.302
+            3.406,
+            4.166
           ],
           [
-            4.302,
-            4.742
+            4.166,
+            4.586
           ],
           [
-            4.742,
-            5.142
+            4.586,
+            4.986
           ],
           [
-            5.142,
-            5.602
+            4.986,
+            5.086
           ],
           [
-            5.602,
-            6.422
+            5.086,
+            6.046
           ],
           [
-            6.422,
-            6.762
+            6.046,
+            6.386
           ],
           [
-            6.762,
-            7.102
+            6.386,
+            6.726
           ],
           [
-            7.102,
-            7.682
+            6.726,
+            7.246
           ],
           [
-            7.682,
-            8.102
+            7.246,
+            7.686
           ],
           [
-            8.102,
-            8.862
+            7.686,
+            8.346
           ],
           [
-            8.862,
-            9.362
+            8.346,
+            8.826
           ],
           [
-            9.362,
-            10.882
+            8.826,
+            10.266
           ],
           [
-            10.882,
-            11.942
+            10.266,
+            11.166
           ],
           [
-            11.942,
-            12.182
+            11.166,
+            11.366
           ],
           [
-            12.182,
-            12.702
+            11.366,
+            11.846
           ],
           [
-            12.702,
-            12.782
+            11.846,
+            11.926
           ],
           [
-            12.782,
-            13.302
+            11.926,
+            12.386
           ],
           [
-            13.302,
-            14.202
+            12.386,
+            13.126
           ],
           [
-            14.202,
-            14.562
+            13.126,
+            13.486
           ],
           [
-            14.562,
-            15.422
+            13.486,
+            14.306
           ],
           [
-            15.422,
-            15.942
+            14.306,
+            14.806
           ],
           [
-            15.942,
-            16.282
+            14.806,
+            15.146
           ],
           [
-            16.282,
-            16.662
+            15.146,
+            15.486
           ],
           [
-            16.662,
-            17.32
+            15.486,
+            16.19
           ]
         ]
       },
@@ -2253,135 +2254,135 @@
         "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot of the file emitting another tape, the playback narrates a 1917 theft, words turning into fiery script on the stone wall, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.24,
-        "start_sec": 135.01,
-        "end_sec": 148.25,
+        "audio_duration": 14.14,
+        "start_sec": 133.31,
+        "end_sec": 147.45,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.362
+            0.336
           ],
           [
-            0.362,
-            0.802
+            0.336,
+            0.776
           ],
           [
-            0.802,
-            1.182
+            0.776,
+            1.116
           ],
           [
-            1.182,
-            1.542
+            1.116,
+            1.436
           ],
           [
-            1.542,
-            1.942
+            1.436,
+            1.816
           ],
           [
-            1.942,
-            2.382
+            1.816,
+            2.296
           ],
           [
-            2.382,
-            2.942
+            2.296,
+            3.036
           ],
           [
-            2.942,
-            3.402
+            3.036,
+            3.516
           ],
           [
-            3.402,
-            3.562
+            3.516,
+            3.636
           ],
           [
-            3.562,
-            4.042
+            3.636,
+            4.116
           ],
           [
-            4.042,
-            4.522
+            4.116,
+            4.536
           ],
           [
-            4.522,
-            4.722
+            4.536,
+            4.736
           ],
           [
-            4.722,
-            5.022
+            4.736,
+            5.036
           ],
           [
-            5.022,
-            6.322
+            5.036,
+            6.536
           ],
           [
-            6.322,
-            7.122
+            6.536,
+            7.476
           ],
           [
-            7.122,
-            7.582
+            7.476,
+            7.896
           ],
           [
-            7.582,
-            8.142
+            7.896,
+            8.476
           ],
           [
-            8.142,
-            8.582
+            8.476,
+            8.956
           ],
           [
-            8.582,
-            9.022
+            8.956,
+            9.376
           ],
           [
-            9.022,
-            9.202
+            9.376,
+            9.576
           ],
           [
-            9.202,
-            9.622
+            9.576,
+            10.016
           ],
           [
-            9.622,
-            9.702
+            10.016,
+            10.396
           ],
           [
-            9.702,
-            10.222
+            10.396,
+            10.656
           ],
           [
-            10.222,
-            10.502
+            10.656,
+            10.936
           ],
           [
-            10.502,
-            10.962
+            10.936,
+            11.376
           ],
           [
-            10.962,
-            11.062
+            11.376,
+            11.496
           ],
           [
-            11.062,
-            11.342
+            11.496,
+            11.756
           ],
           [
-            11.342,
-            11.862
+            11.756,
+            12.336
           ],
           [
-            11.862,
-            12.442
+            12.336,
+            13.096
           ],
           [
-            12.442,
-            12.622
+            13.096,
+            13.276
           ],
           [
-            12.622,
-            13.24
+            13.276,
+            14.14
           ]
         ]
       },
@@ -2395,123 +2396,123 @@
         "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous close-up of the fiery symbols forming mathematical patterns, the number 3‑11‑8 glowing, acting as a key to a hidden door behind a statue, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 15.3,
-        "start_sec": 148.25,
-        "end_sec": 163.55,
+        "audio_duration": 15.4,
+        "start_sec": 147.45,
+        "end_sec": 162.85,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.342
+            0.336
           ],
           [
-            0.342,
-            0.822
+            0.336,
+            0.796
           ],
           [
-            0.822,
-            1.262
+            0.796,
+            1.236
           ],
           [
-            1.262,
-            1.862
+            1.236,
+            1.836
           ],
           [
-            1.862,
-            2.462
+            1.836,
+            2.416
           ],
           [
-            2.462,
-            3.082
+            2.416,
+            3.056
           ],
           [
-            3.082,
-            4.942
+            3.056,
+            4.876
           ],
           [
-            4.942,
-            5.742
+            4.876,
+            5.676
           ],
           [
-            5.742,
-            6.232
+            5.676,
+            6.186
           ],
           [
-            6.232,
-            6.822
+            6.186,
+            6.756
           ],
           [
-            6.822,
-            7.262
+            6.756,
+            7.216
           ],
           [
-            7.262,
-            7.802
+            7.216,
+            7.716
           ],
           [
-            7.802,
-            8.122
+            7.716,
+            8.056
           ],
           [
-            8.122,
-            8.562
+            8.056,
+            8.516
           ],
           [
-            8.562,
-            9.042
+            8.516,
+            9.016
           ],
           [
-            9.042,
-            9.442
+            9.016,
+            9.416
           ],
           [
-            9.442,
-            9.942
+            9.416,
+            9.916
           ],
           [
-            9.942,
-            10.022
+            9.916,
+            9.996
           ],
           [
-            10.022,
-            10.462
+            9.996,
+            10.456
           ],
           [
-            10.462,
-            10.982
+            10.456,
+            10.976
           ],
           [
-            10.982,
-            11.642
+            10.976,
+            11.616
           ],
           [
-            11.642,
-            12.042
+            11.616,
+            12.036
           ],
           [
-            12.042,
-            12.462
+            12.036,
+            12.436
           ],
           [
-            12.462,
-            12.982
+            12.436,
+            12.916
           ],
           [
-            12.982,
-            13.512
+            12.916,
+            13.536
           ],
           [
-            13.512,
-            13.882
+            13.536,
+            13.996
           ],
           [
-            13.882,
-            14.302
+            13.996,
+            14.396
           ],
           [
-            14.302,
-            15.3
+            14.396,
+            15.4
           ]
         ]
       },
@@ -2525,131 +2526,131 @@
         "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: Continuous shot of the newly opened dark corridor, a faint ringing echo emanating from its depth, inviting further discovery, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 14.0,
-        "start_sec": 163.55,
-        "end_sec": 177.55,
+        "audio_duration": 13.31,
+        "start_sec": 162.85,
+        "end_sec": 176.16,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.322
+            0.296
           ],
           [
-            0.322,
-            0.822
+            0.296,
+            0.776
           ],
           [
-            0.822,
-            1.062
+            0.776,
+            0.996
           ],
           [
-            1.062,
-            1.422
+            0.996,
+            1.376
           ],
           [
-            1.422,
-            2.112
+            1.376,
+            1.926
           ],
           [
-            2.112,
-            2.662
+            1.926,
+            2.516
           ],
           [
-            2.662,
-            3.002
+            2.516,
+            2.836
           ],
           [
-            3.002,
-            3.422
+            2.836,
+            3.256
           ],
           [
-            3.422,
-            3.982
+            3.256,
+            3.816
           ],
           [
-            3.982,
-            4.142
+            3.816,
+            3.976
           ],
           [
-            4.142,
-            4.522
+            3.976,
+            4.336
           ],
           [
-            4.522,
-            4.982
+            4.336,
+            4.796
           ],
           [
-            4.982,
-            5.762
+            4.796,
+            5.396
           ],
           [
-            5.762,
-            6.262
+            5.396,
+            5.856
           ],
           [
-            6.262,
-            6.542
+            5.856,
+            6.116
           ],
           [
-            6.542,
-            6.942
+            6.116,
+            6.476
           ],
           [
-            6.942,
-            7.402
+            6.476,
+            6.956
           ],
           [
-            7.402,
-            7.962
+            6.956,
+            7.496
           ],
           [
-            7.962,
-            8.482
+            7.496,
+            7.996
           ],
           [
-            8.482,
-            8.822
+            7.996,
+            8.076
           ],
           [
-            8.822,
-            9.242
+            8.076,
+            8.576
           ],
           [
-            9.242,
-            9.622
+            8.576,
+            8.956
           ],
           [
-            9.622,
-            10.022
+            8.956,
+            9.336
           ],
           [
-            10.022,
-            10.622
+            9.336,
+            9.916
           ],
           [
-            10.622,
-            11.262
+            9.916,
+            10.516
           ],
           [
-            11.262,
-            11.892
+            10.516,
+            11.156
           ],
           [
-            11.892,
-            12.622
+            11.156,
+            11.856
           ],
           [
-            12.622,
-            13.022
+            11.856,
+            12.296
           ],
           [
-            13.022,
-            13.502
+            12.296,
+            12.816
           ],
           [
-            13.502,
-            14.0
+            12.816,
+            13.31
           ]
         ]
       },
@@ -2663,75 +2664,75 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... a circular room covered in soft sand with a central stone column glowing faint blue., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 7.34,
-        "start_sec": 177.55,
-        "end_sec": 184.89,
+        "audio_duration": 7.62,
+        "start_sec": 176.16,
+        "end_sec": 183.78,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.382
+            0.386
           ],
           [
-            0.382,
-            0.962
+            0.386,
+            0.986
           ],
           [
-            0.962,
-            1.222
+            0.986,
+            1.246
           ],
           [
-            1.222,
-            1.622
+            1.246,
+            1.646
           ],
           [
-            1.622,
-            2.122
+            1.646,
+            2.146
           ],
           [
-            2.122,
-            2.782
+            2.146,
+            2.806
           ],
           [
-            2.782,
-            3.222
+            2.806,
+            3.306
           ],
           [
-            3.222,
-            3.692
+            3.306,
+            3.806
           ],
           [
-            3.692,
-            4.082
+            3.806,
+            4.166
           ],
           [
-            4.082,
-            4.382
+            4.166,
+            4.466
           ],
           [
-            4.382,
-            4.802
+            4.466,
+            4.886
           ],
           [
-            4.802,
-            5.222
+            4.886,
+            5.326
           ],
           [
-            5.222,
-            5.722
+            5.326,
+            5.826
           ],
           [
-            5.722,
-            6.022
+            5.826,
+            6.346
           ],
           [
-            6.022,
-            6.482
+            6.346,
+            6.786
           ],
           [
-            6.482,
-            7.34
+            6.786,
+            7.62
           ]
         ]
       },
@@ -2745,79 +2746,79 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... close up on ancient stone carvings forming a complex mathematical equation ending in a key shape., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 8.27,
-        "start_sec": 184.89,
-        "end_sec": 193.16,
+        "audio_duration": 8.73,
+        "start_sec": 183.78,
+        "end_sec": 192.51,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.422
+            0.426
           ],
           [
-            0.422,
-            0.942
+            0.426,
+            0.926
           ],
           [
-            0.942,
-            1.422
+            0.926,
+            1.526
           ],
           [
-            1.422,
-            1.602
+            1.526,
+            1.666
           ],
           [
-            1.602,
-            2.192
+            1.666,
+            2.356
           ],
           [
-            2.192,
-            2.942
+            2.356,
+            3.166
           ],
           [
-            2.942,
-            3.162
+            3.166,
+            3.386
           ],
           [
-            3.162,
-            3.522
+            3.386,
+            3.666
           ],
           [
-            3.522,
-            4.102
+            3.666,
+            4.346
           ],
           [
-            4.102,
-            4.462
+            4.346,
+            4.866
           ],
           [
-            4.462,
-            4.862
+            4.866,
+            5.286
           ],
           [
-            4.862,
-            5.042
+            5.286,
+            5.446
           ],
           [
-            5.042,
-            5.522
+            5.446,
+            5.946
           ],
           [
-            5.522,
-            6.022
+            5.946,
+            6.446
           ],
           [
-            6.022,
-            6.712
+            6.446,
+            7.086
           ],
           [
-            6.712,
-            7.422
+            7.086,
+            7.926
           ],
           [
-            7.422,
-            8.27
+            7.926,
+            8.73
           ]
         ]
       },
@@ -2831,71 +2832,71 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... sand under the column shifting like water to reveal a small hole with thin white smoke rising., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 6.96,
-        "start_sec": 193.16,
-        "end_sec": 200.12,
+        "audio_duration": 6.76,
+        "start_sec": 192.51,
+        "end_sec": 199.27,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.512
+            0.356
           ],
           [
-            0.512,
-            0.912
+            0.356,
+            0.896
           ],
           [
-            0.912,
-            1.212
+            0.896,
+            1.216
           ],
           [
-            1.212,
-            1.692
+            1.216,
+            1.676
           ],
           [
-            1.692,
-            2.332
+            1.676,
+            2.296
           ],
           [
-            2.332,
-            2.852
+            2.296,
+            2.836
           ],
           [
-            2.852,
-            3.282
+            2.836,
+            3.076
           ],
           [
-            3.282,
-            4.152
+            3.076,
+            3.976
           ],
           [
-            4.152,
-            4.352
+            3.976,
+            4.156
           ],
           [
-            4.352,
-            4.752
+            4.156,
+            4.596
           ],
           [
-            4.752,
-            5.152
+            4.596,
+            5.016
           ],
           [
-            5.152,
-            5.372
+            5.016,
+            5.236
           ],
           [
-            5.372,
-            5.752
+            5.236,
+            5.576
           ],
           [
-            5.752,
-            6.152
+            5.576,
+            5.996
           ],
           [
-            6.152,
-            6.96
+            5.996,
+            6.76
           ]
         ]
       },
@@ -2909,71 +2910,71 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... white smoke forming the numbers 3-11-8 in the air before vanishing, leaving a faint echo., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 8.64,
-        "start_sec": 200.12,
-        "end_sec": 208.76,
+        "audio_duration": 8.14,
+        "start_sec": 199.27,
+        "end_sec": 207.41,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.492
+            0.496
           ],
           [
-            0.492,
-            0.912
+            0.496,
+            0.936
           ],
           [
-            0.912,
-            1.292
+            0.936,
+            1.276
           ],
           [
-            1.292,
-            2.132
+            1.276,
+            2.086
           ],
           [
-            2.132,
-            3.432
+            2.086,
+            3.276
           ],
           [
-            3.432,
-            3.872
+            3.276,
+            3.696
           ],
           [
-            3.872,
-            4.212
+            3.696,
+            4.036
           ],
           [
-            4.212,
-            5.012
+            4.036,
+            4.616
           ],
           [
-            5.012,
-            5.512
+            4.616,
+            5.096
           ],
           [
-            5.512,
-            5.952
+            5.096,
+            5.576
           ],
           [
-            5.952,
-            6.492
+            5.576,
+            6.056
           ],
           [
-            6.492,
-            6.892
+            6.056,
+            6.456
           ],
           [
-            6.892,
-            7.472
+            6.456,
+            6.976
           ],
           [
-            7.472,
-            7.792
+            6.976,
+            7.296
           ],
           [
-            7.792,
-            8.64
+            7.296,
+            8.14
           ]
         ]
       },
@@ -2987,79 +2988,79 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... the room shaking gently as ancient stones fall from the ceiling, revealing no other exits., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 8.72,
-        "start_sec": 208.76,
-        "end_sec": 217.48,
+        "audio_duration": 8.76,
+        "start_sec": 207.41,
+        "end_sec": 216.17,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.472
+            0.456
           ],
           [
-            0.472,
-            0.852
+            0.456,
+            0.876
           ],
           [
-            0.852,
-            1.332
+            0.876,
+            1.416
           ],
           [
-            1.332,
-            1.872
+            1.416,
+            1.976
           ],
           [
-            1.872,
-            2.572
+            1.976,
+            2.526
           ],
           [
-            2.572,
-            3.392
+            2.526,
+            3.536
           ],
           [
-            3.392,
-            3.812
+            3.536,
+            3.916
           ],
           [
-            3.812,
-            4.492
+            3.916,
+            4.636
           ],
           [
-            4.492,
-            4.712
+            4.636,
+            4.856
           ],
           [
-            4.712,
-            5.352
+            4.856,
+            5.526
           ],
           [
-            5.352,
-            6.032
+            5.526,
+            6.136
           ],
           [
-            6.032,
-            6.212
+            6.136,
+            6.336
           ],
           [
-            6.212,
-            6.652
+            6.336,
+            6.756
           ],
           [
-            6.652,
-            6.892
+            6.756,
+            6.976
           ],
           [
-            6.892,
-            7.492
+            6.976,
+            7.596
           ],
           [
-            7.492,
-            7.792
+            7.596,
+            7.896
           ],
           [
-            7.792,
-            8.72
+            7.896,
+            8.76
           ]
         ]
       },
@@ -3073,79 +3074,79 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... a close-up of the stone key slot showing internal gears tightening, indicating a trap mechanism., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 7.09,
-        "start_sec": 217.48,
-        "end_sec": 224.57,
+        "audio_duration": 7.2,
+        "start_sec": 216.17,
+        "end_sec": 223.37,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.372
+            0.396
           ],
           [
-            0.372,
-            0.832
+            0.396,
+            0.796
           ],
           [
-            0.832,
-            1.192
+            0.796,
+            1.136
           ],
           [
-            1.192,
-            1.632
+            1.136,
+            1.556
           ],
           [
-            1.632,
-            1.772
+            1.556,
+            1.716
           ],
           [
-            1.772,
-            2.212
+            1.716,
+            2.136
           ],
           [
-            2.212,
-            2.552
+            2.136,
+            2.636
           ],
           [
-            2.552,
-            3.052
+            2.636,
+            3.116
           ],
           [
-            3.052,
-            3.572
+            3.116,
+            3.596
           ],
           [
-            3.572,
-            3.772
+            3.596,
+            3.836
           ],
           [
-            3.772,
-            4.212
+            3.836,
+            4.236
           ],
           [
-            4.212,
-            4.412
+            4.236,
+            4.429
           ],
           [
-            4.412,
-            4.729
+            4.429,
+            4.763
           ],
           [
-            4.729,
-            5.325
+            4.763,
+            5.383
           ],
           [
-            5.325,
-            5.725
+            5.383,
+            5.823
           ],
           [
-            5.725,
-            5.975
+            5.823,
+            6.303
           ],
           [
-            5.975,
-            7.09
+            6.303,
+            7.2
           ]
         ]
       },
@@ -3159,131 +3160,131 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... a calendar stone fragment showing the date 3-11-8, with cracks radiating from the center., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "comment_debate",
-        "audio_duration": 14.69,
-        "start_sec": 224.57,
-        "end_sec": 239.26,
+        "audio_duration": 14.98,
+        "start_sec": 223.37,
+        "end_sec": 238.35,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.395
+            0.403
           ],
           [
-            0.395,
-            0.665
+            0.403,
+            0.963
           ],
           [
-            0.665,
-            1.395
+            0.963,
+            1.503
           ],
           [
-            1.395,
-            1.715
+            1.503,
+            1.843
           ],
           [
-            1.715,
-            2.255
+            1.843,
+            2.363
           ],
           [
-            2.255,
-            2.495
+            2.363,
+            2.623
           ],
           [
-            2.495,
-            2.935
+            2.623,
+            3.023
           ],
           [
-            2.935,
-            3.015
+            3.023,
+            3.183
           ],
           [
-            3.015,
-            3.435
+            3.183,
+            3.583
           ],
           [
-            3.435,
-            4.014
+            3.583,
+            4.003
           ],
           [
-            4.014,
-            4.234
+            4.003,
+            4.203
           ],
           [
-            4.234,
-            4.375
+            4.203,
+            4.383
           ],
           [
-            4.375,
-            4.675
+            4.383,
+            4.903
           ],
           [
-            4.675,
-            5.674
+            4.903,
+            5.673
           ],
           [
-            5.674,
-            7.905
+            5.673,
+            7.473
           ],
           [
-            7.905,
-            8.315
+            7.473,
+            8.203
           ],
           [
-            8.315,
-            8.734
+            8.203,
+            8.663
           ],
           [
-            8.734,
-            9.255
+            8.663,
+            9.183
           ],
           [
-            9.255,
-            9.715
+            9.183,
+            9.483
           ],
           [
-            9.715,
-            10.234
+            9.483,
+            10.343
           ],
           [
-            10.234,
-            10.734
+            10.343,
+            10.863
           ],
           [
-            10.734,
-            11.065
+            10.863,
+            11.363
           ],
           [
-            11.065,
-            11.815
+            11.363,
+            11.823
           ],
           [
-            11.815,
-            12.115
+            11.823,
+            12.123
           ],
           [
-            12.115,
-            12.454
+            12.123,
+            12.463
           ],
           [
-            12.454,
-            12.935
+            12.463,
+            12.953
           ],
           [
-            12.935,
-            13.655
+            12.953,
+            13.683
           ],
           [
-            13.655,
-            13.855
+            13.683,
+            14.163
           ],
           [
-            13.855,
-            14.035
+            14.163,
+            14.363
           ],
           [
-            14.035,
-            14.69
+            14.363,
+            14.98
           ]
         ]
       },
@@ -3297,71 +3298,71 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... an old audio reel spinning rapidly, with visual waves expanding from it like a warning signal., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 7.43,
-        "start_sec": 239.26,
-        "end_sec": 246.69,
+        "audio_duration": 7.31,
+        "start_sec": 238.35,
+        "end_sec": 245.66,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.145
+            0.263
           ],
           [
-            0.145,
-            0.925
+            0.263,
+            0.943
           ],
           [
-            0.925,
-            1.385
+            0.943,
+            1.363
           ],
           [
-            1.385,
-            1.565
+            1.363,
+            1.503
           ],
           [
-            1.565,
-            2.355
+            1.503,
+            2.653
           ],
           [
-            2.355,
-            3.605
+            2.653,
+            3.523
           ],
           [
-            3.605,
-            3.764
+            3.523,
+            3.683
           ],
           [
-            3.764,
-            3.905
+            3.683,
+            4.073
           ],
           [
-            3.905,
-            4.525
+            4.073,
+            4.443
           ],
           [
-            4.525,
-            4.764
+            4.443,
+            4.663
           ],
           [
-            4.764,
-            5.264
+            4.663,
+            5.203
           ],
           [
-            5.264,
-            5.745
+            5.203,
+            5.703
           ],
           [
-            5.745,
-            5.905
+            5.703,
+            5.883
           ],
           [
-            5.905,
-            6.224
+            5.883,
+            6.403
           ],
           [
-            6.224,
-            7.43
+            6.403,
+            7.31
           ]
         ]
       },
@@ -3375,71 +3376,71 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... the blue pulse accelerating, sending visible sound waves that crack the surrounding stone walls., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 8.19,
-        "start_sec": 246.69,
-        "end_sec": 254.88,
+        "audio_duration": 7.9,
+        "start_sec": 245.66,
+        "end_sec": 253.56,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.355
+            0.353
           ],
           [
-            0.355,
-            0.885
+            0.353,
+            0.873
           ],
           [
-            0.885,
-            1.075
+            0.873,
+            1.053
           ],
           [
-            1.075,
-            1.454
+            1.053,
+            1.453
           ],
           [
-            1.454,
-            2.275
+            1.453,
+            2.263
           ],
           [
-            2.275,
-            3.155
+            2.263,
+            2.993
           ],
           [
-            3.155,
-            3.595
+            2.993,
+            3.453
           ],
           [
-            3.595,
-            4.014
+            3.453,
+            3.893
           ],
           [
-            4.014,
-            4.385
+            3.893,
+            4.453
           ],
           [
-            4.385,
-            5.155
+            4.453,
+            4.953
           ],
           [
-            5.155,
-            5.794
+            4.953,
+            5.603
           ],
           [
-            5.794,
-            6.215
+            5.603,
+            6.013
           ],
           [
-            6.215,
-            6.635
+            6.013,
+            6.433
           ],
           [
-            6.635,
-            7.394
+            6.433,
+            7.153
           ],
           [
-            7.394,
-            8.19
+            7.153,
+            7.9
           ]
         ]
       },
@@ -3453,75 +3454,75 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... a golden ring at the bottom of the hole, glowing with the same pattern, revealing it as the true trigger., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 7.46,
-        "start_sec": 254.88,
-        "end_sec": 262.34,
+        "audio_duration": 7.33,
+        "start_sec": 253.56,
+        "end_sec": 260.89,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.385
+            0.433
           ],
           [
-            0.385,
-            0.845
+            0.433,
+            0.913
           ],
           [
-            0.845,
-            1.305
+            0.913,
+            1.513
           ],
           [
-            1.305,
-            1.605
+            1.513,
+            1.793
           ],
           [
-            1.605,
-            1.925
+            1.793,
+            2.073
           ],
           [
-            1.925,
-            2.505
+            2.073,
+            2.613
           ],
           [
-            2.505,
-            3.125
+            2.613,
+            3.253
           ],
           [
-            3.125,
-            3.345
+            3.253,
+            3.453
           ],
           [
-            3.345,
-            3.644
+            3.453,
+            3.753
           ],
           [
-            3.644,
-            3.934
+            3.753,
+            4.233
           ],
           [
-            3.934,
-            4.764
+            4.233,
+            4.753
           ],
           [
-            4.764,
-            5.224
+            4.753,
+            5.273
           ],
           [
-            5.224,
-            5.735
+            5.273,
+            5.793
           ],
           [
-            5.735,
-            6.284
+            5.793,
+            6.333
           ],
           [
-            6.284,
-            6.704
+            6.333,
+            6.693
           ],
           [
-            6.704,
-            7.46
+            6.693,
+            7.33
           ]
         ]
       },
@@ -3535,71 +3536,71 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... the room slowly collapsing with stone layers falling, creating a surreal, dreamlike atmosphere with dust clouds., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 8.16,
-        "start_sec": 262.34,
-        "end_sec": 270.5,
+        "audio_duration": 7.81,
+        "start_sec": 260.89,
+        "end_sec": 268.7,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.465
+            0.463
           ],
           [
-            0.465,
-            0.945
+            0.463,
+            0.903
           ],
           [
-            0.945,
-            1.505
+            0.903,
+            1.483
           ],
           [
-            1.505,
-            1.805
+            1.483,
+            1.853
           ],
           [
-            1.805,
-            2.965
+            1.853,
+            2.803
           ],
           [
-            2.965,
-            3.545
+            2.803,
+            3.403
           ],
           [
-            3.545,
-            4.225
+            3.403,
+            3.983
           ],
           [
-            4.225,
-            4.425
+            3.983,
+            4.223
           ],
           [
-            4.425,
-            4.865
+            4.223,
+            4.643
           ],
           [
-            4.865,
-            5.465
+            4.643,
+            5.083
           ],
           [
-            5.465,
-            5.905
+            5.083,
+            5.543
           ],
           [
-            5.905,
-            6.225
+            5.543,
+            5.823
           ],
           [
-            6.225,
-            6.725
+            5.823,
+            6.343
           ],
           [
-            6.725,
-            6.925
+            6.343,
+            6.763
           ],
           [
-            6.925,
-            8.16
+            6.763,
+            7.81
           ]
         ]
       },
@@ -3613,135 +3614,135 @@
         "visual_prompt": "Continuous 16:9 35mm movie shot of no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting... the hole in the ground now empty, with darkness swirling inside, leaving the mystery unresolved and open., lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 12.71,
-        "start_sec": 270.5,
-        "end_sec": 283.21,
+        "audio_duration": 12.43,
+        "start_sec": 268.7,
+        "end_sec": 281.13,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.404
+            0.433
           ],
           [
-            0.404,
-            0.604
+            0.433,
+            0.613
           ],
           [
-            0.604,
-            0.964
+            0.613,
+            0.953
           ],
           [
-            0.964,
-            1.104
+            0.953,
+            1.113
           ],
           [
-            1.104,
-            1.534
+            1.113,
+            1.513
           ],
           [
-            1.534,
-            1.844
+            1.513,
+            1.813
           ],
           [
-            1.844,
-            2.365
+            1.813,
+            2.353
           ],
           [
-            2.365,
-            2.725
+            2.353,
+            2.693
           ],
           [
-            2.725,
-            3.104
+            2.693,
+            3.073
           ],
           [
-            3.104,
-            3.225
+            3.073,
+            3.233
           ],
           [
-            3.225,
-            3.615
+            3.233,
+            3.563
           ],
           [
-            3.615,
-            4.084
+            3.563,
+            4.053
           ],
           [
-            4.084,
-            4.625
+            4.053,
+            4.593
           ],
           [
-            4.625,
-            4.705
+            4.593,
+            4.673
           ],
           [
-            4.705,
-            4.925
+            4.673,
+            4.873
           ],
           [
-            4.925,
-            5.444
+            4.873,
+            5.373
           ],
           [
-            5.444,
-            5.885
+            5.373,
+            5.853
           ],
           [
-            5.885,
-            6.005
+            5.853,
+            5.933
           ],
           [
-            6.005,
-            6.565
+            5.933,
+            6.453
           ],
           [
-            6.565,
-            6.825
+            6.453,
+            6.693
           ],
           [
-            6.825,
-            7.344
+            6.693,
+            7.193
           ],
           [
-            7.344,
-            7.445
+            7.193,
+            7.273
           ],
           [
-            7.445,
-            7.904
+            7.273,
+            7.713
           ],
           [
-            7.904,
-            8.305
+            7.713,
+            8.133
           ],
           [
-            8.305,
-            8.685
+            8.133,
+            8.513
           ],
           [
-            8.685,
-            9.305
+            8.513,
+            9.153
           ],
           [
-            9.305,
-            9.885
+            9.153,
+            9.713
           ],
           [
-            9.885,
-            10.494
+            9.713,
+            10.343
           ],
           [
-            10.494,
-            11.245
+            10.343,
+            11.033
           ],
           [
-            11.245,
-            11.805
+            11.033,
+            11.573
           ],
           [
-            11.805,
-            12.71
+            11.573,
+            12.43
           ]
         ]
       },
@@ -3755,131 +3756,131 @@
         "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of ancient stone ruins in a dense jungle, no human face, no hands, high-contrast cinematic lighting, camera slowly tilts upward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.39,
-        "start_sec": 283.21,
-        "end_sec": 296.6,
+        "audio_duration": 13.59,
+        "start_sec": 281.13,
+        "end_sec": 294.72,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.315
+            0.403
           ],
           [
-            0.315,
-            0.795
+            0.403,
+            0.863
           ],
           [
-            0.795,
-            1.434
+            0.863,
+            1.503
           ],
           [
-            1.434,
-            2.095
+            1.503,
+            2.163
           ],
           [
-            2.095,
-            2.775
+            2.163,
+            2.823
           ],
           [
-            2.775,
-            2.954
+            2.823,
+            3.023
           ],
           [
-            2.954,
-            3.434
+            3.023,
+            3.523
           ],
           [
-            3.434,
-            4.055
+            3.523,
+            4.083
           ],
           [
-            4.055,
-            4.415
+            4.083,
+            4.423
           ],
           [
-            4.415,
-            4.715
+            4.423,
+            4.703
           ],
           [
-            4.715,
-            5.095
+            4.703,
+            5.123
           ],
           [
-            5.095,
-            5.475
+            5.123,
+            5.483
           ],
           [
-            5.475,
-            5.875
+            5.483,
+            5.893
           ],
           [
-            5.875,
-            6.495
+            5.893,
+            6.343
           ],
           [
-            6.495,
-            6.975
+            6.343,
+            6.843
           ],
           [
-            6.975,
-            7.394
+            6.843,
+            7.283
           ],
           [
-            7.394,
-            8.155
+            7.283,
+            8.063
           ],
           [
-            8.155,
-            8.454
+            8.063,
+            8.343
           ],
           [
-            8.454,
-            8.534
+            8.343,
+            8.423
           ],
           [
-            8.534,
-            8.815
+            8.423,
+            8.703
           ],
           [
-            8.815,
-            9.255
+            8.703,
+            9.163
           ],
           [
-            9.255,
-            9.355
+            9.163,
+            9.243
           ],
           [
-            9.355,
-            9.895
+            9.243,
+            9.783
           ],
           [
-            9.895,
-            10.535
+            9.783,
+            10.583
           ],
           [
-            10.535,
-            10.894
+            10.583,
+            10.923
           ],
           [
-            10.894,
-            11.565
+            10.923,
+            11.743
           ],
           [
-            11.565,
-            11.975
+            11.743,
+            12.223
           ],
           [
-            11.975,
-            12.295
+            12.223,
+            12.563
           ],
           [
-            12.295,
-            12.695
+            12.563,
+            12.903
           ],
           [
-            12.695,
-            13.39
+            12.903,
+            13.59
           ]
         ]
       },
@@ -3893,9 +3894,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of a golden ring on a stone pedestal, jungle background, high-contrast lighting, camera zooms in, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 12.14,
-        "start_sec": 296.6,
-        "end_sec": 308.74,
+        "audio_duration": 11.79,
+        "start_sec": 294.72,
+        "end_sec": 306.51,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -3905,115 +3906,115 @@
           ],
           [
             0.08,
-            0.264
+            0.273
           ],
           [
-            0.264,
-            0.845
+            0.273,
+            0.893
           ],
           [
-            0.845,
-            1.405
+            0.893,
+            1.413
           ],
           [
-            1.405,
-            1.945
+            1.413,
+            1.913
           ],
           [
-            1.945,
-            2.445
+            1.913,
+            2.413
           ],
           [
-            2.445,
-            3.264
+            2.413,
+            3.213
           ],
           [
-            3.264,
-            3.524
+            3.213,
+            3.473
           ],
           [
-            3.524,
-            4.044
+            3.473,
+            3.973
           ],
           [
-            4.044,
-            4.704
+            3.973,
+            4.513
           ],
           [
-            4.704,
-            5.014
+            4.513,
+            5.043
           ],
           [
-            5.014,
-            6.004
+            5.043,
+            5.713
           ],
           [
-            6.004,
-            6.304
+            5.713,
+            6.013
           ],
           [
-            6.304,
-            6.504
+            6.013,
+            6.193
           ],
           [
-            6.504,
-            7.004
+            6.193,
+            6.673
           ],
           [
-            7.004,
-            7.285
+            6.673,
+            6.913
           ],
           [
-            7.285,
-            7.764
+            6.913,
+            7.373
           ],
           [
-            7.764,
-            7.845
+            7.373,
+            7.533
           ],
           [
-            7.845,
-            8.104
+            7.533,
+            7.753
           ],
           [
-            8.104,
-            8.385
+            7.753,
+            8.013
           ],
           [
-            8.385,
-            8.845
+            8.013,
+            8.433
           ],
           [
-            8.845,
-            8.964
+            8.433,
+            8.553
           ],
           [
-            8.964,
-            9.225
+            8.553,
+            8.853
           ],
           [
-            9.225,
-            9.764
+            8.853,
+            9.393
           ],
           [
-            9.764,
-            10.345
+            9.393,
+            9.953
           ],
           [
-            10.345,
-            10.504
+            9.953,
+            10.133
           ],
           [
-            10.504,
-            10.845
+            10.133,
+            10.453
           ],
           [
-            10.845,
-            11.285
+            10.453,
+            10.953
           ],
           [
-            11.285,
-            12.14
+            10.953,
+            11.79
           ]
         ]
       },
@@ -4027,123 +4028,123 @@
         "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of falling stone layers, jungle ruins, high-contrast lighting, camera pans downwards, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.93,
-        "start_sec": 308.74,
-        "end_sec": 322.67,
+        "audio_duration": 13.88,
+        "start_sec": 306.51,
+        "end_sec": 320.39,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.464
+            0.463
           ],
           [
-            0.464,
-            1.085
+            0.463,
+            1.083
           ],
           [
-            1.085,
-            1.645
+            1.083,
+            1.663
           ],
           [
-            1.645,
-            2.385
+            1.663,
+            2.383
           ],
           [
-            2.385,
-            2.864
+            2.383,
+            2.863
           ],
           [
-            2.864,
-            3.265
+            2.863,
+            3.243
           ],
           [
-            3.265,
-            3.505
+            3.243,
+            3.463
           ],
           [
-            3.505,
-            3.934
+            3.463,
+            3.933
           ],
           [
-            3.934,
-            4.505
+            3.933,
+            4.323
           ],
           [
-            4.505,
-            4.964
+            4.323,
+            4.783
           ],
           [
-            4.964,
-            5.505
+            4.783,
+            5.323
           ],
           [
-            5.505,
-            6.045
+            5.323,
+            5.803
           ],
           [
-            6.045,
-            6.224
+            5.803,
+            6.003
           ],
           [
-            6.224,
-            6.765
+            6.003,
+            6.563
           ],
           [
-            6.765,
-            7.404
+            6.563,
+            7.303
           ],
           [
-            7.404,
-            7.805
+            7.303,
+            7.703
           ],
           [
-            7.805,
-            8.464
+            7.703,
+            8.383
           ],
           [
-            8.464,
-            8.585
+            8.383,
+            8.463
           ],
           [
-            8.585,
-            9.205
+            8.463,
+            9.263
           ],
           [
-            9.205,
-            9.724
+            9.263,
+            9.763
           ],
           [
-            9.724,
-            10.325
+            9.763,
+            10.363
           ],
           [
-            10.325,
-            10.405
+            10.363,
+            10.443
           ],
           [
-            10.405,
-            10.904
+            10.443,
+            10.923
           ],
           [
-            10.904,
-            11.404
+            10.923,
+            11.383
           ],
           [
-            11.404,
-            12.014
+            11.383,
+            11.633
           ],
           [
-            12.014,
-            12.505
+            11.633,
+            12.503
           ],
           [
-            12.505,
-            12.904
+            12.503,
+            12.863
           ],
           [
-            12.904,
-            13.93
+            12.863,
+            13.88
           ]
         ]
       },
@@ -4157,115 +4158,115 @@
         "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of collapsing ruins, jungle canopy, high-contrast lighting, camera follows the collapse, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.9,
-        "start_sec": 322.67,
-        "end_sec": 336.57,
+        "audio_duration": 14.48,
+        "start_sec": 320.39,
+        "end_sec": 334.87,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.454
+            0.483
           ],
           [
-            0.454,
-            0.934
+            0.483,
+            0.983
           ],
           [
-            0.934,
-            1.335
+            0.983,
+            1.423
           ],
           [
-            1.335,
-            1.894
+            1.423,
+            2.013
           ],
           [
-            1.894,
-            2.655
+            2.013,
+            2.943
           ],
           [
-            2.655,
-            3.454
+            2.943,
+            3.723
           ],
           [
-            3.454,
-            4.115
+            3.723,
+            4.523
           ],
           [
-            4.115,
-            4.615
+            4.523,
+            5.043
           ],
           [
-            4.615,
-            5.204
+            5.043,
+            5.603
           ],
           [
-            5.204,
-            6.075
+            5.603,
+            6.523
           ],
           [
-            6.075,
-            6.615
+            6.523,
+            7.103
           ],
           [
-            6.615,
-            7.034
+            7.103,
+            7.523
           ],
           [
-            7.034,
-            7.555
+            7.523,
+            8.043
           ],
           [
-            7.555,
-            7.715
+            8.043,
+            8.263
           ],
           [
-            7.715,
-            8.215
+            8.263,
+            8.743
           ],
           [
-            8.215,
-            8.615
+            8.743,
+            9.123
           ],
           [
-            8.615,
-            8.994
+            9.123,
+            9.503
           ],
           [
-            8.994,
-            9.555
+            9.503,
+            10.083
           ],
           [
-            9.555,
-            10.115
+            10.083,
+            10.663
           ],
           [
-            10.115,
-            10.724
+            10.663,
+            11.456
           ],
           [
-            10.724,
-            11.615
+            11.456,
+            12.189
           ],
           [
-            11.615,
-            11.851
+            12.189,
+            12.609
           ],
           [
-            11.851,
-            12.567
+            12.609,
+            13.129
           ],
           [
-            12.567,
-            12.647
+            13.129,
+            13.269
           ],
           [
-            12.647,
-            13.387
+            13.269,
+            14.069
           ],
           [
-            13.387,
-            13.9
+            14.069,
+            14.48
           ]
         ]
       },
@@ -4279,127 +4280,127 @@
         "visual_prompt": "Continuous 16:9 35mm movie low angle reveal featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of floating ring, jungle ruins, high-contrast lighting, camera slowly rotates, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 13.05,
-        "start_sec": 336.57,
-        "end_sec": 349.62,
+        "audio_duration": 12.48,
+        "start_sec": 334.87,
+        "end_sec": 347.35,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.487
+            0.469
           ],
           [
-            0.487,
-            0.907
+            0.469,
+            0.829
           ],
           [
-            0.907,
-            1.107
+            0.829,
+            1.049
           ],
           [
-            1.107,
-            1.427
+            1.049,
+            1.369
           ],
           [
-            1.427,
-            2.167
+            1.369,
+            2.089
           ],
           [
-            2.167,
-            2.767
+            2.089,
+            2.729
           ],
           [
-            2.767,
-            3.287
+            2.729,
+            3.249
           ],
           [
-            3.287,
-            3.367
+            3.249,
+            3.389
           ],
           [
-            3.367,
-            3.807
+            3.389,
+            3.689
           ],
           [
-            3.807,
-            4.467
+            3.689,
+            4.389
           ],
           [
-            4.467,
-            5.187
+            4.389,
+            4.849
           ],
           [
-            5.187,
-            5.587
+            4.849,
+            5.189
           ],
           [
-            5.587,
-            6.207
+            5.189,
+            5.539
           ],
           [
-            6.207,
-            6.687
+            5.539,
+            6.209
           ],
           [
-            6.687,
-            6.847
+            6.209,
+            6.409
           ],
           [
-            6.847,
-            7.267
+            6.409,
+            6.809
           ],
           [
-            7.267,
-            7.347
+            6.809,
+            7.009
           ],
           [
-            7.347,
-            7.587
+            7.009,
+            7.269
           ],
           [
-            7.587,
-            8.067
+            7.269,
+            7.749
           ],
           [
-            8.067,
-            8.147
+            7.749,
+            7.829
           ],
           [
-            8.147,
-            8.707
+            7.829,
+            8.309
           ],
           [
-            8.707,
-            9.547
+            8.309,
+            9.029
           ],
           [
-            9.547,
-            9.927
+            9.029,
+            9.369
           ],
           [
-            9.927,
-            10.777
+            9.369,
+            10.199
           ],
           [
-            10.777,
-            11.227
+            10.199,
+            10.729
           ],
           [
-            11.227,
-            11.587
+            10.729,
+            11.069
           ],
           [
-            11.587,
-            12.047
+            11.069,
+            11.429
           ],
           [
-            12.047,
-            12.327
+            11.429,
+            11.769
           ],
           [
-            12.327,
-            13.05
+            11.769,
+            12.48
           ]
         ]
       },
@@ -4413,119 +4414,119 @@
         "visual_prompt": "Continuous 16:9 35mm movie cinematic two shot featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of silent jungle ruins, high-contrast lighting, camera holds on the blue pulse, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 12.75,
-        "start_sec": 349.62,
-        "end_sec": 362.37,
+        "audio_duration": 11.76,
+        "start_sec": 347.35,
+        "end_sec": 359.11,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.317
+            0.349
           ],
           [
-            0.317,
-            0.697
+            0.349,
+            0.989
           ],
           [
-            0.697,
-            1.937
+            0.989,
+            1.849
           ],
           [
-            1.937,
-            2.477
+            1.849,
+            2.409
           ],
           [
-            2.477,
-            3.137
+            2.409,
+            2.949
           ],
           [
-            3.137,
-            3.657
+            2.949,
+            3.449
           ],
           [
-            3.657,
-            4.177
+            3.449,
+            3.949
           ],
           [
-            4.177,
-            4.617
+            3.949,
+            4.179
           ],
           [
-            4.617,
-            5.397
+            4.179,
+            4.949
           ],
           [
-            5.397,
-            5.757
+            4.949,
+            5.289
           ],
           [
-            5.757,
-            6.357
+            5.289,
+            5.829
           ],
           [
-            6.357,
-            6.957
+            5.829,
+            6.389
           ],
           [
-            6.957,
-            7.357
+            6.389,
+            6.769
           ],
           [
-            7.357,
-            7.437
+            6.769,
+            6.989
           ],
           [
-            7.437,
-            7.517
+            6.989,
+            7.309
           ],
           [
-            7.517,
-            8.217
+            7.309,
+            7.549
           ],
           [
-            8.217,
-            8.497
+            7.549,
+            7.829
           ],
           [
-            8.497,
-            8.977
+            7.829,
+            8.269
           ],
           [
-            8.977,
-            9.077
+            8.269,
+            8.389
           ],
           [
-            9.077,
-            9.377
+            8.389,
+            8.669
           ],
           [
-            9.377,
-            9.937
+            8.669,
+            9.189
           ],
           [
-            9.937,
-            10.557
+            9.189,
+            9.789
           ],
           [
-            10.557,
-            10.757
+            9.789,
+            9.969
           ],
           [
-            10.757,
-            11.097
+            9.969,
+            10.269
           ],
           [
-            11.097,
-            11.597
+            10.269,
+            10.769
           ],
           [
-            11.597,
-            11.917
+            10.769,
+            11.069
           ],
           [
-            11.917,
-            12.75
+            11.069,
+            11.76
           ]
         ]
       },
@@ -4539,123 +4540,123 @@
         "visual_prompt": "Continuous 16:9 35mm movie extreme closeup detail featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of a stone path, jungle ruins, high-contrast lighting, camera moves forward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 10.93,
-        "start_sec": 362.37,
-        "end_sec": 373.3,
+        "audio_duration": 11.18,
+        "start_sec": 359.11,
+        "end_sec": 370.29,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.227
+            0.249
           ],
           [
-            0.227,
-            0.387
+            0.249,
+            0.409
           ],
           [
-            0.387,
-            0.867
+            0.409,
+            0.889
           ],
           [
-            0.867,
-            1.167
+            0.889,
+            1.189
           ],
           [
-            1.167,
-            1.527
+            1.189,
+            1.569
           ],
           [
-            1.527,
-            1.687
+            1.569,
+            1.709
           ],
           [
-            1.687,
-            1.947
+            1.709,
+            2.019
           ],
           [
-            1.947,
-            2.387
+            2.019,
+            2.509
           ],
           [
-            2.387,
-            2.567
+            2.509,
+            2.689
           ],
           [
-            2.567,
-            2.967
+            2.689,
+            3.049
           ],
           [
-            2.967,
-            3.067
+            3.049,
+            3.169
           ],
           [
-            3.067,
-            3.287
+            3.169,
+            3.369
           ],
           [
-            3.287,
-            3.687
+            3.369,
+            3.799
           ],
           [
-            3.687,
-            4.267
+            3.799,
+            4.509
           ],
           [
-            4.267,
-            4.687
+            4.509,
+            4.929
           ],
           [
-            4.687,
-            4.987
+            4.929,
+            5.249
           ],
           [
-            4.987,
-            5.627
+            5.249,
+            5.889
           ],
           [
-            5.627,
-            5.867
+            5.889,
+            5.969
           ],
           [
-            5.867,
-            6.207
+            5.969,
+            6.509
           ],
           [
-            6.207,
-            6.967
+            6.509,
+            7.009
           ],
           [
-            6.967,
-            7.567
+            7.009,
+            7.629
           ],
           [
-            7.567,
-            7.647
+            7.629,
+            7.709
           ],
           [
-            7.647,
-            8.167
+            7.709,
+            8.189
           ],
           [
-            8.167,
-            8.607
+            8.189,
+            8.689
           ],
           [
-            8.607,
-            9.087
+            8.689,
+            9.129
           ],
           [
-            9.087,
-            9.527
+            9.129,
+            9.729
           ],
           [
-            9.527,
-            9.887
+            9.729,
+            10.149
           ],
           [
-            9.887,
-            10.93
+            10.149,
+            11.18
           ]
         ]
       },
@@ -4669,9 +4670,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie dolly push in featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of dense jungle, ruins in background, high-contrast lighting, camera pans upward, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 12.77,
-        "start_sec": 373.3,
-        "end_sec": 386.07,
+        "audio_duration": 12.64,
+        "start_sec": 370.29,
+        "end_sec": 382.93,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -4681,103 +4682,103 @@
           ],
           [
             0.08,
-            0.417
+            0.389
           ],
           [
-            0.417,
-            1.097
+            0.389,
+            1.069
           ],
           [
-            1.097,
-            1.557
+            1.069,
+            1.529
           ],
           [
-            1.557,
-            1.897
+            1.529,
+            1.909
           ],
           [
-            1.897,
-            2.257
+            1.909,
+            2.279
           ],
           [
-            2.257,
-            3.057
+            2.279,
+            3.129
           ],
           [
-            3.057,
-            3.457
+            3.129,
+            3.569
           ],
           [
-            3.457,
-            3.757
+            3.569,
+            3.849
           ],
           [
-            3.757,
-            4.317
+            3.849,
+            4.469
           ],
           [
-            4.317,
-            5.057
+            4.469,
+            5.379
           ],
           [
-            5.057,
-            5.777
+            5.379,
+            5.869
           ],
           [
-            5.777,
-            5.937
+            5.869,
+            6.029
           ],
           [
-            5.937,
-            6.537
+            6.029,
+            6.629
           ],
           [
-            6.537,
-            6.617
+            6.629,
+            6.709
           ],
           [
-            6.617,
-            7.017
+            6.709,
+            7.129
           ],
           [
-            7.017,
-            7.397
+            7.129,
+            7.529
           ],
           [
-            7.397,
-            7.797
+            7.529,
+            7.889
           ],
           [
-            7.797,
-            8.377
+            7.889,
+            8.469
           ],
           [
-            8.377,
-            8.977
+            8.469,
+            9.049
           ],
           [
-            8.977,
-            9.607
+            9.049,
+            9.659
           ],
           [
-            9.607,
-            10.277
+            9.659,
+            10.389
           ],
           [
-            10.277,
-            10.757
+            10.389,
+            10.949
           ],
           [
-            10.757,
-            11.317
+            10.949,
+            11.469
           ],
           [
-            11.317,
-            11.417
+            11.469,
+            11.549
           ],
           [
-            11.417,
-            12.77
+            11.549,
+            12.64
           ]
         ]
       },
@@ -4791,119 +4792,119 @@
         "visual_prompt": "Continuous 16:9 35mm movie establishing wide featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of jungle canopy, ruins, high-contrast lighting, camera moves sideways, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 11.83,
-        "start_sec": 386.07,
-        "end_sec": 397.9,
+        "audio_duration": 11.72,
+        "start_sec": 382.93,
+        "end_sec": 394.65,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.467
+            0.489
           ],
           [
-            0.467,
-            0.647
+            0.489,
+            0.649
           ],
           [
-            0.647,
-            1.187
+            0.649,
+            1.349
           ],
           [
-            1.187,
-            1.787
+            1.349,
+            1.769
           ],
           [
-            1.787,
-            2.087
+            1.769,
+            2.109
           ],
           [
-            2.087,
-            2.567
+            2.109,
+            2.569
           ],
           [
-            2.567,
-            2.847
+            2.569,
+            2.809
           ],
           [
-            2.847,
-            3.227
+            2.809,
+            3.149
           ],
           [
-            3.227,
-            3.877
+            3.149,
+            3.799
           ],
           [
-            3.877,
-            4.567
+            3.799,
+            4.509
           ],
           [
-            4.567,
-            5.047
+            4.509,
+            4.969
           ],
           [
-            5.047,
-            5.507
+            4.969,
+            5.449
           ],
           [
-            5.507,
-            6.107
+            5.449,
+            6.029
           ],
           [
-            6.107,
-            6.187
+            6.029,
+            6.329
           ],
           [
-            6.187,
-            6.627
+            6.329,
+            6.569
           ],
           [
-            6.627,
-            7.067
+            6.569,
+            7.029
           ],
           [
-            7.067,
-            7.147
+            7.029,
+            7.129
           ],
           [
-            7.147,
-            7.687
+            7.129,
+            7.669
           ],
           [
-            7.687,
-            8.507
+            7.669,
+            8.429
           ],
           [
-            8.507,
-            8.847
+            8.429,
+            8.789
           ],
           [
-            8.847,
-            9.517
+            8.789,
+            9.459
           ],
           [
-            9.517,
-            9.927
+            9.459,
+            9.849
           ],
           [
-            9.927,
-            10.267
+            9.849,
+            10.209
           ],
           [
-            10.267,
-            10.687
+            10.209,
+            10.589
           ],
           [
-            10.687,
-            10.927
+            10.589,
+            10.909
           ],
           [
-            10.927,
-            11.227
+            10.909,
+            11.189
           ],
           [
-            11.227,
-            11.83
+            11.189,
+            11.72
           ]
         ]
       },
@@ -4917,115 +4918,115 @@
         "visual_prompt": "Continuous 16:9 35mm movie medium tracking featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of ancient stone altar, jungle background, high-contrast lighting, camera circles, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 10.0,
-        "start_sec": 397.9,
-        "end_sec": 407.9,
+        "audio_duration": 9.9,
+        "start_sec": 394.65,
+        "end_sec": 404.55,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.177
+            0.209
           ],
           [
-            0.177,
-            0.377
+            0.209,
+            0.409
           ],
           [
-            0.377,
-            0.597
+            0.409,
+            0.629
           ],
           [
-            0.597,
-            0.897
+            0.629,
+            0.889
           ],
           [
-            0.897,
-            1.437
+            0.889,
+            1.479
           ],
           [
-            1.437,
-            2.177
+            1.479,
+            2.209
           ],
           [
-            2.177,
-            2.757
+            2.209,
+            2.749
           ],
           [
-            2.757,
-            3.187
+            2.749,
+            3.179
           ],
           [
-            3.187,
-            3.597
+            3.179,
+            3.589
           ],
           [
-            3.597,
-            4.097
+            3.589,
+            4.049
           ],
           [
-            4.097,
-            4.397
+            4.049,
+            4.369
           ],
           [
-            4.397,
-            4.897
+            4.369,
+            4.809
           ],
           [
-            4.897,
-            5.477
+            4.809,
+            5.409
           ],
           [
-            5.477,
-            5.557
+            5.409,
+            5.489
           ],
           [
-            5.557,
-            5.917
+            5.489,
+            5.869
           ],
           [
-            5.917,
-            6.197
+            5.869,
+            6.149
           ],
           [
-            6.197,
-            6.657
+            6.149,
+            6.549
           ],
           [
-            6.657,
-            6.777
+            6.549,
+            6.689
           ],
           [
-            6.777,
-            7.037
+            6.689,
+            6.949
           ],
           [
-            7.037,
-            7.557
+            6.949,
+            7.499
           ],
           [
-            7.557,
-            8.177
+            7.499,
+            8.069
           ],
           [
-            8.177,
-            8.317
+            8.069,
+            8.229
           ],
           [
-            8.317,
-            8.637
+            8.229,
+            8.529
           ],
           [
-            8.637,
-            9.097
+            8.529,
+            9.009
           ],
           [
-            9.097,
-            9.417
+            9.009,
+            9.289
           ],
           [
-            9.417,
-            10.0
+            9.289,
+            9.9
           ]
         ]
       },
@@ -5039,9 +5040,9 @@
         "visual_prompt": "Continuous 16:9 35mm movie closeup evidence featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of jungle ruins, high-contrast lighting, camera zooms out to reveal a wide landscape, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "",
-        "audio_duration": 11.01,
-        "start_sec": 407.9,
-        "end_sec": 418.91,
+        "audio_duration": 10.6,
+        "start_sec": 404.55,
+        "end_sec": 415.15,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
@@ -5051,103 +5052,103 @@
           ],
           [
             0.08,
-            0.477
+            0.489
           ],
           [
-            0.477,
-            0.957
+            0.489,
+            0.989
           ],
           [
-            0.957,
-            1.397
+            0.989,
+            1.369
           ],
           [
-            1.397,
-            1.717
+            1.369,
+            1.739
           ],
           [
-            1.717,
-            2.177
+            1.739,
+            2.189
           ],
           [
-            2.177,
-            2.457
+            2.189,
+            2.509
           ],
           [
-            2.457,
-            2.897
+            2.509,
+            2.929
           ],
           [
-            2.897,
-            3.177
+            2.929,
+            3.209
           ],
           [
-            3.177,
-            3.577
+            3.209,
+            3.629
           ],
           [
-            3.577,
-            3.737
+            3.629,
+            3.769
           ],
           [
-            3.737,
-            4.247
+            3.769,
+            4.269
           ],
           [
-            4.247,
-            4.537
+            4.269,
+            4.569
           ],
           [
-            4.537,
-            5.297
+            4.569,
+            5.329
           ],
           [
-            5.297,
-            5.557
+            5.329,
+            5.609
           ],
           [
-            5.557,
-            5.957
+            5.609,
+            5.969
           ],
           [
-            5.957,
-            6.517
+            5.969,
+            6.469
           ],
           [
-            6.517,
-            7.197
+            6.469,
+            7.089
           ],
           [
-            7.197,
-            7.277
+            7.089,
+            7.169
           ],
           [
-            7.277,
-            7.797
+            7.169,
+            7.689
           ],
           [
-            7.797,
-            8.317
+            7.689,
+            8.169
           ],
           [
-            8.317,
-            8.837
+            8.169,
+            8.739
           ],
           [
-            8.837,
-            9.417
+            8.739,
+            9.129
           ],
           [
-            9.417,
-            9.837
+            9.129,
+            9.489
           ],
           [
-            9.837,
-            10.417
+            9.489,
+            10.069
           ],
           [
-            10.417,
-            11.01
+            10.069,
+            10.6
           ]
         ]
       },
@@ -5161,251 +5162,251 @@
         "visual_prompt": "Continuous 16:9 35mm movie over the shoulder featuring no protagonist, no human face, no hands — the subject is the object, the place or the event itself in mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting: 16:9 35mm shot of jungle canopy fading to black, high-contrast lighting, camera pulls back, lifelike cinematic motion, zero text, no letters, no numbers, no watermark",
         "continuity_anchor": "no protagonist, no human face, no hands — the subject is the object, the place or the event itself, mysterious dense jungle in Mexico with ancient stone ruins and high-contrast cinematic lighting",
         "cta_overlay": "comment_subscribe",
-        "audio_duration": 26.62,
-        "start_sec": 418.91,
-        "end_sec": 445.53,
+        "audio_duration": 27.06,
+        "start_sec": 415.15,
+        "end_sec": 442.21,
         "resolved_voice_role": "mohy_narrator",
         "resolved_voice_id": "6d4fb244195f4f81b43d057f0ee39ca7",
         "word_timings": [
           [
             0.0,
-            0.587
+            0.609
           ],
           [
-            0.587,
-            0.767
+            0.609,
+            0.789
           ],
           [
-            0.767,
-            1.247
+            0.789,
+            1.259
           ],
           [
-            1.247,
-            1.647
+            1.259,
+            1.669
           ],
           [
-            1.647,
-            1.907
+            1.669,
+            1.949
           ],
           [
-            1.907,
-            2.447
+            1.949,
+            2.469
           ],
           [
-            2.447,
-            2.967
+            2.469,
+            3.009
           ],
           [
-            2.967,
-            3.347
+            3.009,
+            3.389
           ],
           [
-            3.347,
-            3.887
+            3.389,
+            3.949
           ],
           [
-            3.887,
-            4.347
+            3.949,
+            4.409
           ],
           [
-            4.347,
-            5.047
+            4.409,
+            5.069
           ],
           [
-            5.047,
-            5.287
+            5.069,
+            5.309
           ],
           [
-            5.287,
-            5.647
+            5.309,
+            5.669
           ],
           [
-            5.647,
-            6.187
+            5.669,
+            6.129
           ],
           [
-            6.187,
-            6.747
+            6.129,
+            6.749
           ],
           [
-            6.747,
-            6.847
+            6.749,
+            6.849
           ],
           [
-            6.847,
-            7.307
+            6.849,
+            7.249
           ],
           [
-            7.307,
-            7.687
+            7.249,
+            7.649
           ],
           [
-            7.687,
-            8.107
+            7.649,
+            8.029
           ],
           [
-            8.107,
-            8.707
+            8.029,
+            8.649
           ],
           [
-            8.707,
-            9.287
+            8.649,
+            9.269
           ],
           [
-            9.287,
-            9.887
+            9.269,
+            9.909
           ],
           [
-            9.887,
-            10.627
+            9.909,
+            10.609
           ],
           [
-            10.627,
-            11.047
+            10.609,
+            11.089
           ],
           [
-            11.047,
-            11.587
+            11.089,
+            11.629
           ],
           [
-            11.587,
-            11.687
+            11.629,
+            11.749
           ],
           [
-            11.687,
-            12.327
+            11.749,
+            12.529
           ],
           [
-            12.327,
-            12.467
+            12.529,
+            12.669
           ],
           [
-            12.467,
-            12.847
+            12.669,
+            13.029
           ],
           [
-            12.847,
-            13.267
+            13.029,
+            13.499
           ],
           [
-            13.267,
-            13.947
+            13.499,
+            14.389
           ],
           [
-            13.947,
-            14.467
+            14.389,
+            14.869
           ],
           [
-            14.467,
-            14.847
+            14.869,
+            15.269
           ],
           [
-            14.847,
-            15.327
+            15.269,
+            15.749
           ],
           [
-            15.327,
-            15.687
+            15.749,
+            16.129
           ],
           [
-            15.687,
-            15.907
+            16.129,
+            16.349
           ],
           [
-            15.907,
-            16.287
+            16.349,
+            16.769
           ],
           [
-            16.287,
-            16.767
+            16.769,
+            17.229
           ],
           [
-            16.767,
-            17.187
+            17.229,
+            17.669
           ],
           [
-            17.187,
-            17.387
+            17.669,
+            17.889
           ],
           [
-            17.387,
-            17.747
+            17.889,
+            18.229
           ],
           [
-            17.747,
-            18.277
+            18.229,
+            18.689
           ],
           [
-            18.277,
-            18.627
+            18.689,
+            19.029
           ],
           [
-            18.627,
-            18.947
+            19.029,
+            19.389
           ],
           [
-            18.947,
-            19.147
+            19.389,
+            19.589
           ],
           [
-            19.147,
-            19.567
+            19.589,
+            20.009
           ],
           [
-            19.567,
-            20.277
+            20.009,
+            20.709
           ],
           [
-            20.277,
-            20.807
+            20.709,
+            21.269
           ],
           [
-            20.807,
-            21.227
+            21.269,
+            21.689
           ],
           [
-            21.227,
-            21.587
+            21.689,
+            22.049
           ],
           [
-            21.587,
-            22.247
+            22.049,
+            22.729
           ],
           [
-            22.247,
-            22.427
+            22.729,
+            22.889
           ],
           [
-            22.427,
-            23.097
+            22.889,
+            23.579
           ],
           [
-            23.097,
-            23.477
+            23.579,
+            23.989
           ],
           [
-            23.477,
-            23.607
+            23.989,
+            24.109
           ],
           [
-            23.607,
-            24.227
+            24.109,
+            24.769
           ],
           [
-            24.227,
-            24.627
+            24.769,
+            25.189
           ],
           [
-            24.627,
-            25.007
+            25.189,
+            25.609
           ],
           [
-            25.007,
-            25.627
+            25.609,
+            26.229
           ],
           [
-            25.627,
-            26.62
+            26.229,
+            27.06
           ]
         ]
       }
@@ -5501,12 +5502,12 @@
       "winner_thumb_prompt": "Photorealistic mid-shot of a shocked Egyptian detective, upper torso illuminated by warm golden light, holding an open steel safe with bright red cassette tapes and a red wax seal prominently displayed in front",
       "vision_jury_verdict": {
         "winning_variant": "A",
-        "combined_score": 82.57,
+        "combined_score": 81.0,
         "vision_judge_score": 95.0,
         "editorial_score": 69.35,
-        "pixel_score": 77.72,
-        "mean_luminance": 92.9,
-        "vision_judge_summary_ar": "[Gemini-3-Flash Vision]: تفوقت الصورة A لأنها التزمت بأفضل ممارسات التصميم الفيروسي؛ حيث ركزت على العنصر الغامض (الشريط) داخل الخزنة بشكل مباشر وواضح، مع إضاءة جذابة تبرز التفاصيل دون تشتيت. كما أنها احترمت معيار خلو المشهد من الوجوه البشرية المشتتة، مما يجعل المشاهد يركز على 'السر' نفسه. في المقابل، فشلت الصورتان B و C في معايير التكوين البصري بسبب وجود وجوه بشرية بارزة تشتت الانتباه عن موضوع الفيديو الأساسي، مما يقلل من قوة 'الفضول' البصري المطلوب للنقر."
+        "pixel_score": 69.91,
+        "mean_luminance": 86.5,
+        "vision_judge_summary_ar": "[Gemini-3-Flash Vision]: تفوقت الصورة A لأنها التزمت بالمعيار الذهبي لتصميم الصور المصغرة: التركيز الكامل على العنصر الغامض (شريط الكاسيت داخل الخزنة) في مركز الكادر، مع إخفاء هوية الشخص تماماً والتركيز على الفعل بدلاً من الوجه. هذا التكوين يخلق فضولاً بصرياً فورياً. في المقابل، فشلت الصورتان B و C في الالتزام بالمعايير حيث تضمنتا وجوه أشخاص بشكل بارز، مما يشتت الانتباه عن 'السر' الأساسي ويقلل من قوة الغموض."
       }
     },
     "topic_key": "ch2_bayn_alawalim_inf_311_8764"
