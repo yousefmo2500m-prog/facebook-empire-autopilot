@@ -720,7 +720,6 @@ def animate_image_to_hd_video(
     )
 
     animated_ok = False
-    retry_rounds = max(1, min(4, int(os.environ.get("EQ_AI_MOTION_RETRY_ROUNDS", "3"))))
 
     if time.monotonic() > _I2V_DEADLINE:
         print(f"[⏱] سقف I2V الزمني انتهى ({_I2V_BUDGET_SEC:.0f}ث) → ستوك/لوحة محلية للمشهد #{call_idx+1}")
@@ -1153,6 +1152,7 @@ def generate_flux_motion_clip(
     """
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    retry_rounds = max(1, min(4, int(os.environ.get("EQ_AI_MOTION_RETRY_ROUNDS", "3"))))
 
     # 🛑 بوابة أمان المحتوى (15-12-2026): أي كلام عن عري/جنس/استحمام في الوصف البصري
     # = مشهد مرفوض والزوج كله يتمنع من النشر. مفيش 任何 استثناء.

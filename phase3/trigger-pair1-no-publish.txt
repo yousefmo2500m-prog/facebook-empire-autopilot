@@ -1,1 +1,1 @@
-Second safe Phase 3 attempt: one authenticated I2V smoke check first, then pair 1 render with lower retry limits. No publishing.
+Scoped Phase 3 rerun: no-publish, pair 1 only. Resume queue disabled; preserve outputs/checkpoint for validation. Never start pair 2 before all four pair-1 outputs pass checks.

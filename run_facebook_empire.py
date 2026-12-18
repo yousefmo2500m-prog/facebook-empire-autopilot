@@ -1449,6 +1449,15 @@ def _checkpoint_done(stages: Dict[str, Any], name: str, publishing: bool = True)
     return bool(publishing and str((stages.get(name) or {}).get("status") or "") == "done")
 
 
+def _resume_infos_for_run(no_publish: bool, resume_module=None) -> list:
+    """Never let a no-publish, explicitly scoped validation expand to stale pairs."""
+    if no_publish:
+        return []
+    if resume_module is None:
+        import pair_resume as resume_module
+    return resume_module.blocked_pairs()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Facebook & YouTube 14-Channel Empire Autopilot Runner")
     parser.add_argument("--channel", type=str, default="01", help="Twin Pair number (01-07) or 'all'")
@@ -1549,7 +1558,11 @@ def main():
 
     # ♻️ بند صاحب المشروع: الأزواج اللي وقفت بسبب الحصة بتشتغل **الأول** وتكمل
     # من نفس القصة — عشان ميكونش الزوج الواقف هو الوحيد اللي مالتشرش له.
-    _resume_infos = pair_resume.blocked_pairs()
+    # A no-publish validation is deliberately scoped to --channel. Persisted production
+    # resume queues may contain unrelated pairs and must never expand a validation run.
+    _resume_infos = _resume_infos_for_run(args.no_publish, pair_resume)
+    if args.no_publish:
+        print("[NO-PUBLISH] طابور الاستئناف الإنتاجي متوقف؛ التشغيل محصور في الزوج المطلوب فقط.")
     if _resume_infos:
         print(f"\n♻️ [RESUME] عندنا {len(_resume_infos)} زوج واقف من تشغيل سابق — بنكملهم الأول:")
         print("   " + pair_resume.summarize().replace("\n", "\n   "))
@@ -1590,11 +1603,12 @@ def main():
     # الأزواج اللي لسه واقفة بعد محاولة الإكمال دي مش بنعيد تشغيلهم في الخطة العادية
     # (عشان ميتولّدش لهم قصة جديدة غير اللي هيتكملوا بيها في التشغيل الجاي).
     _still_blocked = set()
-    for _b in pair_resume.blocked_pairs():
-        try:
-            _still_blocked.add(int(_b.get("pair_id")))
-        except (TypeError, ValueError):
-            pass
+    if not args.no_publish:
+        for _b in pair_resume.blocked_pairs():
+            try:
+                _still_blocked.add(int(_b.get("pair_id")))
+            except (TypeError, ValueError):
+                pass
 
     for pid, ar_ch, en_ch in pairs_to_run:
         if pid in _still_blocked:
