@@ -17,6 +17,11 @@ on:
         type: boolean
         required: false
         default: false
+      confirm_anon_ltx_smoke:
+        description: 'Run exactly one anonymous public LTX I2V smoke (no HF token, no Kaggle submission)'
+        type: boolean
+        required: false
+        default: false
       confirm_render_pair1:
         description: 'After a successful smoke, render all pair-1 outputs (no publishing)'
         type: boolean
@@ -37,7 +42,7 @@ jobs:
       MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
       EQ_PAIR_NUM: '01'
       EQ_IMAGE_ORDER: 'pollinations_only'
-      EQ_ANON_HF_FALLBACK: '0'
+      EQ_ANON_HF_FALLBACK: '1'
       EQ_MAX_I2V_ATTEMPTS: '0'
       EQ_AI_MOTION_RETRY_ROUNDS: '1'
       EQ_ZEROGPU_BUDGET_SEC: '21600'
@@ -48,12 +53,11 @@ jobs:
       EQ_LONG_MULTI_ANGLE: '0'
       EQ_FLUX_MAX_TRY: '2'
       EQ_VOICE_PARALLEL: '3'
-      EQ_CLIP_WORKERS: '8'
-      EQ_LONG_CLIP_WORKERS: '6'
+      EQ_CLIP_WORKERS: '2'
+      EQ_LONG_CLIP_WORKERS: '2'
       EQ_STOCK_VIDEO: 'forbidden'
       EQ_NO_STATIC_PLATES: '1'
-      EQ_WAN22_ENABLED: '1'
-      WAN22_VERIFIED_USERS: 'yousef123e'
+      EQ_WAN22_ENABLED: '0'
 
     steps:
       - name: Checkout
@@ -71,19 +75,11 @@ jobs:
           pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography six
           pip install -q 'kaggle==2.2.5'
 
-      - name: Verify code and token pool without exposing values
-        run: |
-          python -m py_compile run_facebook_empire.py visual_engine.py content_safety.py
-          python - <<'PY'
-          import _env_loader
-          import hf_fabric
-          tokens = hf_fabric.load_tokens()
-          print(f"Hugging Face token count loaded: {len(tokens)} (values hidden)")
-          if not tokens:
-              raise SystemExit("No HF tokens were injected from GitHub Secrets")
-          PY
+      - name: Verify code without probing HF tokens
+        run: python -m py_compile run_facebook_empire.py visual_engine.py content_safety.py
 
       - name: Verify Kaggle fallback authentication without GPU use
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
         run: |
           python - <<'PY'
           from importlib.metadata import version
@@ -105,6 +101,7 @@ jobs:
           PY
 
       - name: Inspect existing verified Kaggle smoke kernel without GPU use
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
         run: |
           python - <<'PY'
           import json, shutil, subprocess
@@ -182,9 +179,93 @@ jobs:
           print(f'Authenticated I2V smoke passed: {path.stat().st_size} bytes, streams={sorted(streams)}')
           PY
 
+      - name: One anonymous public LTX motion smoke (no HF token, no Kaggle submit)
+        id: anon-ltx-smoke
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[anon-ltx-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_anon_ltx_smoke == 'true') }}
+        run: |
+          python - <<'PY'
+          import json, shutil, subprocess, tempfile
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image, ImageDraw
+          from gradio_client import Client, handle_file
+
+          out = Path('output/phase3_preflight_clip.mp4')
+          out.parent.mkdir(parents=True, exist_ok=True)
+          keyframe = Path('output/phase3_preflight_keyframe.jpg')
+          image = Image.new('RGB', (576, 1024), (26, 23, 20))
+          draw = ImageDraw.Draw(image)
+          draw.rectangle((0, 700, 576, 1024), fill=(54, 39, 25))
+          draw.rectangle((62, 360, 514, 790), fill=(92, 64, 37), outline=(181, 131, 67), width=8)
+          draw.rectangle((87, 390, 490, 755), fill=(172, 139, 91), outline=(215, 181, 122), width=5)
+          draw.ellipse((224, 520, 352, 648), fill=(93, 24, 20), outline=(204, 151, 77), width=8)
+          draw.ellipse((258, 554, 318, 614), outline=(221, 174, 96), width=4)
+          image.save(keyframe, quality=94)
+
+          client = Client('Lightricks/ltx-video-distilled', token=None, verbose=False)
+          print('Submitting exactly one 4.5-second I2V request to the public Space with token=None.')
+          job = client.submit(
+              prompt='A sealed ancient archive document on a wooden table; gentle cinematic push-in, subtle warm light and drifting dust, preserve stable composition, no people, no text.',
+              negative_prompt='people, faces, hands, text, letters, watermark, flicker, jitter, distortion, sudden cuts',
+              input_image_filepath=handle_file(str(keyframe.resolve())),
+              input_video_filepath=None, height_ui=1024, width_ui=576,
+              mode='image-to-video', duration_ui=4.5, ui_frames_to_use=9,
+              seed_ui=20261214, randomize_seed=False, ui_guidance_scale=1.0,
+              improve_texture_flag=True, api_name='/image_to_video')
+          result = job.result(timeout=240)
+
+          def find_video(value):
+              if isinstance(value, str):
+                  return value
+              if isinstance(value, dict):
+                  for key in ('video', 'path'):
+                      if isinstance(value.get(key), str):
+                          return value[key]
+                  for item in value.values():
+                      found = find_video(item)
+                      if found:
+                          return found
+              if isinstance(value, (list, tuple)):
+                  for item in value:
+                      found = find_video(item)
+                      if found:
+                          return found
+              return None
+
+          source = find_video(result)
+          if not source or not Path(source).is_file():
+              raise SystemExit(f'Public LTX returned no downloadable video: {str(result)[:300]}')
+          shutil.copy2(source, out)
+          if out.stat().st_size < 50000:
+              raise SystemExit(f'Public LTX MP4 too small: {out.stat().st_size} bytes')
+          raw = subprocess.check_output([
+              'ffprobe', '-v', 'error', '-show_entries',
+              'format=duration:stream=codec_type,width,height', '-of', 'json', str(out)
+          ], text=True)
+          meta = json.loads(raw)
+          streams = meta.get('streams', [])
+          duration = float(meta.get('format', {}).get('duration') or 0)
+          if not any(s.get('codec_type') == 'video' for s in streams) or not 3.0 <= duration <= 7.0:
+              raise SystemExit(f'Public LTX smoke has invalid video/duration: {duration:.2f}s; streams={streams}')
+          frames = subprocess.check_output([
+              'ffmpeg', '-v', 'error', '-i', str(out), '-vf', 'fps=1,scale=64:64,format=gray',
+              '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'
+          ])
+          pixels = np.frombuffer(frames, dtype=np.uint8)
+          count = len(pixels) // (64 * 64)
+          if count < 3:
+              raise SystemExit(f'Could not sample enough frames to verify motion: {count}')
+          sampled = pixels[:count * 64 * 64].reshape(count, 64 * 64).astype(np.int16)
+          motion = float(np.abs(np.diff(sampled, axis=0)).mean())
+          if motion < 1.5:
+              raise SystemExit(f'Public LTX result appears static; mean frame difference={motion:.2f}')
+          print(f'ANONYMOUS LTX SMOKE PASSED: {out.stat().st_size} bytes; {duration:.2f}s; '
+                f'{count} sampled frames; motion_diff={motion:.2f}; no user HF token and no Kaggle GPU.')
+          PY
+
       - name: Render pair 1 only (publishing disabled)
         id: pair1-render
-        if: ${{ steps.kaggle-smoke.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true')) }}
+        if: ${{ (steps.anon-ltx-smoke.outcome == 'success' || steps.kaggle-smoke.outcome == 'success') && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true')) }}
         run: python -u run_facebook_empire.py --channel 01 --no-publish --keep-local
 
       - name: Validate all four renders and audio streams

@@ -1,1 +1,1 @@
-No-GPU status-only check: inspect existing verified Kaggle smoke kernel, retrieve its logs/output if ready, and do not submit another kernel, use HF ZeroGPU, render, or publish.
+Run exactly one anonymous public Lightricks/ltx-video-distilled image-to-video smoke using token=None, then render pair 1 only if the smoke passes. Do not submit a new Kaggle kernel, do not use any user HF token or ZeroGPU account quota, and never publish. [anon-ltx-smoke] [render-pair1]
