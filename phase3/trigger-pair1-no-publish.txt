@@ -1,1 +1,1 @@
-Run one no-key Pollinations Classic keyframe and one genuinely tokenless LTX I2V smoke. If it passes, wait 46 seconds, then render pair 1 only without publishing. No Kaggle GPU and no HF account token/ZeroGPU quota. [anon-ltx-smoke] [render-pair1]
+DIAGNOSTIC-ONLY: Run one no-key Pollinations Classic keyframe and one genuinely tokenless LTX I2V smoke. Do not render pair 1 and do not publish. No Kaggle GPU and no HF account token. [anon-ltx-smoke]

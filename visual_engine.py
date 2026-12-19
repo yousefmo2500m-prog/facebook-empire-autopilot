@@ -34,7 +34,13 @@ _ANON_HF_LOCAL = threading.local()
 
 
 def _anon_hf_client(space: str):
-    """Cached per worker: use public ZeroGPU Spaces without secrets when enabled."""
+    """Cached per worker: use public ZeroGPU Spaces without secrets when enabled.
+
+    Hugging Face may serve a Space from multiple replicas. Gradio's client can send
+    the result-file download to a different replica than the one that created the
+    temporary /tmp/gradio file, which returns 403 "File not allowed". Discover the
+    replica from the public config response and pin all calls/downloads to its host.
+    """
     clients = getattr(_ANON_HF_LOCAL, "clients", None)
     if clients is None:
         clients = {}
@@ -45,7 +51,19 @@ def _anon_hf_client(space: str):
         # Explicit False is essential: token=None silently reuses HF_TOKEN from the
         # runner, which would spend the user's ZeroGPU quota despite this being
         # intended as an anonymous/public fallback.
-        client = Client(space, token=False, verbose=False)
+        slug = re.sub(r"[^a-z0-9-]", "-", space.lower().replace("/", "-"))
+        src = space
+        try:
+            probe = requests.get(f"https://{slug}.hf.space/config", timeout=15)
+            replica = (probe.headers.get("x-proxied-replica") or "").strip()
+            if probe.ok and re.fullmatch(r"[a-zA-Z0-9-]+", replica):
+                src = f"https://{slug}--{replica}.hf.space"
+                print(f"[i] Anonymous HF Space pinned to replica {replica} for result-file routing")
+            else:
+                print(f"[!] Could not pin anonymous HF Space replica (HTTP {probe.status_code}); using standard Space routing")
+        except Exception as e:
+            print(f"[!] Anonymous HF replica discovery failed ({type(e).__name__}); using standard Space routing")
+        client = Client(src, token=False, verbose=False)
         clients[space] = client
     return client
 
