@@ -45,6 +45,7 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
       MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
       EQ_PAIR_NUM: '01'
       EQ_IMAGE_ORDER: 'pollinations_only'
       EQ_ANON_HF_FALLBACK: '1'
@@ -263,7 +264,7 @@ jobs:
           draw.ellipse((258, 554, 318, 614), outline=(221, 174, 96), width=4)
           image.save(keyframe, quality=94)
 
-          client = Client('Lightricks/ltx-video-distilled', token=None, verbose=False)
+          client = Client('Lightricks/ltx-video-distilled', token=False, verbose=False)
           print('Submitting exactly one 4.5-second I2V request to the public Space with token=None.')
           job = client.submit(
               prompt='A sealed ancient archive document on a wooden table; gentle cinematic push-in, subtle warm light and drifting dust, preserve stable composition, no people, no text.',

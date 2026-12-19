@@ -42,7 +42,10 @@ def _anon_hf_client(space: str):
     client = clients.get(space)
     if client is None:
         from gradio_client import Client
-        client = Client(space, token=None, verbose=False)
+        # Explicit False is essential: token=None silently reuses HF_TOKEN from the
+        # runner, which would spend the user's ZeroGPU quota despite this being
+        # intended as an anonymous/public fallback.
+        client = Client(space, token=False, verbose=False)
         clients[space] = client
     return client
 
