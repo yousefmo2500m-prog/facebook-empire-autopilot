@@ -7128,488 +7128,488 @@
     {
       "channel_id": "fb_ch3_lost_epochs",
       "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_375_99908",
-      "title": "ظهور ختم شمعي أحمر يربط بين إمبراطوريات قديمة وتقنية صوتية حديثة؟",
-      "core_entities": [
-        "ظهور",
-        "شمعي",
-        "احمر",
-        "يربط",
-        "امبراطوريات",
-        "قديمه",
-        "وتقنيه",
-        "صوتيه"
-      ],
-      "fingerprint": "c12ff827e3aff384",
-      "created_at": "2026-12-19T17:05:23Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_377_99982",
-      "title": "اكتشاف شريط كاسيت أحمر وختم شمعي يربط بين العصور؟",
-      "core_entities": [
-        "اكتشاف",
-        "شريط",
-        "كاسيت",
-        "احمر",
-        "وختم",
-        "شمعي",
-        "يربط",
-        "العصور؟"
-      ],
-      "fingerprint": "77ca8607124faf22",
-      "created_at": "2026-12-19T17:06:44Z"
-    },
-    {
-      "channel_id": "fb_ch3_lost_epochs",
-      "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_379_79",
-      "title": "الملف السري 379_79 ظهر قدامنا.. إيه السر اللي مخفي وبيقلب تاريخنا!",
+      "topic_key": "ch3_zakirat_alard_inf_375_113",
+      "title": "الملف السري : إيه السر المخفي في ذاكرة الأرض؟!",
       "core_entities": [
         "الملف",
         "السري",
-        "379_79",
-        "قدامنا",
         "السر",
-        "اللي",
-        "مخفي",
-        "وبيقلب"
+        "المخفي",
+        "ذاكره",
+        "الارض؟",
+        "جديد",
+        "ذاكره"
       ],
-      "fingerprint": "133c9ff986b9a0ac",
-      "created_at": "2026-12-19T17:08:08Z"
+      "fingerprint": "435fb03a7436b2ca",
+      "created_at": "2026-12-19T17:08:46Z"
     },
     {
       "channel_id": "fb_ch3_lost_epochs",
       "slug": "ch3_zakirat_alard",
-      "topic_key": "ch3_zakirat_alard_inf_381_131",
-      "title": "ظهور خريطة غامضة جوه الشريط الأحمر بداخل الملف؟",
+      "topic_key": "ch3_zakirat_alard_inf_377_186",
+      "title": "الملف السري يكشف سر الحضارة الضايعة اللي هيفاجئك!",
       "core_entities": [
-        "ظهور",
-        "خريطه",
-        "غامضه",
-        "الشريط",
-        "الاحمر",
-        "بداخل",
-        "الملف؟",
+        "الملف",
+        "السري",
+        "يكشف",
+        "الحضاره",
+        "الضايعه",
+        "اللي",
+        "هيفاجئك",
         "جديد"
       ],
-      "fingerprint": "3cfbd4e0fa7e97db",
-      "created_at": "2026-12-19T17:09:00Z"
+      "fingerprint": "adb799a75c81f4eb",
+      "created_at": "2026-12-19T17:09:56Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_379_257",
+      "title": "السر الممنوع في الخزنة – يفضح حضارة ضايعة!",
+      "core_entities": [
+        "السر",
+        "الممنوع",
+        "الخزنه",
+        "يفضح",
+        "حضاره",
+        "ضايعه",
+        "جديد",
+        "ذاكره"
+      ],
+      "fingerprint": "ee7e36798749eeed",
+      "created_at": "2026-12-19T17:11:06Z"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "slug": "ch3_zakirat_alard",
+      "topic_key": "ch3_zakirat_alard_inf_381_304",
+      "title": "إيه السر اللي جوا الخزنة الحديدية؟ وثيقة هتقلب تاريخنا!",
+      "core_entities": [
+        "السر",
+        "اللي",
+        "الخزنه",
+        "الحديديه؟",
+        "وثيقه",
+        "هتقلب",
+        "تاريخنا",
+        "جديد"
+      ],
+      "fingerprint": "9de23b13b38ff474",
+      "created_at": "2026-12-19T17:11:54Z"
     },
     {
       "channel_id": "fb_ch8_lost_epochs_en",
       "slug": "ch10_lost_epochs_en",
-      "topic_key": "ch3_zakirat_alard_inf_375_99908_en",
-      "title": "Secret Files: The Earth's Hidden Memory Will Blow Your Mind!",
+      "topic_key": "ch3_zakirat_alard_inf_375_113_en",
+      "title": "The Forbidden Roman Secret Hidden Deep Within Africa’s Sands",
       "core_entities": [
+        "forbidden",
+        "roman",
         "secret",
-        "files",
-        "earth",
         "hidden",
-        "memory",
-        "will",
-        "blow",
-        "your"
+        "deep",
+        "within",
+        "africa",
+        "sands"
       ],
-      "fingerprint": "78954fb4bceb407c",
-      "created_at": "2026-12-19T17:20:38Z"
+      "fingerprint": "a0ebf33b04a76f7c",
+      "created_at": "2026-12-19T17:21:17Z"
     },
     {
       "channel_id": "fb_ch4_classified_files",
       "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_380_2758",
-      "title": "اللغز المفقود يبان في الكاسيت الأحمر الغامض!",
+      "topic_key": "ch4_malafat_serriya_inf_380_3090",
+      "title": "اكتشاف كاسيت أحمر جوه الخزنة يحمل أصوات غريبة؟",
       "core_entities": [
-        "اللغز",
-        "المفقود",
-        "يبان",
-        "الكاسيت",
-        "الاحمر",
-        "الغامض",
-        "جديد",
-        "ملفات"
+        "اكتشاف",
+        "كاسيت",
+        "احمر",
+        "الخزنه",
+        "يحمل",
+        "اصوات",
+        "غريبه؟",
+        "جديد"
       ],
-      "fingerprint": "dfd518cbc6278927",
-      "created_at": "2026-12-19T17:52:48Z"
+      "fingerprint": "4d2fda40c89c68f6",
+      "created_at": "2026-12-19T17:58:19Z"
     },
     {
       "channel_id": "fb_ch4_classified_files",
       "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_382_2815",
-      "title": "الملف السري ظهر فجأة وإحنا مش مصدقين!",
+      "topic_key": "ch4_malafat_serriya_inf_382_3138",
+      "title": "السر اللي اتفتح في الخزنة: رقم يخلّي التاريخ يتقلب!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
-        "واحنا",
-        "مصدقين",
-        "جديد",
-        "ملفات",
-        "سريه"
+        "السر",
+        "اللي",
+        "اتفتح",
+        "الخزنه",
+        "يخلي",
+        "التاريخ",
+        "يتقلب",
+        "جديد"
       ],
-      "fingerprint": "dee644ad441b1de5",
-      "created_at": "2026-12-19T17:53:44Z"
+      "fingerprint": "403408924042aabb",
+      "created_at": "2026-12-19T17:59:06Z"
     },
     {
       "channel_id": "fb_ch4_classified_files",
       "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_384_2864",
-      "title": "الملف السري يطلع على أشرطة كاسيت وحل لغز تاريخي ضايع!",
+      "topic_key": "ch4_malafat_serriya_inf_384_3189",
+      "title": "الملف السري يطلع من الخزانة.. إيه اللي جوه؟!",
       "core_entities": [
         "الملف",
         "السري",
         "يطلع",
-        "اشرطه",
-        "كاسيت",
-        "تاريخي",
-        "ضايع",
-        "جديد"
+        "الخزانه",
+        "اللي",
+        "جوه؟",
+        "جديد",
+        "ملفات"
       ],
-      "fingerprint": "c835be096db41501",
-      "created_at": "2026-12-19T17:54:33Z"
+      "fingerprint": "e461f1c411f3da8f",
+      "created_at": "2026-12-19T17:59:59Z"
     },
     {
       "channel_id": "fb_ch4_classified_files",
       "slug": "ch4_malafat_serriya",
-      "topic_key": "ch4_malafat_serriya_inf_386_2922",
-      "title": "اكتشاف رقم جوه ختم شمعي جوه خزنة صدئة؟",
+      "topic_key": "ch4_malafat_serriya_inf_386_3234",
+      "title": "السر اللي ورا الصندوق الأحمر المفتوح رقم يدهشك!",
       "core_entities": [
-        "اكتشاف",
-        "شمعي",
-        "خزنه",
-        "صدئه؟",
+        "السر",
+        "اللي",
+        "الصندوق",
+        "الاحمر",
+        "المفتوح",
+        "يدهشك",
         "جديد",
-        "ملفات",
-        "سريه",
-        "الاكتشاف"
+        "ملفات"
       ],
-      "fingerprint": "c808a16e794e4338",
-      "created_at": "2026-12-19T17:55:30Z"
+      "fingerprint": "bc48d456820032f4",
+      "created_at": "2026-12-19T18:00:45Z"
     },
     {
       "channel_id": "fb_ch9_classified_files_en",
       "slug": "ch11_classified_files_en",
-      "topic_key": "ch4_malafat_serriya_inf_380_2758_en",
-      "title": "The Forbidden Secret Unlocks A Door With A Glowing Red Cassette!",
+      "topic_key": "ch4_malafat_serriya_inf_380_3090_en",
+      "title": "The Vault Opened! A Secret Tape That Changes Our History",
       "core_entities": [
-        "forbidden",
+        "vault",
+        "opened",
         "secret",
-        "unlocks",
-        "door",
-        "with",
-        "glowing",
-        "cassette",
-        "forbidden"
+        "tape",
+        "that",
+        "changes",
+        "history",
+        "vault"
       ],
-      "fingerprint": "d092adc51ff73699",
-      "created_at": "2026-12-19T18:04:55Z"
+      "fingerprint": "1213df3a9ffd1606",
+      "created_at": "2026-12-19T18:09:48Z"
     },
     {
       "channel_id": "fb_ch5_cosmic_code",
       "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_385_5374",
-      "title": "السر المفقود يثير الجدل في شَـفـرَة الـكَـون!",
+      "topic_key": "ch5_shifrat_alkawn_inf_385_6009",
+      "title": "اكتشاف خيالي! المفتاح اللي هيدخلك عالم تاني!",
       "core_entities": [
-        "السر",
-        "المفقود",
-        "يثير",
-        "الجدل",
+        "اكتشاف",
+        "خيالي",
+        "المفتاح",
+        "اللي",
+        "هيدخلك",
+        "عالم",
+        "تاني",
+        "جديد"
+      ],
+      "fingerprint": "f226619996bde72d",
+      "created_at": "2026-12-19T18:46:58Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_387_6059",
+      "title": "يا جماعة! اكتشفنا ملف اللي حير العلماء",
+      "core_entities": [
+        "جماعه",
+        "اكتشفنا",
+        "اللي",
+        "العلماء",
+        "جديد",
+        "شفره",
+        "الكون",
+        "الاكتشاف"
+      ],
+      "fingerprint": "5a6f2cf48e89f972",
+      "created_at": "2026-12-19T18:47:47Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_389_6112",
+      "title": "العثور على شرائط متوهجة جوه الملف بتصدر ترددات غريبة؟",
+      "core_entities": [
+        "العثور",
+        "شرائط",
+        "متوهجه",
+        "الملف",
+        "بتصدر",
+        "ترددات",
+        "غريبه؟",
+        "جديد"
+      ],
+      "fingerprint": "bd94a1670ac8b1c6",
+      "created_at": "2026-12-19T18:48:42Z"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "slug": "ch5_shifrat_alkawn",
+      "topic_key": "ch5_shifrat_alkawn_inf_391_6158",
+      "title": "الملف السري يفتح باب الغموض في شَـفـرَة الـكَـون!",
+      "core_entities": [
+        "الملف",
+        "السري",
+        "يفتح",
+        "الغموض",
         "شفره",
         "الكون",
         "جديد",
         "شفره"
       ],
-      "fingerprint": "1c8d124134bf2c9c",
-      "created_at": "2026-12-19T18:36:22Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_387_5427",
-      "title": "ملف لفتك يا عم، الجهاز اللي بيشعل الذكريات!",
-      "core_entities": [
-        "لفتك",
-        "الجهاز",
-        "اللي",
-        "بيشعل",
-        "الذكريات",
-        "جديد",
-        "شفره",
-        "الكون"
-      ],
-      "fingerprint": "21fcfe6188684ea5",
-      "created_at": "2026-12-19T18:37:15Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_389_5474",
-      "title": "يا جماعة، شوفوا شريط الكاسيت الغامض اللي بيكشف سر!",
-      "core_entities": [
-        "جماعه،",
-        "شوفوا",
-        "شريط",
-        "الكاسيت",
-        "الغامض",
-        "اللي",
-        "بيكشف",
-        "جديد"
-      ],
-      "fingerprint": "e0419dbc95030cad",
-      "created_at": "2026-12-19T18:38:03Z"
-    },
-    {
-      "channel_id": "fb_ch5_cosmic_code",
-      "slug": "ch5_shifrat_alkawn",
-      "topic_key": "ch5_shifrat_alkawn_inf_391_5523",
-      "title": "مفتاح يفتح عالكون، هتدقوا على البوابة؟",
-      "core_entities": [
-        "مفتاح",
-        "يفتح",
-        "عالكون،",
-        "هتدقوا",
-        "البوابه؟",
-        "جديد",
-        "شفره",
-        "الكون"
-      ],
-      "fingerprint": "d08837fc5bfd8559",
-      "created_at": "2026-12-19T18:38:54Z"
+      "fingerprint": "6743c7b16a40e48d",
+      "created_at": "2026-12-19T18:49:28Z"
     },
     {
       "channel_id": "fb_ch10_cosmic_code_en",
       "slug": "ch12_cosmic_code_en",
-      "topic_key": "ch5_shifrat_alkawn_inf_385_5374_en",
-      "title": "A Mysterious Key Unlocks A Hidden Secret In Cosmic Code!",
+      "topic_key": "ch5_shifrat_alkawn_inf_385_6009_en",
+      "title": "An Impossible Discovery! The Key to Another Dimension!",
       "core_entities": [
-        "mysterious",
-        "unlocks",
-        "hidden",
-        "secret",
-        "cosmic",
-        "code",
-        "mysterious",
-        "unlocks"
+        "impossible",
+        "discovery",
+        "another",
+        "dimension",
+        "impossible",
+        "discovery",
+        "another",
+        "dimension"
       ],
-      "fingerprint": "088cd0257029d038",
-      "created_at": "2026-12-19T18:47:06Z"
+      "fingerprint": "885950650097d0dc",
+      "created_at": "2026-12-19T18:59:01Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_390_7371",
-      "title": "الملف السري يفضّح سر الأساطير الضايع!",
+      "topic_key": "ch1_serdab_alasateer_inf_390_7621",
+      "title": "لما شريط الكاسيت الأحمر بدأ يصدر ترددات بتهز المكان؟",
       "core_entities": [
-        "الملف",
-        "السري",
-        "يفضح",
-        "الاساطير",
-        "الضايع",
-        "جديد",
-        "سرداب",
-        "الاساطير"
-      ],
-      "fingerprint": "50b6ec9d5efbd52a",
-      "created_at": "2026-12-19T19:09:40Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_392_7419",
-      "title": "الملف السري يخلّي الباحثين يصرخوا من الصدمة!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يخلي",
-        "الباحثين",
-        "يصرخوا",
-        "الصدمه",
-        "جديد",
-        "سرداب"
-      ],
-      "fingerprint": "6465de2a44c3b89f",
-      "created_at": "2026-12-19T19:10:29Z"
-    },
-    {
-      "channel_id": "fb_ch1_mythic_lore",
-      "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_394_7466",
-      "title": "الملف السري يطلع في سِـرداب الأسـاطـيـر: إيه الغموض المخفي!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يطلع",
-        "سرداب",
-        "الاساطير",
-        "الغموض",
-        "المخفي",
+        "شريط",
+        "الكاسيت",
+        "الاحمر",
+        "يصدر",
+        "ترددات",
+        "بتهز",
+        "المكان؟",
         "جديد"
       ],
-      "fingerprint": "56420f6648851a2e",
-      "created_at": "2026-12-19T19:11:16Z"
+      "fingerprint": "1f1e0e6924cc10bb",
+      "created_at": "2026-12-19T19:13:52Z"
     },
     {
       "channel_id": "fb_ch1_mythic_lore",
       "slug": "ch1_serdab_alasateer",
-      "topic_key": "ch1_serdab_alasateer_inf_396_7508",
-      "title": "الملف السري ظهر فجأة في سِـرداب الأسـاطـيـر!",
+      "topic_key": "ch1_serdab_alasateer_inf_392_7660",
+      "title": "اكتشفنا شريط كاسيت حمراء في سِـرداب الأسـاطـيـر، والسر اللي ماحدش يعرفه!",
       "core_entities": [
-        "الملف",
-        "السري",
-        "فجاه",
-        "سرداب",
-        "الاساطير",
-        "جديد",
-        "سرداب",
-        "الاساطير"
-      ],
-      "fingerprint": "b169dc389e21827e",
-      "created_at": "2026-12-19T19:11:58Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_394_7666",
-      "title": "المفتاح اللي بيضوي كأنه نجم في السما، والسر اللي حير العالم",
-      "core_entities": [
-        "المفتاح",
-        "اللي",
-        "بيضوي",
-        "كانه",
-        "السما،",
-        "والسر",
-        "اللي",
-        "العالم"
-      ],
-      "fingerprint": "8f9d4640c5a62d58",
-      "created_at": "2026-12-19T19:14:35Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_396_7703",
-      "title": "الملف السري يفتح سر مفقود في دفـتـر رَاوي يخلّيكم مش مصدقين!",
-      "core_entities": [
-        "الملف",
-        "السري",
-        "يفتح",
-        "مفقود",
-        "دفتر",
-        "راوي",
-        "يخليكم",
-        "مصدقين"
-      ],
-      "fingerprint": "e95f6bbc20d0a589",
-      "created_at": "2026-12-19T19:15:13Z"
-    },
-    {
-      "channel_id": "ch6_daftar_rawi",
-      "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_398_7741",
-      "title": "مفاجأة! شريط كاسيت أحمر يفتح باب الأسرار في ملف",
-      "core_entities": [
-        "مفاجاه",
+        "اكتشفنا",
         "شريط",
         "كاسيت",
-        "احمر",
-        "يفتح",
-        "الاسرار",
-        "جديد",
-        "دفتر"
+        "حمراء",
+        "سرداب",
+        "الاساطير،",
+        "والسر",
+        "اللي"
       ],
-      "fingerprint": "92aaeb1f111e854c",
+      "fingerprint": "dafac450c94862e5",
+      "created_at": "2026-12-19T19:14:30Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_394_7700",
+      "title": "اكتشاف رقم .. سر الحملة المفقودة في الأمريكتين! ⚠️",
+      "core_entities": [
+        "اكتشاف",
+        "الحمله",
+        "المفقوده",
+        "الامريكتين",
+        "جديد",
+        "سرداب",
+        "الاساطير",
+        "الاكتشاف"
+      ],
+      "fingerprint": "8e1f2396d93362a7",
+      "created_at": "2026-12-19T19:15:08Z"
+    },
+    {
+      "channel_id": "fb_ch1_mythic_lore",
+      "slug": "ch1_serdab_alasateer",
+      "topic_key": "ch1_serdab_alasateer_inf_396_7741",
+      "title": "السر الممنوع : لحظة الكشف اللي حتغير التاريخ!",
+      "core_entities": [
+        "السر",
+        "الممنوع",
+        "لحظه",
+        "الكشف",
+        "اللي",
+        "حتغير",
+        "التاريخ",
+        "جديد"
+      ],
+      "fingerprint": "1552d34bb9c7abe2",
       "created_at": "2026-12-19T19:15:50Z"
     },
     {
       "channel_id": "ch6_daftar_rawi",
       "slug": "ch6_daftar_rawi",
-      "topic_key": "ch6_daftar_rawi_inf_400_7779",
-      "title": "الملف السري بيقلب دماغ الباحثين في دَفـتَـر رَاوي!",
+      "topic_key": "ch6_daftar_rawi_inf_394_7890",
+      "title": "كده يا ريس، مفتاح يفتح عوالم؟",
       "core_entities": [
-        "الملف",
-        "السري",
-        "بيقلب",
-        "دماغ",
-        "الباحثين",
+        "ريس،",
+        "مفتاح",
+        "يفتح",
+        "عوالم؟",
+        "جديد",
         "دفتر",
         "راوي",
-        "جديد"
+        "الاكتشاف"
       ],
-      "fingerprint": "ace8241cbe20098a",
-      "created_at": "2026-12-19T19:16:29Z"
+      "fingerprint": "c74f68713d165aa0",
+      "created_at": "2026-12-19T19:18:19Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_398_7949",
-      "title": "كشف 398_7949 والـFBI في حيرة",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_396_7932",
+      "title": "البرج الأفريقي اللي بناه الأشباح وفجأة اختفى من الخريطة!",
       "core_entities": [
-        "398_7949",
-        "والfbi",
-        "حيره",
-        "جديد",
-        "الدليل",
-        "الاخير",
-        "الاكتشاف",
-        "المفقود"
-      ],
-      "fingerprint": "bb4b89154083c924",
-      "created_at": "2026-12-19T19:19:18Z"
-    },
-    {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_400_7981",
-      "title": "الملف.. السر اللي خفيه الف بي آي في الصندوق!",
-      "core_entities": [
-        "الملف",
-        "السر",
+        "البرج",
+        "الافريقي",
         "اللي",
-        "خفيه",
-        "الصندوق",
-        "جديد",
-        "الدليل",
-        "الاخير"
+        "بناه",
+        "الاشباح",
+        "وفجاه",
+        "اختفي",
+        "الخريطه"
       ],
-      "fingerprint": "e4eba8ec06a1b630",
-      "created_at": "2026-12-19T19:19:52Z"
+      "fingerprint": "ecb23787dbf40030",
+      "created_at": "2026-12-19T19:19:00Z"
     },
     {
-      "channel_id": "ch7_aldalil_alakhir",
-      "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_402_8017",
-      "title": "الملف السري : إيه السر اللي مخفي جوه الخزنة؟!",
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_398_7962",
+      "title": "اكتشاف إن المفتاح اللي معاه يفتح بوابة تاريخية مش مجرد خريطة؟",
       "core_entities": [
-        "الملف",
-        "السري",
-        "السر",
+        "اكتشاف",
+        "المفتاح",
+        "اللي",
+        "معاه",
+        "يفتح",
+        "بوابه",
+        "تاريخيه",
+        "مجرد"
+      ],
+      "fingerprint": "5aabc30274b1298f",
+      "created_at": "2026-12-19T19:19:33Z"
+    },
+    {
+      "channel_id": "ch6_daftar_rawi",
+      "slug": "ch6_daftar_rawi",
+      "topic_key": "ch6_daftar_rawi_inf_400_8003",
+      "title": "الرقم اللي كان مخفي في دفتار روائي واللي فتحه دلوقتي كشف سر أكبر مما تخيّلوا!",
+      "core_entities": [
+        "الرقم",
         "اللي",
         "مخفي",
-        "الخزنه؟",
+        "دفتار",
+        "روائي",
+        "واللي",
+        "فتحه",
+        "دلوقتي"
+      ],
+      "fingerprint": "c3c225e0cd8b4e2c",
+      "created_at": "2026-12-19T19:20:18Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_398_8165",
+      "title": "الصندوق اللي حير العالم: سر الاكتشاف اللي اتخبي 40 سنة",
+      "core_entities": [
+        "الصندوق",
+        "اللي",
+        "العالم",
+        "الاكتشاف",
+        "اللي",
+        "اتخبي",
         "جديد",
         "الدليل"
       ],
-      "fingerprint": "189d3dd8def3e97f",
-      "created_at": "2026-12-19T19:20:30Z"
+      "fingerprint": "eb52cd0672017950",
+      "created_at": "2026-12-19T19:22:59Z"
     },
     {
       "channel_id": "ch7_aldalil_alakhir",
       "slug": "ch7_aldalil_alakhir",
-      "topic_key": "ch7_aldalil_alakhir_inf_404_8056",
-      "title": "اللحظة الفاصلة في ملف تكشف سر سرقة ضخم!",
+      "topic_key": "ch7_aldalil_alakhir_inf_400_8201",
+      "title": "اكتشاف إن المفتاح الأصلي مش موجود جوه الخزنة نهائي؟",
       "core_entities": [
-        "اللحظه",
-        "الفاصله",
-        "تكشف",
-        "سرقه",
+        "اكتشاف",
+        "المفتاح",
+        "الاصلي",
+        "موجود",
+        "الخزنه",
+        "نهائي؟",
         "جديد",
-        "الدليل",
-        "الاخير",
-        "الاكتشاف"
+        "الدليل"
       ],
-      "fingerprint": "509c308890a49f2b",
-      "created_at": "2026-12-19T19:21:07Z"
+      "fingerprint": "067f3aba2f47da37",
+      "created_at": "2026-12-19T19:23:33Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_402_8239",
+      "title": "اكتشاف إن الأشخاص اختفوا في لحظة واحدة بدون أي أثر؟",
+      "core_entities": [
+        "اكتشاف",
+        "الاشخاص",
+        "اختفوا",
+        "لحظه",
+        "واحده",
+        "بدون",
+        "اثر؟",
+        "جديد"
+      ],
+      "fingerprint": "3745458ea008664e",
+      "created_at": "2026-12-19T19:24:10Z"
+    },
+    {
+      "channel_id": "ch7_aldalil_alakhir",
+      "slug": "ch7_aldalil_alakhir",
+      "topic_key": "ch7_aldalil_alakhir_inf_404_8276",
+      "title": "المفتاح السري في الخزنة: إيه السر اللي ورا ملف؟!",
+      "core_entities": [
+        "المفتاح",
+        "السري",
+        "الخزنه",
+        "السر",
+        "اللي",
+        "ملف؟",
+        "جديد",
+        "الدليل"
+      ],
+      "fingerprint": "3c9bb39c8d38d0b6",
+      "created_at": "2026-12-19T19:24:47Z"
     }
   ],
   "per_channel_counts": {

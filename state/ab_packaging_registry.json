@@ -460,76 +460,76 @@
       "candidates_count": 3
     },
     {
-      "timestamp": 1797700837,
+      "timestamp": 1797700875,
       "channel_id": "fb_ch3_lost_epochs",
       "channel_name": "ذَاكِـرَة الأَرض",
       "channel_slug": "ch3_zakirat_alard",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 0,
-      "winner_title": "ملف سري : إيه السر المخفي في ذاكِرة الأرض اللي هيفجر دماغك!",
-      "thumb_3words": "سر مخفي ياناس!",
+      "winner_title": "الملف السري : إيه السر المخفي في ذاكرة الأرض؟!",
+      "thumb_3words": "سر المفتاح الأحمر!",
       "candidates_count": 3
     },
     {
-      "timestamp": 1797701189,
+      "timestamp": 1797701288,
       "channel_id": "fb_ch8_lost_epochs_en",
       "channel_name": "Lost Epochs",
       "channel_slug": "ch10_lost_epochs_en",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 1,
-      "winner_title": "Secret Files: The Earth's Hidden Memory Will Blow Your Mind!",
-      "thumb_3words": "HIDDEN ANCIENT SECRETS",
+      "winner_title": "The Forbidden Roman Secret Hidden Deep Within Africa’s Sands",
+      "thumb_3words": "RED KEY SECRET",
       "candidates_count": 3
     },
     {
-      "timestamp": 1797703494,
+      "timestamp": 1797703787,
       "channel_id": "fb_ch4_classified_files",
       "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
       "channel_slug": "ch4_malafat_serriya",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 2,
-      "winner_title": "السر الممنوع يفتح الباب المغلق مع كاسيت أحمر يلمع!",
-      "thumb_3words": "اللحظة دي حرّاقة!",
+      "winner_title": "لحظة الفتح! الخزنة تكشف سر وتغيّر تاريخنا",
+      "thumb_3words": "اللي مخفي دلوقتي!",
       "candidates_count": 3
     },
     {
-      "timestamp": 1797703821,
+      "timestamp": 1797704148,
       "channel_id": "fb_ch9_classified_files_en",
       "channel_name": "Classified Files",
       "channel_slug": "ch11_classified_files_en",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 0,
-      "winner_title": "The Forbidden Secret Unlocks A Door With A Glowing Red Cassette!",
-      "thumb_3words": "THIS MOMENT BURNS",
+      "winner_title": "The Vault Opened! A Secret Tape That Changes Our History",
+      "thumb_3words": "HIDDEN SECRETS REVEALED",
       "candidates_count": 3
     },
     {
-      "timestamp": 1797706024,
+      "timestamp": 1797706739,
       "channel_id": "fb_ch5_cosmic_code",
       "channel_name": "شَـفـرَة الـكَـون",
       "channel_slug": "ch5_shifrat_alkawn",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 1,
-      "winner_title": "مفتاح يفتح باب سرّى في شَـفـرَة الـكَـون!",
-      "thumb_3words": "مفتاح! سري! غامض!",
-      "candidates_count": 3
+      "winner_title": "اكتشاف خيالي! المفتاح اللي هيدخلك عالم تاني!",
+      "thumb_3words": "مفتاح! وثيقة! أبعاد!",
+      "candidates_count": 1
     },
     {
-      "timestamp": 1797706500,
+      "timestamp": 1797707058,
       "channel_id": "fb_ch10_cosmic_code_en",
       "channel_name": "Cosmic Code",
       "channel_slug": "ch12_cosmic_code_en",
       "youtube_video_id": "",
       "active_variant": "A",
       "rotation_step": 2,
-      "winner_title": "A Mysterious Key Unlocks A Hidden Secret In Cosmic Code!",
-      "thumb_3words": "KEY! SECRET! MYSTERY!",
-      "candidates_count": 3
+      "winner_title": "An Impossible Discovery! The Key to Another Dimension!",
+      "thumb_3words": "KEY! DOCUMENT! DIMENSIONS!",
+      "candidates_count": 1
     }
   ]
 }

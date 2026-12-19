@@ -1,5 +1,5 @@
 {
-  "updated": 1797708170,
+  "updated": 1797708389,
   "run_id": "50511460447",
   "pair": null,
   "masters": [
@@ -136,17 +136,24 @@
     },
     {
       "path": "output/fb_ch3_lost_epochs_documentary_16x9.mp4",
-      "mb": 227.4,
+      "mb": 202.7,
       "run_id": "50511460447",
       "artifact": "masters-pair-None-50511460447",
-      "ts": 1797708170
+      "ts": 1797708389
     },
     {
       "path": "output/fb_ch4_classified_files_documentary_16x9.mp4",
-      "mb": 221.8,
+      "mb": 239.5,
       "run_id": "50511460447",
       "artifact": "masters-pair-None-50511460447",
-      "ts": 1797708170
+      "ts": 1797708389
+    },
+    {
+      "path": "output/fb_ch5_cosmic_code_documentary_16x9.mp4",
+      "mb": 220.3,
+      "run_id": "50511460447",
+      "artifact": "masters-pair-None-50511460447",
+      "ts": 1797708389
     }
   ]
 }
