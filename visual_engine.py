@@ -1098,7 +1098,12 @@ def animate_image_to_hd_video(
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
-    pts_factor = round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0
+    if _is_pair1_run() and raw_dur + 0.08 < target_dur:
+        print(f"[✗] Pair-1 natural-speed guard: generated motion is only {raw_dur:.2f}s for a {target_dur:.2f}s segment; refuse to slow it down.")
+        raw_i2v.unlink(missing_ok=True)
+        return False
+    pts_factor = (1.0 if _is_pair1_run() else
+                  round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0)
     vf_chain = (
         f"setpts={pts_factor}*PTS,"
         f"scale={final_w}:{final_h}:force_original_aspect_ratio=increase:flags=lanczos,"

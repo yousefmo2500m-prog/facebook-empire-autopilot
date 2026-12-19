@@ -194,7 +194,7 @@
           "ar": "على مدخل المعبد، تماثيل حجرية بلا ملامح كانت شايلة أوعية فاضية، وكل وعاء فيه شق صغير يطلع منه صوت جرس مكتوم. الغبار العالق بين التماثيل اتحرك مع رنة بعيدة، رغم إن القاعة ما فيهاش هوا.",
           "en": "At the entrance, faceless stone figures carried empty bowls. A tiny crack in each bowl released the muffled sound of a bell. Dust between the statues moved with a distant ring, although no wind entered the chamber."
         },
-        "visual_prompt_en": "Slow dolly past faceless stone statues holding cracked empty bowls; faint ripples and suspended silt move naturally.",
+        "visual_prompt_en": "Slow dolly past weathered stone plinths bearing cracked empty bowls; faint water ripples and suspended silt move naturally; no people, statues, or human-shaped forms.",
         "duration_target_sec": 15.416666666666666,
         "motion_rule": "continuous visible camera/object movement; real-time speed; never hold a still frame"
       },
@@ -454,8 +454,8 @@
   },
   "quality_gates": {
     "no_publish": true,
-    "long_duration": "5–8 min verified from rendered master audio/video",
-    "short_duration": "50–60 sec; regenerate wording rather than speed-up/cut",
+    "long_duration": "18–22 min measured from rendered audio/video to stay close to the analyzed 16–32 minute reference videos; expand the existing pilot seed with substantive scenes, never pad or slow.",
+    "short_duration": "50–60 sec measured; rewrite wording rather than speed-up/cut.",
     "twin_sync": "same clip hashes per long/short pair; localized narration only",
     "chapters": "recompute actual chapter timestamps from rendered timeline before delivery",
     "visual_review": "inspect sampled frames for motion, coherence, no frozen shots, no faces, quality, and no unintended text"

@@ -935,10 +935,20 @@ def translate_story_for_twin_channel(
     ar_3w = str(pkg_ar.get("winner_thumb_3words") or "").strip()
 
     is_long = str(video_format).lower().startswith("long") or len(ar_dialogues) >= 18
+    try:
+        _pair_id = int(en_channel.get("pair_id") or 0)
+    except (TypeError, ValueError):
+        _pair_id = 0
+    _pair1_reference_length = (
+        is_long and _pair_id == 1
+        and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")
+    )
     word_budget_rule = (
+        "Each translated scene dialogue MUST be 66 to 78 substantive English words, preserving the exact plot and adding no filler; this pair-1 long-form target is 18–22 minutes at natural narration speed."
+        if _pair1_reference_length else
         "Each translated scene dialogue MUST be 35 to 42 rich, gripping documentary English words (about 14-16 seconds of speech per scene, so the 24-scene film is 5.5 to 6.5+ minutes long)."
-        if is_long
-        else "Each translated scene dialogue MUST be 12 to 14 punchy, fast-paced English words (5 seconds of speech)."
+        if is_long else
+        "Each translated scene dialogue MUST be 12 to 14 punchy, fast-paced English words (5 seconds of speech)."
     )
 
     en_story = copy.deepcopy(ar_story)
@@ -986,6 +996,14 @@ Return strict JSON only with this exact schema:
                     else f"In scene {b_start + idx_local + 1}, investigators uncovered a crucial piece of evidence inside the site."
                 )
 
+    if _pair1_reference_length:
+        _en_counts = [len(str(d).split()) for d in t_dialogs]
+        if len(_en_counts) != len(ar_dialogues) or any(n < 66 for n in _en_counts):
+            raise RuntimeError(
+                f"Pair-1 English long screenplay rejected before media generation: expected "
+                f"{len(ar_dialogues)} translated scenes of at least 66 words; got {len(_en_counts)}, "
+                f"minimum={min(_en_counts) if _en_counts else 0}"
+            )
     en_story["hook_title"] = str(translated_meta.get("hook_title") or f"The Hidden Secret of {en_name}").strip()
     en_story["hook_badge"] = str(translated_meta.get("hook_badge") or f"{en_name}").strip()
     en_story["pinned_comment"] = str(translated_meta.get("pinned_comment") or "🔥 What do you think really happened here? Share your theory in the comments below 👇").strip()
@@ -1030,14 +1048,21 @@ def expand_story_to_long_documentary(
     channel_info: Dict[str, Any],
 ) -> Dict[str, Any]:
     """
-    تحويل وتوسيع القصة المعتمدة إلى فيلم سينمائي/وثائقي طويل متكامل (16:9 Widescreen Feature Film — 5.5 إلى 6.5+ دقائق):
-    - مكون من 24 مشهداً سينمائياً متصلاً كفيلم واحد (5 فصول درامية مترابطة، 27 إلى 33 كلمة لكل مشهد = ~1000 كلمة (هدف 5-8 دقائق بالنطق الطبيعي)).
-    - يحافظ على نفس البطل ونفس ملابس وملامح الشخصيات ونفس المكان والإضاءة في كل لقطة (`movie_visual_bible`) بحيث يرى المشاهد ما يُحكى يحدث أمامه كفيلم سينمائي متصل وليس مشاهد عابرة.
+    توسيع قصة البذرة إلى فيلم طويل 16:9. الأزواج الأخرى تحتفظ بميزانيتها القديمة؛ الزوج 1 يفعّل EQ_PAIR1_REFERENCE_LENGTH=1 لإنتاج 36 مشهداً غنيًا يستهدف 18–22 دقيقة.
+    - الزوج 1 يستخدم الأماكن والقطع الأثرية والأحداث فقط، بلا أشخاص أو تماثيل/أشكال بشرية؛ يحافظ على الحركة الطبيعية ولا يكرر الكلام لملء الزمن.
     - بدون أي مشاهد مرسومة لشاشة النهاية (لأن شاشة النهاية ورابط الفيديو التالي وزر الاشتراك تُضبط برمجياً في إعدادات المنصة).
     """
     import copy
     c_name = channel_info.get("name", "")
     c_slug = channel_info.get("slug", "")
+    try:
+        _pair_id = int(channel_info.get("pair_id") or 0)
+    except (TypeError, ValueError):
+        _pair_id = 0
+    _pair1_reference_length = _pair_id == 1 and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")
+    _long_word_min, _long_word_max = (66, 78) if _pair1_reference_length else (27, 33)
+    _third_part_word_min, _third_part_word_max = (66, 78) if _pair1_reference_length else (24, 32)
+    _long_target_minutes = "18–22 دقيقة" if _pair1_reference_length else "نحو 6–8 دقائق"
     short_scenes = [_scene_as_dict(s) for s in (short_story.get("scenes") or [])]
     short_dialogs = [str(s.get("dialogue", "")).strip() for s in short_scenes]
     short_title = str(short_story.get("hook_title", "")).strip()
@@ -1055,6 +1080,10 @@ def expand_story_to_long_documentary(
     except Exception:
         _long_visual_ar = ""
         _long_visual_en = ""
+    if _pair1_reference_length:
+        protag_anchor = "no protagonist; only artifacts, architecture, landscapes, and physical events; absolutely no humans, faces, hands, silhouettes, statues, or human-shaped forms"
+        _long_visual_ar += "\nقيد الزوج 1: أماكن وأشياء وأحداث مادية فقط؛ ممنوع البشر والتماثيل والظلال أو الأشكال الشبيهة بالبشر والوجوه والأيدي."
+        _long_visual_en += "\nPair-1 visual lock: artifacts, architecture, landscapes and physical events only; absolutely no people, statues, human silhouettes, faces, or hands."
 
     # 🔴 بند 3: راوٍ واحد لكل القنوات — ممنوع بطل/ملامح
     is_multi_actor = False
@@ -1064,9 +1093,9 @@ def expand_story_to_long_documentary(
 لدينا قصة أساسية بعنوان: «{short_title}» وملخص أحداثها:
 {json.dumps(short_dialogs, ensure_ascii=False, indent=2)}
 
-المطلوب كتابة **الجزء الأول (المشاهد من 1 إلى 12 — الفصل الأول والثاني والثالث)** من فيلم سينمائي طويل مدته 6 دقائق (إجمالي الفيلم 24 مشهداً متصلاً كفيلم واحد):
+المطلوب كتابة **الجزء الأول (المشاهد من 1 إلى 12 — الفصل الأول والثاني والثالث)** من الفيلم الطويل «{_long_target_minutes}» (إجمالي الفيلم 36 مشهداً متصلاً كفيلم واحد):
 ⚠️ قواعد الاسكريبت والاتصال السينمائي الصارمة:
-1. طول كل مشهد: **من 27 إلى 33 كلمة كاملة** بالعامية المصرية الصافية الساحرة (ممنوع الاختصار نهائياً! كل مشهد يجب أن يكون فقرة سردية درامية مشوقة مدتها 11-14 ثانية من الكلام المتصل).
+1. طول كل مشهد: **من {_long_word_min} إلى {_long_word_max} كلمة كاملة** بالعامية المصرية الصافية الساحرة (للزوج 1 مع مرجع الطول: 30-36 ثانية تقريبًا للمشهد؛ لباقي الأزواج تبقى الميزانية القديمة). لا تختصر، واكتب تفاصيل سردية متصلة بلا حشو.
 2. حبكة تشد المشاهد للنهاية (Zero Fluff): ممنوع الكلام الإنشائي أو العام! اذكر تفاصيل مادية دقيقة (أسماء، تواريخ، أرقام، شكل المكان، الدليل الغريب، الخدعة اللي ضللت الكل، وحلقة تشويق مفتوحة في نهاية كل مشهد تسحب المشاهد للمشهد اللي بعده).
 {_long_visual_ar}
 3. ترابط المشاهد كفيلم سينمائي متصل (`Movie Visual Continuity`):
@@ -1083,8 +1112,8 @@ def expand_story_to_long_documentary(
   "protagonist_anchor_en": "{protag_anchor}",
   "world_setting_anchor_en": "{world_anchor}",
   "scenes_part1": [
-    {{"shot_number": 1, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من 27 إلى 33 كلمة تبدأ في قلب الحدث فوراً...", "foley_sfx": "door_padlock", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor} performing the exact opening discovery..."}},
-    {{"shot_number": 2, "dialogue": "فقرة سردية متصلة من 27 إلى 33 كلمة...", "foley_sfx": "footsteps_stone", "visual_prompt": "Continuous 16:9 35mm movie tracking shot..."}},
+    {{"shot_number": 1, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من {_long_word_min} إلى {_long_word_max} كلمة تبدأ في قلب الحدث فوراً...", "foley_sfx": "door_padlock", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor} performing the exact opening discovery..."}},
+    {{"shot_number": 2, "dialogue": "فقرة سردية متصلة من {_long_word_min} إلى {_long_word_max} كلمة...", "foley_sfx": "footsteps_stone", "visual_prompt": "Continuous 16:9 35mm movie tracking shot..."}},
     "... حتى المشهد 12"
   ]
 }}"""
@@ -1102,7 +1131,7 @@ def expand_story_to_long_documentary(
 {json.dumps(p1_summary, ensure_ascii=False, indent=2)}
 
 ⚠️ القواعد الإلزامية للمشاهد من 13 إلى 24:
-1. طول كل مشهد: **من 27 إلى 33 كلمة كاملة** بالعامية المصرية الصافية (11-14 ثانية لكل مشهد).
+1. طول كل مشهد: **من {_long_word_min} إلى {_long_word_max} كلمة كاملة** بالعامية المصرية الصافية، مع تفاصيل فعلية لا تكرارًا لملء المدة.
 2. تصعيد درامي وتحقيقي عبقري: المشاهد 13-17 تكشف المفاجأة التي قلبت التحقيق رأساً على عقب، المشاهد 18-22 تشرح بالمللي إزاي الحدث تم وإيه الغلطة الصغيرة اللي كشفت كل حاجة، والمشهدان 23-24 يقدمان الذروة النهائية وسؤال النقاش المفتوح للمشاهدين (ممنوع تماماً ذكر عبارة 'شاشة النهاية' كمشهد داخل الحوار).
 3. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بحركة كاميرا حقيقية.
 
@@ -1111,7 +1140,7 @@ def expand_story_to_long_documentary(
   "pinned_comment": "سؤال تحليلي عميق بالعامية المصرية للتعليق الأول المثبت 👇",
   "cliffhanger_hook": "جملة ختامية قوية بالعامية المصرية تدعو للإعجاب والاشتراك في القناة",
   "scenes_part2": [
-    {{"shot_number": 13, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من 27 إلى 33 كلمة...", "foley_sfx": "page_turn", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor}..."}},
+    {{"shot_number": 13, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من {_long_word_min} إلى {_long_word_max} كلمة...", "foley_sfx": "page_turn", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor}..."}},
     "... حتى المشهد 24"
   ]
 }}"""
@@ -1126,7 +1155,7 @@ def expand_story_to_long_documentary(
 {json.dumps(p2_summary, ensure_ascii=False, indent=2)}
 
 ⚠️ القواعد الإلزامية للمشاهد من 25 إلى 36:
-1. طول كل مشهد: **من 24 إلى 32 كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100% (بحيث يتكون الفيلم الكامل من **36 مشهداً بصرياً مستقلاً ومتصلاً** مدتها الإجمالية 6 إلى 8+ دقائق).
+1. طول كل مشهد: **من {_third_part_word_min} إلى {_third_part_word_max} كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100%؛ لا تكرر شرحًا سابقًا لملء زمن الفيديو. للزوج 1 صُممت 36 لقطة لتقترب من 18–22 دقيقة.
 2. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات الـ 12 تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بزاوية تصوير وحركة كاميرا جديدة لكل مشهد.
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 25 إلى 36):
@@ -1134,7 +1163,7 @@ def expand_story_to_long_documentary(
   "pinned_comment": "سؤال تحليلي عميق بالعامية المصرية للتعليق الأول المثبت 👇",
   "cliffhanger_hook": "جملة ختامية قوية بالعامية المصرية تدعو للإعجاب والاشتراك في القناة",
   "scenes_part3": [
-    {{"shot_number": 25, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من 24 إلى 32 كلمة...", "foley_sfx": "electric_spark", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor}..."}},
+    {{"shot_number": 25, "dialogue": "فقرة سردية مشوقة بالعامية المصرية من {_third_part_word_min} إلى {_third_part_word_max} كلمة...", "foley_sfx": "electric_spark", "visual_prompt": "Continuous 16:9 35mm movie shot of {protag_anchor} in {world_anchor}..."}},
     "... حتى المشهد 36"
   ]
 }}"""
@@ -1143,6 +1172,14 @@ def expand_story_to_long_documentary(
     p3_scenes = [_scene_as_dict(s) for s in (res_p3.get("scenes_part3") or [])]
 
     combined_raw = list(p1_scenes)[:12] + list(p2_scenes)[:12] + list(p3_scenes)[:12]
+    if _pair1_reference_length:
+        _counts = [len(str(_scene_as_dict(s).get("dialogue") or "").split()) for s in combined_raw]
+        if len(_counts) != 36 or any(n < _long_word_min for n in _counts):
+            raise RuntimeError(
+                f"Pair-1 long screenplay rejected before media generation: expected 36 substantive scenes "
+                f"with at least {_long_word_min} words each; got {len(_counts)} scenes, "
+                f"minimum={min(_counts) if _counts else 0}"
+            )
     fallback_sfx_cycle = [
         "door_padlock", "footsteps_stone", "page_turn", "clock_ticking",
         "electric_spark", "stone_slide", "police_siren", "mechanical_gears",
@@ -1229,7 +1266,12 @@ def expand_story_to_long_documentary(
     long_story["scenes"] = final_36_scenes
     long_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in final_36_scenes).strip()
     total_w_count = len(long_story["narration_text"].split())
-    print(f"   🎬 [LongFormMovieEngine] Built 36-Scene Connected Movie Script: {total_w_count} words (~{total_w_count / 2.25 / 60:.1f} minutes at natural 1.00x voice speed)")
+    if _pair1_reference_length and not 2322 <= total_w_count <= 2838:
+        raise RuntimeError(
+            f"Pair-1 Arabic long screenplay rejected before audio/media: {total_w_count} words; "
+            "reference range requires approximately 2322–2838 words for 18–22 minutes."
+        )
+    print(f"   🎬 [LongFormMovieEngine] Built 36-Scene Connected Movie Script: {total_w_count} words (~{total_w_count / 2.15 / 60:.1f} minutes at natural 1.00x voice speed)")
     if long_story.get("packaging_bundle"):
         long_story["packaging_bundle"]["winner_title"] = long_story["hook_title"]
         if res_p1.get("winner_thumb_3words"):

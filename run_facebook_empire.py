@@ -39,6 +39,65 @@ TEMP_ROOT = Path("/tmp/empire_autopilot_work")
 TEMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 
+def _load_pair1_pilot_story(video_format: str, lang: str, channel: Dict[str, Any]) -> Dict[str, Any]:
+    """Load the reviewed pair-1 bilingual pilot as a runtime story without re-generating it."""
+    pilot_path = Path(__file__).resolve().parent / "phase3" / "pair_1_pilot" / "pilot.json"
+    data = json.loads(pilot_path.read_text(encoding="utf-8"))
+    kind = "long" if str(video_format).lower().startswith("long") else "short"
+    language = "en" if str(lang).lower().startswith("en") else "ar"
+    package = (data.get("packaging") or {}).get(language) or {}
+    source_scenes = (data.get(kind) or {}).get("scenes") or []
+    if not source_scenes:
+        raise RuntimeError(f"Pair-1 pilot has no {kind} scenes")
+    title = str(package.get(f"{kind}_title") or "").strip()
+    if not title:
+        raise RuntimeError(f"Pair-1 pilot has no {language} {kind} title")
+    scenes = []
+    for idx, raw in enumerate(source_scenes, 1):
+        dialogue = str((raw.get("dialogue") or {}).get(language) or "").strip()
+        visual = str(raw.get("visual_prompt_en") or "").strip()
+        if not dialogue or not visual:
+            raise RuntimeError(f"Pair-1 pilot {kind} scene {idx} is missing {language} dialogue or shared visual prompt")
+        # Pair 1 is object/place-only: remove the one ambiguous human-shaped statue description.
+        visual = re.sub(
+            r"faceless stone statues holding cracked empty bowls",
+            "weathered stone plinths bearing cracked empty bowls, with no human-shaped forms",
+            visual, flags=re.IGNORECASE)
+        visual = re.sub(
+            r"faceless stone figures carried empty bowls",
+            "weathered stone plinths bearing empty bowls",
+            visual, flags=re.IGNORECASE)
+        scenes.append({
+            "shot_number": int(raw.get("scene") or idx),
+            "shot_type": "cinematic_object_action",
+            "character_name": "Narrator" if language == "en" else "الراوي",
+            "voice_role": "narrator",
+            "dialogue": dialogue,
+            "foley_sfx": "mechanical_gears",
+            "visual_prompt": visual,
+            "continuity_anchor": "no protagonist; object/place-only; midnight blue and emerald-teal, localized copper highlights",
+            "duration_target_sec": raw.get("duration_target_sec"),
+        })
+    return {
+        "hook_title": title,
+        "hook_badge": str(channel.get("name") or ""),
+        "winner_thumb_3words": str(package.get("thumbnail_text") or "").strip(),
+        "pinned_comment": str(package.get("pinned_comment") or "").strip(),
+        "cliffhanger_hook": str(package.get("pinned_comment") or "").strip(),
+        "topic": "The brass disk and three vanished cities — original fiction",
+        "assigned_topic": "The brass disk and three vanished cities — original fiction",
+        "topic_key": "pair1_brass_disk_three_vanished_cities",
+        "movie_visual_bible": {
+            "protagonist_anchor_en": "no protagonist; the object, place, or physical event is the only subject; no people, faces, hands, or human-shaped figures",
+            "world_setting_anchor_en": "photoreal live-action cinema; deep midnight blue and emerald-teal; localized copper highlights; dramatic volumetric light",
+        },
+        "scenes": scenes,
+        "narration_text": " ".join(s["dialogue"] for s in scenes),
+        "fiction_disclaimer": str(data.get("fiction_disclaimer") or "Original fictional fantasy; not verified history."),
+        "packaging_bundle": {"winner_title": title, "winner_thumb_3words": str(package.get("thumbnail_text") or "")},
+    }
+
+
 def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Path, lang: str, is_long: bool) -> None:
     """Fail closed on missing speech, short visual timeline, missing ending or wrong duration."""
     import subprocess
@@ -458,6 +517,18 @@ def produce_long_documentary(
     except Exception as _le:
         print(f"[!] فحص مدة الفيلم الطويل تعذّر: {_le}")
 
+    if (int(channel.get("pair_id") or 0) == 1
+            and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")):
+        from cinema_renderer import get_audio_duration as _pair1_audio_duration
+        _actual_long_audio = _pair1_audio_duration(audio_p)
+        _pair1_min = float(os.environ.get("EQ_LONG_MIN_SEC", "1080"))
+        _pair1_max = float(os.environ.get("EQ_LONG_MAX_SEC", "1320"))
+        if not _pair1_min <= _actual_long_audio <= _pair1_max:
+            raise RuntimeError(
+                f"Pair-1 long audio is {_actual_long_audio:.1f}s, outside approved {_pair1_min:.0f}–{_pair1_max:.0f}s; "
+                "stop before any long-form I2V quota is spent."
+            )
+
     # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
     if shared_clips is not None:
         _validate_shared_clips(shared_clips, len(scenes), f"{ch_name} long-form")
@@ -471,6 +542,22 @@ def produce_long_documentary(
             if clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
             sc_dur = float(sc.get("audio_duration", 6.5))
+            try:
+                _pair1_long_segment_sec = float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "0") or 0)
+            except (TypeError, ValueError):
+                _pair1_long_segment_sec = 0
+            if int(channel.get("pair_id") or 0) == 1 and _pair1_long_segment_sec > 0:
+                from pair1_long_motion import generate_scene_as_distinct_motion_segments
+                try:
+                    return idx, generate_scene_as_distinct_motion_segments(
+                        scene_index=idx, scene=sc, target_clip=clip_p, temp_dir=temp_dir,
+                        channel_id=ch_id, generator=generate_ai_video_clip,
+                        segment_seconds=_pair1_long_segment_sec,
+                    )
+                except Exception as _seg_e:
+                    print(f"[PAIR1 LONG MOTION] scene #{idx+1} failed closed: {_seg_e}")
+                    clip_p.unlink(missing_ok=True)
+                    return idx, clip_p
             # إذا كان المشهد أطول من العتبة، نولّد لقطتين (Shot A + Shot B).
             # 🔴 الـ 5.8ث كانت بتقسّم كل مشاهد الفيلم الطويل → عشرات اللقطات
             # الإضافية (وكل لقطة = رندر I2V + تراكب). العتبة بقت 16.5ث قابلة
@@ -601,6 +688,10 @@ def produce_long_documentary(
             for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
                 clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
+
+    if int(channel.get("pair_id") or 0) == 1 and float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "0") or 0) > 0:
+        from cinema_renderer import _require_complete_motion_clips
+        _require_complete_motion_clips(video_clips, scenes, "pair-1 18–22 minute long-form motion coverage")
 
     # 4. توليد وتحكيم الصور المصغرة الثلاث عبر 4 قضاة ذكاء اصطناعي (FLUX + Llama-4-Scout Vision + GPT-OSS-120B + Qwen3) قبل الرندرة
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
@@ -1213,6 +1304,13 @@ def execute_twin_pair_pipeline(
 
     ar_short_story = resume.get("story_short_ar") if isinstance(resume.get("story_short_ar"), dict) else None
     ar_long_story = resume.get("story_long_ar") if isinstance(resume.get("story_long_ar"), dict) else None
+    use_pair1_pilot = (
+        int(pid) == 1 and not publish
+        and os.environ.get("EQ_PAIR1_PILOT", "0").strip().lower() in ("1", "true", "yes", "on")
+    )
+    if use_pair1_pilot and ar_short_story is None:
+        ar_short_story = _load_pair1_pilot_story("short", "ar", ar_ch)
+        print("[PAIR1 PILOT] Using the saved bilingual pilot; no fresh story generation for the short.")
     ar_clips = None
     _published_acc: Dict[str, Any] = dict(ck_published)
 
@@ -1291,7 +1389,9 @@ def execute_twin_pair_pipeline(
             if not ar_clips:
                 raise RuntimeError("Twin visual sync blocked: Arabic short clips are missing")
             _en_prebuilt = None
-            if ar_short_story:
+            if use_pair1_pilot:
+                _en_prebuilt = _load_pair1_pilot_story("short", "en", en_ch)
+            elif ar_short_story:
                 try:
                     _en_prebuilt = translate_story_for_twin_channel(ar_short_story, en_ch, video_format="short")
                 except Exception as _te:
@@ -1341,7 +1441,12 @@ def execute_twin_pair_pipeline(
         else:
             try:
                 if not ar_long_story:
-                    ar_long_story = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
+                    if use_pair1_pilot:
+                        _pilot_long_seed = _load_pair1_pilot_story("long", "ar", ar_ch)
+                        ar_long_story = expand_story_to_long_documentary(_pilot_long_seed, ar_ch)
+                        print("[PAIR1 PILOT] Expanded the existing long-form pilot seed to the approved 18–22 minute reference range.")
+                    else:
+                        ar_long_story = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
                 _long_publish = publish and _done("long_ar") is False
                 res_long_ar = produce_long_documentary(
                     ar_ch,

@@ -1,1 +1,1 @@
-HOLD: reject the yellow-washed sample; do not run smoke or render until the revised blue/emerald visual sample is reviewed and approved. No publishing.
+APPROVED: pair 1 only. Run one authenticated free-HF smoke; if it passes, use the saved bilingual pilot, expand the long to 18–22 minutes, render short+long AR/EN with distinct natural-speed motion, validate audio/video, duration and twin clip hashes. Never publish and never start pair 2. [run-phase3-pair1-nopublish] [hf-smoke] [render-pair1]

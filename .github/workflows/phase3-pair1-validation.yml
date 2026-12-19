@@ -17,8 +17,8 @@ on:
         type: boolean
         required: false
         default: false
-      confirm_anon_ltx_smoke:
-        description: 'Run one no-key Pollinations image plus token=False public LTX I2V smoke; no render'
+      confirm_hf_smoke:
+        description: 'Run one authenticated free HF image + I2V smoke using the configured token pool; no render'
         type: boolean
         required: false
         default: false
@@ -47,14 +47,18 @@ jobs:
       MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
       EQ_PAIR_NUM: '01'
-      EQ_IMAGE_ORDER: 'pollinations_only'
-      EQ_ANON_HF_FALLBACK: '1'
-      EQ_MAX_I2V_ATTEMPTS: '0'
+      EQ_IMAGE_ORDER: 'hf'
+      EQ_ANON_HF_FALLBACK: '0'
+      EQ_MAX_I2V_ATTEMPTS: '2'
       EQ_AI_MOTION_RETRY_ROUNDS: '1'
       EQ_ZEROGPU_BUDGET_SEC: '21600'
-      EQ_LONG_TARGET_SEC: '440'
-      EQ_LONG_MIN_SEC: '330'
-      EQ_LONG_MAX_SEC: '480'
+      EQ_PAIR1_PILOT: '1'
+      EQ_PAIR1_REFERENCE_LENGTH: '1'
+      EQ_LONG_TARGET_SEC: '1200'
+      EQ_LONG_MIN_SEC: '1080'
+      EQ_LONG_MAX_SEC: '1320'
+      EQ_LONG_WORDS_PER_SEC: '2.15'
+      EQ_LONG_I2V_SEGMENT_SEC: '5.0'
       EQ_LONG_SPLIT_SEC: '16.5'
       EQ_LONG_MULTI_ANGLE: '0'
       EQ_FLUX_MAX_TRY: '2'
@@ -241,35 +245,38 @@ jobs:
           print(f'Authenticated I2V smoke passed: {path.stat().st_size} bytes, streams={sorted(streams)}')
           PY
 
-      - name: One no-key Pollinations image plus truly anonymous LTX motion smoke
-        id: anon-ltx-smoke
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[anon-ltx-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_anon_ltx_smoke == 'true') }}
-        env:
-          HF_TOKEN: ''
-          HF_TOKENS_BULK: ''
-          MASTER_ENV_BUNDLE: ''
-          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      - name: One authenticated free HF image + I2V smoke for pair 1
+        id: hf-smoke
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[hf-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_hf_smoke == 'true') }}
         run: |
           python - <<'PY'
           import json, subprocess
           from pathlib import Path
           import numpy as np
           import visual_engine as v
+          from content_safety import set_allow_humans
 
+          set_allow_humans(False)
+          tokens = v._get_hf_tokens()
+          if not tokens:
+              raise SystemExit('No Hugging Face token pool loaded; stop before any media generation.')
+          print(f'Pair-1 HF pool loaded: {len(tokens)} token(s); secret values are never printed.')
           out = Path('output/phase3_preflight_clip.mp4')
           keyframe = Path('output/phase3_preflight_keyframe.jpg')
           out.parent.mkdir(parents=True, exist_ok=True)
-          prompt = ('An unmarked ancient bronze key on a dark basalt archive table, warm sidelight, '
-                    'photorealistic cinematic still, no people, no writing, no letters, no symbols.')
-          if not v.generate_flux_image(prompt, keyframe, is_vertical=True, call_idx=7101):
-              raise SystemExit('No-key Pollinations keyframe failed; no HF model/token fallback was attempted.')
-          print(f'FREE_KEYFRAME_OK {keyframe.stat().st_size} bytes')
+          prompt = ('Photorealistic ancient copper disk on neutral carved stone, deep midnight-blue and emerald-teal '
+                    'shadows, small localized copper highlights, dramatic volumetric rays; object-only, no people, '
+                    'faces, hands, text, logos, sepia, or yellow wash.')
+          if not v.generate_flux_image(prompt, keyframe, is_vertical=False, call_idx=8101):
+              raise SystemExit('Authenticated HF keyframe smoke failed; no full render will start.')
           ok = v.animate_image_to_hd_video(
               img_path=keyframe,
-              motion_prompt='A gentle cinematic push-in around the unmarked bronze key; subtle warm light shift, stable composition, no people and no text.',
-              out_mp4=out, is_vertical=True, duration_sec=4.5, call_idx=7101, prefer_wan=False)
+              motion_prompt=('The copper disk rotates a quarter turn as emerald channels illuminate one by one; '
+                             'slow lateral camera orbit, natural-speed object motion, midnight-blue and emerald-teal grade, '
+                             'no people, faces, hands, or text.'),
+              out_mp4=out, is_vertical=False, duration_sec=5.0, call_idx=8101, prefer_wan=False)
           if not ok or not out.exists() or out.stat().st_size < 50000:
-              raise SystemExit('Tokenless public LTX I2V failed; no full render will start.')
+              raise SystemExit('Authenticated HF I2V smoke failed; no full render will start.')
           raw = subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_entries',
               'format=duration:stream=codec_type,width,height', '-of', 'json', str(out)
@@ -277,8 +284,8 @@ jobs:
           meta = json.loads(raw)
           duration = float(meta.get('format', {}).get('duration') or 0)
           streams = meta.get('streams', [])
-          if not any(s.get('codec_type') == 'video' for s in streams) or not 3.0 <= duration <= 7.0:
-              raise SystemExit(f'Invalid smoke MP4 duration/streams: {duration:.2f}s; {streams}')
+          if not any(s.get('codec_type') == 'video' for s in streams) or not 4.0 <= duration <= 8.0:
+              raise SystemExit(f'Invalid authenticated HF smoke MP4: {duration:.2f}s; {streams}')
           frames = subprocess.check_output([
               'ffmpeg', '-v', 'error', '-i', str(out), '-vf', 'fps=1,scale=64:64,format=gray',
               '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'
@@ -291,19 +298,13 @@ jobs:
           motion = float(np.abs(np.diff(sampled, axis=0)).mean())
           if motion < 1.5:
               raise SystemExit(f'Smoke appears static; mean frame difference={motion:.2f}')
-          print(f'FREE TOKENLESS I2V SMOKE PASSED: {out.stat().st_size} bytes, {duration:.2f}s, '
-                f'{count} sampled frames, motion_diff={motion:.2f}; token=False, no Kaggle, no publishing.')
+          print(f'AUTHENTICATED HF PAIR-1 SMOKE PASSED: {out.stat().st_size} bytes, {duration:.2f}s, '
+                f'{count} frames, motion_diff={motion:.2f}; no anonymous fallback, no publishing.')
           PY
-
-      - name: Respect 45-second no-key Pollinations image cooldown before full render
-        if: ${{ steps.anon-ltx-smoke.outcome == 'success' && github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true' }}
-        run: |
-          echo 'Waiting 46 seconds after the preflight image to respect the free no-key API limit.'
-          sleep 46
 
       - name: Render pair 1 only (publishing disabled)
         id: pair1-render
-        if: ${{ (steps.anon-ltx-smoke.outcome == 'success' || steps.kaggle-smoke.outcome == 'success') && github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true' }}
+        if: ${{ steps.hf-smoke.outcome == 'success' && ((github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]'))) }}
         run: python -u run_facebook_empire.py --channel 01 --no-publish --keep-local
 
       - name: Validate all four renders and audio streams
@@ -335,8 +336,8 @@ jobs:
               kinds = {s.get('codec_type') for s in meta.get('streams', [])}
               if not {'video', 'audio'}.issubset(kinds):
                   failures.append(f'{name}: missing audio/video stream ({sorted(kinds)})')
-              if kind == 'long' and not 300 <= duration <= 480:
-                  failures.append(f'{name}: long duration {duration:.1f}s outside 300–480s')
+              if kind == 'long' and not 1080 <= duration <= 1320:
+                  failures.append(f'{name}: long duration {duration:.1f}s outside pair-1 reference range 1080–1320s')
               if kind == 'short' and not 15 <= duration <= 180:
                   failures.append(f'{name}: short duration {duration:.1f}s outside expected range')
               print(f'{name}: {duration:.1f}s, {path.stat().st_size} bytes, streams={sorted(kinds)}')
