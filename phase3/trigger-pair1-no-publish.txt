@@ -1,1 +1,1 @@
-Pair 1 diagnostic only: verify Kaggle read/auth after adding explicit six dependency. Do not invoke any GPU/I2V or HF quota, no smoke and no render on this commit.
+Pair 1 staged check: Kaggle read/auth passed without GPU. Run only one 4-second Kaggle I2V smoke now (no HF ZeroGPU); skip full pair render. Do not publish or start pair 2.
