@@ -1,11 +1,10 @@
 {
   "hook_preference": [
-    "خطر/خسارة",
     "رقم/تعداد"
   ],
   "title_len_target": 97,
   "scenes_target": 8,
   "pace": "سريع — معلومة جديدة كل 4 ثواني",
   "owner_notes_ar": "",
-  "auto_tuned_at": "2026-12-18T11:05:52Z"
+  "auto_tuned_at": "2026-12-19T10:36:13Z"
 }
