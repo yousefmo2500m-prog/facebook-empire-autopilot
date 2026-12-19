@@ -1,1 +1,1 @@
-Run one end-to-end free smoke only: one no-key Pollinations Classic keyframe, then one public LTX I2V request with all HF credential env cleared and token=False. No Kaggle, no full render, no publish. [anon-ltx-smoke]
+Run one no-key Pollinations Classic keyframe and one genuinely tokenless LTX I2V smoke. If it passes, wait 46 seconds, then render pair 1 only without publishing. No Kaggle GPU and no HF account token/ZeroGPU quota. [anon-ltx-smoke] [render-pair1]

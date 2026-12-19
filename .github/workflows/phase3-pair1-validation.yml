@@ -295,6 +295,12 @@ jobs:
                 f'{count} sampled frames, motion_diff={motion:.2f}; token=False, no Kaggle, no publishing.')
           PY
 
+      - name: Respect 45-second no-key Pollinations image cooldown before full render
+        if: ${{ steps.anon-ltx-smoke.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true')) }}
+        run: |
+          echo 'Waiting 46 seconds after the preflight image to respect the free no-key API limit.'
+          sleep 46
+
       - name: Render pair 1 only (publishing disabled)
         id: pair1-render
         if: ${{ (steps.anon-ltx-smoke.outcome == 'success' || steps.kaggle-smoke.outcome == 'success') && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true')) }}
