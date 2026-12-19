@@ -91,48 +91,52 @@ jobs:
           import _env_loader  # load configured env names, never print secret values
           candidates = ('POLLINATIONS_API_KEY', 'POLLINATIONS_KEY', 'POLLI_API_KEY', 'POLLI_KEY', 'GEN_POLLINATIONS_API_KEY')
           key = next((os.environ.get(name, '').strip() for name in candidates if os.environ.get(name, '').strip()), '')
-          if not key:
-              print('POLLINATIONS_KEY_PRESENT=false; no provider account balance request made')
-          else:
-              print('POLLINATIONS_KEY_PRESENT=true; secret value hidden; requesting read-only balance')
+          lines = []
+          lines.append(f'Configured Pollinations key: {"yes" if key else "no"} (value never displayed)')
+          if key:
               try:
                   r = requests.get('https://gen.pollinations.ai/account/balance', headers={'Authorization': f'Bearer {key}'}, timeout=20)
-                  print(f'POLLINATIONS_BALANCE_HTTP={r.status_code}')
+                  balance_ok = r.ok
+                  positive = None
                   if r.ok:
                       d = r.json()
-                      safe = {}
+                      nums = []
                       def collect(obj):
                           if isinstance(obj, dict):
                               for k, v in obj.items():
-                                  lk = str(k).lower()
-                                  if any(x in lk for x in ('balance', 'pollen', 'budget')) and isinstance(v, (int, float, str)):
-                                      safe[str(k)] = v
+                                  if any(x in str(k).lower() for x in ('balance', 'pollen', 'budget')):
+                                      try: nums.append(float(v))
+                                      except (TypeError, ValueError): pass
                                   elif isinstance(v, (dict, list)):
                                       collect(v)
                           elif isinstance(obj, list):
                               for v in obj: collect(v)
                       collect(d)
-                      print('POLLINATIONS_SAFE_BALANCE_FIELDS=' + repr(safe) if safe else 'POLLINATIONS_BALANCE_FIELDS=' + ','.join(sorted(d) if isinstance(d, dict) else []))
-                  else:
-                      print('Pollinations balance read unavailable; no media was generated')
+                      positive = any(x > 0 for x in nums) if nums else None
+                  lines.append(f'Read-only account balance endpoint: HTTP {r.status_code}; readable={balance_ok}; positive_balance={positive}')
               except Exception as e:
-                  print(f'Pollinations read-only check failed: {type(e).__name__}; no media was generated')
+                  lines.append(f'Read-only account balance request failed: {type(e).__name__}; no generation attempted')
+          else:
+              lines.append('Balance not queried because no key is configured; no generation attempted')
           try:
               r = requests.get('https://gen.pollinations.ai/video/models', timeout=20)
-              print(f'POLLINATIONS_VIDEO_CATALOG_HTTP={r.status_code}')
-              if r.ok:
-                  rows = r.json()
-                  rows = rows if isinstance(rows, list) else rows.get('data', [])
-                  priced = []
-                  for row in rows:
-                      p = row.get('pricing') or {}
-                      rate = p.get('completionVideoSeconds')
-                      if rate is not None:
-                          try: priced.append((float(rate), row.get('name', 'unknown')))
-                          except (TypeError, ValueError): pass
-                  for rate, model in sorted(priced)[:3]: print(f'VIDEO_CATALOG_RATE model={model} completionVideoSeconds={rate} pollen')
+              rows = r.json() if r.ok else []
+              rows = rows if isinstance(rows, list) else rows.get('data', [])
+              priced = []
+              for row in rows:
+                  rate = (row.get('pricing') or {}).get('completionVideoSeconds')
+                  if rate is not None:
+                      try: priced.append((float(rate), row.get('name', 'unknown')))
+                      except (TypeError, ValueError): pass
+              lines.append(f'Public video catalog: HTTP {r.status_code}; listed={len(rows)}')
+              for rate, model in sorted(priced)[:3]: lines.append(f'Lowest listed rates: {model} at {rate} Pollen/generated second')
           except Exception as e:
-              print(f'Pollinations catalog read failed: {type(e).__name__}; no media was generated')
+              lines.append(f'Public video catalog read failed: {type(e).__name__}')
+          for line in lines: print(line)
+          summary = '## Pollinations read-only preflight\n' + '\n'.join(f'- {line}' for line in lines) + '\n\nNo image/video generation was requested.\n'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f: f.write(summary)
+          safe_notice = ' | '.join(lines).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f'::notice title=Pollinations preflight::{safe_notice}')
           PY
 
       - name: Verify Kaggle fallback authentication without GPU use

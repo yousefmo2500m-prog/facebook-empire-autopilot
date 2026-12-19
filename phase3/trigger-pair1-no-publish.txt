@@ -1,1 +1,1 @@
-Read-only preflight only: check whether an existing Pollinations API key is configured, inspect its available balance and the public video catalog, do not generate media, do not use HF tokens/ZeroGPU, do not submit Kaggle, do not render or publish. [polli-preflight]
+Read-only preflight refresh: check only Pollinations key presence, whether the balance endpoint is readable/positive, and public video pricing; no image/video request, no HF tokens/ZeroGPU, no Kaggle, no render or publish. [polli-preflight]
