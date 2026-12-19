@@ -1,1 +1,1 @@
-Run exactly one anonymous public Lightricks/ltx-video-distilled image-to-video smoke using token=None, then render pair 1 only if the smoke passes. Do not submit a new Kaggle kernel, do not use any user HF token or ZeroGPU account quota, and never publish. [anon-ltx-smoke] [render-pair1]
+Read-only preflight only: check whether an existing Pollinations API key is configured, inspect its available balance and the public video catalog, do not generate media, do not use HF tokens/ZeroGPU, do not submit Kaggle, do not render or publish. [polli-preflight]

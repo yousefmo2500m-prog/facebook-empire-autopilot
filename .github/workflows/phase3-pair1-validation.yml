@@ -22,6 +22,11 @@ on:
         type: boolean
         required: false
         default: false
+      confirm_pollinations_preflight:
+        description: 'Read-only check for an existing Pollinations key and balance; never generates media'
+        type: boolean
+        required: false
+        default: false
       confirm_render_pair1:
         description: 'After a successful smoke, render all pair-1 outputs (no publishing)'
         type: boolean
@@ -33,7 +38,7 @@ permissions:
 
 jobs:
   render-pair-1:
-    if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-phase3-pair1-nopublish]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_no_publish == 'true') }}
+    if: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[run-phase3-pair1-nopublish]') || contains(github.event.head_commit.message, '[polli-preflight]'))) || (github.event_name == 'workflow_dispatch' && (github.event.inputs.confirm_no_publish == 'true' || github.event.inputs.confirm_pollinations_preflight == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
@@ -77,6 +82,58 @@ jobs:
 
       - name: Verify code without probing HF tokens
         run: python -m py_compile run_facebook_empire.py visual_engine.py content_safety.py
+
+      - name: Read-only Pollinations key and video-pricing preflight
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[polli-preflight]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_pollinations_preflight == 'true') }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          import _env_loader  # load configured env names, never print secret values
+          candidates = ('POLLINATIONS_API_KEY', 'POLLINATIONS_KEY', 'POLLI_API_KEY', 'POLLI_KEY', 'GEN_POLLINATIONS_API_KEY')
+          key = next((os.environ.get(name, '').strip() for name in candidates if os.environ.get(name, '').strip()), '')
+          if not key:
+              print('POLLINATIONS_KEY_PRESENT=false; no provider account balance request made')
+          else:
+              print('POLLINATIONS_KEY_PRESENT=true; secret value hidden; requesting read-only balance')
+              try:
+                  r = requests.get('https://gen.pollinations.ai/account/balance', headers={'Authorization': f'Bearer {key}'}, timeout=20)
+                  print(f'POLLINATIONS_BALANCE_HTTP={r.status_code}')
+                  if r.ok:
+                      d = r.json()
+                      safe = {}
+                      def collect(obj):
+                          if isinstance(obj, dict):
+                              for k, v in obj.items():
+                                  lk = str(k).lower()
+                                  if any(x in lk for x in ('balance', 'pollen', 'budget')) and isinstance(v, (int, float, str)):
+                                      safe[str(k)] = v
+                                  elif isinstance(v, (dict, list)):
+                                      collect(v)
+                          elif isinstance(obj, list):
+                              for v in obj: collect(v)
+                      collect(d)
+                      print('POLLINATIONS_SAFE_BALANCE_FIELDS=' + repr(safe) if safe else 'POLLINATIONS_BALANCE_FIELDS=' + ','.join(sorted(d) if isinstance(d, dict) else []))
+                  else:
+                      print('Pollinations balance read unavailable; no media was generated')
+              except Exception as e:
+                  print(f'Pollinations read-only check failed: {type(e).__name__}; no media was generated')
+          try:
+              r = requests.get('https://gen.pollinations.ai/video/models', timeout=20)
+              print(f'POLLINATIONS_VIDEO_CATALOG_HTTP={r.status_code}')
+              if r.ok:
+                  rows = r.json()
+                  rows = rows if isinstance(rows, list) else rows.get('data', [])
+                  priced = []
+                  for row in rows:
+                      p = row.get('pricing') or {}
+                      rate = p.get('completionVideoSeconds')
+                      if rate is not None:
+                          try: priced.append((float(rate), row.get('name', 'unknown')))
+                          except (TypeError, ValueError): pass
+                  for rate, model in sorted(priced)[:3]: print(f'VIDEO_CATALOG_RATE model={model} completionVideoSeconds={rate} pollen')
+          except Exception as e:
+              print(f'Pollinations catalog read failed: {type(e).__name__}; no media was generated')
+          PY
 
       - name: Verify Kaggle fallback authentication without GPU use
         if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
