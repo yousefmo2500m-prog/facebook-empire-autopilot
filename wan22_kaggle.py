@@ -257,6 +257,10 @@ def _api(username: str, key: str):
     else:
         (d / "kaggle.json").write_text(
             json.dumps({"username": username, "key": key}), encoding="utf-8")
+    try:
+        os.chmod(d / "kaggle.json", 0o600)
+    except OSError:
+        pass
 
     env_names = ("KAGGLE_CONFIG_DIR", "KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY")
     saved_env = {name: os.environ.get(name) for name in env_names}
@@ -352,6 +356,16 @@ def prefer_verified(slots: List[Dict[str, str]]) -> List[Dict[str, str]]:
             int(s.get("slot") or 0),
         ),
     )
+
+
+def select_slot(slots: List[Dict[str, str]], slot_idx: int = 0) -> Dict[str, str]:
+    """اختيار من الحسابات المتحقق منها فقط إذا كانت موجودة؛ لا تدع slot_idx يتجاوزها."""
+    ver = set(verified_users())
+    verified = [s for s in slots if str(s.get("username") or "").strip().lower() in ver]
+    pool = verified or slots
+    if not pool:
+        raise ValueError("No Kaggle slots available")
+    return pool[int(slot_idx) % len(pool)]
 
 
 def slots_with_usernames() -> List[Dict[str, str]]:
@@ -520,7 +534,7 @@ def generate_wan22_clip(
     if not slots:
         return {"success": False, "engine": "wan22_kaggle",
                 "reason": "مفيش حسابات Kaggle في البيئة (KAGGLE_KEY_n / KAGGLE_API_TOKEN)."}
-    slot = slots[slot_idx % len(slots)]
+    slot = select_slot(slots, slot_idx)
 
     # أبعاد 720p (الموديل بيعتمد مساحة ثابتة 1280*704 / 704*1280)
     w, h = (704, 1280) if is_vertical else (1280, 704)
@@ -591,8 +605,16 @@ def generate_wan22_clip(
             if any(x in low for x in ("complete", "success", "ok", "finished", "done")):
                 break
             if any(x in low for x in ("error", "failed", "cancel", "fatal")):
+                log_tail = ""
+                try:
+                    raw_logs = api.kernels_logs(kernel_str)
+                    log_tail = str(raw_logs or "")[-4000:]
+                    if log_tail:
+                        print("[KAGGLE WORKER LOG TAIL]\n" + log_tail)
+                except Exception as log_error:
+                    log_tail = f"log-fetch-error={type(log_error).__name__}: {str(log_error)[:180]}"
                 return {"success": False, "engine": "wan22_kaggle",
-                        "reason": f"النوتبوك فشل على Kaggle: {last_status}", "kernel": kernel_str}
+                        "reason": f"النوتبوك فشل على Kaggle: {last_status}; {log_tail}", "kernel": kernel_str}
 
         outdir = work / "out"
         outdir.mkdir(parents=True, exist_ok=True)

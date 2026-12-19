@@ -1,1 +1,1 @@
-Pair 1 staged check: Kaggle read/auth passed without GPU. Run only one 4-second Kaggle I2V smoke now (no HF ZeroGPU); skip full pair render. Do not publish or start pair 2.
+No-GPU Kaggle diagnostic only: verify the configured verified account, fetch the previous failed notebook worker logs, and do not run smoke, ZeroGPU, or pair rendering.
