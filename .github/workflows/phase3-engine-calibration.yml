@@ -66,7 +66,7 @@ jobs:
               'no scheduled production': '  schedule:' not in text,
               'fixed Pair-1 matrix': "pair_num: ['01']" in text,
               'explicit no-publish/render gates': "github.event.inputs.no_publish == 'true'" in text and "github.event.inputs.enable_pair1_render == 'true'" in text,
-              'public release disabled': 'if: ${{ false }}' in text,
+              'public release disabled': ('if: $' + '{{ false }}') in text,
               'six-second I2V chain enabled': "EQ_LONG_I2V_SEGMENT_SEC: '6.0'" in text,
           }
           for label, passed in checks.items():
