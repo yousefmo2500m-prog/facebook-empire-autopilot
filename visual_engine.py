@@ -187,6 +187,8 @@ def _is_quota_refusal(err_s: str) -> bool:
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
 _POLLINATIONS_LOCK = threading.Lock()
+_POLLINATIONS_LAST_CALL = [0.0]
+_POLLINATIONS_MIN_INTERVAL_SEC = 45.0  # documented no-key Classic API limit
 _HF_ZEROGPU_SEM = threading.Semaphore(2)
 
 # الكلمات الكرتونية/الخيالية/القديمة المحظورة التي تسبب مظهر الرسم أو الاصفرار في FLUX
@@ -377,47 +379,50 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Cloudflare FLUX notice: {e}")
 
-    # 2. Pollinations FLUX — المصدر الأساسي المجاني (بدون أي حصة ZeroGPU).
-    #    تشخيص 14-12-2026: الحصة المجانية لا تكفي حجم الإنتاج إطلاقاً
-    #    (200 حساب × ~120ث/ساعة ≈ 200 كادر/ساعة، بينما الـ 7 أزواج تحتاج ~434 كادر).
-    #    فبقى Pollinations هو الأساس، وHF ZeroGPU رديف، واللوحة المحلية آخر الاحتياط.
+    # Free no-key Classic image API: documented 1 image / 45s per IP, max area 768x768.
+    # Never hammer retries; serialize and pace every request so the free route is used honestly.
     try:
         if os.environ.get("EQ_IMAGE_ORDER", "pollinations").strip().lower() in ("hf", "anon_hf"):
             raise RuntimeError("hf_preferred_by_env")
         import io
         import urllib.parse
         short_clean_p = (
-            f"8k IMAX photorealistic cinematic 35mm film frame, dramatic lighting, "
-            f"realistic physics: {enriched_prompt[:300]}. "
+            f"photorealistic cinematic 35mm film frame, dramatic natural lighting, "
+            f"realistic physical materials: {enriched_prompt[:300]}. "
             f"No text, no watermark, no logo, no people, no person, no human, no face, no body."
         )
         q_enc = urllib.parse.quote(short_clean_p)
-        neg_enc = urllib.parse.quote(QUALITY_NEGATIVE)
-        for p_try in range(6):
-            seed_val = 2026 + call_idx * 17 + p_try * 101
-            mdl = "flux" if p_try < 4 else "turbo"
-            p_url = (
-                f"https://image.pollinations.ai/prompt/{q_enc}?width={target_w}&height={target_h}"
-                f"&model={mdl}&nologo=true&seed={seed_val}&negative_prompt={neg_enc}"
-            )
-            with _POLLINATIONS_LOCK:
-                try:
-                    rp = requests.get(p_url, timeout=45)
-                    if rp.status_code == 200 and len(rp.content) > 15000:
-                        with Image.open(io.BytesIO(rp.content)) as im:
-                            rgb_im = im.convert("RGB")
-                            # Crop outer 6% margin to eliminate any corner provider badge before Lanczos fit
-                            cw, ch = rgb_im.size
-                            cropped = rgb_im.crop((int(cw * 0.03), int(ch * 0.03), int(cw * 0.94), int(ch * 0.94)))
-                            ImageOps.fit(cropped, (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
-                        print(f"[✓] Pollinations FLUX Keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
-                        time.sleep(0.3)
-                        return True
-                except Exception:
-                    pass
-                time.sleep(0.6)
+        seed_val = 2026 + call_idx * 17
+        # The no-key Classic route uses its free default model (Sana); asking for Flux/Turbo
+        # or >768x768 contributed to the prior burst of failed requests.
+        p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width=768&height=768&seed={seed_val}&nologo=true"
+        with _POLLINATIONS_LOCK:
+            wait = max(0.0, _POLLINATIONS_MIN_INTERVAL_SEC - (time.monotonic() - _POLLINATIONS_LAST_CALL[0]))
+            if wait:
+                print(f"[Pollinations free limit] waiting {wait:.0f}s before next image request")
+                time.sleep(wait)
+            _POLLINATIONS_LAST_CALL[0] = time.monotonic()
+            try:
+                rp = requests.get(p_url, timeout=75)
+                if rp.status_code == 200 and len(rp.content) > 15000:
+                    with Image.open(io.BytesIO(rp.content)) as im:
+                        rgb_im = im.convert("RGB")
+                        cw, ch = rgb_im.size
+                        cropped = rgb_im.crop((int(cw * 0.03), int(ch * 0.03), int(cw * 0.94), int(ch * 0.94)))
+                        ImageOps.fit(cropped, (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
+                    print(f"[✓] Pollinations Classic keyframe ({target_w}x{target_h}) generated ({out_img.stat().st_size // 1024} KB)")
+                    return True
+                print(f"[Pollinations Classic] no image returned (HTTP {rp.status_code}, {len(rp.content)} bytes); not retrying this request")
+                if rp.status_code in (401, 402, 403, 429):
+                    try:
+                        import quota_guard as _qg_p
+                        _qg_p.mark_exhausted(f"Pollinations free image endpoint HTTP {rp.status_code}; stop this run before repeated retries")
+                    except Exception:
+                        pass
+            except Exception as e:
+                print(f"[Pollinations Classic] request failed ({type(e).__name__}); not retrying this request")
     except Exception as e:
-        print(f"[!] Pollinations FLUX notice: {e}")
+        print(f"[!] Pollinations image notice: {type(e).__name__}")
 
     # In quota-protection mode, never fall through to a ZeroGPU image request.
     # Pollinations failure is explicit so the caller can stop safely.
@@ -990,7 +995,16 @@ def animate_image_to_hd_video(
                 animated_ok = True
                 print(f"[✓] Anonymous HF LTX I2V animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
         except Exception as e:
-            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {str(e)[:140]}")
+            err_s = str(e)
+            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {err_s[:140]}")
+            if "401" in err_s or "repository not found" in err_s.lower() or "unauthorized" in err_s.lower():
+                # Fail closed: don't burn time on hundreds of fresh keyframes when the
+                # public video endpoint has denied this runner.
+                try:
+                    import quota_guard as _qg_ltx
+                    _qg_ltx.mark_exhausted("Public LTX anonymous endpoint returned 401/Repository Not Found")
+                except Exception:
+                    pass
 
     prep_img.unlink(missing_ok=True)
     target_dur = max(2.5, float(duration_sec))

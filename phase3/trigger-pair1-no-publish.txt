@@ -1,1 +1,1 @@
-Run exactly one public LTX smoke with explicit token=False to verify no Hugging Face account token is sent. Do not submit Kaggle, do not render, do not publish, do not request Pollinations media. [anon-ltx-smoke]
+Run one end-to-end free smoke only: one no-key Pollinations Classic keyframe, then one public LTX I2V request with all HF credential env cleared and token=False. No Kaggle, no full render, no publish. [anon-ltx-smoke]

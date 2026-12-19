@@ -18,7 +18,7 @@ on:
         required: false
         default: false
       confirm_anon_ltx_smoke:
-        description: 'Run exactly one anonymous public LTX I2V smoke (no HF token, no Kaggle submission)'
+        description: 'Run one no-key Pollinations image plus token=False public LTX I2V smoke; no render'
         type: boolean
         required: false
         default: false
@@ -241,74 +241,44 @@ jobs:
           print(f'Authenticated I2V smoke passed: {path.stat().st_size} bytes, streams={sorted(streams)}')
           PY
 
-      - name: One anonymous public LTX motion smoke (no HF token, no Kaggle submit)
+      - name: One no-key Pollinations image plus truly anonymous LTX motion smoke
         id: anon-ltx-smoke
         if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[anon-ltx-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_anon_ltx_smoke == 'true') }}
+        env:
+          HF_TOKEN: ''
+          HF_TOKENS_BULK: ''
+          MASTER_ENV_BUNDLE: ''
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
         run: |
           python - <<'PY'
-          import json, shutil, subprocess, tempfile
+          import json, subprocess
           from pathlib import Path
           import numpy as np
-          from PIL import Image, ImageDraw
-          from gradio_client import Client, handle_file
+          import visual_engine as v
 
           out = Path('output/phase3_preflight_clip.mp4')
-          out.parent.mkdir(parents=True, exist_ok=True)
           keyframe = Path('output/phase3_preflight_keyframe.jpg')
-          image = Image.new('RGB', (576, 1024), (26, 23, 20))
-          draw = ImageDraw.Draw(image)
-          draw.rectangle((0, 700, 576, 1024), fill=(54, 39, 25))
-          draw.rectangle((62, 360, 514, 790), fill=(92, 64, 37), outline=(181, 131, 67), width=8)
-          draw.rectangle((87, 390, 490, 755), fill=(172, 139, 91), outline=(215, 181, 122), width=5)
-          draw.ellipse((224, 520, 352, 648), fill=(93, 24, 20), outline=(204, 151, 77), width=8)
-          draw.ellipse((258, 554, 318, 614), outline=(221, 174, 96), width=4)
-          image.save(keyframe, quality=94)
-
-          client = Client('Lightricks/ltx-video-distilled', token=False, verbose=False)
-          print('Submitting exactly one 4.5-second I2V request to the public Space with token=None.')
-          job = client.submit(
-              prompt='A sealed ancient archive document on a wooden table; gentle cinematic push-in, subtle warm light and drifting dust, preserve stable composition, no people, no text.',
-              negative_prompt='people, faces, hands, text, letters, watermark, flicker, jitter, distortion, sudden cuts',
-              input_image_filepath=handle_file(str(keyframe.resolve())),
-              input_video_filepath=None, height_ui=1024, width_ui=576,
-              mode='image-to-video', duration_ui=4.5, ui_frames_to_use=9,
-              seed_ui=20261214, randomize_seed=False, ui_guidance_scale=1.0,
-              improve_texture_flag=True, api_name='/image_to_video')
-          result = job.result(timeout=240)
-
-          def find_video(value):
-              if isinstance(value, str):
-                  return value
-              if isinstance(value, dict):
-                  for key in ('video', 'path'):
-                      if isinstance(value.get(key), str):
-                          return value[key]
-                  for item in value.values():
-                      found = find_video(item)
-                      if found:
-                          return found
-              if isinstance(value, (list, tuple)):
-                  for item in value:
-                      found = find_video(item)
-                      if found:
-                          return found
-              return None
-
-          source = find_video(result)
-          if not source or not Path(source).is_file():
-              raise SystemExit(f'Public LTX returned no downloadable video: {str(result)[:300]}')
-          shutil.copy2(source, out)
-          if out.stat().st_size < 50000:
-              raise SystemExit(f'Public LTX MP4 too small: {out.stat().st_size} bytes')
+          out.parent.mkdir(parents=True, exist_ok=True)
+          prompt = ('An unmarked ancient bronze key on a dark basalt archive table, warm sidelight, '
+                    'photorealistic cinematic still, no people, no writing, no letters, no symbols.')
+          if not v.generate_flux_image(prompt, keyframe, is_vertical=True, call_idx=7101):
+              raise SystemExit('No-key Pollinations keyframe failed; no HF model/token fallback was attempted.')
+          print(f'FREE_KEYFRAME_OK {keyframe.stat().st_size} bytes')
+          ok = v.animate_image_to_hd_video(
+              img_path=keyframe,
+              motion_prompt='A gentle cinematic push-in around the unmarked bronze key; subtle warm light shift, stable composition, no people and no text.',
+              out_mp4=out, is_vertical=True, duration_sec=4.5, call_idx=7101, prefer_wan=False)
+          if not ok or not out.exists() or out.stat().st_size < 50000:
+              raise SystemExit('Tokenless public LTX I2V failed; no full render will start.')
           raw = subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_entries',
               'format=duration:stream=codec_type,width,height', '-of', 'json', str(out)
           ], text=True)
           meta = json.loads(raw)
-          streams = meta.get('streams', [])
           duration = float(meta.get('format', {}).get('duration') or 0)
+          streams = meta.get('streams', [])
           if not any(s.get('codec_type') == 'video' for s in streams) or not 3.0 <= duration <= 7.0:
-              raise SystemExit(f'Public LTX smoke has invalid video/duration: {duration:.2f}s; streams={streams}')
+              raise SystemExit(f'Invalid smoke MP4 duration/streams: {duration:.2f}s; {streams}')
           frames = subprocess.check_output([
               'ffmpeg', '-v', 'error', '-i', str(out), '-vf', 'fps=1,scale=64:64,format=gray',
               '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'
@@ -316,13 +286,13 @@ jobs:
           pixels = np.frombuffer(frames, dtype=np.uint8)
           count = len(pixels) // (64 * 64)
           if count < 3:
-              raise SystemExit(f'Could not sample enough frames to verify motion: {count}')
+              raise SystemExit(f'Not enough frames to verify motion: {count}')
           sampled = pixels[:count * 64 * 64].reshape(count, 64 * 64).astype(np.int16)
           motion = float(np.abs(np.diff(sampled, axis=0)).mean())
           if motion < 1.5:
-              raise SystemExit(f'Public LTX result appears static; mean frame difference={motion:.2f}')
-          print(f'ANONYMOUS LTX SMOKE PASSED: {out.stat().st_size} bytes; {duration:.2f}s; '
-                f'{count} sampled frames; motion_diff={motion:.2f}; no user HF token and no Kaggle GPU.')
+              raise SystemExit(f'Smoke appears static; mean frame difference={motion:.2f}')
+          print(f'FREE TOKENLESS I2V SMOKE PASSED: {out.stat().st_size} bytes, {duration:.2f}s, '
+                f'{count} sampled frames, motion_diff={motion:.2f}; token=False, no Kaggle, no publishing.')
           PY
 
       - name: Render pair 1 only (publishing disabled)
