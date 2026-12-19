@@ -269,6 +269,60 @@
       "video_sha": "802613411331fe09edef",
       "norm_title": "the secret file revealed: the mexican jungle's chilling mystery",
       "video_file": "fb_ch7_between_worlds_en_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch2_between_worlds",
+      "video_sha": "b791afae2087dd6deb73",
+      "norm_title": "الملف السري ظهر! كشف رقم يخلّي الباحثين يصرخوا",
+      "video_file": "fb_ch2_between_worlds_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "video_sha": "0ec9df2b00bb9b640e8d",
+      "norm_title": "ملف سري : إيه السر المخفي في ذاكِرة الأرض اللي هيفجر دماغك!",
+      "video_file": "fb_ch3_lost_epochs_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "video_sha": "9aaa61838690b0683630",
+      "norm_title": "secret files: the earth's hidden memory will blow your mind!",
+      "video_file": "fb_ch8_lost_epochs_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch3_lost_epochs",
+      "video_sha": "ed7a7124855a2d8aa672",
+      "norm_title": "ملف سري : إيه السر المخفي في ذاكِرة الأرض اللي هيفجر دماغك!",
+      "video_file": "fb_ch3_lost_epochs_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "video_sha": "cbc202620228fc96a9a9",
+      "norm_title": "السر الممنوع يفتح الباب المغلق مع كاسيت أحمر يلمع!",
+      "video_file": "fb_ch4_classified_files_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch9_classified_files_en",
+      "video_sha": "f6b9e6ab155417e1f664",
+      "norm_title": "the forbidden secret unlocks a door with a glowing red cassette!",
+      "video_file": "fb_ch9_classified_files_en_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch4_classified_files",
+      "video_sha": "552c95e14cab16647f25",
+      "norm_title": "السر الممنوع يفتح الباب المغلق مع كاسيت أحمر يلمع!",
+      "video_file": "fb_ch4_classified_files_documentary_16x9.mp4"
+    },
+    {
+      "channel_id": "fb_ch5_cosmic_code",
+      "video_sha": "719b9529baaedf4845e9",
+      "norm_title": "مفتاح يفتح باب سرّى في شَـفـرَة الـكَـون!",
+      "video_file": "fb_ch5_cosmic_code_reel.mp4"
+    },
+    {
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "video_sha": "662ee623e443230effb8",
+      "norm_title": "a mysterious key unlocks a hidden secret in cosmic code!",
+      "video_file": "fb_ch10_cosmic_code_en_reel.mp4"
     }
   ]
 }

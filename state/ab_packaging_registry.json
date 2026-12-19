@@ -458,6 +458,78 @@
       "winner_title": "الملف السري ظهر! كشف رقم يخلّي الباحثين يصرخوا",
       "thumb_3words": "سرّ! إفتح! دلوقتي!",
       "candidates_count": 3
+    },
+    {
+      "timestamp": 1797700837,
+      "channel_id": "fb_ch3_lost_epochs",
+      "channel_name": "ذَاكِـرَة الأَرض",
+      "channel_slug": "ch3_zakirat_alard",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 0,
+      "winner_title": "ملف سري : إيه السر المخفي في ذاكِرة الأرض اللي هيفجر دماغك!",
+      "thumb_3words": "سر مخفي ياناس!",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797701189,
+      "channel_id": "fb_ch8_lost_epochs_en",
+      "channel_name": "Lost Epochs",
+      "channel_slug": "ch10_lost_epochs_en",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 1,
+      "winner_title": "Secret Files: The Earth's Hidden Memory Will Blow Your Mind!",
+      "thumb_3words": "HIDDEN ANCIENT SECRETS",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797703494,
+      "channel_id": "fb_ch4_classified_files",
+      "channel_name": "مَـلَـفّـات سِـرِّيَّـة",
+      "channel_slug": "ch4_malafat_serriya",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 2,
+      "winner_title": "السر الممنوع يفتح الباب المغلق مع كاسيت أحمر يلمع!",
+      "thumb_3words": "اللحظة دي حرّاقة!",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797703821,
+      "channel_id": "fb_ch9_classified_files_en",
+      "channel_name": "Classified Files",
+      "channel_slug": "ch11_classified_files_en",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 0,
+      "winner_title": "The Forbidden Secret Unlocks A Door With A Glowing Red Cassette!",
+      "thumb_3words": "THIS MOMENT BURNS",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797706024,
+      "channel_id": "fb_ch5_cosmic_code",
+      "channel_name": "شَـفـرَة الـكَـون",
+      "channel_slug": "ch5_shifrat_alkawn",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 1,
+      "winner_title": "مفتاح يفتح باب سرّى في شَـفـرَة الـكَـون!",
+      "thumb_3words": "مفتاح! سري! غامض!",
+      "candidates_count": 3
+    },
+    {
+      "timestamp": 1797706500,
+      "channel_id": "fb_ch10_cosmic_code_en",
+      "channel_name": "Cosmic Code",
+      "channel_slug": "ch12_cosmic_code_en",
+      "youtube_video_id": "",
+      "active_variant": "A",
+      "rotation_step": 2,
+      "winner_title": "A Mysterious Key Unlocks A Hidden Secret In Cosmic Code!",
+      "thumb_3words": "KEY! SECRET! MYSTERY!",
+      "candidates_count": 3
     }
   ]
 }

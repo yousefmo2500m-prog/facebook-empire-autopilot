@@ -1,6 +1,6 @@
 {
-  "updated": 1797627655,
-  "run_id": "50348857473",
+  "updated": 1797708170,
+  "run_id": "50511460447",
   "pair": null,
   "masters": [
     {
@@ -133,6 +133,20 @@
       "run_id": "50348857473",
       "artifact": "masters-pair-None-50348857473",
       "ts": 1797619810
+    },
+    {
+      "path": "output/fb_ch3_lost_epochs_documentary_16x9.mp4",
+      "mb": 227.4,
+      "run_id": "50511460447",
+      "artifact": "masters-pair-None-50511460447",
+      "ts": 1797708170
+    },
+    {
+      "path": "output/fb_ch4_classified_files_documentary_16x9.mp4",
+      "mb": 221.8,
+      "run_id": "50511460447",
+      "artifact": "masters-pair-None-50511460447",
+      "ts": 1797708170
     }
   ]
 }
