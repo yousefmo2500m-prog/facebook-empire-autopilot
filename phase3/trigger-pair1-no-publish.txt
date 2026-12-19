@@ -1,1 +1,1 @@
-No-GPU Kaggle diagnostic only: verify the configured verified account, fetch the previous failed notebook worker logs, and do not run smoke, ZeroGPU, or pair rendering.
+Kaggle verified account read check passed. Run one Kaggle-only smoke using the verified account; do not invoke HF ZeroGPU, do not render pair 1 yet, and do not publish.
