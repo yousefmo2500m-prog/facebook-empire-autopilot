@@ -416,6 +416,12 @@ def generate_flux_image(
     except Exception as e:
         print(f"[!] Pollinations FLUX notice: {e}")
 
+    # In quota-protection mode, never fall through to a ZeroGPU image request.
+    # Pollinations failure is explicit so the caller can stop safely.
+    if os.environ.get("EQ_IMAGE_ORDER", "pollinations").strip().lower() == "pollinations_only":
+        print(f"[✗] Pollinations-only mode: no keyframe available for scene #{call_idx+1}; HF quota untouched.")
+        return False
+
     # 1. HuggingFace ZeroGPU Pool (100 tokens): المحرك الأساسي الفائق black-forest-labs/FLUX.1-dev (24 خطوة واقعية كاملة) ثم FLUX.1-schnell
     global _FLUX_HARD_STOP, _FLUX_FAIL_STREAK
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)

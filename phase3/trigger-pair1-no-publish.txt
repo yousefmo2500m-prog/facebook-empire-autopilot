@@ -1,1 +1,1 @@
-Pair 1 no-publish diagnostic: use supported Kaggle top-level API import and validate Kaggle read access before any GPU call. Only if that passes, run one motion smoke and then render pair 1. Never publish or start pair 2.
+Pair 1 diagnostic only: verify Kaggle read/auth after adding explicit six dependency. Do not invoke any GPU/I2V or HF quota, no smoke and no render on this commit.

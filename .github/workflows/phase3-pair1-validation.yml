@@ -12,6 +12,16 @@ on:
         type: boolean
         required: true
         default: false
+      confirm_kaggle_smoke:
+        description: 'Run one 4-second Kaggle-only I2V smoke (uses Kaggle compute, not HF ZeroGPU)'
+        type: boolean
+        required: false
+        default: false
+      confirm_render_pair1:
+        description: 'After a successful smoke, render all pair-1 outputs (no publishing)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -26,9 +36,9 @@ jobs:
       HF_TOKENS_BULK: ${{ secrets.HF_TOKENS_BULK }}
       MASTER_ENV_BUNDLE: ${{ secrets.MASTER_ENV_BUNDLE }}
       EQ_PAIR_NUM: '01'
-      EQ_IMAGE_ORDER: 'hf'
+      EQ_IMAGE_ORDER: 'pollinations_only'
       EQ_ANON_HF_FALLBACK: '0'
-      EQ_MAX_I2V_ATTEMPTS: '1'
+      EQ_MAX_I2V_ATTEMPTS: '0'
       EQ_AI_MOTION_RETRY_ROUNDS: '1'
       EQ_ZEROGPU_BUDGET_SEC: '21600'
       EQ_LONG_TARGET_SEC: '440'
@@ -58,7 +68,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-hosny-amiri libharfbuzz0b libfribidi0
-          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography
+          pip install -q --upgrade requests pillow numpy soundfile scipy ormsgpack gradio_client python-dotenv imageio-ffmpeg edge-tts fonttools arabic-reshaper python-bidi cryptography six
           pip install -q 'kaggle==2.2.5'
 
       - name: Verify code and token pool without exposing values
@@ -92,13 +102,15 @@ jobs:
           PY
 
       - name: One motion smoke test before full quota spend
+        id: kaggle-smoke
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
         run: |
           python - <<'PY'
           import subprocess
           from pathlib import Path
           from PIL import Image, ImageDraw
           from content_safety import set_allow_humans
-          from visual_engine import animate_image_to_hd_video
+          from wan22_kaggle import generate_wan22_clip
           set_allow_humans(False)
           prompt = 'A sealed ancient archive file on a basalt table; dust drifts in amber light; a natural-speed cinematic dolly-in. Objects only, no people, faces, hands, or text.'
           keyframe = Path('output/phase3_preflight_keyframe.jpg')
@@ -110,12 +122,13 @@ jobs:
           draw.line((0, 870, 576, 870), fill=(106, 76, 46), width=8)
           frame.save(keyframe, quality=92)
           path = Path('output/phase3_preflight_clip.mp4')
-          ok = animate_image_to_hd_video(
-              img_path=keyframe, motion_prompt=prompt, out_mp4=path,
-              is_vertical=True, duration_sec=4.0, call_idx=9701, prefer_wan=True
+          result = generate_wan22_clip(
+              prompt=prompt, out_mp4=path, image_path=keyframe,
+              is_vertical=True, duration_sec=4.0, call_idx=9701,
+              slot_idx=9701, budget_sec=1200.0
           )
-          if not ok or not path.exists() or path.stat().st_size < 20_000:
-              raise SystemExit('Preflight I2V failed on HF/Kaggle; full render will not start')
+          if not result.get('success') or not path.exists() or path.stat().st_size < 20_000:
+              raise SystemExit(f"Kaggle-only smoke failed: {result.get('reason', 'no valid MP4')}; full render will not start")
           meta = subprocess.check_output([
               'ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height',
               '-of', 'json', str(path)
@@ -128,9 +141,12 @@ jobs:
           PY
 
       - name: Render pair 1 only (publishing disabled)
+        id: pair1-render
+        if: ${{ steps.kaggle-smoke.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true')) }}
         run: python -u run_facebook_empire.py --channel 01 --no-publish --keep-local
 
       - name: Validate all four renders and audio streams
+        if: ${{ steps.pair1-render.outcome == 'success' }}
         run: |
           python - <<'PY'
           import json, subprocess
