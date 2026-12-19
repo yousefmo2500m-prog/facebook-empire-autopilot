@@ -1,0 +1,76 @@
+name: Phase 3 Engine Calibration (Quota-Free)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'visual_engine.py'
+      - 'inspiration_policy.py'
+      - 'pair1_long_motion.py'
+      - 'cinema_renderer.py'
+      - 'run_facebook_empire.py'
+      - 'state/inspiration_style_dna.json'
+      - 'phase3/pair_1_pilot/pilot.json'
+      - 'inspiration_style/pair_1.json'
+      - '.github/workflows/facebook_empire.yml'
+      - 'tests/test_pair1_engine_calibration.py'
+      - '.github/workflows/phase3-engine-calibration.yml'
+  pull_request:
+    paths:
+      - 'visual_engine.py'
+      - 'inspiration_policy.py'
+      - 'pair1_long_motion.py'
+      - 'cinema_renderer.py'
+      - 'run_facebook_empire.py'
+      - 'state/inspiration_style_dna.json'
+      - 'phase3/pair_1_pilot/pilot.json'
+      - 'inspiration_style/pair_1.json'
+      - '.github/workflows/facebook_empire.yml'
+      - 'tests/test_pair1_engine_calibration.py'
+      - '.github/workflows/phase3-engine-calibration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install only local-test dependencies
+        run: python -m pip install --disable-pip-version-check pillow requests imageio-ffmpeg
+      - name: Compile engine modules
+        run: python -m py_compile visual_engine.py inspiration_policy.py pair1_long_motion.py cinema_renderer.py run_facebook_empire.py
+      - name: Validate Pair-1 style, framing, quota guards, and motion continuity
+        run: python -m unittest discover -s tests -p 'test_pair1_engine_calibration.py' -v
+      - name: Validate style JSON
+        run: |
+          python - <<'PY'
+          import json
+          for path in ('state/inspiration_style_dna.json', 'inspiration_style/pair_1.json'):
+              with open(path, encoding='utf-8') as stream:
+                  json.load(stream)
+              print(f'{path}: valid')
+          PY
+      - name: Confirm production workflow is locked during calibration
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path('.github/workflows/facebook_empire.yml').read_text(encoding='utf-8')
+          checks = {
+              'no scheduled production': '  schedule:' not in text,
+              'fixed Pair-1 matrix': "pair_num: ['01']" in text,
+              'explicit no-publish/render gates': "github.event.inputs.no_publish == 'true'" in text and "github.event.inputs.enable_pair1_render == 'true'" in text,
+              'public release disabled': 'if: ${{ false }}' in text,
+              'six-second I2V chain enabled': "EQ_LONG_I2V_SEGMENT_SEC: '6.0'" in text,
+          }
+          for label, passed in checks.items():
+              print(f'{label}: {"OK" if passed else "FAIL"}')
+          if not all(checks.values()):
+              raise SystemExit('Production workflow calibration lock failed')
+          PY

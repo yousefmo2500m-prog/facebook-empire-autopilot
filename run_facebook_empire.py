@@ -75,7 +75,7 @@ def _load_pair1_pilot_story(video_format: str, lang: str, channel: Dict[str, Any
             "dialogue": dialogue,
             "foley_sfx": "mechanical_gears",
             "visual_prompt": visual,
-            "continuity_anchor": "no protagonist; object/place-only; midnight blue and emerald-teal, localized copper highlights",
+            "continuity_anchor": "no protagonist; object/place-only; natural true-to-life colors, realistic stone and copper, scene-motivated daylight/practical light, moderate contrast",
             "duration_target_sec": raw.get("duration_target_sec"),
         })
     return {
@@ -89,7 +89,7 @@ def _load_pair1_pilot_story(video_format: str, lang: str, channel: Dict[str, Any
         "topic_key": "pair1_brass_disk_three_vanished_cities",
         "movie_visual_bible": {
             "protagonist_anchor_en": "no protagonist; the object, place, or physical event is the only subject; no people, faces, hands, or human-shaped figures",
-            "world_setting_anchor_en": "photoreal live-action cinema; deep midnight blue and emerald-teal; localized copper highlights; dramatic volumetric light",
+            "world_setting_anchor_en": "photoreal live-action cinema; natural neutral color balance; realistic limestone, copper, water and vegetation; motivated daylight or practical light; moderate contrast with shadow detail",
         },
         "scenes": scenes,
         "narration_text": " ".join(s["dialogue"] for s in scenes),
@@ -411,6 +411,48 @@ def _validate_shared_clips(shared_clips: Optional[List[Path]], scene_count: int,
         )
 
 
+def _pair1_scene_cache_key(scene: dict, *, media_kind: str, is_vertical: bool) -> str:
+    """Bind reusable Pair-1 clips to the exact scene prompt, duration, and style."""
+    import hashlib
+    try:
+        from visual_engine import style_anchor
+        anchor = style_anchor()
+    except Exception:
+        anchor = ""
+    payload = {
+        "media_kind": str(media_kind),
+        "visual_prompt": str(scene.get("visual_prompt") or ""),
+        "duration_sec": round(float(scene.get("audio_duration") or 0), 3),
+        "is_vertical": bool(is_vertical),
+        "style_anchor": str(anchor),
+    }
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _pair1_scene_cache_valid(clip: Path, scene: dict, *, media_kind: str, is_vertical: bool) -> bool:
+    clip = Path(clip)
+    sidecar = clip.with_suffix(clip.suffix + ".pair1.json")
+    if not clip.exists() or clip.stat().st_size < 50_000 or not sidecar.exists():
+        return False
+    try:
+        metadata = json.loads(sidecar.read_text(encoding="utf-8"))
+        return metadata.get("cache_key") == _pair1_scene_cache_key(
+            scene, media_kind=media_kind, is_vertical=is_vertical
+        )
+    except Exception:
+        return False
+
+
+def _pair1_scene_cache_mark(clip: Path, scene: dict, *, media_kind: str, is_vertical: bool) -> None:
+    clip = Path(clip)
+    sidecar = clip.with_suffix(clip.suffix + ".pair1.json")
+    sidecar.write_text(json.dumps({
+        "cache_key": _pair1_scene_cache_key(scene, media_kind=media_kind, is_vertical=is_vertical),
+        "clip_bytes": clip.stat().st_size,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def _clip_sha256(path: Path) -> str:
     import hashlib
     digest = hashlib.sha256()
@@ -493,6 +535,9 @@ def produce_long_documentary(
     temp_dir.mkdir(parents=True, exist_ok=True)
     scenes = _fit_long_documentary_scenes(story.get("scenes", []), lang=lang)
     story["scenes"] = scenes
+    _pair1_run = int(channel.get("pair_id") or 0) == 1
+    if _pair1_run and not scenes:
+        raise RuntimeError("Pair-1 long script is empty; stop before voice or visual generation.")
 
     # 2. التمثيل الصوتي بالبصمة الصوتية المعتمدة لكل قناة
     audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
@@ -508,6 +553,9 @@ def produce_long_documentary(
             if _lmin <= _narr <= _lmax:
                 print(f"[✓] مدة الفيلم الطويل داخل النطاق: {_narr:.2f}ث")
                 break
+            if _pair1_run and _narr < _lmin:
+                print(f"[PAIR1 PREFLIGHT] Long narration is too short ({_narr:.1f}s); stop before repeating TTS or spending I2V quota.")
+                break
             _target = min(max(400.0, _lmin + 40.0), _lmax - 10.0)
             print(f"[⟳] مدة الفيلم الطويل {_narr:.2f}ث خارج {_lmin:.0f}-{_lmax:.0f} → إعادة ضبط إلى ~{_target:.0f}ث")
             scenes = _fit_long_documentary_scenes(scenes, lang=lang, target_sec=_target)
@@ -517,16 +565,15 @@ def produce_long_documentary(
     except Exception as _le:
         print(f"[!] فحص مدة الفيلم الطويل تعذّر: {_le}")
 
-    if (int(channel.get("pair_id") or 0) == 1
-            and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")):
+    if _pair1_run:
         from cinema_renderer import get_audio_duration as _pair1_audio_duration
         _actual_long_audio = _pair1_audio_duration(audio_p)
-        _pair1_min = float(os.environ.get("EQ_LONG_MIN_SEC", "1080"))
-        _pair1_max = float(os.environ.get("EQ_LONG_MAX_SEC", "1320"))
+        _pair1_min = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
+        _pair1_max = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
         if not _pair1_min <= _actual_long_audio <= _pair1_max:
             raise RuntimeError(
-                f"Pair-1 long audio is {_actual_long_audio:.1f}s, outside approved {_pair1_min:.0f}–{_pair1_max:.0f}s; "
-                "stop before any long-form I2V quota is spent."
+                f"Pair-1 long audio is {_actual_long_audio:.1f}s, outside the project 5–8 minute range "
+                f"({_pair1_min:.0f}–{_pair1_max:.0f}s); stop before any long-form I2V quota is spent."
             )
 
     # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
@@ -539,11 +586,20 @@ def produce_long_documentary(
         def _gen_one_hclip(idx_sc):
             idx, sc = idx_sc
             clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
-            if clip_p.exists() and clip_p.stat().st_size > 20000:
+            if _pair1_run:
+                if _pair1_scene_cache_valid(clip_p, sc, media_kind="long", is_vertical=False):
+                    return idx, clip_p
+                # Stale files in temp storage must not be mistaken for this story's scene.
+                clip_p.unlink(missing_ok=True)
+                clip_p.with_suffix(clip_p.suffix + ".pair1.json").unlink(missing_ok=True)
+            elif clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
             sc_dur = float(sc.get("audio_duration", 6.5))
             try:
-                _pair1_long_segment_sec = float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "0") or 0)
+                _pair1_long_segment_sec = float(os.environ.get(
+                    "EQ_LONG_I2V_SEGMENT_SEC",
+                    "6.0" if int(channel.get("pair_id") or 0) == 1 else "0"
+                ) or 0)
             except (TypeError, ValueError):
                 _pair1_long_segment_sec = 0
             if int(channel.get("pair_id") or 0) == 1 and _pair1_long_segment_sec > 0:
@@ -684,14 +740,33 @@ def produce_long_documentary(
             return idx, clip_p
 
         clip_map = {}
-        with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_LONG_CLIP_WORKERS', '6') or 6))) as pool:
-            for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
+        if _pair1_run:
+            # Pair 1 runs strictly in sequence and stops at the first failed scene,
+            # so a timeout cannot fan out into requests for every remaining scene.
+            try:
+                _pair1_long_segment_sec = float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "6.0") or 0)
+            except (TypeError, ValueError):
+                _pair1_long_segment_sec = 0
+            if not 4.5 <= _pair1_long_segment_sec <= 6.0:
+                raise RuntimeError("Pair-1 long motion requires EQ_LONG_I2V_SEGMENT_SEC between 4.5 and 6.0 seconds")
+            for idx, sc in enumerate(scenes):
+                _, clip_p = _gen_one_hclip((idx, sc))
+                if not clip_p.exists() or clip_p.stat().st_size < 50_000:
+                    raise RuntimeError(
+                        f"Pair-1 long render stopped at scene {idx+1}/{len(scenes)}; "
+                        "no further I2V requests were started."
+                    )
+                _pair1_scene_cache_mark(clip_p, sc, media_kind="long", is_vertical=False)
                 clip_map[idx] = clip_p
+        else:
+            with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_LONG_CLIP_WORKERS', '6') or 6))) as pool:
+                for idx, clip_p in pool.map(_gen_one_hclip, list(enumerate(scenes))):
+                    clip_map[idx] = clip_p
         video_clips = [clip_map[i] for i in range(len(scenes))]
 
     if int(channel.get("pair_id") or 0) == 1 and float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "0") or 0) > 0:
         from cinema_renderer import _require_complete_motion_clips
-        _require_complete_motion_clips(video_clips, scenes, "pair-1 18–22 minute long-form motion coverage")
+        _require_complete_motion_clips(video_clips, scenes, "pair-1 5–8 minute long-form motion coverage")
 
     # 4. توليد وتحكيم الصور المصغرة الثلاث عبر 4 قضاة ذكاء اصطناعي (FLUX + Llama-4-Scout Vision + GPT-OSS-120B + Qwen3) قبل الرندرة
     out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
@@ -831,6 +906,13 @@ def execute_channel_pipeline(
     ch_name = channel["name"]
     lang = channel["lang"]
     is_en = (lang.lower() == "en")
+    pair1_pilot_requested = (
+        int(channel.get("pair_id") or 0) == 1
+        and os.environ.get("EQ_PAIR1_PILOT", "0").strip().lower() in ("1", "true", "yes", "on")
+    )
+    # The observed Pair-1 Shorts reference uses landscape story footage in a
+    # centered horizontal band, with a blurred duplicate video filling 9:16.
+    pair1_short_center_band = int(channel.get("pair_id") or 0) == 1
 
     print(f"\n{'='*60}")
     print(f"🎬 [SHORT/REEL 9:16 PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
@@ -848,7 +930,7 @@ def execute_channel_pipeline(
         and all(p.exists() and p.stat().st_size > 20000 for p in existing_clips)
         and story_cache_p.exists()
     )
-    if already_rendered and (not publish or pub_marker_p.exists()):
+    if already_rendered and (not publish or pub_marker_p.exists()) and not pair1_pilot_requested:
         print(f"[✓] Resuming from completed Short for {ch_name}: {out_mp4.name}")
         cached_story = json.loads(story_cache_p.read_text(encoding="utf-8"))
         return {
@@ -861,9 +943,19 @@ def execute_channel_pipeline(
         }
 
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
-    # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
-    enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
+    is_pair1_pilot = pair1_pilot_requested and prebuilt_story is not None
     _normalize_story_scenes(story)
+    if is_pair1_pilot:
+        _pilot_scenes = story.get("scenes") or []
+        if (len(_pilot_scenes) != 10 or not story.get("fiction_disclaimer")
+                or any(not str(x.get("dialogue", "")).strip()
+                       or len(str(x.get("visual_prompt", "")).strip()) < 25
+                       for x in _pilot_scenes)):
+            raise RuntimeError("Pair-1 approved short pilot failed its structural/fiction-safety preflight")
+        print("[PAIR1 PILOT] Exact reviewed 10-scene script locked; generic 14-scene/real-facts gate will not rewrite fictional pilot text.")
+    else:
+        # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل)
+        enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
     # 🔴 توقيع أسلوب موحّد لكل فيديو (صاحب المشروع 15-12-2026) — كل المشاهد من نفس الفيلم
     try:
         from visual_engine import set_style_anchor, default_style_anchor
@@ -877,73 +969,80 @@ def execute_channel_pipeline(
     except Exception as _sa_e:
         print(f"[أسلوب بصري] تعذّر ضبط التوقيع: {_sa_e}")
 
-    # 🔒 بوابة «قصة مش فهرس» + «الحدث مش الوش» — بتعيد التوليد لغاية 3 مرات
-    try:
-        from script_quality_gate import check_script as _check_story, autofix_script as _autofix
-        story = _autofix(story)
-        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
-        _retry = 0
-        # قصة توأم جاهزة (مترجمة من العربية المعتمدة): إعادة توليدها هنا بتضيّع
-        # دقائق وبتفك التزامن بين التوأمين — الضمان الحتمي للمدة هيظبط الطول بعد قياس الصوت.
-        _is_prebuilt_twin = prebuilt_story is not None
-        while not _st_ok and _retry < 3 and not _is_prebuilt_twin:
-            if _st_probs and all(("طول الكلام" in str(p) or "duration" in str(p).lower()) for p in _st_probs):
-                print(f"[ScriptGate] مشاكل مدة تقديرية فقط — هتتظبط حتمياً بعد قياس الصوت الحقيقي بدون إعادة توليد: {_st_probs}")
-                break
-            _retry += 1
-            print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
-            _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
-                                       gate_feedback=_st_probs)
-            _alt = _autofix(_alt)
-            _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
-            if _alt_ok:
-                story, _st_ok, _st_probs, _st_stats = _alt, True, [], _alt_stats
-                print(f"[ScriptGate] ✅ اتقبلت بعد {_retry} محاولة — {_alt_stats}")
+    if is_pair1_pilot:
+        # Trust only the reviewed pilot; do not send it through the generic 14-scene
+        # gate, LLM autofix, or generated filler. Audio duration is checked below.
+        print("[ScriptGate] Pair-1 pilot content accepted by its dedicated structure/fiction checks; no rewrite requested.")
+    else:
+        # 🔒 بوابة «قصة مش فهرس» + «الحدث مش الوش» — بتعيد التوليد لغاية 3 مرات
+        try:
+            from script_quality_gate import check_script as _check_story, autofix_script as _autofix
+            story = _autofix(story)
+            _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
+            _retry = 0
+            # قصة توأم جاهزة (مترجمة من العربية المعتمدة): إعادة توليدها هنا بتضيّع
+            # دقائق وبتفك التزامن بين التوأمين — الضمان الحتمي للمدة هيظبط الطول بعد قياس الصوت.
+            _is_prebuilt_twin = prebuilt_story is not None
+            while not _st_ok and _retry < 3 and not _is_prebuilt_twin:
+                if _st_probs and all(("طول الكلام" in str(p) or "duration" in str(p).lower()) for p in _st_probs):
+                    print(f"[ScriptGate] مشاكل مدة تقديرية فقط — هتتظبط حتمياً بعد قياس الصوت الحقيقي بدون إعادة توليد: {_st_probs}")
+                    break
+                _retry += 1
+                print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
+                _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
+                                           gate_feedback=_st_probs)
+                _alt = _autofix(_alt)
+                _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
+                if _alt_ok:
+                    story, _st_ok, _st_probs, _st_stats = _alt, True, [], _alt_stats
+                    print(f"[ScriptGate] ✅ اتقبلت بعد {_retry} محاولة — {_alt_stats}")
+                else:
+                    _st_probs = _alt_probs
+                    print(f"[ScriptGate] ✗ محاولة {_retry} لسه مرفوضة: {_alt_probs}")
+            if not _st_ok:
+                # محاولة أخيرة: قصّر الكلام للميزانية (مش رمي الشغل)
+                try:
+                    from script_quality_gate import tighten_script as _tighten
+                    _llm = None
+                    try:
+                        from story_brain import _try_gemini as _g, _try_groq as _q
+                        _llm = lambda _p: (_g(_p) or _q(_p) or {})
+                    except Exception:
+                        pass
+                    if _llm is not None:
+                        _before = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
+                        story = _tighten(story, _llm, lang=lang)
+                        _after = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
+                        story = _autofix(story)
+                        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
+                        print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
+                except Exception as _e:
+                    print(f"[ScriptGate] تعذّر الضغط: {_e}")
+            # 🔴 محاولة حقن الحقائق الموثّقة (صاحب المشروع 15-12-2026) — للسكربت العام
+            if not _st_ok:
+                try:
+                    from script_quality_gate import strengthen_script as _strengthen
+                    _llm3 = None
+                    try:
+                        from story_brain import _try_gemini as _g3, _try_groq as _q3
+                        _llm3 = lambda _p: (_g3(_p) or _q3(_p) or {})
+                    except Exception:
+                        pass
+                    if _llm3 is not None:
+                        story = _strengthen(story, _llm3, lang=lang)
+                        story = _autofix(story)
+                        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
+                        print(f"[ScriptGate] 💉 حقن الحقائق: {'✅ ناجح' if _st_ok else _st_probs}")
+                except Exception as _e3:
+                    print(f"[ScriptGate] تعذّر حقن الحقائق: {_e3}")
+            if not _st_ok:
+                print(f"[ScriptGate] ⚠️ السكربت لسه فيه ملاحظات بعد كل المحاولات: {_st_probs}")
+                if int(channel.get("pair_id") or 0) == 1 and not publish:
+                    raise RuntimeError("Pair-1 ScriptGate failed closed before media generation: " + "; ".join(map(str, _st_probs)))
             else:
-                _st_probs = _alt_probs
-                print(f"[ScriptGate] ✗ محاولة {_retry} لسه مرفوضة: {_alt_probs}")
-        if not _st_ok:
-            # محاولة أخيرة: قصّر الكلام للميزانية (مش رمي الشغل)
-            try:
-                from script_quality_gate import tighten_script as _tighten
-                _llm = None
-                try:
-                    from story_brain import _try_gemini as _g, _try_groq as _q
-                    _llm = lambda _p: (_g(_p) or _q(_p) or {})
-                except Exception:
-                    pass
-                if _llm is not None:
-                    _before = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
-                    story = _tighten(story, _llm, lang=lang)
-                    _after = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
-                    story = _autofix(story)
-                    _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
-                    print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
-            except Exception as _e:
-                print(f"[ScriptGate] تعذّر الضغط: {_e}")
-        # 🔴 محاولة حقن الحقائق الموثّقة (صاحب المشروع 15-12-2026) — للسكربت العام
-        if not _st_ok:
-            try:
-                from script_quality_gate import strengthen_script as _strengthen
-                _llm3 = None
-                try:
-                    from story_brain import _try_gemini as _g3, _try_groq as _q3
-                    _llm3 = lambda _p: (_g3(_p) or _q3(_p) or {})
-                except Exception:
-                    pass
-                if _llm3 is not None:
-                    story = _strengthen(story, _llm3, lang=lang)
-                    story = _autofix(story)
-                    _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
-                    print(f"[ScriptGate] 💉 حقن الحقائق: {'✅ ناجح' if _st_ok else _st_probs}")
-            except Exception as _e3:
-                print(f"[ScriptGate] تعذّر حقن الحقائق: {_e3}")
-        if not _st_ok:
-            print(f"[ScriptGate] ⚠️ السكربت لسه فيه ملاحظات بعد كل المحاولات: {_st_probs}")
-        else:
-            print(f"[ScriptGate] ✅ {_st_stats}")
-    except ImportError:
-        print("[ScriptGate] الوحدة غير موجودة — تخطّي")
+                print(f"[ScriptGate] ✅ {_st_stats}")
+        except ImportError:
+            print("[ScriptGate] الوحدة غير موجودة — تخطّي")
     try:
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:
@@ -968,6 +1067,11 @@ def execute_channel_pipeline(
     # ثم نولّد الصوت تاني — قبل توليد الصور (رخيص جداً مقارنة بالصور).
     _dmin = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
     _dmax = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
+    if is_pair1_pilot and not (_dmin <= narration_sec <= _dmax):
+        raise RuntimeError(
+            f"Pair-1 pilot narration is {narration_sec:.2f}s, outside {_dmin:.0f}–{_dmax:.0f}s; "
+            "stop before image/I2V quota is spent. Edit the reviewed script rather than padding or speeding it."
+        )
     # الضبط الحتمي أولاً على المعدل المقاس الحقيقي (مرة صوت واحدة غالباً تكفي)،
     # والـ LLM كمحاولة جودة أخيرة بس لو لسه برّه النطاق — كان بيستهلك 3 تمريرات صوت كاملة.
     for _fix in range(3):
@@ -990,6 +1094,11 @@ def execute_channel_pipeline(
         except Exception as _e2:
             print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
             break
+    if is_pair1_pilot and not (_dmin <= narration_sec <= _dmax):
+        raise RuntimeError(
+            f"Pair-1 pilot narration still measures {narration_sec:.2f}s after synthesis; "
+            "stop before media generation instead of rewriting or padding the approved pilot."
+        )
     if not (_dmin <= narration_sec <= _dmax):
         try:
             from script_quality_gate import tighten_script as _tighten2
@@ -1066,7 +1175,12 @@ def execute_channel_pipeline(
             def _gen_one_scene_clip(idx_sc):
                 idx, sc = idx_sc
                 clip_p = temp_dir / f"clip_{idx:02d}.mp4"
-                if clip_p.exists() and clip_p.stat().st_size > 20000:
+                if pair1_short_center_band:
+                    if _pair1_scene_cache_valid(clip_p, sc, media_kind="short", is_vertical=False):
+                        return idx, clip_p
+                    clip_p.unlink(missing_ok=True)
+                    clip_p.with_suffix(clip_p.suffix + ".pair1.json").unlink(missing_ok=True)
+                elif clip_p.exists() and clip_p.stat().st_size > 20000:
                     return idx, clip_p
                 sc_dur = float(sc.get("audio_duration", 4.8))
                 # أي استثناء هنا كان بيقتل الشورتس كله من جوه الـ ThreadPool.
@@ -1075,7 +1189,7 @@ def execute_channel_pipeline(
                     ok = generate_ai_video_clip(
                         sc.get("visual_prompt", ""),
                         clip_p,
-                        is_vertical=True,
+                        is_vertical=not pair1_short_center_band,
                         duration_sec=sc_dur,
                         call_idx=idx,
                         channel_id=ch_id,
@@ -1084,13 +1198,13 @@ def execute_channel_pipeline(
                 except Exception as _ce:
                     print(f"[!] Scene #{idx+1} I2V notice: {_ce}")
                     ok = False
-                if (not ok or not clip_p.exists() or clip_p.stat().st_size < 20000):
-                    # 🔴 ممنوع ستوك/Pixabay (صاحب المشروع): إعادة محاولة AI بزاوية جديدة بس.
+                if (not ok or not clip_p.exists() or clip_p.stat().st_size < 20000) and not pair1_short_center_band:
+                    # Other pairs retain their existing bounded recovery behavior.
                     for _r in range(3):
                         try:
                             ok2 = generate_ai_video_clip(
                                 sc.get("visual_prompt", ""),
-                                clip_p, is_vertical=True, duration_sec=sc_dur,
+                                clip_p, is_vertical=not pair1_short_center_band, duration_sec=sc_dur,
                                 call_idx=idx * 5 + _r + 7,
                                 channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                         except Exception as _ce2:
@@ -1103,11 +1217,24 @@ def execute_channel_pipeline(
                 return idx, clip_p
 
             clip_map = {}
-            with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_CLIP_WORKERS', '8') or 8))) as pool:
-                for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
+            if pair1_short_center_band:
+                # Sequential fail-fast: do not spend requests on later scenes if one
+                # Pair-1 request timed out or failed.
+                for idx, sc in enumerate(scenes):
+                    _, clip_p = _gen_one_scene_clip((idx, sc))
+                    if not clip_p.exists() or clip_p.stat().st_size < 50_000:
+                        raise RuntimeError(
+                            f"Pair-1 Shorts stopped at scene {idx+1}/{len(scenes)}; "
+                            "no further I2V requests were started."
+                        )
+                    _pair1_scene_cache_mark(clip_p, sc, media_kind="short", is_vertical=False)
                     clip_map[idx] = clip_p
-            # ضمان توليد جميع الـ 10 مقاطع I2V المستقلة بنسبة 100% بدون أي نسخ أو تكرار لأي مشهد نهائياً
-            for retry_round in range(3):
+            else:
+                with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_CLIP_WORKERS', '8') or 8))) as pool:
+                    for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
+                        clip_map[idx] = clip_p
+            # Pair 1 never starts another retry wave after a failed I2V request.
+            for retry_round in (range(0) if pair1_short_center_band else range(3)):
                 for i, sc in enumerate(scenes):
                     cp = clip_map.get(i)
                     if not cp or not cp.exists() or cp.stat().st_size < 20000:
@@ -1116,7 +1243,7 @@ def execute_channel_pipeline(
                             generate_ai_video_clip(
                                 sc["visual_prompt"],
                                 temp_dir / f"clip_{i:02d}.mp4",
-                                is_vertical=True,
+                                is_vertical=not pair1_short_center_band,
                                 duration_sec=sc_dur,
                                 call_idx=i + 20 + retry_round * 15,
                                 channel_id=ch_id,
@@ -1308,9 +1435,10 @@ def execute_twin_pair_pipeline(
         int(pid) == 1 and not publish
         and os.environ.get("EQ_PAIR1_PILOT", "0").strip().lower() in ("1", "true", "yes", "on")
     )
-    if use_pair1_pilot and ar_short_story is None:
-        ar_short_story = _load_pair1_pilot_story("short", "ar", ar_ch)
-        print("[PAIR1 PILOT] Using the saved bilingual pilot; no fresh story generation for the short.")
+    if use_pair1_pilot:
+        if ar_short_story is None:
+            ar_short_story = _load_pair1_pilot_story("short", "ar", ar_ch)
+            print("[PAIR1 PILOT] Using the saved bilingual pilot; no fresh story generation for the short.")
     ar_clips = None
     _published_acc: Dict[str, Any] = dict(ck_published)
 
@@ -1370,7 +1498,10 @@ def execute_twin_pair_pipeline(
                 return results
     else:
         try:
-            res_short_ar = execute_channel_pipeline(ar_ch, publish=publish, prebuilt_story=None, shared_clips=None)
+            res_short_ar = execute_channel_pipeline(
+                ar_ch, publish=publish,
+                prebuilt_story=ar_short_story if use_pair1_pilot else None,
+                shared_clips=None)
             results["short_ar"] = res_short_ar
             ar_short_story = res_short_ar.get("story")
             ar_clips = res_short_ar.get("video_clips")
@@ -1444,7 +1575,7 @@ def execute_twin_pair_pipeline(
                     if use_pair1_pilot:
                         _pilot_long_seed = _load_pair1_pilot_story("long", "ar", ar_ch)
                         ar_long_story = expand_story_to_long_documentary(_pilot_long_seed, ar_ch)
-                        print("[PAIR1 PILOT] Expanded the existing long-form pilot seed to the approved 18–22 minute reference range.")
+                        print("[PAIR1] Expanded the long-form seed to the project-standard 5–8 minute range; no single reference video length is hard-coded.")
                     else:
                         ar_long_story = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
                 _long_publish = publish and _done("long_ar") is False

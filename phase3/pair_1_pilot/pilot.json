@@ -1,6 +1,6 @@
 {
   "project": "Phase 3 pilot — Pair 1 / Mythic Vault",
-  "status": "SCRIPT_AND_PACKAGING_READY_RENDER_NOT_STARTED",
+  "status": "ENGINE_SCHEMA_SEED_ONLY_STORY_NOT_APPROVED_RENDER_NOT_STARTED",
   "fiction_disclaimer": "Original fictional fantasy; do not market as true history or verified events.",
   "twin_rule": "Arabic and English use identical generated visuals per format; only narration, subtitles, title, description, and CTA language differ.",
   "visual_safety": "Object/place-only visuals; no hero face, no hands, no sexual content, no stock footage; movement in every shot at normal speed.",
@@ -454,10 +454,11 @@
   },
   "quality_gates": {
     "no_publish": true,
-    "long_duration": "18–22 min measured from rendered audio/video to stay close to the analyzed 16–32 minute reference videos; expand the existing pilot seed with substantive scenes, never pad or slow.",
+    "long_duration": "Project standard: 5–8 minutes measured from rendered narration/video; do not copy the inspiration video length or hard-code a specific reference duration.",
     "short_duration": "50–60 sec measured; rewrite wording rather than speed-up/cut.",
     "twin_sync": "same clip hashes per long/short pair; localized narration only",
     "chapters": "recompute actual chapter timestamps from rendered timeline before delivery",
     "visual_review": "inspect sampled frames for motion, coherence, no frozen shots, no faces, quality, and no unintended text"
-  }
+  },
+  "phase3_scope": "This file is a legacy schema/integration seed only. The owner rejected the brass-disk story/title and clarified that Phase 3 is to calibrate the GitHub engine from channel-reference analysis, not to produce one or four videos now."
 }

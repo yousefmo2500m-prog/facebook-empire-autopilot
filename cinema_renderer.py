@@ -958,6 +958,120 @@ def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[st
             raise RuntimeError(f"{kind}: scene {idx + 1}/{expected} has no valid real-motion clip ({name}); aborting before mux")
 
 
+def _pair1_blur_panel_filter() -> str:
+    """Observed Pair-1 Shorts framing: moving widescreen scene over a blurred duplicate fill."""
+    return (
+        "[0:v]split=2[bgsrc][fgsrc];"
+        "[bgsrc]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+        "crop=1080:1920,boxblur=28:10[bg];"
+        "[fgsrc]scale=1080:608:force_original_aspect_ratio=decrease:flags=lanczos,"
+        "pad=1080:608:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30,format=yuv420p[v]"
+    )
+
+
+def _build_pair1_short_overlays(work_dir: Path, lang: str) -> tuple[Path, Path]:
+    """Small channel mark and quiet end CTA; no opening poster/still frame."""
+    from PIL import Image, ImageDraw
+    from render_v10_master_shorts import get_font, shape_ar
+
+    badge_path = work_dir / "pair1_badge_overlay.png"
+    cta_path = work_dir / "pair1_cta_overlay.png"
+    canvas = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    source = Path(__file__).resolve().parent / "branding" / "pair_1_presenter_badge.png"
+    if source.exists():
+        badge = Image.open(source).convert("RGBA")
+        badge.thumbnail((104, 104), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(badge, (1080 - badge.width - 34, 34))
+    canvas.save(badge_path, "PNG")
+
+    cta = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(cta)
+    text = "الحلقة الكاملة على القناة" if str(lang).lower().startswith("ar") else "WATCH THE FULL EPISODE"
+    shaped = shape_ar(text) if str(lang).lower().startswith("ar") else text
+    font = get_font(48 if str(lang).lower().startswith("ar") else 44)
+    box = draw.textbbox((0, 0), shaped, font=font, stroke_width=1)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    pad_x, pad_y = 38, 22
+    x1 = (1080 - tw - pad_x * 2) // 2
+    y1 = 1630
+    draw.rounded_rectangle(
+        (x1, y1, x1 + tw + pad_x * 2, y1 + th + pad_y * 2),
+        radius=26, fill=(12, 12, 10, 190), outline=(204, 171, 104, 220), width=2
+    )
+    draw.text(((1080 - tw) // 2, y1 + pad_y - box[1]), shaped, font=font,
+              fill=(250, 247, 238, 255), stroke_width=1, stroke_fill=(20, 18, 14, 220))
+    cta.save(cta_path, "PNG")
+    return badge_path, cta_path
+
+
+def _render_pair1_reference_style_reel(
+    video_clips: List[Path], audio_path: Path, scenes: List[Dict[str, Any]],
+    out_mp4: Path, work_dir: Path, lang: str,
+) -> bool:
+    """Render the observed horizontal-in-vertical teaser without retiming or looping clips."""
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    total_dur = get_audio_duration(Path(audio_path))
+    if not 50.0 <= total_dur <= 60.0:
+        raise RuntimeError(f"Pair-1 Shorts narration must be 50–60s; got {total_dur:.2f}s")
+    if len(video_clips) != len(scenes) or not scenes:
+        raise RuntimeError("Pair-1 Shorts need one generated motion clip per scene; no duplicate/fallback plates")
+    _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal-source Shorts")
+    timings = _resolve_scene_timings(scenes, total_dur)
+    segments: list[Path] = []
+    graph = _pair1_blur_panel_filter()
+    for idx, raw in enumerate(video_clips):
+        raw = Path(raw)
+        target_dur = float(timings[idx]["dur"])
+        available = get_audio_duration(raw)
+        if available + 0.08 < target_dur:
+            raise RuntimeError(
+                f"Pair-1 Shorts scene {idx+1} has {available:.2f}s motion for {target_dur:.2f}s narration; "
+                "refuse looping or slow motion."
+            )
+        seg = work_dir / f"pair1_blur_panel_{idx:02d}.mp4"
+        subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(raw), "-t", f"{target_dur:.3f}",
+            "-filter_complex", graph, "-map", "[v]", "-an", "-r", "30",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+            "-pix_fmt", "yuv420p", str(seg)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not seg.exists() or seg.stat().st_size < 20_000:
+            raise RuntimeError(f"Pair-1 Shorts scene {idx+1}: vertical blur-panel render failed")
+        segments.append(seg)
+
+    concat_list = work_dir / "pair1_blur_panel_concat.txt"
+    concat_list.write_text("".join(f"file '{x.resolve()}'\n" for x in segments), encoding="utf-8")
+    visual = work_dir / "pair1_blur_panel_visual.mp4"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+        "-c", "copy", str(visual)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    mixed = work_dir / "pair1_short_mixed_audio.mp3"
+    build_cinema_audio_mix(Path(audio_path), total_dur, scenes, mixed)
+    badge, cta = _build_pair1_short_overlays(work_dir, lang)
+    cta_start = max(0.0, total_dur - 4.0)
+    filter_complex = (
+        "[0:v][2:v]overlay=0:0[tmp];"
+        f"[tmp][3:v]overlay=0:0:enable='between(t,{cta_start:.3f},{total_dur:.3f})'[v]"
+    )
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-i", str(visual), "-i", str(mixed),
+        "-loop", "1", "-i", str(badge), "-loop", "1", "-i", str(cta),
+        "-filter_complex", filter_complex, "-map", "[v]", "-map", "1:a:0",
+        "-t", f"{total_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "19", "-maxrate", "7000k", "-bufsize", "14000k",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", str(out_mp4)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    final_dur = get_audio_duration(out_mp4)
+    if not 50.0 <= final_dur <= 60.5:
+        raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is outside 50–60s")
+    return out_mp4.exists() and out_mp4.stat().st_size > 50_000
+
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -972,6 +1086,14 @@ def render_vertical_reel(
 ) -> bool:
     if _is_pair1_visual_channel(channel_slug):
         _require_complete_motion_clips(video_clips, scenes, "pair-1 vertical reel")
+        return _render_pair1_reference_style_reel(
+            video_clips=video_clips,
+            audio_path=audio_path,
+            scenes=scenes,
+            out_mp4=out_mp4,
+            work_dir=work_dir,
+            lang=lang,
+        )
     try:
         return render_v14_glassmorphic_master_reel(
             video_clips=video_clips,

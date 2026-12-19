@@ -1,29 +1,31 @@
 name: 14-Channel (7 Twin Pairs) Empire Autopilot V23.0 (Parallel Matrix + 24/7 Scene Auto-Optimizer)
 
 on:
-  schedule:
-    # 1. الإنتاج اليومي المبكر (02:00 ظهراً بتوقيت القاهرة = 12:00 UTC) لجدولة الـ 14 قناة لوقت الذروة
-    - cron: '0 12 * * *'
-    # 2. الفحص والتحسين التلقائي المستمر كل 3 ساعات على مدار الساعة (رصد توقف الفيديوهات + تعديل المشاهد والمقدم + التعلم المستمر)
-    - cron: '0 */3 * * *'
+  # Paused during Pair-1 engine calibration. No cron/scheduled production, optimizer,
+  # publishing, or other-pair runs. Every action requires an explicit manual input.
   workflow_dispatch:
     inputs:
       channel_id:
-        description: 'رقم الزوج (01-07) أو all لتشغيل الـ 7 أزواج بالتوازي أو optimize_only للتحسين التلقائي فقط'
+        description: 'Locked to pair 01 during calibration; other pairs are blocked.'
         required: true
-        default: 'all'
+        default: '01'
       no_publish:
-        description: 'إنتاج ورندرة فقط بدون نشر (true/false)'
-        required: false
+        description: 'Required true: render only, never publish.'
+        required: true
+        default: 'true'
+      run_optimizer:
+        description: 'Explicitly run autonomous optimizer (external APIs and repository writes).'
+        required: true
         default: 'false'
-      pause_publish:
-        description: 'إيقاف النشر بالكامل (true/false) — true يجمّد النشر ويعمل فحص وتجهيز فقط'
-        required: false
+      enable_pair1_render:
+        description: 'Explicitly permit Pair-1 rendering (quota may be consumed); keep false during calibration.'
+        required: true
         default: 'false'
 
 jobs:
-  # مهمة التحسين التلقائي المستمر وتعديل المشاهد والتعلم الذاتي (تعمل دائماً في البداية وكل 3 ساعات)
+  # Off by default; never run autonomously during calibration.
   autonomous-scene-optimizer:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.run_optimizer == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -132,10 +134,10 @@ jobs:
             git pull --rebase --autostash -X theirs origin main && git push origin main || true
           fi
 
-  # إنتاج وجدولة الـ 7 أزواج (14 قناة) بالتوازي الفائق في نفس اللحظة (7 Parallel Runners)
+  # Pair-1 no-publish only; no schedule and no way to dispatch pairs 2–7 here.
   produce-and-publish:
     needs: autonomous-scene-optimizer
-    if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id != 'optimize_only') || (github.event_name == 'schedule' && github.event.schedule == '0 12 * * *') }}
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id == '01' && github.event.inputs.no_publish == 'true' && github.event.inputs.enable_pair1_render == 'true' && (needs.autonomous-scene-optimizer.result == 'success' || needs.autonomous-scene-optimizer.result == 'skipped') }}
     runs-on: ubuntu-latest
     # 🔴 210 دقيقة كانت لسه على الحافة: تشخيص 14-12-2026 أظهر إن الرندر كان
     # بيموت عند 120 دقيقة في منتصف الفيلم الطويل. 240 دقيقة = شبكة أمان مضاعفة
@@ -150,18 +152,22 @@ jobs:
       # ما تتحمله الحسابات المجانية، مع بقاء كل زوج يعمل بنفس الجودة.
       max-parallel: 2
       matrix:
-        # 🔴 إصلاح (15-12-2026): في تشغيل `schedule` (الـ cron اليومي 12:00 UTC) يكون
-        # `github.event.inputs.channel_id` **null**، والتعبير القديم كان بيرجّع `[""]`
-        # → الزوج الوحيد اللي كان بيتنفذ هو الزوج 1 بدل الـ 7 كلهم. بقينا بنsay
-        # «كل الأزواج» صراحةً عند الـ schedule، و`all`/الفاضي في الـ dispatch.
-        pair_num: ${{ (github.event_name == 'schedule' || github.event.inputs.channel_id == 'all' || github.event.inputs.channel_id == '') && fromJson('["01","02","03","04","05","06","07"]') || (github.event.inputs.channel_id == 'pairs_2_to_7' && fromJson('["02","03","04","05","06","07"]') || fromJson(format('["{0}"]', github.event.inputs.channel_id))) }}
+        pair_num: ['01']
 
-    # 🔴 مفتاح النشر الموحّد (قرار صاحب المشروع 15-12-2026: «عايزه يشتغل وينشر علطول لوحده»).
-    # البيئة بتتقرأ قبل فرد MASTER_ENV_BUNDLE، فالWorkflow هو صاحب الكلمة الأخيرة هنا:
-    #   • pause_publish = true  → AUTO_PUBLISH_PAUSED=1 → PUBLISHING_FROZEN → فحص وتجهيز بس
-    #   • أي حاجة تانية (بما فيها الـ cron المجدول) → 0 → نشر عادي
+    # Defense-in-depth: publishing remains frozen regardless of secrets or inputs.
     env:
-      AUTO_PUBLISH_PAUSED: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pause_publish == 'true' && '1' || '0' }}
+      AUTO_PUBLISH_PAUSED: '1'
+      EQ_PAIR_NUM: '01'
+      EQ_MAX_I2V_ATTEMPTS: '1'
+      EQ_CLIP_WORKERS: '1'
+      EQ_LONG_CLIP_WORKERS: '1'
+      EQ_STOCK_VIDEO: 'forbidden'
+      EQ_NO_STATIC_PLATES: '1'
+      EQ_LONG_TARGET_SEC: '440'
+      EQ_LONG_MIN_SEC: '330'
+      EQ_LONG_MAX_SEC: '480'
+      EQ_LONG_I2V_SEGMENT_SEC: '6.0'
+      EQ_PAIR1_PILOT: '0'
 
     steps:
       - name: Checkout repository
@@ -371,17 +377,14 @@ jobs:
           ZERNIO_KEY_4: ${{ secrets.ZERNIO_KEY_4 }}
           ZERNIO_KEY_5: ${{ secrets.ZERNIO_KEY_5 }}
         run: |
-          if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --no-publish
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
-            # جدولة يومية: الشورتس لكل الأزواج، والطويل كل 3 أيام بالتقسيمة 2+2+3
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}" --long-rotation
-          else
-            python -u run_facebook_empire.py --channel "${{ matrix.pair_num }}"
+          if [ "${{ github.event.inputs.channel_id }}" != "01" ] || [ "${{ github.event.inputs.no_publish }}" != "true" ]; then
+            echo "Blocked: calibration lock permits Pair 1 only and requires no_publish=true."
+            exit 1
           fi
+          python -u run_facebook_empire.py --channel "01" --no-publish
 
-      - name: 🌍 نشر الماسترات في إصدار عام (روابط تنزيل بضغطة — بدون تسجيل دخول)
-        if: always()
+      - name: 🌍 Public release upload (disabled during engine calibration)
+        if: ${{ false }}
         continue-on-error: true
         env:
           GH_TOKEN_MASTERS: ${{ secrets.MASTERS_RELEASE_PAT }}
@@ -450,8 +453,8 @@ jobs:
           print("[release] ✓", rel.get("html_url"), f"({len(links)} ملف)")
           PYEOF
 
-      - name: 📤 Upload rendered masters (تحميل مباشر من GitHub — بدون مفاتيح)
-        if: always()
+      - name: 📤 Upload rendered masters as private workflow artifact
+        if: ${{ success() && github.event.inputs.enable_pair1_render == 'true' }}
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:

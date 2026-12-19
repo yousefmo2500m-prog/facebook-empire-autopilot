@@ -115,11 +115,14 @@ def _quality_cinematic(prompt: str, is_vertical: bool) -> str:
     # 🔴 (15-12-2026) قناة «بين العوالم» (دراما) مسموح فيها شخصيات — فمفيش بند
     # «ممنوع بشر» يتتحقنها. باقي القنوات تبقى منع صريح.
     _human_clause = "" if _allow else f"{EMPTY_HUMAN_CLAUSE} "
+    _color_clause = (
+        "true-to-life colors, neutral white balance, moderate natural contrast, no overall blue/cyan filter, "
+        "no heavy teal-orange grade, no oversaturation, preserve natural warm practical light"
+        if _is_pair1_run() else "true-to-life natural colors, sharp optical focus, real-world textures, zero CGI, zero plastic look, zero yellow tint"
+    )
     return (
         f"{orient} taken with a full-frame 35mm DSLR camera, 50mm lens, natural realistic lighting: {base_prompt}. "
-        f"{_human_clause}"
-        "true-to-life natural colors, sharp optical focus, real-world textures, "
-        "zero CGI, zero plastic look, zero yellow tint, no text, no numbers, no watermark"
+        f"{_human_clause}{_color_clause}, sharp optical focus, real-world textures, no text, no numbers, no watermark"
     )
 _EXHAUSTED_LTX_TOKENS = set()
 _FLUX_FAIL_STREAK = 0
@@ -129,7 +132,16 @@ _FLUX_HARD_STOP = False
 import threading as _threading
 _QUOTA_LOCK = _threading.Lock()
 _QUOTA_STATE = {"attempts": 0, "failures": 0, "hard_stop": False}
-MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "4"))
+MAX_ATTEMPTS_PER_SCENE = int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", "1" if _is_pair1_run() else "4"))
+
+
+def _attempt_limit() -> int:
+    """Pair 1 gets one bounded I2V attempt by default; never fan out blindly."""
+    default = 1 if _is_pair1_run() else MAX_ATTEMPTS_PER_SCENE
+    try:
+        return max(1, min(6, int(os.environ.get("EQ_MAX_I2V_ATTEMPTS", str(default)))))
+    except (TypeError, ValueError):
+        return max(1, min(6, default))
 
 
 def _hf_pool_size() -> int:
@@ -145,7 +157,7 @@ def _hf_pool_size() -> int:
 # هنا السقف = ربع حجم المجمع (200 توكن ≈ 50 فشل)، وأقل حاجة 8.
 # لو منت مصدّق إن السقف لازم يفضل صغير، اتحكم بـ EQ_MAX_I2V_FAILURES.
 _HF_POOL = _hf_pool_size()
-DEFAULT_MAX_FAILURES = 4 if _HF_POOL <= 8 else max(8, _HF_POOL // 4)
+DEFAULT_MAX_FAILURES = 1 if _is_pair1_run() else (4 if _HF_POOL <= 8 else max(8, _HF_POOL // 4))
 MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", str(DEFAULT_MAX_FAILURES)))
 print(f"[QUOTA-GUARD] مجمع HF = {_HF_POOL} توكن → سقف فشل I2V لهذه الدورة = {MAX_FAILURES_PER_RUN}")
 
@@ -208,10 +220,13 @@ def _quota_note_failure(kind: str):
 def _is_quota_refusal(err_s: str) -> bool:
     """هل الرفض سببه الحصة/حد الطلبات؟ (وليس خطأ شبكة أو باراميتر)."""
     low = str(err_s).lower()
-    return ("zerogpu" in low or "quota" in low or "exceeded" in low
-            or "runs limit" in low or "limit exceeded" in low)
-    with _QUOTA_LOCK:
-        _QUOTA_STATE["failures"] += 1
+    hard_capacity_terms = (
+        "zerogpu", "quota", "exceeded", "runs limit", "limit exceeded",
+        "no gpu available", "no gpu was available", "no hardware available",
+        "capacity exhausted", "rate limit", "too many requests",
+    )
+    status_code = bool(re.search(r"\b(?:HTTP\s*)?(?:402|429)\b", low))
+    return status_code or any(term in low for term in hard_capacity_terms)
 
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
@@ -239,11 +254,12 @@ def default_style_anchor(channel_slug: str = "", topic: str = "", lang: str = ""
     slug = str(channel_slug or "").lower()
     if any(k in slug for k in ("ch1_serdab_alasateer", "ch8_mythic_vault_en", "mythic_vault")):
         return (
-            "same film and identical grade across Arabic and English: ARRI Alexa 35mm, "
-            "deep midnight-blue and emerald-teal shadows dominate the frame, vivid jewel-tone contrast, "
-            "restrained copper/bronze highlights only on the story artifact, clean neutral stone highlights, "
-            "dramatic chiaroscuro with rich detail; absolutely no global yellow/orange wash, no sepia, "
-            "no monochrome amber grade, natural film grain, no text, no watermark"
+            "same film and identical natural color balance across Arabic and English: 35mm live-action documentary cinema, "
+            "neutral daylight white balance, true-to-life limestone, copper, water and vegetation, "
+            "moderate natural contrast with detail retained in highlights and shadows, "
+            "warm practical light only where motivated by fire or sunset, neutral environmental shadows, "
+            "no global cyan/blue or orange cast, no heavy teal-orange grade, no oversaturation, no HDR, no sepia, "
+            "natural film texture, no text, no watermark"
         )
     import hashlib
     seed = f"{channel_slug}|{topic}|{lang}"
@@ -438,11 +454,12 @@ def generate_flux_image(
             anchor = style_anchor()
             scene_text = re.sub(r"\s+", " ", enriched_prompt).strip()[:900]
             short_clean_p = (
-                "Photorealistic cinematic 35mm frame; deep midnight-blue and emerald-teal shadows dominate; "
-                "vivid jewel-tone contrast; copper/bronze only as localized artifact highlights; clean neutral stone; "
-                "dramatic volumetric chiaroscuro; no global yellow/orange wash, no sepia. "
-                f"Maintain this film grade: {anchor[:500]}. Scene: {scene_text}. "
-                "No text, watermark, logo, people, faces, hands, yellow cast, or washed-out monochrome."
+                "Photorealistic natural-color 35mm live-action frame; neutral daylight white balance; "
+                "true-to-life stone, copper, water and vegetation; moderate contrast with shadow detail; "
+                "warm practical light only when the scene motivates it, subtle cool ambient shadows; "
+                "no overall blue/cyan filter, no heavy teal-orange grade, no oversaturation, no HDR, no sepia. "
+                f"Maintain this film grade: {anchor[:700]}. Scene: {scene_text}. "
+                "No text, watermark, logo, people, faces, hands, artificial color cast, or washed-out monochrome."
             )
             request_w, request_h = (432, 768) if is_vertical else (768, 432)
         else:
@@ -566,6 +583,14 @@ def generate_flux_image(
                             return True
                 except Exception as e:
                     err_s = str(e)
+                    if _is_pair1_run() and _is_quota_refusal(err_s):
+                        try:
+                            import quota_guard as _qg_flux
+                            _qg_flux.mark_exhausted(f"Pair-1 FLUX quota refusal on first image request: {err_s[:180]}")
+                        except Exception:
+                            pass
+                        print("[🛑 PAIR1 FAIL-FAST] FLUX quota refusal; stop image retries and do not fall back to unrelated art.")
+                        break
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
@@ -583,6 +608,14 @@ def generate_flux_image(
                     if _FLUX_FAIL_STREAK < 20:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
+        except Exception:
+            pass
+
+    if _is_pair1_run():
+        try:
+            import quota_guard as _qg_after_flux
+            if _qg_after_flux.is_exhausted():
+                return False
         except Exception:
             pass
 
@@ -796,10 +829,20 @@ def animate_image_to_hd_video(
         ]
         _motion_quality = "no people, no person, no human, no face, no hands, no body"
     cam_style = camera_choreography_styles[call_idx % len(camera_choreography_styles)]
-    clean_motion = (
-        f"IMAX 70mm live-action cinema shot, {cam_style}, {_motion_quality}, "
-        f"crisp optical clarity: {motion_prompt}."
-    )
+    if _is_pair1_run() and not _allow_h:
+        # Pair 1 uses only directly observed broad cues. Do not add a random,
+        # unverified camera move that can fight the action described per scene.
+        clean_motion = (
+            "Photorealistic live-action footage at natural speed; preserve the same subject, setting, "
+            "materials, and geometry as the input frame; one physically coherent continuous action; "
+            "camera movement follows the described story beat, no unrelated cutaway, no new character, "
+            f"no people, no faces, no hands. Scene action: {motion_prompt}."
+        )
+    else:
+        clean_motion = (
+            f"Realistic live-action cinema shot, {cam_style}, {_motion_quality}, "
+            f"crisp optical clarity: {motion_prompt}."
+        )
 
     animated_ok = False
 
@@ -821,8 +864,10 @@ def animate_image_to_hd_video(
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
     req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
-    ltx_tries = min(6, MAX_ATTEMPTS_PER_SCENE) if not prefer_wan else 0
+    ltx_tries = _attempt_limit() if not prefer_wan else 0
     for attempt in range(ltx_tries):
+        if _is_pair1_run() and not _quota_guard("LTX-Video"):
+            break
         tok = _next_hf_token(call_idx * 7 + attempt + 11, excluded=_EXHAUSTED_LTX_TOKENS)
         if not tok:
             break
@@ -853,6 +898,14 @@ def animate_image_to_hd_video(
                 break
         except Exception as e:
             err_s = str(e)
+            if _is_pair1_run() and _is_quota_refusal(err_s):
+                try:
+                    import quota_guard as _qg_ltx_primary
+                    _qg_ltx_primary.mark_exhausted(f"Pair-1 LTX quota refusal; stop remaining motion backends: {err_s[:180]}")
+                except Exception:
+                    pass
+                print("[🛑 PAIR1 FAIL-FAST] LTX quota/capacity refusal; no token rotation or other I2V engine retries.")
+                break
             if _is_quota_refusal(err_s):
                 _EXHAUSTED_LTX_TOKENS.add(tok)
                 _hf_note_spend(tok, req_dur, failed=True, exhausted=True)
@@ -862,6 +915,12 @@ def animate_image_to_hd_video(
             print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             time.sleep(0.2)
 
+    # Pair 1: one provider request only. Do not cascade to other spaces after
+    # a timeout/refusal; a timed-out job may still have consumed quota.
+    if _is_pair1_run() and not animated_ok:
+        print("[PAIR1 FAIL-CLOSED] Primary I2V request did not produce a clip; no provider fallback or retry.")
+        return False
+
     # 2. المحرك الرئيسي السريع والموزع على 3 خوادم Wan 2.2 14B I2V مستقلة (يستهلك 23-30 ثانية فقط من كوتة ZeroGPU ويمنع طوابير الانتظار)
     if not animated_ok:
         wan_cluster = [
@@ -870,7 +929,7 @@ def animate_image_to_hd_video(
             "Upsampler/wan-2-2-14b-image-to-video",
             "r3gm/wan2-2-fp8da-aoti-preview2",
         ]
-        for attempt in range(min(6, MAX_ATTEMPTS_PER_SCENE)):
+        for attempt in range(_attempt_limit()):
             if not _quota_guard("Wan 2.2"):
                 break
             tok = _next_hf_token(call_idx * 9 + attempt * 2 + 3, excluded=_EXHAUSTED_WAN_TOKENS)
@@ -945,6 +1004,14 @@ def animate_image_to_hd_video(
                     break
             except Exception as e:
                 err_s = str(e)
+                if _is_pair1_run() and _is_quota_refusal(err_s):
+                    try:
+                        import quota_guard as _qg_wan
+                        _qg_wan.mark_exhausted(f"Pair-1 Wan quota refusal; stop remaining motion backends: {err_s[:180]}")
+                    except Exception:
+                        pass
+                    print("[🛑 PAIR1 FAIL-FAST] Wan quota/capacity refusal; stop without cycling other spaces.")
+                    break
                 m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                 if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 15):
                     _EXHAUSTED_WAN_TOKENS.add(tok)
@@ -959,7 +1026,7 @@ def animate_image_to_hd_video(
     if not animated_ok:
         req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
         # كان 15 محاولة ثابتة بتتجاهل EQ_MAX_I2V_ATTEMPTS — دلوقتي نحترم سقف المحاولات
-        for attempt in range(min(3, MAX_ATTEMPTS_PER_SCENE)):
+        for attempt in range(_attempt_limit()):
             if not _quota_guard("LTX-Video"):
                 break
             tok = _next_hf_token(call_idx * 7 + attempt + 55, excluded=_EXHAUSTED_LTX_TOKENS)
@@ -1099,8 +1166,15 @@ def animate_image_to_hd_video(
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
     raw_dur = max(1.5, _probe_video_duration(raw_i2v))
     if _is_pair1_run() and raw_dur + 0.08 < target_dur:
-        print(f"[✗] Pair-1 natural-speed guard: generated motion is only {raw_dur:.2f}s for a {target_dur:.2f}s segment; refuse to slow it down.")
+        reason = (f"Pair-1 natural-speed guard rejected {raw_dur:.2f}s motion for a "
+                  f"{target_dur:.2f}s segment; no speed change or further paid/quota retries")
+        print(f"[✗] {reason}.")
         raw_i2v.unlink(missing_ok=True)
+        try:
+            import quota_guard as _qg_duration
+            _qg_duration.mark_exhausted(reason)
+        except Exception:
+            pass
         return False
     pts_factor = (1.0 if _is_pair1_run() else
                   round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0)
@@ -1289,6 +1363,9 @@ def generate_flux_motion_clip(
         generate_flux_image(prompt, img_a, is_vertical=is_vertical, call_idx=call_idx, angle_variant="main")
 
     if not img_a.exists() or img_a.stat().st_size < 12000:
+        if _is_pair1_run():
+            print(f"[PAIR1 FAIL-CLOSED] Keyframe unavailable for scene #{call_idx+1}; no image retry.")
+            return False
         print(f"[{'~'}] FLUX keyframe unavailable for scene #{call_idx+1} → AI retry only (no stock)")
         if _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
                             call_idx, prefer_wan, rounds=retry_rounds):
@@ -1309,6 +1386,9 @@ def generate_flux_motion_clip(
         print(f"[~] I2V animate failed for scene #{call_idx+1} ({e}) → AI retry only")
         ok = False
 
+    if not ok and _is_pair1_run():
+        print(f"[PAIR1 FAIL-CLOSED] I2V failed for scene #{call_idx+1}; no repeated request or fallback.")
+        return False
     if not ok:
         print(f"[~] I2V غير متاح للمشهد #{call_idx+1} → إعادة محاولة بالذكاء الاصطناعي فقط (ممنوع ستوك/لوحة ثابتة)")
         ok = _ai_motion_retry(prompt, img_a, out_mp4, is_vertical, duration_sec,
@@ -1329,7 +1409,9 @@ def generate_ai_video_clip(
         out_mp4=out_mp4,
         is_vertical=is_vertical,
         duration_sec=duration_sec,
-        call_idx=call_idx
+        call_idx=call_idx,
+        existing_img=kwargs.get("existing_img"),
+        prefer_wan=bool(kwargs.get("prefer_wan", False)),
     )
 
 

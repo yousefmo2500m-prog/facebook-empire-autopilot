@@ -91,11 +91,11 @@
     ]
   },
   "visual_style": {
-    "lighting": "Dramatic high-contrast chiaroscuro with volumetric rays and visible dust; cool midnight-blue/teal fill and emerald depth dominate; warm copper/bronze light is a localized highlight on the artifact only; neutral stone whites, never an overall yellow wash.",
-    "color": "Dominant deep midnight blue, emerald green and teal; vivid jewel-tone contrast with restrained copper/bronze artifact highlights and neutral stone; no global yellow/orange cast, no monochrome amber, no sepia, no washed-out or flat grade.",
-    "shots": "ماكرو على الأشياء الأثرية وتفاصيل الحجر والبردي + لقطات واسعة لمدن ضائعة + حركة كاميرا بطيئة متمهلة (dolly/orbit/crane) مش زوم ثابت",
-    "motion": "الشيء نفسه بيتحول (حجر بيصير معدن، رمل بيتكون كمعلم) + جزيئات غبار عائمة + انتقالات دخان/ضباب",
-    "text_on_screen": "عنوان عربي ضخم يسار، لون أصفر/ذهبي وأبيض مع حد/ظل داكن؛ عنصر بصري مميز أو شخصية قصة يمين؛ ختم القناة ثابت أعلى اليمين. لنا: أفاتار أصلي صغير في الركن فقط، لا بطل/وجه داخل مشاهد زوج 1.",
+    "lighting": "Natural, scene-motivated light; neutral daylight balance; practical warm light only when the scene supports it; moderate contrast with detail retained in shadows and highlights. This is a thumbnail-level cue, not verified internal-video lighting.",
+    "color": "True-to-life colors and realistic materials; natural stone, copper, water and skin; subtle cool ambient shadows and warm practical highlights only where motivated. No full-frame cyan/blue wash, no heavy teal-orange grade, no oversaturation, no HDR or sepia.",
+    "shots": "Internal shot sizes/camera behavior are not verified from this reference; choose framing from the story beat and keep compositions readable and natural.",
+    "motion": "Internal video motion is not verified from this reference; use restrained, physically plausible movement tied to the narrated action; no artificial particles or forced transformations.",
+    "text_on_screen": "Reference thumbnail only: large Arabic white/yellow question text on rough red bands at left; presenter/artifact on right; a portal-like temple behind. This does not verify the internal-video color grade.",
     "avoid": [
       "لقطة ثابتة على صورة",
       "ستوك وبيكسابي",
@@ -132,7 +132,8 @@
     "transform": "الشيء نفسه بيتحوّل قدام الكاميرا (حجر→ذهب، خشب→ذهب، رمل→معلم، ضوء→باب)",
     "rhythm": "فصل/محطة كل 1.5-2 دقيقة: هوك → أصل → طقس → كارثة → بطل → اكتشاف → صدمة → كشف → عبء → نهاية",
     "story_turn": "كل رحلة = شيء يستحقه البطل بيتحوّل لعبء (لعنة ذهبية)",
-    "evidence_status": "تكوين مقترح مستنتج من الوصف/الفصول/الأغلفة فقط؛ لم تتم مشاهدة الفريمات الداخلية، فلا ينسب للقناة كحقيقة. يجب اختباره ومراجعته في Phase 3."
+    "evidence_status": "Unverified internal shots. Prior camera/motion/transition recipe must not be injected as if it were observed; the new reference was not playable/downloadable in this sandbox.",
+    "visual_evidence_verified": false
   },
   "chapters_formula": "فصل رئيسي كل 1.5-2 دقيقة (15 محطة في فيديو 21 دقيقة)",
   "disclaimer": "إخلاء حقوق: عمل أصلي من وحي الخيال — يُنصح بإدراجه في الوصف",

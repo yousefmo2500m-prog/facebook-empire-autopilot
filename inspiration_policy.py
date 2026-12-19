@@ -23,10 +23,10 @@ ORIGINALITY_RULE = (
 # إزاي بيفتحوا الحلقة، إيقاعهم، إزاي بيبنوا التشويق، وإيه شكل العنوان.
 STYLE_DNA = {
     1: {  # سرداب الأساطير ← مرجع: @d.m007 / horus007atef (فهرس 138 فيديو + 34 فيديو نجاح عالي — 2026-12-14)
-        "hook_style": "يبدأ بسر/سؤال مثير للفضول عن كنز مفقود أو مكان ممنوع ('ماذا وجدوا في…؟' / 'سرّ… اللي محدش عارف يفسره')",
-        "pacing": "مقدمة بطيئة مهيبة بضمير الجمع (نحن/اكتشافنا) → تصعيد أسطوري سريع → لحظة كشف صادمة → نهاية مفتوحة بسؤال",
-        "title_shape": "سر/سؤال + شيء ملموس + رهان رقمي أو عاقبة؛ في التجميعات يذكر N=2-4 قصص/رحلات تحت سؤال جامع؛ إيموجي 1-2. نتجنب ادعاء قصة حقيقية بلا توثيق.",
-        "signature": "كنوز وحضارات ضائعة (أتلانتس/أغارثا/يلدورادو/كنز الممالك) + بوابات أبعاد + كون متكرر اسمه «أتباع حورس»",
+        "hook_style": "ابدأ بالفعل أو النتيجة المرئية من أول ثانيتين/ثلاث، ثم افتح سؤالاً بسيطاً عن السبب أو العاقبة؛ لا مقدمة تجريدية طويلة، ولا يلزم تكرار أداة بعينها من المرجع.",
+        "pacing": "افتتاح سببي واضح → محطات قصيرة تضيف دليلاً/تحولاً جديداً → تصعيد بصري وسردي → كشف مفهوم → سؤال/دعوة قصيرة؛ تناوب قريب/متوسط/واسع حسب المعلومة لا حسب قوالب ثابتة.",
+        "title_shape": "شيء/حدث ملموس + تحول أو لغز + عاقبة محددة؛ قصير ومقروء، بلا ادعاء حقيقة تاريخية لخيال أصلي. للتجميعات: سؤال جامع وعدد قصص فقط إذا كانت موجودة فعلاً.",
+        "signature": "فانتازيا غموضية عن آثار وأماكن وكنوز مفقودة؛ نتعلم طريقة البناء والتغليف فقط، ولا نفرض قرصاً أو صولجاناً أو أسطورة بعينها على كل قصة.",
         "cadence": "فيديو كل 7-10 أيام + حلقة مجمعة كل فترة",
         "languages": "عربي + إنجليزي (نفس المحتوى مترجم)",
     },
@@ -109,6 +109,10 @@ def inspiration_guidance(channel):
         lines.append(f"- الإيقاع: {dna.get('pacing', '')}")
         lines.append(f"- شكل العنوان: {dna.get('title_shape', '')}")
         lines.append(f"- البصمة المميزة: {dna.get('signature', '')}")
+        if dna.get("opening_pattern"):
+            lines.append(f"- نمط الافتتاح المرصود: {dna['opening_pattern']}")
+        if dna.get("short_format"):
+            lines.append(f"- قالب Shorts المرصود (يُستخدم عند تحويل مقتطف من الطويل فقط): {dna['short_format']}")
         _vs = visual_dna(channel)
         if _vs:
             lines.append("البصمة البصرية للقناة الملهمة (خد الشكل مش المحتوى):")
@@ -137,7 +141,8 @@ def visual_terms(channel=None):
     if channel is None:
         channel = {"pair_id": os.environ.get("EMPIRE_PAIR_ID", "1")}
     vs = visual_dna(channel)
-    return ". ".join(str(vs.get(k) or "") for k in ("lighting", "color", "shots", "motion")).strip()
+    keys = ("lighting", "color") if _pair_of(channel) == 1 else ("lighting", "color", "shots", "motion")
+    return ". ".join(str(vs.get(k) or "") for k in keys).strip()
 
 
 def compilation_recipe_text(channel=None):
@@ -167,7 +172,7 @@ def shot_recipe_text(channel=None):
         sr = d.get("shot_recipe") or {}
     except Exception:
         return ""
-    if not sr:
+    if not sr or (_pair_of(channel) == 1 and not sr.get("visual_evidence_verified", False)):
         return ""
     bits = []
     for k in ("subject", "framing", "camera", "transition", "transform"):

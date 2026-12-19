@@ -1,3 +1,14 @@
-# Thumbnail visual direction
+> **موقوف / غير معتمد:** هذه مسودة تاريخية مرتبطة بقصة القرص النحاسي والعنوان المرفوض. لا تستخدم للتوليد أو التغليف أو النشر؛ تُحتفظ بها لأغراض السجل/الهيكل فقط. هدف العمل الحالي معايرة المحرك، وليس تسليم قصة أو فيديو.
 
-Single coherent landscape scene: copper disk with three engraved paths as the sole focal object; a blended desert ruin and submerged stone-temple atmosphere, warm bronze against teal shadows. Arabic and English versions share the same image and small pair-1 brand badge; only the title words change. The generated base contains no lettering, faces, or hands. The avatar remains a small separate branding stamp, never a story character.
+# Thumbnail direction — drafts pending owner review
+
+- المالك رفض الأصول السابقة ذات الأزرق/teal الفاتح وطلب ألوانًا طبيعية وتباينًا معتدلًا؛ لا تُعامل النسخ القديمة كحل نهائي.
+- عينة المرجع المرئية هي افتتاح الحلقة الطويلة نفسها، بعد قصّها/تأطيرها بصيغة Shorts بحسب توضيح المالك. التكوين المرصود يضع المشهد الأفقي في شريط وسط إطار عمودي مع خلفية مموهة، أما بقية الحلقة فلم تُشاهد.
+- أنشئت مسودات غلاف جديدة بقرص نحاسي وحجر طبيعي وضوء محايد/دافئ موضعي، بلا split لوني أزرق وبرتقالي، ولا وجوه أو أيدٍ. لا تُستخدم كأصول معتمدة قبل مراجعة المالك.
+- ملفات المسودة: `thumbnail_base_natural.png`, `thumbnail_base_vertical_natural.png`, ونسخ النص `thumbnail_ar_natural_draft.jpg`, `thumbnail_en_natural_draft.jpg`, `thumbnail_vertical_ar_natural_draft.jpg`, `thumbnail_vertical_en_natural_draft.jpg`.
+- نص الغلاف المقترح: «٣ مدن اختفت / والقرص رسم طريقها»؛ والعنوان المقترح موثق في `packaging_review.md`.
+- لا ننسخ شخصية/غلاف القناة المرجعية. سياسة Pair 1 الحالية تمنع وجوه الأبطال داخل المشاهد؛ ظهور مقدم في غلاف المرجع لا يغيّر السياسة تلقائيًا.
+
+## تحديث مراجعة المالك
+- القرص النحاسي وفكرة العنوان المرتبطة به مرفوضان؛ الصورة/الجو مقبولان فقط. اعتبر أغلفة القرص الحالية مسودات منتهية الصلاحية، ولا تعتمدها أو تمررها إلى النشر.
+- المطلوب إعادة بناء العنصر المركزي والقصة والعنوان. يمكن استلهام الضوء الطبيعي والتحول الموضعي من افتتاح المرجع (صولجان/تراب/ذهب)، من دون نسخ أحداثه حرفيًا.

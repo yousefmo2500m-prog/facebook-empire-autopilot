@@ -1,10 +1,8 @@
 name: Phase 3 Pair 1 Validation (No Publish)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'phase3/trigger-pair1-no-publish.txt'
+  # Manual only: this workflow can consume AI quotas. Code pushes must never
+  # launch smoke tests or renders implicitly.
   workflow_dispatch:
     inputs:
       confirm_no_publish:
@@ -38,7 +36,7 @@ permissions:
 
 jobs:
   render-pair-1:
-    if: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[run-phase3-pair1-nopublish]') || contains(github.event.head_commit.message, '[polli-preflight]'))) || (github.event_name == 'workflow_dispatch' && (github.event.inputs.confirm_no_publish == 'true' || github.event.inputs.confirm_pollinations_preflight == 'true')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.confirm_no_publish == 'true' || github.event.inputs.confirm_pollinations_preflight == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
@@ -49,22 +47,22 @@ jobs:
       EQ_PAIR_NUM: '01'
       EQ_IMAGE_ORDER: 'hf'
       EQ_ANON_HF_FALLBACK: '0'
-      EQ_MAX_I2V_ATTEMPTS: '2'
+      EQ_MAX_I2V_ATTEMPTS: '1'
       EQ_AI_MOTION_RETRY_ROUNDS: '1'
       EQ_ZEROGPU_BUDGET_SEC: '21600'
-      EQ_PAIR1_PILOT: '1'
-      EQ_PAIR1_REFERENCE_LENGTH: '1'
-      EQ_LONG_TARGET_SEC: '1200'
-      EQ_LONG_MIN_SEC: '1080'
-      EQ_LONG_MAX_SEC: '1320'
+      EQ_PAIR1_PILOT: '0'
+      EQ_PAIR1_REFERENCE_LENGTH: '0'
+      EQ_LONG_TARGET_SEC: '440'
+      EQ_LONG_MIN_SEC: '330'
+      EQ_LONG_MAX_SEC: '480'
       EQ_LONG_WORDS_PER_SEC: '2.15'
-      EQ_LONG_I2V_SEGMENT_SEC: '5.0'
+      EQ_LONG_I2V_SEGMENT_SEC: '6.0'
       EQ_LONG_SPLIT_SEC: '16.5'
       EQ_LONG_MULTI_ANGLE: '0'
-      EQ_FLUX_MAX_TRY: '2'
-      EQ_VOICE_PARALLEL: '3'
-      EQ_CLIP_WORKERS: '2'
-      EQ_LONG_CLIP_WORKERS: '2'
+      EQ_FLUX_MAX_TRY: '1'
+      EQ_VOICE_PARALLEL: '1'
+      EQ_CLIP_WORKERS: '1'
+      EQ_LONG_CLIP_WORKERS: '1'
       EQ_STOCK_VIDEO: 'forbidden'
       EQ_NO_STATIC_PLATES: '1'
       EQ_WAN22_ENABLED: '0'
@@ -89,7 +87,7 @@ jobs:
         run: python -m py_compile run_facebook_empire.py visual_engine.py content_safety.py
 
       - name: Read-only Pollinations key and video-pricing preflight
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[polli-preflight]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_pollinations_preflight == 'true') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_pollinations_preflight == 'true' }}
         run: |
           python - <<'PY'
           import os, requests
@@ -145,7 +143,7 @@ jobs:
           PY
 
       - name: Verify Kaggle fallback authentication without GPU use
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true' }}
         run: |
           python - <<'PY'
           from importlib.metadata import version
@@ -167,7 +165,7 @@ jobs:
           PY
 
       - name: Inspect existing verified Kaggle smoke kernel without GPU use
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true' }}
         run: |
           python - <<'PY'
           import json, shutil, subprocess
@@ -208,7 +206,7 @@ jobs:
 
       - name: One motion smoke test before full quota spend
         id: kaggle-smoke
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_kaggle_smoke == 'true' }}
         run: |
           python - <<'PY'
           import subprocess
@@ -247,7 +245,7 @@ jobs:
 
       - name: One authenticated free HF image + I2V smoke for pair 1
         id: hf-smoke
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[hf-smoke]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_hf_smoke == 'true') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_hf_smoke == 'true' }}
         run: |
           python - <<'PY'
           import json, subprocess
@@ -264,15 +262,15 @@ jobs:
           out = Path('output/phase3_preflight_clip.mp4')
           keyframe = Path('output/phase3_preflight_keyframe.jpg')
           out.parent.mkdir(parents=True, exist_ok=True)
-          prompt = ('Photorealistic ancient copper disk on neutral carved stone, deep midnight-blue and emerald-teal '
-                    'shadows, small localized copper highlights, dramatic volumetric rays; object-only, no people, '
-                    'faces, hands, text, logos, sepia, or yellow wash.')
+          prompt = ('Photorealistic natural-color forest clearing, neutral limestone and a weathered wooden staff touching a '
+                    'small patch of soil that turns locally to muted gold; preserve surrounding greens and stone, moderate '
+                    'contrast, no global blue/cyan or orange cast, no HDR; object/place only, no people, hands, faces, text, logos, or excessive glow.')
           if not v.generate_flux_image(prompt, keyframe, is_vertical=False, call_idx=8101):
               raise SystemExit('Authenticated HF keyframe smoke failed; no full render will start.')
           ok = v.animate_image_to_hd_video(
               img_path=keyframe,
-              motion_prompt=('The copper disk rotates a quarter turn as emerald channels illuminate one by one; '
-                             'slow lateral camera orbit, natural-speed object motion, midnight-blue and emerald-teal grade, '
+              motion_prompt=('The staff tip moves across the soil and a restrained gold transformation advances only along its path; '
+                             'one continuous physically plausible action at natural speed, neutral stone and natural forest greens, '
                              'no people, faces, hands, or text.'),
               out_mp4=out, is_vertical=False, duration_sec=5.0, call_idx=8101, prefer_wan=False)
           if not ok or not out.exists() or out.stat().st_size < 50000:
@@ -302,9 +300,9 @@ jobs:
                 f'{count} frames, motion_diff={motion:.2f}; no anonymous fallback, no publishing.')
           PY
 
-      - name: Render pair 1 only (publishing disabled)
+      - name: Optional engine end-to-end render (publishing disabled; never run implicitly)
         id: pair1-render
-        if: ${{ steps.hf-smoke.outcome == 'success' && ((github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[render-pair1]'))) }}
+        if: ${{ steps.hf-smoke.outcome == 'success' && github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_render_pair1 == 'true' }}
         run: python -u run_facebook_empire.py --channel 01 --no-publish --keep-local
 
       - name: Validate all four renders and audio streams
@@ -336,10 +334,10 @@ jobs:
               kinds = {s.get('codec_type') for s in meta.get('streams', [])}
               if not {'video', 'audio'}.issubset(kinds):
                   failures.append(f'{name}: missing audio/video stream ({sorted(kinds)})')
-              if kind == 'long' and not 1080 <= duration <= 1320:
-                  failures.append(f'{name}: long duration {duration:.1f}s outside pair-1 reference range 1080–1320s')
-              if kind == 'short' and not 15 <= duration <= 180:
-                  failures.append(f'{name}: short duration {duration:.1f}s outside expected range')
+              if kind == 'long' and not 330 <= duration <= 480:
+                  failures.append(f'{name}: long duration {duration:.1f}s outside the project long-form range 330–480s')
+              if kind == 'short' and not 50 <= duration <= 60:
+                  failures.append(f'{name}: short duration {duration:.1f}s outside approved 50–60s range')
               print(f'{name}: {duration:.1f}s, {path.stat().st_size} bytes, streams={sorted(kinds)}')
           audit_path = root / 'pair_1_shared_visual_audit.json'
           if not audit_path.exists():
