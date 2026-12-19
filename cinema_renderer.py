@@ -938,6 +938,13 @@ def _sanitize_clip_list(clips, fallbacks=()):
     return out
 
 
+def _is_pair1_visual_channel(channel_slug: str) -> bool:
+    return str(channel_slug or "").lower() in {
+        "ch1_serdab_alasateer", "ch8_mythic_vault_en",
+        "fb_ch1_mythic_lore", "fb_ch6_mythic_vault_en",
+    }
+
+
 def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[str, Any]], kind: str) -> None:
     """Fail before retime/concat if any required real I2V segment is absent."""
     expected = len(scenes)
@@ -963,7 +970,8 @@ def render_vertical_reel(
     lang: str = "",
     channel_title: str = "",
 ) -> bool:
-    _require_complete_motion_clips(video_clips, scenes, "vertical reel")
+    if _is_pair1_visual_channel(channel_slug):
+        _require_complete_motion_clips(video_clips, scenes, "pair-1 vertical reel")
     try:
         return render_v14_glassmorphic_master_reel(
             video_clips=video_clips,
@@ -1261,7 +1269,8 @@ def render_horizontal_documentary(
     - يحفظ غلاف 16:9 عالي التباين (cover_16x9_*.jpg/.png) ويثبته في الإطار 0 (0.04ث) ويرفعه عبر API المنصة.
     - لا يرسم شاشة نهاية وهمية داخل المشهد الأخير (لأن شاشة النهاية تُضبط برمجياً في إعدادات المنصة).
     """
-    _require_complete_motion_clips(video_clips, scenes, "horizontal documentary")
+    if _is_pair1_visual_channel(channel_slug):
+        _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal documentary")
     from render_v10_master_shorts import (
         CHANNEL_ACCENT_COLORS,
         resolve_sfx_file,

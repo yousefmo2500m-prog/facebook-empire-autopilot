@@ -33,13 +33,18 @@ _EXHAUSTED_FLUX_TOKENS = set()
 _ANON_HF_LOCAL = threading.local()
 
 
-def _anon_hf_client(space: str):
-    """Cached per worker: use public ZeroGPU Spaces without secrets when enabled.
+def _is_pair1_run() -> bool:
+    """Scope the current quota/prompt safeguards to pair 1 as requested."""
+    pair = (os.environ.get("EQ_PAIR_NUM") or os.environ.get("EMPIRE_PAIR_ID") or "").strip()
+    return pair in ("1", "01")
 
-    Hugging Face may serve a Space from multiple replicas. Gradio's client can send
-    the result-file download to a different replica than the one that created the
-    temporary /tmp/gradio file, which returns 403 "File not allowed". Discover the
-    replica from the public config response and pin all calls/downloads to its host.
+
+def _anon_hf_client(space: str):
+    """Cached per worker; keep this path anonymous, with replica pinning only for pair 1.
+
+    Hugging Face may serve a Space from multiple replicas. For pair 1, pin the client
+    to the replica that answers the public config probe so Gradio does not download a
+    temporary /tmp/gradio result from the wrong replica (403 File not allowed).
     """
     clients = getattr(_ANON_HF_LOCAL, "clients", None)
     if clients is None:
@@ -51,18 +56,19 @@ def _anon_hf_client(space: str):
         # Explicit False is essential: token=None silently reuses HF_TOKEN from the
         # runner, which would spend the user's ZeroGPU quota despite this being
         # intended as an anonymous/public fallback.
-        slug = re.sub(r"[^a-z0-9-]", "-", space.lower().replace("/", "-"))
         src = space
-        try:
-            probe = requests.get(f"https://{slug}.hf.space/config", timeout=15)
-            replica = (probe.headers.get("x-proxied-replica") or "").strip()
-            if probe.ok and re.fullmatch(r"[a-zA-Z0-9-]+", replica):
-                src = f"https://{slug}--{replica}.hf.space"
-                print(f"[i] Anonymous HF Space pinned to replica {replica} for result-file routing")
-            else:
-                print(f"[!] Could not pin anonymous HF Space replica (HTTP {probe.status_code}); using standard Space routing")
-        except Exception as e:
-            print(f"[!] Anonymous HF replica discovery failed ({type(e).__name__}); using standard Space routing")
+        if _is_pair1_run():
+            slug = re.sub(r"[^a-z0-9-]", "-", space.lower().replace("/", "-"))
+            try:
+                probe = requests.get(f"https://{slug}.hf.space/config", timeout=15)
+                replica = (probe.headers.get("x-proxied-replica") or "").strip()
+                if probe.ok and re.fullmatch(r"[a-zA-Z0-9-]+", replica):
+                    src = f"https://{slug}--{replica}.hf.space"
+                    print(f"[i] Pair-1 anonymous HF Space pinned to replica {replica} for result-file routing")
+                else:
+                    print(f"[!] Pair-1 replica discovery unavailable (HTTP {probe.status_code}); using standard routing")
+            except Exception as e:
+                print(f"[!] Pair-1 replica discovery failed ({type(e).__name__}); using standard Space routing")
         client = Client(src, token=False, verbose=False)
         clients[space] = client
     return client
@@ -162,10 +168,10 @@ def _quota_guard(kind: str) -> bool:
         import quota_guard as _qg
     except Exception:
         _qg = None
-    if _qg is not None and _qg.is_exhausted():
+    if _is_pair1_run() and _qg is not None and _qg.is_exhausted():
         with _QUOTA_LOCK:
             _QUOTA_STATE["hard_stop"] = True
-        print(f"[🛑 QUOTA-GUARD] وقف {kind}: حارس الحصة العام أعلن نفاد أحد المسارات.")
+        print(f"[🛑 QUOTA-GUARD] الزوج 1: وقف {kind} بعد نفاد حصة أحد المسارات.")
         return False
     with _QUOTA_LOCK:
         if _QUOTA_STATE["hard_stop"]:
@@ -243,11 +249,11 @@ def default_style_anchor(channel_slug: str = "", topic: str = "", lang: str = ""
     seed = f"{channel_slug}|{topic}|{lang}"
     h = int(hashlib.md5(seed.encode("utf-8")).hexdigest()[:8], 16)
     palettes = [
-        "warm desert-gold accents with deep blue shadows, never an overall yellow cast",
+        "warm desert-gold and deep amber shadow palette",
         "cold slate-blue and bone-white palette",
-        "bronze highlights, oxblood accents and charcoal shadows",
-        "dusty rose accents, sand and ink-black",
-        "olive-bronze accents and midnight-teal shadows",
+        "bronze, oxblood and charcoal palette",
+        "dusty rose, sand and ink-black palette",
+        "olive-bronze and midnight-teal palette",
     ]
     lenses = ["anamorphic 35mm, shallow depth of field", "spherical 50mm, deep focus",
               "anamorphic 50mm, gentle lens breathing"]
@@ -385,13 +391,14 @@ def generate_flux_image(
     """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) عبر black-forest-labs/FLUX.1-schnell بدون أي علامات مائية."""
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        import quota_guard as _qg_img
-        if _qg_img.is_exhausted():
-            print(f"[🛑 QUOTA-GUARD] تخطي صورة المشهد #{call_idx+1}: مسار التوليد متوقف حتى تجدد الحصة.")
-            return False
-    except Exception:
-        pass
+    if _is_pair1_run():
+        try:
+            import quota_guard as _qg_img
+            if _qg_img.is_exhausted():
+                print(f"[🛑 QUOTA-GUARD] الزوج 1: تخطي صورة المشهد #{call_idx+1} بعد نفاد الحصة.")
+                return False
+        except Exception:
+            pass
     enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
     target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
@@ -425,42 +432,43 @@ def generate_flux_image(
             raise RuntimeError("hf_preferred_by_env")
         import io
         import urllib.parse
-        # Put the approved grade before the scene, and retain enough scene text. The old
-        # 300-character slice silently discarded Phase 1/2 palette guidance appended at
-        # the end of the enriched prompt, allowing a flat yellow/amber wash.
-        anchor = style_anchor()
-        pair1_grade = (
-            "Deep midnight-blue and emerald-teal shadows dominate; vivid jewel-tone contrast; "
-            "copper/bronze only as small focal highlights; clean neutral stone; no global yellow/orange wash, "
-            "no sepia, no monochrome amber. "
-            if ("midnight-blue and emerald-teal" in anchor.lower()) else ""
-        )
-        scene_text = re.sub(r"\s+", " ", enriched_prompt).strip()[:900]
-        short_clean_p = (
-            "Photorealistic cinematic 35mm film frame, rich high-contrast natural color, dramatic volumetric light. "
-            f"{pair1_grade}Maintain this film grade: {anchor[:500]}. "
-            f"Scene: {scene_text}. "
-            "No text, no watermark, no logo, no people, no person, no human, no face, no body, "
-            "no yellow cast, no sepia, no washed-out monochrome."
-        )
+        if _is_pair1_run():
+            # Pair 1 only: front-load its approved grade and retain enough of the scene.
+            # The old 300-char slice dropped Phase 1/2 palette guidance at the prompt tail.
+            anchor = style_anchor()
+            scene_text = re.sub(r"\s+", " ", enriched_prompt).strip()[:900]
+            short_clean_p = (
+                "Photorealistic cinematic 35mm frame; deep midnight-blue and emerald-teal shadows dominate; "
+                "vivid jewel-tone contrast; copper/bronze only as localized artifact highlights; clean neutral stone; "
+                "dramatic volumetric chiaroscuro; no global yellow/orange wash, no sepia. "
+                f"Maintain this film grade: {anchor[:500]}. Scene: {scene_text}. "
+                "No text, watermark, logo, people, faces, hands, yellow cast, or washed-out monochrome."
+            )
+            request_w, request_h = (432, 768) if is_vertical else (768, 432)
+        else:
+            # Preserve the existing behavior for all other pairs.
+            short_clean_p = (
+                "photorealistic cinematic 35mm film frame, dramatic natural lighting, "
+                f"realistic physical materials: {enriched_prompt[:300]}. "
+                "No text, no watermark, no logo, no people, no person, no human, no face, no body."
+            )
+            request_w, request_h = (768, 768)
         q_enc = urllib.parse.quote(short_clean_p)
         seed_val = 2026 + call_idx * 17
-        # Request the final aspect ratio within the no-key Classic free area ceiling;
-        # this avoids generating a square and throwing away the sides for 9:16/16:9.
-        request_w, request_h = (432, 768) if is_vertical else (768, 432)
         p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={request_w}&height={request_h}&seed={seed_val}&nologo=true"
         with _POLLINATIONS_LOCK:
             wait = max(0.0, _POLLINATIONS_MIN_INTERVAL_SEC - (time.monotonic() - _POLLINATIONS_LAST_CALL[0]))
             if wait:
                 print(f"[Pollinations free limit] waiting {wait:.0f}s before next image request")
                 time.sleep(wait)
-            try:
-                import quota_guard as _qg_pace
-                if _qg_pace.is_exhausted():
-                    print("[🛑 QUOTA-GUARD] Pollinations request cancelled after another worker exhausted the run quota.")
-                    return False
-            except Exception:
-                pass
+            if _is_pair1_run():
+                try:
+                    import quota_guard as _qg_pace
+                    if _qg_pace.is_exhausted():
+                        print("[🛑 QUOTA-GUARD] الزوج 1: أُلغيت صورة منتظرة بعد نفاد الحصة.")
+                        return False
+                except Exception:
+                    pass
             _POLLINATIONS_LAST_CALL[0] = time.monotonic()
             try:
                 rp = requests.get(p_url, timeout=75)
@@ -1027,7 +1035,7 @@ def animate_image_to_hd_video(
     # it is still real I2V (never a Ken Burns/static fallback).
     if (not animated_ok and
         os.environ.get("EQ_ANON_HF_FALLBACK", "1").strip().lower() not in ("0", "false", "off") and
-        time.monotonic() <= _I2V_DEADLINE and _quota_guard("Anonymous HF LTX")):
+        time.monotonic() <= _I2V_DEADLINE and (not _is_pair1_run() or _quota_guard("Anonymous HF LTX"))):
         try:
             from gradio_client import handle_file
             client = _anon_hf_client("Lightricks/ltx-video-distilled")
@@ -1057,14 +1065,18 @@ def animate_image_to_hd_video(
         except Exception as e:
             err_s = str(e)
             low_err = err_s.lower()
-            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {err_s[:420]}")
-            if ("401" in low_err or "repository not found" in low_err or "unauthorized" in low_err
-                    or "zerogpu quota" in low_err or "no gpu was available" in low_err):
-                # Anonymous ZeroGPU is a small shared allowance. A quota rejection or
-                # repeated no-GPU wait stops the entire run; don't fan out more jobs.
+            err_limit = 420 if _is_pair1_run() else 140
+            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {err_s[:err_limit]}")
+            auth_denied = "401" in low_err or "repository not found" in low_err or "unauthorized" in low_err
+            anon_capacity_denied = _is_pair1_run() and ("zerogpu quota" in low_err or "no gpu was available" in low_err)
+            if auth_denied or anon_capacity_denied:
+                # Preserve the old auth-denial behavior for other runs; only pair 1
+                # also fails closed on anonymous ZeroGPU quota/capacity rejection.
                 try:
                     import quota_guard as _qg_ltx
-                    _qg_ltx.mark_exhausted("Anonymous LTX denied: auth/quota exhausted or no GPU available")
+                    reason = ("Public LTX anonymous endpoint returned 401/Repository Not Found"
+                              if auth_denied else "Pair 1 anonymous LTX quota exhausted or no GPU available")
+                    _qg_ltx.mark_exhausted(reason)
                 except Exception:
                     pass
 
