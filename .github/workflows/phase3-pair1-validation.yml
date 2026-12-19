@@ -104,24 +104,43 @@ jobs:
           print('Kaggle auth and verified-account read access passed; account identifier hidden')
           PY
 
-      - name: Retrieve previous Kaggle worker log without GPU use
+      - name: Inspect existing verified Kaggle smoke kernel without GPU use
         run: |
           python - <<'PY'
+          import json, shutil, subprocess
+          from pathlib import Path
           import wan22_kaggle as w
-          owner = 'marslinomunir'
-          ref = f'{owner}/wan22-i2v-5b'
           slots = w.slots_with_usernames()
-          slot = next((s for s in slots if (s.get('username') or '').lower() == owner), None)
-          if not slot:
-              print('Previous worker log unavailable: no read credential for its account')
-          else:
-              try:
-                  api = w._api(slot['username'], slot['key'])
-                  logs = str(api.kernels_logs(ref) or '')
-                  print('[PREVIOUS KAGGLE WORKER LOG TAIL]')
-                  print(logs[-6000:] if logs else '(Kaggle returned an empty worker log)')
-              except Exception as e:
-                  print(f'Previous worker log fetch failed: {type(e).__name__}: {str(e)[:240]}')
+          slot = w.select_slot(slots, 0)
+          username = (slot.get('username') or '').strip().lower()
+          if username not in {u.lower() for u in w.verified_users()}:
+              raise SystemExit('No verified Kaggle slot available for status-only inspection')
+          api = w._api(username, slot['key'])
+          ref = f'{username}/wan22-i2v-5b'
+          status = w._status_text(api.kernels_status(ref))
+          print(f'Existing Kaggle smoke kernel status: {status}')
+          try:
+              logs = str(api.kernels_logs(ref) or '')
+              print('[EXISTING KAGGLE WORKER LOG TAIL]')
+              print(logs[-6000:] if logs else '(empty worker log)')
+          except Exception as e:
+              print(f'Worker log fetch unavailable: {type(e).__name__}: {str(e)[:240]}')
+          outdir = Path('output/kaggle_smoke_recovery')
+          outdir.mkdir(parents=True, exist_ok=True)
+          try:
+              files, _ = api.kernels_output(ref, str(outdir), force=True, quiet=True)
+              candidates = [Path(x) for x in (files or []) if str(x).lower().endswith('.mp4')]
+              candidates += [x for x in outdir.rglob('*.mp4') if x not in candidates]
+              if candidates and candidates[0].exists():
+                  dest = Path('output/phase3_preflight_clip.mp4')
+                  shutil.copy2(candidates[0], dest)
+                  meta = subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type','-of','json',str(dest)],text=True)
+                  kinds = {x.get('codec_type') for x in json.loads(meta).get('streams',[])}
+                  print(f'Recovered existing smoke MP4: {dest.stat().st_size} bytes, streams={sorted(kinds)}')
+              else:
+                  print('No MP4 available from the existing Kaggle kernel yet')
+          except Exception as e:
+              print(f'Existing kernel output not ready: {type(e).__name__}: {str(e)[:240]}')
           PY
 
       - name: One motion smoke test before full quota spend

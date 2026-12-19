@@ -1,1 +1,1 @@
-Kaggle verified account read check passed. Run one Kaggle-only smoke using the verified account; do not invoke HF ZeroGPU, do not render pair 1 yet, and do not publish.
+No-GPU status-only check: inspect existing verified Kaggle smoke kernel, retrieve its logs/output if ready, and do not submit another kernel, use HF ZeroGPU, render, or publish.
