@@ -162,6 +162,11 @@ def _quota_guard(kind: str) -> bool:
         import quota_guard as _qg
     except Exception:
         _qg = None
+    if _qg is not None and _qg.is_exhausted():
+        with _QUOTA_LOCK:
+            _QUOTA_STATE["hard_stop"] = True
+        print(f"[🛑 QUOTA-GUARD] وقف {kind}: حارس الحصة العام أعلن نفاد أحد المسارات.")
+        return False
     with _QUOTA_LOCK:
         if _QUOTA_STATE["hard_stop"]:
             if _qg is not None:
@@ -224,16 +229,25 @@ def style_anchor() -> str:
 
 
 def default_style_anchor(channel_slug: str = "", topic: str = "", lang: str = "") -> str:
-    """توقيع حتمي من القناة + الموضوع — التوأم يشاركه كمان (نفس المقاطع)."""
+    """Deterministic film signature; pair-1 twins share one non-yellow grade."""
+    slug = str(channel_slug or "").lower()
+    if any(k in slug for k in ("ch1_serdab_alasateer", "ch8_mythic_vault_en", "mythic_vault")):
+        return (
+            "same film and identical grade across Arabic and English: ARRI Alexa 35mm, "
+            "deep midnight-blue and emerald-teal shadows dominate the frame, vivid jewel-tone contrast, "
+            "restrained copper/bronze highlights only on the story artifact, clean neutral stone highlights, "
+            "dramatic chiaroscuro with rich detail; absolutely no global yellow/orange wash, no sepia, "
+            "no monochrome amber grade, natural film grain, no text, no watermark"
+        )
     import hashlib
     seed = f"{channel_slug}|{topic}|{lang}"
     h = int(hashlib.md5(seed.encode("utf-8")).hexdigest()[:8], 16)
     palettes = [
-        "warm desert-gold and deep amber shadow palette",
+        "warm desert-gold accents with deep blue shadows, never an overall yellow cast",
         "cold slate-blue and bone-white palette",
-        "bronze, oxblood and charcoal palette",
-        "dusty rose, sand and ink-black palette",
-        "olive-bronze and midnight-teal palette",
+        "bronze highlights, oxblood accents and charcoal shadows",
+        "dusty rose accents, sand and ink-black",
+        "olive-bronze accents and midnight-teal shadows",
     ]
     lenses = ["anamorphic 35mm, shallow depth of field", "spherical 50mm, deep focus",
               "anamorphic 50mm, gentle lens breathing"]
@@ -371,6 +385,13 @@ def generate_flux_image(
     """توليد كادر تصوير سينمائي حي 35mm بدقة 768x1344 (9:16) أو 1344x768 (16:9) عبر black-forest-labs/FLUX.1-schnell بدون أي علامات مائية."""
     out_img = Path(out_img)
     out_img.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        import quota_guard as _qg_img
+        if _qg_img.is_exhausted():
+            print(f"[🛑 QUOTA-GUARD] تخطي صورة المشهد #{call_idx+1}: مسار التوليد متوقف حتى تجدد الحصة.")
+            return False
+    except Exception:
+        pass
     enriched_prompt = _quality_cinematic(_enrich_cinematic_prompt(prompt, is_vertical=is_vertical, angle_variant=angle_variant), is_vertical)
     target_w, target_h = (768, 1344) if is_vertical else (1344, 768)
 
@@ -404,21 +425,42 @@ def generate_flux_image(
             raise RuntimeError("hf_preferred_by_env")
         import io
         import urllib.parse
+        # Put the approved grade before the scene, and retain enough scene text. The old
+        # 300-character slice silently discarded Phase 1/2 palette guidance appended at
+        # the end of the enriched prompt, allowing a flat yellow/amber wash.
+        anchor = style_anchor()
+        pair1_grade = (
+            "Deep midnight-blue and emerald-teal shadows dominate; vivid jewel-tone contrast; "
+            "copper/bronze only as small focal highlights; clean neutral stone; no global yellow/orange wash, "
+            "no sepia, no monochrome amber. "
+            if ("midnight-blue and emerald-teal" in anchor.lower()) else ""
+        )
+        scene_text = re.sub(r"\s+", " ", enriched_prompt).strip()[:900]
         short_clean_p = (
-            f"photorealistic cinematic 35mm film frame, dramatic natural lighting, "
-            f"realistic physical materials: {enriched_prompt[:300]}. "
-            f"No text, no watermark, no logo, no people, no person, no human, no face, no body."
+            "Photorealistic cinematic 35mm film frame, rich high-contrast natural color, dramatic volumetric light. "
+            f"{pair1_grade}Maintain this film grade: {anchor[:500]}. "
+            f"Scene: {scene_text}. "
+            "No text, no watermark, no logo, no people, no person, no human, no face, no body, "
+            "no yellow cast, no sepia, no washed-out monochrome."
         )
         q_enc = urllib.parse.quote(short_clean_p)
         seed_val = 2026 + call_idx * 17
-        # The no-key Classic route uses its free default model (Sana); asking for Flux/Turbo
-        # or >768x768 contributed to the prior burst of failed requests.
-        p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width=768&height=768&seed={seed_val}&nologo=true"
+        # Request the final aspect ratio within the no-key Classic free area ceiling;
+        # this avoids generating a square and throwing away the sides for 9:16/16:9.
+        request_w, request_h = (432, 768) if is_vertical else (768, 432)
+        p_url = f"https://image.pollinations.ai/prompt/{q_enc}?width={request_w}&height={request_h}&seed={seed_val}&nologo=true"
         with _POLLINATIONS_LOCK:
             wait = max(0.0, _POLLINATIONS_MIN_INTERVAL_SEC - (time.monotonic() - _POLLINATIONS_LAST_CALL[0]))
             if wait:
                 print(f"[Pollinations free limit] waiting {wait:.0f}s before next image request")
                 time.sleep(wait)
+            try:
+                import quota_guard as _qg_pace
+                if _qg_pace.is_exhausted():
+                    print("[🛑 QUOTA-GUARD] Pollinations request cancelled after another worker exhausted the run quota.")
+                    return False
+            except Exception:
+                pass
             _POLLINATIONS_LAST_CALL[0] = time.monotonic()
             try:
                 rp = requests.get(p_url, timeout=75)
@@ -985,7 +1027,7 @@ def animate_image_to_hd_video(
     # it is still real I2V (never a Ken Burns/static fallback).
     if (not animated_ok and
         os.environ.get("EQ_ANON_HF_FALLBACK", "1").strip().lower() not in ("0", "false", "off") and
-        time.monotonic() <= _I2V_DEADLINE):
+        time.monotonic() <= _I2V_DEADLINE and _quota_guard("Anonymous HF LTX")):
         try:
             from gradio_client import handle_file
             client = _anon_hf_client("Lightricks/ltx-video-distilled")
@@ -1014,13 +1056,15 @@ def animate_image_to_hd_video(
                 print(f"[✓] Anonymous HF LTX I2V animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
         except Exception as e:
             err_s = str(e)
-            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {err_s[:140]}")
-            if "401" in err_s or "repository not found" in err_s.lower() or "unauthorized" in err_s.lower():
-                # Fail closed: don't burn time on hundreds of fresh keyframes when the
-                # public video endpoint has denied this runner.
+            low_err = err_s.lower()
+            print(f"[!] Anonymous HF LTX unavailable for scene #{call_idx+1}: {err_s[:420]}")
+            if ("401" in low_err or "repository not found" in low_err or "unauthorized" in low_err
+                    or "zerogpu quota" in low_err or "no gpu was available" in low_err):
+                # Anonymous ZeroGPU is a small shared allowance. A quota rejection or
+                # repeated no-GPU wait stops the entire run; don't fan out more jobs.
                 try:
                     import quota_guard as _qg_ltx
-                    _qg_ltx.mark_exhausted("Public LTX anonymous endpoint returned 401/Repository Not Found")
+                    _qg_ltx.mark_exhausted("Anonymous LTX denied: auth/quota exhausted or no GPU available")
                 except Exception:
                     pass
 

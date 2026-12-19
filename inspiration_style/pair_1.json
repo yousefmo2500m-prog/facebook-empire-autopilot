@@ -91,8 +91,8 @@
     ]
   },
   "visual_style": {
-    "lighting": "إضاءة volume ودراماتيكية: god-rays / أشعة عبر غبار، إضاءة ذهب-برونز داكنة، تباين عالي (chiaroscuro)، مفيش إضاءة مسطحة",
-    "color": "ذهب/عنبر + بني حجري + أزرق ليلي عميق + أخضر زمردي — مفيش ألوان نيون أو باستيل",
+    "lighting": "Dramatic high-contrast chiaroscuro with volumetric rays and visible dust; cool midnight-blue/teal fill and emerald depth dominate; warm copper/bronze light is a localized highlight on the artifact only; neutral stone whites, never an overall yellow wash.",
+    "color": "Dominant deep midnight blue, emerald green and teal; vivid jewel-tone contrast with restrained copper/bronze artifact highlights and neutral stone; no global yellow/orange cast, no monochrome amber, no sepia, no washed-out or flat grade.",
     "shots": "ماكرو على الأشياء الأثرية وتفاصيل الحجر والبردي + لقطات واسعة لمدن ضائعة + حركة كاميرا بطيئة متمهلة (dolly/orbit/crane) مش زوم ثابت",
     "motion": "الشيء نفسه بيتحول (حجر بيصير معدن، رمل بيتكون كمعلم) + جزيئات غبار عائمة + انتقالات دخان/ضباب",
     "text_on_screen": "عنوان عربي ضخم يسار، لون أصفر/ذهبي وأبيض مع حد/ظل داكن؛ عنصر بصري مميز أو شخصية قصة يمين؛ ختم القناة ثابت أعلى اليمين. لنا: أفاتار أصلي صغير في الركن فقط، لا بطل/وجه داخل مشاهد زوج 1.",

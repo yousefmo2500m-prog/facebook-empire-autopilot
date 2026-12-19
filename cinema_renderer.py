@@ -938,6 +938,19 @@ def _sanitize_clip_list(clips, fallbacks=()):
     return out
 
 
+def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[str, Any]], kind: str) -> None:
+    """Fail before retime/concat if any required real I2V segment is absent."""
+    expected = len(scenes)
+    if expected <= 0 or len(video_clips) < expected:
+        raise RuntimeError(f"{kind}: expected {expected} moving clips, received {len(video_clips)}")
+    for idx in range(expected):
+        raw = video_clips[idx]
+        path = Path(raw) if raw is not None else None
+        if path is None or not path.exists() or path.stat().st_size < 50_000:
+            name = str(path) if path is not None else "<missing path>"
+            raise RuntimeError(f"{kind}: scene {idx + 1}/{expected} has no valid real-motion clip ({name}); aborting before mux")
+
+
 def render_vertical_reel(
     video_clips: List[Path],
     audio_path: Path,
@@ -950,6 +963,7 @@ def render_vertical_reel(
     lang: str = "",
     channel_title: str = "",
 ) -> bool:
+    _require_complete_motion_clips(video_clips, scenes, "vertical reel")
     try:
         return render_v14_glassmorphic_master_reel(
             video_clips=video_clips,
@@ -1247,6 +1261,7 @@ def render_horizontal_documentary(
     - يحفظ غلاف 16:9 عالي التباين (cover_16x9_*.jpg/.png) ويثبته في الإطار 0 (0.04ث) ويرفعه عبر API المنصة.
     - لا يرسم شاشة نهاية وهمية داخل المشهد الأخير (لأن شاشة النهاية تُضبط برمجياً في إعدادات المنصة).
     """
+    _require_complete_motion_clips(video_clips, scenes, "horizontal documentary")
     from render_v10_master_shorts import (
         CHANNEL_ACCENT_COLORS,
         resolve_sfx_file,
