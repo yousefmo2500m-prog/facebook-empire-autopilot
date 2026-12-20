@@ -249,7 +249,7 @@ jobs:
           EQ_LONG_MIN_SEC: "330"
           EQ_LONG_SPLIT_SEC: "16.5"
           EQ_LONG_MULTI_ANGLE: "0"
-          EQ_FLUX_MAX_TRY: "2"
+          EQ_FLUX_MAX_TRY: "5"
           EQ_VOICE_PARALLEL: "3"
           # 🔴 بند 2/4 من ملاحظات صاحب المشروع (14-12-2026): كل المشاهد AI-generated
           # — ممنوع Pixabay/أي ستوك، وممنوع اللوحة الثابتة بالكاميرا الطالعة النازلة.

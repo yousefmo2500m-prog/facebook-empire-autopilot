@@ -108,6 +108,7 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertNotIn("  push:\n", text)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn("github.event.inputs.enable_pair1_render == 'true'", text)
+        self.assertIn('EQ_FLUX_MAX_TRY: "5"', text)
 
 
 if __name__ == "__main__":
