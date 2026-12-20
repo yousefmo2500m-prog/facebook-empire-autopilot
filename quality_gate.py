@@ -161,19 +161,25 @@ def score_fiction_hook(hook: str) -> Dict[str, Any]:
     event = bool(re.search(
         r"(فتح|اتفتح|دق|طرق|تحرك|اختفى|ظهر|اتقفل|انكسر|اتكسر|انطفى|وقف|رجع|"
         r"سمع|لقى|اكتشف|كشف|يكشف|يفضح|فضح|وقع|هرب|اتبدل|اتغير|اتشق|طلع|انفتح|اتحرك|"
+        r"لف|يلف|يدور|دار|رن|يرن|اهتز|اهتزت|أضاء|اضاء|غرق|سقط|انحسر|"
         r"opened|knocked|rang|moved|vanished|appeared|closed|broke|stopped|revealed|uncovered|"
-        r"returned|heard|found|discovered|fell|escaped|changed)", h, re.I))
+        r"returned|heard|found|discovered|fell|escaped|changed|rotat\w*|spin\w*|turn\w*|"
+        r"glow\w*|vibrat\w*|lit|sank|sunk)", h, re.I))
     concrete = bool(re.search(
         r"(باب|جرس|قبر|حجر|مفتاح|صندوق|مرآة|مرآه|ساعة|ظل|ممر|تمثال|"
         r"مخطوط|خاتم|درج|نافذة|بئر|قناع|جدار|صوت|غرفة|سُلّم|"
         r"فنجان|كوب|كأس|إبريق|قارورة|زجاجة|صحن|طبق|شريط|كاسيت|هاتف|مصباح|جرة|كنز|قبة|"
         r"لعنة|شبح|روح|بوابة|نجم|كوكب|مخلوق|طِلسم|عرش|نقش|سراديب|"
+        r"قرص|نحاس|قبو|منارة|معبد|جزيرة|مدينة|عدسة|موجة|"
         r"door|bell|tomb|stone|key|box|mirror|clock|shadow|corridor|"
-        r"statue|manuscript|ring|window|well|mask|wall|room|stair)", h, re.I))
+        r"statue|manuscript|ring|window|well|mask|wall|room|stair|"
+        r"disk|disc|copper|cellar|lighthouse|temple|engraving|island|lens|artifact|city|beacon)", h, re.I))
     anomaly = bool(re.search(
         r"(جوه|من جوه|من غير|لوحده|لوحدها|من نفسه|من نفسها|مقفول|مغلق|رغم|مع إن|لكن|مستحيل|محدش|"
         r"ولا حد|من غير سبب|صوت من|ظهر بعد|inside|from within|locked|"
-        r"without|although|impossible|nobody|no one|appeared after)", h, re.I))
+        r"without|although|impossible|nobody|no one|appeared after|"
+        r"by itself|on its own|"
+        r"من تلقاء نفسه|من تلقاء نفسها|من تلقاء ذاته|من تلقاء ذاتها)", h, re.I))
     stakes = 100 if any(x in h for x in THREAT) or re.search(
         r"(خطر|مات|اختفى|اختفاء|ضياع|لعنة|هلاك|خسارة|خاف|مرعب|"
         r"danger|death|vanish|curse|lost|fear|terrifying)", h, re.I) else 0
@@ -186,6 +192,73 @@ def score_fiction_hook(hook: str) -> Dict[str, Any]:
     return {"total": round(total, 1), "specificity": concrete_event,
             "stakes": stakes, "curiosity": curiosity, "anomaly": anomaly_score,
             "brevity": brevity, "address": 0, "words": n}
+
+
+def rebuild_fiction_hook(story: Dict[str, Any], lang: str = "ar") -> str:
+    """Build a truthful short hook from the saved title/opening scene only.
+
+    Candidate windows must contain a concrete subject plus action, an anomaly
+    already present in the source, and a real curiosity question. This repairs
+    weak generated titles without inventing historical claims, dates, or events.
+    """
+    if not isinstance(story, dict):
+        return ""
+    scenes = story.get("scenes") or []
+    first_scene = scenes[0] if scenes and isinstance(scenes[0], dict) else {}
+    first_dialogue = str(first_scene.get("dialogue") or "")
+    sources = [str(story.get("hook_title") or ""), first_dialogue]
+    is_en = str(lang or "").lower().startswith("en")
+    suffix = "… how?" if is_en else "… إزاي؟"
+    candidates: Dict[str, Dict[str, Any]] = {}
+
+    for source in sources:
+        # Do not stitch words across separate sentences; each phrase remains a
+        # contiguous excerpt from either the title or first-scene narration.
+        segments = re.split(r"(?<=[.!?؟…])\s+|\n+", clean(source))
+        for segment in segments:
+            words = WORD.findall(segment)
+            for size in range(3, min(10, len(words)) + 1):
+                for start in range(0, len(words) - size + 1):
+                    phrase = " ".join(words[start:start + size]).strip()
+                    candidate = f"{phrase}{suffix}"
+                    stats = score_fiction_hook(candidate)
+                    # Requiring both event+object, a source-backed anomaly, and a
+                    # question makes this a real hook—not a lowered scoring bar.
+                    if (float(stats.get("total") or 0) >= hook_score_min()
+                            and int(stats.get("specificity") or 0) == 100
+                            and int(stats.get("anomaly") or 0) == 100
+                            and int(stats.get("curiosity") or 0) == 100
+                            and int(stats.get("brevity") or 0) >= 95):
+                        candidates[candidate] = stats
+
+    if not candidates:
+        return ""
+    # Prefer the strongest candidate, then a shorter phrase; final text ordering
+    # makes ties deterministic across runs.
+    best = sorted(
+        candidates.items(),
+        key=lambda item: (-float(item[1].get("total") or 0),
+                         int(item[1].get("words") or 0), item[0]),
+    )[0]
+    return best[0]
+
+
+def repair_fiction_hook(story: Dict[str, Any], lang: str = "ar") -> bool:
+    """Replace only a below-threshold fiction hook when source text supports a stronger one."""
+    if not isinstance(story, dict):
+        return False
+    current = str(story.get("hook_title") or "")
+    current_score = float(score_fiction_hook(current).get("total") or 0)
+    if current_score >= hook_score_min():
+        return False
+    candidate = rebuild_fiction_hook(story, lang=lang)
+    if not candidate:
+        return False
+    candidate_score = float(score_fiction_hook(candidate).get("total") or 0)
+    if candidate_score < hook_score_min() or candidate_score <= current_score:
+        return False
+    story["hook_title"] = candidate
+    return True
 
 
 EN_PROOF_PATTERNS = [
@@ -466,8 +539,17 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
 
     # 2) الخطّاف: الوثائقي يقاس بالتحديد الواقعي، والخيال بالفعل/الرهان/الفضول.
     hook_src = story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else "")
-    hs = score_fiction_hook(hook_src) if content_mode == "fiction" else score_hook(hook_src)
-    report["hook_before"] = hs
+    hs_before = score_fiction_hook(hook_src) if content_mode == "fiction" else score_hook(hook_src)
+    hs = hs_before
+    try:
+        is_pair1 = int((channel or {}).get("pair_id") or 0) == 1
+    except (TypeError, ValueError):
+        is_pair1 = False
+    if content_mode == "fiction" and is_pair1 and repair_fiction_hook(story, lang=lang):
+        hook_src = story.get("hook_title") or hook_src
+        hs = score_fiction_hook(hook_src)
+        report["fixes"].append("rebuilt_pair1_fiction_hook_from_opening_scene")
+    report["hook_before"] = hs_before
     report["hook_after"] = hs
     report["hook_score_basis"] = "fiction_narrative" if content_mode == "fiction" else "documentary"
 

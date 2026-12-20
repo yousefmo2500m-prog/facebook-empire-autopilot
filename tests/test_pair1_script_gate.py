@@ -14,6 +14,7 @@ from script_quality_gate import (
     _estimated_gate_max_sec,
     deferable_pair1_duration_estimate,
     pair1_measured_audio_in_range,
+    autofix_script,
 )
 
 
@@ -80,6 +81,61 @@ class Pair1ScriptGateTests(unittest.TestCase):
         documentary_score = score_hook(hook)["total"]
         self.assertGreaterEqual(fiction_score, 62)
         self.assertLess(documentary_score, 62)
+
+    def test_pair1_weak_fiction_hook_is_rebuilt_from_opening_scene(self):
+        story = self.make_story()
+        story["hook_title"] = "سر الحكاية"
+        rebuilt = quality_gate.rebuild_fiction_hook(story, lang="ar")
+        self.assertTrue(rebuilt)
+        self.assertGreaterEqual(score_fiction_hook(rebuilt)["total"], 62)
+        self.assertIn("جرس", rebuilt)
+
+        story["hook_title"] = "سر الحكاية"
+        with TemporaryDirectory() as td, patch.object(quality_gate, "STATE_DIR", Path(td)):
+            report = quality_gate.enforce(
+                story,
+                {"pair_id": 1, "name": "سرداب الأساطير", "lang": "ar"},
+                verbose=False,
+            )
+        self.assertIn("rebuilt_pair1_fiction_hook_from_opening_scene", report["fixes"])
+        self.assertGreaterEqual(report["hook_after"]["total"], 62)
+        _, problems, _ = check_script(
+            story, lang="ar", channel={"pair_id": 1, "name": "سرداب الأساطير"}
+        )
+        self.assertFalse(any("قوة الخطّاف" in p for p in problems))
+
+        retry_story = self.make_story()
+        retry_story["hook_title"] = "سر الحكاية"
+        autofix_script(
+            retry_story, pair_id=1,
+            channel={"pair_id": 1, "name": "سرداب الأساطير", "lang": "ar"},
+        )
+        self.assertGreaterEqual(score_fiction_hook(retry_story["hook_title"])["total"], 62)
+
+    def test_pair1_weak_fiction_hook_rebuild_supports_english_sources(self):
+        story = {
+            "hook_title": "The old secret",
+            "scenes": [{"dialogue": "The copper disk rotated by itself inside the sealed temple."}],
+        }
+        rebuilt = quality_gate.rebuild_fiction_hook(story, lang="en")
+        self.assertTrue(rebuilt)
+        self.assertIn("by itself", rebuilt.lower())
+        self.assertGreaterEqual(score_fiction_hook(rebuilt)["total"], 62)
+
+    def test_pair1_generic_opening_still_fails_closed_below_hook_minimum(self):
+        story = self.make_story()
+        story["hook_title"] = "سر الحكاية"
+        story["scenes"][0]["dialogue"] = "كان المساء هادئاً فوق الطريق القديم."
+        self.assertEqual(quality_gate.rebuild_fiction_hook(story, lang="ar"), "")
+        self.assertFalse(quality_gate.repair_fiction_hook(story, lang="ar"))
+        self.assertEqual(story["hook_title"], "سر الحكاية")
+        self.assertEqual(quality_gate.hook_score_min(), 62.0)
+        ok, problems, stats = check_script(
+            story, lang="ar", channel={"pair_id": 1, "name": "سرداب الأساطير"}
+        )
+        self.assertFalse(ok)
+        self.assertTrue(any("قوة الخطّاف" in problem for problem in problems))
+        self.assertLess(stats["hook_score"], 62)
 
     def test_fiction_gate_does_not_require_real_dates_or_proof_density(self):
         ok, problems, stats = check_script(

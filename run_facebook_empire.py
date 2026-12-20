@@ -1012,7 +1012,7 @@ def execute_channel_pipeline(
                 autofix_script as _autofix,
                 deferable_pair1_duration_estimate as _defer_pair1_duration,
             )
-            story = _autofix(story, pair_id=channel.get("pair_id"))
+            story = _autofix(story, pair_id=channel.get("pair_id"), channel=channel)
             _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
             _retry = 0
             # قصة توأم جاهزة (مترجمة من العربية المعتمدة): إعادة توليدها هنا بتضيّع
@@ -1033,7 +1033,7 @@ def execute_channel_pipeline(
                 print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
                 _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
                                            gate_feedback=_st_probs)
-                _alt = _autofix(_alt, pair_id=channel.get("pair_id"))
+                _alt = _autofix(_alt, pair_id=channel.get("pair_id"), channel=channel)
                 _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
                 if _alt_ok:
                     story, _st_ok, _st_probs, _st_stats = _alt, True, [], _alt_stats
@@ -1055,7 +1055,7 @@ def execute_channel_pipeline(
                         _before = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
                         story = _tighten(story, _llm, lang=lang)
                         _after = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
-                        story = _autofix(story, pair_id=channel.get("pair_id"))
+                        story = _autofix(story, pair_id=channel.get("pair_id"), channel=channel)
                         _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
                         print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e:
@@ -1076,7 +1076,7 @@ def execute_channel_pipeline(
                             pass
                         if _llm3 is not None:
                             story = _strengthen(story, _llm3, lang=lang)
-                            story = _autofix(story, pair_id=channel.get("pair_id"))
+                            story = _autofix(story, pair_id=channel.get("pair_id"), channel=channel)
                             _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
                             print(f"[ScriptGate] 💉 حقن الأدلة الوثائقية: {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e3:

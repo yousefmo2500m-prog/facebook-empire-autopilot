@@ -504,7 +504,9 @@ def finalize_endings(story: Dict[str, Any]) -> Dict[str, Any]:
     return story
 
 
-def autofix_script(story: Dict[str, Any], pair_id: Any = 0) -> Dict[str, Any]:
+def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
+                   channel: Optional[Dict[str, Any]] = None,
+                   content_mode: Optional[str] = None) -> Dict[str, Any]:
     """إصلاحات حتمية على السكربت: اللايك + الوش القريب + الحشو + الأرقام العشوائية."""
     scenes = story.get("scenes") or []
     if not scenes:
@@ -547,6 +549,25 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0) -> Dict[str, Any]:
         is_pair1 = int(pair_id or 0) == 1
     except (TypeError, ValueError):
         is_pair1 = False
+    if is_pair1:
+        # Apply the same source-backed repair to generated fiction retries, not
+        # only the first story. Documentary hooks retain their own scoring rules.
+        mode = str(content_mode or story.get("content_mode") or "").strip().lower()
+        if channel is not None:
+            try:
+                from inspiration_policy import content_mode_for
+                mode = content_mode_for(channel)
+            except Exception:
+                pass
+        if mode == "fiction":
+            try:
+                from quality_gate import repair_fiction_hook
+                hook_text = str(story.get("hook_title") or "") + " " + str(scenes[0].get("dialogue") or "")
+                hook_lang = str(story.get("lang") or ("en" if re.search(r"[A-Za-z]{3,}", hook_text) else "ar"))
+                if repair_fiction_hook(story, lang=hook_lang):
+                    print(f"[ScriptGate] Rebuilt weak Pair-1 fiction hook from opening scene: {story['hook_title']}")
+            except Exception as _hook_error:
+                print(f"[ScriptGate] Pair-1 hook repair unavailable: {type(_hook_error).__name__}")
     total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)
     if total > 145 and not is_pair1:
         order = sorted(range(len(scenes) - 1), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
