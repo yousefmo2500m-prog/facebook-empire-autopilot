@@ -20,7 +20,7 @@ class Pair1QuotaRotationTests(unittest.TestCase):
     def setUp(self):
         self._env = {
             key: os.environ.get(key)
-            for key in ("EQ_PAIR_NUM", "EMPIRE_PAIR_ID", "EQ_IMAGE_ORDER", "EQ_FLUX_MAX_TRY", "EQ_ANON_HF_FALLBACK", "CF_ACCOUNT_ID", "CF_API_TOKEN")
+            for key in ("EQ_PAIR_NUM", "EMPIRE_PAIR_ID", "EQ_IMAGE_ORDER", "EQ_FLUX_MAX_TRY", "EQ_ANON_HF_FALLBACK", "EQ_PAIR1_LTX_QUOTA_CANDIDATES", "CF_ACCOUNT_ID", "CF_API_TOKEN")
         }
         os.environ["EQ_PAIR_NUM"] = "01"
         os.environ["EMPIRE_PAIR_ID"] = "1"
@@ -30,13 +30,18 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         os.environ.pop("CF_ACCOUNT_ID", None)
         os.environ.pop("CF_API_TOKEN", None)
         self._old_exhausted = set(visual_engine._EXHAUSTED_FLUX_TOKENS)
+        self._old_ltx_exhausted = set(visual_engine._EXHAUSTED_LTX_TOKENS)
+        self._old_pair1_ltx_used = set(visual_engine._PAIR1_USED_LTX_TOKENS)
         self._old_fail_streak = visual_engine._FLUX_FAIL_STREAK
+        self._old_rotation_idx = visual_engine._HF_ROTATION_IDX
         self._state_tmp = tempfile.TemporaryDirectory()
         self._flag_path_patch = patch.object(
             quota_guard, "_FLAG_PATH", Path(self._state_tmp.name) / "quota_exhausted.flag"
         )
         self._flag_path_patch.start()
         visual_engine._EXHAUSTED_FLUX_TOKENS.clear()
+        visual_engine._EXHAUSTED_LTX_TOKENS.clear()
+        visual_engine._PAIR1_USED_LTX_TOKENS.clear()
         visual_engine._FLUX_FAIL_STREAK = 0
         quota_guard.reset()
 
@@ -48,7 +53,12 @@ class Pair1QuotaRotationTests(unittest.TestCase):
                 os.environ[key] = value
         visual_engine._EXHAUSTED_FLUX_TOKENS.clear()
         visual_engine._EXHAUSTED_FLUX_TOKENS.update(self._old_exhausted)
+        visual_engine._EXHAUSTED_LTX_TOKENS.clear()
+        visual_engine._EXHAUSTED_LTX_TOKENS.update(self._old_ltx_exhausted)
+        visual_engine._PAIR1_USED_LTX_TOKENS.clear()
+        visual_engine._PAIR1_USED_LTX_TOKENS.update(self._old_pair1_ltx_used)
         visual_engine._FLUX_FAIL_STREAK = self._old_fail_streak
+        visual_engine._HF_ROTATION_IDX = self._old_rotation_idx
         quota_guard.reset()
         self._flag_path_patch.stop()
         self._state_tmp.cleanup()
@@ -100,6 +110,151 @@ class Pair1QuotaRotationTests(unittest.TestCase):
             self.assertEqual(visual_engine._flux_space_for_attempt(attempt, pair1=True), "black-forest-labs/FLUX.1-schnell")
         self.assertEqual(visual_engine._flux_space_for_attempt(4, pair1=False), "black-forest-labs/FLUX.1-dev")
         self.assertEqual(visual_engine._flux_space_for_attempt(60, pair1=False), "black-forest-labs/FLUX.1-schnell")
+
+    def test_pair1_ltx_quota_rotation_reserves_distinct_accounts_with_fixed_cap(self):
+        tokens = ["ltx-A", "ltx-B", "ltx-C"]
+        visual_engine._HF_ROTATION_IDX = 0
+        with patch.dict(os.environ, {"EQ_PAIR1_LTX_QUOTA_CANDIDATES": "5"}), \
+                patch.object(
+                    visual_engine,
+                    "_get_hf_tokens",
+                    side_effect=lambda excluded=None: [t for t in tokens if t not in (excluded or set())],
+                ):
+            first = visual_engine._next_pair1_ltx_token(offset=0)
+            visual_engine._EXHAUSTED_LTX_TOKENS.add(first)
+            second = visual_engine._next_pair1_ltx_token(offset=1)
+            third = visual_engine._next_pair1_ltx_token(offset=2)
+
+        self.assertEqual(visual_engine._pair1_ltx_candidate_limit(30), 5)
+        self.assertEqual(visual_engine._pair1_ltx_candidate_limit(2), 2)
+        self.assertEqual(len({first, second, third}), 3)
+        self.assertEqual(visual_engine._PAIR1_USED_LTX_TOKENS, {first, second, third})
+
+    def test_pair1_ltx_rejects_only_exhausted_accounts_then_uses_available_quota(self):
+        tokens = ["ltx-A", "ltx-B", "ltx-C"]
+        calls = []
+
+        class Job:
+            def __init__(self, call_number, video_path):
+                self.call_number = call_number
+                self.video_path = video_path
+
+            def result(self, timeout):
+                if self.call_number < 3:
+                    raise RuntimeError("ZeroGPU quota refusal: 120s requested vs -60s left")
+                return (str(self.video_path),)
+
+        class Client:
+            def __init__(self, space, token, verbose=False):
+                self.token = token
+
+            def submit(self, **kwargs):
+                calls.append(self.token)
+                return Job(len(calls), source_video)
+
+        fake_module = types.ModuleType("gradio_client")
+        fake_module.Client = Client
+        fake_module.handle_file = lambda path: path
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            image_path = root / "input.jpg"
+            Image.effect_noise((256, 256), 90).convert("RGB").save(image_path, quality=95)
+            source_video = root / "source.mp4"
+            source_video.write_bytes(b"v" * 60_000)
+            output = root / "output.mp4"
+
+            def fake_ffmpeg(args, **kwargs):
+                Path(args[-1]).write_bytes(b"o" * 30_000)
+                return types.SimpleNamespace(returncode=0, stderr="")
+
+            with patch.dict(os.environ, {"EQ_PAIR1_LTX_QUOTA_CANDIDATES": "3", "EQ_MAX_I2V_ATTEMPTS": "1"}), \
+                    patch.dict(sys.modules, {"gradio_client": fake_module}), \
+                    patch.object(
+                        visual_engine, "_get_hf_tokens",
+                        side_effect=lambda excluded=None: [t for t in tokens if t not in (excluded or set())],
+                    ), \
+                    patch.object(visual_engine, "_quota_guard", return_value=True), \
+                    patch.object(visual_engine, "_hf_note_spend"), \
+                    patch.object(visual_engine, "_probe_video_duration", return_value=5.0), \
+                    patch.object(visual_engine.subprocess, "run", side_effect=fake_ffmpeg):
+                result = visual_engine.animate_image_to_hd_video(
+                    image_path, "Animate the artifact naturally", output,
+                    is_vertical=False, duration_sec=5.0, call_idx=0,
+                )
+                output_size = output.stat().st_size if output.exists() else 0
+
+        self.assertTrue(result)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(set(calls)), 3)
+        self.assertFalse(quota_guard.is_exhausted())
+        self.assertGreater(output_size, 20_000)
+
+    def test_pair1_uses_one_kaggle_i2v_fallback_after_bounded_hf_quota_refusals(self):
+        tokens = ["ltx-A", "ltx-B"]
+        hf_calls = []
+        kaggle_calls = []
+
+        class Job:
+            def result(self, timeout):
+                raise RuntimeError("ZeroGPU quota refusal: 120s requested vs -60s left")
+
+        class Client:
+            def __init__(self, space, token, verbose=False):
+                self.token = token
+
+            def submit(self, **kwargs):
+                hf_calls.append(self.token)
+                return Job()
+
+        def generate_kaggle(**kwargs):
+            kaggle_calls.append(kwargs)
+            Path(kwargs["out_mp4"]).write_bytes(b"k" * 60_000)
+            return {"success": True, "seconds": 5.0}
+
+        fake_gradio = types.ModuleType("gradio_client")
+        fake_gradio.Client = Client
+        fake_gradio.handle_file = lambda path: path
+        fake_kaggle = types.ModuleType("wan22_kaggle")
+        fake_kaggle.enabled = lambda: True
+        fake_kaggle.generate_wan22_clip = generate_kaggle
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            image_path = root / "input.jpg"
+            Image.effect_noise((256, 256), 90).convert("RGB").save(image_path, quality=95)
+            output = root / "output.mp4"
+
+            def fake_ffmpeg(args, **kwargs):
+                Path(args[-1]).write_bytes(b"o" * 30_000)
+                return types.SimpleNamespace(returncode=0, stderr="")
+
+            with patch.dict(os.environ, {
+                    "EQ_PAIR1_LTX_QUOTA_CANDIDATES": "2",
+                    "EQ_MAX_I2V_ATTEMPTS": "1",
+                    "EQ_WAN22_ENABLED": "1",
+                }), \
+                    patch.dict(sys.modules, {"gradio_client": fake_gradio, "wan22_kaggle": fake_kaggle}), \
+                    patch.object(
+                        visual_engine, "_get_hf_tokens",
+                        side_effect=lambda excluded=None: [t for t in tokens if t not in (excluded or set())],
+                    ), \
+                    patch.object(visual_engine, "_quota_guard", return_value=True), \
+                    patch.object(visual_engine, "_hf_note_spend"), \
+                    patch.object(visual_engine, "_probe_video_duration", return_value=5.0), \
+                    patch.object(visual_engine.subprocess, "run", side_effect=fake_ffmpeg):
+                result = visual_engine.animate_image_to_hd_video(
+                    image_path, "Animate the artifact naturally", output,
+                    is_vertical=False, duration_sec=5.0, call_idx=1,
+                )
+                output_size = output.stat().st_size if output.exists() else 0
+
+        self.assertTrue(result)
+        self.assertEqual(len(hf_calls), 2)
+        self.assertEqual(len(set(hf_calls)), 2)
+        self.assertEqual(len(kaggle_calls), 1)
+        self.assertFalse(quota_guard.is_exhausted())
+        self.assertGreater(output_size, 20_000)
 
     def test_pair1_uses_cloudflare_before_zero_gpu_candidates(self):
         client_calls = []

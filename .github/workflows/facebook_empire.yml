@@ -236,6 +236,8 @@ jobs:
         env:
           EQ_PAIR_NUM: ${{ matrix.pair_num }}
           EQ_MAX_I2V_ATTEMPTS: "1"
+          # Quota rejection only: one LTX request per distinct HF account, capped at five candidates.
+          EQ_PAIR1_LTX_QUOTA_CANDIDATES: "5"
           EQ_AI_MOTION_RETRY_ROUNDS: "1"
           # استخدم مجمع HF الموثق أولاً، ولا تخلط الحصة المجهولة بحصص صاحب المشروع.
           EQ_IMAGE_ORDER: "hf"
