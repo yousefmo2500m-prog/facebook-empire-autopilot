@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,7 +8,7 @@ from unittest.mock import patch
 
 import quality_gate
 from quality_gate import score_fiction_hook, score_hook
-from script_quality_gate import check_script, sanitize_pair1_visual_prompts
+from script_quality_gate import check_script, sanitize_pair1_visual_prompts, _estimated_gate_max_sec
 
 
 class Pair1ScriptGateTests(unittest.TestCase):
@@ -106,6 +107,30 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertIsNotNone(stats["proof_density"])
         self.assertTrue(any("كثافة الأدلة" in p for p in problems))
         self.assertTrue(any("مش وثائقي كفاية" in p for p in problems))
+
+    def test_pair1_estimate_tolerance_is_limited_and_other_pairs_unchanged(self):
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), 65.0)
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), 65.0)
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 3}, 63.0), 63.0)
+
+    def test_pair1_short_gate_tolerates_small_estimate_overrun_only(self):
+        dialogue = "جرس قديم دق داخل قبر مغلق وظهر سر جديد فجأة"
+        story = {
+            "hook_title": "الجرس دق من جوه القبر المقفول",
+            "story_core": {"protagonist":"الراوي", "want":"يفهم الصوت", "obstacle":"الباب مغلق", "turn":"ظهر سر", "ending":"انتهى الصوت"},
+            "scenes": [{
+                "dialogue": dialogue,
+                "visual_prompt": "Photorealistic brass bell in a limestone tomb, empty object-only frame.",
+                "camera": f"camera_{i}",
+                "shot_type": "wide_object_view",
+            } for i in range(14)],
+        }
+        with patch.dict(os.environ, {"EQ_WORDS_PER_SEC":"2.16", "EQ_GATE_MAX_SEC":"63.0"}):
+            _, pair1_problems, pair1_stats = check_script(story, lang="ar", channel={"pair_id":1, "name":"سرداب الأساطير"})
+            _, other_problems, _ = check_script(story, lang="ar", channel={"pair_id":3, "name":"ذاكرة الأرض"})
+        self.assertGreater(pair1_stats["est_seconds"], 63.0)
+        self.assertFalse(any("طول الكلام التقديري" in p for p in pair1_problems))
+        self.assertTrue(any("طول الكلام التقديري" in p for p in other_problems))
 
     def test_pair1_visual_prompt_sanitizer_preserves_object_action_and_removes_character(self):
         story = {"scenes": [{

@@ -160,13 +160,13 @@ def score_fiction_hook(hook: str) -> Dict[str, Any]:
     n = wc(h)
     event = bool(re.search(
         r"(فتح|اتفتح|دق|طرق|تحرك|اختفى|ظهر|اتقفل|انكسر|اتكسر|انطفى|وقف|رجع|"
-        r"سمع|لقى|اكتشف|وقع|هرب|اتبدل|اتغير|اتشق|طلع|انفتح|اتحرك|"
-        r"opened|knocked|rang|moved|vanished|appeared|closed|broke|stopped|"
+        r"سمع|لقى|اكتشف|كشف|يكشف|يفضح|فضح|وقع|هرب|اتبدل|اتغير|اتشق|طلع|انفتح|اتحرك|"
+        r"opened|knocked|rang|moved|vanished|appeared|closed|broke|stopped|revealed|uncovered|"
         r"returned|heard|found|discovered|fell|escaped|changed)", h, re.I))
     concrete = bool(re.search(
         r"(باب|جرس|قبر|حجر|مفتاح|صندوق|مرآة|مرآه|ساعة|ظل|ممر|تمثال|"
         r"مخطوط|خاتم|درج|نافذة|بئر|قناع|جدار|صوت|غرفة|سُلّم|"
-        r"فنجان|كوب|كأس|إبريق|قارورة|زجاجة|صحن|طبق|شريط|كاسيت|هاتف|مصباح|جرة|"
+        r"فنجان|كوب|كأس|إبريق|قارورة|زجاجة|صحن|طبق|شريط|كاسيت|هاتف|مصباح|جرة|كنز|قبة|"
         r"لعنة|شبح|روح|بوابة|نجم|كوكب|مخلوق|طِلسم|عرش|نقش|سراديب|"
         r"door|bell|tomb|stone|key|box|mirror|clock|shadow|corridor|"
         r"statue|manuscript|ring|window|well|mask|wall|room|stair)", h, re.I))

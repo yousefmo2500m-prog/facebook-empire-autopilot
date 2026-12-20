@@ -66,6 +66,58 @@ def sanitize_pair1_visual_prompts(story: Dict[str, Any], pair_id: Any = 1) -> in
     return fixed
 
 
+def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1) -> int:
+    """Deterministically trim only a slight Pair-1 short overrun before LLM retries.
+
+    Preserve the opening and ending. For small overages (up to 12 words), trim the
+    longest middle narration lines to a two-word safety margin under the measured
+    gate cap. Larger rewrites remain the generator's responsibility.
+    """
+    try:
+        if int(pair_id or 0) != 1 or not isinstance(story, dict):
+            return 0
+        wps = max(1.8, float(os.environ.get("EQ_WORDS_PER_SEC", "2.16")))
+        max_sec = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
+        word_cap = max(1, int(max_sec * wps) - 2)
+    except (TypeError, ValueError):
+        return 0
+    scenes = story.get("scenes") or []
+    if len(scenes) < 3 or any(not isinstance(scene, dict) for scene in scenes):
+        return 0
+    total = sum(_ar_words(scene.get("dialogue", "")) for scene in scenes)
+    excess = total - word_cap
+    if excess <= 0 or excess > 12:
+        return 0
+    original_total = total
+    middle = sorted(
+        range(1, len(scenes) - 1),
+        key=lambda i: _ar_words(scenes[i].get("dialogue", "")),
+        reverse=True,
+    )
+    for idx in middle:
+        if total <= word_cap:
+            break
+        scene = scenes[idx]
+        before = _ar_words(scene.get("dialogue", ""))
+        if before <= 6:
+            continue
+        target = max(6, before - (total - word_cap))
+        scene["dialogue"] = trim_words(scene.get("dialogue", ""), target)
+        after = _ar_words(scene.get("dialogue", ""))
+        total -= max(0, before - after)
+    return max(0, original_total - total)
+
+
+def _estimated_gate_max_sec(channel: Optional[Dict[str, Any]], configured_max: float) -> float:
+    """Allow Pair 1 a small estimate-only tolerance; measured audio still gates before images."""
+    try:
+        if int((channel or {}).get("pair_id") or 0) == 1:
+            return max(float(configured_max), min(65.0, float(configured_max) + 2.0))
+    except (TypeError, ValueError):
+        pass
+    return float(configured_max)
+
+
 def check_script(story: Dict[str, Any], lang: str = "ar",
                  channel: Optional[Dict[str, Any]] = None) -> Tuple[bool, List[str], Dict[str, Any]]:
     """يرجع (ناجح؟, قائمة المشاكل, إحصائيات)"""
@@ -95,7 +147,7 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
     stats.update(words=total_words, est_seconds=round(est_sec, 1))
     # النطاق مربوط بحدود بوابة الطول النهائية (50–60.3) + هامش أمان
     _gmin = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5"))
-    _gmax = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
+    _gmax = _estimated_gate_max_sec(channel, float(os.environ.get("EQ_GATE_MAX_SEC", "63.0")))
     if not (_gmin <= est_sec <= _gmax):
         problems.append(f"طول الكلام التقديري {est_sec:.0f} ثانية خارج نطاق {_gmin:.0f}-{_gmax:.0f}")
 
