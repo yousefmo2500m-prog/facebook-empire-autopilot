@@ -15,6 +15,8 @@ from script_quality_gate import (
     deferable_pair1_duration_estimate,
     pair1_measured_audio_in_range,
     autofix_script,
+    fit_pair1_short_duration,
+    trim_words,
 )
 
 
@@ -115,12 +117,49 @@ class Pair1ScriptGateTests(unittest.TestCase):
     def test_pair1_weak_fiction_hook_rebuild_supports_english_sources(self):
         story = {
             "hook_title": "The old secret",
-            "scenes": [{"dialogue": "The copper disk rotated by itself inside the sealed temple."}],
+            "scenes": [{"dialogue": "The copper disk rotated by itself inside the temple."}],
         }
         rebuilt = quality_gate.rebuild_fiction_hook(story, lang="en")
         self.assertTrue(rebuilt)
         self.assertIn("by itself", rebuilt.lower())
         self.assertGreaterEqual(score_fiction_hook(rebuilt)["total"], 62)
+
+    def test_pair1_english_49_2_fiction_hook_rebuilds_from_opening_action(self):
+        story = {
+            "hook_title": "The Forgotten Vault of the Ice Gods",
+            "lang": "en",
+            "scenes": [{
+                "dialogue": "The forgotten vault was sealed beneath the ancient dome, but the map showed nothing there."
+            }],
+        }
+        channel = {"pair_id": 1, "name": "Mythic Vault", "lang": "en"}
+        with patch.dict(os.environ, {"EQ_MIN_HOOK_SCORE": "62"}):
+            self.assertEqual(score_fiction_hook(story["hook_title"])["total"], 49.2)
+            self.assertEqual(quality_gate.hook_score_min(), 62.0)
+            report_story = {
+                "hook_title": story["hook_title"],
+                "lang": "en",
+                "scenes": [dict(story["scenes"][0])],
+            }
+            with TemporaryDirectory() as td, patch.object(quality_gate, "STATE_DIR", Path(td)):
+                report = quality_gate.enforce(report_story, channel, verbose=False)
+            self.assertEqual(report["hook_before"]["total"], 49.2)
+            self.assertGreaterEqual(report["hook_after"]["total"], 62.0)
+            self.assertIn("rebuilt_pair1_fiction_hook_from_opening_scene", report["fixes"])
+
+            autofix_script(story, pair_id=1, channel=channel)
+            rebuilt = story["hook_title"]
+            self.assertIn("vault", rebuilt.lower())
+            self.assertIn("sealed", rebuilt.lower())
+            self.assertGreaterEqual(score_fiction_hook(rebuilt)["total"], 62.0)
+            _, problems, stats = check_script(story, lang="en", channel=channel)
+        self.assertEqual(stats["hook_score_basis"], "fiction_narrative")
+        self.assertGreaterEqual(stats["hook_score"], 62.0)
+        self.assertFalse(any("قوة الخطّاف" in problem for problem in problems))
+
+    def test_english_showed_is_not_mistaken_for_the_question_word_how(self):
+        score = score_fiction_hook("The hidden relic showed the answer.")
+        self.assertEqual(score["curiosity"], 0)
 
     def test_pair1_generic_opening_still_fails_closed_below_hook_minimum(self):
         story = self.make_story()
@@ -136,6 +175,20 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any("قوة الخطّاف" in problem for problem in problems))
         self.assertLess(stats["hook_score"], 62)
+
+        english_generic = {
+            "hook_title": "The forgotten mystery",
+            "scenes": [{"dialogue": "The evening was quiet above the road."}],
+        }
+        self.assertEqual(quality_gate.rebuild_fiction_hook(english_generic, lang="en"), "")
+        self.assertFalse(quality_gate.repair_fiction_hook(english_generic, lang="en"))
+        self.assertEqual(english_generic["hook_title"], "The forgotten mystery")
+
+        noun_only_seal = {
+            "hook_title": "A hidden seal",
+            "scenes": [{"dialogue": "A hidden seal beneath the ancient temple."}],
+        }
+        self.assertEqual(quality_gate.rebuild_fiction_hook(noun_only_seal, lang="en"), "")
 
     def test_fiction_gate_does_not_require_real_dates_or_proof_density(self):
         ok, problems, stats = check_script(
@@ -204,6 +257,61 @@ class Pair1ScriptGateTests(unittest.TestCase):
         other_words = sum(len(s["dialogue"].split()) for s in other_result["scenes"])
         self.assertGreaterEqual(pair1_words, 160)
         self.assertLess(other_words, pair1_words)
+
+    def test_pair1_small_english_duration_overrun_is_trimmed_in_production_autofix(self):
+        from script_quality_gate import autofix_script
+        line = "The ancient copper disk moved beneath the silent temple stones without warning again tonight"
+        self.assertEqual(len(line.split()), 14)
+        story = {"lang": "en", "scenes": [{"dialogue": line} for _ in range(14)]}
+        before = sum(len(scene["dialogue"].split()) for scene in story["scenes"])
+        self.assertEqual(before, 196)  # 90.7 seconds at the gate's 2.16 words/second estimate
+        with patch.dict(os.environ, {
+            "EQ_WORDS_PER_SEC": "2.16",
+            "EQ_GATE_MAX_SEC": "63.0",
+            "EQ_PAIR1_GATE_MAX_SEC": "90.0",
+        }), patch("script_quality_gate.finalize_endings", side_effect=lambda value: value), \
+             patch("script_quality_gate.fit_pair1_short_duration", wraps=fit_pair1_short_duration) as fit:
+            autofix_script(story, pair_id=1, content_mode="documentary")
+            self.assertEqual(fit.call_count, 1)
+        after = sum(len(scene["dialogue"].split()) for scene in story["scenes"])
+        self.assertEqual(after, 192)
+        self.assertEqual(len(story["scenes"][0]["dialogue"].split()), 14)
+        self.assertEqual(len(story["scenes"][-1]["dialogue"].split()), 14)
+        self.assertEqual(len(story["scenes"][1]["dialogue"].split()), 10)
+        _, problems, stats = check_script(
+            story, lang="en", channel={"pair_id": 1, "name": "Mythic Vault", "lang": "en"}
+        )
+        self.assertLessEqual(stats["est_seconds"], 90.0)
+        self.assertFalse(any("طول الكلام التقديري" in problem for problem in problems))
+
+    def test_pair1_duration_fit_only_trims_small_pair1_overruns_and_preserves_english_clauses(self):
+        line = "The ancient copper disk moved beneath the silent temple stones without warning again tonight"
+        extra = "before sunrise after the distant bell rang three times"
+        with patch.dict(os.environ, {
+            "EQ_WORDS_PER_SEC": "2.16",
+            "EQ_GATE_MAX_SEC": "63.0",
+            "EQ_PAIR1_GATE_MAX_SEC": "90.0",
+        }):
+            small = {"scenes": [{"dialogue": line} for _ in range(14)]}
+            self.assertEqual(fit_pair1_short_duration(small, pair_id=1, lang="en"), 4)
+            self.assertEqual(sum(len(x["dialogue"].split()) for x in small["scenes"]), 192)
+            self.assertEqual(fit_pair1_short_duration(small, pair_id=1, lang="en"), 0)
+
+            large = {"scenes": [{"dialogue": line} for _ in range(14)]}
+            large["scenes"][1]["dialogue"] += " " + extra
+            large_before = [x["dialogue"] for x in large["scenes"]]
+            self.assertEqual(fit_pair1_short_duration(large, pair_id=1, lang="en"), 0)
+            self.assertEqual([x["dialogue"] for x in large["scenes"]], large_before)
+
+            other_pair = {"scenes": [{"dialogue": "The ancient disk moved beneath the old stone at midnight"} for _ in range(14)]}
+            other_before = [x["dialogue"] for x in other_pair["scenes"]]
+            self.assertEqual(fit_pair1_short_duration(other_pair, pair_id=3, lang="en"), 0)
+            self.assertEqual([x["dialogue"] for x in other_pair["scenes"]], other_before)
+
+        self.assertEqual(
+            trim_words("The copper disk was hidden beneath the ancient stone wall and the", 10, lang="en"),
+            "The copper disk was hidden beneath the ancient stone wall.",
+        )
 
     def test_pair1_duration_only_failure_is_deferred_only_within_safe_margin(self):
         duration_problem = ["طول الكلام التقديري 66 ثانية خارج نطاق 50-90"]

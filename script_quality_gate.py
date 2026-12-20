@@ -66,12 +66,14 @@ def sanitize_pair1_visual_prompts(story: Dict[str, Any], pair_id: Any = 1) -> in
     return fixed
 
 
-def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1) -> int:
-    """Deterministically trim only a slight Pair-1 short overrun before LLM retries.
+def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1,
+                             lang: str = "ar") -> int:
+    """Deterministically trim only a slight Pair-1 short estimate overrun before retries.
 
     Preserve the opening and ending. For small overages (up to 12 words), trim the
-    longest middle narration lines to a two-word safety margin under the measured
-    gate cap. Larger rewrites remain the generator's responsibility.
+    longest middle narration lines to a two-word buffer under the 90-second estimate
+    cap. This does not waive the independent measured-audio gate before media spend.
+    Larger rewrites remain the generator's responsibility.
     """
     try:
         if int(pair_id or 0) != 1 or not isinstance(story, dict):
@@ -103,7 +105,7 @@ def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1) -> int:
         if before <= 6:
             continue
         target = max(6, before - (total - word_cap))
-        scene["dialogue"] = trim_words(scene.get("dialogue", ""), target)
+        scene["dialogue"] = trim_words(scene.get("dialogue", ""), target, lang=lang)
         after = _ar_words(scene.get("dialogue", ""))
         total -= max(0, before - after)
     return max(0, original_total - total)
@@ -360,32 +362,39 @@ DANGLING = {
     "كان", "كانت", "ده", "دي", "هو", "هي", "مش", "ولا", "لحد", "حتى", "كإن",
     "جوه", "عشان", "علشان", "لأن", "زي", "بعد", "قبل", "عند", "لدى", "بين",
 }
+EN_DANGLING = {
+    "a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "at",
+    "from", "with", "by", "for", "as", "than", "into", "onto", "over", "under",
+    "because", "while", "who", "which", "that", "where", "when", "whose", "if",
+    "is", "was", "were", "are", "be", "been", "being",
+}
 
 
-def trim_words(dialogue: str, max_words: int = 11) -> str:
-    """يقصّر الجملة عند حد معنى كامل — مش عند عدد كلمات أعمى."""
+def trim_words(dialogue: str, max_words: int = 11, lang: str = "ar") -> str:
+    """Trim at a clause boundary where possible; avoid dangling words in either language."""
     d = str(dialogue or "").strip()
     ws = d.split()
     if len(ws) <= max_words:
         return d
+    dangling = EN_DANGLING if str(lang or "").lower().startswith("en") else DANGLING
 
-    # جرّب نقاط القطع الطبيعية الأول (فاصلة/شرطة) بعد 7 كلمات على الأقل
-    for sep in ("،", "؛", ",", " - ", ".."):
+    # Prefer a complete clause/sentence that fits, rather than a blind word cut.
+    for sep in ("،", "؛", ",", ";", " — ", " - ", "—", "..", ". ", "! ", "? "):
         idx = d.find(sep)
         while idx != -1:
             head = d[:idx].strip()
-            if 7 <= len(head.split()) <= max_words:
+            head_words = head.split()
+            last = head_words[-1].strip(" .،,؛:!?…-").lower() if head_words else ""
+            if 7 <= len(head_words) <= max_words and last and last not in dangling:
                 return head.rstrip(" .،,؛:!?…-") + "."
             idx = d.find(sep, idx + 1)
 
-    # وإلا: اقصر تدريجياً لحد ما آخر كلمة تبقى كلمة معنى كامل.
-    # 🔴 كان بيبدأ من max_words+2 فكان ممكن يرجّع نفس الطول (لا تقدّم = حلقة
-    # لا نهائية في أي دالة ضبط حتمية تعتمد عليه). الحد هنا لازم يكون حاسماً.
+    # Otherwise shorten gradually until the last word is a complete token.
     n = min(max_words, len(ws))
     while n >= 6:
         cand = ws[:n]
-        last = cand[-1].strip(" .،,؛:!?…-")
-        if last and last not in DANGLING:
+        last = cand[-1].strip(" .،,؛:!?…-").lower()
+        if last and last not in dangling:
             return " ".join(cand).rstrip(" .،,؛:!?…-") + "."
         n -= 1
     return " ".join(ws[:max(1, min(max_words, 7))]).rstrip(" .،,؛:!?…-") + "."
@@ -511,6 +520,12 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
     scenes = story.get("scenes") or []
     if not scenes:
         return story
+    declared_lang = str((channel or {}).get("lang") or story.get("lang") or "").strip().lower()
+    if declared_lang:
+        script_lang = "en" if declared_lang.startswith("en") else "ar"
+    else:
+        opening_text = str(story.get("hook_title") or "") + " " + str(scenes[0].get("dialogue") or "")
+        script_lang = "en" if re.search(r"[A-Za-z]{3,}", opening_text) else "ar"
 
     # ⓪ تنظيف كل جملة: حشو + أرقام عشوائية طويلة
     for sc_ in scenes:
@@ -543,8 +558,8 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
     story["scenes"] = scenes
     finalize_endings(story)
 
-    # ①ب ضغط حتمي للأزواج ذات سقف 60ث فقط. Pair 1 يسمح بمدة حتى 90ث؛
-    # لا نقص نصه هنا، وحد 90ث يُفحص بعد تقدير السكربت ثم بقياس الصوت الحقيقي.
+    # ①ب لا نقص Pair-1 نصاً طويلاً عشوائياً: نصلح فقط تجاوزاً تقديرياً صغيراً،
+    # ونبقي حد 90ث ثم قياس الصوت الحقيقي قبل أي توليد وسائط بوابتين مستقلتين.
     try:
         is_pair1 = int(pair_id or 0) == 1
     except (TypeError, ValueError):
@@ -568,6 +583,15 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
                     print(f"[ScriptGate] Rebuilt weak Pair-1 fiction hook from opening scene: {story['hook_title']}")
             except Exception as _hook_error:
                 print(f"[ScriptGate] Pair-1 hook repair unavailable: {type(_hook_error).__name__}")
+        try:
+            _trimmed_words = fit_pair1_short_duration(story, pair_id=pair_id, lang=script_lang)
+            if _trimmed_words:
+                print(
+                    f"[ScriptGate] Applied deterministic Pair-1 small-overrun trim: "
+                    f"-{_trimmed_words} words; actual voice duration remains a hard gate before media generation."
+                )
+        except Exception as _duration_error:
+            print(f"[ScriptGate] Pair-1 duration autofix unavailable: {type(_duration_error).__name__}")
     total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)
     if total > 145 and not is_pair1:
         order = sorted(range(len(scenes) - 1), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
@@ -575,7 +599,7 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
             if total <= 142:
                 break
             before = _ar_words(scenes[i].get("dialogue", ""))
-            scenes[i]["dialogue"] = trim_words(scenes[i].get("dialogue", ""), 10)
+            scenes[i]["dialogue"] = trim_words(scenes[i].get("dialogue", ""), 10, lang=script_lang)
             total -= before - _ar_words(scenes[i]["dialogue"])
 
     # ② تكرار الوش القريب: أي مشهد زيادة بيتحول للحدث/الشيء

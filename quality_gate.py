@@ -158,33 +158,72 @@ def score_fiction_hook(hook: str) -> Dict[str, Any]:
     """
     h = clean(hook)
     n = wc(h)
-    event = bool(re.search(
+    event_ar = bool(re.search(
         r"(فتح|اتفتح|دق|طرق|تحرك|اختفى|ظهر|اتقفل|انكسر|اتكسر|انطفى|وقف|رجع|"
         r"سمع|لقى|اكتشف|كشف|يكشف|يفضح|فضح|وقع|هرب|اتبدل|اتغير|اتشق|طلع|انفتح|اتحرك|"
-        r"لف|يلف|يدور|دار|رن|يرن|اهتز|اهتزت|أضاء|اضاء|غرق|سقط|انحسر|"
-        r"opened|knocked|rang|moved|vanished|appeared|closed|broke|stopped|revealed|uncovered|"
-        r"returned|heard|found|discovered|fell|escaped|changed|rotat\w*|spin\w*|turn\w*|"
-        r"glow\w*|vibrat\w*|lit|sank|sunk)", h, re.I))
-    concrete = bool(re.search(
+        r"لف|يلف|يدور|دار|رن|يرن|اهتز|اهتزت|أضاء|اضاء|غرق|سقط|انحسر)", h, re.I))
+    event_en = bool(re.search(
+        r"\b(?:open(?:ed|s|ing)?|knock(?:ed|s|ing)?|rings|ringing|rang|rung|"
+        r"mov(?:e|es|ed|ing)|vanish(?:ed|es|ing)?|disappear(?:ed|s|ing)?|"
+        r"appear(?:ed|s|ing)?|close(?:d|s|ing)?|break(?:s|ing)?|broke|broken|"
+        r"stop(?:s|ped|ping)?|reveal(?:ed|s|ing)?|uncover(?:ed|s|ing)?|"
+        r"return(?:ed|s|ing)?|hear(?:s|d|ing)?|heard|find(?:s|ing)?|found|"
+        r"discover(?:ed|s|ing)?|fall(?:s|ing)?|fell|fallen|escape(?:d|s|ing)?|"
+        r"change(?:d|s|ing)?|rotate(?:d|s|ing)?|spin(?:s|ning)?|spun|"
+        r"turn(?:ed|s|ing)?|glow(?:s|ed|ing)?|vibrate(?:d|s|ing)?|"
+        r"light(?:s|ed|ing)?|lit|sink(?:s|ing)?|sank|sunk|etch(?:ed|es|ing)?|"
+        r"carve(?:d|s|ing)?|decipher(?:ed|s|ing)?|decode(?:d|s|ing)?|"
+        r"unlock(?:ed|s|ing)?|expose(?:d|s|ing)?|disclose(?:d|s|ing)?|"
+        r"translate(?:d|s|ing)?|emerge(?:d|s|ing)?|collapse(?:d|s|ing)?|"
+        r"split(?:s|ting)?|crack(?:ed|s|ing)?|sealed|seals|sealing|"
+        r"bury|buries|buried|burying|breach(?:ed|es|ing)?|pulse(?:d|s|ing)?|"
+        r"tremble(?:d|s|ing)?|engrave(?:d|s|ing)?|inscribe(?:d|s|ing)?)\b", h, re.I))
+    event = event_ar or event_en
+
+    concrete_ar = bool(re.search(
         r"(باب|جرس|قبر|حجر|مفتاح|صندوق|مرآة|مرآه|ساعة|ظل|ممر|تمثال|"
         r"مخطوط|خاتم|درج|نافذة|بئر|قناع|جدار|صوت|غرفة|سُلّم|"
         r"فنجان|كوب|كأس|إبريق|قارورة|زجاجة|صحن|طبق|شريط|كاسيت|هاتف|مصباح|جرة|كنز|قبة|"
         r"لعنة|شبح|روح|بوابة|نجم|كوكب|مخلوق|طِلسم|عرش|نقش|سراديب|"
-        r"قرص|نحاس|قبو|منارة|معبد|جزيرة|مدينة|عدسة|موجة|"
-        r"door|bell|tomb|stone|key|box|mirror|clock|shadow|corridor|"
-        r"statue|manuscript|ring|window|well|mask|wall|room|stair|"
-        r"disk|disc|copper|cellar|lighthouse|temple|engraving|island|lens|artifact|city|beacon)", h, re.I))
-    anomaly = bool(re.search(
+        r"قرص|نحاس|قبو|منارة|معبد|جزيرة|مدينة|عدسة|موجة|رمز|هرم|تابوت|تعويذة|قلادة|"
+        r"ميدالية|محراب|لوحة|سيف|خنجر|خريطة|بلورة|كهف|سفينة|برج|قصر|معبد|عمود|"
+        r"سلسلة|رافعة|مصباح|فانوس|بصمة|رسالة|شفرة|لغز)", h, re.I))
+    concrete_en = bool(re.search(
+        r"\b(?:doors?|bells?|tombs?|stones?|keys?|boxes?|mirrors?|clocks?|shadows?|"
+        r"corridors?|statues?|manuscripts?|rings?|windows?|wells?|masks?|walls?|rooms?|"
+        r"stairs?|staircases?|disks?|discs?|copper|cellars?|lighthouses?|temples?|"
+        r"engravings?|inscriptions?|carvings?|symbols?|islands?|lenses?|artifacts?|"
+        r"beacons?|crypts?|catacombs?|graves?|burials?|mausoleums?|pyramids?|chambers?|"
+        r"passages?|maps?|tablets?|marks?|seals?|vaults?|relics?|treasures?|glyphs?|"
+        r"runes?|sigils?|domes?|altars?|gates?|portals?|scrolls?|sarcophagus|sarcophagi|"
+        r"crowns?|plinths?|amulets?|medallions?|chests?|doorways?|sphinx|sphinxes|idols?|"
+        r"totems?|hourglasses?|keyholes?|mosaics?|obelisks?|staffs?|staves|swords?|blades?|"
+        r"pendants?|talismans?|orbs?|crystals?|caves?|ships?|shipwrecks?|bridges?|towers?|"
+        r"cathedrals?|shrines?|arches?|columns?|fountains?|portraits?|skulls?|skeletons?|"
+        r"compasses?|locks?|chains?|levers?|switches?|lamps?|lanterns?|footprints?|letters?|"
+        r"messages?|ciphers?|codes?|riddles?|fortresses?|perimeters?|forests?|rivers?|"
+        r"mountains?|platforms?|shelves?)\b", h, re.I))
+    concrete = concrete_ar or concrete_en
+
+    anomaly_ar = bool(re.search(
         r"(جوه|من جوه|من غير|لوحده|لوحدها|من نفسه|من نفسها|مقفول|مغلق|رغم|مع إن|لكن|مستحيل|محدش|"
-        r"ولا حد|من غير سبب|صوت من|ظهر بعد|inside|from within|locked|"
-        r"without|although|impossible|nobody|no one|appeared after|"
-        r"by itself|on its own|"
-        r"من تلقاء نفسه|من تلقاء نفسها|من تلقاء ذاته|من تلقاء ذاتها)", h, re.I))
+        r"ولا حد|من غير سبب|صوت من|ظهر بعد|من تلقاء نفسه|من تلقاء نفسها|"
+        r"من تلقاء ذاته|من تلقاء ذاتها)", h, re.I))
+    anomaly_en = bool(re.search(
+        r"\b(?:inside|locked|without|although|impossible|impossibly|nobody|secret|"
+        r"mystery|myster\w*|hidden|buried|sealed|beneath|underneath|forbidden|"
+        r"forgotten|unknown|missing|unmarked|wrong|mistake|mistaken|cursed|haunted|"
+        r"enchanted|unexplained|unaccounted|strange)\b|\bno one\b|\bappeared after\b|"
+        r"\bfrom within\b|\bby itself\b|\bon its own\b|\bout of nowhere\b|"
+        r"\bno apparent reason\b|\bno one could explain\b|\bnobody could explain\b|\bshould not exist\b|"
+        r"\bnot supposed to\b", h, re.I))
+    anomaly = anomaly_ar or anomaly_en
     stakes = 100 if any(x in h for x in THREAT) or re.search(
         r"(خطر|مات|اختفى|اختفاء|ضياع|لعنة|هلاك|خسارة|خاف|مرعب|"
         r"danger|death|vanish|curse|lost|fear|terrifying)", h, re.I) else 0
-    curiosity = 100 if h.rstrip().endswith(("؟", "?", "…")) or any(
-        x in h for x in ("ليه", "إزاي", "ازاي", "مين", "إيه", "فين", "why", "how", "who", "what", "where")) else 0
+    curiosity_ar = bool(re.search(r"(ليه|إزاي|ازاي|مين|إيه|ايه|فين|امتى|إمتى)", h))
+    curiosity_en = bool(re.search(r"\b(?:why|how|who|what|where|when)\b", h, re.I))
+    curiosity = 100 if (h.rstrip().endswith(("؟", "?", "…")) or curiosity_ar or curiosity_en) else 0
     brevity = 100 if 4 <= n <= 12 else 70 if n <= 16 else max(0, 100 - (n - 16) * 8)
     concrete_event = 100 if event and concrete else 55 if event or concrete else 0
     anomaly_score = 100 if anomaly else 0
