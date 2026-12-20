@@ -981,7 +981,11 @@ def execute_channel_pipeline(
     else:
         # 🔒 بوابة «قصة مش فهرس» + «الحدث مش الوش» — بتعيد التوليد لغاية 3 مرات
         try:
-            from script_quality_gate import check_script as _check_story, autofix_script as _autofix
+            from script_quality_gate import (
+                check_script as _check_story,
+                autofix_script as _autofix,
+                deferable_pair1_duration_estimate as _defer_pair1_duration,
+            )
             story = _autofix(story)
             _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
             _retry = 0
@@ -990,7 +994,14 @@ def execute_channel_pipeline(
             _is_prebuilt_twin = prebuilt_story is not None
             while not _st_ok and _retry < 3 and not _is_prebuilt_twin:
                 if _st_probs and all(("طول الكلام" in str(p) or "duration" in str(p).lower()) for p in _st_probs):
-                    print(f"[ScriptGate] مشاكل مدة تقديرية فقط — هتتظبط حتمياً بعد قياس الصوت الحقيقي بدون إعادة توليد: {_st_probs}")
+                    if _defer_pair1_duration(_st_probs, _st_stats, pair_id=channel.get("pair_id")):
+                        _st_ok, _st_probs = True, []
+                        print(
+                            f"[ScriptGate] Pair-1 estimate-only duration ({_st_stats.get('est_seconds')}s) deferred to measured-audio gate; "
+                            "actual voice duration is still enforced before image generation."
+                        )
+                    else:
+                        print(f"[ScriptGate] مشاكل مدة تقديرية فقط — خارج هامش التأجيل الآمن: {_st_probs}")
                     break
                 _retry += 1
                 print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
@@ -1141,6 +1152,12 @@ def execute_channel_pipeline(
                 print(f"[i] مدة نهائية بعد الضمان الأخير: {narration_sec:.2f}ث")
             except Exception as _e3:
                 print(f"[!] تعذّر الضمان الأخير للمدة: {_e3}")
+    from script_quality_gate import pair1_measured_audio_in_range
+    if not pair1_measured_audio_in_range(narration_sec, _dmin, _dmax, pair_id=channel.get("pair_id")):
+        raise RuntimeError(
+            f"Pair-1 measured narration {narration_sec:.2f}s is still outside {_dmin:.0f}–{_dmax:.0f}s; "
+            "stop before image generation and quota consumption."
+        )
     try:
         story_cache_p.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
         (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")

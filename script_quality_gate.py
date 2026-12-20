@@ -118,6 +118,33 @@ def _estimated_gate_max_sec(channel: Optional[Dict[str, Any]], configured_max: f
     return float(configured_max)
 
 
+def deferable_pair1_duration_estimate(problems: List[str], stats: Dict[str, Any], pair_id: Any = 1) -> bool:
+    """Defer only a modest duration-estimate-only issue to the measured-audio gate."""
+    try:
+        if int(pair_id or 0) != 1 or not problems:
+            return False
+        if not all("طول الكلام" in str(p) or "duration" in str(p).lower() for p in problems):
+            return False
+        estimate = float(stats.get("est_seconds"))
+        minimum = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5")) - 5.0
+        configured_max = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
+        maximum = min(68.0, _estimated_gate_max_sec({"pair_id": 1}, configured_max) + 3.0)
+        return minimum <= estimate <= maximum
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def pair1_measured_audio_in_range(duration_sec: Any, min_sec: float, max_sec: float, pair_id: Any = 1) -> bool:
+    """Require actual Pair-1 narration to meet the target before spending image quota."""
+    try:
+        if int(pair_id or 0) != 1:
+            return True
+        measured = float(duration_sec)
+        return float(min_sec) <= measured <= float(max_sec)
+    except (TypeError, ValueError):
+        return False
+
+
 def check_script(story: Dict[str, Any], lang: str = "ar",
                  channel: Optional[Dict[str, Any]] = None) -> Tuple[bool, List[str], Dict[str, Any]]:
     """يرجع (ناجح؟, قائمة المشاكل, إحصائيات)"""

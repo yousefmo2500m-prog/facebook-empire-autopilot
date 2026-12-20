@@ -8,7 +8,13 @@ from unittest.mock import patch
 
 import quality_gate
 from quality_gate import score_fiction_hook, score_hook
-from script_quality_gate import check_script, sanitize_pair1_visual_prompts, _estimated_gate_max_sec
+from script_quality_gate import (
+    check_script,
+    sanitize_pair1_visual_prompts,
+    _estimated_gate_max_sec,
+    deferable_pair1_duration_estimate,
+    pair1_measured_audio_in_range,
+)
 
 
 class Pair1ScriptGateTests(unittest.TestCase):
@@ -55,6 +61,12 @@ class Pair1ScriptGateTests(unittest.TestCase):
             },
             "scenes": scenes,
         }
+
+    def test_fiction_hook_recognizes_treasure_dome_reveal_from_run_172(self):
+        hook = "الكنز المخفي في القبة القديمة يفضح سر الأساطير الممنوع!"
+        score = score_fiction_hook(hook)
+        self.assertEqual(score["specificity"], 100)
+        self.assertGreaterEqual(score["total"], 62)
 
     def test_fiction_hook_recognizes_a_concrete_cup_anomaly_from_run_170(self):
         hook = "فتحت الفنجان القديم ده وشفت حاجة مستحيل تكون موجودة جواه"
@@ -112,6 +124,20 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), 65.0)
         self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), 65.0)
         self.assertEqual(_estimated_gate_max_sec({"pair_id": 3}, 63.0), 63.0)
+
+    def test_measured_pair1_audio_must_pass_before_image_quota(self):
+        self.assertTrue(pair1_measured_audio_in_range(58.5, 50.0, 60.3, pair_id=1))
+        self.assertFalse(pair1_measured_audio_in_range(64.0, 50.0, 60.3, pair_id=1))
+        self.assertTrue(pair1_measured_audio_in_range(64.0, 50.0, 60.3, pair_id=3))
+
+    def test_pair1_duration_only_failure_is_deferred_only_within_safe_margin(self):
+        duration_problem = ["طول الكلام التقديري 66 ثانية خارج نطاق 50-65"]
+        self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=1))
+        self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":75}, pair_id=1))
+        self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=3))
+        self.assertFalse(deferable_pair1_duration_estimate(
+            duration_problem + ["قوة الخطّاف أقل من الحد"], {"est_seconds":66}, pair_id=1
+        ))
 
     def test_pair1_short_gate_tolerates_small_estimate_overrun_only(self):
         dialogue = "جرس قديم دق داخل قبر مغلق وظهر سر جديد فجأة"
