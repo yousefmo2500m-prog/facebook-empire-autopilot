@@ -34,6 +34,7 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         self._old_pair1_ltx_used = set(visual_engine._PAIR1_USED_LTX_TOKENS)
         self._old_fail_streak = visual_engine._FLUX_FAIL_STREAK
         self._old_rotation_idx = visual_engine._HF_ROTATION_IDX
+        self._old_quota_state = dict(visual_engine._QUOTA_STATE)
         self._state_tmp = tempfile.TemporaryDirectory()
         self._flag_path_patch = patch.object(
             quota_guard, "_FLAG_PATH", Path(self._state_tmp.name) / "quota_exhausted.flag"
@@ -43,6 +44,7 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         visual_engine._EXHAUSTED_LTX_TOKENS.clear()
         visual_engine._PAIR1_USED_LTX_TOKENS.clear()
         visual_engine._FLUX_FAIL_STREAK = 0
+        visual_engine._QUOTA_STATE.update(attempts=0, failures=0, hard_stop=False)
         quota_guard.reset()
 
     def tearDown(self):
@@ -59,9 +61,54 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         visual_engine._PAIR1_USED_LTX_TOKENS.update(self._old_pair1_ltx_used)
         visual_engine._FLUX_FAIL_STREAK = self._old_fail_streak
         visual_engine._HF_ROTATION_IDX = self._old_rotation_idx
+        visual_engine._QUOTA_STATE.update(self._old_quota_state)
         quota_guard.reset()
         self._flag_path_patch.stop()
         self._state_tmp.cleanup()
+
+    def test_default_quota_failure_limit_scales_with_pool_for_pair1(self):
+        with patch.dict(os.environ, {"EQ_PAIR_NUM": "01", "EMPIRE_PAIR_ID": "1"}):
+            self.assertEqual(visual_engine._default_quota_failure_limit(0), 4)
+            self.assertEqual(visual_engine._default_quota_failure_limit(8), 4)
+            self.assertEqual(visual_engine._default_quota_failure_limit(9), 8)
+            self.assertEqual(visual_engine._default_quota_failure_limit(200), 50)
+
+    def test_pair1_transient_flux_error_does_not_block_first_ltx_request(self):
+        class Job:
+            def result(self, timeout):
+                raise RuntimeError("temporary DNS timeout")
+
+        class Client:
+            def __init__(self, space, token, verbose=False):
+                pass
+
+            def submit(self, **kwargs):
+                return Job()
+
+        fake_module = types.ModuleType("gradio_client")
+        fake_module.Client = Client
+
+        with tempfile.TemporaryDirectory() as td:
+            output = Path(td) / "frame.jpg"
+            with patch.dict(os.environ, {
+                    "EQ_PAIR_NUM": "01",
+                    "EMPIRE_PAIR_ID": "1",
+                    "EQ_IMAGE_ORDER": "hf",
+                    "EQ_FLUX_MAX_TRY": "1",
+                    "EQ_ANON_HF_FALLBACK": "0",
+                }), \
+                    patch.dict(sys.modules, {"gradio_client": fake_module}), \
+                    patch.object(visual_engine, "_get_hf_tokens", return_value=["token-A"]), \
+                    patch.object(visual_engine, "_try_cloudflare_flux_image", return_value=False), \
+                    patch.object(visual_engine, "MAX_FAILURES_PER_RUN", 1), \
+                    patch.object(visual_engine.time, "sleep", return_value=None):
+                result = visual_engine.generate_flux_image("A physical documentary scene", output)
+                ltx_allowed = visual_engine._quota_guard("LTX-Video")
+
+        self.assertFalse(result)
+        self.assertEqual(visual_engine._QUOTA_STATE["failures"], 0)
+        self.assertTrue(ltx_allowed)
+        self.assertFalse(quota_guard.is_exhausted())
 
     def test_quota_refusal_excludes_account_and_tries_next_candidate(self):
         calls = []

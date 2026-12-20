@@ -155,12 +155,22 @@ def _hf_pool_size() -> int:
         return 0
 
 
-# 🔴 سقف الفشل كان 4 ثابت — يعني أول 4 رفض حصة (من 200 توكن!) بيميت الدورة كلها.
-# هنا السقف = ربع حجم المجمع (200 توكن ≈ 50 فشل)، وأقل حاجة 8.
-# لو منت مصدّق إن السقف لازم يفضل صغير، اتحكم بـ EQ_MAX_I2V_FAILURES.
+# 🔴 سقف الفشل يتناسب مع مجمع الحسابات؛ لا تجعل Pair 1 يتوقف بعد أول خطأ عابر.
+# حساب Pair 1 له تدوير حصص مستقل ومحدود (FLUX/LTX/Kaggle)، أما هذا العداد
+# فهو قاطع عام ويُحسب فقط لرفض الحصة/السعة، لا لمهلة شبكة أو خطأ API عابر.
 _HF_POOL = _hf_pool_size()
-DEFAULT_MAX_FAILURES = 1 if _is_pair1_run() else (4 if _HF_POOL <= 8 else max(8, _HF_POOL // 4))
-MAX_FAILURES_PER_RUN = int(os.environ.get("EQ_MAX_I2V_FAILURES", str(DEFAULT_MAX_FAILURES)))
+
+
+def _default_quota_failure_limit(pool_size: int) -> int:
+    pool_size = max(0, int(pool_size))
+    return 4 if pool_size <= 8 else max(8, pool_size // 4)
+
+
+DEFAULT_MAX_FAILURES = _default_quota_failure_limit(_HF_POOL)
+try:
+    MAX_FAILURES_PER_RUN = max(1, int(os.environ.get("EQ_MAX_I2V_FAILURES", str(DEFAULT_MAX_FAILURES))))
+except (TypeError, ValueError):
+    MAX_FAILURES_PER_RUN = DEFAULT_MAX_FAILURES
 print(f"[QUOTA-GUARD] مجمع HF = {_HF_POOL} توكن → سقف فشل I2V لهذه الدورة = {MAX_FAILURES_PER_RUN}")
 
 # 🔴 سقف زمني إجمالي لمحركات ZeroGPU على مدار الدورة كلها.
@@ -209,7 +219,7 @@ def _quota_guard(kind: str) -> bool:
 
 
 def _quota_note_failure(kind: str):
-    """يسجّل فشلاً في حارس الحصة — ولما يعدّي السقف بيقف كل المحاولات."""
+    """يسجّل رفض حصة/سعة صريحًا؛ أخطاء الشبكة العادية لا تدخل في عداد الحصة."""
     with _QUOTA_LOCK:
         _QUOTA_STATE["failures"] += 1
     try:
@@ -675,7 +685,11 @@ def generate_flux_image(
                             return True
                 except Exception as e:
                     err_s = str(e)
-                    if _is_pair1_run() and _is_quota_refusal(err_s):
+                    m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
+                    capacity_refusal = _is_quota_refusal(err_s) or bool(
+                        m_left and int(m_left.group(1)) < 8
+                    )
+                    if _is_pair1_run() and capacity_refusal:
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
                         _pair1_quota_refused = True
                         print(
@@ -684,20 +698,24 @@ def generate_flux_image(
                         )
                         print(f"[PAIR1 FLUX DIAGNOSTIC] {_safe_quota_error_excerpt(err_s, tok)}")
                         continue
-                    m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
-                    if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
+                    if capacity_refusal:
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
+                        _quota_note_failure("FLUX")
+                    # A timeout, transport error, or bad Space response is not proof
+                    # that a ZeroGPU account is out of quota. Keep it out of the
+                    # quota circuit-breaker count; Pair 1 has separate bounded retries.
                     _FLUX_FAIL_STREAK += 1
-                    _quota_note_failure("FLUX")
                     if _FLUX_FAIL_STREAK >= 20:
                         _FLUX_HARD_STOP = True
                         try:
                             import quota_guard as _qg_flux
-                            _qg_flux.mark_exhausted("حصة FLUX/ZeroGPU انتهت على كل حسابات HuggingFace")
+                            _qg_flux.mark_exhausted(
+                                "FLUX hit 20 consecutive request failures; stopping before more account probes"
+                            )
                         except Exception:
                             pass
                     if _FLUX_FAIL_STREAK in (5, 10, 15):
-                        print(f"[!] حصة FLUX خلصت على {_FLUX_FAIL_STREAK} محاولة — بنحوّل للمحركات البديلة")
+                        print(f"[!] FLUX request failure streak: {_FLUX_FAIL_STREAK} — switching to configured fallbacks")
                     if _FLUX_FAIL_STREAK < 20:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
