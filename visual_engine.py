@@ -957,6 +957,7 @@ def animate_image_to_hd_video(
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
     req_dur = _ltx_request_duration(duration_sec, pair1=_is_pair1_run())
     _pair1_ltx_quota_refused = False
+    _pair1_ltx_nonquota_failed = False
     _pair1_ltx_candidates = 0
     if _is_pair1_run() and not prefer_wan:
         _available_ltx_tokens = _get_hf_tokens(
@@ -1012,7 +1013,8 @@ def animate_image_to_hd_video(
                 print(f"[✓] LTX-Video HD ({i2v_w}x{i2v_h}) animated scene #{call_idx+1} ({raw_i2v.stat().st_size // 1024} KB)")
                 break
             if _is_pair1_run():
-                print("[PAIR1 FAIL-CLOSED] LTX returned no valid clip; no retry on the same or another account.")
+                _pair1_ltx_nonquota_failed = True
+                print("[PAIR1 LTX DIAGNOSTIC] Provider returned no usable clip path/file; skip shared-HF retries.")
                 break
         except Exception as e:
             err_s = str(e)
@@ -1032,20 +1034,29 @@ def animate_image_to_hd_video(
                 _quota_note_failure("LTX-Video")
                 print(f"[🛑] LTX-Video: رفض حصة — بنوقف المحرك ده فورًا بدل ما نجرّب حسابات تانية تحرق.")
                 break
-            print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             if _is_pair1_run():
+                _pair1_ltx_nonquota_failed = True
+                detail = _safe_quota_error_excerpt(
+                    err_s or f"{type(e).__name__}: {e!r}", tok, limit=140
+                )
+                print(f"[PAIR1 LTX DIAGNOSTIC] Non-quota provider failure: {detail or type(e).__name__}")
                 break
+            print(f"[!] LTX-Video HD retry #{attempt+1} ({err_s[:70]})")
             time.sleep(0.2)
 
-    # Pair 1 does not retry other Hugging Face motion spaces after a normal
-    # failure. If HF explicitly refused quota, continue only to independent Kaggle.
+    # Pair 1 never retries a different Hugging Face space or the same LTX
+    # endpoint after a normal provider error. It may use one already-configured,
+    # independent Kaggle I2V fallback, then still fails closed if that fails.
     if _is_pair1_run() and not animated_ok and not _pair1_ltx_quota_refused:
-        print("[PAIR1 FAIL-CLOSED] Primary I2V failed without a quota-rotation path; no retry.")
-        return False
+        if _pair1_ltx_nonquota_failed:
+            print("[PAIR1 I2V] Skipping shared-HF retries; one independent Kaggle fallback is allowed.")
+        else:
+            print("[PAIR1 FAIL-CLOSED] Primary I2V unavailable before a safe fallback path; no retry.")
+            return False
 
-    # 2. HF Wan spaces share the same ZeroGPU pool; after a Pair-1 LTX quota
-    # refusal, skip them and reserve the one independent fallback for Kaggle.
-    if not animated_ok and not (_is_pair1_run() and _pair1_ltx_quota_refused):
+    # All Pair-1 primary failures skip the shared ZeroGPU pool's other spaces;
+    # only the independent Kaggle fallback may run.
+    if not animated_ok and not (_is_pair1_run() and (_pair1_ltx_quota_refused or _pair1_ltx_nonquota_failed)):
         wan_cluster = [
             "linoyts/wan2-2-i2v-rCM",
             "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
@@ -1147,7 +1158,7 @@ def animate_image_to_hd_video(
 
     # Pair-1 quota refusals already consumed the bounded distinct-account
     # rotation above; do not re-enter the same HF space through another branch.
-    if not animated_ok and not (_is_pair1_run() and _pair1_ltx_quota_refused):
+    if not animated_ok and not (_is_pair1_run() and (_pair1_ltx_quota_refused or _pair1_ltx_nonquota_failed)):
         req_dur = max(4.5, min(6.0, round(float(duration_sec), 1)))
         # كان 15 محاولة ثابتة بتتجاهل EQ_MAX_I2V_ATTEMPTS — دلوقتي نحترم سقف المحاولات
         for attempt in range(_attempt_limit()):
@@ -1233,10 +1244,13 @@ def animate_image_to_hd_video(
             pass
         print("[PAIR1 FAIL-CLOSED] Bounded HF quota rotation and the independent Kaggle fallback failed; stop before render.")
         return False
+    if _is_pair1_run() and not animated_ok and _pair1_ltx_nonquota_failed:
+        print("[PAIR1 FAIL-CLOSED] Independent Kaggle I2V fallback unavailable or failed after the primary provider error; no shared-HF retry.")
 
     # Public no-token LTX fallback. This was live-tested against the public Space;
     # it is still real I2V (never a Ken Burns/static fallback).
     if (not animated_ok and
+        not (_is_pair1_run() and _pair1_ltx_nonquota_failed) and
         os.environ.get("EQ_ANON_HF_FALLBACK", "1").strip().lower() not in ("0", "false", "off") and
         time.monotonic() <= _I2V_DEADLINE and (not _is_pair1_run() or _quota_guard("Anonymous HF LTX"))):
         try:
@@ -1289,8 +1303,7 @@ def animate_image_to_hd_video(
     if not animated_ok or not raw_i2v.exists():
         # 🔴 صاحب المشروع (14-12-2026): ممنوع Ken Burns على صورة ثابتة وممنوع ستوك.
         # رجوع أخير فقط: لو الكادر نفسه اتولّد بالذكاء الاصطناعي ونجح تاني — وإلا فشل نظيف.
-        print(f"[~] I2V unavailable for scene #{call_idx+1} (HF quota) → NO stock / NO static plate. "
-              f"AI retry with a fresh keyframe is handled by the caller.")
+        print(f"[~] I2V unavailable for scene #{call_idx+1} → NO stock / NO static plate; fail closed before render.")
         try:
             import quota_guard as _qg0
             if _qg0.is_exhausted() or time.monotonic() > _I2V_DEADLINE:

@@ -308,6 +308,88 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         self.assertFalse(quota_guard.is_exhausted())
         self.assertGreater(output_size, 20_000)
 
+    def _run_pair1_nonquota_ltx_failure_with_kaggle(self, kaggle_success: bool):
+        hf_calls = []
+        kaggle_calls = []
+
+        class Job:
+            def result(self, timeout):
+                # Mirrors Run #185's empty Gradio exception string.
+                raise RuntimeError()
+
+        class Client:
+            def __init__(self, space, token, verbose=False):
+                self.space = space
+                self.token = token
+
+            def submit(self, **kwargs):
+                hf_calls.append((self.space, self.token))
+                return Job()
+
+        def generate_kaggle(**kwargs):
+            kaggle_calls.append(kwargs)
+            if kaggle_success:
+                Path(kwargs["out_mp4"]).write_bytes(b"k" * 60_000)
+                return {"success": True, "seconds": 5.0}
+            return {"success": False, "reason": "simulated Kaggle failure"}
+
+        fake_gradio = types.ModuleType("gradio_client")
+        fake_gradio.Client = Client
+        fake_gradio.handle_file = lambda path: path
+        fake_kaggle = types.ModuleType("wan22_kaggle")
+        fake_kaggle.enabled = lambda: True
+        fake_kaggle.generate_wan22_clip = generate_kaggle
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            image_path = root / "input.jpg"
+            Image.effect_noise((256, 256), 90).convert("RGB").save(image_path, quality=95)
+            output = root / "output.mp4"
+
+            def fake_ffmpeg(args, **kwargs):
+                Path(args[-1]).write_bytes(b"o" * 30_000)
+                return types.SimpleNamespace(returncode=0, stderr="")
+
+            with patch.dict(os.environ, {
+                    "EQ_PAIR1_LTX_QUOTA_CANDIDATES": "5",
+                    "EQ_MAX_I2V_ATTEMPTS": "1",
+                    "EQ_WAN22_ENABLED": "1",
+                    "EQ_ANON_HF_FALLBACK": "0",
+                }), \
+                    patch.dict(sys.modules, {"gradio_client": fake_gradio, "wan22_kaggle": fake_kaggle}), \
+                    patch.object(visual_engine, "_get_hf_tokens", return_value=["ltx-A"]), \
+                    patch.object(visual_engine, "_quota_guard", return_value=True), \
+                    patch.object(visual_engine, "_hf_note_spend"), \
+                    patch.object(visual_engine, "_probe_video_duration", return_value=5.0), \
+                    patch.object(visual_engine.subprocess, "run", side_effect=fake_ffmpeg):
+                result = visual_engine.animate_image_to_hd_video(
+                    image_path, "Animate the artifact naturally", output,
+                    is_vertical=False, duration_sec=5.0, call_idx=11,
+                )
+                output_size = output.stat().st_size if output.exists() else 0
+
+        return result, hf_calls, kaggle_calls, output_size
+
+    def test_pair1_nonquota_ltx_error_uses_one_independent_kaggle_fallback(self):
+        result, hf_calls, kaggle_calls, output_size = self._run_pair1_nonquota_ltx_failure_with_kaggle(
+            kaggle_success=True
+        )
+        self.assertTrue(result)
+        self.assertEqual(hf_calls, [("Lightricks/ltx-video-distilled", "ltx-A")])
+        self.assertEqual(len(kaggle_calls), 1)
+        self.assertGreater(output_size, 20_000)
+        self.assertFalse(quota_guard.is_exhausted())
+
+    def test_pair1_nonquota_ltx_and_kaggle_failure_still_fails_closed(self):
+        result, hf_calls, kaggle_calls, output_size = self._run_pair1_nonquota_ltx_failure_with_kaggle(
+            kaggle_success=False
+        )
+        self.assertFalse(result)
+        self.assertEqual(hf_calls, [("Lightricks/ltx-video-distilled", "ltx-A")])
+        self.assertEqual(len(kaggle_calls), 1)
+        self.assertEqual(output_size, 0)
+        self.assertFalse(quota_guard.is_exhausted())
+
     def test_pair1_uses_cloudflare_before_zero_gpu_candidates(self):
         client_calls = []
 
