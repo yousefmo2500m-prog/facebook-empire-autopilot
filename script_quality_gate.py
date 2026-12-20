@@ -35,6 +35,37 @@ def _ar_words(t: str) -> int:
     return len([w for w in re.split(r"\s+", (t or "").strip()) if w])
 
 
+def sanitize_pair1_visual_prompts(story: Dict[str, Any], pair_id: Any = 1) -> int:
+    """Repair Pair-1 character-bearing image directions before quality checks.
+
+    Keep the narration intact; strip only human-bearing visual clauses and retain
+    object/place/event clauses. This prevents repeated LLM rewrites from burning
+    API quota on an image-only policy violation, while the renderer still applies
+    the full no-human safeguard independently.
+    """
+    try:
+        if int(pair_id or 0) != 1 or not isinstance(story, dict):
+            return 0
+        from content_safety import strip_humans
+    except Exception:
+        return 0
+    fixed = 0
+    for scene in story.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        original = str(scene.get("visual_prompt") or "").strip()
+        cleaned, hits = strip_humans(original)
+        if not hits:
+            continue
+        cleaned = str(cleaned or "Photorealistic 35mm view of the physical artifact or place itself")
+        scene["visual_prompt"] = (
+            cleaned.rstrip(" .")
+            + ". Object/place-only composition centered on the physical artifact and visible event."
+        )
+        fixed += 1
+    return fixed
+
+
 def check_script(story: Dict[str, Any], lang: str = "ar",
                  channel: Optional[Dict[str, Any]] = None) -> Tuple[bool, List[str], Dict[str, Any]]:
     """يرجع (ناجح؟, قائمة المشاكل, إحصائيات)"""

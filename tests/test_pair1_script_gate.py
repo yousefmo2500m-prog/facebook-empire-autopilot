@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import quality_gate
 from quality_gate import score_fiction_hook, score_hook
-from script_quality_gate import check_script
+from script_quality_gate import check_script, sanitize_pair1_visual_prompts
 
 
 class Pair1ScriptGateTests(unittest.TestCase):
@@ -100,6 +100,26 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertIsNotNone(stats["proof_density"])
         self.assertTrue(any("كثافة الأدلة" in p for p in problems))
         self.assertTrue(any("مش وثائقي كفاية" in p for p in problems))
+
+    def test_pair1_visual_prompt_sanitizer_preserves_object_action_and_removes_character(self):
+        story = {"scenes": [{
+            "dialogue": "المفتاح الذهبي اتحرك فوق الحجر.",
+            "visual_prompt": "Close-up of the protagonist's face beside a brass key, the brass key rests on cracked limestone.",
+        }]}
+        repaired = sanitize_pair1_visual_prompts(story, pair_id=1)
+        prompt = story["scenes"][0]["visual_prompt"].lower()
+        self.assertEqual(repaired, 1)
+        self.assertIn("brass key", prompt)
+        self.assertIn("limestone", prompt)
+        self.assertNotIn("protagonist", prompt)
+        self.assertNotIn("face", prompt)
+        self.assertIn("object/place-only", prompt)
+
+    def test_other_pairs_are_not_changed_by_pair1_visual_sanitizer(self):
+        story = {"scenes": [{"visual_prompt": "The protagonist's face beside a brass key."}]}
+        original = story["scenes"][0]["visual_prompt"]
+        self.assertEqual(sanitize_pair1_visual_prompts(story, pair_id=2), 0)
+        self.assertEqual(story["scenes"][0]["visual_prompt"], original)
 
     def test_production_workflow_has_no_push_trigger(self):
         workflow = Path(__file__).resolve().parents[1] / ".github/workflows/facebook_empire.yml"

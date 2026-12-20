@@ -945,6 +945,11 @@ def execute_channel_pipeline(
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
     is_pair1_pilot = pair1_pilot_requested and prebuilt_story is not None
     _normalize_story_scenes(story)
+    if not is_pair1_pilot and int(channel.get("pair_id") or 0) == 1:
+        from script_quality_gate import sanitize_pair1_visual_prompts
+        _fixed_visuals = sanitize_pair1_visual_prompts(story, pair_id=1)
+        if _fixed_visuals:
+            print(f"[PAIR1 VISUAL SAFETY] Repaired {_fixed_visuals} character-bearing visual prompt(s) as object/place-only before script retries.")
     if is_pair1_pilot:
         _pilot_scenes = story.get("scenes") or []
         if (len(_pilot_scenes) != 10 or not story.get("fiction_disclaimer")
