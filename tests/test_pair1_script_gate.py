@@ -55,6 +55,12 @@ class Pair1ScriptGateTests(unittest.TestCase):
             "scenes": scenes,
         }
 
+    def test_fiction_hook_recognizes_a_concrete_cup_anomaly_from_run_170(self):
+        hook = "فتحت الفنجان القديم ده وشفت حاجة مستحيل تكون موجودة جواه"
+        score = score_fiction_hook(hook)
+        self.assertEqual(score["specificity"], 100)
+        self.assertGreaterEqual(score["total"], 62)
+
     def test_fiction_hook_uses_story_specificity_not_documentary_facts(self):
         hook = "الجرس دق من جوه القبر المقفول"
         fiction_score = score_fiction_hook(hook)["total"]

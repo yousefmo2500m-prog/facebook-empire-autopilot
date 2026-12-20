@@ -166,6 +166,7 @@ def score_fiction_hook(hook: str) -> Dict[str, Any]:
     concrete = bool(re.search(
         r"(باب|جرس|قبر|حجر|مفتاح|صندوق|مرآة|مرآه|ساعة|ظل|ممر|تمثال|"
         r"مخطوط|خاتم|درج|نافذة|بئر|قناع|جدار|صوت|غرفة|سُلّم|"
+        r"فنجان|كوب|كأس|إبريق|قارورة|زجاجة|صحن|طبق|شريط|كاسيت|هاتف|مصباح|جرة|"
         r"لعنة|شبح|روح|بوابة|نجم|كوكب|مخلوق|طِلسم|عرش|نقش|سراديب|"
         r"door|bell|tomb|stone|key|box|mirror|clock|shadow|corridor|"
         r"statue|manuscript|ring|window|well|mask|wall|room|stair)", h, re.I))
