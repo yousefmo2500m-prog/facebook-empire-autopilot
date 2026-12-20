@@ -216,7 +216,7 @@ jobs:
         run: |
           python -u -c "
           import quality_gate as q
-          demo={'hook_title':'في فيديو النهاردة هنحكي عن حاجة غريبة','scenes':[{'dialogue':'لقد شاهدنا شيئا غامضا سنة 1899 في الصقراء ولم يستطع احد تفسيره ابدا على الاطلاق في تلك الليلة الطويلة جدا','voice_role':'narrator'},{'dialogue':'الراوي خاف','voice_role':'narrator'},{'dialogue':'الوثيقة اختفت','voice_role':'narrator'}]}
+          demo={'hook_title':'الجرس دق من جوه القبر المقفول','scenes':[{'dialogue':'لقد شاهدنا شيئا غامضا سنة 1899 في الصقراء ولم يستطع احد تفسيره ابدا على الاطلاق في تلك الليلة الطويلة جدا','voice_role':'narrator'},{'dialogue':'الراوي خاف','voice_role':'narrator'},{'dialogue':'الوثيقة اختفت','voice_role':'narrator'}]}
           r=q.enforce(demo, {'id':'selftest','name':'اختبار','lang':'ar'})
           assert r['gates']['G1_hook'], 'hook gate failed'
           assert r['gates']['G3_sentence'], 'sentence gate failed'
