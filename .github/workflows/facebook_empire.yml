@@ -1,13 +1,8 @@
 name: 14-Channel (7 Twin Pairs) Empire Autopilot V23.0 (Parallel Matrix + 24/7 Scene Auto-Optimizer)
 
 on:
-  # Paused during Pair-1 engine calibration. No cron/scheduled production, optimizer,
-  # publishing, or other-pair runs. Every action requires an explicit manual input.
-  # A one-time owner-requested Pair-1 no-publish run can be triggered only
-  # from the dedicated branch with a marker-path commit and marker commit message.
-  push:
-    branches: ['phase3-run-pair1']
-    paths: ['phase3/trigger-pair1-no-publish.txt']
+  # Manual only during Pair-1 engine calibration. No scheduled/push production,
+  # optimizer, publishing, or other-pair runs. I2V/render requires explicit dispatch inputs.
   workflow_dispatch:
     inputs:
       channel_id:
@@ -142,7 +137,7 @@ jobs:
   # Pair-1 no-publish only; no schedule and no way to dispatch pairs 2–7 here.
   produce-and-publish:
     needs: autonomous-scene-optimizer
-    if: ${{ always() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id == '01' && github.event.inputs.no_publish == 'true' && github.event.inputs.enable_pair1_render == 'true') || (github.event_name == 'push' && github.ref == 'refs/heads/phase3-run-pair1' && contains(github.event.head_commit.message, '[phase3-pair1-no-publish]'))) && (needs.autonomous-scene-optimizer.result == 'success' || needs.autonomous-scene-optimizer.result == 'skipped') }}
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id == '01' && github.event.inputs.no_publish == 'true' && github.event.inputs.enable_pair1_render == 'true' && (needs.autonomous-scene-optimizer.result == 'success' || needs.autonomous-scene-optimizer.result == 'skipped') }}
     runs-on: ubuntu-latest
     # 🔴 210 دقيقة كانت لسه على الحافة: تشخيص 14-12-2026 أظهر إن الرندر كان
     # بيموت عند 120 دقيقة في منتصف الفيلم الطويل. 240 دقيقة = شبكة أمان مضاعفة
@@ -467,7 +462,7 @@ jobs:
           PYEOF
 
       - name: 📤 Upload rendered masters as private workflow artifact
-        if: ${{ success() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.enable_pair1_render == 'true') || (github.event_name == 'push' && github.ref == 'refs/heads/phase3-run-pair1')) }}
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && github.event.inputs.channel_id == '01' && github.event.inputs.no_publish == 'true' && github.event.inputs.enable_pair1_render == 'true' }}
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:

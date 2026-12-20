@@ -1,1 +1,2 @@
-One-time Phase 3 execution authorized by the owner: generate a fresh Pair-1 long + short twin pair from the calibrated engine; use no-publish mode. Do not load the rejected brass-disk pilot, do not start Pair 2, and stop on first quota/capacity failure. This marker only triggers from branch phase3-run-pair1 with commit message [phase3-pair1-no-publish].
+Documentation marker only. This file does not trigger any workflow.
+During Phase 3 calibration, I2V or rendering requires a separate, explicit workflow_dispatch with Pair 1, no_publish=true, and enable_pair1_render=true. Static calibration CI is quota-free and never generates or renders media. Do not publish or start Pair 2.

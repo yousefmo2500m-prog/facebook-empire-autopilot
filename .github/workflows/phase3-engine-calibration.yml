@@ -9,6 +9,9 @@ on:
       - 'pair1_long_motion.py'
       - 'cinema_renderer.py'
       - 'run_facebook_empire.py'
+      - 'story_brain.py'
+      - 'script_quality_gate.py'
+      - 'quality_gate.py'
       - 'state/inspiration_style_dna.json'
       - 'phase3/pair_1_pilot/pilot.json'
       - 'inspiration_style/pair_1.json'
@@ -22,6 +25,9 @@ on:
       - 'pair1_long_motion.py'
       - 'cinema_renderer.py'
       - 'run_facebook_empire.py'
+      - 'story_brain.py'
+      - 'script_quality_gate.py'
+      - 'quality_gate.py'
       - 'state/inspiration_style_dna.json'
       - 'phase3/pair_1_pilot/pilot.json'
       - 'inspiration_style/pair_1.json'
@@ -45,9 +51,11 @@ jobs:
       - name: Install only local-test dependencies
         run: python -m pip install --disable-pip-version-check pillow requests imageio-ffmpeg
       - name: Compile engine modules
-        run: python -m py_compile visual_engine.py inspiration_policy.py pair1_long_motion.py cinema_renderer.py run_facebook_empire.py
-      - name: Validate Pair-1 style, framing, quota guards, and motion continuity
-        run: python -m unittest discover -s tests -p 'test_pair1_engine_calibration.py' -v
+        run: python -m py_compile visual_engine.py inspiration_policy.py pair1_long_motion.py cinema_renderer.py run_facebook_empire.py story_brain.py script_quality_gate.py quality_gate.py
+      - name: Validate Pair-1 engine and script gates (static only)
+        run: |
+          python -m unittest discover -s tests -p 'test_pair1_engine_calibration.py' -v
+          python -m unittest discover -s tests -p 'test_pair1_script_gate.py' -v
       - name: Validate style JSON
         run: |
           python - <<'PY'
@@ -64,8 +72,9 @@ jobs:
           text = Path('.github/workflows/facebook_empire.yml').read_text(encoding='utf-8')
           checks = {
               'no scheduled production': '  schedule:' not in text,
+              'no push-triggered production': '  push:' not in text,
               'fixed Pair-1 matrix': "pair_num: ['01']" in text,
-              'explicit no-publish/render gates': "github.event.inputs.no_publish == 'true'" in text and "github.event.inputs.enable_pair1_render == 'true'" in text,
+              'explicit no-publish/render gates': "github.event.inputs.no_publish == 'true'" in text and "github.event.inputs.enable_pair1_render == 'true'" in text and "github.event_name == 'workflow_dispatch'" in text,
               'public release disabled': ('if: $' + '{{ false }}') in text,
               'six-second I2V chain enabled': "EQ_LONG_I2V_SEGMENT_SEC: '6.0'" in text,
           }

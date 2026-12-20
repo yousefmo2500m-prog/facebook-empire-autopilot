@@ -1018,23 +1018,27 @@ def execute_channel_pipeline(
                         print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e:
                     print(f"[ScriptGate] تعذّر الضغط: {_e}")
-            # 🔴 محاولة حقن الحقائق الموثّقة (صاحب المشروع 15-12-2026) — للسكربت العام
+            # حقن حقائق موثقة ملائم للوثائقي فقط؛ لا نحول الخيال إلى ادعاءات واقعية.
             if not _st_ok:
                 try:
-                    from script_quality_gate import strengthen_script as _strengthen
-                    _llm3 = None
-                    try:
-                        from story_brain import _try_gemini as _g3, _try_groq as _q3
-                        _llm3 = lambda _p: (_g3(_p) or _q3(_p) or {})
-                    except Exception:
-                        pass
-                    if _llm3 is not None:
-                        story = _strengthen(story, _llm3, lang=lang)
-                        story = _autofix(story)
-                        _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
-                        print(f"[ScriptGate] 💉 حقن الحقائق: {'✅ ناجح' if _st_ok else _st_probs}")
+                    from inspiration_policy import content_mode_for as _content_mode_for
+                    if _content_mode_for(channel) != "documentary":
+                        print("[ScriptGate] تخطي حقن الأدلة الواقعية: القناة خيال؛ تبقى البوابات السردية ومنع الادعاء مفعّلة.")
+                    else:
+                        from script_quality_gate import strengthen_script as _strengthen
+                        _llm3 = None
+                        try:
+                            from story_brain import _try_gemini as _g3, _try_groq as _q3
+                            _llm3 = lambda _p: (_g3(_p) or _q3(_p) or {})
+                        except Exception:
+                            pass
+                        if _llm3 is not None:
+                            story = _strengthen(story, _llm3, lang=lang)
+                            story = _autofix(story)
+                            _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
+                            print(f"[ScriptGate] 💉 حقن الأدلة الوثائقية: {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e3:
-                    print(f"[ScriptGate] تعذّر حقن الحقائق: {_e3}")
+                    print(f"[ScriptGate] تعذّر تحسين الأدلة الوثائقية: {_e3}")
             if not _st_ok:
                 print(f"[ScriptGate] ⚠️ السكربت لسه فيه ملاحظات بعد كل المحاولات: {_st_probs}")
                 if int(channel.get("pair_id") or 0) == 1 and not publish:

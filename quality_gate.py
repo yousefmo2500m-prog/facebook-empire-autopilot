@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-QUALITY GATE V1.0 — بوابة جودة عربية إلزامية قبل الإنتاج (مدمجة في خط الأتمتة)
+QUALITY GATE V1.1 — بوابة جودة عربية قبل الإنتاج، تراعي نمط المحتوى (خيال/وثائقي)
 
 المشكلة التي تحلّها (مستخرجة من لوجات التشغيل الفعلية):
   1) السكريبت يُولَّد بجملة واحدة لكل مشهد (10-12 كلمة) وكان صوت واحد يقرأ 12 مشهداً → فيديو ممل.
@@ -13,7 +13,7 @@ QUALITY GATE V1.0 — بوابة جودة عربية إلزامية قبل ال�
   - تحذف صيغ الحشو الممنوعة دستورياً.
   - تقسّم أي جملة > 22 كلمة.
   - توزّع مشاهد القناة على طاقم تمثيل (راوي/بطل/أنثى/مُسنّ/كيان) بنِسَب ثابتة لكل قناة.
-  - تضمن ≥ 1 برهان لكل 10 ثواني، وإذا نقص تُدخل "سطر برهان" من عنوان القصة ورقمها.
+  - تطلب كثافة أدلة موثّقة للوثائقي فقط؛ الخيال يُقاس بسرد ملموس دون اختلاق تواريخ/مصادر.
   - تكتب تقريراً في state/quality_gate_report.json لكل قناة (شفافية كاملة).
 """
 from __future__ import annotations
@@ -148,6 +148,43 @@ def score_hook(hook: str) -> Dict[str, Any]:
             total -= 40
     return {"total": round(total, 1), "specificity": spec, "stakes": stakes,
             "curiosity": cur, "brevity": brev, "address": addr, "words": n}
+
+
+def score_fiction_hook(hook: str) -> Dict[str, Any]:
+    """قياس خطّاف الخيال بالسرد والرهان، لا بالتواريخ أو ادعاء التوثيق.
+
+    يظل الحد الأدنى نفسه (62)، لكن التقييم يختبر حدثًا/شيئًا ملموسًا، رهانًا،
+    فضولًا، وإيجازًا بدل معاقبة الخيال لأنه لا يملك أرقامًا أو أماكن حقيقية.
+    """
+    h = clean(hook)
+    n = wc(h)
+    event = bool(re.search(
+        r"(فتح|اتفتح|دق|طرق|تحرك|اختفى|ظهر|اتقفل|انكسر|اتكسر|انطفى|وقف|رجع|"
+        r"سمع|لقى|اكتشف|وقع|هرب|اتبدل|اتغير|اتشق|طلع|انفتح|اتحرك|"
+        r"opened|knocked|rang|moved|vanished|appeared|closed|broke|stopped|"
+        r"returned|heard|found|discovered|fell|escaped|changed)", h, re.I))
+    concrete = bool(re.search(
+        r"(باب|جرس|قبر|حجر|مفتاح|صندوق|مرآة|مرآه|ساعة|ظل|ممر|تمثال|"
+        r"مخطوط|خاتم|درج|نافذة|بئر|قناع|جدار|صوت|غرفة|سُلّم|"
+        r"لعنة|شبح|روح|بوابة|نجم|كوكب|مخلوق|طِلسم|عرش|نقش|سراديب|"
+        r"door|bell|tomb|stone|key|box|mirror|clock|shadow|corridor|"
+        r"statue|manuscript|ring|window|well|mask|wall|room|stair)", h, re.I))
+    anomaly = bool(re.search(
+        r"(جوه|من جوه|من غير|لوحده|لوحدها|من نفسه|من نفسها|مقفول|مغلق|رغم|مع إن|لكن|مستحيل|محدش|"
+        r"ولا حد|من غير سبب|صوت من|ظهر بعد|inside|from within|locked|"
+        r"without|although|impossible|nobody|no one|appeared after)", h, re.I))
+    stakes = 100 if any(x in h for x in THREAT) or re.search(
+        r"(خطر|مات|اختفى|اختفاء|ضياع|لعنة|هلاك|خسارة|خاف|مرعب|"
+        r"danger|death|vanish|curse|lost|fear|terrifying)", h, re.I) else 0
+    curiosity = 100 if h.rstrip().endswith(("؟", "?", "…")) or any(
+        x in h for x in ("ليه", "إزاي", "ازاي", "مين", "إيه", "فين", "why", "how", "who", "what", "where")) else 0
+    brevity = 100 if 4 <= n <= 12 else 70 if n <= 16 else max(0, 100 - (n - 16) * 8)
+    concrete_event = 100 if event and concrete else 55 if event or concrete else 0
+    anomaly_score = 100 if anomaly else 0
+    total = concrete_event * .35 + anomaly_score * .20 + stakes * .20 + curiosity * .15 + brevity * .10
+    return {"total": round(total, 1), "specificity": concrete_event,
+            "stakes": stakes, "curiosity": curiosity, "anomaly": anomaly_score,
+            "brevity": brevity, "address": 0, "words": n}
 
 
 EN_PROOF_PATTERNS = [
@@ -405,7 +442,15 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
     scenes = story.get("scenes") or []
     if topic and not story.get("topic"):
         story["topic"] = topic
-    report: Dict[str, Any] = {"channel_id": ch_id, "ts": int(time.time()), "fixes": []}
+    try:
+        from inspiration_policy import content_mode_for
+        content_mode = content_mode_for(channel)
+    except Exception:
+        content_mode = "fiction"
+    report: Dict[str, Any] = {
+        "channel_id": ch_id, "ts": int(time.time()), "fixes": [],
+        "content_mode": content_mode,
+    }
 
     # 1) تنظيف عبارات الحشو الممنوعة فقط بدون تقطيع الجمل أو حذف التشكيل أو إضافة جمل آلية
     for sc in scenes:
@@ -418,16 +463,20 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
             sc["dialogue"] = cleaned_txt
             report["fixes"].append("removed_banned_filler")
 
-    # 2) قياس الهوك (بدون استبداله بقوالب آلية مثل «الحكاية دي اتقالت بصوت واطي»)
+    # 2) الخطّاف: الوثائقي يقاس بالتحديد الواقعي، والخيال بالفعل/الرهان/الفضول.
     hook_src = story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else "")
-    hs = score_hook(hook_src)
+    hs = score_fiction_hook(hook_src) if content_mode == "fiction" else score_hook(hook_src)
     report["hook_before"] = hs
     report["hook_after"] = hs
+    report["hook_score_basis"] = "fiction_narrative" if content_mode == "fiction" else "documentary"
 
-    # 3) قياس كثافة الحقائق والأدلة (بدون حشر جملة «كل ده متسجل في محضر رسمي»)
+    # 3) كثافة المصادر مطلب وثائقي فقط؛ لا تُطلب مصادر واقعية من قصة خيالية.
     body = " ".join(str(sc.get("dialogue", "")) for sc in scenes)
-    pd = proof_density(body)
+    pd = proof_density(body, lang=lang) if content_mode == "documentary" else None
     report["proof_density"] = pd
+    report["proof_requirement"] = (
+        "documented_facts" if content_mode == "documentary" else "not_applicable_to_fiction"
+    )
 
     # 4) ضبط الهوية الصوتية دستورياً:
     # قناة الدراما (بين العوالم CH02 / Between Worlds CH09) فقط متعددة الشخصيات؛ باقي الـ 12 قناة راوٍ واحد ثابت 100%
@@ -446,13 +495,13 @@ def enforce(story: Dict[str, Any], channel: Dict[str, Any], verbose: bool = True
     # 5) تقرير الجودة
     report["lint"] = lint(body)
     report["gates"] = {
-        "G1_hook": True,
-        "G2_proof": True,
+        "G1_hook": float(hs.get("total") or 0) >= hook_score_min(),
+        "G2_proof": (True if content_mode == "fiction" else float(pd or 0) >= proof_min()),
         "G3_sentence": not report["lint"]["banned"],
         "G4_cast": True,
     }
     report["pass"] = all(report["gates"].values())
-    report["needs_facts"] = False
+    report["needs_facts"] = content_mode == "documentary" and not report["gates"]["G2_proof"]
 
     try:
         STATE_DIR.mkdir(parents=True, exist_ok=True)

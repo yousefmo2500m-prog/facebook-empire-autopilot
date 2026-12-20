@@ -227,7 +227,7 @@ def _record_story_in_ledger(candidate: Dict[str, Any], channel_info: Dict[str, A
     cnt[slug] = cnt.get(slug, 0) + 1
     _save_story_ledger(ledger)
 
-from inspiration_policy import inspiration_guidance, style_brief_for_channel
+from inspiration_policy import content_mode_for, inspiration_guidance, mode_rules_for, style_brief_for_channel
 
 
 
@@ -297,9 +297,8 @@ def _generate_infinite_non_repeating_topic_seed(
     attempt_offset: int = 0,
 ) -> tuple[str, str]:
     """
-    مولّد البذور السردية اللانهائي غير المتكرر (Infinite Non-Repeating Topic Seed Engine V25.0):
-    عندما تنتهي القائمة الأولية لأي قناة، يبتكر موضوعاً وثائقياً/درامياً جديداً كلياً بتفاصيل وتواريخ وأماكن محددة
-    بعد فحص سجل القصص المنشورة بالكامل (`state/published_stories_ledger.json`) لضمان 0% تكرار للأبد.
+    مولّد بذور أصلية غير متكررة؛ يلتزم بنمط القناة (خيال أو وثائقي) ولا يختلق
+    حقائق أو مصادر. عند انتهاء القائمة، يبتكر بذرة مناسبة بعد فحص سجل النشر.
     """
     slug = channel_info.get("slug", "channel")
     c_id = channel_info.get("id", "")
@@ -322,39 +321,50 @@ def _generate_infinite_non_repeating_topic_seed(
 
     _v_form, _v_era, _v_geo = _pick_variety_slots(channel_info, ledger)
 
+    _fiction_seed = content_mode_for(channel_info) == "fiction"
     if lang == "ar":
-        seed_prompt = f"""أنت كبير الباحثين والمؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
-مهمتك ابتكار 3 بذور قصصية/وثائقية جديدة كلياً وغير مسبوقة لم تُطرح أبداً في القناة من قبل، على نفس مستوى قوة ودقة هذه الأمثلة المرجعية للقناة:
+        if _fiction_seed:
+            seed_prompt = f"""أنت مؤلف قصص خيالية أصلية لقناة «{c_name}» (التخصص: {c_theme}).
+ابتكر 3 بذور لحكايات خيالية جديدة بالكامل؛ الأمثلة التالية لتوضيح الجو والنوع فقط، وليست وقائع أو موضوعات مفروضة:
 {examples_str}
 
-⛔ قائمة القصص والمواضيع المحظور تكرارها أو الاقتراب من فكرتها أو أماكنها نهائياً:
+⛔ تجنب تكرار القصص السابقة أو تقليد تفاصيلها وأماكنها:
 [{forbidden_blob}]
 
-⚖️ قيود التنويع الإلزامية لهذه الحلقة (مهمة جداً — الجمهور مبقاش يفرق بين الحلقات):
-- شكل القصة: {_v_form}
-- الحقبة الزمنية: {_v_era}
-- المنطقة الجغرافية: {_v_geo}
-ممنوع تغيّر التلاتة دول. وممنوع تكرر الشكل اللي اتعمل في آخر 6 حلقات (شوف المحظور فوق).
-القيود دي بتضمن إن الحلقة دي مختلفة في الروح والمكان والزمان عن كل اللي فات.
-
-الشروط الإلزامية لكل بذرة قصة جديدة:
-1. مكتوبة بالعامية المصرية الصافية (بدون أي فصحى مثل الذي/التي/لماذا/كيف).
-2. تتضمن اسم مكان حقيقي أو قضية/حادثة محددة وتاريخ أو رقم موثق ولغز مركزي صادم ومكتمل الأركان.
-3. مختلفة بنسبة 100% عن كل القصص السابقة وعن الأمثلة المرجعية.
-4. **ممنوع** تبدأ البذرة بـ «شخص لقي حاجة غامضة» — دي الحلقة اللي اتعملت 12 مرة.
+الشروط:
+1. عامية مصرية طبيعية، وبذور محددة فيها حدث ملموس وسبب/عقبة وتحول ونتيجة محتملة.
+2. يجوز ابتكار أسماء أماكن وأزمنة خيالية؛ لا تطلب تاريخًا أو رقمًا أو مكانًا حقيقيًا، ولا تزعم وجود مصادر أو وثائق أو واقعة موثقة.
+3. التزم بتخصص القناة، ولا تحول الحكاية إلى تحقيق مخابرات أو تقرير وثائقي.
+4. لا تفرض قطعة أثرية أو عنوانًا أو موضوعًا ثابتًا؛ اختر فكرة أصلية مختلفة.
 
 أخرج JSON فقط بهذا الشكل:
-{{"candidates": ["وصف القصة الجديدة الأولى بالتفصيل...", "وصف القصة الجديدة الثانية بالتفصيل...", "وصف القصة الجديدة الثالثة بالتفصيل..."]}}"""
-    else:
-        seed_prompt = f"""You are the Head Story Researcher for '{c_name}' (Niche: {c_theme}).
-Invent 3 brand-new, ultra-specific documentary/mystery episode seeds that have NEVER been covered before, matching the depth and specificity of these channel examples:
+{{"candidates": ["وصف الحكاية الخيالية الأولى...", "وصف الحكاية الخيالية الثانية...", "وصف الحكاية الخيالية الثالثة..."]}}"""
+        else:
+            seed_prompt = f"""أنت كبير الباحثين والمؤلفين في قناة «{c_name}» (التخصص: {c_theme}).
+ابتكر 3 بذور وثائقية جديدة تستند إلى وقائع قابلة للتحقق، مع اسم مكان حقيقي وتاريخ/رقم ومصادر يمكن التثبت منها:
 {examples_str}
 
-⛔ STRICTLY FORBIDDEN PAST TOPICS (Zero overlap allowed in subject, location, or entity):
+⛔ ممنوع تكرار القصص أو الاقتراب من موضوعاتها وأماكنها السابقة:
 [{forbidden_blob}]
 
-Return strict JSON only:
-{{"candidates": ["Detailed seed 1 with specific location, year, and central mystery...", "Detailed seed 2...", "Detailed seed 3..."]}}"""
+اكتب بالعامية المصرية، ولا تخترع حقائق أو مصادر. أخرج JSON فقط:
+{{"candidates": ["البذرة الأولى مع تفاصيل قابلة للتحقق...", "البذرة الثانية...", "البذرة الثالثة..."]}}"""
+    else:
+        if _fiction_seed:
+            seed_prompt = f"""You are an original fiction seed writer for '{c_name}' (Niche: {c_theme}).
+Create three original fictional premises. The examples show broad genre only; they are not factual claims or required topics:
+{examples_str}
+
+Avoid repeating prior stories or their distinctive settings:
+[{forbidden_blob}]
+Use concrete actions, an obstacle, a turn, and a possible resolution. Invented places and times are allowed; do not claim real sources, verified documents, or historical facts. Stay in the channel's lane and do not lock the engine to one artifact or title.
+Return strict JSON only: {{"candidates": ["Fiction premise 1...", "Fiction premise 2...", "Fiction premise 3..."]}}"""
+        else:
+            seed_prompt = f"""You are a documentary story researcher for '{c_name}' (Niche: {c_theme}).
+Create three original, verifiable documentary leads with real places, dates, figures, and independent sources. Do not invent facts or citations.
+Reference examples: {examples_str}
+Forbidden past subjects/settings: [{forbidden_blob}]
+Return strict JSON only: {{"candidates": ["Verifiable lead 1...", "Verifiable lead 2...", "Verifiable lead 3..."]}}"""
 
     seed_prompt += "\n\n" + inspiration_guidance(channel_info)
     for llm_fn in (_try_gemini, _try_groq, _try_xkiro, _try_bigmodel, _try_huggingface):
@@ -380,14 +390,20 @@ Return strict JSON only:
 
     epoch_tag = f"{len(published) + attempt_offset + 1}_{int(time.time()) % 100000}"
     if lang == "en":
-        return (
-            f"{slug}_inf_{epoch_tag}",
-            f"The Unsealed Archive of {c_name}: Newly Declassified Investigation #{epoch_tag} ({c_theme})"
+        fallback = (
+            f"Original fictional premise for {c_name}, seed {epoch_tag} ({c_theme}); "
+            "invented story only, not a verified event."
+            if _fiction_seed else
+            f"Unverified documentary research lead for {c_name}, seed {epoch_tag} ({c_theme}); "
+            "requires independent source verification before factual writing."
         )
-    return (
-        f"{slug}_inf_{epoch_tag}",
-        f"ملف سري جديد في {c_name}: لغز الاكتشاف المفقود رقم {epoch_tag} اللي حير الباحثين في {c_theme}"
+        return (f"{slug}_inf_{epoch_tag}", fallback)
+    fallback = (
+        f"حكاية خيالية أصلية لقناة {c_name}، بذرة {epoch_tag} عن {c_theme}، من التأليف وليست واقعة موثقة"
+        if _fiction_seed else
+        f"موضوع وثائقي لقناة {c_name}، بذرة {epoch_tag} عن {c_theme}، يحتاج تحقق مستقل قبل كتابة أي حقيقة"
     )
+    return (f"{slug}_inf_{epoch_tag}", fallback)
 
 
 def _pick_next_unused_topic(channel_info: Dict[str, Any], attempt_offset: int = 0):
@@ -939,28 +955,30 @@ def translate_story_for_twin_channel(
         _pair_id = int(en_channel.get("pair_id") or 0)
     except (TypeError, ValueError):
         _pair_id = 0
-    _pair1_reference_length = (
-        is_long and _pair_id == 1
-        and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")
+    _pair1_long = is_long and _pair_id == 1
+    en_mode = content_mode_for(en_channel)
+    _adaptation_rule = (
+        "Keep every fictional event fictional; do not add real-world dates, sources, or documentary claims. Preserve the approved plot and add no new plot facts."
+        if en_mode == "fiction" else
+        "Preserve the exact verified facts, names, dates, numbers, and scene-by-scene progression; add no unsupported factual claims."
     )
     word_budget_rule = (
-        "Each translated scene dialogue MUST be 66 to 78 substantive English words, preserving the exact plot and adding no filler; this pair-1 long-form target is 18–22 minutes at natural narration speed."
-        if _pair1_reference_length else
-        "Each translated scene dialogue MUST be 35 to 42 rich, gripping documentary English words (about 14-16 seconds of speech per scene, so the 24-scene film is 5.5 to 6.5+ minutes long)."
+        "Each translated long-form scene dialogue MUST be 20 to 28 substantive English words, with no filler; the complete film remains within the project's 5–8 minute target at natural narration speed."
         if is_long else
-        "Each translated scene dialogue MUST be 12 to 14 punchy, fast-paced English words (5 seconds of speech)."
+        "Each translated short-form scene dialogue MUST be 12 to 14 punchy, fast-paced English words."
     )
 
     en_story = copy.deepcopy(ar_story)
     t_dialogs: List[str] = []
     translated_meta: Dict[str, Any] = {}
 
-    # For 24-scene Long Movies, translate in 12-scene halves so every scene keeps its full 35-42 word richness
+    # Translate long-form scenes in batches to preserve continuity without inflating the 5–8 minute budget.
     batch_size = 12 if is_long else len(ar_dialogues)
     for b_start in range(0, len(ar_dialogues), max(1, batch_size)):
         b_slice = ar_dialogues[b_start : b_start + batch_size]
         prompt = f"""You are the Lead English Showrunner for '{en_name}', the official English twin channel of our Arabic studio.
-Translate and adapt the following approved Arabic screenplay scenes into gripping, theatrical American English while keeping 100% of the exact same facts, numbers, characters, and scene-by-scene movie progression.
+Translate and adapt the following approved Arabic screenplay scenes into gripping, theatrical American English while preserving the same scene-by-scene progression.
+{_adaptation_rule}
 {word_budget_rule}
 Must contain ZERO Arabic characters in the translated fields.
 
@@ -990,19 +1008,21 @@ Return strict JSON only with this exact schema:
             if idx_local < len(part_dialogs) and str(part_dialogs[idx_local]).strip():
                 t_dialogs.append(str(part_dialogs[idx_local]).strip())
             else:
-                t_dialogs.append(
-                    "Inside the sealed investigation room, the lead investigator examined the physical evidence under the warm lamp light, realizing that every single detail pointed to a deeper conspiracy."
-                    if is_long
-                    else f"In scene {b_start + idx_local + 1}, investigators uncovered a crucial piece of evidence inside the site."
+                raise RuntimeError(
+                    f"English twin translation missing scene {b_start + idx_local + 1}; "
+                    "stopping before audio or media rather than inserting invented filler."
                 )
 
-    if _pair1_reference_length:
+    if _pair1_long:
         _en_counts = [len(str(d).split()) for d in t_dialogs]
-        if len(_en_counts) != len(ar_dialogues) or any(n < 66 for n in _en_counts):
+        _en_total = sum(_en_counts)
+        if (len(_en_counts) != 36 or any(n < 20 or n > 40 for n in _en_counts)
+                or not 710 <= _en_total <= 1040):
             raise RuntimeError(
-                f"Pair-1 English long screenplay rejected before media generation: expected "
-                f"{len(ar_dialogues)} translated scenes of at least 66 words; got {len(_en_counts)}, "
-                f"minimum={min(_en_counts) if _en_counts else 0}"
+                "Pair-1 English long screenplay rejected before media generation: "
+                f"expected 36 scenes, 20–40 words each, and 710–1040 total words; "
+                f"got {len(_en_counts)} scenes, total={_en_total}, "
+                f"min={min(_en_counts) if _en_counts else 0}, max={max(_en_counts) if _en_counts else 0}."
             )
     en_story["hook_title"] = str(translated_meta.get("hook_title") or f"The Hidden Secret of {en_name}").strip()
     en_story["hook_badge"] = str(translated_meta.get("hook_badge") or f"{en_name}").strip()
@@ -1048,9 +1068,8 @@ def expand_story_to_long_documentary(
     channel_info: Dict[str, Any],
 ) -> Dict[str, Any]:
     """
-    توسيع قصة البذرة إلى فيلم طويل 16:9. الأزواج الأخرى تحتفظ بميزانيتها القديمة؛ الزوج 1 يفعّل EQ_PAIR1_REFERENCE_LENGTH=1 لإنتاج 36 مشهداً غنيًا يستهدف 18–22 دقيقة.
-    - الزوج 1 يستخدم الأماكن والقطع الأثرية والأحداث فقط، بلا أشخاص أو تماثيل/أشكال بشرية؛ يحافظ على الحركة الطبيعية ولا يكرر الكلام لملء الزمن.
-    - بدون أي مشاهد مرسومة لشاشة النهاية (لأن شاشة النهاية ورابط الفيديو التالي وزر الاشتراك تُضبط برمجياً في إعدادات المنصة).
+    توسيع القصة إلى فيلم طويل 16:9. طول الزوج 1 يظل 5–8 دقائق، بسرعة سرد طبيعية،
+    وبلا حشو أو ادعاء توثيق لعمل خيالي. لا يرسل هذا المولد أي طلب وسائط.
     """
     import copy
     c_name = channel_info.get("name", "")
@@ -1059,10 +1078,16 @@ def expand_story_to_long_documentary(
         _pair_id = int(channel_info.get("pair_id") or 0)
     except (TypeError, ValueError):
         _pair_id = 0
-    _pair1_reference_length = _pair_id == 1 and os.environ.get("EQ_PAIR1_REFERENCE_LENGTH", "0").strip().lower() in ("1", "true", "yes", "on")
-    _long_word_min, _long_word_max = (66, 78) if _pair1_reference_length else (27, 33)
-    _third_part_word_min, _third_part_word_max = (66, 78) if _pair1_reference_length else (24, 32)
-    _long_target_minutes = "18–22 دقيقة" if _pair1_reference_length else "نحو 6–8 دقائق"
+    _pair1 = _pair_id == 1
+    _long_word_min, _long_word_max = (20, 28) if _pair1 else (27, 33)
+    _third_part_word_min, _third_part_word_max = (20, 28) if _pair1 else (24, 32)
+    _long_target_minutes = "5–8 دقائق" if _pair1 else "نحو 6–8 دقائق"
+    _long_mode_rules = mode_rules_for(channel_info, lang="ar")
+    _long_content_detail = (
+        "استخدم تفاصيل حسية ملموسة وأفعالًا وعقبات وتحولات داخل العالم الخيالي؛ لا تخترع تواريخ أو مصادر حقيقية ولا تصف الحكاية كواقعة موثقة."
+        if content_mode_for(channel_info) == "fiction" else
+        "اذكر فقط تفاصيل موثقة يمكن التحقق منها، ولا تخترع أسماء أو تواريخ أو أرقامًا أو مصادر."
+    )
     short_scenes = [_scene_as_dict(s) for s in (short_story.get("scenes") or [])]
     short_dialogs = [str(s.get("dialogue", "")).strip() for s in short_scenes]
     short_title = str(short_story.get("hook_title", "")).strip()
@@ -1080,7 +1105,7 @@ def expand_story_to_long_documentary(
     except Exception:
         _long_visual_ar = ""
         _long_visual_en = ""
-    if _pair1_reference_length:
+    if _pair1:
         protag_anchor = "no protagonist; only artifacts, architecture, landscapes, and physical events; absolutely no humans, faces, hands, silhouettes, statues, or human-shaped forms"
         _long_visual_ar += "\nقيد الزوج 1: أماكن وأشياء وأحداث مادية فقط؛ ممنوع البشر والتماثيل والظلال أو الأشكال الشبيهة بالبشر والوجوه والأيدي."
         _long_visual_en += "\nPair-1 visual lock: artifacts, architecture, landscapes and physical events only; absolutely no people, statues, human silhouettes, faces, or hands."
@@ -1088,15 +1113,16 @@ def expand_story_to_long_documentary(
     # 🔴 بند 3: راوٍ واحد لكل القنوات — ممنوع بطل/ملامح
     is_multi_actor = False
 
-    # توليد الفيلم الطويل (24 مشهداً متصلاً) على جزأين (كل جزء 12 مشهداً غنياً من 27-33 كلمة للمشهد) لضمان مدة لا تقل عن 5 إلى 6+ دقائق
-    prompt_part1 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
+    # توليد فيلم طويل من 36 مشهداً؛ للزوج 1 الميزانية الكلية تضبطه على 5–8 دقائق.
+    prompt_part1 = f"""أنت مؤلف ومخرج الفيلم الطويل (16:9) لقناة «{c_name}».
 لدينا قصة أساسية بعنوان: «{short_title}» وملخص أحداثها:
 {json.dumps(short_dialogs, ensure_ascii=False, indent=2)}
 
 المطلوب كتابة **الجزء الأول (المشاهد من 1 إلى 12 — الفصل الأول والثاني والثالث)** من الفيلم الطويل «{_long_target_minutes}» (إجمالي الفيلم 36 مشهداً متصلاً كفيلم واحد):
 ⚠️ قواعد الاسكريبت والاتصال السينمائي الصارمة:
-1. طول كل مشهد: **من {_long_word_min} إلى {_long_word_max} كلمة كاملة** بالعامية المصرية الصافية الساحرة (للزوج 1 مع مرجع الطول: 30-36 ثانية تقريبًا للمشهد؛ لباقي الأزواج تبقى الميزانية القديمة). لا تختصر، واكتب تفاصيل سردية متصلة بلا حشو.
-2. حبكة تشد المشاهد للنهاية (Zero Fluff): ممنوع الكلام الإنشائي أو العام! اذكر تفاصيل مادية دقيقة (أسماء، تواريخ، أرقام، شكل المكان، الدليل الغريب، الخدعة اللي ضللت الكل، وحلقة تشويق مفتوحة في نهاية كل مشهد تسحب المشاهد للمشهد اللي بعده).
+1. طول كل مشهد: **من {_long_word_min} إلى {_long_word_max} كلمة كاملة** بالعامية المصرية الصافية؛ سرعة السرد طبيعية 1.00x ولا تمديد أو تكرار لملء الزمن.
+2. حبكة تشد المشاهد للنهاية: تفاصيل مادية/سردية محددة، عقبة، تحول، ونتيجة؛ {_long_content_detail}
+{_long_mode_rules}
 {_long_visual_ar}
 3. ترابط المشاهد كفيلم سينمائي متصل (`Movie Visual Continuity`):
    - البطل/المحقق الثابت في كل المشاهد: `{protag_anchor}`
@@ -1125,14 +1151,16 @@ def expand_story_to_long_documentary(
 
     p1_summary = [str(s.get("dialogue", "")).strip() for s in p1_scenes[-4:]] if p1_scenes else short_dialogs[:5]
 
-    prompt_part2 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
+    prompt_part2 = f"""أنت مؤلف ومخرج الفيلم الطويل (16:9) لقناة «{c_name}».
 نحن نكمل الآن **الجزء الثاني والحاسم (المشاهد من 13 إلى 24 — الفصل الرابع والخامس: نقطة التحول الكبرى، تفكيك الخدعة، كشف المستور، والدليل الأخير)** للفيلم الطويل «{res_p1.get('hook_title') or short_title}».
 آخر ما وصلت إليه الأحداث في المشهد 12:
 {json.dumps(p1_summary, ensure_ascii=False, indent=2)}
 
 ⚠️ القواعد الإلزامية للمشاهد من 13 إلى 24:
 1. طول كل مشهد: **من {_long_word_min} إلى {_long_word_max} كلمة كاملة** بالعامية المصرية الصافية، مع تفاصيل فعلية لا تكرارًا لملء المدة.
-2. تصعيد درامي وتحقيقي عبقري: المشاهد 13-17 تكشف المفاجأة التي قلبت التحقيق رأساً على عقب، المشاهد 18-22 تشرح بالمللي إزاي الحدث تم وإيه الغلطة الصغيرة اللي كشفت كل حاجة، والمشهدان 23-24 يقدمان الذروة النهائية وسؤال النقاش المفتوح للمشاهدين (ممنوع تماماً ذكر عبارة 'شاشة النهاية' كمشهد داخل الحوار).
+2. صعّد الحبكة عبر عقبة وتحول وذروة وحل واضح داخل الحلقة؛ لا تؤجل الحل لحلقة قادمة.
+3. نمط المحتوى: {_long_content_detail}
+{_long_mode_rules}
 3. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بحركة كاميرا حقيقية.
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 13 إلى 24):
@@ -1149,13 +1177,15 @@ def expand_story_to_long_documentary(
     p2_scenes = [_scene_as_dict(s) for s in (res_p2.get("scenes_part2") or [])]
     p2_summary = [str(s.get("dialogue", "")).strip() for s in p2_scenes[-4:]] if p2_scenes else p1_summary
 
-    prompt_part3 = f"""أنت كبير مؤلفي ومخرجي الأفلام الوثائقية والدرامية الطويلة (16:9) لقناة «{c_name}».
+    prompt_part3 = f"""أنت مؤلف ومخرج الفيلم الطويل (16:9) لقناة «{c_name}».
 نحن نكمل الآن **الجزء الثالث والأخير (المشاهد من 25 إلى 36 — الفصل الخامس والسادس: تفكيك الخطة بالثانية، المواجهة الحاسمة، كشف الفاعل والدليل الأخير، وسؤال النقاش الختامي)** للفيلم الطويل «{res_p1.get('hook_title') or short_title}».
 آخر ما وصلت إليه الأحداث في المشهد 24:
 {json.dumps(p2_summary, ensure_ascii=False, indent=2)}
 
 ⚠️ القواعد الإلزامية للمشاهد من 25 إلى 36:
-1. طول كل مشهد: **من {_third_part_word_min} إلى {_third_part_word_max} كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100%؛ لا تكرر شرحًا سابقًا لملء زمن الفيديو. للزوج 1 صُممت 36 لقطة لتقترب من 18–22 دقيقة.
+1. طول كل مشهد: **من {_third_part_word_min} إلى {_third_part_word_max} كلمة كاملة** بالعامية المصرية الصافية وبسرعة نطق طبيعية 100%؛ لا تكرر شرحًا سابقًا لملء الزمن.
+2. نمط المحتوى: {_long_content_detail}
+{_long_mode_rules}
 2. ثبات الهوية البصرية كفيلم سينمائي متصل: جميع اللقطات الـ 12 تصور **الموقف/الشيء** (`{protag_anchor}`) في نفس العالم (`{world_anchor}`) وهو يتحول خطوة بخطوة بزاوية تصوير وحركة كاميرا جديدة لكل مشهد.
 
 أخرج JSON صارم فقط يحتوي على 12 مشهداً (المشاهد 25 إلى 36):
@@ -1172,13 +1202,16 @@ def expand_story_to_long_documentary(
     p3_scenes = [_scene_as_dict(s) for s in (res_p3.get("scenes_part3") or [])]
 
     combined_raw = list(p1_scenes)[:12] + list(p2_scenes)[:12] + list(p3_scenes)[:12]
-    if _pair1_reference_length:
+    if _pair1:
         _counts = [len(str(_scene_as_dict(s).get("dialogue") or "").split()) for s in combined_raw]
-        if len(_counts) != 36 or any(n < _long_word_min for n in _counts):
+        _total = sum(_counts)
+        if (len(_counts) != 36 or any(n < 20 or n > 40 for n in _counts)
+                or not 710 <= _total <= 1040):
             raise RuntimeError(
-                f"Pair-1 long screenplay rejected before media generation: expected 36 substantive scenes "
-                f"with at least {_long_word_min} words each; got {len(_counts)} scenes, "
-                f"minimum={min(_counts) if _counts else 0}"
+                "Pair-1 long screenplay rejected before media generation: expected 36 substantive scenes, "
+                f"20–40 words each, and 710–1040 total words; got {len(_counts)} scenes, "
+                f"total={_total}, min={min(_counts) if _counts else 0}, "
+                f"max={max(_counts) if _counts else 0}."
             )
     fallback_sfx_cycle = [
         "door_padlock", "footsteps_stone", "page_turn", "clock_ticking",
@@ -1266,10 +1299,10 @@ def expand_story_to_long_documentary(
     long_story["scenes"] = final_36_scenes
     long_story["narration_text"] = " ".join(sc.get("dialogue", "") for sc in final_36_scenes).strip()
     total_w_count = len(long_story["narration_text"].split())
-    if _pair1_reference_length and not 2322 <= total_w_count <= 2838:
+    if _pair1 and not 710 <= total_w_count <= 1040:
         raise RuntimeError(
             f"Pair-1 Arabic long screenplay rejected before audio/media: {total_w_count} words; "
-            "reference range requires approximately 2322–2838 words for 18–22 minutes."
+            "Pair-1 long screenplay must target the 5–8 minute range (about 710–1040 words before audio-duration verification)."
         )
     print(f"   🎬 [LongFormMovieEngine] Built 36-Scene Connected Movie Script: {total_w_count} words (~{total_w_count / 2.15 / 60:.1f} minutes at natural 1.00x voice speed)")
     if long_story.get("packaging_bundle"):

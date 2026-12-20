@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import quality_gate
+from quality_gate import score_fiction_hook, score_hook
+from script_quality_gate import check_script
+
+
+class Pair1ScriptGateTests(unittest.TestCase):
+    def make_story(self, fictional_claim: bool = False):
+        lines = [
+            "الجرس القديم دق لوحده جوه القبو المقفول فجأة.",
+            "صوت الرنة طلع من صندوق خشب تحت البلاط.",
+            "كل ما يقربوا الباب يرجع القفل يقفل من تاني.",
+            "بصمة الرماد ظهرت حوالين المفتاح من غير نار.",
+            "ريحة المطر دخلت المكان رغم إن السقف سليم.",
+            "المرآة عكست ممر تاني مش موجود ورا الحيطة.",
+            "صوت الخطوات وقف لما النور انطفى مرة واحدة.",
+            "المفتاح اتحرك لوحده ناحية الدرج الحجري القديم.",
+            "الدرج فتح غرفة ضيقة مليانة مرايات مكسورة.",
+            "كل مرآة ورّت نفس الجرس من زاوية مختلفة.",
+            "صندوق الخشب اتفتح وطلع منه مفتاح من نور.",
+            "الباب اتحرك أخيراً لما المفتاح لمس القفل.",
+            "الصوت اختفى والممر رجع شكله الطبيعي تاني.",
+            "الجرس اتكسر والباب اتفتح واختفى الصوت للأبد.",
+        ]
+        if fictional_claim:
+            lines[0] += " وظهرت وثيقة رسمية أكدت الحكاية."
+        scenes = []
+        for i, dialogue in enumerate(lines):
+            scenes.append({
+                "dialogue": dialogue,
+                "visual_prompt": (
+                    f"Cinematic shot {i + 1} of the fictional bell, stone room, and physical event; "
+                    "no people, no faces, no hands, no text."
+                ),
+                "camera": f"camera_style_{i % 7}",
+                "shot_type": "wide_object_view",
+                "subject": "the physical object or event",
+            })
+        scenes[-1]["dialogue"] += "\nتفتكروا مين حرك الجرس؟\nاكتب رأيك في التعليقات واشترك في القناة."
+        return {
+            "hook_title": "الجرس دق من جوه القبر المقفول",
+            "story_core": {
+                "protagonist": "الراوي",
+                "want": "يفهم مصدر الرنة",
+                "obstacle": "القفل بيتحرك لوحده",
+                "turn": "المراية بتكشف ممر تاني",
+                "ending": "الباب اتفتح والصوت اختفى",
+            },
+            "scenes": scenes,
+        }
+
+    def test_fiction_hook_uses_story_specificity_not_documentary_facts(self):
+        hook = "الجرس دق من جوه القبر المقفول"
+        fiction_score = score_fiction_hook(hook)["total"]
+        documentary_score = score_hook(hook)["total"]
+        self.assertGreaterEqual(fiction_score, 62)
+        self.assertLess(documentary_score, 62)
+
+    def test_fiction_gate_does_not_require_real_dates_or_proof_density(self):
+        ok, problems, stats = check_script(
+            self.make_story(), lang="ar", channel={"pair_id": 1, "name": "سرداب الأساطير"}
+        )
+        self.assertEqual(stats["content_mode"], "fiction")
+        self.assertEqual(stats["proof_density"], None)
+        self.assertEqual(stats["proof_requirement"], "not_applicable_to_fiction")
+        self.assertEqual(stats["hook_score_basis"], "fiction_narrative")
+        self.assertFalse(any("كثافة الأدلة" in p for p in problems))
+        self.assertFalse(any("قوة الخطّاف" in p for p in problems))
+
+    def test_fiction_gate_still_rejects_claims_of_real_documentation(self):
+        _, problems, _ = check_script(
+            self.make_story(fictional_claim=True), lang="ar",
+            channel={"pair_id": 1, "name": "سرداب الأساطير"}
+        )
+        self.assertTrue(any("قناة خيال بس السكربت بيدّعي توثيق" in p for p in problems))
+
+    def test_quality_report_does_not_label_fiction_as_missing_real_facts(self):
+        with TemporaryDirectory() as td, patch.object(quality_gate, "STATE_DIR", Path(td)):
+            report = quality_gate.enforce(
+                self.make_story(),
+                {"pair_id": 1, "name": "سرداب الأساطير", "lang": "ar"},
+                verbose=False,
+            )
+        self.assertEqual(report["content_mode"], "fiction")
+        self.assertIsNone(report["proof_density"])
+        self.assertEqual(report["proof_requirement"], "not_applicable_to_fiction")
+        self.assertTrue(report["gates"]["G2_proof"])
+
+    def test_documentary_gate_keeps_proof_density_and_documentary_hook_checks(self):
+        _, problems, stats = check_script(
+            self.make_story(), lang="ar", channel={"pair_id": 3, "name": "ذاكرة الأرض"}
+        )
+        self.assertEqual(stats["hook_score_basis"], "documentary")
+        self.assertIsNotNone(stats["proof_density"])
+        self.assertTrue(any("كثافة الأدلة" in p for p in problems))
+        self.assertTrue(any("مش وثائقي كفاية" in p for p in problems))
+
+    def test_production_workflow_has_no_push_trigger(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/facebook_empire.yml"
+        text = workflow.read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", text)
+        self.assertNotIn("  push:\n", text)
+        self.assertIn("github.event_name == 'workflow_dispatch'", text)
+        self.assertIn("github.event.inputs.enable_pair1_render == 'true'", text)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

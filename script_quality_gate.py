@@ -183,24 +183,35 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
         if CLIFFHANGER_RE.search(" ".join(str(x.get("dialogue", "")) for x in scenes)):
             problems.append("فيه جملة بتأجل الحل للحلقة الجاية — القصة لازم تخلص بحل كامل في الحلقة دي")
 
-    # ⑫🔴 بوابة الأدلة الموثّقة (صاحب المشروع 15-12-2026): السكربت لازم يكون فيه
-    # حقائق رقمية/ places/وثائق لكل ~10 ثوانٍ — مش كلام عام. القديم: proof=0.2 وكان بيعدّي.
+    # ⑫ كثافة الأدلة الموثقة تخص الوثائقيات فقط. الخيال يُقيّم على خطّاف
+    # قصصي ملموس وبنية/تحول/حل، ولا يُجبر على اختلاق تواريخ أو مصادر حقيقية.
     try:
-        from quality_gate import proof_density, proof_min, hook_score_min, score_hook
-        _pd = proof_density(blob, lang=lang)
-        stats["proof_density"] = _pd
-        _pmin = proof_min()
-        if _pd < _pmin:
-            problems.append(
-                f"كثافة الأدلة {_pd} أقل من {_pmin} لكل 10 ثوانٍ — السكربت كلام عام بدون حقائق موثّقة")
-        _hs = score_hook(str(story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else "")))
+        from quality_gate import (
+            proof_density, proof_min, hook_score_min, score_hook, score_fiction_hook,
+        )
+        _hook = str(story.get("hook_title") or (scenes[0].get("dialogue", "") if scenes else ""))
+        if _mode == "documentary":
+            _pd = proof_density(blob, lang=lang)
+            stats["proof_density"] = _pd
+            _pmin = proof_min()
+            if _pd < _pmin:
+                problems.append(
+                    f"كثافة الأدلة {_pd} أقل من {_pmin} لكل 10 ثوانٍ — السكربت كلام عام بدون حقائق موثّقة")
+            _hs = score_hook(_hook)
+            stats["hook_score_basis"] = "documentary"
+        else:
+            # لا تُعرض كثافة المصادر كأنها مطلوبة للخيال؛ لا تخفيف لبقية بوابات النص.
+            stats["proof_density"] = None
+            stats["proof_requirement"] = "not_applicable_to_fiction"
+            _hs = score_fiction_hook(_hook)
+            stats["hook_score_basis"] = "fiction_narrative"
         stats["hook_score"] = _hs.get("total")
         _hmin = hook_score_min()
         if float(_hs.get("total") or 0) < _hmin:
             problems.append(
-                f"قوة الخطّاف {_hs.get('total')} أقل من {_hmin} — أول 3 ثوانٍ مش تشدّ")
+                f"قوة الخطّاف ({stats['hook_score']}) أقل من {_hmin} — أول 3 ثوانٍ مش تشدّ")
     except Exception as _qe:
-        print(f"[ScriptGate] بوابة الأدلة غير متاحة: {_qe}")
+        print(f"[ScriptGate] بوابة جودة الأدلة/الخطّاف غير متاحة: {_qe}")
 
     # ⑩ القناة خرجت عن تخصصها (مثلاً سرداب الأساطير بقى تقرير مخابرات)
     if channel is not None:
