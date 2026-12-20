@@ -945,6 +945,18 @@ def _is_pair1_visual_channel(channel_slug: str) -> bool:
     }
 
 
+def _pair1_short_duration_ok(duration_sec: float, final_render: bool = False) -> bool:
+    """Pair 1 accepts natural Shorts narration up to 90s, including final mux tolerance."""
+    minimum = float(os.environ.get("EQ_SHORT_MIN_SEC", "50.0"))
+    maximum = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
+    tolerance = float(os.environ.get("EQ_PAIR1_RENDER_TOL_SEC", "0.5")) if final_render else 0.0
+    try:
+        duration = float(duration_sec)
+    except (TypeError, ValueError):
+        return False
+    return minimum <= duration <= maximum + tolerance
+
+
 def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[str, Any]], kind: str) -> None:
     """Fail before retime/concat if any required real I2V segment is absent."""
     expected = len(scenes)
@@ -1013,8 +1025,9 @@ def _render_pair1_reference_style_reel(
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
     total_dur = get_audio_duration(Path(audio_path))
-    if not 50.0 <= total_dur <= 60.0:
-        raise RuntimeError(f"Pair-1 Shorts narration must be 50–60s; got {total_dur:.2f}s")
+    if not _pair1_short_duration_ok(total_dur):
+        _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
+        raise RuntimeError(f"Pair-1 Shorts narration must be 50–{_max_sec:.0f}s; got {total_dur:.2f}s")
     if len(video_clips) != len(scenes) or not scenes:
         raise RuntimeError("Pair-1 Shorts need one generated motion clip per scene; no duplicate/fallback plates")
     _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal-source Shorts")
@@ -1067,8 +1080,9 @@ def _render_pair1_reference_style_reel(
         "-movflags", "+faststart", str(out_mp4)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     final_dur = get_audio_duration(out_mp4)
-    if not 50.0 <= final_dur <= 60.5:
-        raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is outside 50–60s")
+    if not _pair1_short_duration_ok(final_dur, final_render=True):
+        _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
+        raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is outside 50–{_max_sec:.1f}s including mux tolerance")
     return out_mp4.exists() and out_mp4.stat().st_size > 50_000
 
 

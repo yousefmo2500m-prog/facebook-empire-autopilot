@@ -67,6 +67,14 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
         self.assertNotIn("setpts", filt)
         self.assertNotIn("stream_loop", filt)
 
+    def test_pair1_renderer_accepts_75_second_narration_and_stops_at_90(self):
+        with patch.dict(os.environ, {"EQ_SHORT_MIN_SEC": "50.0", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
+            self.assertTrue(cinema_renderer._pair1_short_duration_ok(75.43))
+            self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.0))
+            self.assertFalse(cinema_renderer._pair1_short_duration_ok(90.01))
+            self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.5, final_render=True))
+            self.assertFalse(cinema_renderer._pair1_short_duration_ok(90.51, final_render=True))
+
     def test_pair1_long_motion_rejects_audio_that_cannot_be_covered_at_natural_speed(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
