@@ -111,6 +111,11 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         self.assertEqual(visual_engine._flux_space_for_attempt(4, pair1=False), "black-forest-labs/FLUX.1-dev")
         self.assertEqual(visual_engine._flux_space_for_attempt(60, pair1=False), "black-forest-labs/FLUX.1-schnell")
 
+    def test_pair1_ltx_request_uses_supported_duration_headroom_without_changing_other_pairs(self):
+        self.assertEqual(visual_engine._ltx_request_duration(7.12, pair1=True), 7.5)
+        self.assertEqual(visual_engine._ltx_request_duration(7.12, pair1=False), 7.0)
+        self.assertEqual(visual_engine._ltx_request_duration(3.8, pair1=True), 5.0)
+
     def test_pair1_ltx_quota_rotation_reserves_distinct_accounts_with_fixed_cap(self):
         tokens = ["ltx-A", "ltx-B", "ltx-C"]
         visual_engine._HF_ROTATION_IDX = 0

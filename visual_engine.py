@@ -346,6 +346,12 @@ def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: fl
         return tokens[idx]
 
 
+def _ltx_request_duration(duration_sec: float, pair1: bool = False) -> float:
+    """Keep historical duration for other pairs; use verified Pair-1 UI max 8.5s."""
+    max_duration = 8.5 if pair1 else 7.0
+    return max(5.0, min(max_duration, round(float(duration_sec) + 0.4, 1)))
+
+
 def _pair1_ltx_candidate_limit(pool_size: int) -> int:
     """Bound Pair-1 LTX quota discovery to distinct accounts, never generic retries."""
     try:
@@ -931,7 +937,7 @@ def animate_image_to_hd_video(
         return None
 
     # 1. المحرك الأول: Lightricks/ltx-video-distilled بدقة 576x1024 HD (إذا لم تكن حصة الـ 120 ثانية مستهلكة)
-    req_dur = max(5.0, min(7.0, round(float(duration_sec) + 0.4, 1)))
+    req_dur = _ltx_request_duration(duration_sec, pair1=_is_pair1_run())
     _pair1_ltx_quota_refused = False
     _pair1_ltx_candidates = 0
     if _is_pair1_run() and not prefer_wan:
