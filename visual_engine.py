@@ -533,12 +533,15 @@ def generate_flux_image(
     if hf_tokens and _left_tokens:
         try:
             from gradio_client import Client
-            # ✅ الإصلاح: كل حساب بيُختبر مرة واحدة. لو رفض، بيتحط في
-            # _EXHAUSTED_FLUX_TOKENS (في السطر تحت) وبنكمّل على اللي بعده.
-            # ⚠️ سقف المحاولات: 250 محاولة/مشهد كانت بتحرق ساعات في لوجات
-            # "112s requested vs 42s left" على حسابات حصتها خلصت أصلاً.
-            # 30 محاولة كفاية تلاقي حساب فريش، والباقي بيحوّل للاحتياطي المحلي.
-            _max_try = min(len(hf_tokens), max(3, int(os.environ.get("EQ_FLUX_MAX_TRY", "6"))))
+            # Keep Pair 1 rotation deliberately small: a quota refusal excludes
+            # that token and allows only the configured number of distinct
+            # candidates. Other runs retain their existing minimum retry policy.
+            _configured_tries = max(1, int(os.environ.get("EQ_FLUX_MAX_TRY", "6")))
+            _max_try = min(
+                len(hf_tokens),
+                _configured_tries if _is_pair1_run() else max(3, _configured_tries),
+            )
+            _pair1_quota_refused = False
             for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
@@ -584,13 +587,13 @@ def generate_flux_image(
                 except Exception as e:
                     err_s = str(e)
                     if _is_pair1_run() and _is_quota_refusal(err_s):
-                        try:
-                            import quota_guard as _qg_flux
-                            _qg_flux.mark_exhausted(f"Pair-1 FLUX quota refusal on first image request: {err_s[:180]}")
-                        except Exception:
-                            pass
-                        print("[🛑 PAIR1 FAIL-FAST] FLUX quota refusal; stop image retries and do not fall back to unrelated art.")
-                        break
+                        _EXHAUSTED_FLUX_TOKENS.add(tok)
+                        _pair1_quota_refused = True
+                        print(
+                            f"[↪ PAIR1 FLUX] quota refusal on candidate {attempt + 1}/{_max_try}; "
+                            "excluding this account and trying the next bounded candidate."
+                        )
+                        continue
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
@@ -608,6 +611,15 @@ def generate_flux_image(
                     if _FLUX_FAIL_STREAK < 20:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
+            if _pair1_quota_refused:
+                try:
+                    import quota_guard as _qg_flux
+                    _qg_flux.mark_exhausted(
+                        f"Pair-1 FLUX: bounded {_max_try}-candidate rotation had quota refusal(s); "
+                        "stop before I2V/render and resume in a later run."
+                    )
+                except Exception:
+                    pass
         except Exception:
             pass
 

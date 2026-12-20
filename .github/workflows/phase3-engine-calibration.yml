@@ -2,7 +2,7 @@ name: Phase 3 Engine Calibration (Quota-Free)
 
 on:
   push:
-    branches: [main]
+    branches: [main, phase3-run-pair1]
     paths:
       - 'visual_engine.py'
       - 'inspiration_policy.py'
@@ -17,6 +17,7 @@ on:
       - 'inspiration_style/pair_1.json'
       - '.github/workflows/facebook_empire.yml'
       - 'tests/test_pair1_engine_calibration.py'
+      - 'tests/test_pair1_quota_rotation.py'
       - '.github/workflows/phase3-engine-calibration.yml'
   pull_request:
     paths:
@@ -33,6 +34,7 @@ on:
       - 'inspiration_style/pair_1.json'
       - '.github/workflows/facebook_empire.yml'
       - 'tests/test_pair1_engine_calibration.py'
+      - 'tests/test_pair1_quota_rotation.py'
       - '.github/workflows/phase3-engine-calibration.yml'
   workflow_dispatch:
 
@@ -55,6 +57,7 @@ jobs:
       - name: Validate Pair-1 engine and script gates (static only)
         run: |
           python -m unittest discover -s tests -p 'test_pair1_engine_calibration.py' -v
+          python -m unittest discover -s tests -p 'test_pair1_quota_rotation.py' -v
           python -m unittest discover -s tests -p 'test_pair1_script_gate.py' -v
       - name: Validate style JSON
         run: |
