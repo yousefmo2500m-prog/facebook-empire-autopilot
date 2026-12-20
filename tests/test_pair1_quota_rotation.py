@@ -89,6 +89,17 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         self.assertIn("token-A", visual_engine._EXHAUSTED_FLUX_TOKENS)
         self.assertFalse(quota_guard.is_exhausted())
 
+    def test_quota_diagnostic_keeps_reason_but_redacts_credentials(self):
+        dummy_token = "hf_abcdefghijklmnopqrstuv"
+        excerpt = visual_engine._safe_quota_error_excerpt(
+            f"ZeroGPU quota exhausted after 120s; token={dummy_token}; Authorization: Bearer abc123",
+            token_value=dummy_token,
+        )
+        self.assertIn("ZeroGPU quota exhausted", excerpt)
+        self.assertNotIn(dummy_token, excerpt)
+        self.assertNotIn("abc123", excerpt)
+        self.assertIn("REDACTED", excerpt)
+
     def test_rotation_stops_at_configured_limit_and_marks_pair1_exhausted(self):
         calls = []
         tokens = ["token-A", "token-B", "token-C"]

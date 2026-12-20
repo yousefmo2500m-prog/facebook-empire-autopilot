@@ -228,6 +228,17 @@ def _is_quota_refusal(err_s: str) -> bool:
     status_code = bool(re.search(r"\b(?:HTTP\s*)?(?:402|429)\b", low))
     return status_code or any(term in low for term in hard_capacity_terms)
 
+
+def _safe_quota_error_excerpt(err_s: str, token_value: str = "", limit: int = 220) -> str:
+    """Keep diagnostic capacity text while redacting HF/Bearer credentials."""
+    text = re.sub(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+", r"\1[REDACTED]", str(err_s or ""))
+    text = re.sub(r"(?i)\bbearer\s+[^\s,;]+", "Bearer [REDACTED]", text)
+    text = re.sub(r"(?i)\bhf_[a-z0-9_-]{12,}\b", "[HF_TOKEN_REDACTED]", text)
+    if token_value:
+        text = text.replace(str(token_value), "[HF_TOKEN_REDACTED]")
+    return re.sub(r"\s+", " ", text).strip()[:max(40, int(limit))]
+
+
 _EXHAUSTED_WAN_TOKENS = set()
 _SEEN_STOCK_URLS = set()
 _POLLINATIONS_LOCK = threading.Lock()
@@ -590,9 +601,10 @@ def generate_flux_image(
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
                         _pair1_quota_refused = True
                         print(
-                            f"[↪ PAIR1 FLUX] quota refusal on candidate {attempt + 1}/{_max_try}; "
+                            f"[↪ PAIR1 FLUX] quota/capacity refusal on candidate {attempt + 1}/{_max_try}; "
                             "excluding this account and trying the next bounded candidate."
                         )
+                        print(f"[PAIR1 FLUX DIAGNOSTIC] {_safe_quota_error_excerpt(err_s, tok)}")
                         continue
                     m_left = re.search(r"vs\.\s*(-?\d+)s\s*left", err_s)
                     if "runs limit" in err_s.lower() or (m_left and int(m_left.group(1)) < 8):
