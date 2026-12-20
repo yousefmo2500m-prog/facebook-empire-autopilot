@@ -415,6 +415,45 @@ def _enrich_cinematic_prompt(raw_prompt: str, is_vertical: bool = True, angle_va
             f"no numbers, no watermark, no logos{_no_humans}.")
 
 
+def _try_cloudflare_flux_image(prompt: str, out_img: Path, target_w: int, target_h: int, call_idx: int) -> bool:
+    """Use the already-configured Workers AI FLUX fallback without touching HF quota."""
+    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
+    if not (cf_acc and cf_tok):
+        return False
+    with _POLLINATIONS_LOCK:
+        for _ in range(3):
+            try:
+                import io
+                cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+                response = requests.post(
+                    cf_url,
+                    headers={"Authorization": f"Bearer {cf_tok}"},
+                    json={"prompt": prompt, "steps": 4},
+                    timeout=30,
+                )
+                if response.status_code == 200:
+                    image_b64 = response.json().get("result", {}).get("image")
+                    if image_b64:
+                        image_bytes = base64.b64decode(image_b64)
+                        if len(image_bytes) > 15000:
+                            with Image.open(io.BytesIO(image_bytes)) as image:
+                                ImageOps.fit(image.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(
+                                    str(out_img), "JPEG", quality=96
+                                )
+                            if out_img.exists() and out_img.stat().st_size > 15000:
+                                print(
+                                    f"[✓] Cloudflare FLUX.1-schnell Keyframe ({target_w}x{target_h}) "
+                                    f"generated [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)"
+                                )
+                                return True
+                time.sleep(0.5)
+            except Exception as exc:
+                print(f"[!] Cloudflare FLUX notice: {type(exc).__name__}")
+                time.sleep(0.5)
+    return False
+
+
 def generate_flux_image(
     prompt: str,
     out_img: Path,
@@ -533,6 +572,11 @@ def generate_flux_image(
         print(f"[✗] Pollinations-only mode: no keyframe available for scene #{call_idx+1}; HF quota untouched.")
         return False
 
+    # Pair 1 has preconfigured Cloudflare credentials in the production workflow.
+    # Prefer this separate quota pool before consuming any HF ZeroGPU candidates.
+    if _is_pair1_run() and _try_cloudflare_flux_image(enriched_prompt, out_img, target_w, target_h, call_idx):
+        return True
+
     # 1. HuggingFace ZeroGPU Pool (100 tokens): المحرك الأساسي الفائق black-forest-labs/FLUX.1-dev (24 خطوة واقعية كاملة) ثم FLUX.1-schnell
     global _FLUX_HARD_STOP, _FLUX_FAIL_STREAK
     hf_tokens = _get_hf_tokens(excluded=_EXHAUSTED_FLUX_TOKENS)
@@ -548,6 +592,7 @@ def generate_flux_image(
     if _FLUX_HARD_STOP:
         # فشلنا في 90+ محاولة متتالية: الحصة ميتة النهاردة — منضيّعش وقت على الحسابات
         hf_tokens = []
+    _pair1_quota_refused = False
     if hf_tokens and _left_tokens:
         try:
             from gradio_client import Client
@@ -559,7 +604,6 @@ def generate_flux_image(
                 len(hf_tokens),
                 _configured_tries if _is_pair1_run() else max(3, _configured_tries),
             )
-            _pair1_quota_refused = False
             for attempt in range(_max_try):
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
@@ -630,54 +674,17 @@ def generate_flux_image(
                     if _FLUX_FAIL_STREAK < 20:
                         print(f"[!] HF {sp_kf} retry #{attempt+1} ({err_s[:70]})")
                     time.sleep(0.2)
-            if _pair1_quota_refused:
-                try:
-                    import quota_guard as _qg_flux
-                    _qg_flux.mark_exhausted(
-                        f"Pair-1 FLUX: bounded {_max_try}-candidate rotation had quota refusal(s); "
-                        "stop before I2V/render and resume in a later run."
-                    )
-                except Exception:
-                    pass
         except Exception:
             pass
 
-    if _is_pair1_run():
-        try:
-            import quota_guard as _qg_after_flux
-            if _qg_after_flux.is_exhausted():
-                return False
-        except Exception:
-            pass
+    # Defer the Pair-1 hard stop until every enabled backend has had its bounded
+    # chance. If HF quota was refused and the anonymous fallback is disabled or
+    # unavailable, the final fail-closed return below records exhaustion.
 
-    # 2. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell) مع قفل تزامن لمنع التصادم
-    cf_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    cf_tok = os.environ.get("CF_API_TOKEN", "").strip()
-    if cf_acc and cf_tok:
-        with _POLLINATIONS_LOCK:
-            for cf_try in range(3):
-                try:
-                    import io
-                    cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-                    r = requests.post(
-                        cf_url,
-                        headers={"Authorization": f"Bearer {cf_tok}"},
-                        json={"prompt": enriched_prompt, "steps": 4},
-                        timeout=30
-                    )
-                    if r.status_code == 200:
-                        b64 = r.json().get("result", {}).get("image")
-                        if b64:
-                            img_bytes = base64.b64decode(b64)
-                            if len(img_bytes) > 15000:
-                                with Image.open(io.BytesIO(img_bytes)) as im:
-                                    ImageOps.fit(im.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS).save(str(out_img), "JPEG", quality=96)
-                                print(f"[✓] Cloudflare FLUX.1-schnell Keyframe ({target_w}x{target_h}) generated [scene #{call_idx+1}] ({out_img.stat().st_size // 1024} KB)")
-                                return True
-                    time.sleep(0.5)
-                except Exception as e:
-                    print(f"[!] Cloudflare FLUX notice: {e}")
-                    time.sleep(0.5)
+    # Other pairs retain the existing HF-first order; Pair 1 already tried
+    # Cloudflare before ZeroGPU so it must not spend that fallback twice.
+    if not _is_pair1_run() and _try_cloudflare_flux_image(enriched_prompt, out_img, target_w, target_h, call_idx):
+        return True
 
     # 3. Public Hugging Face FLUX.1-schnell fallback: no token, no paid endpoint.
     # It is opt-in-safe and fail-closed; no local still/stock substitution.
@@ -706,6 +713,15 @@ def generate_flux_image(
         except Exception as e:
             print(f"[!] Anonymous HF FLUX unavailable for scene #{call_idx+1}: {str(e)[:120]}")
 
+    if _is_pair1_run() and _pair1_quota_refused:
+        try:
+            import quota_guard as _qg_flux
+            _qg_flux.mark_exhausted(
+                f"Pair-1 FLUX: bounded {_max_try}-candidate rotation had quota refusal(s); "
+                "configured image fallbacks failed or were disabled; stop before I2V/render and resume later."
+            )
+        except Exception:
+            pass
     return False
 
 

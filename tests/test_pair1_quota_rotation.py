@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import io
 import os
 import sys
 import tempfile
@@ -18,12 +20,15 @@ class Pair1QuotaRotationTests(unittest.TestCase):
     def setUp(self):
         self._env = {
             key: os.environ.get(key)
-            for key in ("EQ_PAIR_NUM", "EMPIRE_PAIR_ID", "EQ_IMAGE_ORDER", "EQ_FLUX_MAX_TRY")
+            for key in ("EQ_PAIR_NUM", "EMPIRE_PAIR_ID", "EQ_IMAGE_ORDER", "EQ_FLUX_MAX_TRY", "EQ_ANON_HF_FALLBACK", "CF_ACCOUNT_ID", "CF_API_TOKEN")
         }
         os.environ["EQ_PAIR_NUM"] = "01"
         os.environ["EMPIRE_PAIR_ID"] = "1"
         os.environ["EQ_IMAGE_ORDER"] = "hf"
         os.environ["EQ_FLUX_MAX_TRY"] = "2"
+        os.environ["EQ_ANON_HF_FALLBACK"] = "0"
+        os.environ.pop("CF_ACCOUNT_ID", None)
+        os.environ.pop("CF_API_TOKEN", None)
         self._old_exhausted = set(visual_engine._EXHAUSTED_FLUX_TOKENS)
         self._old_fail_streak = visual_engine._FLUX_FAIL_STREAK
         self._state_tmp = tempfile.TemporaryDirectory()
@@ -95,6 +100,42 @@ class Pair1QuotaRotationTests(unittest.TestCase):
             self.assertEqual(visual_engine._flux_space_for_attempt(attempt, pair1=True), "black-forest-labs/FLUX.1-schnell")
         self.assertEqual(visual_engine._flux_space_for_attempt(4, pair1=False), "black-forest-labs/FLUX.1-dev")
         self.assertEqual(visual_engine._flux_space_for_attempt(60, pair1=False), "black-forest-labs/FLUX.1-schnell")
+
+    def test_pair1_uses_cloudflare_before_zero_gpu_candidates(self):
+        client_calls = []
+
+        class Client:
+            def __init__(self, *args, **kwargs):
+                client_calls.append(args)
+                raise AssertionError("Pair-1 should not consume HF ZeroGPU when Cloudflare succeeds")
+
+        class Response:
+            status_code = 200
+
+            def json(self):
+                return {"result": {"image": encoded_image}}
+
+        fake_module = types.ModuleType("gradio_client")
+        fake_module.Client = Client
+
+        with tempfile.TemporaryDirectory() as td:
+            image_path = Path(td) / "candidate.png"
+            Image.effect_noise((768, 1344), 100).convert("RGB").save(image_path)
+            image_bytes = io.BytesIO()
+            Image.open(image_path).save(image_bytes, format="JPEG", quality=96)
+            encoded_image = base64.b64encode(image_bytes.getvalue()).decode("ascii")
+            output = Path(td) / "frame.jpg"
+            with patch.dict(os.environ, {"CF_ACCOUNT_ID": "test-account", "CF_API_TOKEN": "test-token"}), \
+                    patch.dict(sys.modules, {"gradio_client": fake_module}), \
+                    patch.object(visual_engine.requests, "post", return_value=Response()) as cf_post:
+                result = visual_engine.generate_flux_image("A natural documentary scene", output)
+                output_size = output.stat().st_size if output.exists() else 0
+
+        self.assertTrue(result)
+        self.assertEqual(client_calls, [])
+        cf_post.assert_called_once()
+        self.assertFalse(quota_guard.is_exhausted())
+        self.assertGreater(output_size, 15000)
 
     def test_quota_diagnostic_keeps_reason_but_redacts_credentials(self):
         dummy_token = "hf_abcdefghijklmnopqrstuv"
