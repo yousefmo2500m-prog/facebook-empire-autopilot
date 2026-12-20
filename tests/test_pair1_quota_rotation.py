@@ -89,6 +89,13 @@ class Pair1QuotaRotationTests(unittest.TestCase):
         self.assertIn("token-A", visual_engine._EXHAUSTED_FLUX_TOKENS)
         self.assertFalse(quota_guard.is_exhausted())
 
+    def test_pair1_rotation_switches_to_fast_flux_after_first_candidate(self):
+        self.assertEqual(visual_engine._flux_space_for_attempt(0, pair1=True), "black-forest-labs/FLUX.1-dev")
+        for attempt in (1, 2, 4):
+            self.assertEqual(visual_engine._flux_space_for_attempt(attempt, pair1=True), "black-forest-labs/FLUX.1-schnell")
+        self.assertEqual(visual_engine._flux_space_for_attempt(4, pair1=False), "black-forest-labs/FLUX.1-dev")
+        self.assertEqual(visual_engine._flux_space_for_attempt(60, pair1=False), "black-forest-labs/FLUX.1-schnell")
+
     def test_quota_diagnostic_keeps_reason_but_redacts_credentials(self):
         dummy_token = "hf_abcdefghijklmnopqrstuv"
         excerpt = visual_engine._safe_quota_error_excerpt(

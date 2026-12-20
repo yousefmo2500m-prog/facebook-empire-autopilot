@@ -217,6 +217,13 @@ def _quota_note_failure(kind: str):
         pass
 
 
+def _flux_space_for_attempt(attempt: int, pair1: bool = False) -> str:
+    """Use one best-quality FLUX attempt, then the fast model for Pair-1 free quotas."""
+    if pair1:
+        return "black-forest-labs/FLUX.1-dev" if int(attempt) == 0 else "black-forest-labs/FLUX.1-schnell"
+    return "black-forest-labs/FLUX.1-dev" if int(attempt) < 60 else "black-forest-labs/FLUX.1-schnell"
+
+
 def _is_quota_refusal(err_s: str) -> bool:
     """هل الرفض سببه الحصة/حد الطلبات؟ (وليس خطأ شبكة أو باراميتر)."""
     low = str(err_s).lower()
@@ -557,7 +564,7 @@ def generate_flux_image(
                 tok = _next_hf_token(call_idx * 7 + attempt * 3 + 11, excluded=_EXHAUSTED_FLUX_TOKENS)
                 if not tok:
                     break
-                sp_kf = "black-forest-labs/FLUX.1-dev" if attempt < 60 else "black-forest-labs/FLUX.1-schnell"
+                sp_kf = _flux_space_for_attempt(attempt, pair1=_is_pair1_run())
                 try:
                     with _HF_ZEROGPU_SEM:
                         client = Client(sp_kf, token=tok, verbose=False)
@@ -601,7 +608,7 @@ def generate_flux_image(
                         _EXHAUSTED_FLUX_TOKENS.add(tok)
                         _pair1_quota_refused = True
                         print(
-                            f"[↪ PAIR1 FLUX] quota/capacity refusal on candidate {attempt + 1}/{_max_try}; "
+                            f"[↪ PAIR1 FLUX] quota/capacity refusal on candidate {attempt + 1}/{_max_try} ({sp_kf}); "
                             "excluding this account and trying the next bounded candidate."
                         )
                         print(f"[PAIR1 FLUX DIAGNOSTIC] {_safe_quota_error_excerpt(err_s, tok)}")
