@@ -120,20 +120,40 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertTrue(any("كثافة الأدلة" in p for p in problems))
         self.assertTrue(any("مش وثائقي كفاية" in p for p in problems))
 
-    def test_pair1_estimate_tolerance_is_limited_and_other_pairs_unchanged(self):
-        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), 65.0)
-        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), 65.0)
+    def test_pair1_estimate_limit_is_90_seconds_and_other_pairs_unchanged(self):
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), 90.0)
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), 90.0)
         self.assertEqual(_estimated_gate_max_sec({"pair_id": 3}, 63.0), 63.0)
 
-    def test_measured_pair1_audio_must_pass_before_image_quota(self):
-        self.assertTrue(pair1_measured_audio_in_range(58.5, 50.0, 60.3, pair_id=1))
-        self.assertFalse(pair1_measured_audio_in_range(64.0, 50.0, 60.3, pair_id=1))
-        self.assertTrue(pair1_measured_audio_in_range(64.0, 50.0, 60.3, pair_id=3))
+    def test_measured_pair1_audio_allows_natural_narration_up_to_90_seconds(self):
+        self.assertTrue(pair1_measured_audio_in_range(58.5, 50.0, 90.0, pair_id=1))
+        self.assertTrue(pair1_measured_audio_in_range(89.5, 50.0, 90.0, pair_id=1))
+        self.assertFalse(pair1_measured_audio_in_range(90.1, 50.0, 90.0, pair_id=1))
+        self.assertTrue(pair1_measured_audio_in_range(64.0, 50.0, 90.0, pair_id=3))
+
+    def test_pair1_short_window_is_pair_scoped_and_repairs_near_the_90s_limit(self):
+        from run_facebook_empire import _short_duration_bounds, _short_duration_repair_target
+        with patch.dict(os.environ, {"EQ_SHORT_MAX_SEC": "60.3", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
+            self.assertEqual(_short_duration_bounds(1), (50.0, 90.0))
+            self.assertEqual(_short_duration_bounds(3), (50.0, 60.3))
+        self.assertEqual(_short_duration_repair_target(91.0, 50.0, 90.0), 87.0)
+        self.assertEqual(_short_duration_repair_target(48.0, 50.0, 90.0), 55.0)
+
+    def test_pair1_autofix_does_not_truncate_extended_narration(self):
+        long_dialogue = "كلمة " * 12
+        from script_quality_gate import autofix_script
+        pair1_result = autofix_script({"scenes": [{"dialogue": long_dialogue.strip()} for _ in range(14)]}, pair_id=1)
+        other_result = autofix_script({"scenes": [{"dialogue": long_dialogue.strip()} for _ in range(14)]}, pair_id=3)
+        pair1_words = sum(len(s["dialogue"].split()) for s in pair1_result["scenes"])
+        other_words = sum(len(s["dialogue"].split()) for s in other_result["scenes"])
+        self.assertGreaterEqual(pair1_words, 160)
+        self.assertLess(other_words, pair1_words)
 
     def test_pair1_duration_only_failure_is_deferred_only_within_safe_margin(self):
-        duration_problem = ["طول الكلام التقديري 66 ثانية خارج نطاق 50-65"]
+        duration_problem = ["طول الكلام التقديري 66 ثانية خارج نطاق 50-90"]
         self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=1))
-        self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":75}, pair_id=1))
+        self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":75}, pair_id=1))
+        self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":91}, pair_id=1))
         self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=3))
         self.assertFalse(deferable_pair1_duration_estimate(
             duration_problem + ["قوة الخطّاف أقل من الحد"], {"est_seconds":66}, pair_id=1

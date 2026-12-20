@@ -1490,7 +1490,33 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
     )
 
     num_target_scenes = 14
-    words_per_scene_ar = "من **8 إلى 9 كلمات** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.6-4.2 ثانية وإجمالي الحلقة 118-134 كلمة = 50-60 ثانية)"
+    try:
+        pair1_extended_short = int(channel_info.get("pair_id") or 0) == 1 and not is_long_format
+    except (TypeError, ValueError):
+        pair1_extended_short = False
+    if pair1_extended_short:
+        words_per_scene_ar = "من **11 إلى 14 كلمة** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (14 مشهداً مترابطاً؛ إجمالي 154-180 كلمة، هدف عملي 165-175 كلمة لنحو 76-81 ثانية، والسقف الصلب 90 ثانية)"
+        duration_rule_ar = (
+            "2. ⏱️ ميزانية Pair 1 الموسّعة: إجمالي الكلام 154-180 كلمة، والهدف 165-175 كلمة "
+            "(نحو 76-81 ثانية وفق معدل الصوت المقاس). يُسمح بصوت طبيعي حتى 90 ثانية؛ لا تحذف أو تسرّع "
+            "للوصول إلى 60 ثانية، ولا تضف حشواً لمجرد إطالة المدة. كل مشهد 11-14 كلمة مع سرد مترابط وتطور حقيقي."
+        )
+        duration_rule_en = (
+            "2. DURATION — Pair 1 only: write 154-180 total words across the 14 connected scenes, "
+            "aiming for 165-175 words (roughly 76-81 seconds at the measured narration pace). "
+            "Natural narration may run up to 90 seconds. Do not compress to 60 seconds or add filler. "
+            "Keep each scene to 11-14 meaningful words and preserve story progression."
+        )
+        english_scene_length = "11-14 meaningful words per scene"
+    else:
+        words_per_scene_ar = "من **8 إلى 9 كلمات** بالعامية المصرية الأصيلة المشوقة وبسرعة نطق طبيعية 100% (بحيث يتكون الشورت من 14 مشهداً بصرياً مستقلاً ومتصلاً مدة كل مشهد 3.6-4.2 ثانية وإجمالي الحلقة 118-134 كلمة = 50-60 ثانية)"
+        duration_rule_ar = (
+            "2. ⏱️ ميزانية الطول (حرجة): إجمالي كلام الحلقة كلها من 118 إلى 134 كلمة بالظبط "
+            "(14 مشهد × 8-9 كلمات). أقل من 118 = الحلقة قصيرة، وأكتر من 134 = الحلقة طويلة ومرفوضة. "
+            "أي نص أطول من 134 كلمة يُرفض ويُعاد توليده."
+        )
+        duration_rule_en = ""
+        english_scene_length = "6-8 words per scene"
     end_screen_rule_ar = "3. ممنوع منعاً باتاً ذكر شاشة النهاية كمشهد داخل الحوار أو قول عبارات ميتا مثل 'شوفوا الصورة اللي على الشاشة'، وممنوع طرح سؤال الخاتمة (تفتكروا...) قبل المشهد الأخير."
 
     learning_hint = _build_clean_constitutional_learning_hint(channel_info)
@@ -1554,8 +1580,7 @@ def generate_reel_story(channel_info: Dict[str, Any], call_idx: int = 0, video_f
    - المشهد 2 و3 (من الثانية 4 إلى 12): اكشف فوراً التناقض المستحيل اللي يخلي عقل المشاهد مستحيل يسيب الفيديو!
    - نهاية كل مشهد لازم تفتح فضول المشهد اللي بعده كحلقة متصلة (Open Loop) تخلي المشاهد مشدود لآخر ثانية.
    - **ممنوع طلب لايك/اشتراك/تعليق في أي مشهد من 1 إلى 13.** الطلب مرة واحدة بس في المشهد 14 (النهاية) وبأسلوب طبيعي مدمج، لأن الطلب المتكرر بيقطع القصة وبيقلل الاحتراف.
-2. ⏱️ ميزانية الطول (حرجة): **إجمالي كلام الحلقة كلها من 118 إلى 134 كلمة** بالظبط (14 مشهد × 8-9 كلمات). أقل من 118 = الحلقة قصيرة، وأكتر من 134 = الحلقة طويلة ومرفوضة. عدّ الكلمات قبل ما تخرج النتيجة.
-   🔴 الميزانية دي مقاسة من الصوت الحقيقي: 134 كلمة بتطلع ~57-60 ثانية (معدل 2.3 كلمة/ثانية) — أقصى مدة مقبولة في يوتيوب شورتس. أي نص أطول من 134 كلمة يُرفض ويُعاد توليده.
+{duration_rule_ar}
 2ب. العامية المصرية الصافية 100%: كل جملة في الـ {num_target_scenes} مشهداً يجب أن تكون {words_per_scene_ar}، ويُحظر تماماً الفصحى (الذي، التي، الذين، لماذا، كيف، ماذا، هذا، هذه، هؤلاء، عندما، حينما، لم يكن، لا يوجد، الآن، داخل، ذات).
 {end_screen_rule_ar}
 4. ⛔ أخطر قاعدة — الفرق بين «قصة» و«فهرس أحداث» (اقراها كويس):
@@ -1628,7 +1653,8 @@ Tone & Style: {c_style}
 {packaging_mandate_str}
 {feedback_block}Exclusive Topic to Write Today: {assigned_unique_topic}{variety_directive_en}
 
-Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, 6-8 words per scene):
+Master Screenplay & Connected Movie Directives (Strictly {num_target_scenes} Connected Movie Scenes, {english_scene_length}):
+{duration_rule_en}
 1. Gripping True-to-Life Storytelling: Build the script on concrete facts, specific names, dates, a baffling physical clue, a false lead, and a jaw-dropping reveal. Zero generic filler.
 2. Connected Movie Continuity (`movie_visual_bible`): Define a consistent `protagonist_anchor_en` and `world_setting_anchor_en`. Every scene's `visual_prompt` must show the SAME protagonist in the SAME world physically enacting what is narrated in that sentence like a continuous 35mm live-action movie.
 {actor_mode_rule_en}

@@ -77,7 +77,8 @@ def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1) -> int:
         if int(pair_id or 0) != 1 or not isinstance(story, dict):
             return 0
         wps = max(1.8, float(os.environ.get("EQ_WORDS_PER_SEC", "2.16")))
-        max_sec = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
+        configured_max = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
+        max_sec = _estimated_gate_max_sec({"pair_id": 1}, configured_max)
         word_cap = max(1, int(max_sec * wps) - 2)
     except (TypeError, ValueError):
         return 0
@@ -109,10 +110,10 @@ def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1) -> int:
 
 
 def _estimated_gate_max_sec(channel: Optional[Dict[str, Any]], configured_max: float) -> float:
-    """Allow Pair 1 a small estimate-only tolerance; measured audio still gates before images."""
+    """Pair 1 may estimate up to 90 seconds; measured audio remains the hard pre-I2V gate."""
     try:
         if int((channel or {}).get("pair_id") or 0) == 1:
-            return max(float(configured_max), min(65.0, float(configured_max) + 2.0))
+            return float(os.environ.get("EQ_PAIR1_GATE_MAX_SEC", "90.0"))
     except (TypeError, ValueError):
         pass
     return float(configured_max)
@@ -128,7 +129,7 @@ def deferable_pair1_duration_estimate(problems: List[str], stats: Dict[str, Any]
         estimate = float(stats.get("est_seconds"))
         minimum = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5")) - 5.0
         configured_max = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
-        maximum = min(68.0, _estimated_gate_max_sec({"pair_id": 1}, configured_max) + 3.0)
+        maximum = _estimated_gate_max_sec({"pair_id": 1}, configured_max)
         return minimum <= estimate <= maximum
     except (TypeError, ValueError, AttributeError):
         return False
@@ -172,7 +173,7 @@ def check_script(story: Dict[str, Any], lang: str = "ar",
     _wps = float(os.environ.get("EQ_WORDS_PER_SEC", "2.16"))
     est_sec = total_words / max(1.8, _wps)
     stats.update(words=total_words, est_seconds=round(est_sec, 1))
-    # النطاق مربوط بحدود بوابة الطول النهائية (50–60.3) + هامش أمان
+    # Pair 1 له نافذة تقدير حتى 90ث؛ التحقق من مدة الصوت الفعلية يبقى قبل أي صور.
     _gmin = float(os.environ.get("EQ_GATE_MIN_SEC", "50.5"))
     _gmax = _estimated_gate_max_sec(channel, float(os.environ.get("EQ_GATE_MAX_SEC", "63.0")))
     if not (_gmin <= est_sec <= _gmax):
@@ -503,7 +504,7 @@ def finalize_endings(story: Dict[str, Any]) -> Dict[str, Any]:
     return story
 
 
-def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
+def autofix_script(story: Dict[str, Any], pair_id: Any = 0) -> Dict[str, Any]:
     """إصلاحات حتمية على السكربت: اللايك + الوش القريب + الحشو + الأرقام العشوائية."""
     scenes = story.get("scenes") or []
     if not scenes:
@@ -540,9 +541,14 @@ def autofix_script(story: Dict[str, Any]) -> Dict[str, Any]:
     story["scenes"] = scenes
     finalize_endings(story)
 
-    # ①ب ضغط حتمي: لو الكلام لسه طويل، قصّر أطول الجمل
+    # ①ب ضغط حتمي للأزواج ذات سقف 60ث فقط. Pair 1 يسمح بمدة حتى 90ث؛
+    # لا نقص نصه هنا، وحد 90ث يُفحص بعد تقدير السكربت ثم بقياس الصوت الحقيقي.
+    try:
+        is_pair1 = int(pair_id or 0) == 1
+    except (TypeError, ValueError):
+        is_pair1 = False
     total = sum(_ar_words(x.get("dialogue", "")) for x in scenes)
-    if total > 145:
+    if total > 145 and not is_pair1:
         order = sorted(range(len(scenes) - 1), key=lambda i: -_ar_words(scenes[i].get("dialogue", "")))
         for i in order:
             if total <= 142:

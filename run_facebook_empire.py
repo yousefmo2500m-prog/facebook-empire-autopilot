@@ -30,8 +30,32 @@ from quality_gate import enforce as enforce_quality_gate
 # جدار الحقيقة: أي فشل في أي زوج لازم يخلّي التشغيل أحمر (كان بيفضل أخضر قبل كده ومحدش ياخد باله)
 FAILURES: List[Dict[str, Any]] = []
 
-# نافذة مدة الشورت المتفق عليها (ممنوع القص/الإسراع — إعادة توليد بس)
+# نافذة مدة الشورت: Pair 1 له سقف خاص 90ث؛ بقية الأزواج تبقى 50–60.3ث.
+# ممنوع القص/الإسراع؛ الصوت الطبيعي هو الذي يحدد طول الفيديو.
 SHORT_MIN_S, SHORT_MAX_S = 50.0, 60.3
+PAIR1_SHORT_MAX_S = 90.0
+
+
+def _short_duration_bounds(pair_id: Any = 0) -> tuple[float, float]:
+    """Return pair-scoped short bounds, preserving explicit workflow overrides."""
+    try:
+        is_pair1 = int(pair_id or 0) == 1
+    except (TypeError, ValueError):
+        is_pair1 = False
+    max_key = "EQ_PAIR1_SHORT_MAX_SEC" if is_pair1 else "EQ_SHORT_MAX_SEC"
+    default_max = PAIR1_SHORT_MAX_S if is_pair1 else SHORT_MAX_S
+    return (
+        float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S))),
+        float(os.environ.get(max_key, str(default_max))),
+    )
+
+
+def _short_duration_repair_target(current_sec: float, minimum: float, maximum: float) -> float:
+    """Repair only the side that's out of range, keeping narration near its allowed edge."""
+    if current_sec > maximum:
+        return max(minimum, maximum - min(3.0, (maximum - minimum) / 10.0))
+    return min(maximum, minimum + min(5.0, (maximum - minimum) / 2.0))
+
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -98,7 +122,9 @@ def _load_pair1_pilot_story(video_format: str, lang: str, channel: Dict[str, Any
     }
 
 
-def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Path, lang: str, is_long: bool) -> None:
+def verify_final_before_publish(
+    video_path: Path, scenes: list, source_audio: Path, lang: str, is_long: bool, pair_id: Any = 0
+) -> None:
     """Fail closed on missing speech, short visual timeline, missing ending or wrong duration."""
     import subprocess
     import copy
@@ -110,16 +136,14 @@ def verify_final_before_publish(video_path: Path, scenes: list, source_audio: Pa
     vd, ad = get_audio_duration(video_path), get_audio_duration(source_audio)
     if vd <= 0 or ad <= 0 or vd + 0.25 < ad:
         raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
-    # هامش طبيعي صغير للذيل الصوتي فقط — مش لتجاوز الهدف
+    # هامش طبيعي صغير للذيل الصوتي فقط — لا يغيّر سرعة الصوت ولا يقصه.
     _tol = float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2"))
-    if not is_long and not (SHORT_MIN_S - 2.0 <= vd <= SHORT_MAX_S + 2.0 + _tol):
-        # الهدف الإنتاجي 50-60ث ويتظبط قبل الرندر في حلقة المدة. البوابة النهائية
-        # هنا شبكة أمان أخيرة: ريل 48-63.5ث صالح للنشر، ومنرميش فيديو كامل
-        # اتعمل واتكلّف عشان فرق ثانية-اتنين ذيل صوت (ده اللي كان بيقتل النشر).
+    _short_min, _short_max = _short_duration_bounds(pair_id)
+    if not is_long and not (_short_min - 2.0 <= vd <= _short_max + 2.0 + _tol):
         raise RuntimeError(
-            f"Short duration {vd:.2f}s is outside accepted 48-63s range")
-    if not is_long and not (SHORT_MIN_S <= vd <= SHORT_MAX_S + _tol):
-        print(f"[i] مدة الشورت {vd:.2f}ث خارج المثالي 50-60 لكن داخل النطاق المقبول — هننشر")
+            f"Short duration {vd:.2f}s is outside accepted {_short_min-2.0:.0f}-{_short_max+2.0+_tol:.1f}s range")
+    if not is_long and not (_short_min <= vd <= _short_max + _tol):
+        print(f"[i] مدة الشورت {vd:.2f}ث خارج المثالي {_short_min:.0f}-{_short_max:.0f} لكن داخل النطاق المقبول — هننشر")
     if is_long and vd < 360:
         raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
     aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
@@ -378,23 +402,25 @@ def _short_duration_ok(video_path: Path) -> float:
 def _ensure_short_duration(
     build_attempt,
     max_attempts: int = 3,
+    pair_id: Any = 0,
 ):
-    """يضمن إن الشورت بين 50 و60 ثانية — **بإعادة التوليد** مش بالقص أو الإسراع.
+    """ضمان مدة الشورت حسب الزوج بإعادة التوليد فقط، من غير قص أو إسراع.
 
     القاعدة اللي صاحب المشروع حطها: ممنوع تقصير الكلام أو تسريعه عشان نلحق مدة.
     فلو المدة غلط، بنعيد كتابة القصة (كلام أقل/أكتر) ونولّد تاني.
     `build_attempt(attempt_idx)` لازم يرجّع (video_path, scenes, audio_path).
     """
     last_err = None
+    short_min, short_max = _short_duration_bounds(pair_id)
     for attempt in range(1, max_attempts + 1):
         video_path, scenes, audio_path = build_attempt(attempt)
         vd = _short_duration_ok(video_path)
-        if SHORT_MIN_S <= vd <= SHORT_MAX_S + float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2")):
+        if short_min <= vd <= short_max + float(os.environ.get("EQ_SHORT_TOL_SEC", "1.2")):
             if attempt > 1:
                 print(f"[✓] المدة اتظبطت من إعادة التوليد: {vd:.2f}ث (محاولة {attempt})")
             return video_path, scenes, audio_path
-        last_err = f"Short duration {vd:.2f}s is outside 50-60s"
-        print(f"[!] محاولة {attempt}: {vd:.2f}ث خارج 50-60 — هعيد توليد القصة (مش هقص ومش هسرّع)")
+        last_err = f"Short duration {vd:.2f}s is outside {short_min:.0f}-{short_max:.0f}s"
+        print(f"[!] محاولة {attempt}: {vd:.2f}ث خارج {short_min:.0f}-{short_max:.0f} — هعيد توليد القصة (مش هقص ومش هسرّع)")
     raise RuntimeError(f"{last_err}; فشلت {max_attempts} محاولات إعادة توليد")
 
 
@@ -986,7 +1012,7 @@ def execute_channel_pipeline(
                 autofix_script as _autofix,
                 deferable_pair1_duration_estimate as _defer_pair1_duration,
             )
-            story = _autofix(story)
+            story = _autofix(story, pair_id=channel.get("pair_id"))
             _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
             _retry = 0
             # قصة توأم جاهزة (مترجمة من العربية المعتمدة): إعادة توليدها هنا بتضيّع
@@ -1007,7 +1033,7 @@ def execute_channel_pipeline(
                 print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
                 _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
                                            gate_feedback=_st_probs)
-                _alt = _autofix(_alt)
+                _alt = _autofix(_alt, pair_id=channel.get("pair_id"))
                 _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
                 if _alt_ok:
                     story, _st_ok, _st_probs, _st_stats = _alt, True, [], _alt_stats
@@ -1029,7 +1055,7 @@ def execute_channel_pipeline(
                         _before = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
                         story = _tighten(story, _llm, lang=lang)
                         _after = sum(len(str(x.get("dialogue", "")).split()) for x in story.get("scenes", []))
-                        story = _autofix(story)
+                        story = _autofix(story, pair_id=channel.get("pair_id"))
                         _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
                         print(f"[ScriptGate] ✂️ ضغط الكلام: {_before} → {_after} كلمة | {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e:
@@ -1050,7 +1076,7 @@ def execute_channel_pipeline(
                             pass
                         if _llm3 is not None:
                             story = _strengthen(story, _llm3, lang=lang)
-                            story = _autofix(story)
+                            story = _autofix(story, pair_id=channel.get("pair_id"))
                             _st_ok, _st_probs, _st_stats = _check_story(story, lang=lang, channel=channel)
                             print(f"[ScriptGate] 💉 حقن الأدلة الوثائقية: {'✅ ناجح' if _st_ok else _st_probs}")
                 except Exception as _e3:
@@ -1072,21 +1098,20 @@ def execute_channel_pipeline(
     from cinema_renderer import get_audio_duration
     narration_sec = get_audio_duration(audio_path)
     # 🔴 مصدر واحد للحقيقة: الكاتب لازم يستهدف نفس حدود بوابة الجودة بالظبط
-    _min_sec = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
-    _max_sec = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
-    # مهم: مفيش رمي للشغل. لو الكلام طويل شوية بنبطّئه بمقدار بسيط (أقصى 8%)
-    # ولو قصير بنسرّعه بمقدار بسيط — من غير ما نقطع كلمة واحدة.
+    _min_sec, _max_sec = _short_duration_bounds(channel.get("pair_id"))
+    # الصوت الطبيعي هو مصدر الحقيقة؛ إذا خرج عن النافذة نضبط نص المشاهد قبل الصور، لا نسرّع الصوت.
     if not (_min_sec <= narration_sec <= _max_sec):
-        print(f"[!] مدة الكلام {narration_sec:.2f}ث خارج {_min_sec:.0f}-{_max_sec:.0f} — هيتم تعديل سرعة الصوت بنسبة بسيطة بدل رمي الشغل")
-    if narration_sec > 64.0:
-        print(f"[!] تحذير: {narration_sec:.2f}ث أطول من المثالي (60) — الريندر هيكمل")
+        print(f"[!] مدة الكلام {narration_sec:.2f}ث خارج {_min_sec:.0f}-{_max_sec:.0f} — ستُضبط الجمل قبل توليد الصور")
+    _pair1_duration_target = int(channel.get("pair_id") or 0) == 1
+    _warning_threshold = _max_sec if _pair1_duration_target else 64.0
+    if narration_sec > _warning_threshold:
+        print(f"[!] تحذير: مدة الكلام {narration_sec:.2f}ث تتجاوز سقف {_max_sec:.0f} — الريندر لن يبدأ قبل ضبطها")
 
     # 🔁 حلقة تصحيح المدة: الكلام الصوتي الحقيقي هو الحكم، مش التقدير.
     # معدل النطق بيختلف من قناة لقناة (1.83 → 2.46 كلمة/ث) فالتقدير لوحده
     # بيطلع مرة 63ث ومرة 46ث. هنا بنقيس الصوت الفعلي ونعيد ضبط عدد الكلمات
     # ثم نولّد الصوت تاني — قبل توليد الصور (رخيص جداً مقارنة بالصور).
-    _dmin = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
-    _dmax = float(os.environ.get("EQ_SHORT_MAX_SEC", str(SHORT_MAX_S)))
+    _dmin, _dmax = _short_duration_bounds(channel.get("pair_id"))
     if is_pair1_pilot and not (_dmin <= narration_sec <= _dmax):
         raise RuntimeError(
             f"Pair-1 pilot narration is {narration_sec:.2f}s, outside {_dmin:.0f}–{_dmax:.0f}s; "
@@ -1100,7 +1125,7 @@ def execute_channel_pipeline(
             break
         _words = sum(len(str(x.get("dialogue", "")).split()) for x in scenes) or 1
         _rate = _words / max(0.5, narration_sec)
-        _want = (_dmin + _dmax) / 2.0
+        _want = _short_duration_repair_target(narration_sec, _dmin, _dmax)
         _target = int(round(_want * _rate))
         print(f"[⟳] مدة {narration_sec:.2f}ث خارج {_dmin:.0f}-{_dmax:.0f} "
               f"(معدل مقيس {_rate:.2f} ك/ث) → ضبط حتمي إلى {_target} كلمة")
@@ -1131,7 +1156,7 @@ def execute_channel_pipeline(
             if _llm2 is not None:
                 _twords = sum(len(str(x.get("dialogue", "")).split()) for x in scenes) or 1
                 _trate = _twords / max(0.5, narration_sec)
-                _ttarget = int(round(((_dmin + _dmax) / 2.0) * _trate))
+                _ttarget = int(round(_short_duration_repair_target(narration_sec, _dmin, _dmax) * _trate))
                 story = _tighten2(story, _llm2, lang=lang,
                                   target_min=max(60, _ttarget - 4),
                                   target_max=_ttarget + 4)
@@ -1143,7 +1168,10 @@ def execute_channel_pipeline(
         except Exception as _e:
             print(f"[!] LLM tighten notice: {_e}")
         if not (_dmin <= narration_sec <= _dmax):
-            scenes = _fit_scenes_to_duration(scenes, narration_sec, (_dmin + _dmax) / 2.0, lang=lang)
+            scenes = _fit_scenes_to_duration(
+                scenes, narration_sec,
+                _short_duration_repair_target(narration_sec, _dmin, _dmax), lang=lang,
+            )
             story["scenes"] = scenes
             try:
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
@@ -1306,7 +1334,9 @@ def execute_channel_pipeline(
 
     pub_result = None
     if publish:
-        verify_final_before_publish(out_mp4, scenes, audio_path, lang, is_long=False)
+        verify_final_before_publish(
+            out_mp4, scenes, audio_path, lang, is_long=False, pair_id=channel.get("pair_id")
+        )
         if not out_mp4.exists() or out_mp4.stat().st_size < 2_000_000:
             raise RuntimeError(f"[QUALITY GATE BLOCKED] Video {out_mp4} failed size check (<2MB); aborting publish.")
 
