@@ -32,6 +32,17 @@ def _extract_last_frame(video_path: Path, frame_path: Path) -> Path:
     return frame_path
 
 
+PAIR1_SHORT_SINGLE_CLIP_MAX_SEC = 8.5
+
+
+def pair1_short_scene_needs_segments(duration_sec: float) -> bool:
+    """Pair-1 LTX accepts at most 8.5s per request; longer short-scenes need real segments."""
+    try:
+        return float(duration_sec) > PAIR1_SHORT_SINGLE_CLIP_MAX_SEC
+    except (TypeError, ValueError):
+        return False
+
+
 def generate_scene_as_distinct_motion_segments(
     *,
     scene_index: int,
@@ -41,33 +52,42 @@ def generate_scene_as_distinct_motion_segments(
     channel_id: str,
     generator: Callable[..., bool],
     segment_seconds: float = 6.0,
+    minimum_segment_seconds: float = 4.5,
     frame_extractor: Callable[[Path, Path], Path] = _extract_last_frame,
 ) -> Path:
-    """Build one long scene from chained AI motion clips; never loop or slow a still.
+    """Build one Pair-1 scene from chained AI motion clips; never loop or slow a still.
 
-    Each I2V piece starts from the previous piece's final frame, preserving visual
-    continuity. Any missing piece or continuation frame aborts the scene.
+    Used for long-form scenes and short-form scenes that exceed the single-request
+    duration limit. Each piece continues from the prior final frame; any missing
+    piece or continuation frame aborts the scene.
     """
     duration = float(scene.get("audio_duration") or 0)
     prompt = str(scene.get("visual_prompt") or "").strip()
     if duration <= 0 or not prompt:
-        raise RuntimeError(f"Pair-1 long scene {scene_index + 1}: missing audio duration or visual prompt")
+        raise RuntimeError(f"Pair-1 scene {scene_index + 1}: missing audio duration or visual prompt")
+    minimum_segment_seconds = float(minimum_segment_seconds)
     if segment_seconds < 4.5 or segment_seconds > 6.0:
-        raise ValueError("Pair-1 motion segment duration must stay within the I2V model's 4.5–6.0s limit")
+        raise ValueError("Pair-1 motion segment target must stay within 4.5–6.0s")
+    # Short-form splits may target down to 4.0s because generate_ai_video_clip
+    # clamps the LTX request to its 5.0s minimum; every returned clip still has
+    # to pass the measured natural-speed coverage guard before concatenation.
+    if minimum_segment_seconds < 4.0 or minimum_segment_seconds > 4.5:
+        raise ValueError("Pair-1 segment coverage minimum must stay within 4.0–4.5s")
 
     # Only accept audio durations that can be covered at real time with model-
     # supported clip lengths. Never compensate for a gap with freeze/slow motion.
     min_count = max(1, int(math.ceil(duration / 6.0)))
-    max_count = int(math.floor(duration / 4.5))
+    max_count = int(math.floor(duration / minimum_segment_seconds))
     if max_count < min_count:
         raise RuntimeError(
-            f"Pair-1 long scene {scene_index + 1}: {duration:.2f}s cannot be covered "
-            "by 4.5–6.0s motion segments without retiming; revise scene timing before I2V."
+            f"Pair-1 scene {scene_index + 1}: {duration:.2f}s cannot be covered "
+            f"by {minimum_segment_seconds:.1f}–6.0s motion segments without retiming; "
+            "revise scene timing before I2V."
         )
     ideal_count = max(1, int(round(duration / segment_seconds)))
     count = max(min_count, min(max_count, ideal_count))
     if count > 12:
-        raise RuntimeError(f"Pair-1 long scene {scene_index + 1}: {count} segments exceeds safe cap 12")
+        raise RuntimeError(f"Pair-1 scene {scene_index + 1}: {count} segments exceeds safe cap 12")
     piece_duration = duration / count
 
     segments: list[Path] = []
@@ -101,7 +121,7 @@ def generate_scene_as_distinct_motion_segments(
         ok = generator(part_prompt, part_path, **kwargs)
         if not ok or not part_path.exists() or part_path.stat().st_size < 20_000:
             raise RuntimeError(
-                f"Pair-1 long scene {scene_index + 1}: real-motion segment {part + 1}/{count} failed; aborting, no freeze/stock fallback"
+                f"Pair-1 scene {scene_index + 1}: real-motion segment {part + 1}/{count} failed; aborting, no freeze/stock fallback"
             )
         segments.append(part_path)
         if part < count - 1:
@@ -126,5 +146,5 @@ def generate_scene_as_distinct_motion_segments(
         capture_output=True, text=True, timeout=max(180, int(duration * 2)),
     )
     if result.returncode or not target_clip.exists() or target_clip.stat().st_size < 50_000:
-        raise RuntimeError(f"Pair-1 long scene {scene_index + 1}: chained motion concat failed: {result.stderr[-600:]}")
+        raise RuntimeError(f"Pair-1 scene {scene_index + 1}: chained motion concat failed: {result.stderr[-600:]}")
     return target_clip

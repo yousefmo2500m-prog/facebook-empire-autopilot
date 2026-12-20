@@ -141,6 +141,60 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
             self.assertFalse(ok)
             retry.assert_not_called()
 
+    def test_pair1_short_scene_over_single_clip_cap_uses_chained_segments(self):
+        self.assertFalse(pair1_long_motion.pair1_short_scene_needs_segments(8.5))
+        self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(8.51))
+        self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(9.02))
+        self.assertFalse(pair1_long_motion.pair1_short_scene_needs_segments("invalid"))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            seen = []
+            ffmpeg_calls = []
+
+            def fake_generator(prompt, out_mp4, **kwargs):
+                seen.append(kwargs)
+                Path(out_mp4).write_bytes(b"m" * 30_000)
+                return True
+
+            def fake_extractor(video, frame):
+                Path(frame).write_bytes(b"f" * 13_000)
+                return Path(frame)
+
+            def fake_run(args, **kwargs):
+                ffmpeg_calls.append(args)
+                Path(args[-1]).write_bytes(b"c" * 60_000)
+                return SimpleNamespace(returncode=0, stderr="")
+
+            target = root / "short_scene_14.mp4"
+            with patch.object(pair1_long_motion.subprocess, "run", side_effect=fake_run):
+                result = pair1_long_motion.generate_scene_as_distinct_motion_segments(
+                    scene_index=13,
+                    scene={
+                        "audio_duration": 9.02,
+                        "visual_prompt": "A sealed stone engraving opens into a hidden chamber",
+                        "dialogue": "The engraving reveals the chamber.",
+                    },
+                    target_clip=target,
+                    temp_dir=root,
+                    channel_id="short_ar",
+                    generator=fake_generator,
+                    segment_seconds=5.0,
+                    minimum_segment_seconds=4.0,
+                    frame_extractor=fake_extractor,
+                )
+
+            self.assertEqual(result, target)
+            self.assertEqual(len(seen), 2)
+            self.assertAlmostEqual(seen[0]["duration_sec"], 4.51, places=2)
+            self.assertAlmostEqual(seen[1]["duration_sec"], 4.51, places=2)
+            self.assertIsNone(seen[0].get("existing_img"))
+            self.assertTrue(Path(seen[1]["existing_img"]).exists())
+            self.assertTrue(target.exists())
+            self.assertEqual(len(ffmpeg_calls), 1)
+            self.assertIn("9.020", ffmpeg_calls[0])
+            self.assertNotIn("setpts", ffmpeg_calls[0])
+
     def test_pair1_long_segments_chain_previous_end_frames_and_minimize_requests(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

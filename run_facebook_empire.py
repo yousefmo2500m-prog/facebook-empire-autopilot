@@ -1237,6 +1237,29 @@ def execute_channel_pipeline(
                 elif clip_p.exists() and clip_p.stat().st_size > 20000:
                     return idx, clip_p
                 sc_dur = float(sc.get("audio_duration", 4.8))
+                if pair1_short_center_band:
+                    from pair1_long_motion import (
+                        PAIR1_SHORT_SINGLE_CLIP_MAX_SEC,
+                        generate_scene_as_distinct_motion_segments,
+                        pair1_short_scene_needs_segments,
+                    )
+                    if pair1_short_scene_needs_segments(sc_dur):
+                        print(
+                            f"[PAIR1 SHORT MOTION] Scene #{idx+1} is {sc_dur:.2f}s, above the "
+                            f"{PAIR1_SHORT_SINGLE_CLIP_MAX_SEC:.2f}s single-I2V cap; "
+                            "covering it with chained real-motion segments (no speed change)."
+                        )
+                        try:
+                            segmented = generate_scene_as_distinct_motion_segments(
+                                scene_index=idx, scene=sc, target_clip=clip_p, temp_dir=temp_dir,
+                                channel_id=ch_id, generator=generate_ai_video_clip,
+                                segment_seconds=5.0, minimum_segment_seconds=4.0,
+                            )
+                            return idx, segmented
+                        except Exception as _segment_error:
+                            print(f"[PAIR1 SHORT MOTION] Scene #{idx+1} failed closed: {_segment_error}")
+                            clip_p.unlink(missing_ok=True)
+                            return idx, clip_p
                 # أي استثناء هنا كان بيقتل الشورتس كله من جوه الـ ThreadPool.
                 # دلوقتي المشهد الواحد فشله معزول وبيلف على الاحتياطي/إعادة المحاولة لتحت.
                 try:
