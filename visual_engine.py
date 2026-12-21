@@ -10,6 +10,7 @@
 """
 
 import base64
+import math
 import os
 import re
 import shutil
@@ -21,6 +22,10 @@ from typing import List, Optional
 import requests
 from PIL import Image, ImageOps
 import _env_loader
+from pair1_timing import (
+    PAIR1_I2V_REQUEST_HEADROOM_SEC,
+    PAIR1_LTX_MAX_REQUEST_SEC,
+)
 
 try:
     import imageio_ffmpeg
@@ -357,9 +362,32 @@ def _next_hf_token(offset: int = 0, excluded: Optional[set] = None, want_sec: fl
 
 
 def _ltx_request_duration(duration_sec: float, pair1: bool = False) -> float:
-    """Keep historical duration for other pairs; use verified Pair-1 UI max 8.5s."""
-    max_duration = 8.5 if pair1 else 7.0
-    return max(5.0, min(max_duration, round(float(duration_sec) + 0.4, 1)))
+    """Keep the existing provider request cushion and obey each Pair's UI ceiling."""
+    max_duration = PAIR1_LTX_MAX_REQUEST_SEC if pair1 else 7.0
+    return max(
+        5.0,
+        min(max_duration, round(float(duration_sec) + PAIR1_I2V_REQUEST_HEADROOM_SEC, 1)),
+    )
+
+
+def _processed_motion_output_duration(
+    raw_duration: float,
+    target_duration: float,
+    requested_duration: float,
+    pair1: bool = False,
+) -> float:
+    """Keep Pair-1 provider headroom at real speed; other pairs keep legacy trimming."""
+    target = float(target_duration)
+    requested = float(requested_duration)
+    if not math.isfinite(target) or target <= 0.0 or not math.isfinite(requested) or requested <= 0.0:
+        raise ValueError("Motion duration inputs must be finite positive measurements")
+    if not pair1:
+        return max(2.5, target)
+    raw = float(raw_duration)
+    if not math.isfinite(raw) or raw <= 0.0:
+        raise ValueError("Pair-1 provider motion duration must be a finite positive measurement")
+    request_cap = max(target, requested)
+    return min(max(target, raw), request_cap)
 
 
 def _pair1_ltx_candidate_limit(pool_size: int) -> int:
@@ -770,7 +798,7 @@ def generate_flux_image(
     return False
 
 
-def _probe_video_duration(video_path: Path) -> float:
+def _probe_video_duration(video_path: Path, *, strict: bool = False) -> float:
     try:
         out = subprocess.run([FFMPEG_BIN, "-i", str(video_path)], capture_output=True, text=True).stderr
         m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", out)
@@ -778,7 +806,8 @@ def _probe_video_duration(video_path: Path) -> float:
             return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
     except Exception:
         pass
-    return 3.5
+    # Pair 1 must never treat an unreadable provider clip as a plausible 3.5s asset.
+    return 0.0 if strict else 3.5
 
 
 def _fallback_plate_image(call_idx: int, is_vertical: bool = True):
@@ -1313,8 +1342,15 @@ def animate_image_to_hd_video(
         return False
 
     # 3. رفع الدقة إلى 1080p عبر Lanczos + CAS=0.32 نقي بدون أي اصفرار أو تشويه لوني
-    raw_dur = max(1.5, _probe_video_duration(raw_i2v))
-    if _is_pair1_run() and raw_dur + 0.08 < target_dur:
+    pair1_run = _is_pair1_run()
+    measured_raw_duration = _probe_video_duration(raw_i2v, strict=pair1_run)
+    if pair1_run and (not math.isfinite(measured_raw_duration) or measured_raw_duration <= 0.0):
+        reason = f"Pair-1 provider motion duration is invalid/unreadable for scene #{call_idx+1}; refusing to guess."
+        print(f"[✗] {reason}")
+        raw_i2v.unlink(missing_ok=True)
+        return False
+    raw_dur = measured_raw_duration if pair1_run else max(1.5, measured_raw_duration)
+    if pair1_run and raw_dur + 0.08 < target_dur:
         reason = (f"Pair-1 natural-speed guard rejected {raw_dur:.2f}s motion for a "
                   f"{target_dur:.2f}s segment; no speed change or further paid/quota retries")
         print(f"[✗] {reason}.")
@@ -1325,7 +1361,15 @@ def animate_image_to_hd_video(
         except Exception:
             pass
         return False
-    pts_factor = (1.0 if _is_pair1_run() else
+    output_dur = _processed_motion_output_duration(
+        raw_dur, target_dur, req_dur, pair1=pair1_run
+    )
+    if pair1_run and output_dur > target_dur + 0.08:
+        print(
+            f"[PAIR1 COVERAGE] Retaining {output_dur - target_dur:.2f}s of provider-generated "
+            "natural-speed headroom for the bilingual twin; the renderer trims per-language."
+        )
+    pts_factor = (1.0 if pair1_run else
                   round((target_dur + 0.08) / raw_dur, 4) if raw_dur < target_dur else 1.0)
     vf_chain = (
         f"setpts={pts_factor}*PTS,"
@@ -1338,7 +1382,7 @@ def animate_image_to_hd_video(
     try:
         subprocess.run([
             FFMPEG_BIN, "-y", "-threads", "2", "-i", str(raw_i2v),
-            "-t", f"{target_dur:.3f}",
+            "-t", f"{output_dur:.3f}",
             "-vf", vf_chain,
             "-an",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",

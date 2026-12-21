@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import math
+import re
 import subprocess
 from pathlib import Path
 from typing import Callable
+
+from pair1_timing import PAIR1_LTX_MAX_COVERAGE_SEC
 
 
 def _extract_last_frame(video_path: Path, frame_path: Path) -> Path:
@@ -32,11 +35,33 @@ def _extract_last_frame(video_path: Path, frame_path: Path) -> Path:
     return frame_path
 
 
-PAIR1_SHORT_SINGLE_CLIP_MAX_SEC = 8.5
+def _probe_video_duration(video_path: Path) -> float:
+    """Strictly measure a generated segment; never invent a fallback duration."""
+    try:
+        from cinema_renderer import FFMPEG_BIN
+        ffmpeg = FFMPEG_BIN
+    except Exception:
+        from imageio_ffmpeg import get_ffmpeg_exe
+        ffmpeg = get_ffmpeg_exe()
+    result = subprocess.run(
+        [ffmpeg, "-i", str(video_path)], capture_output=True, text=True, timeout=30,
+    )
+    match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", result.stderr or "")
+    if not match:
+        raise RuntimeError(f"Could not measure generated motion duration for {Path(video_path).name}")
+    duration = int(match.group(1)) * 3600 + int(match.group(2)) * 60 + float(match.group(3))
+    if not math.isfinite(duration) or duration <= 0.0:
+        raise RuntimeError(f"Invalid generated motion duration for {Path(video_path).name}: {duration!r}")
+    return duration
+
+
+# Request headroom is +0.4s and the Pair-1 LTX UI caps each request at 8.5s.
+# Split earlier than the UI maximum so an 8.1s scene still gets the full cushion.
+PAIR1_SHORT_SINGLE_CLIP_MAX_SEC = PAIR1_LTX_MAX_COVERAGE_SEC
 
 
 def pair1_short_scene_needs_segments(duration_sec: float) -> bool:
-    """Pair-1 LTX accepts at most 8.5s per request; longer short-scenes need real segments."""
+    """Split before the provider cap so each single request retains timing headroom."""
     try:
         return float(duration_sec) > PAIR1_SHORT_SINGLE_CLIP_MAX_SEC
     except (TypeError, ValueError):
@@ -52,8 +77,9 @@ def generate_scene_as_distinct_motion_segments(
     channel_id: str,
     generator: Callable[..., bool],
     segment_seconds: float = 6.0,
-    minimum_segment_seconds: float = 4.5,
+    minimum_segment_seconds: float = 4.0,
     frame_extractor: Callable[[Path, Path], Path] = _extract_last_frame,
+    duration_probe: Callable[[Path], float] | None = None,
 ) -> Path:
     """Build one Pair-1 scene from chained AI motion clips; never loop or slow a still.
 
@@ -63,26 +89,27 @@ def generate_scene_as_distinct_motion_segments(
     """
     duration = float(scene.get("audio_duration") or 0)
     prompt = str(scene.get("visual_prompt") or "").strip()
-    if duration <= 0 or not prompt:
-        raise RuntimeError(f"Pair-1 scene {scene_index + 1}: missing audio duration or visual prompt")
+    if not math.isfinite(duration) or duration <= 0 or not prompt:
+        raise RuntimeError(f"Pair-1 scene {scene_index + 1}: missing or invalid audio duration/visual prompt")
+    segment_seconds = float(segment_seconds)
     minimum_segment_seconds = float(minimum_segment_seconds)
-    if segment_seconds < 4.5 or segment_seconds > 6.0:
+    if not math.isfinite(segment_seconds) or segment_seconds < 4.5 or segment_seconds > 6.0:
         raise ValueError("Pair-1 motion segment target must stay within 4.5–6.0s")
-    # Short-form splits may target down to 4.0s because generate_ai_video_clip
-    # clamps the LTX request to its 5.0s minimum; every returned clip still has
-    # to pass the measured natural-speed coverage guard before concatenation.
-    if minimum_segment_seconds < 4.0 or minimum_segment_seconds > 4.5:
+    # Pieces may be as short as 4.0s; the provider request itself is clamped to
+    # its 5.0s minimum. One piece may use the full 8.1s natural-coverage envelope.
+    if (not math.isfinite(minimum_segment_seconds)
+            or minimum_segment_seconds < 4.0 or minimum_segment_seconds > 4.5):
         raise ValueError("Pair-1 segment coverage minimum must stay within 4.0–4.5s")
 
-    # Only accept audio durations that can be covered at real time with model-
-    # supported clip lengths. Never compensate for a gap with freeze/slow motion.
-    min_count = max(1, int(math.ceil(duration / 6.0)))
-    max_count = int(math.floor(duration / minimum_segment_seconds))
+    # Only accept durations coverable at 1.00x under the provider's 8.5s request
+    # ceiling after reserving 0.4s headroom. Prefer ~6s pieces to limit requests.
+    min_count = max(1, int(math.ceil(duration / PAIR1_LTX_MAX_COVERAGE_SEC)))
+    max_count = max(1, int(math.floor(duration / minimum_segment_seconds)))
     if max_count < min_count:
         raise RuntimeError(
             f"Pair-1 scene {scene_index + 1}: {duration:.2f}s cannot be covered "
-            f"by {minimum_segment_seconds:.1f}–6.0s motion segments without retiming; "
-            "revise scene timing before I2V."
+            f"by {minimum_segment_seconds:.1f}–{PAIR1_LTX_MAX_COVERAGE_SEC:.1f}s "
+            "natural-motion pieces without retiming; revise scene timing before I2V."
         )
     ideal_count = max(1, int(round(duration / segment_seconds)))
     count = max(min_count, min(max_count, ideal_count))
@@ -139,12 +166,29 @@ def generate_scene_as_distinct_motion_segments(
         ffmpeg = get_ffmpeg_exe()
     target_clip.parent.mkdir(parents=True, exist_ok=True)
     target_clip.unlink(missing_ok=True)
+    # Do not cut away the provider's requested +0.4s natural-motion cushion. The
+    # language-specific renderer trims this shared source to its own measured audio.
     result = subprocess.run(
         [ffmpeg, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list),
-         "-t", f"{duration:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
          "-pix_fmt", "yuv420p", "-an", str(target_clip)],
         capture_output=True, text=True, timeout=max(180, int(duration * 2)),
     )
     if result.returncode or not target_clip.exists() or target_clip.stat().st_size < 50_000:
         raise RuntimeError(f"Pair-1 scene {scene_index + 1}: chained motion concat failed: {result.stderr[-600:]}")
+    actual_probe = duration_probe or _probe_video_duration
+    actual_duration = float(actual_probe(target_clip))
+    if not math.isfinite(actual_duration) or actual_duration <= 0.0:
+        raise RuntimeError(
+            f"Pair-1 scene {scene_index + 1}: assembled motion duration is unreadable/invalid; refusing to guess."
+        )
+    if actual_duration < duration:
+        raise RuntimeError(
+            f"Pair-1 scene {scene_index + 1}: chained motion totals {actual_duration:.2f}s "
+            f"for {duration:.2f}s narration; insufficient natural-speed coverage."
+        )
+    print(
+        f"[PAIR1 MOTION] Scene #{scene_index+1} assembled {actual_duration:.2f}s "
+        f"for {duration:.2f}s audio; retained {max(0.0, actual_duration-duration):.2f}s natural-speed headroom."
+    )
     return target_clip

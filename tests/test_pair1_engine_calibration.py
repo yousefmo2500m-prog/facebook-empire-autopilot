@@ -11,6 +11,7 @@ import inspiration_policy
 import pair1_long_motion
 import visual_engine
 import cinema_renderer
+import pair1_timing
 
 
 class Pair1StyleCalibrationTests(unittest.TestCase):
@@ -66,6 +67,8 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
         self.assertIn("1080:1920", filt)
         self.assertNotIn("setpts", filt)
         self.assertNotIn("stream_loop", filt)
+        self.assertEqual(cinema_renderer._source_loop_args(pair1=True), [])
+        self.assertEqual(cinema_renderer._source_loop_args(pair1=False), ["-stream_loop", "-1"])
 
     def test_pair1_renderer_accepts_75_second_narration_and_stops_at_90(self):
         with patch.dict(os.environ, {"EQ_SHORT_MIN_SEC": "50.0", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
@@ -75,14 +78,123 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
             self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.5, final_render=True))
             self.assertFalse(cinema_renderer._pair1_short_duration_ok(90.51, final_render=True))
 
-    def test_pair1_long_motion_rejects_audio_that_cannot_be_covered_at_natural_speed(self):
+    def test_scene_timing_resolves_both_positive_and_negative_drift_to_master(self):
+        scenes = [{"audio_duration": 4.23}, {"audio_duration": 5.17}, {"audio_duration": 6.1}]
+        for total in (15.75, 14.5):
+            timings = cinema_renderer._resolve_scene_timings(scenes, total)
+            self.assertAlmostEqual(sum(item["dur"] for item in timings), total, places=6)
+            self.assertAlmostEqual(timings[-1]["end"], total, places=6)
+            self.assertAlmostEqual(timings[0]["start"], 0.0, places=6)
+
+    def test_pair1_coverage_report_lists_all_short_clips_against_exact_audio_timing(self):
+        clips = [Path("scene_01.mp4"), Path("scene_02.mp4")]
+        scenes = [{"audio_duration": 4.43}, {"audio_duration": 5.10}]
+        timings, available, problems = cinema_renderer._pair1_motion_coverage_report(
+            clips, scenes, total_dur=9.53,
+            duration_reader=lambda path: {"scene_01.mp4": 4.23, "scene_02.mp4": 4.90}[path.name],
+        )
+        self.assertEqual(len(timings), 2)
+        self.assertEqual(available, [4.23, 4.90])
+        self.assertEqual(len(problems), 2)
+        self.assertIn("scene 1: motion 4.23s / narration 4.43s", problems[0])
+        self.assertIn("scene 2: motion 4.90s / narration 5.10s", problems[1])
+
+    def test_pair1_shared_motion_targets_cover_longer_measured_twin_scene_and_both_renders(self):
+        ar_scenes = [{"audio_duration": 4.0}, {"audio_duration": 6.0}]
+        en_scenes = [{"audio_duration": 8.0}, {"audio_duration": 3.0}]
+        targets = pair1_timing.pair1_shared_scene_durations(
+            ar_scenes, 10.0, en_scenes, 12.0,
+        )
+        self.assertAlmostEqual(targets[0], 8.0 * 12.0 / 11.0, places=6)
+        self.assertAlmostEqual(targets[1], 6.0, places=6)
+
+        clips = [Path("shared_01.mp4"), Path("shared_02.mp4")]
+        measured_clips = {clips[0].name: targets[0] + 0.4, clips[1].name: targets[1] + 0.4}
+        for scenes, total in ((ar_scenes, 10.0), (en_scenes, 12.0)):
+            timings, _, problems = cinema_renderer._pair1_motion_coverage_report(
+                clips, scenes, total,
+                duration_reader=lambda path: measured_clips[path.name],
+                tolerance_sec=0.0,
+            )
+            self.assertEqual(problems, [])
+            self.assertTrue(all(measured_clips[p.name] >= t["dur"] for p, t in zip(clips, timings)))
+
+    def test_pair1_shared_motion_timing_rejects_invalid_audio_instead_of_guessing(self):
+        with self.assertRaisesRegex(ValueError, "same non-zero scene count"):
+            pair1_timing.pair1_shared_scene_durations([{"audio_duration": 1.0}], 1.0, [], 1.0)
+        with self.assertRaisesRegex(ValueError, "invalid measured narration"):
+            pair1_timing.pair1_shared_scene_durations(
+                [{"audio_duration": float("nan")}], 1.0,
+                [{"audio_duration": 1.0}], 1.0,
+            )
+        with self.assertRaisesRegex(RuntimeError, "invalid measured duration"):
+            cinema_renderer._pair1_motion_coverage_report(
+                [Path("bad.mp4")], [{"audio_duration": 1.0}], 1.0,
+                duration_reader=lambda _path: float("nan"),
+            )
+        with self.assertRaisesRegex(RuntimeError, "forbids reusing"):
+            cinema_renderer._pair1_motion_coverage_report(
+                [Path("same.mp4"), Path("same.mp4")],
+                [{"audio_duration": 1.0}, {"audio_duration": 1.0}], 2.0,
+                duration_reader=lambda _path: 1.0,
+            )
+
+    def test_pair1_provider_processing_retains_requested_motion_headroom_without_retiming(self):
+        kept = visual_engine._processed_motion_output_duration(
+            raw_duration=4.63, target_duration=4.23, requested_duration=5.0, pair1=True,
+        )
+        self.assertEqual(kept, 4.63)
+        self.assertEqual(
+            visual_engine._processed_motion_output_duration(4.63, 4.23, 5.0, pair1=False),
+            4.23,
+        )
+        # Never claim a duration longer than the provider actually returned/requested.
+        self.assertEqual(
+            visual_engine._processed_motion_output_duration(6.0, 4.23, 5.0, pair1=True),
+            5.0,
+        )
+        with self.assertRaisesRegex(ValueError, "finite positive measurement"):
+            visual_engine._processed_motion_output_duration(0.0, 4.23, 5.0, pair1=True)
+
+    def test_pair1_duration_probe_does_not_invent_a_fallback(self):
+        fake = SimpleNamespace(stderr="Duration: N/A", returncode=1)
+        with patch.object(visual_engine.subprocess, "run", return_value=fake):
+            self.assertEqual(visual_engine._probe_video_duration(Path("bad.mp4"), strict=True), 0.0)
+            self.assertEqual(visual_engine._probe_video_duration(Path("bad.mp4")), 3.5)
+
+    def test_strict_media_duration_probe_fails_closed_instead_of_claiming_15_seconds(self):
+        fake = SimpleNamespace(stderr="Duration: N/A", returncode=1)
+        with tempfile.TemporaryDirectory() as td:
+            media = Path(td) / "unreadable.mp4"
+            media.write_bytes(b"not-media")
+            with patch.object(cinema_renderer.subprocess, "run", return_value=fake):
+                self.assertEqual(cinema_renderer.get_audio_duration(media), 15.0)
+                with self.assertRaisesRegex(RuntimeError, "could not measure"):
+                    cinema_renderer.get_audio_duration(media, strict=True)
+
+    def test_pair1_long_scene_rejects_unmeasured_or_nonfinite_audio_before_provider(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             calls = []
-            with self.assertRaisesRegex(RuntimeError, "cannot be covered"):
+            with self.assertRaisesRegex(RuntimeError, "invalid audio duration"):
                 pair1_long_motion.generate_scene_as_distinct_motion_segments(
                     scene_index=0,
-                    scene={"audio_duration": 7.0, "visual_prompt": "A physical action"},
+                    scene={"audio_duration": float("nan"), "visual_prompt": "A physical action"},
+                    target_clip=root / "scene.mp4",
+                    temp_dir=root,
+                    channel_id="test",
+                    generator=lambda *args, **kwargs: calls.append(args) or True,
+                )
+            self.assertEqual(calls, [])
+
+    def test_pair1_long_scene_above_safe_segment_cap_fails_before_provider(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            calls = []
+            with self.assertRaisesRegex(RuntimeError, "exceeds safe cap 12"):
+                pair1_long_motion.generate_scene_as_distinct_motion_segments(
+                    scene_index=0,
+                    scene={"audio_duration": 100.0, "visual_prompt": "A physical action"},
                     target_clip=root / "scene.mp4",
                     temp_dir=root,
                     channel_id="test",
@@ -90,6 +202,39 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
                     segment_seconds=6.0,
                 )
             self.assertEqual(calls, [])
+
+    def test_pair1_long_scene_under_provider_cap_uses_one_natural_motion_request(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            calls = []
+            ffmpeg_calls = []
+
+            def fake_generator(prompt, out_mp4, **kwargs):
+                calls.append(kwargs)
+                Path(out_mp4).write_bytes(b"m" * 30_000)
+                return True
+
+            def fake_run(args, **kwargs):
+                ffmpeg_calls.append(args)
+                Path(args[-1]).write_bytes(b"c" * 60_000)
+                return SimpleNamespace(returncode=0, stderr="")
+
+            target = root / "scene_07.mp4"
+            with patch.object(pair1_long_motion.subprocess, "run", side_effect=fake_run):
+                result = pair1_long_motion.generate_scene_as_distinct_motion_segments(
+                    scene_index=6,
+                    scene={"audio_duration": 7.0, "visual_prompt": "A continuous physical action"},
+                    target_clip=target,
+                    temp_dir=root,
+                    channel_id="long_ar",
+                    generator=fake_generator,
+                    duration_probe=lambda _path: 7.4,
+                )
+            self.assertEqual(result, target)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0]["duration_sec"], 7.0)
+            self.assertNotIn("-t", ffmpeg_calls[0])
+            self.assertNotIn("setpts", ffmpeg_calls[0])
 
     def test_pair1_long_motion_stops_on_first_failed_segment(self):
         with tempfile.TemporaryDirectory() as td:
@@ -141,9 +286,10 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
             self.assertFalse(ok)
             retry.assert_not_called()
 
-    def test_pair1_short_scene_over_single_clip_cap_uses_chained_segments(self):
-        self.assertFalse(pair1_long_motion.pair1_short_scene_needs_segments(8.5))
-        self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(8.51))
+    def test_pair1_short_scene_splits_before_provider_cap_to_keep_headroom(self):
+        self.assertFalse(pair1_long_motion.pair1_short_scene_needs_segments(8.1))
+        self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(8.11))
+        self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(8.5))
         self.assertTrue(pair1_long_motion.pair1_short_scene_needs_segments(9.02))
         self.assertFalse(pair1_long_motion.pair1_short_scene_needs_segments("invalid"))
 
@@ -182,6 +328,7 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
                     segment_seconds=5.0,
                     minimum_segment_seconds=4.0,
                     frame_extractor=fake_extractor,
+                    duration_probe=lambda _path: 9.42,
                 )
 
             self.assertEqual(result, target)
@@ -192,8 +339,8 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
             self.assertTrue(Path(seen[1]["existing_img"]).exists())
             self.assertTrue(target.exists())
             self.assertEqual(len(ffmpeg_calls), 1)
-            self.assertIn("9.020", ffmpeg_calls[0])
-            self.assertNotIn("setpts", ffmpeg_calls[0])
+            self.assertNotIn("-t", ffmpeg_calls[0])  # keep provider-generated headroom
+            self.assertNotIn("setpts", ffmpeg_calls[0])  # never change playback speed
 
     def test_pair1_long_segments_chain_previous_end_frames_and_minimize_requests(self):
         with tempfile.TemporaryDirectory() as td:
@@ -227,6 +374,7 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
                         generator=fake_generator,
                         segment_seconds=6.0,
                         frame_extractor=fake_extractor,
+                        duration_probe=lambda _path: 16.6,
                     )
             finally:
                 pair1_long_motion.subprocess.run = original_run

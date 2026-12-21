@@ -11,6 +11,7 @@
 
 import os
 import re
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,6 +19,7 @@ from typing import Any, Dict, List, Optional
 
 from dynamic_subtitles_engine import extract_word_timestamps, format_ass_rtl_karaoke
 from language_gate import has_arabic, choice_comment, choice_question
+from pair1_timing import PAIR1_SCENE_COVERAGE_TOLERANCE_SEC
 
 
 def _has_arabic(text: str) -> bool:
@@ -192,12 +194,21 @@ ORDERED_PRO_SFX_FILES = [
 ]
 
 
-def get_audio_duration(audio_path: Path) -> float:
+def get_audio_duration(audio_path: Path, *, strict: bool = False) -> float:
+    """Measure media duration; strict callers must not receive a guessed 15s fallback."""
+    audio_path = Path(audio_path)
+    if strict and not audio_path.exists():
+        raise RuntimeError(f"Cannot measure missing media duration: {audio_path}")
     proc = subprocess.run([FFMPEG_BIN, "-i", str(audio_path)], capture_output=True, text=True)
-    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr)
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr or "")
     if not m:
+        if strict:
+            raise RuntimeError(f"FFmpeg could not measure media duration: {audio_path}")
         return 15.0
-    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    duration = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    if strict and (not math.isfinite(duration) or duration <= 0.0):
+        raise RuntimeError(f"FFmpeg returned an invalid media duration ({duration!r}): {audio_path}")
+    return duration
 
 
 def _fmt_ts(sec: float) -> str:
@@ -209,41 +220,48 @@ def _fmt_ts(sec: float) -> str:
 
 
 def _resolve_scene_timings(scenes: List[Dict[str, Any]], total_dur: float) -> List[Dict[str, float]]:
-    """يرجّع توقيت كل مشهد **مضبوط على مجموع الصوت الفعلي**.
+    """Resolve every scene against measured master audio, for either-sign timing drift.
 
-    المشكلة اللي الدالة دي بتحلها: `audio_duration` لكل مشهد كانت بتتحسب كسر
-    مستقل، فمجموعها يطلع أكبر من مدة الراوي الحقيقية بـ 4-6 ثواني (فرق
-    توقيت/صمت بين المقاطع). النتيجة: تايم لاين بصري 65ث لكلام 60ث →
-    الفيديو يخرج طويل والبوابة ترفضه.
-
-    الحل: نوزّع مدة الراوي على المشاهد بنسبة أوزانها، فالمجموع = مدة الراوي بالظبط.
+    Per-scene durations are weights from measured voice files; the master is the
+    authority. Scale the weights for both positive and negative drift, then absorb
+    floating-point remainder into the final scene so the timeline ends exactly at
+    the measured audio end. This does not retime audio or video.
     """
     num_scenes = max(1, len(scenes))
     raw = []
     for sc in scenes:
         try:
-            raw.append(max(0.4, float(sc.get("audio_duration", 0) or 0)))
-        except (TypeError, ValueError):
+            raw.append(max(0.0, float(sc.get("audio_duration", 0) or 0)))
+        except (TypeError, ValueError, AttributeError):
             raw.append(0.0)
+    if not raw:
+        raw = [1.0]
     total_raw = sum(raw)
+    try:
+        measured_total = float(total_dur)
+    except (TypeError, ValueError):
+        measured_total = 0.0
 
-    # لو مفيش أوزان معقولة → توزيع متساوي
-    if total_raw <= 0.1 or total_dur <= 0.1:
-        step = max(0.4, (total_dur or num_scenes * 4.0) / num_scenes)
-        return [{"start": i * step, "end": (i + 1) * step, "dur": step} for i in range(num_scenes)]
-
-    # لو مجموع الأوزان أكبر من الصوت الحقيقي بفرق واضح → نعيد التوزيع بالتناسب
-    drift = total_raw - total_dur
-    if drift > 0.30:
-        scale = total_dur / total_raw
-        print(f"[✓] تعديل توقيت المشاهد: مجموع الكادرات {total_raw:.2f}ث → {total_dur:.2f}ث "
-              f"(فرق {drift:.2f}ث اتعالج بالتوزيع النسبي، من غير قص كلام)")
-        raw = [d * scale for d in raw]
+    if measured_total > 0.1 and total_raw > 0.1:
+        drift = total_raw - measured_total
+        if abs(drift) > 0.30:
+            print(
+                f"[SCENE TIMING] Scene weights total {total_raw:.2f}s; measured master "
+                f"is {measured_total:.2f}s (drift {drift:+.2f}s). Reconcile proportionally; "
+                "audio/video playback speed remains 1.00x."
+            )
+        scale = measured_total / total_raw
+        durations = [max(0.0, d * scale) for d in raw]
+        durations[-1] = max(0.0, measured_total - sum(durations[:-1]))
+    else:
+        fallback_total = total_raw if total_raw > 0.1 else num_scenes * 4.0
+        durations = [d if total_raw > 0.1 else fallback_total / num_scenes for d in raw]
 
     timings, curr = [], 0.0
-    for d in raw:
-        timings.append({"start": curr, "end": curr + d, "dur": d})
-        curr += d
+    for d in durations:
+        end = curr + d
+        timings.append({"start": curr, "end": end, "dur": d})
+        curr = end
     return timings
 
 
@@ -945,6 +963,11 @@ def _is_pair1_visual_channel(channel_slug: str) -> bool:
     }
 
 
+def _source_loop_args(pair1: bool) -> list[str]:
+    """Pair 1 must never loop a motion clip to hide an audio/visual time gap."""
+    return [] if pair1 else ["-stream_loop", "-1"]
+
+
 def _pair1_short_duration_ok(duration_sec: float, final_render: bool = False) -> bool:
     """Pair 1 accepts natural Shorts narration up to 90s, including final mux tolerance."""
     minimum = float(os.environ.get("EQ_SHORT_MIN_SEC", "50.0"))
@@ -955,6 +978,51 @@ def _pair1_short_duration_ok(duration_sec: float, final_render: bool = False) ->
     except (TypeError, ValueError):
         return False
     return minimum <= duration <= maximum + tolerance
+
+
+def _pair1_motion_coverage_report(
+    video_clips: List[Path],
+    scenes: List[Dict[str, Any]],
+    total_dur: float,
+    duration_reader=None,
+    tolerance_sec: float = PAIR1_SCENE_COVERAGE_TOLERANCE_SEC,
+) -> tuple[list[Dict[str, float]], list[float], list[str]]:
+    """Measure every source clip against the exact master-audio scene timeline."""
+    if len(video_clips) != len(scenes) or not scenes:
+        raise RuntimeError("Pair-1 coverage audit requires exactly one motion clip per scene")
+    normalized_paths = [str(Path(path).resolve()) for path in video_clips]
+    if len(set(normalized_paths)) != len(normalized_paths):
+        raise RuntimeError("Pair-1 motion coverage forbids reusing one source clip across scenes")
+    measured_total = float(total_dur)
+    tolerance = float(tolerance_sec)
+    if not math.isfinite(measured_total) or measured_total <= 0.0:
+        raise RuntimeError("Pair-1 coverage audit requires a valid measured master-audio duration")
+    if not math.isfinite(tolerance) or tolerance < 0.0:
+        raise RuntimeError("Pair-1 coverage tolerance must be a finite non-negative value")
+    for idx, scene in enumerate(scenes, 1):
+        try:
+            weight = float(scene["audio_duration"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(f"Pair-1 scene {idx} has no valid measured narration duration") from exc
+        if not math.isfinite(weight) or weight <= 0.0:
+            raise RuntimeError(f"Pair-1 scene {idx} has an invalid measured narration duration")
+    reader = duration_reader or (lambda path: get_audio_duration(Path(path), strict=True))
+    timings = _resolve_scene_timings(scenes, measured_total)
+    available_durations: list[float] = []
+    problems: list[str] = []
+    for idx, (raw, timing) in enumerate(zip(video_clips, timings)):
+        available = float(reader(Path(raw)))
+        if not math.isfinite(available) or available <= 0.0:
+            raise RuntimeError(f"Pair-1 motion scene {idx + 1} has an invalid measured duration: {available!r}")
+        available_durations.append(available)
+        required = float(timing["dur"])
+        if available + tolerance < required:
+            gap = required - available
+            problems.append(
+                f"scene {idx + 1}: motion {available:.2f}s / narration {required:.2f}s "
+                f"(short by {gap:.2f}s)"
+            )
+    return timings, available_durations, problems
 
 
 def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[str, Any]], kind: str) -> None:
@@ -1024,21 +1092,29 @@ def _render_pair1_reference_style_reel(
     """Render the observed horizontal-in-vertical teaser without retiming or looping clips."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
-    total_dur = get_audio_duration(Path(audio_path))
+    total_dur = get_audio_duration(Path(audio_path), strict=True)
     if not _pair1_short_duration_ok(total_dur):
         _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
         raise RuntimeError(f"Pair-1 Shorts narration must be 50–{_max_sec:.0f}s; got {total_dur:.2f}s")
     if len(video_clips) != len(scenes) or not scenes:
         raise RuntimeError("Pair-1 Shorts need one generated motion clip per scene; no duplicate/fallback plates")
     _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal-source Shorts")
-    timings = _resolve_scene_timings(scenes, total_dur)
+    timings, available_durations, coverage_problems = _pair1_motion_coverage_report(
+        video_clips, scenes, total_dur
+    )
+    if coverage_problems:
+        raise RuntimeError(
+            "Pair-1 natural-speed motion coverage failed before mux: "
+            + "; ".join(coverage_problems)
+            + ". Refusing looping or slow motion."
+        )
     segments: list[Path] = []
     graph = _pair1_blur_panel_filter()
     for idx, raw in enumerate(video_clips):
         raw = Path(raw)
         target_dur = float(timings[idx]["dur"])
-        available = get_audio_duration(raw)
-        if available + 0.08 < target_dur:
+        available = available_durations[idx]
+        if available + PAIR1_SCENE_COVERAGE_TOLERANCE_SEC < target_dur:
             raise RuntimeError(
                 f"Pair-1 Shorts scene {idx+1} has {available:.2f}s motion for {target_dur:.2f}s narration; "
                 "refuse looping or slow motion."
@@ -1079,7 +1155,7 @@ def _render_pair1_reference_style_reel(
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", str(out_mp4)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    final_dur = get_audio_duration(out_mp4)
+    final_dur = get_audio_duration(out_mp4, strict=True)
     if not _pair1_short_duration_ok(final_dur, final_render=True):
         _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
         raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is outside 50–{_max_sec:.1f}s including mux tolerance")
@@ -1405,7 +1481,8 @@ def render_horizontal_documentary(
     - يحفظ غلاف 16:9 عالي التباين (cover_16x9_*.jpg/.png) ويثبته في الإطار 0 (0.04ث) ويرفعه عبر API المنصة.
     - لا يرسم شاشة نهاية وهمية داخل المشهد الأخير (لأن شاشة النهاية تُضبط برمجياً في إعدادات المنصة).
     """
-    if _is_pair1_visual_channel(channel_slug):
+    is_pair1_source = _is_pair1_visual_channel(channel_slug)
+    if is_pair1_source:
         _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal documentary")
     from render_v10_master_shorts import (
         CHANNEL_ACCENT_COLORS,
@@ -1420,8 +1497,19 @@ def render_horizontal_documentary(
     ov_dir.mkdir(parents=True, exist_ok=True)
 
     accent = CHANNEL_ACCENT_COLORS.get(channel_slug, (255, 215, 0, 255))
-    total_dur = get_audio_duration(Path(audio_path))
+    total_dur = get_audio_duration(Path(audio_path), strict=is_pair1_source)
     timings = _resolve_scene_timings(scenes, total_dur)
+    pair1_available_durations: Optional[List[float]] = None
+    if is_pair1_source:
+        timings, pair1_available_durations, coverage_problems = _pair1_motion_coverage_report(
+            video_clips, scenes, total_dur, tolerance_sec=0.0,
+        )
+        if coverage_problems:
+            raise RuntimeError(
+                "Pair-1 long-form motion coverage failed before mux: "
+                + "; ".join(coverage_problems)
+                + ". Refusing visual looping or slow motion."
+            )
 
     subbed_clips = []
     num_scenes = len(scenes)
@@ -1429,12 +1517,15 @@ def render_horizontal_documentary(
         sc_dur = float(timings[idx]["dur"]) if idx < len(timings) else (total_dur / max(1, num_scenes))
         raw_vp = Path(video_clips[idx]) if idx < len(video_clips) else Path(video_clips[-1])
         base_clip = work_dir / f"v14_hbase_{idx:02d}.mp4"
-        raw_v_dur = max(1.0, get_audio_duration(raw_vp))
+        if is_pair1_source and pair1_available_durations is not None:
+            raw_v_dur = pair1_available_durations[idx]
+        else:
+            raw_v_dur = max(1.0, get_audio_duration(raw_vp))
 
-        # إذا كان المشهد طويلاً (مثلاً 11-16 ثانية في الفيلم الطويل)، نطبق تقطيعاً سينمائياً متعدد الزوايا (Wide -> Close-Up -> Medium Tracking) بسرعة طبيعية
-        # 🔴 الزوايا المتعددة (3 رندرات + concat لكل مشهد) مكلفة جداً في فيلم
-        # 36 مشهد. بقت اختيارية بـ EQ_LONG_MULTI_ANGLE=1 (افتراضي: مسار واحد أسرع).
-        if sc_dur > raw_v_dur * 1.38 and os.environ.get("EQ_LONG_MULTI_ANGLE", "0").strip() == "1":
+        # Pair 1 arrives pre-segmented at natural speed. Never loop or create
+        # additional synthetic angles to cover a timing shortfall.
+        if (not is_pair1_source and sc_dur > raw_v_dur * 1.38
+                and os.environ.get("EQ_LONG_MULTI_ANGLE", "0").strip() == "1"):
             d1 = round(sc_dur * 0.36, 3)
             d2 = round(sc_dur * 0.34, 3)
             d3 = round(max(1.0, sc_dur - d1 - d2), 3)
@@ -1473,17 +1564,17 @@ def render_horizontal_documentary(
                 "-c", "copy", str(base_clip)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            # 🔴 سرعة طبيعية 100% — مفيش slow-motion (صاحب المشروع 15-12-2026)
+            # Pair 1 uses already-segmented real motion. Other pairs retain their
+            # legacy loop fallback; Pair 1 must fail rather than repeat a clip.
             vf = (
                 "setpts=PTS,"
                 "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
                 "crop=1920:1080,"
                 "fps=30,format=yuv420p"
             )
-            # -stream_loop -1 لازم هنا: المشهد ممكن يبقى أطول من المقطع الخام
-            # (20.26ث من مصدر 15ث) و`setpts` لوحده بيرجّع exit 254.
+            loop_args = _source_loop_args(is_pair1_source)
             _r = subprocess.run([
-                FFMPEG_BIN, "-y", "-threads", "4", "-stream_loop", "-1", "-i", str(raw_vp),
+                FFMPEG_BIN, "-y", "-threads", "4", *loop_args, "-i", str(raw_vp),
                 "-vf", vf, "-t", f"{sc_dur:.3f}",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
                 str(base_clip)
@@ -1491,7 +1582,11 @@ def render_horizontal_documentary(
             if _r.returncode != 0 or not base_clip.exists() or base_clip.stat().st_size < 20000:
                 _err = (_r.stderr or "").strip().splitlines()
                 print(f"   [!] تقطيع 16:9 فشل للمشهد {idx} — {_err[-1] if _err else 'reason unknown'}")
-                # بدل ما نرمي الزوج كله: استخدم المقطع الخام زي ما هو
+                if is_pair1_source:
+                    raise RuntimeError(
+                        f"Pair-1 scene {idx + 1}: natural-speed trim failed; no loop/static fallback is allowed."
+                    )
+                # Other pairs retain their legacy recovery behavior.
                 try:
                     import shutil as _sh
                     _sh.copyfile(raw_vp, base_clip)
@@ -1655,23 +1750,27 @@ def render_horizontal_documentary(
                 print(f"   [x] فشل نسخ الكادر: {_e2}")
         subbed_clips.append(sc_subbed)
 
-    subbed_clips = _sanitize_clip_list(subbed_clips, fallbacks=video_clips)
-    if not subbed_clips:
-        # شبكة أمان أخيرة: كل المقاطع ناقصة → مقاطع محلية بنفس مدد المشاهد
-        # بدل كتابة مسارات مش موجودة في قائمة الـ concat (سبب فشل "Error opening input files")
-        print("[!] كل مقاطع الفيديو الطويل ناقصة — إعادة استخدام أي مقطع ناجح (ممنوع مقاطع رمادية)")
-        subbed_clips = []
-        _any = None
-        for _c in video_clips:
-            if _c is not None and Path(_c).exists() and Path(_c).stat().st_size > 10000:
-                _any = Path(_c)
-                break
-        if _any is not None:
-            subbed_clips = [_any for _ in range(len(scenes))]
-        else:
-            # مفيش أي مشهد ناجح أصلاً → سيب القايمة فاضية عشان يطلع خطأ واضح
-            # بدل ما ينتج فيلم رمادي من الإجراء الاحتياطي.
-            print("[✗] No valid long-form visual clip exists — refusing to render a grey procedural film.")
+    if is_pair1_source:
+        subbed_clips = [Path(p) for p in subbed_clips if p is not None and Path(p).exists() and Path(p).stat().st_size > 10000]
+        if len(subbed_clips) != len(scenes):
+            raise RuntimeError(
+                "Pair-1 long-form overlay output is incomplete; refusing to duplicate/reuse motion clips across scenes."
+            )
+    else:
+        subbed_clips = _sanitize_clip_list(subbed_clips, fallbacks=video_clips)
+        if not subbed_clips:
+            # Legacy non-Pair-1 recovery path: reuse any valid local scene if every overlay failed.
+            print("[!] كل مقاطع الفيديو الطويل ناقصة — إعادة استخدام أي مقطع ناجح (ممنوع مقاطع رمادية)")
+            subbed_clips = []
+            _any = None
+            for _c in video_clips:
+                if _c is not None and Path(_c).exists() and Path(_c).stat().st_size > 10000:
+                    _any = Path(_c)
+                    break
+            if _any is not None:
+                subbed_clips = [_any for _ in range(len(scenes))]
+            else:
+                print("[✗] No valid long-form visual clip exists — refusing to render a grey procedural film.")
     print(f"[i] مشاهد مدمجة: {len(subbed_clips)}")
     v_concat = work_dir / "v14_hsubbed_concat.txt"
     with open(v_concat, "w", encoding="utf-8") as f:
@@ -1697,8 +1796,8 @@ def render_horizontal_documentary(
         if _cat2.returncode != 0 or not visual_master.exists() or visual_master.stat().st_size < 50000:
             _ee2 = (_cat2.stderr or "").strip().splitlines()
             raise RuntimeError(f"concat failed after re-encode: {_ee2[-1] if _ee2 else 'unknown'}")
-    vid_dur = get_audio_duration(visual_master)
-    voice_dur = get_audio_duration(Path(audio_path))
+    vid_dur = get_audio_duration(visual_master, strict=is_pair1_source)
+    voice_dur = get_audio_duration(Path(audio_path), strict=is_pair1_source)
     if voice_dur <= 0 or vid_dur + 0.20 < voice_dur:
         raise RuntimeError(f"Visual timeline ends before narration ({vid_dur:.2f}s vs {voice_dur:.2f}s)")
 

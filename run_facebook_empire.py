@@ -26,6 +26,7 @@ from cinema_renderer import render_vertical_reel, render_horizontal_documentary
 from direct_empire_publisher import publish_empire_content_direct
 from smart_director import SmartEmpireDirector
 from quality_gate import enforce as enforce_quality_gate
+from pair1_timing import PAIR1_MOTION_CACHE_POLICY
 
 # جدار الحقيقة: أي فشل في أي زوج لازم يخلّي التشغيل أحمر (كان بيفضل أخضر قبل كده ومحدش ياخد باله)
 FAILURES: List[Dict[str, Any]] = []
@@ -133,7 +134,9 @@ def verify_final_before_publish(
     video_path, source_audio = Path(video_path), Path(source_audio)
     if not video_path.exists() or not source_audio.exists() or not scenes:
         raise RuntimeError("Final verification blocked: missing video, narration, or scenes")
-    vd, ad = get_audio_duration(video_path), get_audio_duration(source_audio)
+    strict_pair1 = int(pair_id or 0) == 1
+    vd = get_audio_duration(video_path, strict=strict_pair1)
+    ad = get_audio_duration(source_audio, strict=strict_pair1)
     if vd <= 0 or ad <= 0 or vd + 0.25 < ad:
         raise RuntimeError(f"Final verification blocked: video {vd:.2f}s < narration {ad:.2f}s")
     # هامش طبيعي صغير للذيل الصوتي فقط — لا يغيّر سرعة الصوت ولا يقصه.
@@ -293,6 +296,18 @@ def _normalize_story_scenes(story: Any) -> List[Dict[str, Any]]:
     return norm
 
 
+def _pair1_dialogue_signature(scenes: List[Dict[str, Any]]) -> tuple[str, ...]:
+    return tuple(str(scene.get("dialogue") or "").strip() for scene in scenes)
+
+
+def _pair1_shared_motion_targets(
+    primary_scenes: List[Dict[str, Any]], primary_total: float,
+    twin_scenes: List[Dict[str, Any]], twin_total: float,
+) -> List[float]:
+    from pair1_timing import pair1_shared_scene_durations
+    return pair1_shared_scene_durations(primary_scenes, primary_total, twin_scenes, twin_total)
+
+
 def _fit_scenes_to_duration(scenes: List[Dict[str, Any]], current_sec: float,
                             target_sec: float, lang: str = "ar") -> List[Dict[str, Any]]:
     """ضمان حتمي لضبط كلام الشورت على المدة المستهدفة — على مستوى النص قبل الصور.
@@ -447,8 +462,13 @@ def _pair1_scene_cache_key(scene: dict, *, media_kind: str, is_vertical: bool) -
         anchor = ""
     payload = {
         "media_kind": str(media_kind),
+        "motion_coverage_policy": PAIR1_MOTION_CACHE_POLICY,
         "visual_prompt": str(scene.get("visual_prompt") or ""),
-        "duration_sec": round(float(scene.get("audio_duration") or 0), 3),
+        "duration_sec": round(float(
+            scene.get("pair1_motion_duration_sec")
+            if scene.get("pair1_motion_duration_sec") is not None
+            else (scene.get("audio_duration") or 0)
+        ), 3),
         "is_vertical": bool(is_vertical),
         "style_anchor": str(anchor),
     }
@@ -523,6 +543,9 @@ def produce_long_documentary(
     prebuilt_story: Optional[Dict[str, Any]] = None,
     shared_clips: Optional[List[Path]] = None,
     fallback_i2v_pool: Optional[List[Path]] = None,
+    pair1_twin_channel: Optional[Dict[str, Any]] = None,
+    preflight_only: bool = False,
+    prepared_narration: Optional[Dict[str, Any]] = None,
 ) -> dict:
     """
     إنتاج وجدولة فيلم وثائقي/درامي طويل (16:9) متعدد الفصول (بقاعدة أول 30 ثانية + الفصول الزمنية + شاشة النهاية)
@@ -566,7 +589,29 @@ def produce_long_documentary(
         raise RuntimeError("Pair-1 long script is empty; stop before voice or visual generation.")
 
     # 2. التمثيل الصوتي بالبصمة الصوتية المعتمدة لكل قناة
-    audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id)
+    if prepared_narration is not None:
+        prepared_scenes = prepared_narration.get("scenes") or []
+        prepared_signature = tuple(prepared_narration.get("dialogue_signature") or _pair1_dialogue_signature(prepared_scenes))
+        if _pair1_dialogue_signature(scenes) != prepared_signature:
+            raise RuntimeError("Pair-1 prepared long narration no longer matches the finalized twin script")
+        audio_p = Path(prepared_narration.get("audio_path") or "")
+        if not audio_p.is_file():
+            raise RuntimeError("Pair-1 prepared long audio is missing; refusing to synthesize a different twin take")
+        scenes = prepared_scenes
+        story["scenes"] = scenes
+        from cinema_renderer import get_audio_duration as _prepared_audio_duration
+        prepared_duration = _prepared_audio_duration(audio_p, strict=True)
+        _prepared_min = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
+        _prepared_max = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
+        if not _prepared_min <= prepared_duration <= _prepared_max:
+            raise RuntimeError(
+                f"Pair-1 prepared long audio is {prepared_duration:.1f}s, outside "
+                f"{_prepared_min:.0f}–{_prepared_max:.0f}s; refusing to re-synthesize after motion planning."
+            )
+    else:
+        audio_p = synthesize_story_scenes_audio(
+            scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id
+        )
     print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
     # 🔴 حكم الصوت الحقيقي: لو الفيلم عدّى 8 دقايق (أو أقل من 5.5) نعيد ضبط الكلام
     # ونعيد التعليق الصوتي (رخيص) — قبل أي توليد صور/I2V غالي.
@@ -575,7 +620,7 @@ def produce_long_documentary(
         _lmin = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
         _lmax = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
         for _try in range(2):
-            _narr = _ga(audio_p)
+            _narr = _ga(audio_p, strict=_pair1_run)
             if _lmin <= _narr <= _lmax:
                 print(f"[✓] مدة الفيلم الطويل داخل النطاق: {_narr:.2f}ث")
                 break
@@ -593,7 +638,7 @@ def produce_long_documentary(
 
     if _pair1_run:
         from cinema_renderer import get_audio_duration as _pair1_audio_duration
-        _actual_long_audio = _pair1_audio_duration(audio_p)
+        _actual_long_audio = _pair1_audio_duration(audio_p, strict=True)
         _pair1_min = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
         _pair1_max = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
         if not _pair1_min <= _actual_long_audio <= _pair1_max:
@@ -601,6 +646,44 @@ def produce_long_documentary(
                 f"Pair-1 long audio is {_actual_long_audio:.1f}s, outside the project 5–8 minute range "
                 f"({_pair1_min:.0f}–{_pair1_max:.0f}s); stop before any long-form I2V quota is spent."
             )
+    else:
+        _actual_long_audio = None
+
+    if preflight_only:
+        return {
+            "status": "preflight",
+            "story": story,
+            "scenes": scenes,
+            "dialogue_signature": _pair1_dialogue_signature(scenes),
+            "audio_path": str(audio_p),
+            "narration_duration_sec": float(_actual_long_audio),
+            "video_clips": [],
+            "temp_dir": temp_dir,
+        }
+
+    pair1_twin_preflight = None
+    if _pair1_run and pair1_twin_channel is not None:
+        try:
+            twin_story = translate_story_for_twin_channel(
+                story, pair1_twin_channel, video_format="long"
+            )
+        except Exception as exc:
+            raise RuntimeError(f"Pair-1 English long story preflight failed before shared I2V: {exc}") from exc
+        if not isinstance(twin_story, dict) or not twin_story.get("scenes"):
+            raise RuntimeError("Pair-1 bilingual long preflight produced no English scenes")
+        pair1_twin_preflight = produce_long_documentary(
+            pair1_twin_channel,
+            publish=False,
+            prebuilt_story=twin_story,
+            preflight_only=True,
+        )
+        pair1_motion_durations = _pair1_shared_motion_targets(
+            scenes, float(_actual_long_audio),
+            pair1_twin_preflight["scenes"],
+            pair1_twin_preflight["narration_duration_sec"],
+        )
+        for scene, motion_duration in zip(scenes, pair1_motion_durations):
+            scene["pair1_motion_duration_sec"] = motion_duration
 
     # 3. توليد أو مشاركة المشاهد المتحركة العريضة الأصلية 16:9 (100% Native Widescreen 16:9 I2V — ممنوع نسخ مقاطع الشورتس العمودية 9:16)
     if shared_clips is not None:
@@ -621,6 +704,12 @@ def produce_long_documentary(
             elif clip_p.exists() and clip_p.stat().st_size > 20000:
                 return idx, clip_p
             sc_dur = float(sc.get("audio_duration", 6.5))
+            motion_dur = float(
+                sc.get("pair1_motion_duration_sec")
+                if _pair1_run and sc.get("pair1_motion_duration_sec") is not None
+                else sc_dur
+            )
+            motion_scene = {**sc, "audio_duration": motion_dur}
             try:
                 _pair1_long_segment_sec = float(os.environ.get(
                     "EQ_LONG_I2V_SEGMENT_SEC",
@@ -632,7 +721,7 @@ def produce_long_documentary(
                 from pair1_long_motion import generate_scene_as_distinct_motion_segments
                 try:
                     return idx, generate_scene_as_distinct_motion_segments(
-                        scene_index=idx, scene=sc, target_clip=clip_p, temp_dir=temp_dir,
+                        scene_index=idx, scene=motion_scene, target_clip=clip_p, temp_dir=temp_dir,
                         channel_id=ch_id, generator=generate_ai_video_clip,
                         segment_seconds=_pair1_long_segment_sec,
                     )
@@ -912,7 +1001,9 @@ def produce_long_documentary(
         "status": "success",
         "file": str(out_mp4),
         "story": story,
+        "audio_path": str(audio_p),
         "video_clips": video_clips,
+        "twin_preflight": pair1_twin_preflight,
         "temp_dir": temp_dir,
         "publish": pub_res,
     }
@@ -923,6 +1014,9 @@ def execute_channel_pipeline(
     publish: bool = True,
     prebuilt_story: Optional[Dict[str, Any]] = None,
     shared_clips: Optional[List[Path]] = None,
+    pair1_twin_channel: Optional[Dict[str, Any]] = None,
+    preflight_only: bool = False,
+    prepared_narration: Optional[Dict[str, Any]] = None,
 ) -> dict:
     """
     إنتاج وجدولة فيديو شورتس/ريلز عمودي (9:16) سريع الإيقاع (10 مشاهد، خطاف أول 3 ثوانٍ، بدون شاشة نهاية)
@@ -956,7 +1050,8 @@ def execute_channel_pipeline(
         and all(p.exists() and p.stat().st_size > 20000 for p in existing_clips)
         and story_cache_p.exists()
     )
-    if already_rendered and (not publish or pub_marker_p.exists()) and not pair1_pilot_requested:
+    if (already_rendered and (not publish or pub_marker_p.exists()) and not pair1_pilot_requested
+            and not preflight_only and prepared_narration is None):
         print(f"[✓] Resuming from completed Short for {ch_name}: {out_mp4.name}")
         cached_story = json.loads(story_cache_p.read_text(encoding="utf-8"))
         return {
@@ -1094,9 +1189,29 @@ def execute_channel_pipeline(
     except Exception:
         pass
     scenes = _normalize_story_scenes(story)
-    audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id)
     from cinema_renderer import get_audio_duration
-    narration_sec = get_audio_duration(audio_path)
+    if prepared_narration is not None:
+        prepared_scenes = prepared_narration.get("scenes") or []
+        prepared_signature = tuple(prepared_narration.get("dialogue_signature") or _pair1_dialogue_signature(prepared_scenes))
+        if _pair1_dialogue_signature(scenes) != prepared_signature:
+            raise RuntimeError("Pair-1 prepared narration no longer matches the finalized twin script")
+        audio_path = Path(prepared_narration.get("audio_path") or "")
+        if not audio_path.is_file():
+            raise RuntimeError("Pair-1 prepared narration audio is missing; refusing to synthesize a different twin take")
+        scenes = prepared_scenes
+        story["scenes"] = scenes
+        narration_sec = get_audio_duration(audio_path, strict=True)
+        _prepared_min, _prepared_max = _short_duration_bounds(channel.get("pair_id"))
+        if not _prepared_min <= narration_sec <= _prepared_max:
+            raise RuntimeError(
+                f"Pair-1 prepared narration is {narration_sec:.2f}s, outside "
+                f"{_prepared_min:.0f}–{_prepared_max:.0f}s; refusing to alter audio after motion planning."
+            )
+    else:
+        audio_path = synthesize_story_scenes_audio(
+            scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id
+        )
+        narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
     # 🔴 مصدر واحد للحقيقة: الكاتب لازم يستهدف نفس حدود بوابة الجودة بالظبط
     _min_sec, _max_sec = _short_duration_bounds(channel.get("pair_id"))
     # الصوت الطبيعي هو مصدر الحقيقة؛ إذا خرج عن النافذة نضبط نص المشاهد قبل الصور، لا نسرّع الصوت.
@@ -1134,7 +1249,7 @@ def execute_channel_pipeline(
         try:
             audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                        lang=lang, channel_id=ch_id)
-            narration_sec = get_audio_duration(audio_path)
+            narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
             print(f"[✓] بعد الضبط الحتمي ({_fix+1}): {narration_sec:.2f}ث")
         except Exception as _e2:
             print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
@@ -1163,7 +1278,7 @@ def execute_channel_pipeline(
                 scenes = _normalize_story_scenes(story)
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                            lang=lang, channel_id=ch_id)
-                narration_sec = get_audio_duration(audio_path)
+                narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
                 print(f"[i] بعد محاولة LLM الأخيرة للمدة: {narration_sec:.2f}ث")
         except Exception as _e:
             print(f"[!] LLM tighten notice: {_e}")
@@ -1176,7 +1291,7 @@ def execute_channel_pipeline(
             try:
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                            lang=lang, channel_id=ch_id)
-                narration_sec = get_audio_duration(audio_path)
+                narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
                 print(f"[i] مدة نهائية بعد الضمان الأخير: {narration_sec:.2f}ث")
             except Exception as _e3:
                 print(f"[!] تعذّر الضمان الأخير للمدة: {_e3}")
@@ -1191,6 +1306,46 @@ def execute_channel_pipeline(
         (OUTPUT_DIR / f"{ch_id}_story.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:
         pass
+
+    if preflight_only:
+        return {
+            "status": "preflight",
+            "channel": ch_name,
+            "story": story,
+            "scenes": scenes,
+            "dialogue_signature": _pair1_dialogue_signature(scenes),
+            "audio_path": str(audio_path),
+            "narration_duration_sec": narration_sec,
+            "video_clips": [],
+            "temp_dir": temp_dir,
+        }
+
+    pair1_twin_preflight = None
+    if pair1_short_center_band and pair1_twin_channel is not None:
+        if is_pair1_pilot:
+            twin_story = _load_pair1_pilot_story("short", "en", pair1_twin_channel)
+        else:
+            try:
+                twin_story = translate_story_for_twin_channel(
+                    story, pair1_twin_channel, video_format="short"
+                )
+            except Exception as exc:
+                raise RuntimeError(f"Pair-1 English story preflight failed before shared I2V: {exc}") from exc
+        if not isinstance(twin_story, dict) or not twin_story.get("scenes"):
+            raise RuntimeError("Pair-1 bilingual short preflight produced no English scenes")
+        pair1_twin_preflight = execute_channel_pipeline(
+            pair1_twin_channel,
+            publish=False,
+            prebuilt_story=twin_story,
+            preflight_only=True,
+        )
+        pair1_motion_durations = _pair1_shared_motion_targets(
+            scenes, narration_sec,
+            pair1_twin_preflight["scenes"],
+            pair1_twin_preflight["narration_duration_sec"],
+        )
+        for scene, motion_duration in zip(scenes, pair1_motion_durations):
+            scene["pair1_motion_duration_sec"] = motion_duration
 
     if shared_clips is not None:
         _validate_shared_clips(shared_clips, len(scenes), f"{ch_name} short-form")
@@ -1237,21 +1392,28 @@ def execute_channel_pipeline(
                 elif clip_p.exists() and clip_p.stat().st_size > 20000:
                     return idx, clip_p
                 sc_dur = float(sc.get("audio_duration", 4.8))
+                motion_dur = float(
+                    sc.get("pair1_motion_duration_sec")
+                    if pair1_short_center_band and sc.get("pair1_motion_duration_sec") is not None
+                    else sc_dur
+                )
+                motion_scene = {**sc, "audio_duration": motion_dur}
+                request_duration = motion_dur if pair1_short_center_band else sc_dur
                 if pair1_short_center_band:
                     from pair1_long_motion import (
                         PAIR1_SHORT_SINGLE_CLIP_MAX_SEC,
                         generate_scene_as_distinct_motion_segments,
                         pair1_short_scene_needs_segments,
                     )
-                    if pair1_short_scene_needs_segments(sc_dur):
+                    if pair1_short_scene_needs_segments(motion_dur):
                         print(
-                            f"[PAIR1 SHORT MOTION] Scene #{idx+1} is {sc_dur:.2f}s, above the "
+                            f"[PAIR1 SHORT MOTION] Scene #{idx+1} shared motion target is {motion_dur:.2f}s, above the "
                             f"{PAIR1_SHORT_SINGLE_CLIP_MAX_SEC:.2f}s single-I2V cap; "
                             "covering it with chained real-motion segments (no speed change)."
                         )
                         try:
                             segmented = generate_scene_as_distinct_motion_segments(
-                                scene_index=idx, scene=sc, target_clip=clip_p, temp_dir=temp_dir,
+                                scene_index=idx, scene=motion_scene, target_clip=clip_p, temp_dir=temp_dir,
                                 channel_id=ch_id, generator=generate_ai_video_clip,
                                 segment_seconds=5.0, minimum_segment_seconds=4.0,
                             )
@@ -1267,7 +1429,7 @@ def execute_channel_pipeline(
                         sc.get("visual_prompt", ""),
                         clip_p,
                         is_vertical=not pair1_short_center_band,
-                        duration_sec=sc_dur,
+                        duration_sec=request_duration,
                         call_idx=idx,
                         channel_id=ch_id,
                         dialogue=sc.get("dialogue", ""),
@@ -1450,7 +1612,9 @@ def execute_channel_pipeline(
         "channel": ch_name,
         "reel": str(out_mp4),
         "story": story,
+        "audio_path": str(audio_path),
         "video_clips": video_clips,
+        "twin_preflight": pair1_twin_preflight,
         "temp_dir": temp_dir,
         "publish_result": pub_result,
     }
@@ -1564,7 +1728,8 @@ def execute_twin_pair_pipeline(
         print(f"♻️ [RESUME] الزوج #{pid}: short_ar منشورة من قبل — رندر بدون نشر لمشاركة المقاطع مع التوأم.")
         try:
             res_short_ar = execute_channel_pipeline(
-                ar_ch, publish=False, prebuilt_story=ar_short_story, shared_clips=None)
+                ar_ch, publish=False, prebuilt_story=ar_short_story, shared_clips=None,
+                pair1_twin_channel=en_ch if int(pid) == 1 else None)
             ar_clips = (res_short_ar or {}).get("video_clips")
             results["short_ar"] = {"status": "success", "resumed": True,
                                    "publish": ck_published.get("short_ar"),
@@ -1580,7 +1745,8 @@ def execute_twin_pair_pipeline(
             res_short_ar = execute_channel_pipeline(
                 ar_ch, publish=publish,
                 prebuilt_story=ar_short_story if use_pair1_pilot else None,
-                shared_clips=None)
+                shared_clips=None,
+                pair1_twin_channel=en_ch if int(pid) == 1 else None)
             results["short_ar"] = res_short_ar
             ar_short_story = res_short_ar.get("story")
             ar_clips = res_short_ar.get("video_clips")
@@ -1598,8 +1764,11 @@ def execute_twin_pair_pipeline(
         try:
             if not ar_clips:
                 raise RuntimeError("Twin visual sync blocked: Arabic short clips are missing")
+            twin_preflight = (res_short_ar or {}).get("twin_preflight") if int(pid) == 1 else None
             _en_prebuilt = None
-            if use_pair1_pilot:
+            if twin_preflight:
+                _en_prebuilt = twin_preflight.get("story")
+            elif use_pair1_pilot:
                 _en_prebuilt = _load_pair1_pilot_story("short", "en", en_ch)
             elif ar_short_story:
                 try:
@@ -1612,6 +1781,7 @@ def execute_twin_pair_pipeline(
                 publish=publish,
                 prebuilt_story=_en_prebuilt,
                 shared_clips=ar_clips,
+                prepared_narration=twin_preflight,
             )
             results["short_en"] = res_short_en
             _write_twin_visual_audit(
@@ -1663,6 +1833,7 @@ def execute_twin_pair_pipeline(
                     publish=_long_publish,
                     prebuilt_story=ar_long_story,
                     shared_clips=None,
+                    pair1_twin_channel=en_ch if int(pid) == 1 else None,
                 )
                 results["long_ar"] = res_long_ar
                 ar_long_story = res_long_ar.get("story") or ar_long_story
@@ -1678,14 +1849,20 @@ def execute_twin_pair_pipeline(
 
         if en_ch and not _done("long_en"):
             try:
+                twin_preflight = (res_long_ar or {}).get("twin_preflight") if int(pid) == 1 else None
                 _en_long_prebuilt = None
                 _shared_long = None
-                if ar_long_story:
+                if twin_preflight:
+                    _en_long_prebuilt = twin_preflight.get("story")
+                elif ar_long_story:
                     try:
-                        _en_long_prebuilt = translate_story_for_twin_channel(ar_long_story, en_ch, video_format="long")
+                        _en_long_prebuilt = translate_story_for_twin_channel(
+                            ar_long_story, en_ch, video_format="long"
+                        )
                     except Exception as _te:
                         print(f"[!] Twin translation (long) notice: {_te}")
                         _en_long_prebuilt = None
+                if ar_long_story:
                     _shared_long = (res_long_ar or {}).get("video_clips")
                     if not _shared_long:
                         raise RuntimeError("Twin visual sync blocked: Arabic long-form clips are missing")
@@ -1694,6 +1871,7 @@ def execute_twin_pair_pipeline(
                     publish=publish,
                     prebuilt_story=_en_long_prebuilt,
                     shared_clips=_shared_long,
+                    prepared_narration=twin_preflight,
                 )
                 results["long_en"] = res_long_en
                 _write_twin_visual_audit(
