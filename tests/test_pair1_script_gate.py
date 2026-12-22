@@ -127,7 +127,7 @@ class Pair1ScriptGateTests(unittest.TestCase):
     def test_pair1_english_49_2_fiction_hook_rebuilds_from_opening_action(self):
         story = {
             "hook_title": "The Forgotten Vault of the Ice Gods",
-            "lang": "en",
+            "lang": "ar",  # stale source-language metadata reproduces the twin-translation bug
             "scenes": [{
                 "dialogue": "The forgotten vault was sealed beneath the ancient dome, but the map showed nothing there."
             }],
@@ -138,7 +138,7 @@ class Pair1ScriptGateTests(unittest.TestCase):
             self.assertEqual(quality_gate.hook_score_min(), 62.0)
             report_story = {
                 "hook_title": story["hook_title"],
-                "lang": "en",
+                "lang": "ar",
                 "scenes": [dict(story["scenes"][0])],
             }
             with TemporaryDirectory() as td, patch.object(quality_gate, "STATE_DIR", Path(td)):

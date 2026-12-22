@@ -13,6 +13,7 @@ from unittest.mock import patch
 import cinema_renderer
 import pair1_long_motion
 import run_facebook_empire
+import story_brain
 
 
 class Pair1TwinTimingIntegrationTests(unittest.TestCase):
@@ -240,6 +241,31 @@ class Pair1TwinTimingIntegrationTests(unittest.TestCase):
             self.assertAlmostEqual(sum(values), expected, places=5)
         self.assertTrue(all("-t" not in args for args in concat_calls))
         self.assertTrue(all("setpts" not in " ".join(args).lower() for args in concat_calls))
+
+    def test_english_twin_translation_overwrites_inherited_arabic_language_metadata(self):
+        ar_story = {
+            "lang": "ar",
+            "topic_key": "pair1-test-topic",
+            "hook_title": "المفتاح اتحرك لوحده",
+            "scenes": [{"dialogue": f"المشهد {i+1} فيه حدث واضح."} for i in range(14)],
+        }
+        en_channel = {"pair_id": 1, "id": "test_en", "name": "Mythic Vault", "lang": "en"}
+        translated = {
+            "hook_title": "The key moved inside the locked vault… how?",
+            "hook_badge": "MYTHIC VAULT",
+            "winner_thumb_3words": "KEY MOVED",
+            "pinned_comment": "What happened here?",
+            "cliffhanger_hook": "The mystery ends here.",
+            "translated_dialogues": [
+                f"Scene {i+1}: a sealed stone key moves by itself inside the vault."
+                for i in range(14)
+            ],
+        }
+        with patch.object(story_brain, "_try_gemini", return_value=translated), \
+             patch.object(story_brain, "_record_story_in_ledger", return_value=None):
+            result = story_brain.translate_story_for_twin_channel(ar_story, en_channel, video_format="short")
+        self.assertEqual(result["lang"], "en")
+        self.assertEqual(result["topic_key"], "pair1-test-topic_en")
 
     def test_pair1_long_story_does_not_expand_a_long_format_result_twice(self):
         scenes = [{"dialogue": " ".join([f"word{idx}" for idx in range(58)])} for _ in range(45)]

@@ -603,6 +603,8 @@ def produce_long_documentary(
 
     # 1. إعداد القصة المعمقة للفيديو الطويل (تطبق قاعدة أول 30 ثانية والفصول وشاشة النهاية)
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=1, video_format="long")
+    if isinstance(story, dict):
+        story["lang"] = lang
     _normalize_story_scenes(story)
     # 🔒 بوابة الجودة الإلزامية (هوك/برهان/جملة/طاقم تمثيل) — تعمل تلقائياً على كل قناة
     enforce_quality_gate(story, channel, topic=story.get("topic") or story.get("assigned_topic"))
@@ -1114,6 +1116,8 @@ def execute_channel_pipeline(
         }
 
     story = prebuilt_story if prebuilt_story else generate_reel_story(channel, call_idx=0, video_format="short")
+    if isinstance(story, dict):
+        story["lang"] = lang
     is_pair1_pilot = pair1_pilot_requested and prebuilt_story is not None
     _normalize_story_scenes(story)
     if not is_pair1_pilot and int(channel.get("pair_id") or 0) == 1:

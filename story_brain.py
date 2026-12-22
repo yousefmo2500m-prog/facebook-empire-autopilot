@@ -971,6 +971,9 @@ def translate_story_for_twin_channel(
     )
 
     en_story = copy.deepcopy(ar_story)
+    # The copied Arabic seed metadata must not survive translation; downstream hook repair
+    # and language gates must evaluate the English twin as English.
+    en_story["lang"] = str(en_channel.get("lang") or "en")
     t_dialogs: List[str] = []
     translated_meta: Dict[str, Any] = {}
 

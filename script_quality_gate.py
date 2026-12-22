@@ -546,7 +546,9 @@ def autofix_script(story: Dict[str, Any], pair_id: Any = 0,
             try:
                 from quality_gate import repair_fiction_hook
                 hook_text = str(story.get("hook_title") or "") + " " + str(scenes[0].get("dialogue") or "")
-                hook_lang = str(story.get("lang") or ("en" if re.search(r"[A-Za-z]{3,}", hook_text) else "ar"))
+                # The destination channel is authoritative for twin translations; copied source metadata can be stale.
+                hook_lang = str((channel or {}).get("lang") or story.get("lang") or
+                                ("en" if re.search(r"[A-Za-z]{3,}", hook_text) else "ar"))
                 if repair_fiction_hook(story, lang=hook_lang):
                     print(f"[ScriptGate] Rebuilt weak Pair-1 fiction hook from opening scene: {story['hook_title']}")
             except Exception as _hook_error:
