@@ -20,12 +20,13 @@ print("CONFIG:", {k: (v if k != "image_b64" else f"<{len(v)} chars>") for k, v i
 # خلية 1: التثبيت
 INSTALL_CELL = '''import subprocess, sys
 pkgs = ["-q", "-U", "diffusers", "transformers", "accelerate", "safetensors",
-        "huggingface-hub", "imageio-ffmpeg", "protobuf"]
+        "huggingface-hub", "imageio-ffmpeg", "protobuf", "ftfy"]
 print("[1/4] installing diffusers stack ...", flush=True)
 subprocess.run([sys.executable, "-m", "pip", "install", *pkgs],
                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-import diffusers, torch
-print("diffusers", diffusers.__version__, "| torch", torch.__version__,
+import diffusers, torch, ftfy
+print("diffusers", diffusers.__version__, "| ftfy", getattr(ftfy, "__version__", "installed"),
+      "| torch", torch.__version__,
       "| cuda", torch.cuda.is_available(), "|", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no-gpu")
 '''
 
