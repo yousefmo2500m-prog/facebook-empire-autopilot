@@ -190,6 +190,29 @@ class Pair1ScriptGateTests(unittest.TestCase):
         }
         self.assertEqual(quality_gate.rebuild_fiction_hook(noun_only_seal, lang="en"), "")
 
+    def test_pair1_autofix_closes_story_from_story_core_and_removes_teasers_anywhere(self):
+        story = self.make_story()
+        story["story_core"]["ending"] = (
+            "الباب اتفتح واختفى الصوت للأبد بعدما اتحل اللغز بالكامل"
+        )
+        story["scenes"][5]["dialogue"] += " الباقي هتعرفوه في الحلقة الجاية."
+        story["scenes"][-1]["dialogue"] = "تفتكروا مين كان ورا الصوت؟ الباقي في الحلقة الجاية."
+
+        autofix_script(
+            story, pair_id=1,
+            channel={"pair_id": 1, "name": "سرداب الأساطير", "lang": "ar"},
+        )
+
+        all_dialogue = " ".join(scene["dialogue"] for scene in story["scenes"])
+        self.assertNotRegex(all_dialogue, r"الحلقة\s+(ال)?الجاية")
+        self.assertIn("الباب اتفتح واختفى الصوت للأبد بعدما اتحل اللغز بالكامل", story["scenes"][-1]["dialogue"])
+        self.assertIn("اكتب رأيك في التعليقات", story["scenes"][-1]["dialogue"])
+        ok, problems, _ = check_script(
+            story, lang="ar", channel={"pair_id": 1, "name": "سرداب الأساطير"}
+        )
+        self.assertFalse(any("المشهد الأخير مفيهوش حل" in p for p in problems))
+        self.assertFalse(any("الحلقة الجاية" in p for p in problems))
+
     def test_fiction_gate_does_not_require_real_dates_or_proof_density(self):
         ok, problems, stats = check_script(
             self.make_story(), lang="ar", channel={"pair_id": 1, "name": "سرداب الأساطير"}

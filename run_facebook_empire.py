@@ -1182,6 +1182,11 @@ def execute_channel_pipeline(
                 print(f"[ScriptGate] محاولة {_retry}/3 — الأسباب: {'; '.join(_st_probs)}")
                 _alt = generate_reel_story(channel, call_idx=_retry, video_format="short",
                                            gate_feedback=_st_probs)
+                # Re-run Pair-1 visual safeguards on every candidate, not just the first
+                # generated story; otherwise retries can reintroduce the same avoidable gate failure.
+                if int(channel.get("pair_id") or 0) == 1:
+                    from script_quality_gate import sanitize_pair1_visual_prompts as _sanitize_pair1_visuals
+                    _sanitize_pair1_visuals(_alt, pair_id=1)
                 _alt = _autofix(_alt, pair_id=channel.get("pair_id"), channel=channel)
                 _alt_ok, _alt_probs, _alt_stats = _check_story(_alt, lang=lang, channel=channel)
                 if _alt_ok:

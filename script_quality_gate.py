@@ -448,35 +448,55 @@ FILLER_RE = re.compile(r"(شوفوا\s+الصورة|على\s+الشاشة|في\s
 
 
 def finalize_endings(story: Dict[str, Any]) -> Dict[str, Any]:
-    """يظبط المشهد الأخير بس: حل القصة + سؤال + دعوة واحدة (بدون مسح مشاهد)."""
+    """Remove sequel teasers throughout the script and close the story from its own ending."""
     scenes = story.get("scenes") or []
     if not scenes:
         return story
+
+    # Teasers can occur before the last scene; clean each sentence, preserving the rest.
+    for scene in scenes:
+        if isinstance(scene, dict):
+            before = str(scene.get("dialogue", "") or "")
+            after = strip_cliffhanger(before)
+            if after != before:
+                scene["dialogue"] = after
+
     last = scenes[-1]
     _res, _q = resolution_and_cta(last.get("dialogue", ""))
+
+    # Prefer the writer's structured ending when scene 14 is only a question/teaser.
+    # This is more reliable than treating any arbitrary sentence in scene 13 as a resolution.
+    if _ar_words(_res) < 6:
+        core = story.get("story_core") or {}
+        core_ending = strip_cliffhanger(str(core.get("ending", "") or "")).strip(" .،,؛:-")
+        core_ending = _CTA_FRAG_RE.sub(" ", core_ending).strip(" .،,؛:-")
+        core_ending = re.sub(r"\s{2,}", " ", core_ending)
+        if _ar_words(core_ending) >= 6:
+            _res = core_ending
+        elif core_ending:
+            _res = f"{core_ending}، وبكده اتكشف سر الحكاية واتقفلت القصة."
+
+    # If structured ending is absent, move the final complete event from scene 13 rather than duplicate it.
     if _ar_words(_res) < 6 and len(scenes) > 1:
-        # المشهد 14 سؤال بس: ننقل جملة الحل من 13 ليه (نقل مش تكرار)
         _p_res, _p_q = resolution_and_cta(scenes[-2].get("dialogue", ""))
         _p_sents = [x.strip(" .،,؛:-") for x in re.split(r"(?<=[.!؟])\s+|\n+", _p_res) if x.strip(" .،,؛:-")]
         if _p_sents and _ar_words(_p_sents[-1]) >= 6:
             _res = _p_sents[-1]
             _q = _q or _p_q
             _rest = " ".join(_p_sents[:-1]).rstrip(" .،,؛:-")
-            # لو مشهد 13 كله كان الحل، نبدّله بمشهد انتقال قصير بدل ما يفضل فاضي
             scenes[-2]["dialogue"] = (_rest + "." if _rest else
                                       "وكل الخيوط اللي كانت متفرقة بدأت تتجمع في نقطة واحدة.")
+
     if _ar_words(_res) >= 6:
         _q = (_q or "").strip()
-        # سؤال التفاعل لازم يكون سؤال حقيقي، مش كلمة عامة زي «شاركونا؟»
         if _ar_words(_q) < 3 or _q.strip(" .،,؛:-؟?!") in ("شاركونا", "قولوا", "رأيك", "رأيكم", "إيه رأيك"):
             _q = "إيه رأيك في اللي شفته ده"
         _q = _q.rstrip(" .،,؛:-؟?!")
         last["dialogue"] = (_res.rstrip(" .،,؛:-") + ".\n" + _q + "؟\n"
                             + "اكتب رأيك في التعليقات واشترك في القناة.")
     else:
-        last["dialogue"] = (
-            (_q.rstrip(" .،,؛:-؟?!") + "؟\n" if _q else "")
-            + "اكتب رأيك في التعليقات واشترك في القناة.")
+        # No safe resolution exists in either the scenes or story_core; keep the gate closed.
+        last["dialogue"] = str(last.get("dialogue", "") or "")
     story["scenes"] = scenes
     return story
 
