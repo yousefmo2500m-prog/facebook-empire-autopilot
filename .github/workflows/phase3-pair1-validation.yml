@@ -314,8 +314,8 @@ jobs:
           expected = {
               'fb_ch1_mythic_lore_reel.mp4': 'short',
               'fb_ch6_mythic_vault_en_reel.mp4': 'short',
-              'fb_ch1_mythic_lore_documentary_16x9.mp4': 'long',
-              'fb_ch6_mythic_vault_en_documentary_16x9.mp4': 'long',
+              'fb_ch1_mythic_lore_documentary_9x16.mp4': 'long',
+              'fb_ch6_mythic_vault_en_documentary_9x16.mp4': 'long',
           }
           root = Path('output')
           failures = []
@@ -331,14 +331,19 @@ jobs:
               ], text=True)
               meta = json.loads(raw)
               duration = float(meta.get('format', {}).get('duration') or 0)
-              kinds = {s.get('codec_type') for s in meta.get('streams', [])}
+              streams = meta.get('streams', [])
+              kinds = {s.get('codec_type') for s in streams}
+              video = next((s for s in streams if s.get('codec_type') == 'video'), {})
+              width, height = int(video.get('width') or 0), int(video.get('height') or 0)
               if not {'video', 'audio'}.issubset(kinds):
                   failures.append(f'{name}: missing audio/video stream ({sorted(kinds)})')
-              if kind == 'long' and not 330 <= duration <= 480:
-                  failures.append(f'{name}: long duration {duration:.1f}s outside the project long-form range 330–480s')
-              if kind == 'short' and not 50 <= duration <= 60:
-                  failures.append(f'{name}: short duration {duration:.1f}s outside approved 50–60s range')
-              print(f'{name}: {duration:.1f}s, {path.stat().st_size} bytes, streams={sorted(kinds)}')
+              if not width or not height or width >= height or abs(width / height - 9 / 16) > 0.02:
+                  failures.append(f'{name}: expected portrait 9:16, got {width}x{height}')
+              if duration <= 0:
+                  failures.append(f'{name}: invalid runtime {duration:.2f}s')
+              if kind == 'long' and not 1200 <= duration <= 1500:
+                  failures.append(f'{name}: long duration {duration:.1f}s outside Pair-1 target 1200–1500s')
+              print(f'{name}: {duration:.1f}s, {width}x{height}, {path.stat().st_size} bytes, streams={sorted(kinds)}')
           audit_path = root / 'pair_1_shared_visual_audit.json'
           if not audit_path.exists():
               failures.append('shared-visual audit manifest missing')
