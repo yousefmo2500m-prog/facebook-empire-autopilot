@@ -22,7 +22,7 @@ from branding_manifest import MASTER_EMPIRE_CHANNELS
 from story_brain import generate_reel_story, translate_story_for_twin_channel, expand_story_to_long_documentary
 from voice_studio import synthesize_narration_audio, synthesize_story_scenes_audio
 from visual_engine import generate_ai_video_clip, fetch_real_stock_video_clip
-from cinema_renderer import render_vertical_reel, render_horizontal_documentary
+from cinema_renderer import render_vertical_reel, render_horizontal_documentary, render_pair1_vertical_documentary
 from direct_empire_publisher import publish_empire_content_direct
 from smart_director import SmartEmpireDirector
 from quality_gate import enforce as enforce_quality_gate
@@ -31,10 +31,9 @@ from pair1_timing import PAIR1_MOTION_CACHE_POLICY
 # جدار الحقيقة: أي فشل في أي زوج لازم يخلّي التشغيل أحمر (كان بيفضل أخضر قبل كده ومحدش ياخد باله)
 FAILURES: List[Dict[str, Any]] = []
 
-# نافذة مدة الشورت: Pair 1 له سقف خاص 90ث؛ بقية الأزواج تبقى 50–60.3ث.
-# ممنوع القص/الإسراع؛ الصوت الطبيعي هو الذي يحدد طول الفيديو.
+# Duration remains capped for other pairs; Pair 1 follows the story and routes by endpoint capability.
 SHORT_MIN_S, SHORT_MAX_S = 50.0, 60.3
-PAIR1_SHORT_MAX_S = 90.0
+PAIR1_SHORT_MAX_S = float("inf")
 
 
 def _short_duration_bounds(pair_id: Any = 0) -> tuple[float, float]:
@@ -45,10 +44,11 @@ def _short_duration_bounds(pair_id: Any = 0) -> tuple[float, float]:
         is_pair1 = False
     max_key = "EQ_PAIR1_SHORT_MAX_SEC" if is_pair1 else "EQ_SHORT_MAX_SEC"
     default_max = PAIR1_SHORT_MAX_S if is_pair1 else SHORT_MAX_S
-    return (
-        float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S))),
-        float(os.environ.get(max_key, str(default_max))),
-    )
+    minimum = float(os.environ.get("EQ_SHORT_MIN_SEC", str(SHORT_MIN_S)))
+    maximum = float(os.environ.get(max_key, str(default_max)))
+    if is_pair1:
+        minimum = float(os.environ.get("EQ_PAIR1_SHORT_MIN_SEC", "1.0"))
+    return (minimum, maximum)
 
 
 def _short_duration_repair_target(current_sec: float, minimum: float, maximum: float) -> float:
@@ -147,7 +147,17 @@ def verify_final_before_publish(
             f"Short duration {vd:.2f}s is outside accepted {_short_min-2.0:.0f}-{_short_max+2.0+_tol:.1f}s range")
     if not is_long and not (_short_min <= vd <= _short_max + _tol):
         print(f"[i] مدة الشورت {vd:.2f}ث خارج المثالي {_short_min:.0f}-{_short_max:.0f} لكن داخل النطاق المقبول — هننشر")
-    if is_long and vd < 360:
+    if is_long and int(pair_id or 0) == 1:
+        _long_min = float(os.environ.get("EQ_PAIR1_LONG_MIN_SEC", "1200"))
+        _long_max = float(os.environ.get("EQ_PAIR1_LONG_MAX_SEC", "1500"))
+        if not _long_min <= vd <= _long_max:
+            raise RuntimeError(f"Pair-1 long duration {vd:.2f}s is outside {_long_min:.0f}–{_long_max:.0f}s")
+        probe = subprocess.run([FFMPEG_BIN, "-i", str(video_path)], capture_output=True, text=True)
+        probe_text = (probe.stderr or "") + (probe.stdout or "")
+        dims = re.search(r"Video:.*?\b(\d{3,5})x(\d{3,5})\b", probe_text, flags=re.S)
+        if not dims or int(dims.group(1)) >= int(dims.group(2)):
+            raise RuntimeError(f"Pair-1 long final video must be portrait 9:16; dimensions not confirmed")
+    elif is_long and vd < 360:
         raise RuntimeError(f"Long-form duration {vd:.2f}s is below six minutes")
     aud = video_path.with_name(video_path.stem + "_verify_audio.mp3")
     try:
@@ -360,19 +370,26 @@ def _fit_scenes_to_duration(scenes: List[Dict[str, Any]], current_sec: float,
     return scenes
 
 
-def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None):
-    """🔴 ميزانية كلام الفيلم الطويل: 5-8 دقايق (هدف افتراضي ~7.3 دقيقة).
-
-    العناية بالبداية والخاتمة: أول مشهد فيه الهوك وآخر مشهد فيه الدفع/CTA،
-    فممنوع نقصهم — النقص يتوزّع على مشاهد الوسط بس.
-    """
+def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None, pair_id: Any = 0):
+    """Apply a duration budget without padding or truncating Pair-1 story dialogue."""
     import copy as _copy
     scenes = _copy.deepcopy([s if isinstance(s, dict) else {"dialogue": str(s)} for s in (scenes or [])])
     if not scenes:
         return scenes
-    target = float(target_sec or os.environ.get("EQ_LONG_TARGET_SEC", "440"))
+    try:
+        is_pair1 = int(pair_id or 0) == 1
+    except (TypeError, ValueError):
+        is_pair1 = False
+    key = "EQ_PAIR1_LONG_TARGET_SEC" if is_pair1 else "EQ_LONG_TARGET_SEC"
+    default_target = "1320" if is_pair1 else "440"
+    target = float(target_sec or os.environ.get(key, default_target))
     wps = float(os.environ.get("EQ_LONG_WORDS_PER_SEC", "2.15"))
     total = sum(len(str(s.get("dialogue", "")).split()) for s in scenes) or 1
+    if is_pair1:
+        if not 2610 <= total <= 3240:
+            raise RuntimeError(f"Pair-1 standalone long script must contain 2610–3240 words; got {total}; refusing to pad or truncate.")
+        print(f"[PAIR1 LONG] {total} words (~{total / wps / 60:.1f} min natural speech); no clipping/filler applied.")
+        return scenes
     if total / wps <= target:
         return scenes
     head_idx = {0, len(scenes) - 1} if len(scenes) > 2 else set()
@@ -387,9 +404,6 @@ def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None):
         k = max(5, int(round(len(w) * scale)))
         if len(w) > k:
             sc["dialogue"] = " ".join(w[:k]).rstrip("،,.!؟ ") + "."
-    _new = sum(len(str(s.get("dialogue", "")).split()) for s in scenes)
-    print(f"[⏱] ميزانية الفيلم الطويل: {total} → {_new} كلمة "
-          f"(~{_new / wps / 60:.1f} دقيقة بدل ~{total / wps / 60:.1f})")
     return scenes
 
 
@@ -582,9 +596,9 @@ def produce_long_documentary(
 
     temp_dir = TEMP_ROOT / f"temp_{ch_id}_doc"
     temp_dir.mkdir(parents=True, exist_ok=True)
-    scenes = _fit_long_documentary_scenes(story.get("scenes", []), lang=lang)
-    story["scenes"] = scenes
     _pair1_run = int(channel.get("pair_id") or 0) == 1
+    scenes = _fit_long_documentary_scenes(story.get("scenes", []), lang=lang, pair_id=channel.get("pair_id"))
+    story["scenes"] = scenes
     if _pair1_run and not scenes:
         raise RuntimeError("Pair-1 long script is empty; stop before voice or visual generation.")
 
@@ -601,8 +615,9 @@ def produce_long_documentary(
         story["scenes"] = scenes
         from cinema_renderer import get_audio_duration as _prepared_audio_duration
         prepared_duration = _prepared_audio_duration(audio_p, strict=True)
-        _prepared_min = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
-        _prepared_max = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
+        _prepared_prefix = "EQ_PAIR1_LONG" if _pair1_run else "EQ_LONG"
+        _prepared_min = float(os.environ.get(f"{_prepared_prefix}_MIN_SEC", "1200" if _pair1_run else "330"))
+        _prepared_max = float(os.environ.get(f"{_prepared_prefix}_MAX_SEC", "1500" if _pair1_run else "480"))
         if not _prepared_min <= prepared_duration <= _prepared_max:
             raise RuntimeError(
                 f"Pair-1 prepared long audio is {prepared_duration:.1f}s, outside "
@@ -613,39 +628,31 @@ def produce_long_documentary(
             scenes, temp_dir, temp_dir / "doc_audio.mp3", lang=lang, channel_id=ch_id
         )
     print(f"[✓] Long-Form Voice Synthesized: {audio_p}")
-    # 🔴 حكم الصوت الحقيقي: لو الفيلم عدّى 8 دقايق (أو أقل من 5.5) نعيد ضبط الكلام
-    # ونعيد التعليق الصوتي (رخيص) — قبل أي توليد صور/I2V غالي.
-    try:
-        from cinema_renderer import get_audio_duration as _ga
-        _lmin = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
-        _lmax = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
-        for _try in range(2):
-            _narr = _ga(audio_p, strict=_pair1_run)
-            if _lmin <= _narr <= _lmax:
-                print(f"[✓] مدة الفيلم الطويل داخل النطاق: {_narr:.2f}ث")
-                break
-            if _pair1_run and _narr < _lmin:
-                print(f"[PAIR1 PREFLIGHT] Long narration is too short ({_narr:.1f}s); stop before repeating TTS or spending I2V quota.")
-                break
-            _target = min(max(400.0, _lmin + 40.0), _lmax - 10.0)
-            print(f"[⟳] مدة الفيلم الطويل {_narr:.2f}ث خارج {_lmin:.0f}-{_lmax:.0f} → إعادة ضبط إلى ~{_target:.0f}ث")
-            scenes = _fit_long_documentary_scenes(scenes, lang=lang, target_sec=_target)
-            story["scenes"] = scenes
-            audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3",
-                                                    lang=lang, channel_id=ch_id)
-    except Exception as _le:
-        print(f"[!] فحص مدة الفيلم الطويل تعذّر: {_le}")
+    from cinema_renderer import get_audio_duration as _ga
+    _duration_prefix = "EQ_PAIR1_LONG" if _pair1_run else "EQ_LONG"
+    _lmin = float(os.environ.get(f"{_duration_prefix}_MIN_SEC", "1200" if _pair1_run else "330"))
+    _lmax = float(os.environ.get(f"{_duration_prefix}_MAX_SEC", "1500" if _pair1_run else "480"))
+    _actual_long_audio = _ga(audio_p, strict=True)
+    if not _lmin <= _actual_long_audio <= _lmax:
+        if _pair1_run:
+            raise RuntimeError(
+                f"Pair-1 long narration {_actual_long_audio:.1f}s is outside {_lmin:.0f}–{_lmax:.0f}s; "
+                "stop before I2V; no trimming, padding, or resynthesis."
+            )
+        _target = min(max(400.0, _lmin + 40.0), _lmax - 10.0)
+        scenes = _fit_long_documentary_scenes(scenes, lang=lang, target_sec=_target)
+        story["scenes"] = scenes
+        audio_p = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "doc_audio.mp3",
+                                                lang=lang, channel_id=ch_id)
+        _actual_long_audio = _ga(audio_p, strict=True)
+        if not _lmin <= _actual_long_audio <= _lmax:
+            raise RuntimeError(f"Long narration still outside {_lmin:.0f}–{_lmax:.0f}s after legacy repair")
+    print(f"[✓] Measured long narration duration accepted: {_actual_long_audio:.2f}s")
 
     if _pair1_run:
-        from cinema_renderer import get_audio_duration as _pair1_audio_duration
-        _actual_long_audio = _pair1_audio_duration(audio_p, strict=True)
-        _pair1_min = float(os.environ.get("EQ_LONG_MIN_SEC", "330"))
-        _pair1_max = float(os.environ.get("EQ_LONG_MAX_SEC", "480"))
+        _pair1_min, _pair1_max = _lmin, _lmax
         if not _pair1_min <= _actual_long_audio <= _pair1_max:
-            raise RuntimeError(
-                f"Pair-1 long audio is {_actual_long_audio:.1f}s, outside the project 5–8 minute range "
-                f"({_pair1_min:.0f}–{_pair1_max:.0f}s); stop before any long-form I2V quota is spent."
-            )
+            raise RuntimeError("Pair-1 long audio duration check failed before motion generation")
     else:
         _actual_long_audio = None
 
@@ -696,7 +703,7 @@ def produce_long_documentary(
             idx, sc = idx_sc
             clip_p = temp_dir / f"hclip_{idx:02d}.mp4"
             if _pair1_run:
-                if _pair1_scene_cache_valid(clip_p, sc, media_kind="long", is_vertical=False):
+                if _pair1_scene_cache_valid(clip_p, sc, media_kind="long", is_vertical=True if _pair1_run else False):
                     return idx, clip_p
                 # Stale files in temp storage must not be mistaken for this story's scene.
                 clip_p.unlink(missing_ok=True)
@@ -741,7 +748,7 @@ def produce_long_documentary(
                 vp_a = sc["visual_prompt"]
                 vp_b = f"Close-up dramatic reaction and action continuation of {sc.get('continuity_anchor', '')}: {vp_a}"
                 try:
-                    ok_a = generate_ai_video_clip(vp_a, clip_a, is_vertical=False, duration_sec=dur_a, call_idx=idx * 2, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
+                    ok_a = generate_ai_video_clip(vp_a, clip_a, is_vertical=_pair1_run, duration_sec=dur_a, call_idx=idx * 2, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                 except Exception:
                     ok_a = False
                 if not ok_a or not clip_a.exists() or clip_a.stat().st_size < 20000:
@@ -750,7 +757,7 @@ def produce_long_documentary(
                         try:
                             ok_a = generate_ai_video_clip(
                                 f"{vp_a} — alternate angle #{_r+1}, camera dolly-in, object transforms",
-                                clip_a, is_vertical=False, duration_sec=dur_a,
+                                clip_a, is_vertical=_pair1_run, duration_sec=dur_a,
                                 call_idx=idx * 2 + 11 + _r, channel_id=ch_id,
                                 dialogue=sc.get("dialogue", ""))
                         except Exception as _fe:
@@ -759,7 +766,7 @@ def produce_long_documentary(
                         if ok_a and clip_a.exists() and clip_a.stat().st_size >= 20000:
                             break
                 try:
-                    ok_b = generate_ai_video_clip(vp_b, clip_b, is_vertical=False, duration_sec=dur_b, call_idx=idx * 2 + 1, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
+                    ok_b = generate_ai_video_clip(vp_b, clip_b, is_vertical=_pair1_run, duration_sec=dur_b, call_idx=idx * 2 + 1, channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                 except Exception:
                     ok_b = False
                 if not ok_b or not clip_b.exists() or clip_b.stat().st_size < 20000:
@@ -768,7 +775,7 @@ def produce_long_documentary(
                         try:
                             ok_b = generate_ai_video_clip(
                                 f"{vp_b} — alternate angle #{_r+1}, camera orbits, state change visible",
-                                clip_b, is_vertical=False, duration_sec=dur_b,
+                                clip_b, is_vertical=_pair1_run, duration_sec=dur_b,
                                 call_idx=idx * 2 + 21 + _r, channel_id=ch_id,
                                 dialogue=sc.get("dialogue", ""))
                         except Exception as _fe:
@@ -820,7 +827,7 @@ def produce_long_documentary(
                 ok = generate_ai_video_clip(
                     sc["visual_prompt"],
                     clip_p,
-                    is_vertical=False,
+                    is_vertical=_pair1_run,
                     duration_sec=sc_dur,
                     call_idx=idx,
                     channel_id=ch_id,
@@ -835,7 +842,7 @@ def produce_long_documentary(
                     try:
                         ok = generate_ai_video_clip(
                             f"{sc.get('visual_prompt', '')} — alternate angle #{_r+1}, moving camera",
-                            clip_p, is_vertical=False, duration_sec=sc_dur,
+                            clip_p, is_vertical=_pair1_run, duration_sec=sc_dur,
                             call_idx=idx * 7 + 3 + _r, channel_id=ch_id,
                             dialogue=sc.get("dialogue", ""))
                     except Exception as _fe:
@@ -871,7 +878,7 @@ def produce_long_documentary(
                         f"Pair-1 long render stopped at scene {idx+1}/{len(scenes)}; "
                         "no further I2V requests were started."
                     )
-                _pair1_scene_cache_mark(clip_p, sc, media_kind="long", is_vertical=False)
+                _pair1_scene_cache_mark(clip_p, sc, media_kind="long", is_vertical=True if _pair1_run else False)
                 clip_map[idx] = clip_p
         else:
             with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_LONG_CLIP_WORKERS', '6') or 6))) as pool:
@@ -881,10 +888,10 @@ def produce_long_documentary(
 
     if int(channel.get("pair_id") or 0) == 1 and float(os.environ.get("EQ_LONG_I2V_SEGMENT_SEC", "0") or 0) > 0:
         from cinema_renderer import _require_complete_motion_clips
-        _require_complete_motion_clips(video_clips, scenes, "pair-1 5–8 minute long-form motion coverage")
+        _require_complete_motion_clips(video_clips, scenes, "pair-1 20–25 minute vertical long-form motion coverage")
 
     # 4. توليد وتحكيم الصور المصغرة الثلاث عبر 4 قضاة ذكاء اصطناعي (FLUX + Llama-4-Scout Vision + GPT-OSS-120B + Qwen3) قبل الرندرة
-    out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_16x9.mp4"
+    out_mp4 = OUTPUT_DIR / f"{ch_id}_documentary_9x16.mp4" if _pair1_run else f"{ch_id}_documentary_16x9.mp4"
     pkg_bundle = _as_dict(story.get("packaging_bundle"))
     cands = []
     try:
@@ -906,31 +913,48 @@ def produce_long_documentary(
 
     hook_3w = str(pkg_bundle.get("winner_thumb_3words") or clean_title[:22]).strip()
     hook_badge = str(story.get("hook_badge") or ch_name)
-    render_horizontal_documentary(
-        video_clips=video_clips,
-        audio_path=audio_p,
-        hook_badge=hook_badge,
-        scenes=scenes,
-        out_mp4=out_mp4,
-        work_dir=temp_dir,
-        channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
-        hook_3words=hook_3w,
-        lang=lang,
-        channel_title=ch_name,
-    )
-    print(f"[✓] Master Long-Form Video (16:9) Rendered: {out_mp4}")
+    if _pair1_run:
+        render_pair1_vertical_documentary(
+            video_clips=video_clips, audio_path=audio_p, hook_badge=hook_badge,
+            scenes=scenes, out_mp4=out_mp4, work_dir=temp_dir,
+            lang=lang, channel_title=ch_name,
+        )
+        print(f"[✓] Pair-1 Long-Form Video (9:16) Rendered: {out_mp4}")
+    else:
+        render_horizontal_documentary(
+            video_clips=video_clips,
+            audio_path=audio_p,
+            hook_badge=hook_badge,
+            scenes=scenes,
+            out_mp4=out_mp4,
+            work_dir=temp_dir,
+            channel_slug=channel.get("slug", "ch7_aldalil_alakhir"),
+            hook_3words=hook_3w,
+            lang=lang,
+            channel_title=ch_name,
+        )
+        print(f"[✓] Master Long-Form Video (16:9) Rendered: {out_mp4}")
 
     # 5. بناء الفصول الزمنية (00:00 Chapters) ووصف السيو والجدولة المباشرة
     pub_res = None
     if publish:
-        verify_final_before_publish(out_mp4, scenes, audio_p, lang, is_long=True)
+        verify_final_before_publish(out_mp4, scenes, audio_p, lang, is_long=True, pair_id=channel.get("pair_id"))
         _c0 = _as_dict(cands[0]) if cands else {}
-        _tp = _c0.get("thumbnail_path") or _c0.get("thumbnail_16x9_path") or ""
-        best_doc_thumb = _ensure_cover_file(
-            [_tp,
-             out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg"),
-             out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png")],
-            out_mp4, lang)
+        if _pair1_run:
+            _tp = _c0.get("path_9x16") or _c0.get("thumbnail_9x16_path") or ""
+            _cover_candidates = [
+                _tp,
+                out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.jpg"),
+                out_mp4.with_name(f"cover_9x16_{out_mp4.stem}.png"),
+            ]
+        else:
+            _tp = _c0.get("path_16x9") or _c0.get("thumbnail_16x9_path") or ""
+            _cover_candidates = [
+                _tp,
+                out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.jpg"),
+                out_mp4.with_name(f"cover_16x9_{out_mp4.stem}.png"),
+            ]
+        best_doc_thumb = _ensure_cover_file(_cover_candidates, out_mp4, lang)
 
         full_narration = " ".join(str(s.get("dialogue", "")).strip() for s in scenes if s.get("dialogue"))
         t_cursor = 0.0
@@ -1030,9 +1054,8 @@ def execute_channel_pipeline(
         int(channel.get("pair_id") or 0) == 1
         and os.environ.get("EQ_PAIR1_PILOT", "0").strip().lower() in ("1", "true", "yes", "on")
     )
-    # The observed Pair-1 Shorts reference uses landscape story footage in a
-    # centered horizontal band, with a blurred duplicate video filling 9:16.
-    pair1_short_center_band = int(channel.get("pair_id") or 0) == 1
+    # Pair 1 keeps sequential fail-fast generation, but every scene is native 9:16 full-frame.
+    pair1_short_render = int(channel.get("pair_id") or 0) == 1
 
     print(f"\n{'='*60}")
     print(f"🎬 [SHORT/REEL 9:16 PIPELINE] Channel: {ch_name} ({ch_id}) | Lang: {lang.upper()}")
@@ -1211,7 +1234,7 @@ def execute_channel_pipeline(
         audio_path = synthesize_story_scenes_audio(
             scenes, temp_dir, temp_dir / "audio.mp3", lang=lang, channel_id=ch_id
         )
-        narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
+        narration_sec = get_audio_duration(audio_path, strict=pair1_short_render)
     # 🔴 مصدر واحد للحقيقة: الكاتب لازم يستهدف نفس حدود بوابة الجودة بالظبط
     _min_sec, _max_sec = _short_duration_bounds(channel.get("pair_id"))
     # الصوت الطبيعي هو مصدر الحقيقة؛ إذا خرج عن النافذة نضبط نص المشاهد قبل الصور، لا نسرّع الصوت.
@@ -1249,7 +1272,7 @@ def execute_channel_pipeline(
         try:
             audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                        lang=lang, channel_id=ch_id)
-            narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
+            narration_sec = get_audio_duration(audio_path, strict=pair1_short_render)
             print(f"[✓] بعد الضبط الحتمي ({_fix+1}): {narration_sec:.2f}ث")
         except Exception as _e2:
             print(f"[!] تعذّر إعادة توليد الصوت بعد الضمان: {_e2}")
@@ -1278,7 +1301,7 @@ def execute_channel_pipeline(
                 scenes = _normalize_story_scenes(story)
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                            lang=lang, channel_id=ch_id)
-                narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
+                narration_sec = get_audio_duration(audio_path, strict=pair1_short_render)
                 print(f"[i] بعد محاولة LLM الأخيرة للمدة: {narration_sec:.2f}ث")
         except Exception as _e:
             print(f"[!] LLM tighten notice: {_e}")
@@ -1291,7 +1314,7 @@ def execute_channel_pipeline(
             try:
                 audio_path = synthesize_story_scenes_audio(scenes, temp_dir, temp_dir / "audio.mp3",
                                                            lang=lang, channel_id=ch_id)
-                narration_sec = get_audio_duration(audio_path, strict=pair1_short_center_band)
+                narration_sec = get_audio_duration(audio_path, strict=pair1_short_render)
                 print(f"[i] مدة نهائية بعد الضمان الأخير: {narration_sec:.2f}ث")
             except Exception as _e3:
                 print(f"[!] تعذّر الضمان الأخير للمدة: {_e3}")
@@ -1321,7 +1344,7 @@ def execute_channel_pipeline(
         }
 
     pair1_twin_preflight = None
-    if pair1_short_center_band and pair1_twin_channel is not None:
+    if pair1_short_render and pair1_twin_channel is not None:
         if is_pair1_pilot:
             twin_story = _load_pair1_pilot_story("short", "en", pair1_twin_channel)
         else:
@@ -1384,8 +1407,8 @@ def execute_channel_pipeline(
             def _gen_one_scene_clip(idx_sc):
                 idx, sc = idx_sc
                 clip_p = temp_dir / f"clip_{idx:02d}.mp4"
-                if pair1_short_center_band:
-                    if _pair1_scene_cache_valid(clip_p, sc, media_kind="short", is_vertical=False):
+                if pair1_short_render:
+                    if _pair1_scene_cache_valid(clip_p, sc, media_kind="short", is_vertical=True):
                         return idx, clip_p
                     clip_p.unlink(missing_ok=True)
                     clip_p.with_suffix(clip_p.suffix + ".pair1.json").unlink(missing_ok=True)
@@ -1394,12 +1417,12 @@ def execute_channel_pipeline(
                 sc_dur = float(sc.get("audio_duration", 4.8))
                 motion_dur = float(
                     sc.get("pair1_motion_duration_sec")
-                    if pair1_short_center_band and sc.get("pair1_motion_duration_sec") is not None
+                    if pair1_short_render and sc.get("pair1_motion_duration_sec") is not None
                     else sc_dur
                 )
                 motion_scene = {**sc, "audio_duration": motion_dur}
-                request_duration = motion_dur if pair1_short_center_band else sc_dur
-                if pair1_short_center_band:
+                request_duration = motion_dur if pair1_short_render else sc_dur
+                if pair1_short_render:
                     from pair1_long_motion import (
                         PAIR1_SHORT_SINGLE_CLIP_MAX_SEC,
                         generate_scene_as_distinct_motion_segments,
@@ -1428,7 +1451,7 @@ def execute_channel_pipeline(
                     ok = generate_ai_video_clip(
                         sc.get("visual_prompt", ""),
                         clip_p,
-                        is_vertical=not pair1_short_center_band,
+                        is_vertical=True,
                         duration_sec=request_duration,
                         call_idx=idx,
                         channel_id=ch_id,
@@ -1437,13 +1460,13 @@ def execute_channel_pipeline(
                 except Exception as _ce:
                     print(f"[!] Scene #{idx+1} I2V notice: {_ce}")
                     ok = False
-                if (not ok or not clip_p.exists() or clip_p.stat().st_size < 20000) and not pair1_short_center_band:
+                if (not ok or not clip_p.exists() or clip_p.stat().st_size < 20000) and not pair1_short_render:
                     # Other pairs retain their existing bounded recovery behavior.
                     for _r in range(3):
                         try:
                             ok2 = generate_ai_video_clip(
                                 sc.get("visual_prompt", ""),
-                                clip_p, is_vertical=not pair1_short_center_band, duration_sec=sc_dur,
+                                clip_p, is_vertical=True, duration_sec=sc_dur,
                                 call_idx=idx * 5 + _r + 7,
                                 channel_id=ch_id, dialogue=sc.get("dialogue", ""))
                         except Exception as _ce2:
@@ -1456,7 +1479,7 @@ def execute_channel_pipeline(
                 return idx, clip_p
 
             clip_map = {}
-            if pair1_short_center_band:
+            if pair1_short_render:
                 # Sequential fail-fast: do not spend requests on later scenes if one
                 # Pair-1 request timed out or failed.
                 for idx, sc in enumerate(scenes):
@@ -1466,14 +1489,14 @@ def execute_channel_pipeline(
                             f"Pair-1 Shorts stopped at scene {idx+1}/{len(scenes)}; "
                             "no further I2V requests were started."
                         )
-                    _pair1_scene_cache_mark(clip_p, sc, media_kind="short", is_vertical=False)
+                    _pair1_scene_cache_mark(clip_p, sc, media_kind="short", is_vertical=True)
                     clip_map[idx] = clip_p
             else:
                 with ThreadPoolExecutor(max_workers=max(2, int(os.environ.get('EQ_CLIP_WORKERS', '8') or 8))) as pool:
                     for idx, clip_p in pool.map(_gen_one_scene_clip, list(enumerate(scenes))):
                         clip_map[idx] = clip_p
             # Pair 1 never starts another retry wave after a failed I2V request.
-            for retry_round in (range(0) if pair1_short_center_band else range(3)):
+            for retry_round in (range(0) if pair1_short_render else range(3)):
                 for i, sc in enumerate(scenes):
                     cp = clip_map.get(i)
                     if not cp or not cp.exists() or cp.stat().st_size < 20000:
@@ -1482,7 +1505,7 @@ def execute_channel_pipeline(
                             generate_ai_video_clip(
                                 sc["visual_prompt"],
                                 temp_dir / f"clip_{i:02d}.mp4",
-                                is_vertical=not pair1_short_center_band,
+                                is_vertical=True,
                                 duration_sec=sc_dur,
                                 call_idx=i + 20 + retry_round * 15,
                                 channel_id=ch_id,
@@ -1591,7 +1614,8 @@ def execute_channel_pipeline(
                 title=clean_title,
                 description=caption,
                 tags=tags,
-                is_long_video=False,
+                # Facebook uses /videos for >90s; never force a story-led standalone short through Reels API.
+                is_long_video=bool(_short_duration_ok(out_mp4) > 90.0),
                 thumbnail_path=best_thumb_path,
                 first_comment=pinned,
                 youtube_seo_description=yt_seo_desc,
@@ -1821,10 +1845,18 @@ def execute_twin_pair_pipeline(
         else:
             try:
                 if not ar_long_story:
-                    if use_pair1_pilot:
+                    if pid == 1:
+                        # Independent long story: request a fresh long-format topic instead of expanding the Short plot.
+                        _independent_long_seed = generate_reel_story(ar_ch, call_idx=1, video_format="long")
+                        if (ar_short_story or {}).get("topic_key") == _independent_long_seed.get("topic_key"):
+                            raise RuntimeError("Pair-1 Short and long story topic keys collided; stop before voice/media generation.")
+                        ar_long_story = expand_story_to_long_documentary(_independent_long_seed, ar_ch)
+                        if (ar_short_story or {}).get("topic_key") == ar_long_story.get("topic_key"):
+                            raise RuntimeError("Pair-1 expanded long story reuses the Short topic; stop before voice/media generation.")
+                        print("[PAIR1] Built a full-length story from a fresh, distinct long-form seed; it is independent of the Short.")
+                    elif use_pair1_pilot:
                         _pilot_long_seed = _load_pair1_pilot_story("long", "ar", ar_ch)
                         ar_long_story = expand_story_to_long_documentary(_pilot_long_seed, ar_ch)
-                        print("[PAIR1] Expanded the long-form seed to the project-standard 5–8 minute range; no single reference video length is hard-coded.")
                     else:
                         ar_long_story = expand_story_to_long_documentary(ar_short_story, ar_ch) if ar_short_story else None
                 _long_publish = publish and _done("long_ar") is False

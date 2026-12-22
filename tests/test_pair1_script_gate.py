@@ -229,9 +229,9 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertTrue(any("كثافة الأدلة" in p for p in problems))
         self.assertTrue(any("مش وثائقي كفاية" in p for p in problems))
 
-    def test_pair1_estimate_limit_is_90_seconds_and_other_pairs_unchanged(self):
-        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), 90.0)
-        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), 90.0)
+    def test_pair1_has_no_story_duration_estimate_cap_and_other_pairs_unchanged(self):
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 63.0), float("inf"))
+        self.assertEqual(_estimated_gate_max_sec({"pair_id": 1}, 64.0), float("inf"))
         self.assertEqual(_estimated_gate_max_sec({"pair_id": 3}, 63.0), 63.0)
 
     def test_measured_pair1_audio_allows_natural_narration_up_to_90_seconds(self):
@@ -243,7 +243,7 @@ class Pair1ScriptGateTests(unittest.TestCase):
     def test_pair1_short_window_is_pair_scoped_and_repairs_near_the_90s_limit(self):
         from run_facebook_empire import _short_duration_bounds, _short_duration_repair_target
         with patch.dict(os.environ, {"EQ_SHORT_MAX_SEC": "60.3", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
-            self.assertEqual(_short_duration_bounds(1), (50.0, 90.0))
+            self.assertEqual(_short_duration_bounds(1), (1.0, 90.0))
             self.assertEqual(_short_duration_bounds(3), (50.0, 60.3))
         self.assertEqual(_short_duration_repair_target(91.0, 50.0, 90.0), 87.0)
         self.assertEqual(_short_duration_repair_target(48.0, 50.0, 90.0), 55.0)
@@ -258,66 +258,19 @@ class Pair1ScriptGateTests(unittest.TestCase):
         self.assertGreaterEqual(pair1_words, 160)
         self.assertLess(other_words, pair1_words)
 
-    def test_pair1_small_english_duration_overrun_is_trimmed_in_production_autofix(self):
-        from script_quality_gate import autofix_script
-        line = "The ancient copper disk moved beneath the silent temple stones without warning again tonight"
-        self.assertEqual(len(line.split()), 14)
-        story = {"lang": "en", "scenes": [{"dialogue": line} for _ in range(14)]}
-        before = sum(len(scene["dialogue"].split()) for scene in story["scenes"])
-        self.assertEqual(before, 196)  # 90.7 seconds at the gate's 2.16 words/second estimate
-        with patch.dict(os.environ, {
-            "EQ_WORDS_PER_SEC": "2.16",
-            "EQ_GATE_MAX_SEC": "63.0",
-            "EQ_PAIR1_GATE_MAX_SEC": "90.0",
-        }), patch("script_quality_gate.finalize_endings", side_effect=lambda value: value), \
-             patch("script_quality_gate.fit_pair1_short_duration", wraps=fit_pair1_short_duration) as fit:
-            autofix_script(story, pair_id=1, content_mode="documentary")
-            self.assertEqual(fit.call_count, 1)
-        after = sum(len(scene["dialogue"].split()) for scene in story["scenes"])
-        self.assertEqual(after, 192)
-        self.assertEqual(len(story["scenes"][0]["dialogue"].split()), 14)
-        self.assertEqual(len(story["scenes"][-1]["dialogue"].split()), 14)
-        self.assertEqual(len(story["scenes"][1]["dialogue"].split()), 10)
-        _, problems, stats = check_script(
-            story, lang="en", channel={"pair_id": 1, "name": "Mythic Vault", "lang": "en"}
-        )
-        self.assertLessEqual(stats["est_seconds"], 90.0)
-        self.assertFalse(any("طول الكلام التقديري" in problem for problem in problems))
+    def test_pair1_duration_fit_never_trims_story_dialogue(self):
+        line = "The ancient disk turns beneath the silent temple stones before sunrise"
+        story = {"scenes": [{"dialogue": line} for _ in range(14)]}
+        original = [scene["dialogue"] for scene in story["scenes"]]
+        with patch.dict(os.environ, {"EQ_PAIR1_GATE_MAX_SEC": "90.0"}):
+            self.assertEqual(fit_pair1_short_duration(story, pair_id=1, lang="en"), 0)
+        self.assertEqual([scene["dialogue"] for scene in story["scenes"]], original)
 
-    def test_pair1_duration_fit_only_trims_small_pair1_overruns_and_preserves_english_clauses(self):
-        line = "The ancient copper disk moved beneath the silent temple stones without warning again tonight"
-        extra = "before sunrise after the distant bell rang three times"
-        with patch.dict(os.environ, {
-            "EQ_WORDS_PER_SEC": "2.16",
-            "EQ_GATE_MAX_SEC": "63.0",
-            "EQ_PAIR1_GATE_MAX_SEC": "90.0",
-        }):
-            small = {"scenes": [{"dialogue": line} for _ in range(14)]}
-            self.assertEqual(fit_pair1_short_duration(small, pair_id=1, lang="en"), 4)
-            self.assertEqual(sum(len(x["dialogue"].split()) for x in small["scenes"]), 192)
-            self.assertEqual(fit_pair1_short_duration(small, pair_id=1, lang="en"), 0)
-
-            large = {"scenes": [{"dialogue": line} for _ in range(14)]}
-            large["scenes"][1]["dialogue"] += " " + extra
-            large_before = [x["dialogue"] for x in large["scenes"]]
-            self.assertEqual(fit_pair1_short_duration(large, pair_id=1, lang="en"), 0)
-            self.assertEqual([x["dialogue"] for x in large["scenes"]], large_before)
-
-            other_pair = {"scenes": [{"dialogue": "The ancient disk moved beneath the old stone at midnight"} for _ in range(14)]}
-            other_before = [x["dialogue"] for x in other_pair["scenes"]]
-            self.assertEqual(fit_pair1_short_duration(other_pair, pair_id=3, lang="en"), 0)
-            self.assertEqual([x["dialogue"] for x in other_pair["scenes"]], other_before)
-
-        self.assertEqual(
-            trim_words("The copper disk was hidden beneath the ancient stone wall and the", 10, lang="en"),
-            "The copper disk was hidden beneath the ancient stone wall.",
-        )
-
-    def test_pair1_duration_only_failure_is_deferred_only_within_safe_margin(self):
-        duration_problem = ["طول الكلام التقديري 66 ثانية خارج نطاق 50-90"]
+    def test_pair1_duration_only_failure_is_deferred_without_story_time_cap(self):
+        duration_problem = ["طول الكلام التقديري خارج حد الـReels"]
         self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=1))
         self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":75}, pair_id=1))
-        self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":91}, pair_id=1))
+        self.assertTrue(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":210}, pair_id=1))
         self.assertFalse(deferable_pair1_duration_estimate(duration_problem, {"est_seconds":66}, pair_id=3))
         self.assertFalse(deferable_pair1_duration_estimate(
             duration_problem + ["قوة الخطّاف أقل من الحد"], {"est_seconds":66}, pair_id=1

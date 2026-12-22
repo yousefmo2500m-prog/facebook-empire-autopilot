@@ -137,7 +137,7 @@ def generate_scene_as_distinct_motion_segments(
             "no oversaturation, no HDR, no unrelated cutaway."
         )
         kwargs = {
-            "is_vertical": False,
+            "is_vertical": True,
             "duration_sec": piece_duration,
             "call_idx": scene_index * 20 + part,
             "channel_id": channel_id,

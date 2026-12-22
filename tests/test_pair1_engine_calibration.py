@@ -60,23 +60,25 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
         self.assertTrue(visual_engine._is_quota_refusal("ZeroGPU quota exceeded"))
         self.assertFalse(visual_engine._is_quota_refusal("temporary DNS timeout"))
 
-    def test_pair1_short_filter_matches_reference_framing_and_never_retimes(self):
+    def test_pair1_short_filter_is_native_full_frame_vertical_and_never_retimes(self):
         filt = cinema_renderer._pair1_blur_panel_filter().lower()
-        self.assertIn("boxblur", filt)
-        self.assertIn("1080:608", filt)
         self.assertIn("1080:1920", filt)
+        self.assertNotIn("boxblur", filt)
+        self.assertNotIn("1080:608", filt)
         self.assertNotIn("setpts", filt)
         self.assertNotIn("stream_loop", filt)
         self.assertEqual(cinema_renderer._source_loop_args(pair1=True), [])
         self.assertEqual(cinema_renderer._source_loop_args(pair1=False), ["-stream_loop", "-1"])
 
-    def test_pair1_renderer_accepts_75_second_narration_and_stops_at_90(self):
-        with patch.dict(os.environ, {"EQ_SHORT_MIN_SEC": "50.0", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
+    def test_pair1_renderer_has_no_default_story_time_cap(self):
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("EQ_PAIR1_SHORT_MAX_SEC", None)
+            os.environ.pop("EQ_PAIR1_SHORT_MIN_SEC", None)
             self.assertTrue(cinema_renderer._pair1_short_duration_ok(75.43))
-            self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.0))
+            self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.01))
+            self.assertTrue(cinema_renderer._pair1_short_duration_ok(240.0, final_render=True))
+        with patch.dict(os.environ, {"EQ_PAIR1_SHORT_MIN_SEC": "1.0", "EQ_PAIR1_SHORT_MAX_SEC": "90.0"}):
             self.assertFalse(cinema_renderer._pair1_short_duration_ok(90.01))
-            self.assertTrue(cinema_renderer._pair1_short_duration_ok(90.5, final_render=True))
-            self.assertFalse(cinema_renderer._pair1_short_duration_ok(90.51, final_render=True))
 
     def test_scene_timing_resolves_both_positive_and_negative_drift_to_master(self):
         scenes = [{"audio_duration": 4.23}, {"audio_duration": 5.17}, {"audio_duration": 6.1}]

@@ -68,54 +68,22 @@ def sanitize_pair1_visual_prompts(story: Dict[str, Any], pair_id: Any = 1) -> in
 
 def fit_pair1_short_duration(story: Dict[str, Any], pair_id: Any = 1,
                              lang: str = "ar") -> int:
-    """Deterministically trim only a slight Pair-1 short estimate overrun before retries.
-
-    Preserve the opening and ending. For small overages (up to 12 words), trim the
-    longest middle narration lines to a two-word buffer under the 90-second estimate
-    cap. This does not waive the independent measured-audio gate before media spend.
-    Larger rewrites remain the generator's responsibility.
-    """
+    """Pair-1 short length is story-led; never trim a complete story to fit an endpoint."""
     try:
         if int(pair_id or 0) != 1 or not isinstance(story, dict):
             return 0
-        wps = max(1.8, float(os.environ.get("EQ_WORDS_PER_SEC", "2.16")))
-        configured_max = float(os.environ.get("EQ_GATE_MAX_SEC", "63.0"))
-        max_sec = _estimated_gate_max_sec({"pair_id": 1}, configured_max)
-        word_cap = max(1, int(max_sec * wps) - 2)
     except (TypeError, ValueError):
         return 0
-    scenes = story.get("scenes") or []
-    if len(scenes) < 3 or any(not isinstance(scene, dict) for scene in scenes):
-        return 0
-    total = sum(_ar_words(scene.get("dialogue", "")) for scene in scenes)
-    excess = total - word_cap
-    if excess <= 0 or excess > 12:
-        return 0
-    original_total = total
-    middle = sorted(
-        range(1, len(scenes) - 1),
-        key=lambda i: _ar_words(scenes[i].get("dialogue", "")),
-        reverse=True,
-    )
-    for idx in middle:
-        if total <= word_cap:
-            break
-        scene = scenes[idx]
-        before = _ar_words(scene.get("dialogue", ""))
-        if before <= 6:
-            continue
-        target = max(6, before - (total - word_cap))
-        scene["dialogue"] = trim_words(scene.get("dialogue", ""), target, lang=lang)
-        after = _ar_words(scene.get("dialogue", ""))
-        total -= max(0, before - after)
-    return max(0, original_total - total)
+    # No duration-based trimming: route by actual final runtime after natural narration.
+    return 0
 
 
 def _estimated_gate_max_sec(channel: Optional[Dict[str, Any]], configured_max: float) -> float:
-    """Pair 1 may estimate up to 90 seconds; measured audio remains the hard pre-I2V gate."""
+    """Pair 1 has no story-duration cap; endpoint routing happens after natural narration is measured."""
     try:
         if int((channel or {}).get("pair_id") or 0) == 1:
-            return float(os.environ.get("EQ_PAIR1_GATE_MAX_SEC", "90.0"))
+            raw = os.environ.get("EQ_PAIR1_GATE_MAX_SEC", "").strip()
+            return float(raw) if raw else float("inf")
     except (TypeError, ValueError):
         pass
     return float(configured_max)

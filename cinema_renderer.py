@@ -274,6 +274,7 @@ def build_ass_subtitles(
     is_vertical: bool = True,
     lang: str = "",
     channel_title: str = "",
+    include_cta: bool = True,
 ) -> Path:
     """
     توليد ملف ترجمة حركي احترافي (.ass) بخط Cairo Black (wght=900) وترتيب RTL صحيح 100%:
@@ -338,7 +339,7 @@ Dialogue: 1,0:00:00.00,{_fmt_ts(total_dur)},HookTop,,0,0,0,,{clean_hook}
         is_ar_hook = (str(lang).lower().startswith("ar"))
     else:
         is_ar_hook = _has_arabic(clean_hook)
-    if total_dur >= 18.0:
+    if include_cta and total_dur >= 18.0:
         t_mid_s = total_dur * 0.42
         t_mid_e = min(total_dur - 6.0, t_mid_s + 3.2)
         t_pre_s = total_dur * 0.83
@@ -969,9 +970,10 @@ def _source_loop_args(pair1: bool) -> list[str]:
 
 
 def _pair1_short_duration_ok(duration_sec: float, final_render: bool = False) -> bool:
-    """Pair 1 accepts natural Shorts narration up to 90s, including final mux tolerance."""
-    minimum = float(os.environ.get("EQ_SHORT_MIN_SEC", "50.0"))
-    maximum = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
+    """No story-time cap for Pair 1; only require a positive, naturally rendered runtime."""
+    minimum = float(os.environ.get("EQ_PAIR1_SHORT_MIN_SEC", "1.0"))
+    raw_maximum = os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "").strip()
+    maximum = float(raw_maximum) if raw_maximum else float("inf")
     tolerance = float(os.environ.get("EQ_PAIR1_RENDER_TOL_SEC", "0.5")) if final_render else 0.0
     try:
         duration = float(duration_sec)
@@ -1039,14 +1041,10 @@ def _require_complete_motion_clips(video_clips: List[Path], scenes: List[Dict[st
 
 
 def _pair1_blur_panel_filter() -> str:
-    """Observed Pair-1 Shorts framing: moving widescreen scene over a blurred duplicate fill."""
+    """Pair-1 full-screen 9:16 frame; no horizontal inset or blurred filler."""
     return (
-        "[0:v]split=2[bgsrc][fgsrc];"
-        "[bgsrc]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
-        "crop=1080:1920,boxblur=28:10[bg];"
-        "[fgsrc]scale=1080:608:force_original_aspect_ratio=decrease:flags=lanczos,"
-        "pad=1080:608:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[fg];"
-        "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30,format=yuv420p[v]"
+        "[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+        "crop=1080:1920,fps=30,setsar=1,format=yuv420p[v]"
     )
 
 
@@ -1089,16 +1087,15 @@ def _render_pair1_reference_style_reel(
     video_clips: List[Path], audio_path: Path, scenes: List[Dict[str, Any]],
     out_mp4: Path, work_dir: Path, lang: str,
 ) -> bool:
-    """Render the observed horizontal-in-vertical teaser without retiming or looping clips."""
+    """Render Pair-1 as native full-frame 9:16 without retiming or looping clips."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
     total_dur = get_audio_duration(Path(audio_path), strict=True)
     if not _pair1_short_duration_ok(total_dur):
-        _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
-        raise RuntimeError(f"Pair-1 Shorts narration must be 50–{_max_sec:.0f}s; got {total_dur:.2f}s")
+        raise RuntimeError(f"Pair-1 story narration has invalid duration {total_dur:.2f}s")
     if len(video_clips) != len(scenes) or not scenes:
         raise RuntimeError("Pair-1 Shorts need one generated motion clip per scene; no duplicate/fallback plates")
-    _require_complete_motion_clips(video_clips, scenes, "pair-1 horizontal-source Shorts")
+    _require_complete_motion_clips(video_clips, scenes, "pair-1 native-vertical Shorts")
     timings, available_durations, coverage_problems = _pair1_motion_coverage_report(
         video_clips, scenes, total_dur
     )
@@ -1157,8 +1154,7 @@ def _render_pair1_reference_style_reel(
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     final_dur = get_audio_duration(out_mp4, strict=True)
     if not _pair1_short_duration_ok(final_dur, final_render=True):
-        _max_sec = float(os.environ.get("EQ_PAIR1_SHORT_MAX_SEC", "90.0"))
-        raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is outside 50–{_max_sec:.1f}s including mux tolerance")
+        raise RuntimeError(f"Pair-1 Shorts final duration {final_dur:.2f}s is invalid")
     return out_mp4.exists() and out_mp4.stat().st_size > 50_000
 
 
@@ -1461,6 +1457,94 @@ def _build_horizontal_poster_cover_png(
     else:
         final_img.save(out_png, "PNG")
 
+
+
+def render_pair1_vertical_documentary(
+    video_clips: List[Path],
+    audio_path: Path,
+    hook_badge: str,
+    scenes: List[Dict[str, Any]],
+    out_mp4: Path,
+    work_dir: Path,
+    lang: str = "",
+    channel_title: str = "",
+) -> bool:
+    """Render Pair-1 long story as native full-screen 9:16, with scene-locked captions/SFX.
+
+    No landscape inset, blurred fill, still fallback, looping, or slow motion is allowed.
+    """
+    out_mp4 = Path(out_mp4)
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if len(video_clips) != len(scenes) or not scenes:
+        raise RuntimeError("Pair-1 vertical long render requires exactly one assembled motion clip per scene")
+    _require_complete_motion_clips(video_clips, scenes, "pair-1 vertical long-form")
+
+    total_dur = get_audio_duration(Path(audio_path))
+    min_dur = float(os.environ.get("EQ_PAIR1_LONG_MIN_SEC", "1200"))
+    max_dur = float(os.environ.get("EQ_PAIR1_LONG_MAX_SEC", "1500"))
+    if not min_dur <= total_dur <= max_dur:
+        raise RuntimeError(f"Pair-1 long narration {total_dur:.2f}s is outside {min_dur:.0f}–{max_dur:.0f}s")
+
+    timings = _resolve_scene_timings(scenes, total_dur)
+    segments: List[Path] = []
+    video_filter = (
+        "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+        "crop=1080:1920,fps=30,setsar=1,format=yuv420p"
+    )
+    for idx, raw in enumerate(video_clips):
+        raw = Path(raw)
+        target_dur = float(timings[idx]["dur"])
+        available = get_audio_duration(raw)
+        if available + 0.08 < target_dur:
+            raise RuntimeError(
+                f"Pair-1 long scene {idx+1} has {available:.2f}s motion for {target_dur:.2f}s narration; "
+                "refusing to loop, freeze, or slow down."
+            )
+        seg = work_dir / f"pair1_long_vertical_{idx:03d}.mp4"
+        proc = subprocess.run([
+            FFMPEG_BIN, "-y", "-i", str(raw), "-t", f"{target_dur:.3f}",
+            "-vf", video_filter, "-an", "-r", "30", "-c:v", "libx264",
+            "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(seg)
+        ], capture_output=True, text=True)
+        if proc.returncode != 0 or not seg.exists() or seg.stat().st_size < 20_000:
+            tail = (proc.stderr or "").strip().splitlines()[-3:]
+            raise RuntimeError(f"Pair-1 long vertical scene {idx+1} encode failed: {' | '.join(tail)}")
+        segments.append(seg)
+
+    concat_list = work_dir / "pair1_long_vertical_concat.txt"
+    concat_list.write_text("".join(f"file '{x.resolve()}'\n" for x in segments), encoding="utf-8")
+    visual = work_dir / "pair1_long_vertical_visual.mp4"
+    subprocess.run([
+        FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+        "-c", "copy", str(visual)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    mixed_audio = work_dir / "pair1_long_vertical_mix.mp3"
+    build_cinema_audio_mix(Path(audio_path), total_dur, scenes, mixed_audio)
+    ass_path = work_dir / "pair1_long_vertical.ass"
+    build_ass_subtitles(
+        scenes, hook_badge, total_dur, ass_path, audio_path=Path(audio_path),
+        is_vertical=True, lang=lang, channel_title=channel_title, include_cta=False,
+    )
+    ass_filter_path = str(ass_path.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+    out = subprocess.run([
+        FFMPEG_BIN, "-y", "-i", str(visual), "-i", str(mixed_audio),
+        "-vf", f"ass='{ass_filter_path}'", "-map", "0:v:0", "-map", "1:a:0",
+        "-t", f"{total_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "19", "-maxrate", "7000k", "-bufsize", "14000k",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out_mp4)
+    ], capture_output=True, text=True)
+    if out.returncode != 0 or not out_mp4.exists() or out_mp4.stat().st_size < 100_000:
+        tail = (out.stderr or "").strip().splitlines()[-5:]
+        raise RuntimeError(f"Pair-1 long vertical mux failed: {' | '.join(tail)}")
+    final_dur = get_audio_duration(out_mp4)
+    if not min_dur <= final_dur <= max_dur:
+        raise RuntimeError(f"Pair-1 long final mux duration {final_dur:.2f}s is outside {min_dur:.0f}–{max_dur:.0f}s")
+    print(f"[PAIR1 VERTICAL LONG] Rendered full-frame 1080x1920 MP4 ({final_dur/60:.2f} min)")
+    return True
 
 def render_horizontal_documentary(
     video_clips: List[Path],

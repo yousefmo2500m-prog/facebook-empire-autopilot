@@ -115,6 +115,7 @@ class Pair1TwinTimingIntegrationTests(unittest.TestCase):
                     *workspace_patches,
                     patch.dict(sys.modules, {"packaging_council": fake_packaging}),
                     patch.object(run_facebook_empire, "translate_story_for_twin_channel", side_effect=self._twin_story),
+                    patch.object(run_facebook_empire, "_fit_long_documentary_scenes", side_effect=lambda scenes, **_kw: scenes),
                     patch.object(run_facebook_empire, "synthesize_story_scenes_audio",
                                  side_effect=lambda scenes, work_dir, out_mp3, **kw: (
                                      audio_calls.append(kw.get("channel_id"))
@@ -196,17 +197,18 @@ class Pair1TwinTimingIntegrationTests(unittest.TestCase):
             workspace_patches = self._patch_workspace(root)
             with ExitStack() as stack:
                 for context in (
-                    patch.dict(os.environ, {"EQ_LONG_I2V_SEGMENT_SEC": "6.0"}),
+                    patch.dict(os.environ, {"EQ_LONG_I2V_SEGMENT_SEC": "6.0", "EQ_PAIR1_LONG_MIN_SEC": "350", "EQ_PAIR1_LONG_MAX_SEC": "400"}),
                     *workspace_patches,
                     patch.dict(sys.modules, {"packaging_council": fake_packaging}),
                     patch.object(run_facebook_empire, "translate_story_for_twin_channel", side_effect=self._twin_story),
+                    patch.object(run_facebook_empire, "_fit_long_documentary_scenes", side_effect=lambda scenes, **_kw: scenes),
                     patch.object(run_facebook_empire, "synthesize_story_scenes_audio",
                                  side_effect=lambda scenes, work_dir, out_mp3, **kw: (
                                      audio_calls.append(kw.get("channel_id"))
                                      or fake_audio(scenes, work_dir, out_mp3, **kw)
                                  )),
                     patch.object(run_facebook_empire, "generate_ai_video_clip", side_effect=fake_segment_generator),
-                    patch.object(run_facebook_empire, "render_horizontal_documentary", return_value=True),
+                    patch.object(run_facebook_empire, "render_pair1_vertical_documentary", return_value=True),
                     patch.object(cinema_renderer, "get_audio_duration", return_value=360.0),
                     patch.object(pair1_long_motion, "_extract_last_frame", side_effect=fake_extract),
                     patch.object(pair1_long_motion, "_probe_video_duration", side_effect=fake_probe),
