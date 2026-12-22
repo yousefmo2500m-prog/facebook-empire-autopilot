@@ -407,6 +407,33 @@ def _fit_long_documentary_scenes(scenes, lang: str = "ar", target_sec=None, pair
     return scenes
 
 
+def _build_pair1_independent_long_story(channel: Dict[str, Any], short_story: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Build the Pair-1 long screenplay once from a fresh topic, never from the Short plot."""
+    seed = generate_reel_story(channel, call_idx=1, video_format="long")
+    if not isinstance(seed, dict):
+        raise RuntimeError("Pair-1 long-story generator returned no story object")
+    short_topic = str((short_story or {}).get("topic_key") or "").strip()
+    seed_topic = str(seed.get("topic_key") or "").strip()
+    if short_topic and seed_topic and short_topic == seed_topic:
+        raise RuntimeError("Pair-1 Short and long story topic keys collided; stop before voice/media generation.")
+
+    # Successful LLM generation in generate_reel_story(long) already expands to 45 scenes.
+    # Only the compact local fallback needs one long-form expansion pass.
+    long_story = seed if len(seed.get("scenes") or []) == 45 else expand_story_to_long_documentary(seed, channel)
+    if not isinstance(long_story, dict) or len(long_story.get("scenes") or []) != 45:
+        raise RuntimeError("Pair-1 independent long story must resolve to exactly 45 scenes before audio/media generation")
+    long_topic = str(long_story.get("topic_key") or "").strip()
+    if short_topic and long_topic and short_topic == long_topic:
+        raise RuntimeError("Pair-1 expanded long story reuses the Short topic; stop before voice/media generation.")
+    total_words = sum(len(str(scene.get("dialogue") or "").split()) for scene in long_story["scenes"] if isinstance(scene, dict))
+    if not 2610 <= total_words <= 3240:
+        raise RuntimeError(
+            f"Pair-1 independent long story must contain 2610–3240 words; got {total_words}; "
+            "stop before audio/media generation."
+        )
+    return long_story
+
+
 def _long_pairs_due_today(today=None) -> set:
     """تقسيمة الفيديو الطويل كل 3 أيام على 7 أزواج: يوم1=(01,02)، يوم2=(03,04)، يوم3=(05,06,07).
     الشورتس يومي لكل الأزواج؛ الطويل بس للأزواج المستحقة النهاردة (توفير حصة HF المجانية).
@@ -1847,13 +1874,8 @@ def execute_twin_pair_pipeline(
                 if not ar_long_story:
                     if pid == 1:
                         # Independent long story: request a fresh long-format topic instead of expanding the Short plot.
-                        _independent_long_seed = generate_reel_story(ar_ch, call_idx=1, video_format="long")
-                        if (ar_short_story or {}).get("topic_key") == _independent_long_seed.get("topic_key"):
-                            raise RuntimeError("Pair-1 Short and long story topic keys collided; stop before voice/media generation.")
-                        ar_long_story = expand_story_to_long_documentary(_independent_long_seed, ar_ch)
-                        if (ar_short_story or {}).get("topic_key") == ar_long_story.get("topic_key"):
-                            raise RuntimeError("Pair-1 expanded long story reuses the Short topic; stop before voice/media generation.")
-                        print("[PAIR1] Built a full-length story from a fresh, distinct long-form seed; it is independent of the Short.")
+                        ar_long_story = _build_pair1_independent_long_story(ar_ch, ar_short_story)
+                        print("[PAIR1] Built one full-length screenplay from a fresh topic, independently of the Short.")
                     elif use_pair1_pilot:
                         _pilot_long_seed = _load_pair1_pilot_story("long", "ar", ar_ch)
                         ar_long_story = expand_story_to_long_documentary(_pilot_long_seed, ar_ch)

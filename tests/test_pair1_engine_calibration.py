@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,6 +14,7 @@ import pair1_long_motion
 import visual_engine
 import cinema_renderer
 import pair1_timing
+import story_brain
 
 
 class Pair1StyleCalibrationTests(unittest.TestCase):
@@ -389,6 +392,40 @@ class Pair1StyleCalibrationTests(unittest.TestCase):
             self.assertTrue(Path(seen[2]["existing_img"]).exists())
             self.assertAlmostEqual(sum(x["duration_sec"] for x in seen), 15.4, places=5)
             self.assertTrue(all(4.5 <= x["duration_sec"] <= 6.0 for x in seen))
+
+    def test_pair1_short_prompt_formats_14_scenes_without_long_only_variables(self):
+        fake_packaging = types.ModuleType("packaging_council")
+        fake_packaging.run_pre_production_packaging_council = lambda **_kwargs: None
+        prompts = []
+
+        def capture(prompt):
+            prompts.append(prompt)
+            return None
+
+        channel = {
+            "pair_id": 1,
+            "id": "test_pair1_short_prompt",
+            "name": "سرداب الأساطير",
+            "slug": "ch1_serdab_alasateer",
+            "lang": "ar",
+            "theme": "fiction",
+        }
+        with patch.dict(sys.modules, {"packaging_council": fake_packaging}), \
+             patch.object(story_brain, "_load_story_ledger", return_value={"published_stories": []}), \
+             patch.object(story_brain, "_pick_next_unused_topic", return_value=("topic-test", "original mystery")), \
+             patch.object(story_brain, "_build_clean_constitutional_learning_hint", return_value=""), \
+             patch.object(story_brain, "_try_gemini", side_effect=capture), \
+             patch.object(story_brain, "_try_groq", side_effect=capture), \
+             patch.object(story_brain, "_try_xkiro", side_effect=capture), \
+             patch.object(story_brain, "_try_bigmodel", side_effect=capture), \
+             patch.object(story_brain, "_try_huggingface", side_effect=capture):
+            result = story_brain.generate_reel_story(channel, video_format="short")
+
+        self.assertEqual(len(prompts), 5)
+        self.assertIn('"shot_number": 13', prompts[0])
+        self.assertIn('"shot_number": 14', prompts[0])
+        self.assertNotIn("_part_size", prompts[0])
+        self.assertEqual(len(result.get("scenes", [])), 5)  # mocked providers activate local fallback only
 
 
 if __name__ == "__main__":

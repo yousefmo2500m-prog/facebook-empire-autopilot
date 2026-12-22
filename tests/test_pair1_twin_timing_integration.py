@@ -241,6 +241,31 @@ class Pair1TwinTimingIntegrationTests(unittest.TestCase):
         self.assertTrue(all("-t" not in args for args in concat_calls))
         self.assertTrue(all("setpts" not in " ".join(args).lower() for args in concat_calls))
 
+    def test_pair1_long_story_does_not_expand_a_long_format_result_twice(self):
+        scenes = [{"dialogue": " ".join([f"word{idx}" for idx in range(58)])} for _ in range(45)]
+        long_story = {"topic_key": "fresh-long-topic", "scenes": scenes}
+        with patch.object(run_facebook_empire, "generate_reel_story", return_value=long_story), \
+             patch.object(run_facebook_empire, "expand_story_to_long_documentary") as expand:
+            result = run_facebook_empire._build_pair1_independent_long_story(
+                {"pair_id": 1}, {"topic_key": "different-short-topic"}
+            )
+        self.assertIs(result, long_story)
+        expand.assert_not_called()
+
+    def test_pair1_compact_fallback_is_expanded_once_and_topic_checked(self):
+        seed = {"topic_key": "fresh-long-topic", "scenes": [{"dialogue": "short seed"}]}
+        full = {
+            "topic_key": "fresh-long-topic",
+            "scenes": [{"dialogue": " ".join([f"word{idx}" for idx in range(58)])} for _ in range(45)],
+        }
+        with patch.object(run_facebook_empire, "generate_reel_story", return_value=seed), \
+             patch.object(run_facebook_empire, "expand_story_to_long_documentary", return_value=full) as expand:
+            result = run_facebook_empire._build_pair1_independent_long_story(
+                {"pair_id": 1}, {"topic_key": "different-short-topic"}
+            )
+        self.assertIs(result, full)
+        expand.assert_called_once_with(seed, {"pair_id": 1})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
