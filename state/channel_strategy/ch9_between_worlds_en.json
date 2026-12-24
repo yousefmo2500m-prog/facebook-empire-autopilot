@@ -1,10 +1,11 @@
 {
   "hook_preference": [
-    "رقم/تعداد"
+    "رقم/تعداد",
+    "كشف/سر"
   ],
-  "title_len_target": 95,
+  "title_len_target": 93,
   "scenes_target": 8,
   "pace": "سريع — معلومة جديدة كل 4 ثواني",
   "owner_notes_ar": "",
-  "auto_tuned_at": "2026-12-23T12:07:21Z"
+  "auto_tuned_at": "2026-12-24T12:16:30Z"
 }
