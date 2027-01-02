@@ -1,12 +1,12 @@
 {
   "hook_preference": [
-    "كشف/سر",
     "رقم/تعداد",
+    "كشف/سر",
     "سؤال"
   ],
   "title_len_target": 65,
   "scenes_target": 8,
   "pace": "سريع — معلومة جديدة كل 4 ثواني",
   "owner_notes_ar": "",
-  "auto_tuned_at": "2027-01-01T13:30:02Z"
+  "auto_tuned_at": "2027-01-02T12:01:50Z"
 }
